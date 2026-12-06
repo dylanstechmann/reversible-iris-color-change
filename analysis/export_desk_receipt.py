@@ -46,6 +46,9 @@ from verify_artifacts import (  # noqa: E402
 
 RECEIPT_SCHEMA = "iris-color-without-contacts/desk-receipt/1"
 PROJECT_ID = "iris-color-without-contacts"
+RECEIPT_SCHEMA_V2 = "reversible-iris-color-change/desk-receipt/2"
+CANONICAL_PROJECT_ID = "reversible-iris-color-change"
+SUPPORTED_SCHEMA_VERSIONS = (1, 2)
 
 DEFAULT_PAIRED_WASHOUT_DIR = ROOT / "washout-paired-design-simulation-run-2026-11-15"
 DEFAULT_ASSUMPTIONS = ROOT / "washout_design_assumptions.json"
@@ -110,8 +113,13 @@ def build_desk_receipt(
     evidence_gap_matrix_path: Path = DEFAULT_EVIDENCE_GAP_MATRIX,
     expected_gap_matrix_sha256: str | None = PINNED_EVIDENCE_GAP_MATRIX_SHA256,
     expected_paired_receipt_sha256: str | None = None,
+    schema_version: int = 1,
 ) -> dict[str, Any]:
     """Verify pinned inputs read-only and construct a deterministic desk provenance receipt."""
+    if schema_version not in SUPPORTED_SCHEMA_VERSIONS:
+        raise DeskReceiptError(
+            f"Unsupported receipt schema_version: {schema_version!r} (expected one of {SUPPORTED_SCHEMA_VERSIONS})"
+        )
     if not evidence_gap_matrix_path.is_file():
         raise DeskReceiptError(
             f"Evidence gap matrix file does not exist: {evidence_gap_matrix_path}"
@@ -178,9 +186,12 @@ def build_desk_receipt(
         "paired_washout_assumptions_sha256": sha256_file(assumptions_path),
     }
 
+    schema = RECEIPT_SCHEMA if schema_version == 1 else RECEIPT_SCHEMA_V2
+    project = PROJECT_ID if schema_version == 1 else CANONICAL_PROJECT_ID
+
     receipt = {
-        "schema": RECEIPT_SCHEMA,
-        "project": PROJECT_ID,
+        "schema": schema,
+        "project": project,
         "synthetic_only": True,
         "input_pins": input_pins,
         "paired_washout_verification": {
@@ -238,6 +249,9 @@ def build_desk_receipt(
             "humanoid-robotics/inert-lab-custody",
         ],
     }
+    if schema_version == 2:
+        receipt["legacy_project_id"] = PROJECT_ID
+        receipt["legacy_schema"] = RECEIPT_SCHEMA
     return receipt
 
 
@@ -282,6 +296,13 @@ def main(argv: list[str] | None = None) -> int:
         help="Optional required SHA-256 digest of paired-washout receipt.json",
     )
     parser.add_argument(
+        "--schema-version",
+        type=int,
+        choices=SUPPORTED_SCHEMA_VERSIONS,
+        default=1,
+        help="Receipt schema version: 1 preserves pinned legacy slug (default); 2 emits canonical reversible-iris-color-change/desk-receipt/2.",
+    )
+    parser.add_argument(
         "--out",
         type=Path,
         default=None,
@@ -297,6 +318,7 @@ def main(argv: list[str] | None = None) -> int:
             evidence_gap_matrix_path=args.evidence_gap_matrix,
             expected_gap_matrix_sha256=args.expected_gap_matrix_sha256,
             expected_paired_receipt_sha256=args.expected_paired_receipt_sha256,
+            schema_version=args.schema_version,
         )
     except (DeskReceiptError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)

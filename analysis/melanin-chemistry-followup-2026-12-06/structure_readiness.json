@@ -1,0 +1,230 @@
+{
+  "schema": "reversible-iris-color-change/target-structure-readiness/1",
+  "rcsb_audit_date": "2026-12-06",
+  "docking_scores_generated": false,
+  "evidence_tier_ceiling": "in_silico_or_structural_audit_only",
+  "human_intervention_authorized": false,
+  "scientific_review": "not_established_by_this_tool",
+  "targets": [
+    {
+      "gene": "MC1R",
+      "uniprot": "Q01726",
+      "role": "Track B melanocortin receptor (systemic anti-melanotan target)",
+      "rcsb_total_entries": 5,
+      "sample_pdb_ids": [
+        "7F4D",
+        "7F4F",
+        "7F4H",
+        "7F4I",
+        "9K3P"
+      ],
+      "audited_entries": [
+        {
+          "pdb_id": "7F4D",
+          "release_date": "2021-09-08",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_A": [
+            3.0
+          ],
+          "title": "Cryo-EM structure of alpha-MSH-bound melanocortin-1 receptor in complex with Gs protein and Nb35"
+        },
+        {
+          "pdb_id": "7F4F",
+          "release_date": "2021-09-08",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_A": [
+            2.9
+          ],
+          "title": "Cryo-EM structure of afamelanotide-bound melanocortin-1 receptor in complex with Gs protein and scFv16"
+        },
+        {
+          "pdb_id": "7F4H",
+          "release_date": "2021-09-08",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_A": [
+            2.7
+          ],
+          "title": "Cryo-EM structure of afamelanotide-bound melanocortin-1 receptor in complex with Gs protein, Nb35 and scFv16"
+        },
+        {
+          "pdb_id": "7F4I",
+          "release_date": "2021-09-08",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_A": [
+            3.1
+          ],
+          "title": "Cryo-EM structure of SHU9119-bound melanocortin-1 receptor in complex with Gs protein and Nb35"
+        },
+        {
+          "pdb_id": "9K3P",
+          "release_date": "2025-08-06",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_A": [
+            2.98
+          ],
+          "title": "Cryo-EM structure of the unliganded human melanocortin receptor 1 (MC1R)-Gs complex"
+        }
+      ],
+      "structure_readiness_status": "active_Gs_and_constitutive_Gs_cryoEM_only_no_inactive_antagonist_state",
+      "direct_iris_docking_ready": false
+    },
+    {
+      "gene": "TYR",
+      "uniprot": "P14679",
+      "role": "Track A lead enzyme (human tyrosinase)",
+      "rcsb_total_entries": 1,
+      "sample_pdb_ids": [
+        "7RK7"
+      ],
+      "audited_entries": [
+        {
+          "pdb_id": "7RK7",
+          "release_date": "2022-11-02",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_A": [
+            2.54
+          ],
+          "title": "The complex between TIL 1383i TCR and human Class I MHC HLA-A2 with the bound Tyrosinase(369-377)(N371D) nonameric peptide"
+        }
+      ],
+      "structure_readiness_status": "unsuitable_no_catalytic_structure_only_HLA_peptide_7RK7",
+      "direct_iris_docking_ready": false
+    },
+    {
+      "gene": "TYRP1",
+      "uniprot": "P17643",
+      "role": "Closest experimental human catalytic homolog to TYR (Zn2+ active site)",
+      "rcsb_total_entries": 13,
+      "sample_pdb_ids": [
+        "5M8L",
+        "5M8M",
+        "5M8N",
+        "5M8O",
+        "5M8P",
+        "5M8Q",
+        "5M8R",
+        "5M8S",
+        "5M8T",
+        "9EY5",
+        "9EY6",
+        "9EY7"
+      ],
+      "audited_entries": [
+        {
+          "pdb_id": "5M8L",
+          "release_date": "2017-07-12",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_A": [
+            2.35
+          ],
+          "title": "Crystal structure of human tyrosinase related protein 1"
+        },
+        {
+          "pdb_id": "5M8Q",
+          "release_date": "2017-07-12",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_A": [
+            2.85
+          ],
+          "title": "Crystal structure of human tyrosinase related protein 1 mutant (T391V-R374S-Y362F) in complex with kojic acid"
+        },
+        {
+          "pdb_id": "9EY5",
+          "release_date": "2024-05-22",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_A": [
+            2.61
+          ],
+          "title": "Crystal structure of human tyrosinase-related protein 1 (TYRP1) in complex with (S)-2,4-dihydroxyphenylalanine"
+        },
+        {
+          "pdb_id": "9EY7",
+          "release_date": "2024-05-22",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_A": [
+            2.61
+          ],
+          "title": "Crystal structure of human tyrosinase-related protein 1 (TYRP1) in complex with (R)-2,4-dihydroxyphenylalanine"
+        }
+      ],
+      "structure_readiness_status": "experimental_homolog_Zn_active_site_not_Cu_TYR",
+      "direct_iris_docking_ready": false
+    },
+    {
+      "gene": "OCA2",
+      "uniprot": "Q04671",
+      "role": "Melanosomal pH / anion transporter (HERC2 enhancer downstream target)",
+      "rcsb_total_entries": 0,
+      "sample_pdb_ids": [],
+      "audited_entries": [],
+      "structure_readiness_status": "no_experimental_structure_alphafold_only",
+      "direct_iris_docking_ready": false
+    },
+    {
+      "gene": "KIT",
+      "uniprot": "P10721",
+      "role": "Non-MC1R receptor tyrosine kinase (imatinib hypopigmentation precedent)",
+      "rcsb_total_entries": 67,
+      "sample_pdb_ids": [
+        "12FJ",
+        "1PKG",
+        "1T45",
+        "1T46",
+        "2E9W",
+        "2EC8",
+        "2IUH",
+        "2VIF",
+        "35UA",
+        "35UC",
+        "3G0E",
+        "3G0F"
+      ],
+      "audited_entries": [
+        {
+          "pdb_id": "1T46",
+          "release_date": "2004-06-15",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_A": [
+            1.6
+          ],
+          "title": "STRUCTURAL BASIS FOR THE AUTOINHIBITION AND STI-571 INHIBITION OF C-KIT TYROSINE KINASE"
+        }
+      ],
+      "structure_readiness_status": "experimental_ligand_bound_crystal_available",
+      "direct_iris_docking_ready": true
+    },
+    {
+      "gene": "EDNRB",
+      "uniprot": "P24530",
+      "role": "Endothelin B receptor (>11x anterior stromal enrichment in GSE199013)",
+      "rcsb_total_entries": 17,
+      "sample_pdb_ids": [
+        "5GLH",
+        "5GLI",
+        "5X93",
+        "5XPR",
+        "6IGK",
+        "6IGL",
+        "6K1Q",
+        "6LRY",
+        "8HBD",
+        "8IY5",
+        "8IY6",
+        "8XGR"
+      ],
+      "audited_entries": [
+        {
+          "pdb_id": "5XPR",
+          "release_date": "2017-08-16",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_A": [
+            3.6
+          ],
+          "title": "Human endothelin receptor type-B in complex with antagonist bosentan"
+        }
+      ],
+      "structure_readiness_status": "experimental_ligand_bound_crystal_available",
+      "direct_iris_docking_ready": true
+    }
+  ]
+}
