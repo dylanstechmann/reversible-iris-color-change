@@ -1,4 +1,4 @@
-# Agent instructions — iris-color-without-contacts
+# Agent instructions — reversible-iris-color-change
 
 ## Agent tooling (portable across harnesses)
 
