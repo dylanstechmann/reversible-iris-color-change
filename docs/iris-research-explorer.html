@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Reversible Iris Color Change — Interactive Research Explorer (Waves 1–3)</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0c1017;
+    --surface: #141a24;
+    --surface-2: #1b2331;
+    --border: #2a3548;
+    --text: #e7edf7;
+    --muted: #98a6bd;
+    --accent: #4dd0e1;
+    --accent-2: #66bb6a;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --radius: 10px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    accent-color: var(--accent);
+    scrollbar-color: #3a4a63 var(--bg);
+  }
+  @supports not (accent-color: auto) {
+    input[type="range"] { -webkit-appearance: none; appearance: none; background: var(--border); height: 6px; border-radius: 4px; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); cursor: pointer; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text);
+    line-height: 1.45; min-height: 100vh; display: flex; flex-direction: column;
+  }
+  header {
+    padding: 1rem 1.4rem 0.7rem; border-bottom: 1px solid var(--border); background: var(--surface);
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.6rem;
+  }
+  header h1 { margin: 0; font-size: 1.18rem; letter-spacing: -0.01em; }
+  .badge { font-family: var(--mono); font-size: 0.74rem; padding: 0.18rem 0.5rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .badge.ok { border-color: #2e7d32; color: #81c784; }
+  .badge.warn { border-color: #9c6514; color: var(--warn); }
+  .badge.danger { border-color: #9e2a2b; color: #ff8a80; }
+  .disclaimer {
+    margin: 0; padding: 0.5rem 1.4rem; background: #131922; border-bottom: 1px solid var(--border);
+    font-size: 0.8rem; color: var(--muted);
+  }
+  .presets-bar {
+    display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0.65rem 1.4rem;
+    background: var(--bg); border-bottom: 1px solid var(--border); align-items: center;
+  }
+  .presets-label { font-size: 0.78rem; color: var(--muted); margin-right: 0.3rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .preset-btn {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    padding: 0.35rem 0.65rem; border-radius: 6px; font-size: 0.8rem; cursor: pointer;
+  }
+  .preset-btn:hover, .preset-btn:focus-visible { border-color: var(--accent); outline: none; }
+  .preset-btn.active { border-color: var(--accent); background: #162936; color: var(--accent); }
+
+  /* Accessible single-row scrollable tablist per Modern Web Guidance */
+  .tablist {
+    display: flex; overflow-x: auto; gap: 0.2rem; padding: 0 1.4rem;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    scroll-snap-type: inline proximity;
+  }
+  .tablist [role="tab"] {
+    position: relative; flex: none; scroll-snap-align: start;
+    background: transparent; color: var(--muted); border: 0; padding: 0.75rem 1rem;
+    font-size: 0.88rem; cursor: pointer; white-space: nowrap;
+  }
+  .tablist [role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .tablist [role="tab"][aria-selected="true"] { color: var(--accent); }
+  /* Non-color-only shape indicator via pseudo-element border (safe in forced-colors mode) */
+  .tablist [role="tab"][aria-selected="true"]::after {
+    content: ""; position: absolute; inset: auto 0 0; border-block-end: 3px solid var(--accent);
+  }
+
+  main { flex: 1; }
+  /* Styling goes on inner wrapper, never directly on [role=tabpanel] */
+  .panel-inner { padding: 1.15rem 1.4rem 1.4rem; max-width: 1460px; margin: 0 auto; }
+
+  .split { display: grid; grid-template-columns: minmax(270px, 340px) minmax(0, 1fr); gap: 1.15rem; align-items: start; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
+  .card h2 { margin: 0 0 0.75rem; font-size: 0.98rem; color: var(--text); }
+  .card h3 { margin: 0.8rem 0 0.45rem; font-size: 0.86rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .ctrl { margin-bottom: 0.78rem; }
+  .ctrl label { display: flex; justify-content: space-between; font-size: 0.83rem; margin-bottom: 0.25rem; color: var(--text); }
+  .ctrl .val { font-family: var(--mono); color: var(--accent); }
+  .ctrl input[type="range"] { width: 100%; }
+  .ctrl select, .ctrl input[type="search"] {
+    width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    padding: 0.42rem 0.55rem; border-radius: 6px; font-size: 0.84rem;
+  }
+  .ctrl-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.75rem; }
+
+  .swatch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 0.95rem; }
+  @media (max-width: 640px) { .swatch-grid { grid-template-columns: 1fr; } }
+  .iris-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .iris-ring {
+    width: 56px; height: 56px; border-radius: 50%; flex: none;
+    border: 2px solid #2b3442; position: relative;
+  }
+  .iris-meta { font-size: 0.79rem; }
+  .iris-meta strong { display: block; font-size: 0.84rem; }
+  .mono { font-family: var(--mono); }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.65rem; margin-bottom: 0.9rem; }
+  .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.75rem; }
+  .kpi .k-lbl { font-size: 0.73rem; color: var(--muted); }
+  .kpi .k-val { font-family: var(--mono); font-size: 1.08rem; font-weight: 700; margin-top: 0.15rem; }
+
+  svg.chart { width: 100%; height: auto; display: block; background: #0f141d; border: 1px solid var(--border); border-radius: 8px; }
+
+  /* Responsive accessible tables per Modern Web Guidance */
+  .table-wrapper {
+    overflow: auto; max-inline-size: 100%; max-block-size: min(520px, 65vh);
+    container-type: inline-size; border: 1px solid var(--border); border-radius: 8px;
+  }
+  .table-wrapper:focus-visible { outline: 2px solid var(--accent); }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.82rem; }
+  caption { text-align: left; padding: 0.55rem 0.75rem; font-size: 0.8rem; color: var(--muted); background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  thead th {
+    position: sticky; inset-block-start: 0; z-index: 2; background: var(--surface-2);
+    text-align: left; padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--border);
+    white-space: nowrap; color: var(--muted); font-weight: 600;
+  }
+  tbody th, tbody td { padding: 0.45rem 0.65rem; border-bottom: 1px solid #1e2736; white-space: nowrap; }
+  tbody th { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--surface); text-align: left; font-family: var(--mono); color: var(--text); }
+  tbody tr:hover td, tbody tr:hover th { background: #1a2434; }
+  .bar-cell { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 82px; }
+  .bar { height: 7px; border-radius: 3px; background: var(--accent); display: inline-block; }
+  .bar.warn { background: var(--warn); }
+  .bar.ok { background: var(--accent-2); }
+
+  .seq-box {
+    font-family: var(--mono); font-size: 0.92rem; padding: 0.7rem 0.9rem; border-radius: 8px;
+    background: #0f141d; border: 1px solid var(--border); overflow-x: auto; letter-spacing: 0.08em;
+    margin-bottom: 0.85rem;
+  }
+  .seq-target { color: #ff8a80; font-weight: 800; text-decoration: underline; }
+  .seq-byst { color: var(--warn); font-weight: 700; }
+
+  footer.prompt-bar {
+    border-top: 1px solid var(--border); background: var(--surface); padding: 0.85rem 1.4rem;
+    position: sticky; bottom: 0; z-index: 10;
+  }
+  .prompt-wrap { max-width: 1460px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 0.75rem; align-items: center; }
+  .prompt-text {
+    font-family: var(--mono); font-size: 0.79rem; color: #c7d6ec; background: var(--bg);
+    border: 1px solid var(--border); border-radius: 6px; padding: 0.55rem 0.75rem;
+    max-height: 4.8em; overflow-y: auto;
+  }
+  .copy-btn {
+    background: var(--accent); color: #061217; border: 0; border-radius: 6px;
+    padding: 0.58rem 0.95rem; font-weight: 700; font-size: 0.82rem; cursor: pointer; white-space: nowrap;
+  }
+  .copy-btn:hover { filter: brightness(1.08); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Reversible Iris Color Change — Interactive Research Explorer</h1>
+  <div>
+    <span class="badge ok">Waves 1–3 Receipted Data</span>
+    <span class="badge">Offline Single-File</span>
+    <span class="badge warn">Theoretical / AI-Run Hypotheses Only</span>
+  </div>
+</header>
+<p class="disclaimer">
+  Personal hobby and learning project (<code>reversible-iris-color-change</code>). All PK, optics, snRNA-seq (<code>GSE199013</code>), GRCh38 editing, RDKit, and structural readouts below are AI-run in-silico analyses pending owner and scientific review — not a clinical dosing regimen or eye-color forecast.
+</p>
+
+<div class="presets-bar" aria-label="Research scenario presets">
+  <span class="presets-label">Presets:</span>
+  <button type="button" class="preset-btn active" data-preset="diacetate_disposal">Track A1: Diacetate + Disposal</button>
+  <button type="button" class="preset-btn" data-preset="diacetate_syn_only">Track A1: Synthesis-Only (Slow)</button>
+  <button type="button" class="preset-btn" data-preset="dipivalate_trap">Dipivalate Slow-Unmask Trap</button>
+  <button type="button" class="preset-btn" data-preset="cationic_squeeze">Cationic Melanin-Depot Double-Squeeze</button>
+  <button type="button" class="preset-btn" data-preset="herc2_crispri">HERC2 rs12913832: ABE vs CRISPRi</button>
+  <button type="button" class="preset-btn" data-preset="track_b_falsifier">Track B: Anti-Melanotan Falsifier</button>
+</div>
+
+<div class="tablist" role="tablist" aria-label="Explorer sections">
+  <button type="button" role="tab" id="tab-pk" aria-selected="true" tabindex="0" data-panel="panel-pk">1. Coupled PK &rarr; Optics</button>
+  <button type="button" role="tab" id="tab-gse" aria-selected="false" tabindex="-1" data-panel="panel-gse">2. GSE199013 Atlas (57k Nuclei)</button>
+  <button type="button" role="tab" id="tab-chem" aria-selected="false" tabindex="-1" data-panel="panel-chem">3. Prodrug &amp; Modulator Library</button>
+  <button type="button" role="tab" id="tab-herc2" aria-selected="false" tabindex="-1" data-panel="panel-herc2">4. HERC2 rs12913832 Editing</button>
+  <button type="button" role="tab" id="tab-struct" aria-selected="false" tabindex="-1" data-panel="panel-struct">5. Structural Readiness (PDB vs AF)</button>
+</div>
+
+<main>
+  <!-- TAB 1: COUPLED PK -> OPTICS -->
+  <div role="tabpanel" id="panel-pk" aria-labelledby="tab-pk">
+    <div class="panel-inner">
+      <div class="split">
+        <section class="card" aria-label="PK and optics controls">
+          <h2>Coupled PK &amp; Optics Controls</h2>
+          <div class="ctrl">
+            <label for="pk-baseline">Starting stromal baseline</label>
+            <select id="pk-baseline">
+              <option value="dark_brown">Dark brown (M_eu=4.0, M_ph=0.20 &mu;g/cm&sup2;)</option>
+              <option value="hazel_light_brown">Light brown / hazel (M_eu=1.8, M_ph=0.35 &mu;g/cm&sup2;)</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <label for="pk-fperm">Corneal uptake fraction (f_perm) <span class="val" id="val-fperm">0.05</span></label>
+            <input type="range" id="pk-fperm" min="0.01" max="0.10" step="0.005" value="0.05">
+          </div>
+          <div class="ctrl">
+            <label for="pk-khyd">Esterase unmasking ratio (k_hyd / k_aq) <span class="val" id="val-khyd">5.0</span></label>
+            <input type="range" id="pk-khyd" min="0.05" max="10.0" step="0.05" value="5.0">
+          </div>
+          <div class="ctrl">
+            <label for="pk-cap">Melanin binding capacity (C) <span class="val" id="val-cap">0</span></label>
+            <input type="range" id="pk-cap" min="0" max="100" step="2" value="0">
+          </div>
+          <div class="ctrl">
+            <label for="pk-disp">Added disposal rate (0 = synthesis-only) <span class="val" id="val-disp">1.0x</span></label>
+            <input type="range" id="pk-disp" min="0" max="2.0" step="0.1" value="1.0">
+          </div>
+          <div class="ctrl">
+            <label for="pk-pers">Persistent stromal pigment fraction <span class="val" id="val-pers">0%</span></label>
+            <input type="range" id="pk-pers" min="0" max="50" step="5" value="0">
+          </div>
+          <div class="ctrl">
+            <label for="pk-load">Dosing window (normalized cytosolic t&frac12;) <span class="val" id="val-load">60</span></label>
+            <input type="range" id="pk-load" min="20" max="120" step="10" value="60">
+          </div>
+          <p style="font-size:0.77rem;color:var(--muted);margin:0;">
+            Live client-side RK4 solver wired into the exact pinned Sarna &amp; Swartz (1988) extinction spectra and CIE 1931 D65 colorimetry (fixed dark IPE = 3.0 &mu;g/cm&sup2;).
+          </p>
+        </section>
+
+        <section class="card" aria-label="Live optics preview">
+          <h2>Live Perceptual Shift (&Delta;E00) &amp; Simulated D65 sRGB Iris Swatches</h2>
+          <div class="swatch-grid" id="swatch-grid"></div>
+          <div class="kpi-row" id="pk-kpis"></div>
+          <svg class="chart" id="pk-svg" viewBox="0 0 820 300" role="img" aria-label="Coupled PK and CIEDE2000 color shift trajectory"></svg>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: GSE199013 -->
+  <div role="tabpanel" id="panel-gse" aria-labelledby="tab-gse" hidden>
+    <div class="panel-inner">
+      <div class="card">
+        <h2>GSE199013 Adult Human Iris Atlas (57,422 Nuclei; 36/36 Pinned Anchors Exact)</h2>
+        <div class="ctrl-row">
+          <div class="ctrl" style="min-width:210px;margin:0;">
+            <label for="gse-group">Filter pathway / bucket</label>
+            <select id="gse-group">
+              <option value="all">All curated &amp; top-30 strict markers</option>
+              <option value="strict">Strict anterior-stroma markers only (avoiding Vasc_Endo)</option>
+              <option value="esterase_hydrolase">Ocular prodrug esterases (CES1/2/ESD/PON2/AADAC)</option>
+              <option value="endothelin_axis">Endothelin paracrine axis (EDNRB/EDN3/ECE1)</option>
+              <option value="melanosomal_pH_channel">Melanosomal pH channels (TPCN2/OCA2/SLC45A2)</option>
+              <option value="melanophagy_disposal">Melanophagy disposal (MCOLN1/ITPR2/TFEB/OPTN)</option>
+              <option value="anterior_tf_promoter">Anterior TF/promoters (PAX3/IRF4/SOX10)</option>
+              <option value="anterior_surface_receptor">Anterior surface receptors (CDH1/GPRC5B/ABCC11)</option>
+            </select>
+          </div>
+          <div class="ctrl" style="min-width:200px;margin:0;flex:1;">
+            <label for="gse-search">Search gene symbol</label>
+            <input type="search" id="gse-search" placeholder="e.g. MC1R, EDNRB, PAX3, TPCN2, CES1...">
+          </div>
+          <label style="font-size:0.83rem;display:flex;align-items:center;gap:0.4rem;margin-top:1.1rem;">
+            <input type="checkbox" id="gse-low-vasc">
+            <span>Vasc_Endo &lt; 10% only</span>
+          </label>
+        </div>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="gse-cap">
+          <table>
+            <caption id="gse-cap">Nuclear UMI detection fraction (&gt;0 UMI) across adult human iris cell types (overlapping source labels; dropout caveat applies to low-copy GPCRs/channels).</caption>
+            <thead>
+              <tr>
+                <th>Gene</th>
+                <th>Group</th>
+                <th>Uveal_Mel (Ant)</th>
+                <th>Iris_PPE (Post)</th>
+                <th>Iris_APE</th>
+                <th>Iris_Fibro</th>
+                <th>Vasc_Endo</th>
+                <th>Ant / PPE</th>
+              </tr>
+            </thead>
+            <tbody id="gse-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: PRODRUG & MODULATOR CHEMISTRY -->
+  <div role="tabpanel" id="panel-chem" aria-labelledby="tab-chem" hidden>
+    <div class="panel-inner">
+      <div class="split">
+        <section class="card">
+          <h2>Chemistry Filters</h2>
+          <div class="ctrl">
+            <label for="chem-parent">Scaffold / Series</label>
+            <select id="chem-parent">
+              <option value="all">All compounds (prodrugs + channel modulators)</option>
+              <option value="thiamidol">Thiamidol series</option>
+              <option value="kt939">Pinned oxetane KT-939 series</option>
+              <option value="ophthalmic_benchmark">Approved ophthalmic benchmarks (dipivefrin/latanoprost)</option>
+              <option value="channel_modulator">TPC2 / TRPML1 channel modulators</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <label><input type="checkbox" id="chem-pass-only"> Show G0b ophthalmic-ester PASS candidates only</label>
+          </div>
+          <svg class="chart" id="chem-svg" viewBox="0 0 360 270" role="img" aria-label="cLogP vs TPSA chemical property scatter"></svg>
+          <p style="font-size:0.76rem;color:var(--muted);margin:0.55rem 0 0;">
+            Dashed box = target G0b ester envelope (<code>cLogP 2.0–4.3</code>, <code>TPSA 65–115 &Aring;&sup2;</code>, <code>0</code> PAINS, <code>0</code> basic amines). Similarity to MST comparators &le; 0.188 (<code>affinity_predicted: false</code>).
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>RDKit 2D/3D Descriptors &amp; G0b Screening Status</h2>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="chem-cap">
+            <table>
+              <caption id="chem-cap">In-silico RDKit 2026.09.3 descriptors (ETKDGv3 + MMFF94s). Unsynthesized designs require human cornea/iris-ciliary Gate G0b unmasking verification (no rabbit AADAC).</caption>
+              <thead>
+                <tr>
+                  <th>Compound ID</th>
+                  <th>Class</th>
+                  <th>MW</th>
+                  <th>cLogP</th>
+                  <th>TPSA</th>
+                  <th>HBD</th>
+                  <th>Free OH</th>
+                  <th>Basic N</th>
+                  <th>Env. Dist</th>
+                  <th>G0b Pass</th>
+                </tr>
+              </thead>
+              <tbody id="chem-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: HERC2 EDITING -->
+  <div role="tabpanel" id="panel-herc2" aria-labelledby="tab-herc2" hidden>
+    <div class="panel-inner">
+      <div class="card">
+        <h2>HERC2 Intron 86 (rs12913832, GRCh38 chr15:28120472) PAM &amp; Bystander Audit</h2>
+        <div class="seq-box" id="herc2-seq" aria-label="GRCh38 plus strand sequence around rs12913832"></div>
+        <div class="ctrl-row">
+          <div class="ctrl" style="min-width:220px;margin:0;">
+            <label for="herc2-mode">Editing modality</label>
+            <select id="herc2-mode">
+              <option value="abe">Brown &rarr; Blue (A&rarr;G ABE8e vs ABE8e-Y149V)</option>
+              <option value="cbe">Blue &rarr; Brown Reversal (G&rarr;A CBE BE4max vs YE1)</option>
+              <option value="crispri">Reversible dCas9-KRAB CRISPRi (Canonical SpCas9-NGG &plusmn;60 bp)</option>
+            </select>
+          </div>
+          <div class="ctrl" style="min-width:200px;margin:0;">
+            <label for="herc2-pam">PAM class filter</label>
+            <select id="herc2-pam">
+              <option value="all">All PAM classes</option>
+              <option value="SpCas9-NGG">SpCas9-NGG only</option>
+              <option value="SpG-NGN">SpG-NGN</option>
+              <option value="SpRY-NRN">SpRY-NRN</option>
+              <option value="SpRY-NYN">SpRY-NYN</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="herc2-cap">
+          <table>
+            <caption id="herc2-cap">Sequence-window feasibility audit aligned with base-editing-evidence. Zero canonical NGG PAMs exist for base editing; clean ABE windows require SpRY-NYN, whereas 9 canonical NGG guides tile CRISPRi (&plusmn;60 bp).</caption>
+            <thead id="herc2-thead"></thead>
+            <tbody id="herc2-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: STRUCTURAL READINESS -->
+  <div role="tabpanel" id="panel-struct" aria-labelledby="tab-struct" hidden>
+    <div class="panel-inner">
+      <div class="card">
+        <h2>Target Structural Readiness Audit (Experimental RCSB PDB vs AlphaFold-Only)</h2>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="struct-cap">
+          <table>
+            <caption id="struct-cap">Experimental structures segregated strictly from non_experimental_alphafold_hypothesis_only models; zero docking scores fabricated.</caption>
+            <thead>
+              <tr>
+                <th>Target</th>
+                <th>UniProt</th>
+                <th>Audited PDBs</th>
+                <th>Model Tier</th>
+                <th>Key Structural Takeaway</th>
+              </tr>
+            </thead>
+            <tbody id="struct-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="prompt-bar" aria-label="Generated research prompt">
+  <div class="prompt-wrap">
+    <div class="prompt-text" id="prompt-out"></div>
+    <button type="button" class="copy-btn" id="copy-btn">Copy Prompt</button>
+  </div>
+</footer>
+
+<script>
+const DATA = {"generated_date":"2026-12-06","optics":{"wavelengths_nm":[400,410,420,430,440,450,460,470,480,490,500,510,520,530,540,550,560,570,580,590,600,610,620,630,640,650,660,670,680,690,700],"eu_eps":[1.264249,1.178756,1.110535,1.042314,0.984456,0.927461,0.873057,0.829534,0.786269,0.744214,0.702677,0.66114,0.619689,0.579275,0.539637,0.5,0.471157,0.443178,0.415199,0.388428,0.37133,0.354318,0.334888,0.312176,0.289551,0.274525,0.262435,0.250345,0.238256,0.223921,0.209326],"ph_eps":[1.213427,1.130261,1.041082,0.961623,0.869439,0.800501,0.743487,0.68016,0.616834,0.562325,0.509419,0.460922,0.413226,0.372144,0.335872,0.3,0.266333,0.232766,0.199198,0.165631,0.174148,0.162425,0.147495,0.135772,0.128457,0.121142,0.112926,0.104309,0.096022,0.088126,0.08023],"B_backscatter":[0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.111135,0.103785,0.091597,0.081406],"path_fraction":0.5,"ipe_base_reflectance":0.5,"ipe_mass":3.0,"cie_weights":[[1.184223,0.032771,5.614921],[3.980556,0.110698,18.974196],[12.555365,0.373727,60.31957],[24.609105,1.005515,120.106995],[36.522382,2.411895,183.205447],[39.33809,4.446304,207.351047],[34.25973,7.06872,196.65179],[22.439245,10.450054,147.899618],[11.086876,16.115615,94.239614],[3.48304,22.634864,50.616701],[0.535835,35.321342,29.744288],[1.002559,54.224406,17.054276],[6.630063,74.4009,8.199816],[17.822529,92.827918,4.540168],[30.319212,99.60237,2.119422],[45.098728,103.520578,0.910402],[59.45,99.5,0.39],[73.416294,91.710158,0.202302],[87.770544,83.33556,0.15805],[91.018031,67.134999,0.097554],[95.604586,56.793912,0.072005],[89.832058,45.068347,0.030464],[74.934145,33.413205,0.016663],[53.504597,22.071479,0.004164],[37.488872,14.64736,0.001674],[22.687598,8.562868,0.0],[13.227388,4.893091,0.0],[7.19108,2.63289,0.0],[3.661352,1.330831,0.0],[1.582674,0.572412,0.0],[0.813419,0.293741,0.0]],"cie_white":[1003.050174,1056.50853,1148.521149]},"coupled_summary":[{"baseline_id":"dark_brown","scenario_id":"diacetate_synthesis_only","baseline_L_star":13.95,"baseline_b_star":19.58,"baseline_srgb_hex":"#371d03","min_pigment_fraction":0.6988,"peak_delta_E00":4.85,"time_of_peak_delta_E00":65.0,"delta_E00_at_stop":4.61,"peak_L_star":20.4,"peak_b_star":22.06,"peak_srgb_hex":"#452c10","crosses_clear_shift_de00_ge_5":false,"post_wd_time_to_50pct_color_recovery":115.0,"post_wd_time_below_de00_2":145.0,"delta_E00_at_withdrawal_end":0.34,"end_srgb_hex":"#381e04"},{"baseline_id":"dark_brown","scenario_id":"diacetate_plus_disposal","baseline_L_star":13.95,"baseline_b_star":19.58,"baseline_srgb_hex":"#371d03","min_pigment_fraction":0.1284,"peak_delta_E00":18.88,"time_of_peak_delta_E00":65.0,"delta_E00_at_stop":18.4,"peak_L_star":38.48,"peak_b_star":11.7,"peak_srgb_hex":"#6b5748","crosses_clear_shift_de00_ge_5":true,"post_wd_time_to_50pct_color_recovery":75.0,"post_wd_time_below_de00_2":295.0,"delta_E00_at_withdrawal_end":0.97,"end_srgb_hex":"#3a2005"},{"baseline_id":"dark_brown","scenario_id":"diacetate_plus_disposal_persistent25","baseline_L_star":13.95,"baseline_b_star":19.58,"baseline_srgb_hex":"#371d03","min_pigment_fraction":0.3463,"peak_delta_E00":11.97,"time_of_peak_delta_E00":65.0,"delta_E00_at_stop":11.72,"peak_L_star":30.41,"peak_b_star":17.43,"peak_srgb_hex":"#5b432d","crosses_clear_shift_de00_ge_5":true,"post_wd_time_to_50pct_color_recovery":90.0,"post_wd_time_below_de00_2":255.0,"delta_E00_at_withdrawal_end":0.73,"end_srgb_hex":"#391f04"},{"baseline_id":"dark_brown","scenario_id":"dipivalate_slow_unmask_plus_disposal","baseline_L_star":13.95,"baseline_b_star":19.58,"baseline_srgb_hex":"#371d03","min_pigment_fraction":0.3347,"peak_delta_E00":12.28,"time_of_peak_delta_E00":65.0,"delta_E00_at_stop":11.92,"peak_L_star":30.8,"peak_b_star":17.19,"peak_srgb_hex":"#5b442e","crosses_clear_shift_de00_ge_5":true,"post_wd_time_to_50pct_color_recovery":90.0,"post_wd_time_below_de00_2":255.0,"delta_E00_at_withdrawal_end":0.74,"end_srgb_hex":"#391f04"},{"baseline_id":"dark_brown","scenario_id":"cationic_depot_C10_plus_disposal","baseline_L_star":13.95,"baseline_b_star":19.58,"baseline_srgb_hex":"#371d03","min_pigment_fraction":0.1771,"peak_delta_E00":17.09,"time_of_peak_delta_E00":75.0,"delta_E00_at_stop":15.68,"peak_L_star":36.53,"peak_b_star":13.22,"peak_srgb_hex":"#675241","crosses_clear_shift_de00_ge_5":true,"post_wd_time_to_50pct_color_recovery":115.0,"post_wd_time_below_de00_2":340.0,"delta_E00_at_withdrawal_end":1.34,"end_srgb_hex":"#3b2105"},{"baseline_id":"dark_brown","scenario_id":"cationic_depot_C100_plus_disposal","baseline_L_star":13.95,"baseline_b_star":19.58,"baseline_srgb_hex":"#371d03","min_pigment_fraction":0.1932,"peak_delta_E00":16.54,"time_of_peak_delta_E00":285.0,"delta_E00_at_stop":2.98,"peak_L_star":35.9,"peak_b_star":13.7,"peak_srgb_hex":"#66503f","crosses_clear_shift_de00_ge_5":true,"post_wd_time_to_50pct_color_recovery":null,"post_wd_time_below_de00_2":null,"delta_E00_at_withdrawal_end":9.78,"end_srgb_hex":"#553c24"},{"baseline_id":"hazel_light_brown","scenario_id":"diacetate_synthesis_only","baseline_L_star":26.08,"baseline_b_star":20.92,"baseline_srgb_hex":"#52391e","min_pigment_fraction":0.6988,"peak_delta_E00":3.76,"time_of_peak_delta_E00":65.0,"delta_E00_at_stop":3.55,"peak_L_star":30.64,"peak_b_star":18.21,"peak_srgb_hex":"#5c432c","crosses_clear_shift_de00_ge_5":false,"post_wd_time_to_50pct_color_recovery":105.0,"post_wd_time_below_de00_2":95.0,"delta_E00_at_withdrawal_end":0.23,"end_srgb_hex":"#53391f"},{"baseline_id":"hazel_light_brown","scenario_id":"diacetate_plus_disposal","baseline_L_star":26.08,"baseline_b_star":20.92,"baseline_srgb_hex":"#52391e","min_pigment_fraction":0.1284,"peak_delta_E00":14.1,"time_of_peak_delta_E00":65.0,"delta_E00_at_stop":13.81,"peak_L_star":41.3,"peak_b_star":9.61,"peak_srgb_hex":"#715e52","crosses_clear_shift_de00_ge_5":true,"post_wd_time_to_50pct_color_recovery":85.0,"post_wd_time_below_de00_2":250.0,"delta_E00_at_withdrawal_end":0.66,"end_srgb_hex":"#543a20"},{"baseline_id":"hazel_light_brown","scenario_id":"diacetate_plus_disposal_persistent25","baseline_L_star":26.08,"baseline_b_star":20.92,"baseline_srgb_hex":"#52391e","min_pigment_fraction":0.3463,"peak_delta_E00":9.49,"time_of_peak_delta_E00":65.0,"delta_E00_at_stop":9.31,"peak_L_star":36.87,"peak_b_star":13.54,"peak_srgb_hex":"#685341","crosses_clear_shift_de00_ge_5":true,"post_wd_time_to_50pct_color_recovery":95.0,"post_wd_time_below_de00_2":205.0,"delta_E00_at_withdrawal_end":0.49,"end_srgb_hex":"#533a20"},{"baseline_id":"hazel_light_brown","scenario_id":"dipivalate_slow_unmask_plus_disposal","baseline_L_star":26.08,"baseline_b_star":20.92,"baseline_srgb_hex":"#52391e","min_pigment_fraction":0.3347,"peak_delta_E00":9.71,"time_of_peak_delta_E00":65.0,"delta_E00_at_stop":9.45,"peak_L_star":37.09,"peak_b_star":13.35,"peak_srgb_hex":"#695342","crosses_clear_shift_de00_ge_5":true,"post_wd_time_to_50pct_color_recovery":90.0,"post_wd_time_below_de00_2":210.0,"delta_E00_at_withdrawal_end":0.5,"end_srgb_hex":"#533a20"},{"baseline_id":"hazel_light_brown","scenario_id":"cationic_depot_C10_plus_disposal","baseline_L_star":26.08,"baseline_b_star":20.92,"baseline_srgb_hex":"#52391e","min_pigment_fraction":0.1771,"peak_delta_E00":12.98,"time_of_peak_delta_E00":75.0,"delta_E00_at_stop":12.06,"peak_L_star":40.27,"peak_b_star":10.57,"peak_srgb_hex":"#6f5b4e","crosses_clear_shift_de00_ge_5":true,"post_wd_time_to_50pct_color_recovery":125.0,"post_wd_time_below_de00_2":290.0,"delta_E00_at_withdrawal_end":0.92,"end_srgb_hex":"#553b21"},{"baseline_id":"hazel_light_brown","scenario_id":"cationic_depot_C100_plus_disposal","baseline_L_star":26.08,"baseline_b_star":20.92,"baseline_srgb_hex":"#52391e","min_pigment_fraction":0.1932,"peak_delta_E00":12.62,"time_of_peak_delta_E00":285.0,"delta_E00_at_stop":2.16,"peak_L_star":39.93,"peak_b_star":10.87,"peak_srgb_hex":"#6e5a4d","crosses_clear_shift_de00_ge_5":true,"post_wd_time_to_50pct_color_recovery":null,"post_wd_time_below_de00_2":null,"delta_E00_at_withdrawal_end":7.87,"end_srgb_hex":"#654e3b"}],"gse_genes":[{"gene":"PAX3","group":"anterior_tf_promoter","Uveal_Melanocyte":93.74,"Iris_PPE":4.24,"Iris_APE":4.34,"Iris_Fibro":4.45,"Vasc_Endo":7.02,"Schwann":14.05,"Lymphocyte":8.57,"strict_anterior":true},{"gene":"TYR","group":"anchor_pigment","Uveal_Melanocyte":93.27,"Iris_PPE":76.4,"Iris_APE":49.68,"Iris_Fibro":11.2,"Vasc_Endo":22.81,"Schwann":16.8,"Lymphocyte":10.0,"strict_anterior":false},{"gene":"MITF","group":"anchor_pigment","Uveal_Melanocyte":87.17,"Iris_PPE":75.29,"Iris_APE":76.3,"Iris_Fibro":18.43,"Vasc_Endo":28.07,"Schwann":14.7,"Lymphocyte":26.43,"strict_anterior":false},{"gene":"EDNRB","group":"non_mc1r_signaling","Uveal_Melanocyte":85.29,"Iris_PPE":7.44,"Iris_APE":8.04,"Iris_Fibro":17.9,"Vasc_Endo":45.61,"Schwann":10.99,"Lymphocyte":10.0,"strict_anterior":false},{"gene":"PMEL","group":"pigment_enzyme","Uveal_Melanocyte":84.33,"Iris_PPE":37.8,"Iris_APE":36.4,"Iris_Fibro":17.92,"Vasc_Endo":35.09,"Schwann":20.68,"Lymphocyte":17.86,"strict_anterior":false},{"gene":"OBI1-AS1","group":"strict_anterior_top30","Uveal_Melanocyte":82.6,"Iris_PPE":5.25,"Iris_APE":4.54,"Iris_Fibro":6.73,"Vasc_Endo":10.53,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"MLANA","group":"anchor_pigment","Uveal_Melanocyte":74.11,"Iris_PPE":57.32,"Iris_APE":16.29,"Iris_Fibro":10.86,"Vasc_Endo":14.81,"Schwann":12.9,"Lymphocyte":16.36,"strict_anterior":false},{"gene":"LZTS1","group":"strict_anterior_top30","Uveal_Melanocyte":74.0,"Iris_PPE":3.55,"Iris_APE":2.88,"Iris_Fibro":3.27,"Vasc_Endo":5.26,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"SOX10","group":"anterior_tf_promoter","Uveal_Melanocyte":68.97,"Iris_PPE":5.42,"Iris_APE":3.46,"Iris_Fibro":4.04,"Vasc_Endo":5.26,"Schwann":57.03,"Lymphocyte":7.14,"strict_anterior":false},{"gene":"MIR3142HG","group":"strict_anterior_top30","Uveal_Melanocyte":67.74,"Iris_PPE":2.02,"Iris_APE":1.81,"Iris_Fibro":2.16,"Vasc_Endo":3.51,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"TYRP1","group":"pigment_enzyme","Uveal_Melanocyte":65.21,"Iris_PPE":72.23,"Iris_APE":83.54,"Iris_Fibro":17.61,"Vasc_Endo":29.82,"Schwann":17.29,"Lymphocyte":20.71,"strict_anterior":false},{"gene":"DCT","group":"pigment_enzyme","Uveal_Melanocyte":63.31,"Iris_PPE":99.51,"Iris_APE":99.64,"Iris_Fibro":51.21,"Vasc_Endo":66.67,"Schwann":56.06,"Lymphocyte":47.86,"strict_anterior":false},{"gene":"ABCC11","group":"anterior_surface_receptor","Uveal_Melanocyte":62.21,"Iris_PPE":6.77,"Iris_APE":6.31,"Iris_Fibro":3.75,"Vasc_Endo":7.02,"Schwann":4.36,"Lymphocyte":5.71,"strict_anterior":true},{"gene":"ENSG00000228863","group":"strict_anterior_top30","Uveal_Melanocyte":62.13,"Iris_PPE":2.98,"Iris_APE":2.19,"Iris_Fibro":2.23,"Vasc_Endo":5.26,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"ENSG00000251584","group":"strict_anterior_top30","Uveal_Melanocyte":57.59,"Iris_PPE":1.72,"Iris_APE":1.77,"Iris_Fibro":2.08,"Vasc_Endo":1.75,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"OCA2","group":"anchor_pigment","Uveal_Melanocyte":54.66,"Iris_PPE":87.36,"Iris_APE":56.24,"Iris_Fibro":12.86,"Vasc_Endo":7.02,"Schwann":4.36,"Lymphocyte":5.71,"strict_anterior":false},{"gene":"ENSG00000253693","group":"strict_anterior_top30","Uveal_Melanocyte":52.43,"Iris_PPE":5.45,"Iris_APE":4.19,"Iris_Fibro":11.56,"Vasc_Endo":5.26,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"CD48","group":"anterior_surface_receptor","Uveal_Melanocyte":52.22,"Iris_PPE":1.39,"Iris_APE":1.14,"Iris_Fibro":1.39,"Vasc_Endo":7.02,"Schwann":2.1,"Lymphocyte":12.86,"strict_anterior":true},{"gene":"CDH1","group":"anterior_surface_receptor","Uveal_Melanocyte":49.0,"Iris_PPE":3.97,"Iris_APE":3.77,"Iris_Fibro":2.92,"Vasc_Endo":1.75,"Schwann":4.2,"Lymphocyte":4.29,"strict_anterior":true},{"gene":"HERC2","group":"enhancer_locus","Uveal_Melanocyte":48.64,"Iris_PPE":67.98,"Iris_APE":57.17,"Iris_Fibro":58.81,"Vasc_Endo":47.37,"Schwann":34.57,"Lymphocyte":24.29,"strict_anterior":false},{"gene":"ENOX1","group":"strict_anterior_top30","Uveal_Melanocyte":46.15,"Iris_PPE":5.83,"Iris_APE":5.67,"Iris_Fibro":6.83,"Vasc_Endo":7.02,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"TBC1D7","group":"strict_anterior_top30","Uveal_Melanocyte":45.83,"Iris_PPE":6.31,"Iris_APE":5.66,"Iris_Fibro":4.24,"Vasc_Endo":8.77,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"LZTS1-AS1","group":"strict_anterior_top30","Uveal_Melanocyte":43.35,"Iris_PPE":1.27,"Iris_APE":1.04,"Iris_Fibro":1.28,"Vasc_Endo":3.51,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"LHFPL3","group":"strict_anterior_top30","Uveal_Melanocyte":42.52,"Iris_PPE":8.72,"Iris_APE":7.4,"Iris_Fibro":5.92,"Vasc_Endo":7.02,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"LHFPL3-AS1","group":"strict_anterior_top30","Uveal_Melanocyte":42.11,"Iris_PPE":2.34,"Iris_APE":1.9,"Iris_Fibro":1.82,"Vasc_Endo":5.26,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"CDK2","group":"strict_anterior_top30","Uveal_Melanocyte":41.59,"Iris_PPE":4.72,"Iris_APE":4.16,"Iris_Fibro":4.76,"Vasc_Endo":10.53,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"GPRC5B","group":"anterior_surface_receptor","Uveal_Melanocyte":38.86,"Iris_PPE":9.81,"Iris_APE":6.57,"Iris_Fibro":5.16,"Vasc_Endo":8.77,"Schwann":3.23,"Lymphocyte":5.71,"strict_anterior":true},{"gene":"NT5DC3","group":"strict_anterior_top30","Uveal_Melanocyte":38.62,"Iris_PPE":3.91,"Iris_APE":2.37,"Iris_Fibro":2.88,"Vasc_Endo":5.26,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"QPCT","group":"strict_anterior_top30","Uveal_Melanocyte":37.84,"Iris_PPE":2.37,"Iris_APE":2.76,"Iris_Fibro":4.35,"Vasc_Endo":10.53,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"HHATL","group":"strict_anterior_top30","Uveal_Melanocyte":36.75,"Iris_PPE":3.93,"Iris_APE":6.27,"Iris_Fibro":2.91,"Vasc_Endo":7.02,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"TMEM26","group":"strict_anterior_top30","Uveal_Melanocyte":36.03,"Iris_PPE":0.96,"Iris_APE":3.37,"Iris_Fibro":1.11,"Vasc_Endo":1.75,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"OPTN","group":"melanophagy_disposal","Uveal_Melanocyte":35.92,"Iris_PPE":25.03,"Iris_APE":23.02,"Iris_Fibro":21.3,"Vasc_Endo":19.3,"Schwann":18.74,"Lymphocyte":24.29,"strict_anterior":false},{"gene":"LINC00499","group":"strict_anterior_top30","Uveal_Melanocyte":34.38,"Iris_PPE":5.08,"Iris_APE":5.71,"Iris_Fibro":6.14,"Vasc_Endo":8.77,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"DNAI3","group":"strict_anterior_top30","Uveal_Melanocyte":34.21,"Iris_PPE":3.38,"Iris_APE":2.38,"Iris_Fibro":12.83,"Vasc_Endo":1.75,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"ITPR2","group":"melanophagy_disposal","Uveal_Melanocyte":32.76,"Iris_PPE":47.13,"Iris_APE":43.29,"Iris_Fibro":47.53,"Vasc_Endo":61.4,"Schwann":15.99,"Lymphocyte":52.14,"strict_anterior":false},{"gene":"MCOLN3","group":"strict_anterior_top30","Uveal_Melanocyte":31.86,"Iris_PPE":1.09,"Iris_APE":1.28,"Iris_Fibro":11.18,"Vasc_Endo":1.75,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"IRF4","group":"anterior_tf_promoter","Uveal_Melanocyte":31.52,"Iris_PPE":1.17,"Iris_APE":1.04,"Iris_Fibro":0.84,"Vasc_Endo":1.75,"Schwann":0.48,"Lymphocyte":5.71,"strict_anterior":true},{"gene":"ADAMTS19","group":"strict_anterior_top30","Uveal_Melanocyte":30.99,"Iris_PPE":2.46,"Iris_APE":1.98,"Iris_Fibro":1.67,"Vasc_Endo":3.51,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"ENSG00000269915","group":"strict_anterior_top30","Uveal_Melanocyte":30.48,"Iris_PPE":5.13,"Iris_APE":1.21,"Iris_Fibro":4.06,"Vasc_Endo":1.75,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"COL24A1","group":"strict_anterior_top30","Uveal_Melanocyte":28.25,"Iris_PPE":4.89,"Iris_APE":5.16,"Iris_Fibro":4.01,"Vasc_Endo":0.0,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"TBK1","group":"melanophagy_disposal","Uveal_Melanocyte":28.02,"Iris_PPE":23.27,"Iris_APE":26.6,"Iris_Fibro":39.99,"Vasc_Endo":42.1,"Schwann":15.51,"Lymphocyte":22.14,"strict_anterior":false},{"gene":"CYP2U1-AS1","group":"strict_anterior_top30","Uveal_Melanocyte":27.31,"Iris_PPE":5.27,"Iris_APE":7.99,"Iris_Fibro":2.22,"Vasc_Endo":1.75,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"FAM53B-AS1","group":"strict_anterior_top30","Uveal_Melanocyte":26.89,"Iris_PPE":3.18,"Iris_APE":2.07,"Iris_Fibro":1.63,"Vasc_Endo":1.75,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":true},{"gene":"SLC24A5","group":"melanosomal_pH_channel","Uveal_Melanocyte":25.74,"Iris_PPE":51.04,"Iris_APE":37.39,"Iris_Fibro":3.74,"Vasc_Endo":7.02,"Schwann":4.52,"Lymphocyte":4.29,"strict_anterior":false},{"gene":"MGRN1","group":"melanocortin_axis","Uveal_Melanocyte":24.11,"Iris_PPE":40.44,"Iris_APE":28.63,"Iris_Fibro":24.2,"Vasc_Endo":14.81,"Schwann":3.23,"Lymphocyte":25.45,"strict_anterior":false},{"gene":"PON2","group":"esterase_hydrolase","Uveal_Melanocyte":21.23,"Iris_PPE":25.97,"Iris_APE":18.82,"Iris_Fibro":19.87,"Vasc_Endo":56.14,"Schwann":27.14,"Lymphocyte":5.71,"strict_anterior":false},{"gene":"SLC45A2","group":"melanosomal_pH_channel","Uveal_Melanocyte":19.32,"Iris_PPE":31.03,"Iris_APE":32.21,"Iris_Fibro":1.95,"Vasc_Endo":1.75,"Schwann":3.39,"Lymphocyte":1.43,"strict_anterior":false},{"gene":"ECE1","group":"endothelin_axis","Uveal_Melanocyte":14.31,"Iris_PPE":7.06,"Iris_APE":5.67,"Iris_Fibro":92.14,"Vasc_Endo":47.37,"Schwann":62.84,"Lymphocyte":17.14,"strict_anterior":false},{"gene":"MFSD12","group":"melanosomal_pH_channel","Uveal_Melanocyte":13.58,"Iris_PPE":14.71,"Iris_APE":9.58,"Iris_Fibro":5.05,"Vasc_Endo":5.26,"Schwann":5.98,"Lymphocyte":3.57,"strict_anterior":false},{"gene":"ESD","group":"esterase_hydrolase","Uveal_Melanocyte":12.54,"Iris_PPE":29.91,"Iris_APE":21.26,"Iris_Fibro":19.15,"Vasc_Endo":15.79,"Schwann":13.57,"Lymphocyte":7.86,"strict_anterior":false},{"gene":"TPCN2","group":"melanosomal_pH_channel","Uveal_Melanocyte":8.73,"Iris_PPE":0.93,"Iris_APE":1.4,"Iris_Fibro":1.91,"Vasc_Endo":0.0,"Schwann":3.23,"Lymphocyte":2.86,"strict_anterior":false},{"gene":"TFEB","group":"melanophagy_disposal","Uveal_Melanocyte":6.19,"Iris_PPE":11.46,"Iris_APE":8.78,"Iris_Fibro":8.17,"Vasc_Endo":19.3,"Schwann":5.01,"Lymphocyte":15.0,"strict_anterior":false},{"gene":"RCHY1","group":"melanophagy_disposal","Uveal_Melanocyte":5.93,"Iris_PPE":19.58,"Iris_APE":11.89,"Iris_Fibro":7.13,"Vasc_Endo":7.02,"Schwann":4.85,"Lymphocyte":7.14,"strict_anterior":false},{"gene":"MCOLN1","group":"melanophagy_disposal","Uveal_Melanocyte":4.97,"Iris_PPE":4.69,"Iris_APE":3.53,"Iris_Fibro":3.65,"Vasc_Endo":7.02,"Schwann":3.23,"Lymphocyte":0.71,"strict_anterior":false},{"gene":"CES3","group":"esterase_hydrolase","Uveal_Melanocyte":1.8,"Iris_PPE":1.17,"Iris_APE":1.27,"Iris_Fibro":0.43,"Vasc_Endo":0.0,"Schwann":0.16,"Lymphocyte":0.71,"strict_anterior":false},{"gene":"MRAP2","group":"melanocortin_axis","Uveal_Melanocyte":1.18,"Iris_PPE":0.37,"Iris_APE":1.78,"Iris_Fibro":0.47,"Vasc_Endo":0.0,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":false},{"gene":"EDN3","group":"endothelin_axis","Uveal_Melanocyte":1.02,"Iris_PPE":1.3,"Iris_APE":1.53,"Iris_Fibro":26.69,"Vasc_Endo":1.75,"Schwann":1.29,"Lymphocyte":2.86,"strict_anterior":false},{"gene":"ASIP","group":"melanocortin_axis","Uveal_Melanocyte":1.01,"Iris_PPE":5.0,"Iris_APE":2.91,"Iris_Fibro":1.57,"Vasc_Endo":0.0,"Schwann":3.23,"Lymphocyte":0.0,"strict_anterior":false},{"gene":"PTGFR","group":"non_mc1r_signaling","Uveal_Melanocyte":0.99,"Iris_PPE":0.37,"Iris_APE":0.35,"Iris_Fibro":8.87,"Vasc_Endo":0.0,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":false},{"gene":"EDNRA","group":"endothelin_axis","Uveal_Melanocyte":0.79,"Iris_PPE":1.32,"Iris_APE":1.56,"Iris_Fibro":4.21,"Vasc_Endo":0.0,"Schwann":0.16,"Lymphocyte":0.71,"strict_anterior":false},{"gene":"CES1","group":"esterase_hydrolase","Uveal_Melanocyte":0.59,"Iris_PPE":2.13,"Iris_APE":5.9,"Iris_Fibro":3.46,"Vasc_Endo":0.0,"Schwann":0.81,"Lymphocyte":1.43,"strict_anterior":false},{"gene":"CES2","group":"esterase_hydrolase","Uveal_Melanocyte":0.56,"Iris_PPE":2.41,"Iris_APE":3.46,"Iris_Fibro":0.71,"Vasc_Endo":0.0,"Schwann":0.32,"Lymphocyte":2.14,"strict_anterior":false},{"gene":"KIT","group":"non_mc1r_signaling","Uveal_Melanocyte":0.56,"Iris_PPE":2.84,"Iris_APE":0.35,"Iris_Fibro":0.79,"Vasc_Endo":3.7,"Schwann":0.0,"Lymphocyte":20.0,"strict_anterior":false},{"gene":"KITLG","group":"non_mc1r_signaling","Uveal_Melanocyte":0.53,"Iris_PPE":0.63,"Iris_APE":0.4,"Iris_Fibro":7.8,"Vasc_Endo":29.63,"Schwann":16.13,"Lymphocyte":0.0,"strict_anterior":false},{"gene":"ADRB2","group":"non_mc1r_signaling","Uveal_Melanocyte":0.41,"Iris_PPE":4.74,"Iris_APE":0.32,"Iris_Fibro":0.31,"Vasc_Endo":3.7,"Schwann":0.0,"Lymphocyte":7.27,"strict_anterior":false},{"gene":"FAAH","group":"esterase_hydrolase","Uveal_Melanocyte":0.34,"Iris_PPE":2.54,"Iris_APE":2.87,"Iris_Fibro":1.35,"Vasc_Endo":0.0,"Schwann":2.42,"Lymphocyte":1.43,"strict_anterior":false},{"gene":"ACHE","group":"esterase_hydrolase","Uveal_Melanocyte":0.3,"Iris_PPE":5.64,"Iris_APE":3.63,"Iris_Fibro":4.56,"Vasc_Endo":0.0,"Schwann":0.65,"Lymphocyte":0.71,"strict_anterior":false},{"gene":"PTGER2","group":"non_mc1r_signaling","Uveal_Melanocyte":0.22,"Iris_PPE":0.86,"Iris_APE":2.45,"Iris_Fibro":32.28,"Vasc_Endo":0.0,"Schwann":0.0,"Lymphocyte":12.73,"strict_anterior":false},{"gene":"BCHE","group":"esterase_hydrolase","Uveal_Melanocyte":0.19,"Iris_PPE":3.02,"Iris_APE":0.95,"Iris_Fibro":0.27,"Vasc_Endo":3.51,"Schwann":17.45,"Lymphocyte":0.0,"strict_anterior":false},{"gene":"EDN2","group":"endothelin_axis","Uveal_Melanocyte":0.13,"Iris_PPE":1.8,"Iris_APE":2.77,"Iris_Fibro":0.08,"Vasc_Endo":0.0,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":false},{"gene":"PON1","group":"esterase_hydrolase","Uveal_Melanocyte":0.11,"Iris_PPE":2.41,"Iris_APE":0.7,"Iris_Fibro":0.55,"Vasc_Endo":0.0,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":false},{"gene":"POMC","group":"melanocortin_axis","Uveal_Melanocyte":0.1,"Iris_PPE":0.49,"Iris_APE":0.17,"Iris_Fibro":0.19,"Vasc_Endo":0.0,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":false},{"gene":"AADAC","group":"esterase_hydrolase","Uveal_Melanocyte":0.08,"Iris_PPE":0.13,"Iris_APE":0.13,"Iris_Fibro":0.15,"Vasc_Endo":0.0,"Schwann":0.0,"Lymphocyte":1.43,"strict_anterior":false},{"gene":"EDN1","group":"non_mc1r_signaling","Uveal_Melanocyte":0.07,"Iris_PPE":0.4,"Iris_APE":0.37,"Iris_Fibro":0.15,"Vasc_Endo":17.54,"Schwann":0.81,"Lymphocyte":0.0,"strict_anterior":false},{"gene":"ECE2","group":"endothelin_axis","Uveal_Melanocyte":0.0,"Iris_PPE":0.01,"Iris_APE":0.0,"Iris_Fibro":0.02,"Vasc_Endo":0.0,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":false},{"gene":"MC1R","group":"melanocortin_axis","Uveal_Melanocyte":0.0,"Iris_PPE":0.14,"Iris_APE":0.0,"Iris_Fibro":0.03,"Vasc_Endo":0.0,"Schwann":0.0,"Lymphocyte":0.0,"strict_anterior":false}],"compounds":[{"id":"dipivefrin_ref","parent":"ophthalmic_benchmark","sub":"bis_pivalate","cls":"approved_ophthalmic_prodrug","mw":351.44,"clogp":2.84,"tpsa":84.9,"hbd":2,"qed":0.627,"free_oh":0,"basic_n":1,"pains":0,"span":11.29,"env_dist":0.832,"g0b_pass":false},{"id":"latanoprost_ref","parent":"ophthalmic_benchmark","sub":"isopropyl_ester","cls":"approved_ophthalmic_prodrug","mw":432.6,"clogp":4.19,"tpsa":87.0,"hbd":3,"qed":0.247,"free_oh":0,"basic_n":0,"pains":0,"span":17.38,"env_dist":0.855,"g0b_pass":false},{"id":"thiamidol_parent","parent":"thiamidol","sub":"parent","cls":"unmasked_parent","mw":278.33,"clogp":2.82,"tpsa":82.5,"hbd":3,"qed":0.806,"free_oh":2,"basic_n":0,"pains":0,"span":12.47,"env_dist":1.583,"g0b_pass":false},{"id":"kt939_parent","parent":"kt939","sub":"parent","cls":"unmasked_parent","mw":306.34,"clogp":2.2,"tpsa":91.7,"hbd":3,"qed":0.808,"free_oh":2,"basic_n":0,"pains":0,"span":12.5,"env_dist":1.702,"g0b_pass":false},{"id":"4_butylresorcinol_parent","parent":"4_butylresorcinol","sub":"parent","cls":"unmasked_parent","mw":166.22,"clogp":2.44,"tpsa":40.5,"hbd":2,"qed":0.724,"free_oh":2,"basic_n":0,"pains":0,"span":8.78,"env_dist":3.522,"g0b_pass":false},{"id":"thiamidol_bis_acetate","parent":"thiamidol","sub":"bis_2_4","cls":"short_acyl_ester","mw":362.41,"clogp":3.26,"tpsa":94.6,"hbd":1,"qed":0.648,"free_oh":0,"basic_n":0,"pains":0,"span":14.46,"env_dist":0.561,"g0b_pass":true},{"id":"thiamidol_bis_propionate","parent":"thiamidol","sub":"bis_2_4","cls":"short_acyl_ester","mw":390.46,"clogp":4.04,"tpsa":94.6,"hbd":1,"qed":0.566,"free_oh":0,"basic_n":0,"pains":0,"span":14.11,"env_dist":0.636,"g0b_pass":true},{"id":"thiamidol_bis_isobutyrate","parent":"thiamidol","sub":"bis_2_4","cls":"branched_acyl_ester","mw":418.52,"clogp":4.53,"tpsa":94.6,"hbd":1,"qed":0.524,"free_oh":0,"basic_n":0,"pains":0,"span":15.92,"env_dist":1.133,"g0b_pass":false},{"id":"thiamidol_bis_pivalate","parent":"thiamidol","sub":"bis_2_4","cls":"bulky_pivalate_ester","mw":446.57,"clogp":5.31,"tpsa":94.6,"hbd":1,"qed":0.494,"free_oh":0,"basic_n":0,"pains":0,"span":14.74,"env_dist":1.962,"g0b_pass":false},{"id":"thiamidol_bis_ethyl_carbonate","parent":"thiamidol","sub":"bis_2_4","cls":"soft_carbonate","mw":422.46,"clogp":4.48,"tpsa":113.0,"hbd":1,"qed":0.513,"free_oh":0,"basic_n":0,"pains":0,"span":15.62,"env_dist":1.506,"g0b_pass":false},{"id":"thiamidol_bis_isopropyl_carbonate","parent":"thiamidol","sub":"bis_2_4","cls":"soft_carbonate","mw":450.51,"clogp":5.25,"tpsa":113.0,"hbd":1,"qed":0.449,"free_oh":0,"basic_n":0,"pains":0,"span":16.52,"env_dist":2.185,"g0b_pass":false},{"id":"thiamidol_bis_dimethyl_carbamate","parent":"thiamidol","sub":"bis_2_4","cls":"carbamate_neg_control","mw":420.49,"clogp":3.53,"tpsa":101.1,"hbd":1,"qed":0.794,"free_oh":0,"basic_n":0,"pains":0,"span":14.65,"env_dist":0.701,"g0b_pass":false},{"id":"thiamidol_mono4_acetate","parent":"thiamidol","sub":"mono4","cls":"short_acyl_ester","mw":320.37,"clogp":3.04,"tpsa":88.5,"hbd":2,"qed":0.668,"free_oh":1,"basic_n":0,"pains":0,"span":14.62,"env_dist":1.014,"g0b_pass":true},{"id":"thiamidol_mono2_acetate","parent":"thiamidol","sub":"mono2","cls":"short_acyl_ester","mw":320.37,"clogp":3.04,"tpsa":88.5,"hbd":2,"qed":0.668,"free_oh":1,"basic_n":0,"pains":0,"span":11.19,"env_dist":1.014,"g0b_pass":true},{"id":"thiamidol_mono4_propionate","parent":"thiamidol","sub":"mono4","cls":"short_acyl_ester","mw":334.4,"clogp":3.43,"tpsa":88.5,"hbd":2,"qed":0.646,"free_oh":1,"basic_n":0,"pains":0,"span":15.64,"env_dist":0.731,"g0b_pass":true},{"id":"thiamidol_mono4_ethyl_carbonate","parent":"thiamidol","sub":"mono4","cls":"soft_carbonate","mw":350.4,"clogp":3.65,"tpsa":97.8,"hbd":2,"qed":0.631,"free_oh":1,"basic_n":0,"pains":0,"span":16.36,"env_dist":0.716,"g0b_pass":true},{"id":"thiamidol_mono4_L_valinate","parent":"thiamidol","sub":"mono4","cls":"amino_acid_ester","mw":377.47,"clogp":3.0,"tpsa":114.5,"hbd":3,"qed":0.527,"free_oh":1,"basic_n":1,"pains":0,"span":16.82,"env_dist":1.26,"g0b_pass":false},{"id":"kt939_bis_acetate","parent":"kt939","sub":"bis_2_4","cls":"short_acyl_ester","mw":390.42,"clogp":2.64,"tpsa":103.8,"hbd":1,"qed":0.618,"free_oh":0,"basic_n":0,"pains":0,"span":14.74,"env_dist":1.12,"g0b_pass":true},{"id":"kt939_bis_propionate","parent":"kt939","sub":"bis_2_4","cls":"short_acyl_ester","mw":418.47,"clogp":3.42,"tpsa":103.8,"hbd":1,"qed":0.543,"free_oh":0,"basic_n":0,"pains":0,"span":15.24,"env_dist":0.79,"g0b_pass":true},{"id":"kt939_bis_isobutyrate","parent":"kt939","sub":"bis_2_4","cls":"branched_acyl_ester","mw":446.53,"clogp":3.91,"tpsa":103.8,"hbd":1,"qed":0.508,"free_oh":0,"basic_n":0,"pains":0,"span":16.06,"env_dist":1.067,"g0b_pass":true},{"id":"kt939_bis_pivalate","parent":"kt939","sub":"bis_2_4","cls":"bulky_pivalate_ester","mw":474.58,"clogp":4.69,"tpsa":103.8,"hbd":1,"qed":0.495,"free_oh":0,"basic_n":0,"pains":0,"span":15.11,"env_dist":1.728,"g0b_pass":false},{"id":"kt939_bis_ethyl_carbonate","parent":"kt939","sub":"bis_2_4","cls":"soft_carbonate","mw":450.47,"clogp":3.86,"tpsa":122.3,"hbd":1,"qed":0.495,"free_oh":0,"basic_n":0,"pains":0,"span":15.2,"env_dist":1.663,"g0b_pass":false},{"id":"kt939_bis_isopropyl_carbonate","parent":"kt939","sub":"bis_2_4","cls":"soft_carbonate","mw":478.52,"clogp":4.63,"tpsa":122.3,"hbd":1,"qed":0.448,"free_oh":0,"basic_n":0,"pains":0,"span":16.98,"env_dist":2.135,"g0b_pass":false},{"id":"kt939_bis_dimethyl_carbamate","parent":"kt939","sub":"bis_2_4","cls":"carbamate_neg_control","mw":448.5,"clogp":2.91,"tpsa":110.3,"hbd":1,"qed":0.749,"free_oh":0,"basic_n":0,"pains":0,"span":15.9,"env_dist":1.34,"g0b_pass":false},{"id":"kt939_mono4_acetate","parent":"kt939","sub":"mono4","cls":"short_acyl_ester","mw":348.38,"clogp":2.42,"tpsa":97.8,"hbd":2,"qed":0.65,"free_oh":1,"basic_n":0,"pains":0,"span":14.69,"env_dist":1.301,"g0b_pass":true},{"id":"kt939_mono2_acetate","parent":"kt939","sub":"mono2","cls":"short_acyl_ester","mw":348.38,"clogp":2.42,"tpsa":97.8,"hbd":2,"qed":0.65,"free_oh":1,"basic_n":0,"pains":0,"span":12.46,"env_dist":1.301,"g0b_pass":true},{"id":"kt939_mono4_propionate","parent":"kt939","sub":"mono4","cls":"short_acyl_ester","mw":362.41,"clogp":2.81,"tpsa":97.8,"hbd":2,"qed":0.627,"free_oh":1,"basic_n":0,"pains":0,"span":15.77,"env_dist":0.916,"g0b_pass":true},{"id":"kt939_mono4_ethyl_carbonate","parent":"kt939","sub":"mono4","cls":"soft_carbonate","mw":378.41,"clogp":3.03,"tpsa":107.0,"hbd":2,"qed":0.608,"free_oh":1,"basic_n":0,"pains":0,"span":16.91,"env_dist":0.979,"g0b_pass":true},{"id":"kt939_mono4_L_valinate","parent":"kt939","sub":"mono4","cls":"amino_acid_ester","mw":405.48,"clogp":2.38,"tpsa":123.8,"hbd":3,"qed":0.498,"free_oh":1,"basic_n":1,"pains":0,"span":17.38,"env_dist":1.889,"g0b_pass":false},{"id":"TPC2-A1-P","parent":"channel_modulator","sub":"TPC2_agonist_pigment_down","cls":"TPC2_agonist_pigment_down","mw":460.29,"clogp":6.4,"tpsa":51.5,"hbd":1,"qed":0.562,"free_oh":0,"basic_n":0,"pains":0,"span":3.89,"env_dist":9.9,"g0b_pass":false},{"id":"tetrandrine","parent":"channel_modulator","sub":"TPC2_blocker_pigment_up","cls":"TPC2_blocker_pigment_up","mw":622.76,"clogp":7.16,"tpsa":61.9,"hbd":0,"qed":0.238,"free_oh":0,"basic_n":2,"pains":0,"span":4.35,"env_dist":9.9,"g0b_pass":false},{"id":"naringenin","parent":"channel_modulator","sub":"TPC2_blocker_pigment_up","cls":"TPC2_blocker_pigment_up","mw":272.26,"clogp":2.51,"tpsa":87.0,"hbd":3,"qed":0.742,"free_oh":0,"basic_n":0,"pains":0,"span":3.65,"env_dist":9.9,"g0b_pass":false},{"id":"verapamil","parent":"channel_modulator","sub":"TPC2_blocker_comparator","cls":"TPC2_blocker_comparator","mw":454.61,"clogp":5.09,"tpsa":64.0,"hbd":0,"qed":0.42,"free_oh":0,"basic_n":1,"pains":0,"span":5.51,"env_dist":9.9,"g0b_pass":false},{"id":"ML-SA1","parent":"channel_modulator","sub":"TRPML1_agonist_melanophagy","cls":"TRPML1_agonist_melanophagy","mw":362.43,"clogp":3.6,"tpsa":57.7,"hbd":0,"qed":0.767,"free_oh":0,"basic_n":0,"pains":0,"span":3.82,"env_dist":9.9,"g0b_pass":false},{"id":"ML-SI3","parent":"channel_modulator","sub":"TRPML1_antagonist_control","cls":"TRPML1_antagonist_control","mw":429.59,"clogp":3.11,"tpsa":61.9,"hbd":1,"qed":0.765,"free_oh":0,"basic_n":1,"pains":0,"span":4.48,"env_dist":9.9,"g0b_pass":false}],"herc2":{"rsid":"rs12913832","position":28120472,"local_seq_pm20":"CAGTTTCATTTGAGCATTAAATGTCAAGTTCTGCACGCTAT","abe":[{"guide_id":"ABE_plus_pos8_CAC","direction":"A_to_G_brown_to_blue","strand":"+","spacer_5to3":"GCATTAAATGTCAAGTTCTG","pam_5to3":"CAC","pam_class":"SpRY-NRN","target_pos_1based":"8","genomic_spacer_start":"28120465","genomic_spacer_end":"28120484","in_abe8e_window_4_8":"True","bystander_A_positions_abe8e":"6,7","bystander_A_count_abe8e":"2","clean_intended_only_abe8e":"False","in_y149v_window_5_7":"False","bystander_A_positions_y149v":"out_of_window","bystander_A_count_y149v":"","clean_intended_only_y149v":"False","gc_fraction":"0.35","has_poly_t_terminator":"False"},{"guide_id":"ABE_plus_pos7_ACG","direction":"A_to_G_brown_to_blue","strand":"+","spacer_5to3":"CATTAAATGTCAAGTTCTGC","pam_5to3":"ACG","pam_class":"SpRY-NYN","target_pos_1based":"7","genomic_spacer_start":"28120466","genomic_spacer_end":"28120485","in_abe8e_window_4_8":"True","bystander_A_positions_abe8e":"5,6","bystander_A_count_abe8e":"2","clean_intended_only_abe8e":"False","in_y149v_window_5_7":"True","bystander_A_positions_y149v":"5,6","bystander_A_count_y149v":"2","clean_intended_only_y149v":"False","gc_fraction":"0.35","has_poly_t_terminator":"False"},{"guide_id":"ABE_plus_pos6_CGC","direction":"A_to_G_brown_to_blue","strand":"+","spacer_5to3":"ATTAAATGTCAAGTTCTGCA","pam_5to3":"CGC","pam_class":"SpG-NGN","target_pos_1based":"6","genomic_spacer_start":"28120467","genomic_spacer_end":"28120486","in_abe8e_window_4_8":"True","bystander_A_positions_abe8e":"4,5","bystander_A_count_abe8e":"2","clean_intended_only_abe8e":"False","in_y149v_window_5_7":"True","bystander_A_positions_y149v":"5","bystander_A_count_y149v":"1","clean_intended_only_y149v":"False","gc_fraction":"0.3","has_poly_t_terminator":"False"},{"guide_id":"ABE_plus_pos5_GCT","direction":"A_to_G_brown_to_blue","strand":"+","spacer_5to3":"TTAAATGTCAAGTTCTGCAC","pam_5to3":"GCT","pam_class":"SpRY-NYN","target_pos_1based":"5","genomic_spacer_start":"28120468","genomic_spacer_end":"28120487","in_abe8e_window_4_8":"True","bystander_A_positions_abe8e":"4","bystander_A_count_abe8e":"1","clean_intended_only_abe8e":"False","in_y149v_window_5_7":"True","bystander_A_positions_y149v":"none","bystander_A_count_y149v":"0","clean_intended_only_y149v":"True","gc_fraction":"0.35","has_poly_t_terminator":"False"},{"guide_id":"ABE_plus_pos4_CTA","direction":"A_to_G_brown_to_blue","strand":"+","spacer_5to3":"TAAATGTCAAGTTCTGCACG","pam_5to3":"CTA","pam_class":"SpRY-NYN","target_pos_1based":"4","genomic_spacer_start":"28120469","genomic_spacer_end":"28120488","in_abe8e_window_4_8":"True","bystander_A_positions_abe8e":"none","bystander_A_count_abe8e":"0","clean_intended_only_abe8e":"True","in_y149v_window_5_7":"False","bystander_A_positions_y149v":"out_of_window","bystander_A_count_y149v":"","clean_intended_only_y149v":"False","gc_fraction":"0.4","has_poly_t_terminator":"False"}],"cbe":[{"guide_id":"CBE_minus_pos4_ACT","direction":"G_to_A_blue_to_brown_reversal","strand":"-","spacer_5to3":"ACACTTAATGCTCAAATGAA","pam_5to3":"ACT","pam_class":"SpRY-NYN","target_pos_1based":"4","genomic_spacer_start":"28120456","genomic_spacer_end":"28120475","in_be4max_window_4_8":"True","bystander_C_positions_be4max":"none","bystander_C_count_be4max":"0","clean_intended_only_be4max":"True","in_ye1_window_5_7":"False","bystander_C_positions_ye1":"out_of_window","bystander_C_count_ye1":"","clean_intended_only_ye1":"False","gc_fraction":"0.3","has_poly_t_terminator":"False"},{"guide_id":"CBE_minus_pos5_AAC","direction":"G_to_A_blue_to_brown_reversal","strand":"-","spacer_5to3":"GACACTTAATGCTCAAATGA","pam_5to3":"AAC","pam_class":"SpRY-NRN","target_pos_1based":"5","genomic_spacer_start":"28120457","genomic_spacer_end":"28120476","in_be4max_window_4_8":"True","bystander_C_positions_be4max":"none","bystander_C_count_be4max":"0","clean_intended_only_be4max":"True","in_ye1_window_5_7":"True","bystander_C_positions_ye1":"none","bystander_C_count_ye1":"0","clean_intended_only_ye1":"True","gc_fraction":"0.35","has_poly_t_terminator":"False"},{"guide_id":"CBE_minus_pos6_AAA","direction":"G_to_A_blue_to_brown_reversal","strand":"-","spacer_5to3":"TGACACTTAATGCTCAAATG","pam_5to3":"AAA","pam_class":"SpRY-NRN","target_pos_1based":"6","genomic_spacer_start":"28120458","genomic_spacer_end":"28120477","in_be4max_window_4_8":"True","bystander_C_positions_be4max":"4","bystander_C_count_be4max":"1","clean_intended_only_be4max":"False","in_ye1_window_5_7":"True","bystander_C_positions_ye1":"none","bystander_C_count_ye1":"0","clean_intended_only_ye1":"True","gc_fraction":"0.35","has_poly_t_terminator":"False"},{"guide_id":"CBE_minus_pos7_GAA","direction":"G_to_A_blue_to_brown_reversal","strand":"-","spacer_5to3":"TTGACACTTAATGCTCAAAT","pam_5to3":"GAA","pam_class":"SpRY-NRN","target_pos_1based":"7","genomic_spacer_start":"28120459","genomic_spacer_end":"28120478","in_be4max_window_4_8":"True","bystander_C_positions_be4max":"5","bystander_C_count_be4max":"1","clean_intended_only_be4max":"False","in_ye1_window_5_7":"True","bystander_C_positions_ye1":"5","bystander_C_count_ye1":"1","clean_intended_only_ye1":"False","gc_fraction":"0.3","has_poly_t_terminator":"False"},{"guide_id":"CBE_minus_pos8_TGA","direction":"G_to_A_blue_to_brown_reversal","strand":"-","spacer_5to3":"CTTGACACTTAATGCTCAAA","pam_5to3":"TGA","pam_class":"SpG-NGN","target_pos_1based":"8","genomic_spacer_start":"28120460","genomic_spacer_end":"28120479","in_be4max_window_4_8":"True","bystander_C_positions_be4max":"6","bystander_C_count_be4max":"1","clean_intended_only_be4max":"False","in_ye1_window_5_7":"False","bystander_C_positions_ye1":"out_of_window","bystander_C_count_ye1":"","clean_intended_only_ye1":"False","gc_fraction":"0.35","has_poly_t_terminator":"False"}],"crispri_ngg":[{"guide_id":"CRISPRi_minus_-8bp_TGG","strand":"-","spacer_5to3":"ATTTAATGCTCAAATGAAAC","pam_5to3":"TGG","pam_class":"SpCas9-NGG","center_offset_from_rs12913832_bp":"-8.0","genomic_spacer_start":"28120454","genomic_spacer_end":"28120473","overlaps_rs12913832_allele_sensitive":"True","gc_fraction":"0.25","gc_in_40_65_range":"False","has_poly_t_terminator":"False"},{"guide_id":"CRISPRi_plus_+18bp_AGG","strand":"+","spacer_5to3":"TTCTGCACGCTATCATCATC","pam_5to3":"AGG","pam_class":"SpCas9-NGG","center_offset_from_rs12913832_bp":"18.0","genomic_spacer_start":"28120480","genomic_spacer_end":"28120499","overlaps_rs12913832_allele_sensitive":"False","gc_fraction":"0.45","gc_in_40_65_range":"True","has_poly_t_terminator":"False"},{"guide_id":"CRISPRi_plus_+19bp_GGG","strand":"+","spacer_5to3":"TCTGCACGCTATCATCATCA","pam_5to3":"GGG","pam_class":"SpCas9-NGG","center_offset_from_rs12913832_bp":"19.0","genomic_spacer_start":"28120481","genomic_spacer_end":"28120500","overlaps_rs12913832_allele_sensitive":"False","gc_fraction":"0.45","gc_in_40_65_range":"True","has_poly_t_terminator":"False"},{"guide_id":"CRISPRi_plus_+20bp_GGG","strand":"+","spacer_5to3":"CTGCACGCTATCATCATCAG","pam_5to3":"GGG","pam_class":"SpCas9-NGG","center_offset_from_rs12913832_bp":"20.0","genomic_spacer_start":"28120482","genomic_spacer_end":"28120501","overlaps_rs12913832_allele_sensitive":"False","gc_fraction":"0.5","gc_in_40_65_range":"True","has_poly_t_terminator":"False"},{"guide_id":"CRISPRi_minus_-21bp_TGG","strand":"-","spacer_5to3":"ATGAAACTGGCCTCGCCTCT","pam_5to3":"TGG","pam_class":"SpCas9-NGG","center_offset_from_rs12913832_bp":"-21.0","genomic_spacer_start":"28120441","genomic_spacer_end":"28120460","overlaps_rs12913832_allele_sensitive":"False","gc_fraction":"0.55","gc_in_40_65_range":"True","has_poly_t_terminator":"False"},{"guide_id":"CRISPRi_plus_+26bp_AGG","strand":"+","spacer_5to3":"GCTATCATCATCAGGGGCCG","pam_5to3":"AGG","pam_class":"SpCas9-NGG","center_offset_from_rs12913832_bp":"26.0","genomic_spacer_start":"28120488","genomic_spacer_end":"28120507","overlaps_rs12913832_allele_sensitive":"False","gc_fraction":"0.6","gc_in_40_65_range":"True","has_poly_t_terminator":"False"},{"guide_id":"CRISPRi_plus_-34bp_AGG","strand":"+","spacer_5to3":"TGTGTCTGATCCAAGAGGCG","pam_5to3":"AGG","pam_class":"SpCas9-NGG","center_offset_from_rs12913832_bp":"-34.0","genomic_spacer_start":"28120428","genomic_spacer_end":"28120447","overlaps_rs12913832_allele_sensitive":"False","gc_fraction":"0.55","gc_in_40_65_range":"True","has_poly_t_terminator":"False"},{"guide_id":"CRISPRi_plus_-39bp_AGG","strand":"+","spacer_5to3":"CTCTCTGTGTCTGATCCAAG","pam_5to3":"AGG","pam_class":"SpCas9-NGG","center_offset_from_rs12913832_bp":"-39.0","genomic_spacer_start":"28120423","genomic_spacer_end":"28120442","overlaps_rs12913832_allele_sensitive":"False","gc_fraction":"0.5","gc_in_40_65_range":"True","has_poly_t_terminator":"False"},{"guide_id":"CRISPRi_minus_+46bp_CGG","strand":"-","spacer_5to3":"TTAAAAACAAAGAGAAGCCT","pam_5to3":"CGG","pam_class":"SpCas9-NGG","center_offset_from_rs12913832_bp":"46.0","genomic_spacer_start":"28120508","genomic_spacer_end":"28120527","overlaps_rs12913832_allele_sensitive":"False","gc_fraction":"0.3","gc_in_40_65_range":"False","has_poly_t_terminator":"False"}]},"structures":[{"target":"TYR","uniprot":"P14679","pdbs":"0 catalytic (7RK7 rejected HLA 9-mer)","tier":"non_experimental_alphafold_hypothesis_only","finding":"AF-P14679-F1 aligns to 5M8Q TYRP1 at 0.95 A core RMSD; 6/6 Cu/Zn His conserved; 5 divergent gatekeepers incl. GLY389->SER375, LEU382->ILE368."},{"target":"TYRP1","uniprot":"P17643","pdbs":"5M8Q (KOJ), 9EY5/9EY7 (2,4-DOPA)","tier":"experimental_xray_homolog_Zn","finding":"Zn2+ active site (3.52 A Zn-Zn); closest experimental human resorcinol cleft, not a substitute for Cu2+ TYR."},{"target":"MC1R","uniprot":"Q01726","pdbs":"7F4H (afamelanotide), 7F4I (SHU9119), 9K3P (apo Gs)","tier":"experimental_cryoEM","finding":"SHU9119 binds active Gs state (0.66 A RMSD to 7F4H); apo Ca2+-free 9K3P aligns at 1.329 A -> requires inverse agonism."},{"target":"ASIP","uniprot":"P42127","pdbs":"1Y7J, 1Y7K (NMR 93-132)","tier":"experimental_NMR","finding":"5 disulfides lock R117-F118-F119 hairpin + C-terminal 125-132 MC1R-selectivity loop (CRVLSLNC)."},{"target":"EDNRB","uniprot":"P24530","pdbs":"5XPR (bosentan, 17 contacts)","tier":"experimental_xray","finding":"85.29% anterior Uveal_Mel vs 7.44% PPE, but 45.61% Vasc_Endo -> selective ETB endothelial vasoconstriction caveat."},{"target":"TPC2","uniprot":"Q8NHX9","pdbs":"6NQ0 (open), 6NQ1/6NQ2 (closed), 8OUO ((S)-SG-094)","tier":"experimental_cryoEM","finding":"(S)-SG-094 and PI(3,5)P2 bind completely distinct sites (0 shared residues); TPCN2 9.4x anterior-enriched in GSE199013 (8.73% vs 0.93% PPE)."},{"target":"TRPML1","uniprot":"Q9GZU1","pdbs":"5WJ5, 6E7Z (ML-SA1), 7MGL (ML-SI3), 9EKS (ML2-SA1)","tier":"experimental_cryoEM","finding":"Agonists and antagonist share 6 S5-S6 pocket residues (ALA433/CYS429/ILE468/PHE513/TYR436/TYR507); MCOLN1 not anterior-restricted."},{"target":"KIT","uniprot":"P10721","pdbs":"1T46 (imatinib, 22 contacts)","tier":"experimental_xray","finding":"KIT 1.69% in Uveal_Mel (KITLG 16.26% in Iris_Fibro); oncology kinase toxicity barrier."},{"target":"OCA2 / SLC45A2 / GPRC5B","uniprot":"Q04671 / Q9UMX9 / Q9NZH0","pdbs":"0 experimental entries","tier":"no_experimental_structure_alphafold_only","finding":"No experimental crystal or cryo-EM structures available in RCSB PDB as of 2026-12-06."}]};
+
+const DEFAULTS = {
+  tab: "panel-pk",
+  preset: "diacetate_disposal",
+  baseline: "dark_brown",
+  fperm: 0.05,
+  khyd: 5.0,
+  cap: 0,
+  disp: 1.0,
+  pers: 0,
+  load: 60,
+  gseGroup: "all",
+  gseSearch: "",
+  gseLowVasc: false,
+  chemParent: "all",
+  chemPassOnly: false,
+  herc2Mode: "abe",
+  herc2Pam: "all",
+};
+
+const state = { ...DEFAULTS };
+
+const BASELINES = {
+  dark_brown: { M_eu0: 4.0, M_ph0: 0.20, label: "Dark brown" },
+  hazel_light_brown: { M_eu0: 1.8, M_ph0: 0.35, label: "Light brown / hazel" },
+};
+
+const PRESETS = {
+  diacetate_disposal: { tab: "panel-pk", baseline: "dark_brown", fperm: 0.05, khyd: 5.0, cap: 0, disp: 1.0, pers: 0, load: 60 },
+  diacetate_syn_only: { tab: "panel-pk", baseline: "dark_brown", fperm: 0.05, khyd: 5.0, cap: 0, disp: 0.0, pers: 0, load: 60 },
+  dipivalate_trap: { tab: "panel-pk", baseline: "dark_brown", fperm: 0.08, khyd: 0.1, cap: 0, disp: 1.0, pers: 0, load: 60 },
+  cationic_squeeze: { tab: "panel-pk", baseline: "dark_brown", fperm: 0.03, khyd: 10.0, cap: 100, disp: 1.0, pers: 0, load: 60 },
+  herc2_crispri: { tab: "panel-herc2", herc2Mode: "abe", herc2Pam: "all" },
+  track_b_falsifier: { tab: "panel-gse", gseGroup: "all", gseSearch: "MC1R", gseLowVasc: false },
+};
+
+/* --- Exact client-side Sarna & Swartz (1988) Optics + CIEDE2000 --- */
+function computeOptics(M_eu, M_ph) {
+  const O = DATA.optics;
+  const n = O.wavelengths_nm.length;
+  let X = 0, Y = 0, Z = 0;
+  for (let i = 0; i < n; i++) {
+    const A = O.eu_eps[i] * M_eu + O.ph_eps[i] * M_ph;
+    const rho = O.ipe_base_reflectance * Math.exp(-2 * O.eu_eps[i] * O.ipe_mass);
+    const B = O.B_backscatter[i];
+    const R = Math.max(0, Math.min(1, B * Math.exp(-2 * O.path_fraction * A) + (1 - B) * Math.exp(-2 * A) * rho));
+    X += R * O.cie_weights[i][0];
+    Y += R * O.cie_weights[i][1];
+    Z += R * O.cie_weights[i][2];
+  }
+  const xn = X / O.cie_white[0], yn = Y / O.cie_white[1], zn = Z / O.cie_white[2];
+  const f = (t) => (t > 216 / 24389 ? Math.cbrt(t) : t / (3 * (6 / 29) ** 2) + 4 / 29);
+  const fx = f(xn), fy = f(yn), fz = f(zn);
+  const L = 116 * fy - 16, a = 500 * (fx - fy), b = 200 * (fy - fz);
+
+  const Xs = X / O.cie_white[1], Ys = Y / O.cie_white[1], Zs = Z / O.cie_white[1];
+  const rl = 3.2406 * Xs - 1.5372 * Ys - 0.4986 * Zs;
+  const gl = -0.9689 * Xs + 1.8758 * Ys + 0.0415 * Zs;
+  const bl = 0.0557 * Xs - 0.2040 * Ys + 1.0570 * Zs;
+  const gam = (u) => {
+    u = Math.max(0, Math.min(1, u));
+    return u <= 0.0031308 ? 12.92 * u : 1.055 * Math.pow(u, 1 / 2.4) - 0.055;
+  };
+  const hex = "#" + [gam(rl), gam(gl), gam(bl)].map((c) => Math.round(c * 255).toString(16).padStart(2, "0")).join("");
+  return { L, a, b, hex };
+}
+
+function ciede2000(c1, c2) {
+  const C1 = Math.hypot(c1.a, c1.b), C2 = Math.hypot(c2.a, c2.b);
+  const Cb = 0.5 * (C1 + C2), Cb7 = Math.pow(Cb, 7);
+  const G = 0.5 * (1 - Math.sqrt(Cb7 / (Cb7 + Math.pow(25, 7))));
+  const a1p = (1 + G) * c1.a, a2p = (1 + G) * c2.a;
+  const C1p = Math.hypot(a1p, c1.b), C2p = Math.hypot(a2p, c2.b);
+  const hp = (b, ap) => (b === 0 && ap === 0 ? 0 : (Math.atan2(b, ap) * 180 / Math.PI + 360) % 360);
+  const h1p = hp(c1.b, a1p), h2p = hp(c2.b, a2p);
+  const dLp = c2.L - c1.L, dCp = C2p - C1p;
+  let dhp = 0;
+  if (C1p * C2p !== 0) {
+    const d = h2p - h1p;
+    dhp = Math.abs(d) <= 180 ? d : d > 180 ? d - 360 : d + 360;
+  }
+  const dHp = 2 * Math.sqrt(C1p * C2p) * Math.sin((dhp * Math.PI) / 360);
+  const Lbp = 0.5 * (c1.L + c2.L), Cbp = 0.5 * (C1p + C2p);
+  let hbp = h1p + h2p;
+  if (C1p * C2p !== 0) {
+    hbp = Math.abs(h1p - h2p) <= 180 ? 0.5 * (h1p + h2p) : h1p + h2p < 360 ? 0.5 * (h1p + h2p + 360) : 0.5 * (h1p + h2p - 360);
+  }
+  const rad = Math.PI / 180;
+  const T = 1 - 0.17 * Math.cos((hbp - 30) * rad) + 0.24 * Math.cos(2 * hbp * rad) + 0.32 * Math.cos((3 * hbp + 6) * rad) - 0.20 * Math.cos((4 * hbp - 63) * rad);
+  const dTh = 30 * Math.exp(-Math.pow((hbp - 275) / 25, 2));
+  const Cbp7 = Math.pow(Cbp, 7);
+  const RC = 2 * Math.sqrt(Cbp7 / (Cbp7 + Math.pow(25, 7)));
+  const SL = 1 + (0.015 * Math.pow(Lbp - 50, 2)) / Math.sqrt(20 + Math.pow(Lbp - 50, 2));
+  const SC = 1 + 0.045 * Cbp, SH = 1 + 0.015 * Cbp * T;
+  const RT = -Math.sin(2 * dTh * rad) * RC;
+  return Math.sqrt(Math.max(0, (dLp / SL) ** 2 + (dCp / SC) ** 2 + (dHp / SH) ** 2 + RT * (dCp / SC) * (dHp / SH)));
+}
+
+/* --- Fast stable quasi-steady tear/prodrug + implicit-Euler/RK2 melanosome ODE --- */
+function simulateCoupledJS() {
+  const ln2 = Math.LN2;
+  const ke = ln2, vl = 0.1, G = ln2 * vl / 1.0;
+  const koff = ln2, kon = ln2;
+  const k0 = ln2 / 100.0;
+  const k_add = state.disp * (ln2 / 20.0);
+  const pers = state.pers / 100.0;
+  const C = state.cap;
+  const unmask = state.khyd / (state.khyd + 1.0);
+  const cyt_in_load = 100.0 * state.fperm * unmask;
+  const t_load = state.load, t_end = t_load + 360;
+  const dt = 0.2;
+
+  let FC = 0, FL = 0, BM = 0, BP = 0, M = 1 - pers;
+  const base = BASELINES[state.baseline];
+  const baseOpt = computeOptics(base.M_eu0, base.M_ph0);
+  const series = [];
+
+  for (let step = 0; step <= Math.round(t_end / dt); step++) {
+    const t = step * dt;
+    if (step % 10 === 0) {
+      const pf = Math.max(0, Math.min(1, pers + M));
+      const opt = computeOptics(base.M_eu0 * pf, base.M_ph0 * pf);
+      const de00 = ciede2000(baseOpt, opt);
+      const lum = Math.max(0, FL / vl);
+      series.push({ t, pf, eff: lum / (1 + lum), de00, opt });
+    }
+    const inp = t < t_load ? cyt_in_load : 0.0;
+    // Substep 5x for stiffness stability at high C
+    const h = dt / 5;
+    for (let s = 0; s < 5; s++) {
+      const lum = Math.max(0, FL / vl);
+      const eff = lum / (1 + lum);
+      const loss = k0 + k_add * eff;
+      const jm = kon * lum * (C * M - BM) - koff * BM;
+      const jp = kon * lum * (C * pers - BP) - koff * BP;
+      const tr = G * (FC - lum);
+      const car = loss * BM;
+      FC = Math.max(0, FC + h * (inp - ke * FC - tr));
+      FL = Math.max(0, FL + h * (tr - jm - jp + car));
+      BM = Math.max(0, Math.min(C * M, BM + h * (jm - car)));
+      BP = Math.max(0, Math.min(C * pers, BP + h * jp));
+      M = Math.max(0, Math.min(1 - pers, M + h * (k0 * (1 - pers) * (1 - eff) - loss * M)));
+    }
+  }
+  return { baseOpt, series, t_load };
+}
+
+function renderPKOptics() {
+  const { baseOpt, series, t_load } = simulateCoupledJS();
+  let peak = series[0];
+  for (const pt of series) if (pt.de00 > peak.de00) peak = pt;
+  const endPt = series[series.length - 1];
+
+  const swatchHTML = [
+    { lbl: "Untreated Baseline", pt: series[0], sub: `L*=${baseOpt.L.toFixed(1)}, b*=${baseOpt.b >= 0 ? "+" : ""}${baseOpt.b.toFixed(1)}` },
+    { lbl: `Peak Shift (t=${peak.t.toFixed(0)})`, pt: peak, sub: `&Delta;E00=${peak.de00.toFixed(1)} &middot; L*=${peak.opt.L.toFixed(1)}` },
+    { lbl: `End Recovery (t=${endPt.t.toFixed(0)})`, pt: endPt, sub: `&Delta;E00=${endPt.de00.toFixed(1)} &middot; M=${(endPt.pf * 100).toFixed(0)}%` },
+  ].map((s) => `
+    <div class="iris-card">
+      <div class="iris-ring" style="background: radial-gradient(circle at center, #05070a 26%, ${s.pt.opt.hex} 28%, ${s.pt.opt.hex} 72%, #18202c 98%);"></div>
+      <div class="iris-meta">
+        <strong>${s.lbl}</strong>
+        <span class="mono">${s.pt.opt.hex}</span><br>
+        <span style="color:var(--muted)">${s.sub}</span>
+      </div>
+    </div>
+  `).join("");
+  document.getElementById("swatch-grid").innerHTML = swatchHTML;
+
+  const unmaskPct = (100 * state.khyd / (state.khyd + 1)).toFixed(0);
+  const postPeak = series.filter((p) => p.t >= peak.t);
+  const rec50 = postPeak.find((p) => p.de00 <= 0.5 * peak.de00);
+  const recTxt = peak.de00 < 0.3 ? "n/a" : rec50 ? `${(rec50.t - t_load).toFixed(0)} u` : ">360 u";
+  document.getElementById("pk-kpis").innerHTML = `
+    <div class="kpi"><div class="k-lbl">Unmasking Efficiency</div><div class="k-val">${unmaskPct}%</div></div>
+    <div class="kpi"><div class="k-lbl">Peak Perceptual &Delta;E00</div><div class="k-val" style="color:${peak.de00 >= 5 ? "var(--accent-2)" : "var(--warn)"}">${peak.de00.toFixed(2)}</div></div>
+    <div class="kpi"><div class="k-lbl">Min Pigment Inventory</div><div class="k-val">${(peak.pf * 100).toFixed(1)}%</div></div>
+    <div class="kpi"><div class="k-lbl">50% Optical Recovery</div><div class="k-val" style="color:${!rec50 && peak.de00 >= 5 ? "var(--danger)" : "var(--accent)"}">${recTxt}</div></div>
+  `;
+
+  // Inline SVG plot
+  const W = 820, H = 300, padL = 52, padR = 52, padT = 22, padB = 36;
+  const maxT = series[series.length - 1].t;
+  const maxDE = Math.max(22, peak.de00 * 1.12);
+  const xOf = (t) => padL + (t / maxT) * (W - padL - padR);
+  const yDE = (d) => H - padB - (d / maxDE) * (H - padT - padB);
+  const yEf = (e) => H - padB - e * (H - padT - padB);
+
+  const pathDE = series.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(p.t).toFixed(1)},${yDE(p.de00).toFixed(1)}`).join(" ");
+  const pathEf = series.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(p.t).toFixed(1)},${yEf(p.eff).toFixed(1)}`).join(" ");
+  const xStop = xOf(t_load);
+  const yThresh = yDE(5.0);
+
+  document.getElementById("pk-svg").innerHTML = `
+    <rect x="${padL}" y="${padT}" width="${(xStop - padL).toFixed(1)}" height="${H - padT - padB}" fill="#172434" opacity="0.55"/>
+    <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#38465d"/>
+    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#38465d"/>
+    <line x1="${xStop.toFixed(1)}" y1="${padT}" x2="${xStop.toFixed(1)}" y2="${H - padB}" stroke="#98a6bd" stroke-dasharray="4 4"/>
+    <line x1="${padL}" y1="${yThresh.toFixed(1)}" x2="${W - padR}" y2="${yThresh.toFixed(1)}" stroke="#66bb6a" stroke-dasharray="3 3" opacity="0.65"/>
+    <path d="${pathEf}" fill="none" stroke="#ffb74d" stroke-width="1.7" opacity="0.85"/>
+    <path d="${pathDE}" fill="none" stroke="#4dd0e1" stroke-width="2.6"/>
+    <circle cx="${xOf(peak.t).toFixed(1)}" cy="${yDE(peak.de00).toFixed(1)}" r="4.5" fill="#4dd0e1" stroke="#0c1017" stroke-width="1.5"/>
+    <text x="${padL + 6}" y="${padT + 14}" fill="#98a6bd" font-size="11">Dosing (0–${t_load})</text>
+    <text x="${xStop + 6}" y="${padT + 14}" fill="#98a6bd" font-size="11">Withdrawal &rarr;</text>
+    <text x="${W - padR - 125}" y="${yThresh - 4}" fill="#81c784" font-size="10.5">Clear shift (&Delta;E00 = 5)</text>
+    <text x="${padL - 8}" y="${padT + 6}" fill="#4dd0e1" font-size="10.5" text-anchor="end">${maxDE.toFixed(0)}</text>
+    <text x="${padL - 8}" y="${H - padB}" fill="#4dd0e1" font-size="10.5" text-anchor="end">0</text>
+    <text x="${W / 2}" y="${H - 8}" fill="#98a6bd" font-size="11" text-anchor="middle">Normalized time (cytosolic t1/2 units) &mdash; Cyan: &Delta;E00 | Amber: Target effect E(t)</text>
+  `;
+}
+
+function renderGSE() {
+  const q = state.gseSearch.trim().toLowerCase();
+  const rows = DATA.gse_genes.filter((r) => {
+    if (state.gseGroup === "strict" && !r.strict_anterior) return false;
+    if (state.gseGroup !== "all" && state.gseGroup !== "strict" && r.group !== state.gseGroup) return false;
+    if (state.gseLowVasc && r.Vasc_Endo >= 10) return false;
+    if (q && !r.gene.toLowerCase().includes(q) && !r.group.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const bar = (v, cls = "") => `<span class="bar-cell"><span class="bar ${cls}" style="width:${Math.max(2, v * 0.55).toFixed(0)}px"></span><span class="mono">${v.toFixed(1)}%</span></span>`;
+  document.getElementById("gse-tbody").innerHTML = rows.slice(0, 80).map((r) => {
+    const ratio = (r.Uveal_Melanocyte / Math.max(r.Iris_PPE, 0.1)).toFixed(1);
+    return `<tr>
+      <th>${r.gene}${r.strict_anterior ? ' <span class="badge ok">strict</span>' : ""}</th>
+      <td class="mono" style="color:var(--muted)">${r.group}</td>
+      <td>${bar(r.Uveal_Melanocyte, "ok")}</td>
+      <td>${bar(r.Iris_PPE)}</td>
+      <td class="mono">${r.Iris_APE.toFixed(1)}%</td>
+      <td class="mono">${r.Iris_Fibro.toFixed(1)}%</td>
+      <td>${bar(r.Vasc_Endo, r.Vasc_Endo >= 15 ? "warn" : "")}</td>
+      <td class="mono">${ratio}x</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="8" style="color:var(--muted)">No matching genes for current filter.</td></tr>`;
+}
+
+function renderChem() {
+  const rows = DATA.compounds.filter((r) => {
+    if (state.chemParent !== "all" && r.parent !== state.chemParent) return false;
+    if (state.chemPassOnly && !r.g0b_pass) return false;
+    return true;
+  });
+  rows.sort((a, b) => (a.g0b_pass === b.g0b_pass ? a.env_dist - b.env_dist : a.g0b_pass ? -1 : 1));
+  document.getElementById("chem-tbody").innerHTML = rows.map((r) => `
+    <tr>
+      <th>${r.id}</th>
+      <td class="mono" style="color:var(--muted)">${r.cls}</td>
+      <td class="mono">${r.mw.toFixed(1)}</td>
+      <td class="mono">${r.clogp.toFixed(2)}</td>
+      <td class="mono">${r.tpsa.toFixed(1)}</td>
+      <td class="mono">${r.hbd}</td>
+      <td class="mono">${r.free_oh}</td>
+      <td class="mono" style="color:${r.basic_n > 0 ? "var(--warn)" : "inherit"}">${r.basic_n}</td>
+      <td class="mono">${r.env_dist < 9 ? r.env_dist.toFixed(2) : "n/a"}</td>
+      <td>${r.g0b_pass ? '<span class="badge ok">PASS</span>' : '<span class="badge">ref/ctrl</span>'}</td>
+    </tr>
+  `).join("");
+
+  // Mini scatter cLogP vs TPSA
+  const W = 360, H = 270, pL = 38, pR = 14, pT = 16, pB = 30;
+  const xOf = (c) => pL + ((Math.max(1, Math.min(7.5, c)) - 1) / 6.5) * (W - pL - pR);
+  const yOf = (t) => H - pB - ((Math.max(30, Math.min(140, t)) - 30) / 110) * (H - pT - pB);
+  const bx = xOf(2.0), bw = xOf(4.3) - bx, by = yOf(115), bh = yOf(65) - by;
+  const pts = rows.map((r) => {
+    const col = r.g0b_pass ? "#66bb6a" : r.parent === "ophthalmic_benchmark" ? "#4dd0e1" : r.basic_n > 0 ? "#ffb74d" : "#98a6bd";
+    return `<circle cx="${xOf(r.clogp).toFixed(1)}" cy="${yOf(r.tpsa).toFixed(1)}" r="${r.g0b_pass ? 4.5 : 3.5}" fill="${col}" stroke="#0c1017" stroke-width="1"><title>${r.id}: cLogP=${r.clogp}, TPSA=${r.tpsa}</title></circle>`;
+  }).join("");
+  document.getElementById("chem-svg").innerHTML = `
+    <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="#66bb6a" opacity="0.13" stroke="#66bb6a" stroke-dasharray="3 3"/>
+    <line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#38465d"/>
+    <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="#38465d"/>
+    ${pts}
+    <text x="${W / 2}" y="${H - 7}" fill="#98a6bd" font-size="10" text-anchor="middle">cLogP (1 to 7.5)</text>
+    <text x="${pL - 6}" y="${pT + 6}" fill="#98a6bd" font-size="9.5" text-anchor="end">140</text>
+    <text x="${pL - 6}" y="${H - pB}" fill="#98a6bd" font-size="9.5" text-anchor="end">30</text>
+  `;
+}
+
+function renderHERC2() {
+  const s = DATA.herc2.local_seq_pm20;
+  // Target is index 20 (3'-most A of AAA: indices 18, 19 are bystander A's)
+  let seqHtml = `5&prime;-`;
+  for (let i = 0; i < s.length; i++) {
+    if (i === 20) seqHtml += `<span class="seq-target">[${s[i]}/G]</span>`;
+    else if (i === 18 || i === 19) seqHtml += `<span class="seq-byst">${s[i]}</span>`;
+    else seqHtml += s[i];
+  }
+  seqHtml += `-3&prime; <span style="color:var(--muted);font-size:0.78rem;letter-spacing:0">(chr15:28120472; amber = adjacent AAA bystanders)</span>`;
+  document.getElementById("herc2-seq").innerHTML = seqHtml;
+
+  const mode = state.herc2Mode;
+  const pamF = state.herc2Pam;
+  const thead = document.getElementById("herc2-thead");
+  const tbody = document.getElementById("herc2-tbody");
+
+  if (mode === "abe") {
+    thead.innerHTML = `<tr><th>Guide ID</th><th>Spacer (5'&rarr;3')</th><th>PAM</th><th>PAM Class</th><th>Target Pos</th><th>ABE8e Byst. A</th><th>Y149V Byst. A</th><th>Clean Y149V?</th></tr>`;
+    const rows = DATA.herc2.abe.filter((r) => pamF === "all" || r.pam_class === pamF);
+    tbody.innerHTML = rows.map((r) => `<tr>
+      <th>${r.guide_id}</th><td class="mono">${r.spacer_5to3}</td><td class="mono">${r.pam_5to3}</td>
+      <td class="mono">${r.pam_class}</td><td class="mono">${r.target_pos_1based}</td>
+      <td class="mono">${r.bystander_A_positions_abe8e}</td><td class="mono">${r.bystander_A_positions_y149v}</td>
+      <td>${r.clean_intended_only_y149v === "True" ? '<span class="badge warn">Clean (SpRY-NYN)</span>' : '<span class="badge danger">Bystander/Out</span>'}</td>
+    </tr>`).join("") || `<tr><td colspan="8" style="color:var(--muted)">0 guides for PAM class ${pamF} (0 canonical SpCas9-NGG PAMs exist at rs12913832).</td></tr>`;
+  } else if (mode === "cbe") {
+    thead.innerHTML = `<tr><th>Guide ID</th><th>Spacer (5'&rarr;3')</th><th>PAM</th><th>PAM Class</th><th>Target Pos</th><th>BE4max Byst. C</th><th>YE1 Byst. C</th><th>Clean YE1?</th></tr>`;
+    const rows = DATA.herc2.cbe.filter((r) => pamF === "all" || r.pam_class === pamF);
+    tbody.innerHTML = rows.map((r) => `<tr>
+      <th>${r.guide_id}</th><td class="mono">${r.spacer_5to3}</td><td class="mono">${r.pam_5to3}</td>
+      <td class="mono">${r.pam_class}</td><td class="mono">${r.target_pos_1based}</td>
+      <td class="mono">${r.bystander_C_positions_be4max}</td><td class="mono">${r.bystander_C_positions_ye1}</td>
+      <td>${r.clean_intended_only_ye1 === "True" ? '<span class="badge ok">Clean</span>' : '<span class="badge">Bystander/Out</span>'}</td>
+    </tr>`).join("") || `<tr><td colspan="8" style="color:var(--muted)">0 guides for PAM class ${pamF}.</td></tr>`;
+  } else {
+    thead.innerHTML = `<tr><th>Guide ID</th><th>Strand</th><th>Offset (bp)</th><th>Spacer (5'&rarr;3')</th><th>PAM</th><th>Allele-Invariant?</th><th>GC%</th></tr>`;
+    const rows = DATA.herc2.crispri_ngg.filter((r) => pamF === "all" || r.pam_class === pamF);
+    tbody.innerHTML = rows.map((r) => `<tr>
+      <th>${r.guide_id}</th><td class="mono">${r.strand}</td><td class="mono">${r.center_offset_from_rs12913832_bp}</td>
+      <td class="mono">${r.spacer_5to3}</td><td class="mono">${r.pam_5to3}</td>
+      <td>${r.overlaps_rs12913832_allele_sensitive === "False" ? '<span class="badge ok">Allele-invariant</span>' : '<span class="badge warn">Overlaps SNP</span>'}</td>
+      <td class="mono">${(parseFloat(r.gc_fraction) * 100).toFixed(0)}%</td>
+    </tr>`).join("");
+  }
+}
+
+function renderStruct() {
+  document.getElementById("struct-tbody").innerHTML = DATA.structures.map((s) => `
+    <tr>
+      <th>${s.target}</th>
+      <td class="mono">${s.uniprot}</td>
+      <td class="mono">${s.pdbs}</td>
+      <td><span class="badge ${s.tier.includes("experimental") ? "ok" : "warn"}">${s.tier}</span></td>
+      <td style="white-space:normal;min-width:300px;">${s.finding}</td>
+    </tr>
+  `).join("");
+}
+
+function updatePrompt() {
+  const parts = [];
+  if (state.tab === "panel-pk") {
+    parts.push(`Evaluate the coupled prodrug-PK -> Sarna & Swartz (1988) optics trajectory in reversible-iris-color-change for a ${BASELINES[state.baseline].label.toLowerCase()} baseline`);
+    if (state.fperm !== DEFAULTS.fperm) parts.push(`with corneal uptake fraction ${state.fperm.toFixed(3)}`);
+    if (state.khyd !== DEFAULTS.khyd) parts.push(`esterase unmasking ratio k_hyd/k_aq = ${state.khyd.toFixed(2)}`);
+    if (state.cap !== DEFAULTS.cap) parts.push(`melanin binding capacity C = ${state.cap}`);
+    if (state.disp !== DEFAULTS.disp) parts.push(state.disp === 0 ? "with synthesis inhibition only (no added disposal)" : `added disposal multiplier ${state.disp.toFixed(1)}x`);
+    if (state.pers !== DEFAULTS.pers) parts.push(`${state.pers}% persistent stromal pigment`);
+    if (state.load !== DEFAULTS.load) parts.push(`over a ${state.load}-unit dosing window`);
+    parts.push("and compare its ΔE00 shift and post-withdrawal reversibility against Gate G0b human ocular esterase criteria.");
+  } else if (state.tab === "panel-gse") {
+    parts.push(`Analyze GSE199013 adult human iris anterior-vs-posterior selectivity (group=${state.gseGroup}${state.gseSearch ? `, search="${state.gseSearch}"` : ""}${state.gseLowVasc ? ", Vasc_Endo < 10%" : ""}) to prioritize anterior-stroma targets without vascular endothelial overlap.`);
+  } else if (state.tab === "panel-chem") {
+    parts.push(`Review the RDKit ocular prodrug & channel-modulator library (series=${state.chemParent}${state.chemPassOnly ? ", G0b envelope PASS only" : ""}) and design a human cornea/iris-ciliary Gate G0b unmasking assay excluding rabbit-only AADAC.`);
+  } else if (state.tab === "panel-herc2") {
+    parts.push(`Audit HERC2 rs12913832 (GRCh38 chr15:28120472) under modality=${state.herc2Mode} (PAM filter=${state.herc2Pam}) weighing bystander/PAM trade-offs against reversible dCas9-KRAB CRISPRi and posterior Iris_PPE co-expression.`);
+  } else {
+    parts.push("Cross-check experimental RCSB PDB channel/receptor structures (MC1R 9K3P, ASIP 1Y7J, TPC2 8OUO, TRPML1 6E7Z/7MGL) against AlphaFold-only targets (TYR AF-P14679-F1, OCA2, GPRC5B) without fabricating docking scores.");
+  }
+  document.getElementById("prompt-out").textContent = parts.join(", ").replace(", and ", " and ");
+}
+
+function selectTab(panelId, moveFocus = false) {
+  state.tab = panelId;
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  for (const t of tabs) {
+    const active = t.dataset.panel === panelId;
+    t.setAttribute("aria-selected", active ? "true" : "false");
+    t.tabIndex = active ? 0 : -1;
+    const panel = document.getElementById(t.dataset.panel);
+    panel.hidden = !active;
+    if (active && moveFocus) t.focus();
+  }
+  updatePrompt();
+}
+
+function syncControlsFromState() {
+  document.getElementById("pk-baseline").value = state.baseline;
+  document.getElementById("pk-fperm").value = state.fperm;
+  document.getElementById("val-fperm").textContent = state.fperm.toFixed(3);
+  document.getElementById("pk-khyd").value = state.khyd;
+  document.getElementById("val-khyd").textContent = state.khyd.toFixed(2);
+  document.getElementById("pk-cap").value = state.cap;
+  document.getElementById("val-cap").textContent = String(state.cap);
+  document.getElementById("pk-disp").value = state.disp;
+  document.getElementById("val-disp").textContent = `${state.disp.toFixed(1)}x`;
+  document.getElementById("pk-pers").value = state.pers;
+  document.getElementById("val-pers").textContent = `${state.pers}%`;
+  document.getElementById("pk-load").value = state.load;
+  document.getElementById("val-load").textContent = String(state.load);
+  document.getElementById("gse-group").value = state.gseGroup;
+  document.getElementById("gse-search").value = state.gseSearch;
+  document.getElementById("gse-low-vasc").checked = state.gseLowVasc;
+  document.getElementById("chem-parent").value = state.chemParent;
+  document.getElementById("chem-pass-only").checked = state.chemPassOnly;
+  document.getElementById("herc2-mode").value = state.herc2Mode;
+  document.getElementById("herc2-pam").value = state.herc2Pam;
+}
+
+function updateAll() {
+  syncControlsFromState();
+  renderPKOptics();
+  renderGSE();
+  renderChem();
+  renderHERC2();
+  renderStruct();
+  updatePrompt();
+}
+
+// Wire accessible tabs (selection follows focus + click)
+const tabEls = [...document.querySelectorAll('[role="tab"]')];
+tabEls.forEach((btn, idx) => {
+  btn.addEventListener("click", () => selectTab(btn.dataset.panel));
+  btn.addEventListener("keydown", (e) => {
+    let next = idx;
+    if (e.key === "ArrowRight") next = (idx + 1) % tabEls.length;
+    else if (e.key === "ArrowLeft") next = (idx - 1 + tabEls.length) % tabEls.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = tabEls.length - 1;
+    else return;
+    e.preventDefault();
+    selectTab(tabEls[next].dataset.panel, true);
+  });
+});
+
+// Wire presets
+document.querySelectorAll(".preset-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const pid = btn.dataset.preset;
+    Object.assign(state, DEFAULTS, PRESETS[pid], { preset: pid });
+    document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    selectTab(state.tab);
+    updateAll();
+  });
+});
+
+// Wire live controls
+document.getElementById("pk-baseline").addEventListener("change", (e) => { state.baseline = e.target.value; updateAll(); });
+document.getElementById("pk-fperm").addEventListener("input", (e) => { state.fperm = parseFloat(e.target.value); updateAll(); });
+document.getElementById("pk-khyd").addEventListener("input", (e) => { state.khyd = parseFloat(e.target.value); updateAll(); });
+document.getElementById("pk-cap").addEventListener("input", (e) => { state.cap = parseInt(e.target.value, 10); updateAll(); });
+document.getElementById("pk-disp").addEventListener("input", (e) => { state.disp = parseFloat(e.target.value); updateAll(); });
+document.getElementById("pk-pers").addEventListener("input", (e) => { state.pers = parseInt(e.target.value, 10); updateAll(); });
+document.getElementById("pk-load").addEventListener("input", (e) => { state.load = parseInt(e.target.value, 10); updateAll(); });
+document.getElementById("gse-group").addEventListener("change", (e) => { state.gseGroup = e.target.value; renderGSE(); updatePrompt(); });
+document.getElementById("gse-search").addEventListener("input", (e) => { state.gseSearch = e.target.value; renderGSE(); updatePrompt(); });
+document.getElementById("gse-low-vasc").addEventListener("change", (e) => { state.gseLowVasc = e.target.checked; renderGSE(); updatePrompt(); });
+document.getElementById("chem-parent").addEventListener("change", (e) => { state.chemParent = e.target.value; renderChem(); updatePrompt(); });
+document.getElementById("chem-pass-only").addEventListener("change", (e) => { state.chemPassOnly = e.target.checked; renderChem(); updatePrompt(); });
+document.getElementById("herc2-mode").addEventListener("change", (e) => { state.herc2Mode = e.target.value; renderHERC2(); updatePrompt(); });
+document.getElementById("herc2-pam").addEventListener("change", (e) => { state.herc2Pam = e.target.value; renderHERC2(); updatePrompt(); });
+
+document.getElementById("copy-btn").addEventListener("click", async () => {
+  const txt = document.getElementById("prompt-out").textContent;
+  try {
+    await navigator.clipboard.writeText(txt);
+    const b = document.getElementById("copy-btn");
+    b.textContent = "Copied!";
+    setTimeout(() => { b.textContent = "Copy Prompt"; }, 1400);
+  } catch {
+    window.prompt("Copy prompt:", txt);
+  }
+});
+
+updateAll();
+</script>
+</body>
+</html>
