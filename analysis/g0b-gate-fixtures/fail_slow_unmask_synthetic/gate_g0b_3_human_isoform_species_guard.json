@@ -1,0 +1,21 @@
+{
+  "report_version": "1.1",
+  "gate_id": "gate_g0b_3_human_isoform_species_guard",
+  "facility_id": "synthetic-g0b-test-harness",
+  "run_id": "g0b-synth-slow-002",
+  "data_kind": "synthetic",
+  "provenance": {
+    "source_kind": "synthetic_fixture",
+    "source_reference": "synthetic-fixture:g0b-fail-slow-unmask"
+  },
+  "observations": {
+    "c1_human_ocular_s9_validated": {
+      "value": true,
+      "unit": "boolean"
+    },
+    "c2_human_isoform_confirmed_non_rabbit_aadac": {
+      "value": true,
+      "unit": "boolean"
+    }
+  }
+}

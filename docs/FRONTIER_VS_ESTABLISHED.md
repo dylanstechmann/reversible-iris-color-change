@@ -114,3 +114,61 @@ matched evaluable pairs and 0/0 below counts. Fresh validation passed
 passed **120 selected artifacts**. All counts stay within scenario and system;
 no pooled-scenario aggregate, Wilson interval, significance test, probability,
 independent-replication claim, or preferred design is added.
+
+## Update — Waves 1–4 computational receipts, unified verifier, explorer, and G0b criteria fixtures (2026-12-06, agent-run)
+
+This addendum applies strictly to the additive 2026-12-06 computational analyses,
+interactive explorer, cryptographic receipt verifier, and synthetic Gate G0b
+evaluator fixtures. It preserves the original 2026-11-28 boundary above without
+modifying any pinned historical run (`2026-10-17..26`, `2026-11-09`,
+`settlement-001..007`), `analysis/verify_artifacts.py`, `analysis/evaluate_gates.py`,
+`analysis/gate_criteria.json`, or `.github/workflows/paired-washout.yml`.
+
+### Established within software, archive, and deterministic-computation scope
+
+- **Historical archive integrity unchanged:** `analysis/verify_artifacts.py`
+  continues to pass **120/120 selected historical artifacts** with generating
+  scripts matching their receipts; `export_desk_receipt.py` default v1 output
+  remains byte-identical (`6ed9608b6581…`).
+- **Unified Wave 1–3 cryptographic receipt verification:**
+  `analysis/verify_wave_receipts.py --check-explorer` (wired into
+  `.github/workflows/wave-analysis-checks.yml`) verifies all **9** additive
+  `analysis/*-2026-12-06/receipt.json` manifests (**57 output artifacts**,
+  exact byte lengths, SHA-256 digests, script SHA-256s, and **5 tracked
+  in-repo input pins**), while transparently format-validating declared external
+  cache hashes (`GSE199013` h5ad, RCSB/AlphaFold mmCIFs) and asserting byte-for-byte
+  determinism of `docs/iris-research-explorer.html`.
+- **Reproducible deterministic computations & browser-audited explorer:**
+  - `GSE199013` reanalyses reconcile `36/36` anchor counts exactly against the
+    pinned `2026-10-17` run.
+  - Additive 9-state ocular-PK (`max_rel_err = 3.64e-15`) and coupled PK→Sarna &
+    Swartz (1988) optics (`max_rel_err = 3.03e-15`) ODE runs conserve mass and
+    reproduce reference CIEDE2000 test pairs.
+  - `docs/iris-research-explorer.html` builds deterministically with zero external
+    network dependencies and passed a headless Chromium Playwright audit (desktop
+    `1440×900` dark/light themes, mobile `390×844`, `0` console errors, `0` external
+    network requests, keyboard roving-tabindex tab navigation, URL-hash state
+    persistence, and client-side CSV/JSON export).
+- **Mechanical Gate G0b schema & synthetic fixtures:** `analysis/g0b_gate_criteria.json`
+  and `analysis/g0b-gate-fixtures/` (`pass_all_synthetic`, `fail_slow_unmask_synthetic`,
+  `fail_species_guard_synthetic`) validate and evaluate mechanically through the
+  unmodified `analysis/evaluate_gates.py` engine (`19` predeclared `PROPOSED`
+  criteria; fail-closed on missing fields).
+
+### Frontier and not established (scientific and experimental scope)
+
+- **No wet-lab, enzymatic, or clinical efficacy established:** All G0b fixtures
+  are strictly `data_kind: "synthetic"`. Human corneal/iris-ciliary prodrug
+  unmasking kinetics (`CES1`/`CES2`/`ESD`/`PON2`), melanin equilibrium-dialysis
+  unbound fractions (`f_u`), and in-vivo iris lightening or recovery remain
+  experimentally unmeasured.
+- **Structural and binding domain limits:** AlphaFold `AF-P14679-F1` human TYR
+  remains tagged `non_experimental_alphafold_hypothesis_only` (`0` catalytic PDB
+  structures); `OCA2`, `SLC45A2`, and `GPRC5B` have `0` experimental PDB entries;
+  zero docking scores were fabricated; and Track A/prodrug scaffolds sit outside
+  the 11-drug MST melanin-binding domain (`max Morgan Tanimoto <= 0.231`,
+  `affinity_predicted: false`).
+- **Clinical safety and human outcomes:** Ocular safety, dosing, endothelial ETB
+  vascular risk, posterior `Iris_PPE` effects, and human eye-color change remain
+  unestablished and outside the scope of this personal hobby and learning repo.
+

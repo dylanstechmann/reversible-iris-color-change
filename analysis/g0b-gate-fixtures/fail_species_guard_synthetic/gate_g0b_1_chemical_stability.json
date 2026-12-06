@@ -1,0 +1,43 @@
+{
+  "report_version": "1.1",
+  "gate_id": "gate_g0b_1_chemical_stability",
+  "facility_id": "synthetic-g0b-test-harness",
+  "run_id": "g0b-synth-species-003",
+  "data_kind": "synthetic",
+  "provenance": {
+    "source_kind": "synthetic_fixture",
+    "source_reference": "synthetic-fixture:g0b-fail-species-guard"
+  },
+  "compounds": {
+    "thiamidol_bis_acetate": {
+      "c1_formulated_24h_intact_pct": {
+        "value": 95.4,
+        "unit": "%"
+      },
+      "c2_artificial_tear_2h_intact_pct": {
+        "value": 89.2,
+        "unit": "%"
+      }
+    },
+    "kt939_bis_acetate": {
+      "c1_formulated_24h_intact_pct": {
+        "value": 96.1,
+        "unit": "%"
+      },
+      "c2_artificial_tear_2h_intact_pct": {
+        "value": 90.5,
+        "unit": "%"
+      }
+    },
+    "thiamidol_mono4_ethyl_carbonate": {
+      "c1_formulated_24h_intact_pct": {
+        "value": 94.0,
+        "unit": "%"
+      },
+      "c2_artificial_tear_2h_intact_pct": {
+        "value": 87.3,
+        "unit": "%"
+      }
+    }
+  }
+}
