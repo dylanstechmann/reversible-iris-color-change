@@ -135,6 +135,7 @@ The primary cosmetic objective is repeatable living-eye appearance change with p
 - [Automated lab concept](research/automated-lab-operating-model.md) — optional logistics and cost planning for tissue work.
 - [Hair scope](research/hair-scope.md) — separate question for follicle pigmentation.
 - [Sidequest: purple or orange human irises](research/sidequest-purple-orange-eyes.md) — hue question beyond the light-to-dark axis, with a toy CIELAB calculation; in that model melanin over a dark back reaches at best a dark orange-brown and never purple.
+- [CRISPR & base-editing reference (`base-editing-hub`)](https://github.com/dylanstechmann/base-editing-hub/blob/main/applications/iris-color-change.md) — link-only sibling hub comparing permanent DNA base edits (`HERC2` `rs12913832`, `TYR`, `OCA2`) against reversible CRISPRi, epigenetic silencing, ADAR RNA editing, and small-molecule tyrosinase modulation.
 
 ## Scope
 
