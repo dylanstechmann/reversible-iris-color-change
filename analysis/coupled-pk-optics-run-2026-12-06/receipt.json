@@ -1,0 +1,33 @@
+{
+  "schema": "reversible-iris-color-change/coupled-pk-optics-receipt/1",
+  "script": "analysis/simulate_coupled_pk_optics.py",
+  "script_sha256": "90ac50a0b5171bbfca1827f67120faedc50bdbc6de5732d8fd85ea233ac02dd2",
+  "assumptions_sha256": "30397a2d17cfd730c1697eca3578877f6d56b8a9d1779a8f37009fe4a12caa34",
+  "pinned_optics_script_sha256": "4d2cf8a30044308e5a998e599d9a652d772616c5ed0b57550b568f830133e326",
+  "pinned_optics_assumptions_sha256": "eb820aa2e059169c557928a9990983fbae4e201b5aebf48632a7f06b09dd4633",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "outputs": {
+    "COUPLED_PK_OPTICS_REPORT.md": {
+      "bytes": 5517,
+      "sha256": "72f3848270818a7ba6dd382d6d1697f7717bf5d9d355b68b6048eea297ca4481"
+    },
+    "scenario_optics_summary.csv": {
+      "bytes": 1975,
+      "sha256": "cdfcfd2130e04259c0842094f73564af0775bb3324ca69f0bdbfbc2308a617a1"
+    },
+    "optical_trajectories.csv": {
+      "bytes": 155470,
+      "sha256": "a635a8f850838a66ef95c0a8ee34801441abd4fd338ab866b9810c255fd1b665"
+    },
+    "coupled_pk_optics_overview.svg": {
+      "bytes": 240614,
+      "sha256": "1eeb552d5e20f1e4101ff23a3c0e551cb8bbedc27f384b67a18e04ab71b4b2ee"
+    },
+    "summary.json": {
+      "bytes": 8283,
+      "sha256": "223b7db04441879c38aa22d256da73aaa42ff6bf64760edb900334083f42d3cc"
+    }
+  }
+}

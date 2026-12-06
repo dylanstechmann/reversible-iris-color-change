@@ -1,0 +1,41 @@
+{
+  "schema": "reversible-iris-color-change/tpc2-melanophagy-receipt/1",
+  "script": "analysis/audit_tpc2_melanophagy_and_anterior_targets.py",
+  "script_sha256": "771ae3f56477312d7dd7c24280d56138bf058059e86aff0e33e55cc61d35437a",
+  "input_h5ad_sha256": "dc50696b177eb47b5bc5160df69a3ab74aba60dc6a402ad6ebca0e5057c5ec4c",
+  "python": "3.12.16",
+  "outputs": {
+    "TPC2_MELANOPHAGY_REPORT.md": {
+      "bytes": 6026,
+      "sha256": "76db5a5fe230c80845bfa91ffc8be25787aa8f7864a40ee3501126f0363bd573"
+    },
+    "cryoem_channel_pockets.json": {
+      "bytes": 16278,
+      "sha256": "428462b7ef55af4c42b96d0673926403dddbe44a11843cd49b0bea22cc9d0137"
+    },
+    "channel_modulator_descriptors.csv": {
+      "bytes": 984,
+      "sha256": "eec5ed27ba3da4b31bc3047f5921e720c6155301fc93ab6928c23b4a5339d29b"
+    },
+    "gse199013_23gene_panel.csv": {
+      "bytes": 12888,
+      "sha256": "8ae72f261f82b8139772851dc12d2d501371c3b246f530821f126cd12b4609b5"
+    },
+    "codetection_23gene.csv": {
+      "bytes": 1882,
+      "sha256": "839b424291830b022d97c471fba49e06e10958c16937fb57b48157afddbf294a"
+    },
+    "anterior_engineering_buckets.csv": {
+      "bytes": 1731,
+      "sha256": "391affac0829aa287d425f253886dc12bf066aaafa4f0913f97187b7223258d6"
+    },
+    "tpc2_melanophagy_overview.svg": {
+      "bytes": 158712,
+      "sha256": "75ca518a5565809aeb5a2773c84291bc6fb4fc5f1f7cc2c2f7027589c53894eb"
+    },
+    "summary.json": {
+      "bytes": 4263,
+      "sha256": "690adfd2301c3582e4c6f3d30892b0aa5b31022483907417a878a05cc3f21d49"
+    }
+  }
+}

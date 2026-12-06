@@ -1,0 +1,25 @@
+{
+  "schema": "reversible-iris-color-change/ocular-prodrug-library-receipt/1",
+  "script": "analysis/design_ocular_prodrug_library.py",
+  "script_sha256": "cfa2ace3116793f64b37e3c29d3d5139937b4efccc3209c5b35e0d18a229527c",
+  "python": "3.12.16",
+  "rdkit": "2026.09.3",
+  "outputs": {
+    "PRODRUG_LIBRARY_REPORT.md": {
+      "bytes": 6662,
+      "sha256": "a1ae921c942403b626ec248a09326276e118828fc4105d360ec66b10fe1d09c8"
+    },
+    "prodrug_library.csv": {
+      "bytes": 9064,
+      "sha256": "800defcb617c3322311fdee61b2e9684e07d2098b524004a2d2274436b66b51d"
+    },
+    "prodrug_library_overview.svg": {
+      "bytes": 182024,
+      "sha256": "95faf3bf522afa67f0e914daffe6d98be35ae5a1f469b73e931b44f75a3d4c67"
+    },
+    "summary.json": {
+      "bytes": 551,
+      "sha256": "0851cfc272656a1023977dcdc8fb6764fc9ca2b6017d58b6f7d341ac919cbd46"
+    }
+  }
+}
