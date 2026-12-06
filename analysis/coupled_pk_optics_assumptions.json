@@ -1,0 +1,108 @@
+{
+  "status": "hypothetical_uncalibrated_human_eye_color; couples normalized 9-state prodrug ocular-PK & optional pigment-disposal ODE into pinned Sarna & Swartz (1988) layered OpticsV1Model without modifying any pinned optics or exposure script",
+  "optics_assumptions_relpath": "optics-v1-measured-melanin-run-2026-11-09/assumptions.json",
+  "optics_script_relpath": "optics-v1-measured-melanin-run-2026-11-09/simulate_optics_v1.py",
+  "time_unit": "one cytosolic unbound-drug elimination half-life",
+  "cytosol_volume": 1.0,
+  "melanosome_volume": 0.1,
+  "instilled_dose_rate": 100.0,
+  "loading_duration": 60.0,
+  "withdrawal_horizon": 400.0,
+  "tear_drain_half_time": 0.05,
+  "aqueous_prodrug_half_time": 0.5,
+  "base_binding_Kd": 1.0,
+  "base_off_half_time": 1.0,
+  "base_transport_half_time": 1.0,
+  "hypothetical_native_pigment_half_time": 100.0,
+  "hypothetical_added_disposal_half_time": 20.0,
+  "perceptual_thresholds_de00": {
+    "just_noticeable": 2.0,
+    "clear_shift": 5.0,
+    "strong_shift": 10.0
+  },
+  "baselines": [
+    {
+      "id": "dark_brown",
+      "label": "Hypothetical dark brown stroma (4.0 ug/cm^2 eu, 0.20 pheo)",
+      "M_eu0": 4.0,
+      "M_ph0": 0.2,
+      "M_ipe": 3.0
+    },
+    {
+      "id": "hazel_light_brown",
+      "label": "Hypothetical light brown / hazel stroma (1.8 ug/cm^2 eu, 0.35 pheo)",
+      "M_eu0": 1.8,
+      "M_ph0": 0.35,
+      "M_ipe": 3.0
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "diacetate_synthesis_only",
+      "label": "Track A1 diacetate (synthesis inhibition only, slow native turnover)",
+      "is_prodrug": true,
+      "corneal_uptake_fraction": 0.05,
+      "hydrolysis_to_aqueous_ratio": 5.0,
+      "melanin_capacity": 0.0,
+      "added_disposal": false,
+      "persistent_fraction": 0.0
+    },
+    {
+      "id": "diacetate_plus_disposal",
+      "label": "Track A1 diacetate + hypothetical added clearance (disposal complement)",
+      "is_prodrug": true,
+      "corneal_uptake_fraction": 0.05,
+      "hydrolysis_to_aqueous_ratio": 5.0,
+      "melanin_capacity": 0.0,
+      "added_disposal": true,
+      "persistent_fraction": 0.0
+    },
+    {
+      "id": "diacetate_plus_disposal_persistent25",
+      "label": "Track A1 diacetate + added clearance (25% persistent stromal pigment)",
+      "is_prodrug": true,
+      "corneal_uptake_fraction": 0.05,
+      "hydrolysis_to_aqueous_ratio": 5.0,
+      "melanin_capacity": 0.0,
+      "added_disposal": true,
+      "persistent_fraction": 0.25
+    },
+    {
+      "id": "dipivalate_slow_unmask_plus_disposal",
+      "label": "Slow-unmasking dipivalate (k_hyd/k_aq=0.1) + added clearance",
+      "is_prodrug": true,
+      "corneal_uptake_fraction": 0.08,
+      "hydrolysis_to_aqueous_ratio": 0.1,
+      "melanin_capacity": 0.0,
+      "added_disposal": true,
+      "persistent_fraction": 0.0
+    },
+    {
+      "id": "cationic_depot_C10_plus_disposal",
+      "label": "Cationic melanin-depot probe (C=10) + added clearance",
+      "is_prodrug": false,
+      "corneal_uptake_fraction": 0.03,
+      "hydrolysis_to_aqueous_ratio": null,
+      "melanin_capacity": 10.0,
+      "added_disposal": true,
+      "persistent_fraction": 0.0
+    },
+    {
+      "id": "cationic_depot_C100_plus_disposal",
+      "label": "Cationic melanin-depot probe (C=100, double-squeeze) + added clearance",
+      "is_prodrug": false,
+      "corneal_uptake_fraction": 0.03,
+      "hydrolysis_to_aqueous_ratio": null,
+      "melanin_capacity": 100.0,
+      "added_disposal": true,
+      "persistent_fraction": 0.0
+    }
+  ],
+  "solver": {
+    "method": "Radau",
+    "rtol": 1e-9,
+    "atol": 1e-11,
+    "max_step": 2.0
+  },
+  "interpretation": "Maps normalized stromal pigment trajectories through pinned Sarna & Swartz (1988) layered optics. The 550 nm specific-absorbance magnitude remains an order-of-magnitude calibration; not a clinical eye-color prediction."
+}

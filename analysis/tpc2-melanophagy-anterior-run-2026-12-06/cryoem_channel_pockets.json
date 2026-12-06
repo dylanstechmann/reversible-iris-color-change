@@ -1,0 +1,702 @@
+{
+  "schema": "reversible-iris-color-change/cryoem-channel-pockets/1",
+  "model_tier": "experimental_cryoEM",
+  "docking_score_fabricated": false,
+  "entries": {
+    "6NQ0": {
+      "pdb_id": "6NQ0",
+      "target": "TPC2",
+      "uniprot": "Q8NHX9",
+      "state": "PI(3,5)P2_open",
+      "cif_sha256": "7d66cf87f556fed8cc88552a7da683dc0a7590cd98bd7abeec1c6de9359a6b44",
+      "chains": [
+        "A",
+        "B"
+      ],
+      "pore_gate_CA_dists_A": {
+        "THR308_A_to_B_CA_A": 14.93,
+        "TYR312_A_to_B_CA_A": 16.92,
+        "GLN314_A_to_B_CA_A": 23.47,
+        "VAL652_A_to_B_CA_A": 11.88,
+        "ASN653_A_to_B_CA_A": 7.62,
+        "TRP655_A_to_B_CA_A": 16.39,
+        "GLN656_A_to_B_CA_A": 17.09
+      },
+      "ligand_pocket": {
+        "ligand_comp": "EUJ",
+        "found": true,
+        "ligand_heavy_atoms": 47,
+        "contact_cutoff_A": 4.0,
+        "n_contacts": 12,
+        "unique_residue_ids": [
+          "ARG210",
+          "ARG329",
+          "ASN155",
+          "LEU156",
+          "LEU206",
+          "LYS203",
+          "LYS204",
+          "LYS207",
+          "SER200",
+          "SER322",
+          "THR325",
+          "TRP157"
+        ],
+        "contacts": [
+          {
+            "chain": "A",
+            "res": "LYS203",
+            "resseq": 203,
+            "min_dist_A": 2.48
+          },
+          {
+            "chain": "A",
+            "res": "ARG210",
+            "resseq": 210,
+            "min_dist_A": 2.86
+          },
+          {
+            "chain": "A",
+            "res": "ARG329",
+            "resseq": 329,
+            "min_dist_A": 2.93
+          },
+          {
+            "chain": "A",
+            "res": "LYS204",
+            "resseq": 204,
+            "min_dist_A": 2.94
+          },
+          {
+            "chain": "A",
+            "res": "LEU156",
+            "resseq": 156,
+            "min_dist_A": 3.08
+          },
+          {
+            "chain": "A",
+            "res": "LYS207",
+            "resseq": 207,
+            "min_dist_A": 3.08
+          },
+          {
+            "chain": "A",
+            "res": "SER322",
+            "resseq": 322,
+            "min_dist_A": 3.12
+          },
+          {
+            "chain": "A",
+            "res": "TRP157",
+            "resseq": 157,
+            "min_dist_A": 3.33
+          },
+          {
+            "chain": "A",
+            "res": "LEU206",
+            "resseq": 206,
+            "min_dist_A": 3.33
+          },
+          {
+            "chain": "A",
+            "res": "ASN155",
+            "resseq": 155,
+            "min_dist_A": 3.5
+          },
+          {
+            "chain": "A",
+            "res": "THR325",
+            "resseq": 325,
+            "min_dist_A": 3.73
+          },
+          {
+            "chain": "A",
+            "res": "SER200",
+            "resseq": 200,
+            "min_dist_A": 3.97
+          }
+        ]
+      }
+    },
+    "6NQ1": {
+      "pdb_id": "6NQ1",
+      "target": "TPC2",
+      "uniprot": "Q8NHX9",
+      "state": "apo_closed",
+      "cif_sha256": "e00853ecc9aa0ae404979677d04f44ffd0f34d41f55137302342f4cf716f1b19",
+      "chains": [
+        "A",
+        "B"
+      ],
+      "pore_gate_CA_dists_A": {
+        "THR308_A_to_B_CA_A": 11.99,
+        "TYR312_A_to_B_CA_A": 12.8,
+        "GLN314_A_to_B_CA_A": 20.96,
+        "VAL652_A_to_B_CA_A": 11.69,
+        "ASN653_A_to_B_CA_A": 7.36,
+        "TRP655_A_to_B_CA_A": 16.2,
+        "GLN656_A_to_B_CA_A": 17.04
+      }
+    },
+    "6NQ2": {
+      "pdb_id": "6NQ2",
+      "target": "TPC2",
+      "uniprot": "Q8NHX9",
+      "state": "PI(3,5)P2_closed",
+      "cif_sha256": "af7c48c40dba13e43c183f23c39779e15f242fb64eae58fdfd2721389280df4e",
+      "chains": [
+        "A",
+        "B"
+      ],
+      "pore_gate_CA_dists_A": {
+        "THR308_A_to_B_CA_A": 12.29,
+        "TYR312_A_to_B_CA_A": 12.64,
+        "GLN314_A_to_B_CA_A": 21.03,
+        "VAL652_A_to_B_CA_A": 11.52,
+        "ASN653_A_to_B_CA_A": 7.48,
+        "TRP655_A_to_B_CA_A": 16.1,
+        "GLN656_A_to_B_CA_A": 17.13
+      },
+      "ligand_pocket": {
+        "ligand_comp": "EUJ",
+        "found": true,
+        "ligand_heavy_atoms": 47,
+        "contact_cutoff_A": 4.0,
+        "n_contacts": 7,
+        "unique_residue_ids": [
+          "ARG210",
+          "ARG329",
+          "LYS203",
+          "LYS204",
+          "LYS207",
+          "SER200",
+          "TRP157"
+        ],
+        "contacts": [
+          {
+            "chain": "A",
+            "res": "LYS207",
+            "resseq": 207,
+            "min_dist_A": 2.36
+          },
+          {
+            "chain": "A",
+            "res": "ARG210",
+            "resseq": 210,
+            "min_dist_A": 2.93
+          },
+          {
+            "chain": "A",
+            "res": "TRP157",
+            "resseq": 157,
+            "min_dist_A": 3.13
+          },
+          {
+            "chain": "A",
+            "res": "LYS204",
+            "resseq": 204,
+            "min_dist_A": 3.22
+          },
+          {
+            "chain": "A",
+            "res": "SER200",
+            "resseq": 200,
+            "min_dist_A": 3.28
+          },
+          {
+            "chain": "A",
+            "res": "ARG329",
+            "resseq": 329,
+            "min_dist_A": 3.61
+          },
+          {
+            "chain": "A",
+            "res": "LYS203",
+            "resseq": 203,
+            "min_dist_A": 3.97
+          }
+        ]
+      }
+    },
+    "8OUO": {
+      "pdb_id": "8OUO",
+      "target": "TPC2",
+      "uniprot": "Q8NHX9",
+      "state": "antagonist_(S)-SG-094",
+      "cif_sha256": "1e7b3ce4a32c0c379df90608b601cd99a6366df1e722e2c6cdd7ac7c85d598de",
+      "chains": [
+        "A",
+        "B"
+      ],
+      "pore_gate_CA_dists_A": {
+        "THR308_A_to_B_CA_A": 11.74,
+        "TYR312_A_to_B_CA_A": 12.19,
+        "GLN314_A_to_B_CA_A": 20.31,
+        "VAL652_A_to_B_CA_A": 11.52,
+        "ASN653_A_to_B_CA_A": 7.1,
+        "TRP655_A_to_B_CA_A": 15.41,
+        "GLN656_A_to_B_CA_A": 17.5
+      },
+      "ligand_pocket": {
+        "ligand_comp": "W4E",
+        "found": true,
+        "ligand_heavy_atoms": 34,
+        "contact_cutoff_A": 4.0,
+        "n_contacts": 7,
+        "unique_residue_ids": [
+          "ASN439",
+          "ASP435",
+          "ILE225",
+          "ILE558",
+          "PHE555",
+          "SER561",
+          "TYR436"
+        ],
+        "contacts": [
+          {
+            "chain": "A",
+            "res": "ASN439",
+            "resseq": 439,
+            "min_dist_A": 3.17
+          },
+          {
+            "chain": "A",
+            "res": "TYR436",
+            "resseq": 436,
+            "min_dist_A": 3.36
+          },
+          {
+            "chain": "A",
+            "res": "PHE555",
+            "resseq": 555,
+            "min_dist_A": 3.46
+          },
+          {
+            "chain": "A",
+            "res": "ILE558",
+            "resseq": 558,
+            "min_dist_A": 3.48
+          },
+          {
+            "chain": "B",
+            "res": "ILE225",
+            "resseq": 225,
+            "min_dist_A": 3.58
+          },
+          {
+            "chain": "A",
+            "res": "SER561",
+            "resseq": 561,
+            "min_dist_A": 3.64
+          },
+          {
+            "chain": "A",
+            "res": "ASP435",
+            "resseq": 435,
+            "min_dist_A": 3.65
+          }
+        ]
+      }
+    },
+    "5WJ5": {
+      "pdb_id": "5WJ5",
+      "target": "TRPML1",
+      "uniprot": "Q9GZU1",
+      "state": "apo_closed",
+      "cif_sha256": "1a058909634b3384c0341cfe6e1de6caf8e8ca8b45581b4253e23bb81c796636",
+      "chains": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "6E7Z": {
+      "pdb_id": "6E7Z",
+      "target": "TRPML1",
+      "uniprot": "Q9GZU1",
+      "state": "agonist_ML-SA1_plus_PI35P2",
+      "cif_sha256": "7a36bcca22828cac8dcf4cce57f737765641ae1e975ff6cb7f6b97cbc3d605a3",
+      "chains": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "ligand_pocket": {
+        "ligand_comp": "AQV",
+        "found": true,
+        "ligand_heavy_atoms": 27,
+        "contact_cutoff_A": 4.0,
+        "n_contacts": 7,
+        "unique_residue_ids": [
+          "ALA433",
+          "CYS429",
+          "ILE468",
+          "PHE465",
+          "PHE513",
+          "TYR436",
+          "TYR507"
+        ],
+        "contacts": [
+          {
+            "chain": "A",
+            "res": "TYR436",
+            "resseq": 436,
+            "min_dist_A": 1.74
+          },
+          {
+            "chain": "A",
+            "res": "ALA433",
+            "resseq": 433,
+            "min_dist_A": 2.56
+          },
+          {
+            "chain": "A",
+            "res": "PHE465",
+            "resseq": 465,
+            "min_dist_A": 3.24
+          },
+          {
+            "chain": "A",
+            "res": "CYS429",
+            "resseq": 429,
+            "min_dist_A": 3.48
+          },
+          {
+            "chain": "D",
+            "res": "TYR507",
+            "resseq": 507,
+            "min_dist_A": 3.55
+          },
+          {
+            "chain": "A",
+            "res": "ILE468",
+            "resseq": 468,
+            "min_dist_A": 3.62
+          },
+          {
+            "chain": "A",
+            "res": "PHE513",
+            "resseq": 513,
+            "min_dist_A": 3.7
+          }
+        ]
+      },
+      "pi35p2_pocket": {
+        "ligand_comp": "HZ7",
+        "found": true,
+        "ligand_heavy_atoms": 47,
+        "contact_cutoff_A": 4.0,
+        "n_contacts": 8,
+        "unique_residue_ids": [
+          "ARG318",
+          "ARG322",
+          "ARG61",
+          "LEU325",
+          "LYS55",
+          "LYS65",
+          "SER319",
+          "TYR355"
+        ],
+        "contacts": [
+          {
+            "chain": "A",
+            "res": "TYR355",
+            "resseq": 355,
+            "min_dist_A": 2.28
+          },
+          {
+            "chain": "A",
+            "res": "LYS55",
+            "resseq": 55,
+            "min_dist_A": 2.29
+          },
+          {
+            "chain": "A",
+            "res": "ARG318",
+            "resseq": 318,
+            "min_dist_A": 2.41
+          },
+          {
+            "chain": "A",
+            "res": "ARG322",
+            "resseq": 322,
+            "min_dist_A": 2.69
+          },
+          {
+            "chain": "A",
+            "res": "LYS65",
+            "resseq": 65,
+            "min_dist_A": 3.29
+          },
+          {
+            "chain": "A",
+            "res": "ARG61",
+            "resseq": 61,
+            "min_dist_A": 3.5
+          },
+          {
+            "chain": "A",
+            "res": "SER319",
+            "resseq": 319,
+            "min_dist_A": 3.55
+          },
+          {
+            "chain": "A",
+            "res": "LEU325",
+            "resseq": 325,
+            "min_dist_A": 3.68
+          }
+        ]
+      }
+    },
+    "7MGL": {
+      "pdb_id": "7MGL",
+      "target": "TRPML1",
+      "uniprot": "Q9GZU1",
+      "state": "antagonist_ML-SI3",
+      "cif_sha256": "bd11f8c0636f2b0b776647c9d8f8fc4af2a912233639aab4cc048a0b9394b599",
+      "chains": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "ligand_pocket": {
+        "ligand_comp": "ZB4",
+        "found": true,
+        "ligand_heavy_atoms": 30,
+        "contact_cutoff_A": 4.0,
+        "n_contacts": 13,
+        "unique_residue_ids": [
+          "ALA433",
+          "CYS429",
+          "ILE468",
+          "MET508",
+          "PHE505",
+          "PHE513",
+          "SER500",
+          "SER503",
+          "TYR436",
+          "TYR499",
+          "TYR507",
+          "VAL425",
+          "VAL432"
+        ],
+        "contacts": [
+          {
+            "chain": "A",
+            "res": "TYR436",
+            "resseq": 436,
+            "min_dist_A": 2.75
+          },
+          {
+            "chain": "D",
+            "res": "SER503",
+            "resseq": 503,
+            "min_dist_A": 2.85
+          },
+          {
+            "chain": "D",
+            "res": "TYR499",
+            "resseq": 499,
+            "min_dist_A": 3.17
+          },
+          {
+            "chain": "A",
+            "res": "VAL432",
+            "resseq": 432,
+            "min_dist_A": 3.21
+          },
+          {
+            "chain": "A",
+            "res": "CYS429",
+            "resseq": 429,
+            "min_dist_A": 3.22
+          },
+          {
+            "chain": "A",
+            "res": "PHE513",
+            "resseq": 513,
+            "min_dist_A": 3.26
+          },
+          {
+            "chain": "A",
+            "res": "ALA433",
+            "resseq": 433,
+            "min_dist_A": 3.34
+          },
+          {
+            "chain": "A",
+            "res": "ILE468",
+            "resseq": 468,
+            "min_dist_A": 3.37
+          },
+          {
+            "chain": "D",
+            "res": "TYR507",
+            "resseq": 507,
+            "min_dist_A": 3.38
+          },
+          {
+            "chain": "D",
+            "res": "MET508",
+            "resseq": 508,
+            "min_dist_A": 3.61
+          },
+          {
+            "chain": "A",
+            "res": "VAL425",
+            "resseq": 425,
+            "min_dist_A": 3.69
+          },
+          {
+            "chain": "D",
+            "res": "SER500",
+            "resseq": 500,
+            "min_dist_A": 3.8
+          },
+          {
+            "chain": "A",
+            "res": "PHE505",
+            "resseq": 505,
+            "min_dist_A": 3.99
+          }
+        ]
+      }
+    },
+    "9EKS": {
+      "pdb_id": "9EKS",
+      "target": "TRPML1",
+      "uniprot": "Q9GZU1",
+      "state": "agonist_ML2-SA1",
+      "cif_sha256": "95585cc5740dcba2832a92299b4ae918fb186a3569d09a0ece71062cc5b272b3",
+      "chains": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "ligand_pocket": {
+        "ligand_comp": "A1BI6",
+        "found": true,
+        "ligand_heavy_atoms": 18,
+        "contact_cutoff_A": 4.0,
+        "n_contacts": 10,
+        "unique_residue_ids": [
+          "ALA432",
+          "CYS429",
+          "GLY433",
+          "LEU437",
+          "PHE465",
+          "PHE505",
+          "SER461",
+          "TYR436",
+          "TYR499",
+          "TYR507"
+        ],
+        "contacts": [
+          {
+            "chain": "A",
+            "res": "CYS429",
+            "resseq": 429,
+            "min_dist_A": 3.28
+          },
+          {
+            "chain": "A",
+            "res": "SER461",
+            "resseq": 461,
+            "min_dist_A": 3.33
+          },
+          {
+            "chain": "D",
+            "res": "TYR499",
+            "resseq": 499,
+            "min_dist_A": 3.45
+          },
+          {
+            "chain": "A",
+            "res": "GLY433",
+            "resseq": 433,
+            "min_dist_A": 3.53
+          },
+          {
+            "chain": "A",
+            "res": "TYR436",
+            "resseq": 436,
+            "min_dist_A": 3.57
+          },
+          {
+            "chain": "D",
+            "res": "TYR507",
+            "resseq": 507,
+            "min_dist_A": 3.64
+          },
+          {
+            "chain": "A",
+            "res": "PHE465",
+            "resseq": 465,
+            "min_dist_A": 3.7
+          },
+          {
+            "chain": "A",
+            "res": "ALA432",
+            "resseq": 432,
+            "min_dist_A": 3.76
+          },
+          {
+            "chain": "A",
+            "res": "PHE505",
+            "resseq": 505,
+            "min_dist_A": 3.76
+          },
+          {
+            "chain": "A",
+            "res": "LEU437",
+            "resseq": 437,
+            "min_dist_A": 3.77
+          }
+        ]
+      }
+    }
+  },
+  "tpc2_sg094_vs_pi35p2_overlap": {
+    "sg094_contact_count": 7,
+    "pi35p2_contact_count": 12,
+    "shared_residues": [],
+    "distinct_binding_sites": true
+  },
+  "trpml1_agonist_vs_antagonist_overlap": {
+    "ml_sa1_6E7Z_count": 7,
+    "ml2_sa1_9EKS_count": 10,
+    "ml_si3_7MGL_count": 13,
+    "shared_ml_sa1_and_ml_si3": [
+      "ALA433",
+      "CYS429",
+      "ILE468",
+      "PHE513",
+      "TYR436",
+      "TYR507"
+    ],
+    "shared_all_three": [
+      "CYS429",
+      "TYR436",
+      "TYR507"
+    ]
+  },
+  "zero_experimental_structure_targets": {
+    "OCA2": {
+      "uniprot": "Q04671",
+      "rcsb_entries": 0
+    },
+    "SLC45A2": {
+      "uniprot": "Q9UMX9",
+      "rcsb_entries": 0
+    },
+    "GPRC5B": {
+      "uniprot": "Q9NZH0",
+      "rcsb_entries": 0
+    }
+  }
+}

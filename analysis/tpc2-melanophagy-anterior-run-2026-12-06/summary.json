@@ -1,0 +1,125 @@
+{
+  "schema": "reversible-iris-color-change/tpc2-melanophagy-anterior/1",
+  "generated_date": "2026-12-06",
+  "docking_score_fabricated": false,
+  "nuclei_analyzed": 57422,
+  "anchor_pairs_verified": 36,
+  "tpc2_sg094_distinct_from_pi35p2": true,
+  "trpml1_shared_agonist_antagonist_residues": 6,
+  "zero_pdb_targets": [
+    "GPRC5B",
+    "OCA2",
+    "SLC45A2"
+  ],
+  "modulator_count": 6,
+  "engineering_buckets": [
+    {
+      "gene": "PAX3",
+      "engineering_bucket": "transcriptional_promoter_enhancer",
+      "uveal_mel_pct": 93.74,
+      "iris_ppe_pct": 4.24,
+      "iris_ape_pct": 4.34,
+      "vasc_endo_pct": 7.02,
+      "schwann_pct": 14.05,
+      "lymphocyte_pct": 8.57,
+      "anterior_vs_ppe_ratio": 22.1,
+      "notes": "Nuclear neural-crest TF; distinguishes neural-crest anterior melanocytes from optic-cup IPE; Schwann 14.1% caveat"
+    },
+    {
+      "gene": "IRF4",
+      "engineering_bucket": "transcriptional_promoter_enhancer",
+      "uveal_mel_pct": 31.52,
+      "iris_ppe_pct": 1.17,
+      "iris_ape_pct": 1.04,
+      "vasc_endo_pct": 1.75,
+      "schwann_pct": 0.48,
+      "lymphocyte_pct": 5.71,
+      "anterior_vs_ppe_ratio": 26.99,
+      "notes": "Nuclear pigmentation GWAS TF (MITF/TFAP2A axis); ultra-clean anterior vs posterior (>26x), low non-melanocyte background"
+    },
+    {
+      "gene": "SOX10",
+      "engineering_bucket": "transcriptional_promoter_enhancer",
+      "uveal_mel_pct": 68.97,
+      "iris_ppe_pct": 5.42,
+      "iris_ape_pct": 3.46,
+      "vasc_endo_pct": 5.26,
+      "schwann_pct": 57.03,
+      "lymphocyte_pct": 7.14,
+      "anterior_vs_ppe_ratio": 12.74,
+      "notes": "Neural-crest lineage TF; check Schwann cell overlap in GSE199013"
+    },
+    {
+      "gene": "CDH1",
+      "engineering_bucket": "plasma_membrane_surface",
+      "uveal_mel_pct": 49.0,
+      "iris_ppe_pct": 3.97,
+      "iris_ape_pct": 3.77,
+      "vasc_endo_pct": 1.75,
+      "schwann_pct": 4.2,
+      "lymphocyte_pct": 4.29,
+      "anterior_vs_ppe_ratio": 12.34,
+      "notes": "E-cadherin cell-surface adhesion protein; highest strict anterior-stroma ratio (11.4x over every other iris cell type, Vasc_Endo 1.8%)"
+    },
+    {
+      "gene": "GPRC5B",
+      "engineering_bucket": "plasma_membrane_surface",
+      "uveal_mel_pct": 38.86,
+      "iris_ppe_pct": 9.81,
+      "iris_ape_pct": 6.57,
+      "vasc_endo_pct": 8.77,
+      "schwann_pct": 3.23,
+      "lymphocyte_pct": 5.71,
+      "anterior_vs_ppe_ratio": 3.96,
+      "notes": "Orphan Class-C GPCR (0 PDB structures); 38.9% anterior vs 9.8% PPE & 8.8% Vasc_Endo; exploratory surface-targeting lead"
+    },
+    {
+      "gene": "ABCC11",
+      "engineering_bucket": "plasma_membrane_surface",
+      "uveal_mel_pct": 62.21,
+      "iris_ppe_pct": 6.77,
+      "iris_ape_pct": 6.31,
+      "vasc_endo_pct": 7.02,
+      "schwann_pct": 4.36,
+      "lymphocyte_pct": 5.71,
+      "anterior_vs_ppe_ratio": 9.19,
+      "notes": "Membrane ABC transporter; 62.2% anterior vs 6.8% PPE & 7.0% Vasc_Endo"
+    },
+    {
+      "gene": "CD48",
+      "engineering_bucket": "plasma_membrane_surface",
+      "uveal_mel_pct": 52.22,
+      "iris_ppe_pct": 1.39,
+      "iris_ape_pct": 1.14,
+      "vasc_endo_pct": 7.02,
+      "schwann_pct": 2.1,
+      "lymphocyte_pct": 12.86,
+      "anterior_vs_ppe_ratio": 37.48,
+      "notes": "GPI-anchored surface protein; 52.2% anterior vs 1.4% PPE, but 12.9% Lymphocyte immune overlap caveat"
+    },
+    {
+      "gene": "TPCN2",
+      "engineering_bucket": "melanosomal_pH_target",
+      "uveal_mel_pct": 8.73,
+      "iris_ppe_pct": 0.93,
+      "iris_ape_pct": 1.4,
+      "vasc_endo_pct": 0.0,
+      "schwann_pct": 3.23,
+      "lymphocyte_pct": 2.86,
+      "anterior_vs_ppe_ratio": 9.38,
+      "notes": "Lysosomal/melanosomal Na+/Ca2+ channel (4 cryo-EM PDBs incl. 8OUO); bidirectional small-molecule & digenic OCA2 genetics"
+    },
+    {
+      "gene": "MCOLN1",
+      "engineering_bucket": "melanophagy_disposal_target",
+      "uveal_mel_pct": 4.97,
+      "iris_ppe_pct": 4.69,
+      "iris_ape_pct": 3.53,
+      "vasc_endo_pct": 7.02,
+      "schwann_pct": 3.23,
+      "lymphocyte_pct": 0.71,
+      "anterior_vs_ppe_ratio": 1.06,
+      "notes": "TRPML1 melanosomal/lysosomal channel (25 cryo-EM PDBs incl. 6E7Z/7MGL/9EKS); IP3R2-TRPML1-TFEB autophagy axis"
+    }
+  ]
+}

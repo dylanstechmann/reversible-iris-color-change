@@ -1,0 +1,10 @@
+gene,engineering_bucket,uveal_mel_pct,iris_ppe_pct,iris_ape_pct,vasc_endo_pct,schwann_pct,lymphocyte_pct,anterior_vs_ppe_ratio,notes
+PAX3,transcriptional_promoter_enhancer,93.74,4.24,4.34,7.02,14.05,8.57,22.1,Nuclear neural-crest TF; distinguishes neural-crest anterior melanocytes from optic-cup IPE; Schwann 14.1% caveat
+IRF4,transcriptional_promoter_enhancer,31.52,1.17,1.04,1.75,0.48,5.71,26.99,"Nuclear pigmentation GWAS TF (MITF/TFAP2A axis); ultra-clean anterior vs posterior (>26x), low non-melanocyte background"
+SOX10,transcriptional_promoter_enhancer,68.97,5.42,3.46,5.26,57.03,7.14,12.74,Neural-crest lineage TF; check Schwann cell overlap in GSE199013
+CDH1,plasma_membrane_surface,49.0,3.97,3.77,1.75,4.2,4.29,12.34,"E-cadherin cell-surface adhesion protein; highest strict anterior-stroma ratio (11.4x over every other iris cell type, Vasc_Endo 1.8%)"
+GPRC5B,plasma_membrane_surface,38.86,9.81,6.57,8.77,3.23,5.71,3.96,Orphan Class-C GPCR (0 PDB structures); 38.9% anterior vs 9.8% PPE & 8.8% Vasc_Endo; exploratory surface-targeting lead
+ABCC11,plasma_membrane_surface,62.21,6.77,6.31,7.02,4.36,5.71,9.19,Membrane ABC transporter; 62.2% anterior vs 6.8% PPE & 7.0% Vasc_Endo
+CD48,plasma_membrane_surface,52.22,1.39,1.14,7.02,2.1,12.86,37.48,"GPI-anchored surface protein; 52.2% anterior vs 1.4% PPE, but 12.9% Lymphocyte immune overlap caveat"
+TPCN2,melanosomal_pH_target,8.73,0.93,1.4,0.0,3.23,2.86,9.38,Lysosomal/melanosomal Na+/Ca2+ channel (4 cryo-EM PDBs incl. 8OUO); bidirectional small-molecule & digenic OCA2 genetics
+MCOLN1,melanophagy_disposal_target,4.97,4.69,3.53,7.02,3.23,0.71,1.06,TRPML1 melanosomal/lysosomal channel (25 cryo-EM PDBs incl. 6E7Z/7MGL/9EKS); IP3R2-TRPML1-TFEB autophagy axis
