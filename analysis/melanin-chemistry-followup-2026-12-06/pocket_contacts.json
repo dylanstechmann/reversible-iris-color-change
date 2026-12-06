@@ -1,0 +1,350 @@
+{
+  "schema": "reversible-iris-color-change/rcsb-pocket-contacts/1",
+  "contact_cutoff_A": 4.0,
+  "pockets": [
+    {
+      "pdb_id": "7F4H",
+      "target": "MC1R",
+      "uniprot": "Q01726",
+      "cif_sha256": "674a1168f0163ad7758928cb6297c4246f0aa54a81facdf16b8227c8d3f5ebb6",
+      "target_entities": [
+        "5"
+      ],
+      "ligand": "afamelanotide (Melanotan I, NDP-alpha-MSH) (entity 7, len=13)",
+      "ligand_heavy_atoms": 101,
+      "contact_cutoff_A": 4.0,
+      "n_contact_residues": 23,
+      "contact_residues": [
+        "ASP42(R):3.00A",
+        "PHE45(R):3.62A",
+        "GLU94(R):2.88A",
+        "THR95(R):3.35A",
+        "VAL97(R):3.71A",
+        "ILE98(R):3.43A",
+        "LEU113(R):3.40A",
+        "ASP117(R):2.86A",
+        "ASP121(R):2.51A",
+        "THR124(R):3.60A",
+        "CYS125(R):3.55A",
+        "MET128(R):3.61A",
+        "ILE180(R):3.41A",
+        "TYR183(R):2.93A",
+        "LEU189(R):3.56A",
+        "PHE257(R):3.46A",
+        "HIS260(R):2.89A",
+        "LEU261(R):3.83A",
+        "ILE264(R):3.12A",
+        "PRO268(R):3.80A",
+        "PHE277(R):3.62A",
+        "PHE280(R):3.13A",
+        "LEU284(R):3.47A"
+      ],
+      "metal_coordination_3p5A": {
+        "CA": [
+          "ASP121(R):2.25A",
+          "GLU94(R):2.51A",
+          "ASP117(R):2.64A"
+        ]
+      }
+    },
+    {
+      "pdb_id": "7F4I",
+      "target": "MC1R",
+      "uniprot": "Q01726",
+      "cif_sha256": "8c4999bb45d4c91292d712cbba0546ef7bad59680ff4d42d9b290f0a19794f99",
+      "target_entities": [
+        "5"
+      ],
+      "ligand": "SHU9119 (active-state MC1R-Gs agonist) (entity 6, len=7)",
+      "ligand_heavy_atoms": 74,
+      "contact_cutoff_A": 4.0,
+      "n_contact_residues": 20,
+      "contact_residues": [
+        "PHE45(R):3.60A",
+        "GLU94(R):2.85A",
+        "THR95(R):3.02A",
+        "VAL97(R):3.52A",
+        "ILE98(R):3.63A",
+        "ASP117(R):3.49A",
+        "ASP121(R):2.76A",
+        "CYS125(R):3.44A",
+        "MET128(R):3.61A",
+        "ILE180(R):3.80A",
+        "TYR183(R):3.03A",
+        "VAL188(R):3.94A",
+        "LEU189(R):3.20A",
+        "LEU192(R):3.66A",
+        "PHE257(R):3.21A",
+        "HIS260(R):3.18A",
+        "LEU261(R):3.57A",
+        "ILE264(R):3.58A",
+        "PHE280(R):3.13A",
+        "LEU284(R):3.55A"
+      ],
+      "metal_coordination_3p5A": {
+        "CA": [
+          "GLU94(R):2.39A",
+          "ASP121(R):2.45A",
+          "ASP117(R):2.49A"
+        ]
+      }
+    },
+    {
+      "pdb_id": "9K3P",
+      "target": "MC1R",
+      "uniprot": "Q01726",
+      "cif_sha256": "9ff6dcfe3454abc71e692c5c9190b52c679656d4943b2f6ffc7ffc0e23711aed",
+      "target_entities": [
+        "1"
+      ],
+      "ligand": "unliganded constitutive MC1R-Gs complex",
+      "ligand_heavy_atoms": 0,
+      "contact_cutoff_A": 4.0,
+      "n_contact_residues": 0,
+      "contact_residues": [],
+      "metal_coordination_3p5A": {}
+    },
+    {
+      "pdb_id": "5M8Q",
+      "target": "TYRP1",
+      "uniprot": "P17643",
+      "cif_sha256": "99b120081b885205a10887a7ab01540b8430935cc98e78d91d5ff00040a06d96",
+      "target_entities": [
+        "1"
+      ],
+      "ligand": "kojic acid (in TYRP1 triple mutant)",
+      "ligand_heavy_atoms": 40,
+      "contact_cutoff_A": 4.0,
+      "n_contact_residues": 42,
+      "contact_residues": [
+        "HIS192(A):3.46A",
+        "HIS215(A):3.16A",
+        "HIS377(A):3.17A",
+        "ASN378(A):3.29A",
+        "HIS381(A):3.44A",
+        "LEU382(A):3.34A",
+        "GLY389(A):2.87A",
+        "GLN390(A):3.76A",
+        "VAL391(A):3.52A",
+        "SER394(A):2.90A",
+        "HIS192(B):3.81A",
+        "HIS215(B):3.12A",
+        "HIS377(B):3.51A",
+        "ASN378(B):2.91A",
+        "HIS381(B):3.45A",
+        "LEU382(B):3.35A",
+        "GLY388(B):3.73A",
+        "GLY389(B):3.20A",
+        "GLN390(B):3.51A",
+        "VAL391(B):3.23A",
+        "SER394(B):2.83A",
+        "HIS192(C):3.37A",
+        "HIS215(C):2.93A",
+        "HIS377(C):3.29A",
+        "ASN378(C):3.39A",
+        "HIS381(C):3.40A",
+        "LEU382(C):3.78A",
+        "GLY389(C):3.13A",
+        "GLN390(C):3.79A",
+        "VAL391(C):3.57A",
+        "SER394(C):2.46A",
+        "HIS192(D):3.38A",
+        "HIS215(D):3.17A",
+        "HIS377(D):3.19A",
+        "ASN378(D):3.75A",
+        "HIS381(D):3.36A",
+        "LEU382(D):3.05A",
+        "GLY388(D):3.89A",
+        "GLY389(D):3.10A",
+        "GLN390(D):3.83A",
+        "VAL391(D):3.62A",
+        "SER394(D):2.93A"
+      ],
+      "metal_coordination_3p5A": {
+        "ZN": [
+          "HIS381(A):1.62A",
+          "GLU66(C):1.87A",
+          "HIS404(D):1.93A",
+          "HIS404(C):1.98A",
+          "HIS377(D):1.98A",
+          "HIS192(C):2.01A",
+          "HIS404(A):2.04A",
+          "HIS215(D):2.07A",
+          "HIS377(C):2.07A",
+          "GLU66(D):2.07A",
+          "HIS404(B):2.07A",
+          "HIS381(D):2.07A",
+          "HIS215(C):2.08A",
+          "HIS215(A):2.08A",
+          "HIS381(C):2.09A",
+          "HIS100(D):2.14A",
+          "HIS192(D):2.17A",
+          "HIS377(B):2.17A",
+          "HIS377(A):2.18A",
+          "HIS192(A):2.22A",
+          "HIS100(C):2.25A",
+          "HIS381(B):2.28A",
+          "HIS192(B):2.29A",
+          "HIS224(C):2.31A",
+          "HIS215(B):2.34A",
+          "HIS224(A):2.40A",
+          "ARG64(D):2.46A",
+          "HIS224(B):2.62A",
+          "HIS224(D):2.69A"
+        ]
+      }
+    },
+    {
+      "pdb_id": "9EY5",
+      "target": "TYRP1",
+      "uniprot": "P17643",
+      "cif_sha256": "0b5e714c130d22c8b03b8a0fb05972cba07c6a4beb91c0ede84fe8f64e64ff4f",
+      "target_entities": [
+        "1"
+      ],
+      "ligand": "(S)-2,4-dihydroxyphenylalanine (resolved HETATM OTY)",
+      "ligand_heavy_atoms": 14,
+      "contact_cutoff_A": 4.0,
+      "n_contact_residues": 10,
+      "contact_residues": [
+        "HIS192(A):3.84A",
+        "TYR362(A):2.89A",
+        "ARG374(A):3.99A",
+        "HIS377(A):3.60A",
+        "ASN378(A):3.06A",
+        "HIS381(A):3.51A",
+        "LEU382(A):3.98A",
+        "GLY389(A):2.41A",
+        "THR391(A):2.88A",
+        "SER394(A):2.67A"
+      ],
+      "metal_coordination_3p5A": {
+        "ZN": [
+          "GLU66(A):2.05A",
+          "GLU88(A):2.09A",
+          "HIS224(A):2.18A",
+          "HIS377(A):2.19A",
+          "HIS404(A):2.20A",
+          "HIS81(A):2.22A",
+          "HIS192(A):2.22A",
+          "HIS75(A):2.22A",
+          "HIS215(A):2.24A",
+          "HIS381(A):2.25A",
+          "HIS100(A):2.27A"
+        ]
+      }
+    },
+    {
+      "pdb_id": "9EY7",
+      "target": "TYRP1",
+      "uniprot": "P17643",
+      "cif_sha256": "bfd40ff8bc6ffff4b5940e7ed3b791801fe6244a35f54af82aeafb0c09b5decd",
+      "target_entities": [
+        "1"
+      ],
+      "ligand": "(R)-2,4-dihydroxyphenylalanine (resolved HETATM OTY)",
+      "ligand_heavy_atoms": 14,
+      "contact_cutoff_A": 4.0,
+      "n_contact_residues": 11,
+      "contact_residues": [
+        "HIS192(A):3.85A",
+        "HIS215(A):3.98A",
+        "TYR362(A):3.55A",
+        "ARG374(A):2.95A",
+        "HIS377(A):3.62A",
+        "ASN378(A):3.11A",
+        "HIS381(A):3.49A",
+        "LEU382(A):3.85A",
+        "GLY389(A):2.40A",
+        "THR391(A):3.57A",
+        "SER394(A):2.72A"
+      ],
+      "metal_coordination_3p5A": {
+        "ZN": [
+          "GLU66(A):2.05A",
+          "GLU88(A):2.09A",
+          "HIS224(A):2.18A",
+          "HIS377(A):2.19A",
+          "HIS404(A):2.20A",
+          "HIS81(A):2.22A",
+          "HIS192(A):2.22A",
+          "HIS75(A):2.22A",
+          "HIS215(A):2.23A",
+          "HIS381(A):2.25A",
+          "HIS100(A):2.27A"
+        ]
+      }
+    },
+    {
+      "pdb_id": "1T46",
+      "target": "KIT",
+      "uniprot": "P10721",
+      "cif_sha256": "ad9befb02ae76ca91a8b51a1e0469b9e0a09ad8ff969119922e2d566e083b031",
+      "target_entities": [
+        "1"
+      ],
+      "ligand": "imatinib (STI)",
+      "ligand_heavy_atoms": 37,
+      "contact_cutoff_A": 4.0,
+      "n_contact_residues": 22,
+      "contact_residues": [
+        "LEU595(A):3.77A",
+        "VAL603(A):3.77A",
+        "ALA621(A):3.58A",
+        "VAL622(A):3.78A",
+        "LYS623(A):3.39A",
+        "GLU640(A):2.86A",
+        "VAL643(A):3.84A",
+        "LEU644(A):3.32A",
+        "VAL654(A):2.90A",
+        "VAL668(A):3.62A",
+        "THR670(A):2.95A",
+        "TYR672(A):3.45A",
+        "CYS673(A):2.85A",
+        "GLY676(A):3.88A",
+        "CYS788(A):2.84A",
+        "ILE789(A):2.98A",
+        "HIS790(A):3.24A",
+        "ARG791(A):3.87A",
+        "LEU799(A):3.53A",
+        "CYS809(A):3.18A",
+        "ASP810(A):3.08A",
+        "PHE811(A):3.41A"
+      ],
+      "metal_coordination_3p5A": {}
+    },
+    {
+      "pdb_id": "5XPR",
+      "target": "EDNRB",
+      "uniprot": "P24530",
+      "cif_sha256": "ebc34797681f93f5ef68b4b00a6577937ce65b922194c93121114801b3a8b96a",
+      "target_entities": [
+        "1"
+      ],
+      "ligand": "bosentan (ETB antagonist) (resolved HETATM K86)",
+      "ligand_heavy_atoms": 39,
+      "contact_cutoff_A": 4.0,
+      "n_contact_residues": 17,
+      "contact_residues": [
+        "HIS150(A):3.74A",
+        "ASP154(A):2.78A",
+        "PRO178(A):3.61A",
+        "GLN181(A):3.19A",
+        "LYS182(A):2.38A",
+        "VAL185(A):3.47A",
+        "GLU236(A):3.98A",
+        "CYS255(A):3.46A",
+        "LYS273(A):3.05A",
+        "LEU277(A):3.35A",
+        "TYR281(A):3.57A",
+        "TRP336(A):3.44A",
+        "LEU339(A):3.38A",
+        "HIS340(A):3.34A",
+        "ARG343(A):2.73A",
+        "ILE372(A):3.53A",
+        "ALA375(A):3.75A"
+      ],
+      "metal_coordination_3p5A": {}
+    }
+  ]
+}

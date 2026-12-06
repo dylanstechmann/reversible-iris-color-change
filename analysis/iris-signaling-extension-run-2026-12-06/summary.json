@@ -1,0 +1,583 @@
+{
+  "schema": "reversible-iris-color-change/iris-signaling-extension-summary/1",
+  "source_accession": "GSE199013",
+  "cellxgene_collection": "63d03351-06be-478e-a0db-f7a653b6b19b",
+  "cellxgene_dataset": "9a281de7-cee5-4e80-8584-1929f46f152f",
+  "source_bytes": 704151872,
+  "source_sha256": "dc50696b177eb47b5bc5160df69a3ab74aba60dc6a402ad6ebca0e5057c5ec4c",
+  "source_shape": [
+    57422,
+    59413
+  ],
+  "n_primary_nuclei_analyzed": 57422,
+  "n_nonprimary_excluded": 0,
+  "cell_type_counts": {
+    "Uveal_Melanocyte": 17811,
+    "Iris_PPE": 15583,
+    "Iris_Fibro": 11909,
+    "Iris_APE": 9417,
+    "Iris_Sphincter": 1286,
+    "Schwann": 619,
+    "Macrophage": 600,
+    "Lymphocyte": 140,
+    "Vasc_Endo": 57
+  },
+  "source_donor_label_counts": {
+    "sanes2022_Hu0235": 14672,
+    "pooled [sanes2022_Hu0220,sanes2022_Hu0235]": 13664,
+    "pooled [sanes2022_Hu0216,sanes2022_Hu0218]": 11917,
+    "sanes2022_Hu0216": 7898,
+    "sanes2022_Hu0220": 6821,
+    "sanes2022_Hu0218": 2450
+  },
+  "fixed_panel": [
+    {
+      "gene": "TYR",
+      "panel_group": "anchor_pigment",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000077498",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "OCA2",
+      "panel_group": "anchor_pigment",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000104044",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "MITF",
+      "panel_group": "anchor_pigment",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000187098",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "MLANA",
+      "panel_group": "anchor_pigment",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000120215",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "MC1R",
+      "panel_group": "melanocortin_axis",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000258839",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "POMC",
+      "panel_group": "melanocortin_axis",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000115138",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "ASIP",
+      "panel_group": "melanocortin_axis",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000101440",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "MGRN1",
+      "panel_group": "melanocortin_axis",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000102858",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "MRAP2",
+      "panel_group": "melanocortin_axis",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000135324",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "KIT",
+      "panel_group": "non_mc1r_signaling",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000157404",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "KITLG",
+      "panel_group": "non_mc1r_signaling",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000049130",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "EDNRB",
+      "panel_group": "non_mc1r_signaling",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000136160",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "EDN1",
+      "panel_group": "non_mc1r_signaling",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000078401",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "PTGFR",
+      "panel_group": "non_mc1r_signaling",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000122420",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "PTGER2",
+      "panel_group": "non_mc1r_signaling",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000125384",
+      "feature_is_filtered": false
+    },
+    {
+      "gene": "ADRB2",
+      "panel_group": "non_mc1r_signaling",
+      "n_matching_features": 1,
+      "status": "resolved",
+      "feature_id": "ENSG00000169252",
+      "feature_is_filtered": false
+    }
+  ],
+  "anchor_reproducibility_check": {
+    "prior_reference_csv": "/workspace/reversible-iris-color-change/analysis/iris-atlas-run-2026-10-17/target_detection.csv",
+    "prior_reference_sha256": "bc3ba2ec6005b32f4ca5dc3415f1d52d9b91c98d5c127232c44d498fd2389377",
+    "anchor_genes_checked": [
+      "TYR",
+      "OCA2",
+      "MITF",
+      "MLANA"
+    ],
+    "cell_type_gene_cells_verified": 36,
+    "exact_match": true
+  },
+  "headline_detection_by_compartment": {
+    "Uveal_Melanocyte": {
+      "TYR": {
+        "n_detected": 16613,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.932738,
+        "raw_count_sum": 210488
+      },
+      "OCA2": {
+        "n_detected": 9736,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.546628,
+        "raw_count_sum": 75855
+      },
+      "MITF": {
+        "n_detected": 15526,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.871708,
+        "raw_count_sum": 176072
+      },
+      "MLANA": {
+        "n_detected": 13950,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.783224,
+        "raw_count_sum": 61330
+      },
+      "MC1R": {
+        "n_detected": 4,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.000225,
+        "raw_count_sum": 4
+      },
+      "POMC": {
+        "n_detected": 75,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.004211,
+        "raw_count_sum": 78
+      },
+      "ASIP": {
+        "n_detected": 209,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.011734,
+        "raw_count_sum": 223
+      },
+      "MGRN1": {
+        "n_detected": 5078,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.285105,
+        "raw_count_sum": 6729
+      },
+      "MRAP2": {
+        "n_detected": 515,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.028915,
+        "raw_count_sum": 673
+      },
+      "KIT": {
+        "n_detected": 301,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.0169,
+        "raw_count_sum": 447
+      },
+      "KITLG": {
+        "n_detected": 1013,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.056875,
+        "raw_count_sum": 1823
+      },
+      "EDNRB": {
+        "n_detected": 15191,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.8529,
+        "raw_count_sum": 66320
+      },
+      "EDN1": {
+        "n_detected": 12,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.000674,
+        "raw_count_sum": 13
+      },
+      "PTGFR": {
+        "n_detected": 213,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.011959,
+        "raw_count_sum": 261
+      },
+      "PTGER2": {
+        "n_detected": 94,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.005278,
+        "raw_count_sum": 102
+      },
+      "ADRB2": {
+        "n_detected": 141,
+        "n_nuclei": 17811,
+        "detected_fraction": 0.007916,
+        "raw_count_sum": 143
+      }
+    },
+    "Iris_PPE": {
+      "TYR": {
+        "n_detected": 11905,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.763974,
+        "raw_count_sum": 98743
+      },
+      "OCA2": {
+        "n_detected": 13613,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.87358,
+        "raw_count_sum": 72183
+      },
+      "MITF": {
+        "n_detected": 11733,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.752936,
+        "raw_count_sum": 40815
+      },
+      "MLANA": {
+        "n_detected": 12483,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.801065,
+        "raw_count_sum": 55591
+      },
+      "MC1R": {
+        "n_detected": 9,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.000578,
+        "raw_count_sum": 9
+      },
+      "POMC": {
+        "n_detected": 87,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.005583,
+        "raw_count_sum": 89
+      },
+      "ASIP": {
+        "n_detected": 560,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.035937,
+        "raw_count_sum": 599
+      },
+      "MGRN1": {
+        "n_detected": 5149,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.330424,
+        "raw_count_sum": 7089
+      },
+      "MRAP2": {
+        "n_detected": 179,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.011487,
+        "raw_count_sum": 222
+      },
+      "KIT": {
+        "n_detected": 223,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.01431,
+        "raw_count_sum": 655
+      },
+      "KITLG": {
+        "n_detected": 134,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.008599,
+        "raw_count_sum": 179
+      },
+      "EDNRB": {
+        "n_detected": 1160,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.07444,
+        "raw_count_sum": 1730
+      },
+      "EDN1": {
+        "n_detected": 63,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.004043,
+        "raw_count_sum": 69
+      },
+      "PTGFR": {
+        "n_detected": 106,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.006802,
+        "raw_count_sum": 111
+      },
+      "PTGER2": {
+        "n_detected": 113,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.007251,
+        "raw_count_sum": 120
+      },
+      "ADRB2": {
+        "n_detected": 622,
+        "n_nuclei": 15583,
+        "detected_fraction": 0.039915,
+        "raw_count_sum": 669
+      }
+    },
+    "Iris_APE": {
+      "TYR": {
+        "n_detected": 4678,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.496761,
+        "raw_count_sum": 17830
+      },
+      "OCA2": {
+        "n_detected": 5296,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.562387,
+        "raw_count_sum": 16253
+      },
+      "MITF": {
+        "n_detected": 7185,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.762982,
+        "raw_count_sum": 30965
+      },
+      "MLANA": {
+        "n_detected": 2172,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.230647,
+        "raw_count_sum": 3387
+      },
+      "MC1R": {
+        "n_detected": 4,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.000425,
+        "raw_count_sum": 4
+      },
+      "POMC": {
+        "n_detected": 37,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.003929,
+        "raw_count_sum": 37
+      },
+      "ASIP": {
+        "n_detected": 279,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.029627,
+        "raw_count_sum": 291
+      },
+      "MGRN1": {
+        "n_detected": 2803,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.297653,
+        "raw_count_sum": 3691
+      },
+      "MRAP2": {
+        "n_detected": 189,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.02007,
+        "raw_count_sum": 231
+      },
+      "KIT": {
+        "n_detected": 131,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.013911,
+        "raw_count_sum": 203
+      },
+      "KITLG": {
+        "n_detected": 76,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.008071,
+        "raw_count_sum": 96
+      },
+      "EDNRB": {
+        "n_detected": 757,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.080387,
+        "raw_count_sum": 1091
+      },
+      "EDN1": {
+        "n_detected": 35,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.003717,
+        "raw_count_sum": 36
+      },
+      "PTGFR": {
+        "n_detected": 70,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.007433,
+        "raw_count_sum": 80
+      },
+      "PTGER2": {
+        "n_detected": 455,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.048317,
+        "raw_count_sum": 527
+      },
+      "ADRB2": {
+        "n_detected": 48,
+        "n_nuclei": 9417,
+        "detected_fraction": 0.005097,
+        "raw_count_sum": 52
+      }
+    },
+    "Iris_Fibro": {
+      "TYR": {
+        "n_detected": 1334,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.112016,
+        "raw_count_sum": 3778
+      },
+      "OCA2": {
+        "n_detected": 1531,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.128558,
+        "raw_count_sum": 3465
+      },
+      "MITF": {
+        "n_detected": 2195,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.184314,
+        "raw_count_sum": 5898
+      },
+      "MLANA": {
+        "n_detected": 1647,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.138299,
+        "raw_count_sum": 2459
+      },
+      "MC1R": {
+        "n_detected": 2,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.000168,
+        "raw_count_sum": 2
+      },
+      "POMC": {
+        "n_detected": 52,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.004366,
+        "raw_count_sum": 53
+      },
+      "ASIP": {
+        "n_detected": 190,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.015954,
+        "raw_count_sum": 220
+      },
+      "MGRN1": {
+        "n_detected": 2446,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.205391,
+        "raw_count_sum": 3078
+      },
+      "MRAP2": {
+        "n_detected": 109,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.009153,
+        "raw_count_sum": 139
+      },
+      "KIT": {
+        "n_detected": 43,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.003611,
+        "raw_count_sum": 94
+      },
+      "KITLG": {
+        "n_detected": 1936,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.162566,
+        "raw_count_sum": 3828
+      },
+      "EDNRB": {
+        "n_detected": 2132,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.179024,
+        "raw_count_sum": 3568
+      },
+      "EDN1": {
+        "n_detected": 18,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.001511,
+        "raw_count_sum": 19
+      },
+      "PTGFR": {
+        "n_detected": 1235,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.103703,
+        "raw_count_sum": 2045
+      },
+      "PTGER2": {
+        "n_detected": 3718,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.312201,
+        "raw_count_sum": 5727
+      },
+      "ADRB2": {
+        "n_detected": 214,
+        "n_nuclei": 11909,
+        "detected_fraction": 0.01797,
+        "raw_count_sum": 225
+      }
+    }
+  },
+  "selected_count_validation": "All selected values finite, nonnegative and integer; whole transcriptome counts not audited.",
+  "normalization": "Detection above zero in raw counts; no expression normalization, significance test, or causal estimate.",
+  "independence": "Pooled labels overlap individually named donors; the six source donor labels must NEVER be treated as six independent biological replicates.",
+  "snrna_seq_dropout_caveat": "10x 3' single-nucleus RNA-seq has substantial dropout for low-abundance GPCR transcripts (including MC1R, PTGFR, PTGER2, ADRB2). Low or zero nuclear UMI detection is informative relative to abundant lineage transcripts in the same nuclei, but is not proof of protein absence or lack of functional signaling in vivo.",
+  "interpretation": "Transcript detection and co-detection only; does not establish protein abundance, receptor pharmacology, pigment turnover, clinical safety, or drug efficacy.",
+  "evidence_tier_ceiling": "in_silico_or_public_atlas_reanalysis_only",
+  "biological_efficacy_established": false,
+  "human_intervention_authorized": false,
+  "scientific_review": "not_established_by_this_tool",
+  "software": {
+    "anndata": "0.13.5",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  }
+}

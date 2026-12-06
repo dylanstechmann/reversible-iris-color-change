@@ -1,0 +1,42 @@
+{
+  "activity": "melanin-chemistry-and-rcsb-structure-readiness-followup",
+  "script": "analysis/run_melanin_chemistry_followup.py",
+  "script_sha256": "57d8c1c9e0bdbbb31aae86757c0b2e5aa21cfd2ac35da2ce5f0368737c7c346f",
+  "binding_reference_identities_sha256": "ed4b270255e54531f5611298c6e62b56c71484f2f6c9b5a2da27b51435262789",
+  "rdkit_version": "2026.09.3",
+  "seed": 20261206,
+  "outputs": {
+    "CHEMISTRY_FOLLOWUP_REPORT.md": {
+      "sha256": "a838810068c17677cb0c0230d0e6b01d955ecc1550163f79fa2b514449a50c26",
+      "bytes": 7433
+    },
+    "chemistry_followup_overview.svg": {
+      "sha256": "aa4355f564b64c44c77a928d5e4011379f946b6a56554ad25f9761181a9ec025",
+      "bytes": 173808
+    },
+    "extended_descriptors.csv": {
+      "sha256": "f6d330b2a488aa083a28e1fe6ef765a87157c41fb904c4d8726bde6e82f1cd5a",
+      "bytes": 7358
+    },
+    "melanin_binding_coverage.csv": {
+      "sha256": "2c6b7b6544c8c54b24b4cbe7118f05d4719da88e6c3e6569ce3d7ef1ee3a2b74",
+      "bytes": 19907
+    },
+    "pocket_contacts.json": {
+      "sha256": "24987a47e1c2bc88bbd4fb409153767b8856f4c92d341b18ed500a5232acb448",
+      "bytes": 9460
+    },
+    "structure_readiness.json": {
+      "sha256": "2ec5cf07a5dfd5bf99bfc4cc3467cfc2105888ffa9af1024645d934fa021b388",
+      "bytes": 6900
+    },
+    "virtual_cell_extension_requests.json": {
+      "sha256": "3ec384115e5d05e9666ec6a1a15c7690e1326200fe050a17d0cd95840614fd25",
+      "bytes": 3997
+    }
+  },
+  "docking_scores_generated": false,
+  "affinity_predicted": false,
+  "biological_efficacy_established": false,
+  "human_intervention_authorized": false
+}
