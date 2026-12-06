@@ -1,0 +1,96 @@
+{
+  "status": "hypothetical; normalized mechanistic ocular-PK and melanin-reservoir assumptions; no fitted compound doses or human eye-color timelines",
+  "time_unit": "one cytosolic unbound-drug elimination half-life",
+  "concentration_unit": "hypothetical target half-effect concentration (IC50 = 1.0)",
+  "cytosol_volume": 1.0,
+  "melanosome_volume": 0.1,
+  "instilled_dose_rate": 100.0,
+  "loading_duration": 40.0,
+  "withdrawal_horizon": 512.0,
+  "tear_drain_half_time": 0.05,
+  "aqueous_prodrug_half_time": 0.5,
+  "base_binding_Kd": 1.0,
+  "base_off_half_time": 1.0,
+  "base_transport_half_time": 1.0,
+  "hypothetical_native_pigment_half_time": 100.0,
+  "effect_thresholds": [0.5, 0.1],
+  "reversible_window_criteria": {
+    "min_peak_effect": 0.70,
+    "max_time_below_0_5": 15.0,
+    "max_time_below_0_1": 35.0
+  },
+  "archetypes": [
+    {
+      "id": "parent_low_perm",
+      "label": "Unmasked parent (thiamidol / KT-939 archetype)",
+      "is_prodrug": false,
+      "corneal_uptake_fraction": 0.01,
+      "hydrolysis_to_aqueous_ratio": null,
+      "melanin_capacity": 0.0,
+      "binding_Kd": 1.0,
+      "transport_half_time": 1.0
+    },
+    {
+      "id": "diacetate_fast_unmask",
+      "label": "Masked diester, fast unmasking (diacetate archetype)",
+      "is_prodrug": true,
+      "corneal_uptake_fraction": 0.05,
+      "hydrolysis_to_aqueous_ratio": 5.0,
+      "melanin_capacity": 0.0,
+      "binding_Kd": 1.0,
+      "transport_half_time": 1.0
+    },
+    {
+      "id": "diacetate_moderate_unmask",
+      "label": "Masked diester, moderate unmasking (intermediate esterase)",
+      "is_prodrug": true,
+      "corneal_uptake_fraction": 0.05,
+      "hydrolysis_to_aqueous_ratio": 1.0,
+      "melanin_capacity": 0.0,
+      "binding_Kd": 1.0,
+      "transport_half_time": 1.0
+    },
+    {
+      "id": "dipivalate_slow_unmask",
+      "label": "Bulky diester, slow unmasking (dipivalate archetype)",
+      "is_prodrug": true,
+      "corneal_uptake_fraction": 0.08,
+      "hydrolysis_to_aqueous_ratio": 0.1,
+      "melanin_capacity": 0.0,
+      "binding_Kd": 1.0,
+      "transport_half_time": 1.0
+    },
+    {
+      "id": "cationic_depot_mod_bind",
+      "label": "Cationic melanin-affinity probe (moderate capacity C=10)",
+      "is_prodrug": false,
+      "corneal_uptake_fraction": 0.03,
+      "hydrolysis_to_aqueous_ratio": null,
+      "melanin_capacity": 10.0,
+      "binding_Kd": 1.0,
+      "transport_half_time": 1.0
+    },
+    {
+      "id": "cationic_depot_high_bind",
+      "label": "Cationic melanin-affinity probe (high capacity C=100)",
+      "is_prodrug": false,
+      "corneal_uptake_fraction": 0.03,
+      "hydrolysis_to_aqueous_ratio": null,
+      "melanin_capacity": 100.0,
+      "binding_Kd": 1.0,
+      "transport_half_time": 1.0
+    }
+  ],
+  "phase_sweep": {
+    "corneal_uptake_fraction": 0.05,
+    "hydrolysis_to_aqueous_ratios": [0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0],
+    "melanin_capacities": [0.0, 2.0, 5.0, 10.0, 25.0, 50.0, 100.0]
+  },
+  "solver": {
+    "method": "Radau",
+    "rtol": 1e-9,
+    "atol": 1e-11,
+    "max_step": 1.0
+  },
+  "interpretation": "Explores normalized trade-offs between corneal permeation enhancement, ocular esterase unmasking efficiency (k_hyd / k_aq), and melanosomal melanin-depot retention. Not a clinical pharmacokinetic forecast or dosing regimen."
+}

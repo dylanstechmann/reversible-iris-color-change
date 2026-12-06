@@ -1,0 +1,37 @@
+{
+  "schema": "reversible-iris-color-change/iris-anterior-selectivity-receipt/1",
+  "script": "analysis/scan_iris_anterior_selectivity.py",
+  "script_sha256": "dc7b74f94fc087e965941021eeb94331e9329d8a5bda174ce87896d14b54b2b0",
+  "input_sha256": "dc50696b177eb47b5bc5160df69a3ab74aba60dc6a402ad6ebca0e5057c5ec4c",
+  "python": "3.12.16",
+  "outputs": {
+    "ANTERIOR_SELECTIVITY_REPORT.md": {
+      "bytes": 7039,
+      "sha256": "4fc344948426593ee44dfb1dbd79801cf97f767464ecf5f7d164351795dbe038"
+    },
+    "esterase_endothelin_herc2_panel.csv": {
+      "bytes": 10291,
+      "sha256": "5fdf757da53a0a6bff0f98a9c84387a71f7c6a09e61d42e5fd025202b70baf38"
+    },
+    "codetection_summary.csv": {
+      "bytes": 2068,
+      "sha256": "25615bb93f44b5f24e16acd01ea48b88e535f73b4438416905345b22281cd90c"
+    },
+    "anterior_vs_posterior_top50.csv": {
+      "bytes": 4725,
+      "sha256": "7c4456f4db1e370d177da94d1b77ad9309945629180be15cc5add6f70bd94c92"
+    },
+    "anterior_stroma_strict_top30.csv": {
+      "bytes": 2941,
+      "sha256": "d814a2c94fa8d0efeefe78a62a846a42bf211761fb7165069eabe463c20087fc"
+    },
+    "anterior_selectivity_overview.svg": {
+      "bytes": 602440,
+      "sha256": "30cf335850cb17ab817012039aba96beab1d0fc68aa4367209fa7fb6d546bd22"
+    },
+    "summary.json": {
+      "bytes": 648,
+      "sha256": "0a85f76178c3e2cad29554e1066f54b1a7bd9d6fe402d37f9fb2c09a6247c213"
+    }
+  }
+}

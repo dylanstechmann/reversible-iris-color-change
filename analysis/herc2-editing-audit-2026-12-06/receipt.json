@@ -1,0 +1,36 @@
+{
+  "schema": "reversible-iris-color-change/herc2-editing-audit-receipt/1",
+  "script": "analysis/audit_herc2_rs12913832_editing.py",
+  "script_sha256": "396f24b17f588a4fcfa988e3c666849332600b48a7d177222a40609b2cd33291",
+  "python": "3.12.16",
+  "outputs": {
+    "HERC2_EDITING_REPORT.md": {
+      "bytes": 6287,
+      "sha256": "45a4f5549ada0e333cecca110af76a47dd3ccd4e409a343ac65c3d0f15c4d31a"
+    },
+    "grch38_locus_cache.json": {
+      "bytes": 1322,
+      "sha256": "6ddf8a02e0546aad9de454e2df2c04d8cd36d6ff3d3a5dc0a6ace7f05e4f2e04"
+    },
+    "abe_candidates.csv": {
+      "bytes": 1072,
+      "sha256": "1840bab3a28ba7b43b78f0c3c67d390bfb437aa0e25b9f4f8bf95f694e8bf3a0"
+    },
+    "cbe_reversal_candidates.csv": {
+      "bytes": 1106,
+      "sha256": "4b9f4954964899b9a10e2c91cdb9ff2ca0007efe575331bcd41a2d505b1ec3d8"
+    },
+    "crispri_candidates.csv": {
+      "bytes": 5673,
+      "sha256": "ac2f573303a37e75fa645f9ecdee86018042f4ff100878fd638daed46eef85b7"
+    },
+    "herc2_locus_pam_map.svg": {
+      "bytes": 171265,
+      "sha256": "21281fea2e3a8f598eb5469068c61af0dc1a5b1e4dacd59d57ce8d84cd285946"
+    },
+    "summary.json": {
+      "bytes": 609,
+      "sha256": "f53f4cad0a554d0272dd1e2596b72fcefff8f78a36f3052c8d70e8f24561d8d5"
+    }
+  }
+}

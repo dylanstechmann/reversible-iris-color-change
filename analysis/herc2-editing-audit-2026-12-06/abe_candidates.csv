@@ -1,0 +1,6 @@
+guide_id,direction,strand,spacer_5to3,pam_5to3,pam_class,target_pos_1based,genomic_spacer_start,genomic_spacer_end,in_abe8e_window_4_8,bystander_A_positions_abe8e,bystander_A_count_abe8e,clean_intended_only_abe8e,in_y149v_window_5_7,bystander_A_positions_y149v,bystander_A_count_y149v,clean_intended_only_y149v,gc_fraction,has_poly_t_terminator
+ABE_plus_pos8_CAC,A_to_G_brown_to_blue,+,GCATTAAATGTCAAGTTCTG,CAC,SpRY-NRN,8,28120465,28120484,True,"6,7",2,False,False,out_of_window,,False,0.35,False
+ABE_plus_pos7_ACG,A_to_G_brown_to_blue,+,CATTAAATGTCAAGTTCTGC,ACG,SpRY-NYN,7,28120466,28120485,True,"5,6",2,False,True,"5,6",2,False,0.35,False
+ABE_plus_pos6_CGC,A_to_G_brown_to_blue,+,ATTAAATGTCAAGTTCTGCA,CGC,SpG-NGN,6,28120467,28120486,True,"4,5",2,False,True,5,1,False,0.3,False
+ABE_plus_pos5_GCT,A_to_G_brown_to_blue,+,TTAAATGTCAAGTTCTGCAC,GCT,SpRY-NYN,5,28120468,28120487,True,4,1,False,True,none,0,True,0.35,False
+ABE_plus_pos4_CTA,A_to_G_brown_to_blue,+,TAAATGTCAAGTTCTGCACG,CTA,SpRY-NYN,4,28120469,28120488,True,none,0,True,False,out_of_window,,False,0.4,False

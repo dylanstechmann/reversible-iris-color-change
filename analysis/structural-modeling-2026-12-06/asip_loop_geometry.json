@@ -1,0 +1,115 @@
+{
+  "experimental_1Y7J": {
+    "structure_id": "1Y7J",
+    "model_tier": "experimental_NMR",
+    "sequence_93_132": "CVATRNSCKPPAPACCDPCASCYCRFFRSACYCRVLSLNC",
+    "observed_disulfides": [
+      {
+        "pair": "CYS93-CYS108",
+        "sg_dist_A": 2.023
+      },
+      {
+        "pair": "CYS100-CYS114",
+        "sg_dist_A": 1.994
+      },
+      {
+        "pair": "CYS107-CYS125",
+        "sg_dist_A": 1.998
+      },
+      {
+        "pair": "CYS111-CYS132",
+        "sg_dist_A": 2.089
+      },
+      {
+        "pair": "CYS116-CYS123",
+        "sg_dist_A": 1.993
+      }
+    ],
+    "rff_active_loop": {
+      "motif_residues": "ARG117-PHE118-PHE119",
+      "Arg_to_Phe1_CA_A": 3.785,
+      "Phe1_to_Phe2_CA_A": 3.786,
+      "Arg_to_Phe2_CA_A": 6.996,
+      "Arg_CZ_to_Phe2_CG_A": 8.898
+    },
+    "cterm_mc1r_selectivity_loop_125_132": "CRVLSLNC",
+    "cterm_disulfide_span_C125_C132_CA_A": 14.029,
+    "mean_plddt_93_132": null
+  },
+  "experimental_1Y7K": {
+    "structure_id": "1Y7K",
+    "model_tier": "experimental_NMR",
+    "sequence_93_132": "CVATRNSCKPPAPACCDPCASCYCRFFRSACYCRVLSLNC",
+    "observed_disulfides": [
+      {
+        "pair": "CYS93-CYS108",
+        "sg_dist_A": 2.007
+      },
+      {
+        "pair": "CYS100-CYS114",
+        "sg_dist_A": 2.003
+      },
+      {
+        "pair": "CYS107-CYS125",
+        "sg_dist_A": 2.009
+      },
+      {
+        "pair": "CYS111-CYS132",
+        "sg_dist_A": 2.012
+      },
+      {
+        "pair": "CYS116-CYS123",
+        "sg_dist_A": 2.007
+      }
+    ],
+    "rff_active_loop": {
+      "motif_residues": "ARG117-PHE118-PHE119",
+      "Arg_to_Phe1_CA_A": 3.919,
+      "Phe1_to_Phe2_CA_A": 3.934,
+      "Arg_to_Phe2_CA_A": 6.735,
+      "Arg_CZ_to_Phe2_CG_A": 13.992
+    },
+    "cterm_mc1r_selectivity_loop_125_132": "CRVLSLNC",
+    "cterm_disulfide_span_C125_C132_CA_A": 14.574,
+    "mean_plddt_93_132": null
+  },
+  "alphafold_AF_P42127_F1": {
+    "structure_id": "AF-P42127-F1",
+    "model_tier": "non_experimental_alphafold_hypothesis_only",
+    "sequence_93_132": "CVATRNSCKPPAPACCDPCASCQCRFFRSACSCRVLSLNC",
+    "observed_disulfides": [
+      {
+        "pair": "CYS93-CYS108",
+        "sg_dist_A": 2.03
+      },
+      {
+        "pair": "CYS100-CYS114",
+        "sg_dist_A": 2.027
+      },
+      {
+        "pair": "CYS107-CYS125",
+        "sg_dist_A": 2.034
+      },
+      {
+        "pair": "CYS111-CYS132",
+        "sg_dist_A": 2.016
+      },
+      {
+        "pair": "CYS116-CYS123",
+        "sg_dist_A": 2.044
+      }
+    ],
+    "rff_active_loop": {
+      "motif_residues": "ARG117-PHE118-PHE119",
+      "Arg_to_Phe1_CA_A": 3.853,
+      "Phe1_to_Phe2_CA_A": 3.868,
+      "Arg_to_Phe2_CA_A": 5.981,
+      "Arg_CZ_to_Phe2_CG_A": 13.558
+    },
+    "cterm_mc1r_selectivity_loop_125_132": "CRVLSLNC",
+    "cterm_disulfide_span_C125_C132_CA_A": 14.573,
+    "mean_plddt_93_132": 87.6
+  },
+  "af_wt_vs_1Y7J_cterm_ca_rmsd_A": 3.664,
+  "notes": "1Y7J/1Y7K carry stabilizing Q115Y/S124Y substitutions in human ASIP(80-132); the C-terminal loop (125-132) closed by the final disulfide is essential for MC1R selectivity and inverse agonism (Patel et al., 2010 PMID 20831872)."
+}

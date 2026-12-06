@@ -1,0 +1,42 @@
+{
+  "schema": "reversible-iris-color-change/structural-modeling-audit/1",
+  "generated_date": "2026-12-06",
+  "docking_score_fabricated": false,
+  "mc1r_pairwise_ca_rmsd_A": {
+    "7F4I_SHU9119_vs_7F4H_afamelanotide": 0.66,
+    "9K3P_constitutive_vs_7F4H_afamelanotide": 1.329,
+    "9K3P_constitutive_vs_7F4I_SHU9119": 1.319
+  },
+  "mc1r_9k3p_has_ca2_ion": false,
+  "asip_1y7j_disulfide_count": 5,
+  "tyr_vs_tyrp1": {
+    "model_tier": "non_experimental_alphafold_hypothesis_only",
+    "docking_score_fabricated": false,
+    "experimental_reference_pdbs": [
+      "5M8Q (TYRP1+KOJ+2Zn)",
+      "9EY5 (TYRP1+(S)-2,4-DOPA+2Zn)",
+      "9EY7 (TYRP1+(R)-2,4-DOPA+2Zn)"
+    ],
+    "alphafold_model": "AF-P14679-F1-model_v6 (human TYR, UniProt P14679)",
+    "ectodomain_sequence_identity_pct": 47.9,
+    "aligned_pair_count": 428,
+    "all_pair_ca_rmsd_A": 2.435,
+    "core_lt3A_pair_count": 381,
+    "core_lt3A_ca_rmsd_A": 0.95,
+    "tyrp1_ZnA_ZnB_distance_A": 3.524,
+    "tyrp1_koj_cleft_mean_CA_diameter_A": 14.22,
+    "metal_coordinating_histidines_mapped": 6,
+    "metal_coordinating_histidines_all_conserved": true,
+    "pocket_residues_mapped": 19,
+    "divergent_gatekeeper_count": 5,
+    "divergent_gatekeepers": [
+      "SER214->ALA201",
+      "LEU382->ILE368",
+      "GLY388->MET374",
+      "GLY389->SER375",
+      "LEU403->HIS389"
+    ],
+    "mean_tyr_pocket_plddt": 98.01,
+    "min_tyr_pocket_plddt": 95.94
+  }
+}
