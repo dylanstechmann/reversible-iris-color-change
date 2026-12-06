@@ -1,0 +1,1113 @@
+{
+  "schema": "reversible-iris-color-change/pk-optics-uncertainty/1",
+  "generated_date": "2026-12-06",
+  "status": "hypothetical_uncalibrated_human_eye_color; sensitivity over hypothetical prior ranges, NOT clinical probability",
+  "caveat": "Sensitivity over hypothetical prior ranges, NOT clinical probability. All times are normalized to one cytosolic unbound-drug elimination half-life and the 550 nm melanin absorbance magnitude remains an uncalibrated order-of-magnitude assumption.",
+  "seed": 20261206,
+  "sample_count_per_regimen": 128,
+  "ode_integration_count": 256,
+  "evaluation_row_count": 512,
+  "max_relative_mass_residual": 5.911715561524039e-15,
+  "min_state_value": -1.65061009821668e-15,
+  "parameter_order": [
+    "corneal_uptake_fraction",
+    "hydrolysis_to_aqueous_ratio",
+    "melanin_capacity",
+    "base_binding_Kd",
+    "hypothetical_native_pigment_half_time",
+    "hypothetical_added_disposal_half_time",
+    "persistent_fraction"
+  ],
+  "regime_quantiles": [
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "regimen_label": "Track A1 prodrug diester + hypothetical added clearance (disposal complement)",
+      "sample_count": 128,
+      "interpretation_scope": "sensitivity over hypothetical prior ranges, NOT clinical probability",
+      "metrics": {
+        "peak_delta_E00": {
+          "p5": 4.2807,
+          "p25": 7.622,
+          "p50": 9.709,
+          "p75": 12.3791,
+          "p95": 16.004
+        },
+        "end_delta_E00": {
+          "p5": 0.2504,
+          "p25": 1.0673,
+          "p50": 2.0187,
+          "p75": 3.0924,
+          "p95": 4.7778
+        },
+        "time_of_peak_delta_E00": {
+          "p5": 65.0,
+          "p25": 75.0,
+          "p50": 90.0,
+          "p75": 125.0,
+          "p95": 214.5
+        },
+        "recovery_50pct_time": {
+          "p5": 85.0,
+          "p25": 143.75,
+          "p50": 180.0,
+          "p75": 236.25,
+          "p95": 347.25
+        }
+      },
+      "recovery_50pct_evaluable_count": 112,
+      "recovery_50pct_censored_count": 16,
+      "recovery_50pct_censored_fraction": 0.125,
+      "fraction_reaching_clear_shift": 0.9375
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "regimen_label": "Direct cationic melanin-binding depot + hypothetical added clearance",
+      "sample_count": 128,
+      "interpretation_scope": "sensitivity over hypothetical prior ranges, NOT clinical probability",
+      "metrics": {
+        "peak_delta_E00": {
+          "p5": 4.2842,
+          "p25": 9.0071,
+          "p50": 12.0914,
+          "p75": 14.7246,
+          "p95": 18.6609
+        },
+        "end_delta_E00": {
+          "p5": 1.6197,
+          "p25": 3.1221,
+          "p50": 4.598,
+          "p75": 6.5565,
+          "p95": 9.0143
+        },
+        "time_of_peak_delta_E00": {
+          "p5": 70.0,
+          "p25": 110.0,
+          "p50": 145.0,
+          "p75": 200.0,
+          "p95": 450.0
+        },
+        "recovery_50pct_time": {
+          "p5": 124.0,
+          "p25": 185.0,
+          "p50": 265.0,
+          "p75": 315.0,
+          "p95": 386.0
+        }
+      },
+      "recovery_50pct_evaluable_count": 77,
+      "recovery_50pct_censored_count": 51,
+      "recovery_50pct_censored_fraction": 0.398438,
+      "fraction_reaching_clear_shift": 0.929688
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "regimen_label": "Track A1 prodrug diester + hypothetical added clearance (disposal complement)",
+      "sample_count": 128,
+      "interpretation_scope": "sensitivity over hypothetical prior ranges, NOT clinical probability",
+      "metrics": {
+        "peak_delta_E00": {
+          "p5": 3.2572,
+          "p25": 6.1631,
+          "p50": 7.8104,
+          "p75": 9.7843,
+          "p95": 12.2709
+        },
+        "end_delta_E00": {
+          "p5": 0.1655,
+          "p25": 0.7237,
+          "p50": 1.4135,
+          "p75": 2.2505,
+          "p95": 3.7016
+        },
+        "time_of_peak_delta_E00": {
+          "p5": 65.0,
+          "p25": 75.0,
+          "p50": 90.0,
+          "p75": 125.0,
+          "p95": 214.5
+        },
+        "recovery_50pct_time": {
+          "p5": 85.0,
+          "p25": 145.0,
+          "p50": 185.0,
+          "p75": 236.25,
+          "p95": 365.0
+        }
+      },
+      "recovery_50pct_evaluable_count": 116,
+      "recovery_50pct_censored_count": 12,
+      "recovery_50pct_censored_fraction": 0.09375,
+      "fraction_reaching_clear_shift": 0.835938
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "regimen_label": "Direct cationic melanin-binding depot + hypothetical added clearance",
+      "sample_count": 128,
+      "interpretation_scope": "sensitivity over hypothetical prior ranges, NOT clinical probability",
+      "metrics": {
+        "peak_delta_E00": {
+          "p5": 3.2599,
+          "p25": 7.268,
+          "p50": 9.5779,
+          "p75": 11.4166,
+          "p95": 13.9698
+        },
+        "end_delta_E00": {
+          "p5": 1.1187,
+          "p25": 2.2746,
+          "p50": 3.5393,
+          "p75": 5.277,
+          "p95": 7.2736
+        },
+        "time_of_peak_delta_E00": {
+          "p5": 70.0,
+          "p25": 110.0,
+          "p50": 145.0,
+          "p75": 200.0,
+          "p95": 450.0
+        },
+        "recovery_50pct_time": {
+          "p5": 133.5,
+          "p25": 195.0,
+          "p50": 260.0,
+          "p75": 315.0,
+          "p95": 380.0
+        }
+      },
+      "recovery_50pct_evaluable_count": 75,
+      "recovery_50pct_censored_count": 53,
+      "recovery_50pct_censored_fraction": 0.414062,
+      "fraction_reaching_clear_shift": 0.882812
+    }
+  ],
+  "sensitivity_prcc": [
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "corneal_uptake_fraction",
+      "spearman_rho": 0.291093,
+      "prcc": 0.749189,
+      "abs_prcc": 0.749189,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "hydrolysis_to_aqueous_ratio",
+      "spearman_rho": 0.463903,
+      "prcc": 0.829694,
+      "abs_prcc": 0.829694,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "melanin_capacity",
+      "spearman_rho": -0.088153,
+      "prcc": -0.073762,
+      "abs_prcc": 0.073762,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "base_binding_Kd",
+      "spearman_rho": 0.131947,
+      "prcc": 0.515748,
+      "abs_prcc": 0.515748,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "hypothetical_native_pigment_half_time",
+      "spearman_rho": -0.001522,
+      "prcc": 0.024167,
+      "abs_prcc": 0.024167,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "hypothetical_added_disposal_half_time",
+      "spearman_rho": -0.547668,
+      "prcc": -0.846364,
+      "abs_prcc": 0.846364,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "persistent_fraction",
+      "spearman_rho": -0.463823,
+      "prcc": -0.801835,
+      "abs_prcc": 0.801835,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "corneal_uptake_fraction",
+      "spearman_rho": 0.071507,
+      "prcc": 0.217526,
+      "abs_prcc": 0.217526,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "hydrolysis_to_aqueous_ratio",
+      "spearman_rho": 0.04242,
+      "prcc": 0.141631,
+      "abs_prcc": 0.141631,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "melanin_capacity",
+      "spearman_rho": 0.496801,
+      "prcc": 0.813509,
+      "abs_prcc": 0.813509,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "base_binding_Kd",
+      "spearman_rho": -0.380694,
+      "prcc": -0.753097,
+      "abs_prcc": 0.753097,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "hypothetical_native_pigment_half_time",
+      "spearman_rho": 0.742612,
+      "prcc": 0.908268,
+      "abs_prcc": 0.908268,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "hypothetical_added_disposal_half_time",
+      "spearman_rho": -0.039765,
+      "prcc": -0.109382,
+      "abs_prcc": 0.109382,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "persistent_fraction",
+      "spearman_rho": -0.060554,
+      "prcc": -0.266301,
+      "abs_prcc": 0.266301,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "corneal_uptake_fraction",
+      "spearman_rho": -0.24857,
+      "prcc": -0.64315,
+      "abs_prcc": 0.64315,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "hydrolysis_to_aqueous_ratio",
+      "spearman_rho": -0.351979,
+      "prcc": -0.730087,
+      "abs_prcc": 0.730087,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "melanin_capacity",
+      "spearman_rho": 0.679592,
+      "prcc": 0.872501,
+      "abs_prcc": 0.872501,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "base_binding_Kd",
+      "spearman_rho": -0.194006,
+      "prcc": -0.571017,
+      "abs_prcc": 0.571017,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "hypothetical_native_pigment_half_time",
+      "spearman_rho": 0.245789,
+      "prcc": 0.444907,
+      "abs_prcc": 0.444907,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "hypothetical_added_disposal_half_time",
+      "spearman_rho": 0.350346,
+      "prcc": 0.689518,
+      "abs_prcc": 0.689518,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "persistent_fraction",
+      "spearman_rho": 0.140052,
+      "prcc": 0.218689,
+      "abs_prcc": 0.218689,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "corneal_uptake_fraction",
+      "spearman_rho": 0.514581,
+      "prcc": 0.706139,
+      "abs_prcc": 0.706139,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "hydrolysis_to_aqueous_ratio",
+      "spearman_rho": null,
+      "prcc": null,
+      "abs_prcc": null,
+      "status": "undefined_zero_variance",
+      "note": "Fixed/not applicable for this regimen (contains null)"
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "melanin_capacity",
+      "spearman_rho": -0.092445,
+      "prcc": -0.128473,
+      "abs_prcc": 0.128473,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "base_binding_Kd",
+      "spearman_rho": 0.339447,
+      "prcc": 0.278166,
+      "abs_prcc": 0.278166,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "hypothetical_native_pigment_half_time",
+      "spearman_rho": 0.045813,
+      "prcc": 0.081923,
+      "abs_prcc": 0.081923,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "hypothetical_added_disposal_half_time",
+      "spearman_rho": -0.52824,
+      "prcc": -0.67808,
+      "abs_prcc": 0.67808,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "persistent_fraction",
+      "spearman_rho": -0.627999,
+      "prcc": -0.813344,
+      "abs_prcc": 0.813344,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "corneal_uptake_fraction",
+      "spearman_rho": 0.013568,
+      "prcc": 0.044511,
+      "abs_prcc": 0.044511,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "hydrolysis_to_aqueous_ratio",
+      "spearman_rho": null,
+      "prcc": null,
+      "abs_prcc": null,
+      "status": "undefined_zero_variance",
+      "note": "Fixed/not applicable for this regimen (contains null)"
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "melanin_capacity",
+      "spearman_rho": 0.601794,
+      "prcc": 0.743613,
+      "abs_prcc": 0.743613,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "base_binding_Kd",
+      "spearman_rho": -0.216361,
+      "prcc": -0.305778,
+      "abs_prcc": 0.305778,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "hypothetical_native_pigment_half_time",
+      "spearman_rho": 0.483643,
+      "prcc": 0.691513,
+      "abs_prcc": 0.691513,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "hypothetical_added_disposal_half_time",
+      "spearman_rho": -0.045161,
+      "prcc": -0.147173,
+      "abs_prcc": 0.147173,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "persistent_fraction",
+      "spearman_rho": 0.102872,
+      "prcc": 0.113474,
+      "abs_prcc": 0.113474,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "corneal_uptake_fraction",
+      "spearman_rho": -0.485357,
+      "prcc": -0.774146,
+      "abs_prcc": 0.774146,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "hydrolysis_to_aqueous_ratio",
+      "spearman_rho": null,
+      "prcc": null,
+      "abs_prcc": null,
+      "status": "undefined_zero_variance",
+      "note": "Fixed/not applicable for this regimen (contains null)"
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "melanin_capacity",
+      "spearman_rho": 0.659163,
+      "prcc": 0.893758,
+      "abs_prcc": 0.893758,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "base_binding_Kd",
+      "spearman_rho": -0.434355,
+      "prcc": -0.62361,
+      "abs_prcc": 0.62361,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "hypothetical_native_pigment_half_time",
+      "spearman_rho": 0.131205,
+      "prcc": 0.575326,
+      "abs_prcc": 0.575326,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "hypothetical_added_disposal_half_time",
+      "spearman_rho": 0.474469,
+      "prcc": 0.719615,
+      "abs_prcc": 0.719615,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "dark_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "persistent_fraction",
+      "spearman_rho": 0.162192,
+      "prcc": 0.294287,
+      "abs_prcc": 0.294287,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "corneal_uptake_fraction",
+      "spearman_rho": 0.291093,
+      "prcc": 0.749189,
+      "abs_prcc": 0.749189,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "hydrolysis_to_aqueous_ratio",
+      "spearman_rho": 0.463903,
+      "prcc": 0.829694,
+      "abs_prcc": 0.829694,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "melanin_capacity",
+      "spearman_rho": -0.088153,
+      "prcc": -0.073762,
+      "abs_prcc": 0.073762,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "base_binding_Kd",
+      "spearman_rho": 0.131947,
+      "prcc": 0.515748,
+      "abs_prcc": 0.515748,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "hypothetical_native_pigment_half_time",
+      "spearman_rho": -0.001522,
+      "prcc": 0.024167,
+      "abs_prcc": 0.024167,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "hypothetical_added_disposal_half_time",
+      "spearman_rho": -0.547668,
+      "prcc": -0.846364,
+      "abs_prcc": 0.846364,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "persistent_fraction",
+      "spearman_rho": -0.463823,
+      "prcc": -0.801835,
+      "abs_prcc": 0.801835,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "corneal_uptake_fraction",
+      "spearman_rho": 0.071507,
+      "prcc": 0.217526,
+      "abs_prcc": 0.217526,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "hydrolysis_to_aqueous_ratio",
+      "spearman_rho": 0.04242,
+      "prcc": 0.141631,
+      "abs_prcc": 0.141631,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "melanin_capacity",
+      "spearman_rho": 0.496801,
+      "prcc": 0.813509,
+      "abs_prcc": 0.813509,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "base_binding_Kd",
+      "spearman_rho": -0.380694,
+      "prcc": -0.753097,
+      "abs_prcc": 0.753097,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "hypothetical_native_pigment_half_time",
+      "spearman_rho": 0.742612,
+      "prcc": 0.908268,
+      "abs_prcc": 0.908268,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "hypothetical_added_disposal_half_time",
+      "spearman_rho": -0.039765,
+      "prcc": -0.109382,
+      "abs_prcc": 0.109382,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "persistent_fraction",
+      "spearman_rho": -0.060554,
+      "prcc": -0.266301,
+      "abs_prcc": 0.266301,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "corneal_uptake_fraction",
+      "spearman_rho": -0.24857,
+      "prcc": -0.64315,
+      "abs_prcc": 0.64315,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "hydrolysis_to_aqueous_ratio",
+      "spearman_rho": -0.351979,
+      "prcc": -0.730087,
+      "abs_prcc": 0.730087,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "melanin_capacity",
+      "spearman_rho": 0.679592,
+      "prcc": 0.872501,
+      "abs_prcc": 0.872501,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "base_binding_Kd",
+      "spearman_rho": -0.194006,
+      "prcc": -0.571017,
+      "abs_prcc": 0.571017,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "hypothetical_native_pigment_half_time",
+      "spearman_rho": 0.245789,
+      "prcc": 0.444907,
+      "abs_prcc": 0.444907,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "hypothetical_added_disposal_half_time",
+      "spearman_rho": 0.350346,
+      "prcc": 0.689518,
+      "abs_prcc": 0.689518,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "diacetate_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "persistent_fraction",
+      "spearman_rho": 0.140052,
+      "prcc": 0.218689,
+      "abs_prcc": 0.218689,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "corneal_uptake_fraction",
+      "spearman_rho": 0.514581,
+      "prcc": 0.706139,
+      "abs_prcc": 0.706139,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "hydrolysis_to_aqueous_ratio",
+      "spearman_rho": null,
+      "prcc": null,
+      "abs_prcc": null,
+      "status": "undefined_zero_variance",
+      "note": "Fixed/not applicable for this regimen (contains null)"
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "melanin_capacity",
+      "spearman_rho": -0.092445,
+      "prcc": -0.128473,
+      "abs_prcc": 0.128473,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "base_binding_Kd",
+      "spearman_rho": 0.339447,
+      "prcc": 0.278166,
+      "abs_prcc": 0.278166,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "hypothetical_native_pigment_half_time",
+      "spearman_rho": 0.045813,
+      "prcc": 0.081923,
+      "abs_prcc": 0.081923,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "hypothetical_added_disposal_half_time",
+      "spearman_rho": -0.52824,
+      "prcc": -0.67808,
+      "abs_prcc": 0.67808,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "peak_delta_E00",
+      "parameter": "persistent_fraction",
+      "spearman_rho": -0.627999,
+      "prcc": -0.813344,
+      "abs_prcc": 0.813344,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "corneal_uptake_fraction",
+      "spearman_rho": 0.013568,
+      "prcc": 0.044511,
+      "abs_prcc": 0.044511,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "hydrolysis_to_aqueous_ratio",
+      "spearman_rho": null,
+      "prcc": null,
+      "abs_prcc": null,
+      "status": "undefined_zero_variance",
+      "note": "Fixed/not applicable for this regimen (contains null)"
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "melanin_capacity",
+      "spearman_rho": 0.601794,
+      "prcc": 0.743613,
+      "abs_prcc": 0.743613,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "base_binding_Kd",
+      "spearman_rho": -0.216361,
+      "prcc": -0.305778,
+      "abs_prcc": 0.305778,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "hypothetical_native_pigment_half_time",
+      "spearman_rho": 0.483643,
+      "prcc": 0.691513,
+      "abs_prcc": 0.691513,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "hypothetical_added_disposal_half_time",
+      "spearman_rho": -0.045161,
+      "prcc": -0.147173,
+      "abs_prcc": 0.147173,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "end_delta_E00",
+      "parameter": "persistent_fraction",
+      "spearman_rho": 0.102872,
+      "prcc": 0.113474,
+      "abs_prcc": 0.113474,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "corneal_uptake_fraction",
+      "spearman_rho": -0.485357,
+      "prcc": -0.774146,
+      "abs_prcc": 0.774146,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "hydrolysis_to_aqueous_ratio",
+      "spearman_rho": null,
+      "prcc": null,
+      "abs_prcc": null,
+      "status": "undefined_zero_variance",
+      "note": "Fixed/not applicable for this regimen (contains null)"
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "melanin_capacity",
+      "spearman_rho": 0.659163,
+      "prcc": 0.893758,
+      "abs_prcc": 0.893758,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "base_binding_Kd",
+      "spearman_rho": -0.434355,
+      "prcc": -0.62361,
+      "abs_prcc": 0.62361,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "hypothetical_native_pigment_half_time",
+      "spearman_rho": 0.131205,
+      "prcc": 0.575326,
+      "abs_prcc": 0.575326,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "hypothetical_added_disposal_half_time",
+      "spearman_rho": 0.474469,
+      "prcc": 0.719615,
+      "abs_prcc": 0.719615,
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "baseline_id": "hazel_light_brown",
+      "regimen_id": "cationic_depot_plus_disposal",
+      "output_metric": "time_of_peak_delta_E00",
+      "parameter": "persistent_fraction",
+      "spearman_rho": 0.162192,
+      "prcc": 0.294287,
+      "abs_prcc": 0.294287,
+      "status": "ok",
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "reversible-iris-color-change/pk-optics-uncertainty-receipt/1",
+  "script": "analysis/simulate_pk_optics_uncertainty.py",
+  "script_sha256": "b9e24f577995cca3f26da8372bde9975207ca0cbee347e864ca60d5bcfea2396",
+  "assumptions_file": "analysis/pk_optics_uncertainty_assumptions.json",
+  "assumptions_sha256": "99fd9c93de09edc1497d90e191ec1191df764cca866796a7512680cbf0d7252f",
+  "coupled_pk_optics_script_sha256": "90ac50a0b5171bbfca1827f67120faedc50bdbc6de5732d8fd85ea233ac02dd2",
+  "coupled_pk_optics_assumptions_sha256": "30397a2d17cfd730c1697eca3578877f6d56b8a9d1779a8f37009fe4a12caa34",
+  "pinned_optics_script_sha256": "4d2cf8a30044308e5a998e599d9a652d772616c5ed0b57550b568f830133e326",
+  "pinned_optics_assumptions_sha256": "eb820aa2e059169c557928a9990983fbae4e201b5aebf48632a7f06b09dd4633",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "outputs": {
+    "UNCERTAINTY_REPORT.md": {
+      "bytes": 5370,
+      "sha256": "cdfd9cd8c68bf5e51909846a0eadea55d9b5a1805f361e5dd14c86a884bba8c2"
+    },
+    "lhs_samples.csv": {
+      "bytes": 88726,
+      "sha256": "d736ecbc726af8bd5bbd2ffef625954796bfa11afb2157aae6765884ff24f7b9"
+    },
+    "pk_optics_uncertainty_overview.svg": {
+      "bytes": 175463,
+      "sha256": "48b84f8757669824bb444149474a6016661bdd0056c79615fb8860bbfb77c2cb"
+    },
+    "regime_quantiles.csv": {
+      "bytes": 1694,
+      "sha256": "e22b015df23892cf89d19a6c1638d65fb28329d8d4a71d5ace79786795889fc8"
+    },
+    "sensitivity_prcc.csv": {
+      "bytes": 10195,
+      "sha256": "410a80946ac181cf26ba21aa83c60aa43d9e16d95b2f1b760d26fd0a20ad0b11"
+    },
+    "summary.json": {
+      "bytes": 32685,
+      "sha256": "fc18958fceb28a19c9a3934a5856bc4d823ea7c8464fac18fb9d8efd1adb3360"
+    }
+  }
+}
