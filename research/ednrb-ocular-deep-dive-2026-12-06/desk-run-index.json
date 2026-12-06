@@ -1,0 +1,716 @@
+{
+  "blueprint": {
+    "title": "Wave 2 EDNRB anterior-iris selectivity and ophthalmic ester prodrug hydrolysis",
+    "area": "Reversible cosmetic iris pigmentation (Wave 2)",
+    "query": "EDNRB ETB antagonist iris melanocyte ocular blood flow corneal esterase prodrug",
+    "question": "Can topical ETB (EDNRB) blockade exploit the >11x anterior stromal uveal melanocyte enrichment seen in GSE199013 without triggering ocular vascular or IOP toxicity, and what is the primary ophthalmic literature on corneal/iris esterase prodrug hydrolysis?",
+    "who": "Human iridial stromal melanocytes, ocular vascular endothelium, and corneal/anterior-segment tissue.",
+    "what": "EDNRB/ETB receptor antagonists (BQ-788, A-192621, bosentan, macitentan), endothelin-1 melanogenesis, ocular hemodynamics/IOP, and corneal/iris carboxylesterases (CES1/CES2/BCHE) for ophthalmic ester prodrugs (dipivefrin, latanoprost).",
+    "where": "Anterior iris stroma vs posterior IPE, cornea, aqueous humor, and ocular vasculature.",
+    "when": "Acute receptor signaling vs sustained topical exposure and withdrawal.",
+    "why": "GSE199013 showed EDNRB in 85.29% of Uveal_Melanocyte vs 7.44% of Iris_PPE but also 45.61% of Vasc_Endo; Track A1 resorcinol diacetate/dipivalate prodrugs require ocular esterase unmasking.",
+    "how": "Retrieve primary PubMed, Europe PMC, OpenAlex, and PubChem records; cross-check experimental 5XPR bosentan-EDNRB contacts and RDKit descriptors; no clinical or dosing claims.",
+    "falsifier": "ETB blockade impairs ocular/optic-nerve-head blood flow or fails to reduce baseline iris melanocyte pigment; or ocular esterases fail to unmask bulky resorcinol esters.",
+    "desired_changes": "Theoretical evidence audit only; every record verified by PMID/DOI/CID.",
+    "id": "52d33da347714beba1e3cd2b0326f32c",
+    "updated_utc": "2026-12-06T08:29:55.477830+00:00"
+  },
+  "runs": {
+    "ednrb_iris_melanocyte": {
+      "id": "bd9e4a99f2a24fe0b876a925dc0726c3",
+      "kind": "search",
+      "status": "complete",
+      "summary": "10 source records; 3/3 providers succeeded",
+      "request": null,
+      "hit_count": 10,
+      "top_hits": [
+        {
+          "provider": "europepmc",
+          "pmid": "40605698",
+          "doi": "10.1111/ahg.70003",
+          "title": "Genetics of Skin, Hair, and Eye Color in Human Pigmentation Disorders.",
+          "url": "https://europepmc.org/article/MED/40605698"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "21976956",
+          "doi": "",
+          "title": "Complex interactions of Tyrp1 in the eye.",
+          "url": "https://europepmc.org/article/MED/21976956"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1007/s10555-017-9663-3",
+          "title": "The biology of uveal melanoma",
+          "url": "https://doi.org/10.1007/s10555-017-9663-3"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1111/pcmr.12488",
+          "title": "Multiple roles of NF1 in the melanocyte lineage",
+          "url": "https://doi.org/10.1111/pcmr.12488"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.70251/hyjr2348.45525549",
+          "title": "Keratinocyte\u2013Melanocyte Signaling: Molecular Pathways, Pigmentary Disease, and Therapeutic Targets",
+          "url": "https://doi.org/10.70251/hyjr2348.45525549"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.5772/60714",
+          "title": "Current Challenges in Understanding the Story of Skin Pigmentation \u2014 Bridging the Morpho-Anatomical and Functional Aspects of Mammalian Melanocytes",
+          "url": "https://doi.org/10.5772/60714"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1242/dmm.050210",
+          "title": "Disrupting Hedgehog signaling in melanocytes by SUFU knockout leads to ocular melanocytosis and anterior segment malformation",
+          "url": "https://doi.org/10.1242/dmm.050210"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1126/scisignal.adp3967",
+          "title": "The role of signaling pathways mediated by the GPCRs CysLTR1/2 in melanocyte proliferation and senescence",
+          "url": "https://doi.org/10.1126/scisignal.adp3967"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1038/eye.2011.228",
+          "title": "Don\u2019t it make my blue eyes brown: heterochromia and other abnormalities of the iris",
+          "url": "https://doi.org/10.1038/eye.2011.228"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.14288/1.0072689",
+          "title": "Role of Nf1 signaling in regulating pigmentation in the mouse",
+          "url": "https://doi.org/10.14288/1.0072689"
+        }
+      ]
+    },
+    "bq788_melanocyte_pigment": {
+      "id": "12629ef2778c411e93a05051cf9bc013",
+      "kind": "search",
+      "status": "complete",
+      "summary": "12 source records; 3/3 providers succeeded",
+      "request": null,
+      "hit_count": 12,
+      "top_hits": [
+        {
+          "provider": "europepmc",
+          "pmid": "41375091",
+          "doi": "10.3390/molecules30234493",
+          "title": "An Insight on Ellagic Acid Formulations for the Management of Skin Diseases.",
+          "url": "https://europepmc.org/article/MED/41375091"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "31357457",
+          "doi": "10.3390/ijms20153666",
+          "title": "Melanocyte Activation Mechanisms and Rational Therapeutic Treatments of Solar Lentigos.",
+          "url": "https://europepmc.org/article/MED/31357457"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "21225472",
+          "doi": "10.2478/s11658-010-0044-y",
+          "title": "Vertebrate melanophores as potential model for drug discovery and development: a review.",
+          "url": "https://europepmc.org/article/MED/21225472"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "",
+          "doi": "",
+          "title": "Subject Index",
+          "url": "https://europepmc.org/article/PMC/PMC7172550"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "",
+          "title": "BQ-788 (ENDOTHELIN-B RECEPTOR ANTAGONIST) BLOCKS KERATINOCYTE-INDUCED DENDRICITY 01 CULTURED IHELANOCYTES",
+          "url": "https://openalex.org/W2404627126"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1387/ijdb.041951rl",
+          "title": "Endothelin receptor B is required for the expansion of melanocyte precursors and malignant melanoma",
+          "url": "https://doi.org/10.1387/ijdb.041951rl"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.2108/zsj.17.853",
+          "title": "Pigment-Aggregating Action of Endothelins on Medaka Xanthophores",
+          "url": "https://doi.org/10.2108/zsj.17.853"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.3390/ijms20153666",
+          "title": "Melanocyte Activation Mechanisms and Rational Therapeutic Treatments of Solar Lentigos",
+          "url": "https://doi.org/10.3390/ijms20153666"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1002/dvdy.20340",
+          "title": "Cooperative and indispensable roles of endothelin 3 and KIT signalings in melanocyte development",
+          "url": "https://doi.org/10.1002/dvdy.20340"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.25148/etd.fidc007654",
+          "title": "The Immunosuppressive Role of Edn3/Ednrb Signaling in the Melanoma Microenvironment",
+          "url": "https://doi.org/10.25148/etd.fidc007654"
+        }
+      ]
+    },
+    "etb_antagonist_ocular_safety": {
+      "id": "3213e226356841038d25ac24a9cd3f47",
+      "kind": "search",
+      "status": "complete",
+      "summary": "10 source records; 3/3 providers succeeded",
+      "request": null,
+      "hit_count": 10,
+      "top_hits": [
+        {
+          "provider": "europepmc",
+          "pmid": "21054341",
+          "doi": "10.1111/j.1476-5381.2010.01103.x",
+          "title": "Endothelin antagonism as an active principle for glaucoma therapy.",
+          "url": "https://europepmc.org/article/MED/21054341"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "20849847",
+          "doi": "10.1016/j.exer.2010.09.006",
+          "title": "Endothelin, astrocytes and glaucoma.",
+          "url": "https://europepmc.org/article/MED/20849847"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "",
+          "doi": "",
+          "title": "21st European Students' Conference. Promising medical scientists willing to look beyond",
+          "url": "https://europepmc.org/article/PMC/PMC3476935"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "24085684",
+          "doi": "10.1002/art.38216",
+          "title": "Abstracts of the 2013 Annual Meeting of the American College of Rheumatology. October 25-30, 2013. San Diego, California, USA.",
+          "url": "https://europepmc.org/article/MED/24085684"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "",
+          "doi": "",
+          "title": "Posters",
+          "url": "https://europepmc.org/article/PMC/PMC7166345"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1111/j.1476-5381.2010.01103.x",
+          "title": "Endothelin antagonism as an active principle for glaucoma therapy",
+          "url": "https://doi.org/10.1111/j.1476-5381.2010.01103.x"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.17554/j.issn.2409-5680.2015.01.15",
+          "title": "Involvement of Endothelin-1 in the Pathophysiology of Normal-Tension Glaucoma: Sugiyama T. ET-1 & NTG",
+          "url": "https://doi.org/10.17554/j.issn.2409-5680.2015.01.15"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "",
+          "title": "Elucidating the Role of Endothelin-2 (ET-2) in Inherited Photoreceptor Degenerations and the Indirect Effects of Systemic ET-2 Loss",
+          "url": "https://openalex.org/W2778078597"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "",
+          "title": "Fare g\u00f6z\u00fcnde deneysel olarak endotoksinle olu\u015fturulan \u00fcveit modelinde endotelin peptidlerin rol\u00fc",
+          "url": "https://openalex.org/W7241160981"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.70675/13fb27d2z576dz485bzabf9za4b2a6c6e175",
+          "title": "Impact de l'hypoxie intermittente chronique sur la r\u00e9tine et le nerf optique du rat : aspects vasculaire et inflammatoire.",
+          "url": "https://doi.org/10.70675/13fb27d2z576dz485bzabf9za4b2a6c6e175"
+        }
+      ]
+    },
+    "etb_topical_eye": {
+      "id": "96558de9dc9d4dc8be1b9ff5b3240c78",
+      "kind": "search",
+      "status": "complete",
+      "summary": "17 source records; 3/3 providers succeeded",
+      "request": null,
+      "hit_count": 17,
+      "top_hits": [
+        {
+          "provider": "pubmed",
+          "pmid": "12601046",
+          "doi": "10.1167/iovs.02-0482",
+          "title": "Iganidipine, a new water-soluble Ca2+ antagonist: ocular and periocular penetration after instillation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12601046/"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "41578928",
+          "doi": "10.1080/17435889.2025.2608944",
+          "title": "Dual-functional nanoparticle formulations for simultaneous intraocular pressure reduction and neuroprotection in glaucoma: a review.",
+          "url": "https://europepmc.org/article/MED/41578928"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "39770421",
+          "doi": "10.3390/ph17121579",
+          "title": "Ocular and Plasma Pharmacokinetics of Sitagliptin Eye Drops: Preclinical Data.",
+          "url": "https://europepmc.org/article/MED/39770421"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "40417140",
+          "doi": "10.5005/jp-journals-10078-1467",
+          "title": "Role of Endocannabinoids in Glaucoma: A Review.",
+          "url": "https://europepmc.org/article/MED/40417140"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "41734453",
+          "doi": "10.1088/1758-5090/ae49fe",
+          "title": "Implantable ocular therapeutic systems: an insight into their clinical potential in the long-term treatment of ocular diseases.",
+          "url": "https://europepmc.org/article/MED/41734453"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "42883213",
+          "doi": "10.3390/molecules31193447",
+          "title": "Small-Molecule Drugs Approved by the FDA in 2025.",
+          "url": "https://europepmc.org/article/MED/42883213"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "39629058",
+          "doi": "10.2147/opth.s501494",
+          "title": "Adverse Ocular Impact and Emerging Therapeutic Potential of Cannabis and Cannabinoids: A Narrative Review.",
+          "url": "https://europepmc.org/article/MED/39629058"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "38542305",
+          "doi": "10.3390/ijms25063328",
+          "title": "Steroid-Induced Ocular Hypertension in Mice Is Differentially Reduced by Selective EP2, EP3, EP4, and IP Prostanoid Receptor Agonists.",
+          "url": "https://europepmc.org/article/MED/38542305"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "37375739",
+          "doi": "10.3390/ph16060791",
+          "title": "Recently Approved Drugs for Lowering and Controlling Intraocular Pressure to Reduce Vision Loss in Ocular Hypertensive and Glaucoma Patients.",
+          "url": "https://europepmc.org/article/MED/37375739"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.3390/ph17121579",
+          "title": "Ocular and Plasma Pharmacokinetics of Sitagliptin Eye Drops: Preclinical Data",
+          "url": "https://doi.org/10.3390/ph17121579"
+        }
+      ]
+    },
+    "corneal_esterase_prodrug": {
+      "id": "d9f44c23c6cd483dbe78ff69a534569b",
+      "kind": "search",
+      "status": "complete",
+      "summary": "5 source records; 3/3 providers succeeded",
+      "request": null,
+      "hit_count": 5,
+      "top_hits": [
+        {
+          "provider": "europepmc",
+          "pmid": "37530668",
+          "doi": "10.1002/mas.21861",
+          "title": "Mass spectrometry in ocular drug research.",
+          "url": "https://europepmc.org/article/MED/37530668"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.3390/12030373",
+          "title": "Phase I and Phase II Ocular Metabolic Activities and the Role of Metabolism in Ophthalmic Prodrug and Codrug Design and Delivery",
+          "url": "https://doi.org/10.3390/12030373"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "",
+          "title": "Pharmacokinetic and methodological insights into ocular drug development",
+          "url": "https://openalex.org/W3128112093"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1002/mas.21861",
+          "title": "Mass spectrometry in ocular drug research",
+          "url": "https://doi.org/10.1002/mas.21861"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1007/164_2016_22",
+          "title": "Corticosteroids and Anti-Complement Therapy in Retinal Diseases",
+          "url": "https://doi.org/10.1007/164_2016_22"
+        }
+      ]
+    },
+    "iris_ciliary_esterase": {
+      "id": "207d0352a7c7483d9b219b255678b5e2",
+      "kind": "search",
+      "status": "complete",
+      "summary": "20 source records; 3/3 providers succeeded",
+      "request": null,
+      "hit_count": 20,
+      "top_hits": [
+        {
+          "provider": "pubmed",
+          "pmid": "36195336",
+          "doi": "10.1124/dmd.122.000993",
+          "title": "Activity and Expression of Carboxylesterases and Arylacetamide Deacetylase in Human Ocular Tissues.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36195336/"
+        },
+        {
+          "provider": "pubmed",
+          "pmid": "30030098",
+          "doi": "10.1016/j.ejps.2018.07.034",
+          "title": "Esterase activity in porcine and albino rabbit ocular tissues.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30030098/"
+        },
+        {
+          "provider": "pubmed",
+          "pmid": "11324983",
+          "doi": "10.1089/10807680151125492",
+          "title": "In vitro corneal permeation of unoprostone isopropyl (UI) and its metabolism in the isolated pig eye.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11324983/"
+        },
+        {
+          "provider": "pubmed",
+          "pmid": "6842375",
+          "doi": "10.1002/jps.2600720310",
+          "title": "Esterase activities in adult rabbit eyes.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6842375/"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "40896888",
+          "doi": "10.1016/j.dmd.2025.100145",
+          "title": "Characterization of hydrolase activity in ocular tissues of humans and preclinical species.",
+          "url": "https://europepmc.org/article/MED/40896888"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "38399328",
+          "doi": "10.3390/pharmaceutics16020274",
+          "title": "Chemical Insights into Topical Agents in Intraocular Pressure Management: From Glaucoma Etiopathology to Therapeutic Approaches.",
+          "url": "https://europepmc.org/article/MED/38399328"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "41858245",
+          "doi": "10.1002/advs.202521942",
+          "title": "Therapeutic Gases in Biomedicine: Updates on Nitric Oxide and Beyond.",
+          "url": "https://europepmc.org/article/MED/41858245"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "37530668",
+          "doi": "10.1002/mas.21861",
+          "title": "Mass spectrometry in ocular drug research.",
+          "url": "https://europepmc.org/article/MED/37530668"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "36195336",
+          "doi": "10.1124/dmd.122.000993",
+          "title": "Activity and Expression of Carboxylesterases and Arylacetamide Deacetylase in Human Ocular Tissues.",
+          "url": "https://europepmc.org/article/MED/36195336"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "42883213",
+          "doi": "10.3390/molecules31193447",
+          "title": "Small-Molecule Drugs Approved by the FDA in 2025.",
+          "url": "https://europepmc.org/article/MED/42883213"
+        }
+      ]
+    },
+    "herc2_rs12913832_enhancer": {
+      "id": "21073bc6166b44a79e937e4269f6a74e",
+      "kind": "search",
+      "status": "complete",
+      "summary": "13 source records; 3/3 providers succeeded",
+      "request": null,
+      "hit_count": 13,
+      "top_hits": [
+        {
+          "provider": "pubmed",
+          "pmid": "22234890",
+          "doi": "10.1101/gr.128652.111",
+          "title": "HERC2 rs12913832 modulates human pigmentation by attenuating chromatin-loop formation between a long-range enhancer and the OCA2 promoter.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22234890/"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "37628655",
+          "doi": "10.3390/genes14081604",
+          "title": "Forensic DNA Phenotyping: Genes and Genetic Variants for Eye Color Prediction.",
+          "url": "https://europepmc.org/article/MED/37628655"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "22234890",
+          "doi": "10.1101/gr.128652.111",
+          "title": "HERC2 rs12913832 modulates human pigmentation by attenuating chromatin-loop formation between a long-range enhancer and the OCA2 promoter.",
+          "url": "https://europepmc.org/article/MED/22234890"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "18252222",
+          "doi": "10.1016/j.ajhg.2007.11.005",
+          "title": "A single SNP in an evolutionary conserved region within intron 86 of the HERC2 gene determines human blue-brown eye color.",
+          "url": "https://europepmc.org/article/MED/18252222"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "24267888",
+          "doi": "10.1016/j.cell.2013.10.022",
+          "title": "A polymorphism in IRF4 affects human pigmentation through a tyrosinase-dependent MITF/TFAP2A pathway.",
+          "url": "https://europepmc.org/article/MED/24267888"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1101/gr.128652.111",
+          "title": "HERC2 rs12913832 modulates human pigmentation by attenuating chromatin-loop formation between a long-range enhancer and the OCA2 promoter",
+          "url": "https://doi.org/10.1101/gr.128652.111"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1016/j.cell.2013.10.022",
+          "title": "A Polymorphism in IRF4 Affects Human Pigmentation through a Tyrosinase-Dependent MITF/TFAP2A Pathway",
+          "url": "https://doi.org/10.1016/j.cell.2013.10.022"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1111/j.1755-148x.2009.00606.x",
+          "title": "Genetics of human iris colour and patterns",
+          "url": "https://doi.org/10.1111/j.1755-148x.2009.00606.x"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1111/pcmr.12210",
+          "title": "Genetic variation in regulatory DNA elements: the case of OCA 2 transcriptional regulation",
+          "url": "https://doi.org/10.1111/pcmr.12210"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.3390/genes14081604",
+          "title": "Forensic DNA Phenotyping: Genes and Genetic Variants for Eye Color Prediction",
+          "url": "https://doi.org/10.3390/genes14081604"
+        }
+      ]
+    },
+    "asip_mc1r_inverse_agonist": {
+      "id": "5521df3da9d34bba978103baf90c77d8",
+      "kind": "search",
+      "status": "complete",
+      "summary": "8 source records; 3/3 providers succeeded",
+      "request": null,
+      "hit_count": 8,
+      "top_hits": [
+        {
+          "provider": "europepmc",
+          "pmid": "36291616",
+          "doi": "10.3390/biom12101407",
+          "title": "Ligands for Melanocortin Receptors: Beyond Melanocyte-Stimulating Hormones and Adrenocorticotropin.",
+          "url": "https://europepmc.org/article/MED/36291616"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "20831872",
+          "doi": "10.1016/j.jmb.2010.08.054",
+          "title": "Loop-swapped chimeras of the agouti-related protein and the agouti signaling protein identify contacts required for melanocortin 1 receptor selectivity and antagonism.",
+          "url": "https://europepmc.org/article/MED/20831872"
+        },
+        {
+          "provider": "europepmc",
+          "pmid": "17185225",
+          "doi": "10.1016/j.chembiol.2006.10.006",
+          "title": "Structural and molecular evolutionary analysis of Agouti and Agouti-related proteins.",
+          "url": "https://europepmc.org/article/MED/17185225"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.3390/ph19010114",
+          "title": "Blocking ASIP to Protect MC1R Signaling and Mitigate Melanoma Risk: An In Silico Study",
+          "url": "https://doi.org/10.3390/ph19010114"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1016/j.chembiol.2006.10.006",
+          "title": "Structural and Molecular Evolutionary Analysis of Agouti and Agouti-Related Proteins",
+          "url": "https://doi.org/10.1016/j.chembiol.2006.10.006"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.64898/2026.09.03.748715",
+          "title": "Structural basis of endogenous inverse agonism and subtype selectivity at melanocortin receptors",
+          "url": "https://doi.org/10.64898/2026.09.03.748715"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.1016/j.bbadis.2017.04.025",
+          "title": "Molecular signatures of human melanocortin receptors for ligand binding and signaling",
+          "url": "https://doi.org/10.1016/j.bbadis.2017.04.025"
+        },
+        {
+          "provider": "openalex",
+          "pmid": null,
+          "doi": "https://doi.org/10.3390/biom12101407",
+          "title": "Ligands for Melanocortin Receptors: Beyond Melanocyte-Stimulating Hormones and Adrenocorticotropin",
+          "url": "https://doi.org/10.3390/biom12101407"
+        }
+      ]
+    },
+    "compound:bosentan": {
+      "id": "cb1f954ed43748d2824c0aa6fe1514a9",
+      "kind": "compound",
+      "status": "complete",
+      "summary": "1 database structures",
+      "request": null,
+      "molecules": [
+        {
+          "label": "Bosentan",
+          "cid": 104865,
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/104865",
+          "smiles": "COc1ccccc1Oc1c(NS(=O)(=O)c2ccc(C(C)(C)C)cc2)nc(-c2ncccn2)nc1OCCO"
+        }
+      ]
+    },
+    "compound:BQ-788": {
+      "id": "0a04afe1858640f7a3492eab9e987a87",
+      "kind": "compound",
+      "status": "complete",
+      "summary": "1 database structures",
+      "request": null,
+      "molecules": [
+        {
+          "label": "Bq 788",
+          "cid": 16759603,
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/16759603",
+          "smiles": "CCCC[C@H](C(=O)[O-])NC(=O)[C@@H](CC1=CN(C2=CC=CC=C21)C(=O)OC)NC(=O)[C@H](CC(C)(C)C)NC(=O)N3[C@@H](CCC[C@@H]3C)C.[Na+]"
+        }
+      ]
+    },
+    "compound:macitentan": {
+      "id": "aace2d93b3b24414a0b0cffd20aafd13",
+      "kind": "compound",
+      "status": "complete",
+      "summary": "1 database structures",
+      "request": null,
+      "molecules": [
+        {
+          "label": "Macitentan",
+          "cid": 16004692,
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/16004692",
+          "smiles": "CCCNS(=O)(=O)Nc1ncnc(OCCOc2ncc(Br)cn2)c1-c1ccc(Br)cc1"
+        }
+      ]
+    },
+    "compound:ambrisentan": {
+      "id": "4c194b8ecb304ccaba625c969a73f1c7",
+      "kind": "compound",
+      "status": "complete",
+      "summary": "1 database structures",
+      "request": null,
+      "molecules": [
+        {
+          "label": "Ambrisentan",
+          "cid": 6918493,
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6918493",
+          "smiles": "COC(c1ccccc1)(c1ccccc1)[C@H](Oc1nc(C)cc(C)n1)C(=O)O"
+        }
+      ]
+    },
+    "compound:A-192621": {
+      "id": "d3ca96d081b44d89bc45dc9eac261292",
+      "kind": "compound",
+      "status": "complete",
+      "summary": "1 database structures",
+      "request": null,
+      "molecules": [
+        {
+          "label": "A-192621",
+          "cid": 5310991,
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5310991",
+          "smiles": "CCCOc1ccc([C@H]2[C@H](C(=O)O)[C@@H](c3ccc4c(c3)OCO4)CN2CC(=O)Nc2c(CC)cccc2CC)cc1"
+        }
+      ]
+    },
+    "compound:dipivefrin": {
+      "id": "8b2409fd7b054d079d012bb6a9719290",
+      "kind": "compound",
+      "status": "complete",
+      "summary": "1 database structures",
+      "request": null,
+      "molecules": [
+        {
+          "label": "Dipivefrin",
+          "cid": 3105,
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3105",
+          "smiles": "CNCC(O)c1ccc(OC(=O)C(C)(C)C)c(OC(=O)C(C)(C)C)c1"
+        }
+      ]
+    },
+    "compound:latanoprost": {
+      "id": "3cec232fd0e34c89b695a9a11de848e7",
+      "kind": "compound",
+      "status": "complete",
+      "summary": "1 database structures",
+      "request": null,
+      "molecules": [
+        {
+          "label": "Latanoprost",
+          "cid": 5311221,
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5311221",
+          "smiles": "CC(C)OC(=O)CCC/C=C\\C[C@@H]1[C@@H](CC[C@@H](O)CCc2ccccc2)[C@H](O)C[C@@H]1O"
+        }
+      ]
+    }
+  }
+}

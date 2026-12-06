@@ -1,0 +1,36 @@
+{
+  "schema": "reversible-iris-color-change/prodrug-ocular-pk-receipt/1",
+  "script": "analysis/simulate_prodrug_ocular_pk.py",
+  "script_sha256": "3ef546e358e109e85dede253258e2ddd9fe584135e64ad7b520c7cb60e1f7421",
+  "assumptions_file": "analysis/prodrug_ocular_pk_assumptions.json",
+  "assumptions_sha256": "12e06ded04aa9e5ff49b4b97d84b33f8fb257fec25e4c0e96580b1fa296d92dc",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "outputs": {
+    "PRODRUG_PK_REPORT.md": {
+      "bytes": 4414,
+      "sha256": "65102225d3d08c59cd43a595226b53d4281251e993ba5518ce4bf86e718200c1"
+    },
+    "archetype_summary.csv": {
+      "bytes": 1822,
+      "sha256": "fdb5a0bfcd80c1e823090133fce9e2a06726b777799e2dc5cad1e91fb1609986"
+    },
+    "phase_diagram_grid.csv": {
+      "bytes": 12930,
+      "sha256": "94b538c8f48966d4fb14321ee5baa3a9140a97ce472e63adbc02f80028977e70"
+    },
+    "numerical_accounting.json": {
+      "bytes": 220,
+      "sha256": "bf5031f90dbfaa94f13e9f6ab4cd2c4085cf0b6620fda401f82c1d3866cf20ff"
+    },
+    "prodrug_ocular_pk_overview.svg": {
+      "bytes": 204721,
+      "sha256": "33b323c19d4990306e3fec6cc7540e3b9e8baa4ef6ce297207004f9a0fb96733"
+    },
+    "summary.json": {
+      "bytes": 5780,
+      "sha256": "8d87e8ce92a8594c4033fec6af29f72ad5825c06645a95257bc92791745bf8dc"
+    }
+  }
+}

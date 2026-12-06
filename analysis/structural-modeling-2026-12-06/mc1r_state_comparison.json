@@ -1,0 +1,147 @@
+{
+  "model_tier": "experimental_cryoEM",
+  "shared_ca_count": 257,
+  "pairwise_ca_rmsd_A": {
+    "7F4I_SHU9119_vs_7F4H_afamelanotide": 0.66,
+    "9K3P_constitutive_vs_7F4H_afamelanotide": 1.329,
+    "9K3P_constitutive_vs_7F4I_SHU9119": 1.319
+  },
+  "states": {
+    "7F4H_afamelanotide": {
+      "pdb_id": "7F4H",
+      "has_ca2_ion": true,
+      "ca2_ion_min_distances_A": {
+        "GLU94_to_Ca2+": 2.508,
+        "ASP117_to_Ca2+": 2.639,
+        "ASP121_to_Ca2+": 2.255
+      },
+      "verified_motif_residues": {
+        "94": "GLU",
+        "117": "ASP",
+        "121": "ASP",
+        "141": "ASP",
+        "142": "ARG",
+        "143": "TYR",
+        "240": "ALA",
+        "244": "THR",
+        "254": "TRP",
+        "294": "ASP",
+        "295": "PRO",
+        "298": "TYR"
+      },
+      "acidic_triad_CA_dists_A": {
+        "E94_D117": 7.855,
+        "E94_D121": 8.384,
+        "D117_D121": 5.944
+      },
+      "tm3_tm6_cytoplasmic_opening_A": {
+        "R142_CA_to_T242_CA": 13.598,
+        "R142_CA_to_L241_CA": 17.015,
+        "R142_CA_to_I244_CA": 16.381,
+        "R142_CA_to_Y298_CA": 11.296
+      }
+    },
+    "7F4I_SHU9119": {
+      "pdb_id": "7F4I",
+      "has_ca2_ion": true,
+      "ca2_ion_min_distances_A": {
+        "GLU94_to_Ca2+": 2.389,
+        "ASP117_to_Ca2+": 2.494,
+        "ASP121_to_Ca2+": 2.449
+      },
+      "verified_motif_residues": {
+        "94": "GLU",
+        "117": "ASP",
+        "121": "ASP",
+        "141": "ASP",
+        "142": "ARG",
+        "143": "TYR",
+        "240": "ALA",
+        "244": "THR",
+        "254": "TRP",
+        "294": "ASP",
+        "295": "PRO",
+        "298": "TYR"
+      },
+      "acidic_triad_CA_dists_A": {
+        "E94_D117": 7.797,
+        "E94_D121": 8.425,
+        "D117_D121": 6.098
+      },
+      "tm3_tm6_cytoplasmic_opening_A": {
+        "R142_CA_to_T242_CA": 13.833,
+        "R142_CA_to_L241_CA": 17.275,
+        "R142_CA_to_I244_CA": 16.368,
+        "R142_CA_to_Y298_CA": 11.664
+      }
+    },
+    "9K3P_constitutive_unliganded": {
+      "pdb_id": "9K3P",
+      "has_ca2_ion": false,
+      "ca2_ion_min_distances_A": {},
+      "verified_motif_residues": {
+        "94": "GLU",
+        "117": "ASP",
+        "121": "ASP",
+        "141": "ASP",
+        "142": "ARG",
+        "143": "TYR",
+        "240": "ALA",
+        "244": "THR",
+        "254": "TRP",
+        "294": "ASP",
+        "295": "PRO",
+        "298": "TYR"
+      },
+      "acidic_triad_CA_dists_A": {
+        "E94_D117": 7.972,
+        "E94_D121": 8.016,
+        "D117_D121": 6.102
+      },
+      "tm3_tm6_cytoplasmic_opening_A": {
+        "R142_CA_to_T242_CA": 12.766,
+        "R142_CA_to_L241_CA": 16.459,
+        "R142_CA_to_I244_CA": 15.975,
+        "R142_CA_to_Y298_CA": 10.828
+      }
+    }
+  },
+  "aligned_microswitch_shifts_vs_7F4H": {
+    "E94_Ca_pocket": {
+      "7F4I_vs_7F4H_CA_A": 0.402,
+      "9K3P_vs_7F4H_CA_A": 0.774
+    },
+    "D117_Ca_pocket": {
+      "7F4I_vs_7F4H_CA_A": 0.35,
+      "9K3P_vs_7F4H_CA_A": 1.452
+    },
+    "D121_Ca_pocket": {
+      "7F4I_vs_7F4H_CA_A": 0.333,
+      "9K3P_vs_7F4H_CA_A": 1.37
+    },
+    "R142_DRY": {
+      "7F4I_vs_7F4H_CA_A": 0.368,
+      "9K3P_vs_7F4H_CA_A": 0.307
+    },
+    "W254_CWxP": {
+      "7F4I_vs_7F4H_CA_A": 0.333,
+      "9K3P_vs_7F4H_CA_A": 1.253
+    },
+    "Y298_NPxxY": {
+      "7F4I_vs_7F4H_CA_A": 0.134,
+      "9K3P_vs_7F4H_CA_A": 0.526
+    }
+  },
+  "bound_pharmacophore_geometry": {
+    "7F4H_afamelanotide_DPN7_ARG8_TRP9": {
+      "arom_to_Arg_CA_A": 3.818,
+      "Arg_to_Trp_CA_A": 3.813,
+      "arom_to_Trp_CA_A": 7.119
+    },
+    "7F4I_SHU9119_4J2_4_ARG5_TRP6": {
+      "arom_to_Arg_CA_A": 4.207,
+      "Arg_to_Trp_CA_A": 3.826,
+      "arom_to_Trp_CA_A": 7.776
+    }
+  }
+}

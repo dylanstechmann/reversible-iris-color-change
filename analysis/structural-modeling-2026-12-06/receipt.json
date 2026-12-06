@@ -1,0 +1,78 @@
+{
+  "schema": "reversible-iris-color-change/structural-modeling-receipt/1",
+  "script": "analysis/analyze_mc1r_tyr_structural_models.py",
+  "script_sha256": "694f3fdf1aa2c5df32f0b30a9401acc2749eed87dc7b7b3f0fc3427b38f59fcb",
+  "python": "3.12.16",
+  "input_structures_cached_external": {
+    "1Y7J.cif": {
+      "bytes": 1122410,
+      "sha256": "83708189007dd59ee5986f4673cd5ed4d6a0f5e22ed23495d18ac5d39ece007e"
+    },
+    "1Y7K.cif": {
+      "bytes": 1121816,
+      "sha256": "42bb925053d1838b0185bd0facc476854ef1ff9a14c0082491f3dc0f2f431fd5"
+    },
+    "5M8Q.cif": {
+      "bytes": 1573523,
+      "sha256": "99b120081b885205a10887a7ab01540b8430935cc98e78d91d5ff00040a06d96"
+    },
+    "7F4H.cif": {
+      "bytes": 1100087,
+      "sha256": "674a1168f0163ad7758928cb6297c4246f0aa54a81facdf16b8227c8d3f5ebb6"
+    },
+    "7F4I.cif": {
+      "bytes": 915579,
+      "sha256": "8c4999bb45d4c91292d712cbba0546ef7bad59680ff4d42d9b290f0a19794f99"
+    },
+    "9EY5.cif": {
+      "bytes": 508224,
+      "sha256": "0b5e714c130d22c8b03b8a0fb05972cba07c6a4beb91c0ede84fe8f64e64ff4f"
+    },
+    "9EY7.cif": {
+      "bytes": 508529,
+      "sha256": "bfd40ff8bc6ffff4b5940e7ed3b791801fe6244a35f54af82aeafb0c09b5decd"
+    },
+    "9K3P.cif": {
+      "bytes": 1015201,
+      "sha256": "9ff6dcfe3454abc71e692c5c9190b52c679656d4943b2f6ffc7ffc0e23711aed"
+    },
+    "AF-P14679-F1-model_v6.cif": {
+      "bytes": 500452,
+      "sha256": "45b56f7c5ab4e432783b8db4d2baef2ed06cd3fdc9fb143abbc17b1a4eb18c40"
+    },
+    "AF-P42127-F1-model_v6.cif": {
+      "bytes": 129399,
+      "sha256": "49d509de555172bbde7dc4901768aec02777ce296911da87a0d9ffb2336adaf2"
+    }
+  },
+  "outputs": {
+    "STRUCTURAL_MODELING_REPORT.md": {
+      "bytes": 6070,
+      "sha256": "3e77d48c08b1c9eb54307d738b1aff7bafcb4a81af36bf53812a69ff5265ab8d"
+    },
+    "mc1r_state_comparison.json": {
+      "bytes": 3686,
+      "sha256": "3d730467b4a7f34d2ab99c2cf6fb47473e6f14b82c08638e9f27cceb65befa3f"
+    },
+    "asip_loop_geometry.json": {
+      "bytes": 3125,
+      "sha256": "0d77cefb69fc8435e6900dcb94171f7b1167aece4203ef405c84170902d8cdff"
+    },
+    "tyr_tyrp1_pocket_mapping.csv": {
+      "bytes": 1766,
+      "sha256": "f751bb0274d58cbc1241d34ce793ffe6cca8da551e960df77f1a2f5a1ff4d3e2"
+    },
+    "prodrug_steric_comparison.csv": {
+      "bytes": 556,
+      "sha256": "4821746fbf620d9369565883ed480e94261a391122fdfc08da8ee9569faadc1d"
+    },
+    "structural_modeling_overview.svg": {
+      "bytes": 185288,
+      "sha256": "659857e5f61d33a01b5df0afcdfc9eb846f57485dfbf50d194884962a97a3767"
+    },
+    "summary.json": {
+      "bytes": 1420,
+      "sha256": "1d1e5d74d967df19eeb82e466858c01b2320e0be6a25c441407b41e3a3a76516"
+    }
+  }
+}
