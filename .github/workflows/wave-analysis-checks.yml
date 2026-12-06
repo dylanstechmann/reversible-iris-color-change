@@ -22,16 +22,20 @@ jobs:
           python -m pip install --only-binary=:all: numpy scipy matplotlib
       - name: Verify pinned artifact SHA-256 receipts
         run: python -B analysis/verify_artifacts.py
+      - name: Verify Wave 1-3 SHA-256 receipts and explorer determinism
+        run: python -B analysis/verify_wave_receipts.py --check-explorer
       - name: Verify settlement gate readiness when present on branch
         run: |
           if [ -f analysis/gate_readiness_summary.py ]; then
             python -B analysis/gate_readiness_summary.py check
           fi
-      - name: Run offline Wave 1-3 receipt, PK, optics, HERC2 & explorer tests
+      - name: Run offline Wave 1-4 receipt, PK, optics, HERC2 & explorer tests
         run: |
           python -B -m unittest \
             analysis/test_strata_and_desk_receipt.py \
             analysis/test_prodrug_ocular_pk.py \
             analysis/test_herc2_rs12913832_editing.py \
             analysis/test_coupled_pk_optics.py \
-            analysis/test_iris_explorer.py -v
+            analysis/test_iris_explorer.py \
+            analysis/test_verify_wave_receipts.py \
+            analysis/test_g0b_gate_criteria.py -v

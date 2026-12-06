@@ -5,10 +5,11 @@ tables, and all receipted Wave 1-3 JSON/CSV outputs to emit a single zero-depend
 interactive HTML explorer at `docs/iris-research-explorer.html`.
 
 Follows the playground data-explorer pattern and Modern Web Guidance standards
-(color-scheme: dark on :root, accessible role=tablist/tabpanel keyboard navigation,
-non-color-only aria-selected indicators, responsive container-query sticky tables,
-native accent-color form controls with fallbacks, and live natural-language prompt
-output with clipboard copy).
+(dark/light color-scheme support with user toggle, accessible role=tablist/tabpanel
+roving-tabindex keyboard navigation, aria-live status announcements, non-color-only
+aria-selected indicators, responsive container-query sticky tables, native
+accent-color form controls with fallbacks, URL-hash state sharing, zero-backend
+CSV/JSON export, archetype overlay comparison, and live natural-language prompt output).
 """
 from __future__ import annotations
 
@@ -69,8 +70,26 @@ def collect_explorer_payload() -> dict[str, Any]:
         "cie_white": [round(v, 6) for v in om.colorimetry["white"]],
     }
 
-    # 2. Coupled PK-optics reference summary
+    # 2. Coupled PK-optics reference summary + compact receipted SciPy trajectories for overlay
     coupled = _read_json(ANALYSIS_DIR / "coupled-pk-optics-run-2026-12-06" / "summary.json")["scenarios"]
+    traj_by_key: dict[str, list[list[float]]] = {}
+    traj_csv = ANALYSIS_DIR / "coupled-pk-optics-run-2026-12-06" / "optical_trajectories.csv"
+    if traj_csv.is_file():
+        grouped: dict[str, list[dict[str, str]]] = {}
+        for row in _read_csv(traj_csv):
+            key = f"{row['baseline_id']}:{row['scenario_id']}"
+            grouped.setdefault(key, []).append(row)
+        for key, rows in sorted(grouped.items()):
+            peak_idx = max(range(len(rows)), key=lambda i: float(rows[i]["delta_E00"]))
+            keep = set(range(0, len(rows), 2)) | {0, len(rows) - 1, peak_idx}
+            traj_by_key[key] = [
+                [
+                    round(float(rows[i]["time"]), 2),
+                    round(float(rows[i]["delta_E00"]), 3),
+                    round(float(rows[i]["pigment_fraction"]), 4),
+                ]
+                for i in sorted(keep)
+            ]
 
     # 3. GSE199013 merged gene table (signaling + esterases/endothelin + 23-gene TPC2/melanophagy + strict 30)
     gene_map: dict[str, dict[str, Any]] = {}
@@ -217,6 +236,7 @@ def collect_explorer_payload() -> dict[str, Any]:
         "generated_date": "2026-12-06",
         "optics": optics_bundle,
         "coupled_summary": coupled,
+        "coupled_trajectories": traj_by_key,
         "gse_genes": gse_genes,
         "compounds": prodrugs + modulators,
         "herc2": herc2_bundle,
@@ -225,12 +245,12 @@ def collect_explorer_payload() -> dict[str, Any]:
 
 
 HTML_TEMPLATE = """<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>Reversible Iris Color Change — Interactive Research Explorer (Waves 1–3)</title>
+<meta name="color-scheme" content="dark light">
+<title>Reversible Iris Color Change — Interactive Research Explorer (Waves 1–4)</title>
 <style>
   :root {
     color-scheme: dark;
@@ -238,17 +258,61 @@ HTML_TEMPLATE = """<!doctype html>
     --surface: #141a24;
     --surface-2: #1b2331;
     --border: #2a3548;
+    --row-border: #1e2736;
+    --row-hover: #1a2434;
     --text: #e7edf7;
     --muted: #98a6bd;
     --accent: #4dd0e1;
+    --accent-contrast: #061217;
     --accent-2: #66bb6a;
     --warn: #ffb74d;
     --danger: #ef5350;
+    --compare: #e066ff;
+    --chart-bg: #0f141d;
+    --chart-dose: #172434;
+    --chart-axis: #38465d;
+    --preset-active-bg: #162936;
+    --disclaimer-bg: #131922;
+    --prompt-fg: #c7d6ec;
+    --badge-ok-border: #2e7d32;
+    --badge-ok-fg: #81c784;
+    --badge-warn-border: #9c6514;
+    --badge-danger-border: #9e2a2b;
+    --badge-danger-fg: #ff8a80;
     --radius: 10px;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     accent-color: var(--accent);
     scrollbar-color: #3a4a63 var(--bg);
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #edf2f8;
+    --border: #cbd5e1;
+    --row-border: #e2e8f0;
+    --row-hover: #e6eef7;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #00738c;
+    --accent-contrast: #ffffff;
+    --accent-2: #1b7a3d;
+    --warn: #b45309;
+    --danger: #b91c1c;
+    --compare: #9c17b8;
+    --chart-bg: #f8fafc;
+    --chart-dose: #dbeafe;
+    --chart-axis: #94a3b8;
+    --preset-active-bg: #e0f2fe;
+    --disclaimer-bg: #f1f5f9;
+    --prompt-fg: #1e293b;
+    --badge-ok-border: #1b7a3d;
+    --badge-ok-fg: #166534;
+    --badge-warn-border: #b45309;
+    --badge-danger-border: #b91c1c;
+    --badge-danger-fg: #991b1b;
+    scrollbar-color: #94a3b8 var(--bg);
   }
   @supports not (accent-color: auto) {
     input[type="range"] { -webkit-appearance: none; appearance: none; background: var(--border); height: 6px; border-radius: 4px; }
@@ -260,29 +324,32 @@ HTML_TEMPLATE = """<!doctype html>
     line-height: 1.45; min-height: 100vh; display: flex; flex-direction: column;
   }
   header {
-    padding: 1rem 1.4rem 0.7rem; border-bottom: 1px solid var(--border); background: var(--surface);
-    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.6rem;
+    padding: 0.9rem 1.4rem 0.7rem; border-bottom: 1px solid var(--border); background: var(--surface);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
   }
-  header h1 { margin: 0; font-size: 1.18rem; letter-spacing: -0.01em; }
-  .badge { font-family: var(--mono); font-size: 0.74rem; padding: 0.18rem 0.5rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
-  .badge.ok { border-color: #2e7d32; color: #81c784; }
-  .badge.warn { border-color: #9c6514; color: var(--warn); }
-  .badge.danger { border-color: #9e2a2b; color: #ff8a80; }
+  header h1 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; }
+  .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  .badge { font-family: var(--mono); font-size: 0.73rem; padding: 0.18rem 0.5rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .badge.ok { border-color: var(--badge-ok-border); color: var(--badge-ok-fg); }
+  .badge.warn { border-color: var(--badge-warn-border); color: var(--warn); }
+  .badge.danger { border-color: var(--badge-danger-border); color: var(--badge-danger-fg); }
   .disclaimer {
-    margin: 0; padding: 0.5rem 1.4rem; background: #131922; border-bottom: 1px solid var(--border);
+    margin: 0; padding: 0.5rem 1.4rem; background: var(--disclaimer-bg); border-bottom: 1px solid var(--border);
     font-size: 0.8rem; color: var(--muted);
   }
   .presets-bar {
     display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0.65rem 1.4rem;
     background: var(--bg); border-bottom: 1px solid var(--border); align-items: center;
   }
-  .presets-label { font-size: 0.78rem; color: var(--muted); margin-right: 0.3rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-  .preset-btn {
+  .presets-label { font-size: 0.76rem; color: var(--muted); margin-right: 0.25rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .preset-btn, .action-btn {
     background: var(--surface); color: var(--text); border: 1px solid var(--border);
     padding: 0.35rem 0.65rem; border-radius: 6px; font-size: 0.8rem; cursor: pointer;
   }
-  .preset-btn:hover, .preset-btn:focus-visible { border-color: var(--accent); outline: none; }
-  .preset-btn.active { border-color: var(--accent); background: #162936; color: var(--accent); }
+  .preset-btn:hover, .preset-btn:focus-visible, .action-btn:hover, .action-btn:focus-visible { border-color: var(--accent); outline: 2px solid transparent; }
+  .preset-btn:focus-visible, .action-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .preset-btn.active { border-color: var(--accent); background: var(--preset-active-bg); color: var(--accent); font-weight: 600; }
+  .presets-actions { margin-left: auto; display: flex; gap: 0.4rem; flex-wrap: wrap; }
 
   /* Accessible single-row scrollable tablist per Modern Web Guidance */
   .tablist {
@@ -296,7 +363,7 @@ HTML_TEMPLATE = """<!doctype html>
     font-size: 0.88rem; cursor: pointer; white-space: nowrap;
   }
   .tablist [role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
-  .tablist [role="tab"][aria-selected="true"] { color: var(--accent); }
+  .tablist [role="tab"][aria-selected="true"] { color: var(--accent); font-weight: 600; }
   /* Non-color-only shape indicator via pseudo-element border (safe in forced-colors mode) */
   .tablist [role="tab"][aria-selected="true"]::after {
     content: ""; position: absolute; inset: auto 0 0; border-block-end: 3px solid var(--accent);
@@ -306,11 +373,12 @@ HTML_TEMPLATE = """<!doctype html>
   /* Styling goes on inner wrapper, never directly on [role=tabpanel] */
   .panel-inner { padding: 1.15rem 1.4rem 1.4rem; max-width: 1460px; margin: 0 auto; }
 
-  .split { display: grid; grid-template-columns: minmax(270px, 340px) minmax(0, 1fr); gap: 1.15rem; align-items: start; }
-  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+  .split { display: grid; grid-template-columns: minmax(270px, 350px) minmax(0, 1fr); gap: 1.15rem; align-items: start; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } .presets-actions { margin-left: 0; } }
 
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
-  .card h2 { margin: 0 0 0.75rem; font-size: 0.98rem; color: var(--text); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; min-width: 0; }
+  .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+  .card h2 { margin: 0; font-size: 0.98rem; color: var(--text); }
   .card h3 { margin: 0.8rem 0 0.45rem; font-size: 0.86rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 
   .ctrl { margin-bottom: 0.78rem; }
@@ -321,7 +389,7 @@ HTML_TEMPLATE = """<!doctype html>
     width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
     padding: 0.42rem 0.55rem; border-radius: 6px; font-size: 0.84rem;
   }
-  .ctrl-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.75rem; }
+  .ctrl-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: flex-end; margin-bottom: 0.75rem; }
 
   .swatch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 0.95rem; }
   @media (max-width: 640px) { .swatch-grid { grid-template-columns: 1fr; } }
@@ -331,18 +399,19 @@ HTML_TEMPLATE = """<!doctype html>
   }
   .iris-ring {
     width: 56px; height: 56px; border-radius: 50%; flex: none;
-    border: 2px solid #2b3442; position: relative;
+    border: 2px solid var(--border); position: relative;
   }
   .iris-meta { font-size: 0.79rem; }
   .iris-meta strong { display: block; font-size: 0.84rem; }
   .mono { font-family: var(--mono); }
 
-  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.65rem; margin-bottom: 0.9rem; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.65rem; margin-bottom: 0.9rem; }
   .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.75rem; }
   .kpi .k-lbl { font-size: 0.73rem; color: var(--muted); }
-  .kpi .k-val { font-family: var(--mono); font-size: 1.08rem; font-weight: 700; margin-top: 0.15rem; }
+  .kpi .k-val { font-family: var(--mono); font-size: 1.05rem; font-weight: 700; margin-top: 0.15rem; }
+  .kpi.compare-kpi { border-color: var(--compare); }
 
-  svg.chart { width: 100%; height: auto; display: block; background: #0f141d; border: 1px solid var(--border); border-radius: 8px; }
+  svg.chart { width: 100%; height: auto; display: block; background: var(--chart-bg); border: 1px solid var(--border); border-radius: 8px; }
 
   /* Responsive accessible tables per Modern Web Guidance */
   .table-wrapper {
@@ -357,9 +426,9 @@ HTML_TEMPLATE = """<!doctype html>
     text-align: left; padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--border);
     white-space: nowrap; color: var(--muted); font-weight: 600;
   }
-  tbody th, tbody td { padding: 0.45rem 0.65rem; border-bottom: 1px solid #1e2736; white-space: nowrap; }
+  tbody th, tbody td { padding: 0.45rem 0.65rem; border-bottom: 1px solid var(--row-border); white-space: nowrap; }
   tbody th { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--surface); text-align: left; font-family: var(--mono); color: var(--text); }
-  tbody tr:hover td, tbody tr:hover th { background: #1a2434; }
+  tbody tr:hover td, tbody tr:hover th { background: var(--row-hover); }
   .bar-cell { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 82px; }
   .bar { height: 7px; border-radius: 3px; background: var(--accent); display: inline-block; }
   .bar.warn { background: var(--warn); }
@@ -367,11 +436,17 @@ HTML_TEMPLATE = """<!doctype html>
 
   .seq-box {
     font-family: var(--mono); font-size: 0.92rem; padding: 0.7rem 0.9rem; border-radius: 8px;
-    background: #0f141d; border: 1px solid var(--border); overflow-x: auto; letter-spacing: 0.08em;
+    background: var(--chart-bg); border: 1px solid var(--border); overflow-x: auto; letter-spacing: 0.08em;
     margin-bottom: 0.85rem;
   }
-  .seq-target { color: #ff8a80; font-weight: 800; text-decoration: underline; }
+  .seq-target { color: var(--danger); font-weight: 800; text-decoration: underline; }
   .seq-byst { color: var(--warn); font-weight: 700; }
+
+  .status-pill { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
 
   footer.prompt-bar {
     border-top: 1px solid var(--border); background: var(--surface); padding: 0.85rem 1.4rem;
@@ -379,24 +454,33 @@ HTML_TEMPLATE = """<!doctype html>
   }
   .prompt-wrap { max-width: 1460px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 0.75rem; align-items: center; }
   .prompt-text {
-    font-family: var(--mono); font-size: 0.79rem; color: #c7d6ec; background: var(--bg);
+    font-family: var(--mono); font-size: 0.79rem; color: var(--prompt-fg); background: var(--bg);
     border: 1px solid var(--border); border-radius: 6px; padding: 0.55rem 0.75rem;
     max-height: 4.8em; overflow-y: auto;
   }
   .copy-btn {
-    background: var(--accent); color: #061217; border: 0; border-radius: 6px;
+    background: var(--accent); color: var(--accent-contrast); border: 0; border-radius: 6px;
     padding: 0.58rem 0.95rem; font-weight: 700; font-size: 0.82rem; cursor: pointer; white-space: nowrap;
   }
   .copy-btn:hover { filter: brightness(1.08); }
+  .copy-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+  @media print {
+    .presets-bar, .tablist, .action-btn, footer.prompt-bar { display: none !important; }
+    [role="tabpanel"][hidden] { display: block !important; page-break-before: always; }
+    .table-wrapper { max-block-size: none; overflow: visible; }
+    body { background: #ffffff; color: #000000; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>Reversible Iris Color Change — Interactive Research Explorer</h1>
-  <div>
+  <div class="header-right">
     <span class="badge ok">Waves 1–3 Receipted Data</span>
     <span class="badge">Offline Single-File</span>
-    <span class="badge warn">Theoretical / AI-Run Hypotheses Only</span>
+    <span class="badge warn">Theoretical / AI-Run Only</span>
+    <button type="button" class="action-btn" id="theme-toggle" aria-pressed="false" title="Toggle light/dark color theme">Theme: Dark</button>
   </div>
 </header>
 <p class="disclaimer">
@@ -411,14 +495,18 @@ HTML_TEMPLATE = """<!doctype html>
   <button type="button" class="preset-btn" data-preset="cationic_squeeze">Cationic Melanin-Depot Double-Squeeze</button>
   <button type="button" class="preset-btn" data-preset="herc2_crispri">HERC2 rs12913832: ABE vs CRISPRi</button>
   <button type="button" class="preset-btn" data-preset="track_b_falsifier">Track B: Anti-Melanotan Falsifier</button>
+  <div class="presets-actions">
+    <button type="button" class="action-btn" id="copy-link-btn">Copy State Hash</button>
+    <button type="button" class="action-btn" id="reset-btn">Reset Defaults</button>
+  </div>
 </div>
 
 <div class="tablist" role="tablist" aria-label="Explorer sections">
-  <button type="button" role="tab" id="tab-pk" aria-selected="true" tabindex="0" data-panel="panel-pk">1. Coupled PK &rarr; Optics</button>
-  <button type="button" role="tab" id="tab-gse" aria-selected="false" tabindex="-1" data-panel="panel-gse">2. GSE199013 Atlas (57k Nuclei)</button>
-  <button type="button" role="tab" id="tab-chem" aria-selected="false" tabindex="-1" data-panel="panel-chem">3. Prodrug &amp; Modulator Library</button>
-  <button type="button" role="tab" id="tab-herc2" aria-selected="false" tabindex="-1" data-panel="panel-herc2">4. HERC2 rs12913832 Editing</button>
-  <button type="button" role="tab" id="tab-struct" aria-selected="false" tabindex="-1" data-panel="panel-struct">5. Structural Readiness (PDB vs AF)</button>
+  <button type="button" role="tab" id="tab-pk" aria-selected="true" aria-controls="panel-pk" tabindex="0" data-panel="panel-pk">1. Coupled PK &rarr; Optics</button>
+  <button type="button" role="tab" id="tab-gse" aria-selected="false" aria-controls="panel-gse" tabindex="-1" data-panel="panel-gse">2. GSE199013 Atlas (57k Nuclei)</button>
+  <button type="button" role="tab" id="tab-chem" aria-selected="false" aria-controls="panel-chem" tabindex="-1" data-panel="panel-chem">3. Prodrug &amp; Modulator Library</button>
+  <button type="button" role="tab" id="tab-herc2" aria-selected="false" aria-controls="panel-herc2" tabindex="-1" data-panel="panel-herc2">4. HERC2 rs12913832 Editing</button>
+  <button type="button" role="tab" id="tab-struct" aria-selected="false" aria-controls="panel-struct" tabindex="-1" data-panel="panel-struct">5. Structural Readiness (PDB vs AF)</button>
 </div>
 
 <main>
@@ -427,7 +515,9 @@ HTML_TEMPLATE = """<!doctype html>
     <div class="panel-inner">
       <div class="split">
         <section class="card" aria-label="PK and optics controls">
-          <h2>Coupled PK &amp; Optics Controls</h2>
+          <div class="card-head">
+            <h2>Coupled PK &amp; Optics Controls</h2>
+          </div>
           <div class="ctrl">
             <label for="pk-baseline">Starting stromal baseline</label>
             <select id="pk-baseline">
@@ -436,11 +526,23 @@ HTML_TEMPLATE = """<!doctype html>
             </select>
           </div>
           <div class="ctrl">
-            <label for="pk-fperm">Corneal uptake fraction (f_perm) <span class="val" id="val-fperm">0.05</span></label>
+            <label for="pk-compare">Overlay receipted Wave 3 archetype</label>
+            <select id="pk-compare">
+              <option value="none">None (live curve only)</option>
+              <option value="diacetate_plus_disposal">Ref: diacetate_plus_disposal</option>
+              <option value="diacetate_synthesis_only">Ref: diacetate_synthesis_only</option>
+              <option value="diacetate_plus_disposal_persistent25">Ref: diacetate_plus_disposal_persistent25</option>
+              <option value="dipivalate_slow_unmask_plus_disposal">Ref: dipivalate_slow_unmask_plus_disposal</option>
+              <option value="cationic_depot_C10_plus_disposal">Ref: cationic_depot_C10_plus_disposal</option>
+              <option value="cationic_depot_C100_plus_disposal">Ref: cationic_depot_C100_plus_disposal</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <label for="pk-fperm">Corneal uptake fraction (f_perm) <span class="val" id="val-fperm">0.050</span></label>
             <input type="range" id="pk-fperm" min="0.01" max="0.10" step="0.005" value="0.05">
           </div>
           <div class="ctrl">
-            <label for="pk-khyd">Esterase unmasking ratio (k_hyd / k_aq) <span class="val" id="val-khyd">5.0</span></label>
+            <label for="pk-khyd">Esterase unmasking ratio (k_hyd / k_aq) <span class="val" id="val-khyd">5.00</span></label>
             <input type="range" id="pk-khyd" min="0.05" max="10.0" step="0.05" value="5.0">
           </div>
           <div class="ctrl">
@@ -460,14 +562,18 @@ HTML_TEMPLATE = """<!doctype html>
             <input type="range" id="pk-load" min="20" max="120" step="10" value="60">
           </div>
           <p style="font-size:0.77rem;color:var(--muted);margin:0;">
-            Live client-side RK4 solver wired into the exact pinned Sarna &amp; Swartz (1988) extinction spectra and CIE 1931 D65 colorimetry (fixed dark IPE = 3.0 &mu;g/cm&sup2;).
+            Live client-side solver wired into exact pinned Sarna &amp; Swartz (1988) extinction spectra and CIE 1931 D65 colorimetry (fixed dark IPE = 3.0 &mu;g/cm&sup2;). Dashed magenta overlay plots the receipted Wave 3 SciPy Radau run.
           </p>
         </section>
 
         <section class="card" aria-label="Live optics preview">
-          <h2>Live Perceptual Shift (&Delta;E00) &amp; Simulated D65 sRGB Iris Swatches</h2>
+          <div class="card-head">
+            <h2>Live Perceptual Shift (&Delta;E00) &amp; Simulated D65 sRGB Iris Swatches</h2>
+            <button type="button" class="action-btn" id="export-pk-json">Export Snapshot JSON</button>
+          </div>
           <div class="swatch-grid" id="swatch-grid"></div>
           <div class="kpi-row" id="pk-kpis"></div>
+          <div class="sr-only" id="pk-live-status" aria-live="polite"></div>
           <svg class="chart" id="pk-svg" viewBox="0 0 820 300" role="img" aria-label="Coupled PK and CIEDE2000 color shift trajectory"></svg>
         </section>
       </div>
@@ -478,7 +584,13 @@ HTML_TEMPLATE = """<!doctype html>
   <div role="tabpanel" id="panel-gse" aria-labelledby="tab-gse" hidden>
     <div class="panel-inner">
       <div class="card">
-        <h2>GSE199013 Adult Human Iris Atlas (57,422 Nuclei; 36/36 Pinned Anchors Exact)</h2>
+        <div class="card-head">
+          <h2>GSE199013 Adult Human Iris Atlas (57,422 Nuclei; 36/36 Pinned Anchors Exact)</h2>
+          <div style="display:flex;align-items:center;gap:0.6rem;">
+            <span class="status-pill" id="gse-count" aria-live="polite"></span>
+            <button type="button" class="action-btn" id="export-gse-csv">Export Filtered CSV</button>
+          </div>
+        </div>
         <div class="ctrl-row">
           <div class="ctrl" style="min-width:210px;margin:0;">
             <label for="gse-group">Filter pathway / bucket</label>
@@ -497,7 +609,7 @@ HTML_TEMPLATE = """<!doctype html>
             <label for="gse-search">Search gene symbol</label>
             <input type="search" id="gse-search" placeholder="e.g. MC1R, EDNRB, PAX3, TPCN2, CES1...">
           </div>
-          <label style="font-size:0.83rem;display:flex;align-items:center;gap:0.4rem;margin-top:1.1rem;">
+          <label style="font-size:0.83rem;display:flex;align-items:center;gap:0.4rem;padding-bottom:0.35rem;">
             <input type="checkbox" id="gse-low-vasc">
             <span>Vasc_Endo &lt; 10% only</span>
           </label>
@@ -529,7 +641,9 @@ HTML_TEMPLATE = """<!doctype html>
     <div class="panel-inner">
       <div class="split">
         <section class="card">
-          <h2>Chemistry Filters</h2>
+          <div class="card-head">
+            <h2>Chemistry Filters</h2>
+          </div>
           <div class="ctrl">
             <label for="chem-parent">Scaffold / Series</label>
             <select id="chem-parent">
@@ -550,7 +664,13 @@ HTML_TEMPLATE = """<!doctype html>
         </section>
 
         <section class="card">
-          <h2>RDKit 2D/3D Descriptors &amp; G0b Screening Status</h2>
+          <div class="card-head">
+            <h2>RDKit 2D/3D Descriptors &amp; G0b Screening Status</h2>
+            <div style="display:flex;align-items:center;gap:0.6rem;">
+              <span class="status-pill" id="chem-count" aria-live="polite"></span>
+              <button type="button" class="action-btn" id="export-chem-csv">Export Filtered CSV</button>
+            </div>
+          </div>
           <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="chem-cap">
             <table>
               <caption id="chem-cap">In-silico RDKit 2026.09.3 descriptors (ETKDGv3 + MMFF94s). Unsynthesized designs require human cornea/iris-ciliary Gate G0b unmasking verification (no rabbit AADAC).</caption>
@@ -580,7 +700,10 @@ HTML_TEMPLATE = """<!doctype html>
   <div role="tabpanel" id="panel-herc2" aria-labelledby="tab-herc2" hidden>
     <div class="panel-inner">
       <div class="card">
-        <h2>HERC2 Intron 86 (rs12913832, GRCh38 chr15:28120472) PAM &amp; Bystander Audit</h2>
+        <div class="card-head">
+          <h2>HERC2 Intron 86 (rs12913832, GRCh38 chr15:28120472) PAM &amp; Bystander Audit</h2>
+          <span class="status-pill" id="herc2-count" aria-live="polite"></span>
+        </div>
         <div class="seq-box" id="herc2-seq" aria-label="GRCh38 plus strand sequence around rs12913832"></div>
         <div class="ctrl-row">
           <div class="ctrl" style="min-width:220px;margin:0;">
@@ -617,7 +740,9 @@ HTML_TEMPLATE = """<!doctype html>
   <div role="tabpanel" id="panel-struct" aria-labelledby="tab-struct" hidden>
     <div class="panel-inner">
       <div class="card">
-        <h2>Target Structural Readiness Audit (Experimental RCSB PDB vs AlphaFold-Only)</h2>
+        <div class="card-head">
+          <h2>Target Structural Readiness Audit (Experimental RCSB PDB vs AlphaFold-Only)</h2>
+        </div>
         <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="struct-cap">
           <table>
             <caption id="struct-cap">Experimental structures segregated strictly from non_experimental_alphafold_hypothesis_only models; zero docking scores fabricated.</caption>
@@ -651,7 +776,9 @@ const DATA = __EXPLORER_DATA_JSON__;
 const DEFAULTS = {
   tab: "panel-pk",
   preset: "diacetate_disposal",
+  theme: "dark",
   baseline: "dark_brown",
+  compare: "none",
   fperm: 0.05,
   khyd: 5.0,
   cap: 0,
@@ -667,7 +794,35 @@ const DEFAULTS = {
   herc2Pam: "all",
 };
 
+const VALID_TABS = new Set(["panel-pk", "panel-gse", "panel-chem", "panel-herc2", "panel-struct"]);
+const VALID_BASELINES = new Set(["dark_brown", "hazel_light_brown"]);
+const VALID_COMPARES = new Set([
+  "none",
+  "diacetate_plus_disposal",
+  "diacetate_synthesis_only",
+  "diacetate_plus_disposal_persistent25",
+  "dipivalate_slow_unmask_plus_disposal",
+  "cationic_depot_C10_plus_disposal",
+  "cationic_depot_C100_plus_disposal",
+]);
+const VALID_GSE_GROUPS = new Set([
+  "all",
+  "strict",
+  "esterase_hydrolase",
+  "endothelin_axis",
+  "melanosomal_pH_channel",
+  "melanophagy_disposal",
+  "anterior_tf_promoter",
+  "anterior_surface_receptor",
+]);
+const VALID_CHEM_PARENTS = new Set(["all", "thiamidol", "kt939", "ophthalmic_benchmark", "channel_modulator"]);
+const VALID_HERC2_MODES = new Set(["abe", "cbe", "crispri"]);
+const VALID_HERC2_PAMS = new Set(["all", "SpCas9-NGG", "SpG-NGN", "SpRY-NRN", "SpRY-NYN"]);
+
 const state = { ...DEFAULTS };
+let lastPKSnapshot = null;
+let lastFilteredGSE = [];
+let lastFilteredChem = [];
 
 const BASELINES = {
   dark_brown: { M_eu0: 4.0, M_ph0: 0.20, label: "Dark brown" },
@@ -675,13 +830,103 @@ const BASELINES = {
 };
 
 const PRESETS = {
-  diacetate_disposal: { tab: "panel-pk", baseline: "dark_brown", fperm: 0.05, khyd: 5.0, cap: 0, disp: 1.0, pers: 0, load: 60 },
-  diacetate_syn_only: { tab: "panel-pk", baseline: "dark_brown", fperm: 0.05, khyd: 5.0, cap: 0, disp: 0.0, pers: 0, load: 60 },
-  dipivalate_trap: { tab: "panel-pk", baseline: "dark_brown", fperm: 0.08, khyd: 0.1, cap: 0, disp: 1.0, pers: 0, load: 60 },
-  cationic_squeeze: { tab: "panel-pk", baseline: "dark_brown", fperm: 0.03, khyd: 10.0, cap: 100, disp: 1.0, pers: 0, load: 60 },
+  diacetate_disposal: { tab: "panel-pk", baseline: "dark_brown", compare: "diacetate_synthesis_only", fperm: 0.05, khyd: 5.0, cap: 0, disp: 1.0, pers: 0, load: 60 },
+  diacetate_syn_only: { tab: "panel-pk", baseline: "dark_brown", compare: "diacetate_plus_disposal", fperm: 0.05, khyd: 5.0, cap: 0, disp: 0.0, pers: 0, load: 60 },
+  dipivalate_trap: { tab: "panel-pk", baseline: "dark_brown", compare: "diacetate_plus_disposal", fperm: 0.08, khyd: 0.1, cap: 0, disp: 1.0, pers: 0, load: 60 },
+  cationic_squeeze: { tab: "panel-pk", baseline: "dark_brown", compare: "diacetate_plus_disposal", fperm: 0.03, khyd: 10.0, cap: 100, disp: 1.0, pers: 0, load: 60 },
   herc2_crispri: { tab: "panel-herc2", herc2Mode: "abe", herc2Pam: "all" },
   track_b_falsifier: { tab: "panel-gse", gseGroup: "all", gseSearch: "MC1R", gseLowVasc: false },
 };
+
+function clamp(v, lo, hi, fallback) {
+  return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fallback;
+}
+
+function applyTheme(theme) {
+  const normalized = theme === "light" ? "light" : "dark";
+  state.theme = normalized;
+  document.documentElement.dataset.theme = normalized;
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) meta.setAttribute("content", normalized === "light" ? "light dark" : "dark light");
+  const btn = document.getElementById("theme-toggle");
+  if (btn) {
+    btn.textContent = normalized === "light" ? "Theme: Light" : "Theme: Dark";
+    btn.setAttribute("aria-pressed", normalized === "light" ? "true" : "false");
+  }
+}
+
+function loadStateFromHash() {
+  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+    state.theme = "light";
+  }
+  const raw = (window.location.hash || "").replace(/^#/, "");
+  if (!raw) return;
+  const p = new URLSearchParams(raw);
+  if (VALID_TABS.has(p.get("tab"))) state.tab = p.get("tab");
+  if (p.get("theme") === "light" || p.get("theme") === "dark") state.theme = p.get("theme");
+  if (VALID_BASELINES.has(p.get("baseline"))) state.baseline = p.get("baseline");
+  if (VALID_COMPARES.has(p.get("compare"))) state.compare = p.get("compare");
+  if (p.has("fperm")) state.fperm = clamp(parseFloat(p.get("fperm")), 0.01, 0.10, DEFAULTS.fperm);
+  if (p.has("khyd")) state.khyd = clamp(parseFloat(p.get("khyd")), 0.05, 10.0, DEFAULTS.khyd);
+  if (p.has("cap")) state.cap = Math.round(clamp(parseFloat(p.get("cap")), 0, 100, DEFAULTS.cap));
+  if (p.has("disp")) state.disp = clamp(parseFloat(p.get("disp")), 0, 2.0, DEFAULTS.disp);
+  if (p.has("pers")) state.pers = Math.round(clamp(parseFloat(p.get("pers")), 0, 50, DEFAULTS.pers));
+  if (p.has("load")) state.load = Math.round(clamp(parseFloat(p.get("load")), 20, 120, DEFAULTS.load));
+  if (VALID_GSE_GROUPS.has(p.get("gseGroup"))) state.gseGroup = p.get("gseGroup");
+  if (p.has("gseSearch")) state.gseSearch = p.get("gseSearch").slice(0, 64);
+  if (p.has("gseLowVasc")) state.gseLowVasc = p.get("gseLowVasc") === "1";
+  if (VALID_CHEM_PARENTS.has(p.get("chemParent"))) state.chemParent = p.get("chemParent");
+  if (p.has("chemPassOnly")) state.chemPassOnly = p.get("chemPassOnly") === "1";
+  if (VALID_HERC2_MODES.has(p.get("herc2Mode"))) state.herc2Mode = p.get("herc2Mode");
+  if (VALID_HERC2_PAMS.has(p.get("herc2Pam"))) state.herc2Pam = p.get("herc2Pam");
+}
+
+function writeHashFromState() {
+  const p = new URLSearchParams();
+  if (state.tab !== DEFAULTS.tab) p.set("tab", state.tab);
+  if (state.theme !== DEFAULTS.theme) p.set("theme", state.theme);
+  if (state.baseline !== DEFAULTS.baseline) p.set("baseline", state.baseline);
+  if (state.compare !== DEFAULTS.compare) p.set("compare", state.compare);
+  if (Math.abs(state.fperm - DEFAULTS.fperm) > 1e-6) p.set("fperm", state.fperm.toFixed(3));
+  if (Math.abs(state.khyd - DEFAULTS.khyd) > 1e-6) p.set("khyd", state.khyd.toFixed(2));
+  if (state.cap !== DEFAULTS.cap) p.set("cap", String(state.cap));
+  if (Math.abs(state.disp - DEFAULTS.disp) > 1e-6) p.set("disp", state.disp.toFixed(1));
+  if (state.pers !== DEFAULTS.pers) p.set("pers", String(state.pers));
+  if (state.load !== DEFAULTS.load) p.set("load", String(state.load));
+  if (state.gseGroup !== DEFAULTS.gseGroup) p.set("gseGroup", state.gseGroup);
+  if (state.gseSearch) p.set("gseSearch", state.gseSearch);
+  if (state.gseLowVasc) p.set("gseLowVasc", "1");
+  if (state.chemParent !== DEFAULTS.chemParent) p.set("chemParent", state.chemParent);
+  if (state.chemPassOnly) p.set("chemPassOnly", "1");
+  if (state.herc2Mode !== DEFAULTS.herc2Mode) p.set("herc2Mode", state.herc2Mode);
+  if (state.herc2Pam !== DEFAULTS.herc2Pam) p.set("herc2Pam", state.herc2Pam);
+  const qs = p.toString();
+  const nextHash = qs ? `#${qs}` : "";
+  if (window.location.hash !== nextHash) {
+    try {
+      window.history.replaceState(null, "", nextHash || window.location.pathname + window.location.search);
+    } catch {
+      /* file:// origins may restrict replaceState */
+    }
+  }
+}
+
+function csvCell(val) {
+  const s = String(val ?? "");
+  return /[",\\r\\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+function downloadBlob(filename, mimeType, text) {
+  const blob = new Blob([text], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 /* --- Exact client-side Sarna & Swartz (1988) Optics + CIEDE2000 --- */
 function computeOptics(M_eu, M_ph) {
@@ -745,7 +990,7 @@ function ciede2000(c1, c2) {
   return Math.sqrt(Math.max(0, (dLp / SL) ** 2 + (dCp / SC) ** 2 + (dHp / SH) ** 2 + RT * (dCp / SC) * (dHp / SH)));
 }
 
-/* --- Fast stable quasi-steady tear/prodrug + implicit-Euler/RK2 melanosome ODE --- */
+/* --- Fast stable quasi-steady tear/prodrug + sub-stepped melanosome ODE --- */
 function simulateCoupledJS() {
   const ln2 = Math.LN2;
   const ke = ln2, vl = 0.1, G = ln2 * vl / 1.0;
@@ -756,8 +1001,10 @@ function simulateCoupledJS() {
   const C = state.cap;
   const unmask = state.khyd / (state.khyd + 1.0);
   const cyt_in_load = 100.0 * state.fperm * unmask;
-  const t_load = state.load, t_end = t_load + 360;
+  const t_load = state.load, t_end = t_load + 400;
   const dt = 0.2;
+  const substeps = Math.max(5, Math.ceil(dt * (15 + 3.0 * C)));
+  const h = dt / substeps;
 
   let FC = 0, FL = 0, BM = 0, BP = 0, M = 1 - pers;
   const base = BASELINES[state.baseline];
@@ -774,9 +1021,7 @@ function simulateCoupledJS() {
       series.push({ t, pf, eff: lum / (1 + lum), de00, opt });
     }
     const inp = t < t_load ? cyt_in_load : 0.0;
-    // Substep 5x for stiffness stability at high C
-    const h = dt / 5;
-    for (let s = 0; s < 5; s++) {
+    for (let s = 0; s < substeps; s++) {
       const lum = Math.max(0, FL / vl);
       const eff = lum / (1 + lum);
       const loss = k0 + k_add * eff;
@@ -800,6 +1045,12 @@ function renderPKOptics() {
   for (const pt of series) if (pt.de00 > peak.de00) peak = pt;
   const endPt = series[series.length - 1];
 
+  const refKey = state.compare !== "none" ? `${state.baseline}:${state.compare}` : null;
+  const refCurve = refKey && DATA.coupled_trajectories ? DATA.coupled_trajectories[refKey] : null;
+  const refSummary = refKey
+    ? DATA.coupled_summary.find((s) => s.baseline_id === state.baseline && s.scenario_id === state.compare)
+    : null;
+
   const swatchHTML = [
     { lbl: "Untreated Baseline", pt: series[0], sub: `L*=${baseOpt.L.toFixed(1)}, b*=${baseOpt.b >= 0 ? "+" : ""}${baseOpt.b.toFixed(1)}` },
     { lbl: `Peak Shift (t=${peak.t.toFixed(0)})`, pt: peak, sub: `&Delta;E00=${peak.de00.toFixed(1)} &middot; L*=${peak.opt.L.toFixed(1)}` },
@@ -819,42 +1070,100 @@ function renderPKOptics() {
   const unmaskPct = (100 * state.khyd / (state.khyd + 1)).toFixed(0);
   const postPeak = series.filter((p) => p.t >= peak.t);
   const rec50 = postPeak.find((p) => p.de00 <= 0.5 * peak.de00);
-  const recTxt = peak.de00 < 0.3 ? "n/a" : rec50 ? `${(rec50.t - t_load).toFixed(0)} u` : ">360 u";
+  const recTxt = peak.de00 < 0.3 ? "n/a" : rec50 ? `${(rec50.t - t_load).toFixed(0)} u` : ">400 u";
+
+  let compareKPI = "";
+  let compareDelta = null;
+  if (refSummary) {
+    compareDelta = peak.de00 - refSummary.peak_delta_E00;
+    const sign = compareDelta >= 0 ? "+" : "";
+    compareKPI = `
+      <div class="kpi compare-kpi">
+        <div class="k-lbl">&Delta; Peak vs ${state.compare}</div>
+        <div class="k-val" style="color:var(--compare)">${sign}${compareDelta.toFixed(2)} (ref ${refSummary.peak_delta_E00.toFixed(2)})</div>
+      </div>
+    `;
+  }
+
   document.getElementById("pk-kpis").innerHTML = `
     <div class="kpi"><div class="k-lbl">Unmasking Efficiency</div><div class="k-val">${unmaskPct}%</div></div>
     <div class="kpi"><div class="k-lbl">Peak Perceptual &Delta;E00</div><div class="k-val" style="color:${peak.de00 >= 5 ? "var(--accent-2)" : "var(--warn)"}">${peak.de00.toFixed(2)}</div></div>
     <div class="kpi"><div class="k-lbl">Min Pigment Inventory</div><div class="k-val">${(peak.pf * 100).toFixed(1)}%</div></div>
     <div class="kpi"><div class="k-lbl">50% Optical Recovery</div><div class="k-val" style="color:${!rec50 && peak.de00 >= 5 ? "var(--danger)" : "var(--accent)"}">${recTxt}</div></div>
+    ${compareKPI}
   `;
+
+  document.getElementById("pk-live-status").textContent =
+    `Peak delta E00 ${peak.de00.toFixed(2)}, minimum pigment ${(peak.pf * 100).toFixed(1)} percent, 50 percent optical recovery ${recTxt}.`;
+
+  lastPKSnapshot = {
+    schema: "reversible-iris-color-change/explorer-pk-snapshot/1",
+    disclaimer: "Client-side exploratory model wired to pinned Sarna & Swartz (1988) optics; not clinical guidance.",
+    parameters: {
+      baseline: state.baseline,
+      compare_archetype: state.compare,
+      fperm: state.fperm,
+      khyd_over_kaq: state.khyd,
+      melanin_capacity_C: state.cap,
+      disposal_multiplier: state.disp,
+      persistent_fraction_pct: state.pers,
+      loading_window: state.load,
+    },
+    metrics: {
+      unmasking_efficiency_pct: Number(unmaskPct),
+      baseline_hex: baseOpt.hex,
+      peak_time: Number(peak.t.toFixed(2)),
+      peak_delta_E00: Number(peak.de00.toFixed(3)),
+      peak_hex: peak.opt.hex,
+      min_pigment_fraction: Number(peak.pf.toFixed(4)),
+      recovery_50_text: recTxt,
+      end_delta_E00: Number(endPt.de00.toFixed(3)),
+      compare_delta_peak_E00: compareDelta !== null ? Number(compareDelta.toFixed(3)) : null,
+    },
+    trajectory_points: series.filter((_, idx) => idx % 4 === 0 || idx === series.length - 1).map((p) => ({
+      t: Number(p.t.toFixed(2)),
+      delta_E00: Number(p.de00.toFixed(3)),
+      pigment_fraction: Number(p.pf.toFixed(4)),
+      target_effect: Number(p.eff.toFixed(4)),
+      hex: p.opt.hex,
+    })),
+  };
 
   // Inline SVG plot
   const W = 820, H = 300, padL = 52, padR = 52, padT = 22, padB = 36;
-  const maxT = series[series.length - 1].t;
-  const maxDE = Math.max(22, peak.de00 * 1.12);
+  const maxRefT = refCurve ? refCurve[refCurve.length - 1][0] : 0;
+  const maxRefDE = refCurve ? Math.max(...refCurve.map((r) => r[1])) : 0;
+  const maxT = Math.max(series[series.length - 1].t, maxRefT);
+  const maxDE = Math.max(22, peak.de00 * 1.12, maxRefDE * 1.12);
   const xOf = (t) => padL + (t / maxT) * (W - padL - padR);
   const yDE = (d) => H - padB - (d / maxDE) * (H - padT - padB);
   const yEf = (e) => H - padB - e * (H - padT - padB);
 
   const pathDE = series.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(p.t).toFixed(1)},${yDE(p.de00).toFixed(1)}`).join(" ");
   const pathEf = series.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(p.t).toFixed(1)},${yEf(p.eff).toFixed(1)}`).join(" ");
+  const pathRef = refCurve
+    ? `<path d="${refCurve.map((pt, i) => `${i === 0 ? "M" : "L"}${xOf(pt[0]).toFixed(1)},${yDE(pt[1]).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--compare)" stroke-width="2.1" stroke-dasharray="6 4"/>`
+    : "";
   const xStop = xOf(t_load);
   const yThresh = yDE(5.0);
+  const legendSuffix = refCurve ? ` | Dashed Magenta: Ref (${state.compare})` : "";
 
   document.getElementById("pk-svg").innerHTML = `
-    <rect x="${padL}" y="${padT}" width="${(xStop - padL).toFixed(1)}" height="${H - padT - padB}" fill="#172434" opacity="0.55"/>
-    <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#38465d"/>
-    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#38465d"/>
-    <line x1="${xStop.toFixed(1)}" y1="${padT}" x2="${xStop.toFixed(1)}" y2="${H - padB}" stroke="#98a6bd" stroke-dasharray="4 4"/>
-    <line x1="${padL}" y1="${yThresh.toFixed(1)}" x2="${W - padR}" y2="${yThresh.toFixed(1)}" stroke="#66bb6a" stroke-dasharray="3 3" opacity="0.65"/>
-    <path d="${pathEf}" fill="none" stroke="#ffb74d" stroke-width="1.7" opacity="0.85"/>
-    <path d="${pathDE}" fill="none" stroke="#4dd0e1" stroke-width="2.6"/>
-    <circle cx="${xOf(peak.t).toFixed(1)}" cy="${yDE(peak.de00).toFixed(1)}" r="4.5" fill="#4dd0e1" stroke="#0c1017" stroke-width="1.5"/>
-    <text x="${padL + 6}" y="${padT + 14}" fill="#98a6bd" font-size="11">Dosing (0–${t_load})</text>
-    <text x="${xStop + 6}" y="${padT + 14}" fill="#98a6bd" font-size="11">Withdrawal &rarr;</text>
-    <text x="${W - padR - 125}" y="${yThresh - 4}" fill="#81c784" font-size="10.5">Clear shift (&Delta;E00 = 5)</text>
-    <text x="${padL - 8}" y="${padT + 6}" fill="#4dd0e1" font-size="10.5" text-anchor="end">${maxDE.toFixed(0)}</text>
-    <text x="${padL - 8}" y="${H - padB}" fill="#4dd0e1" font-size="10.5" text-anchor="end">0</text>
-    <text x="${W / 2}" y="${H - 8}" fill="#98a6bd" font-size="11" text-anchor="middle">Normalized time (cytosolic t1/2 units) &mdash; Cyan: &Delta;E00 | Amber: Target effect E(t)</text>
+    <rect x="${padL}" y="${padT}" width="${(xStop - padL).toFixed(1)}" height="${H - padT - padB}" fill="var(--chart-dose)" opacity="0.55"/>
+    <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--chart-axis)"/>
+    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--chart-axis)"/>
+    <line x1="${xStop.toFixed(1)}" y1="${padT}" x2="${xStop.toFixed(1)}" y2="${H - padB}" stroke="var(--muted)" stroke-dasharray="4 4"/>
+    <line x1="${padL}" y1="${yThresh.toFixed(1)}" x2="${W - padR}" y2="${yThresh.toFixed(1)}" stroke="var(--accent-2)" stroke-dasharray="3 3" opacity="0.65"/>
+    ${pathRef}
+    <path d="${pathEf}" fill="none" stroke="var(--warn)" stroke-width="1.7" opacity="0.85"/>
+    <path d="${pathDE}" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
+    <circle cx="${xOf(peak.t).toFixed(1)}" cy="${yDE(peak.de00).toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.5"/>
+    <text x="${padL + 6}" y="${padT + 14}" fill="var(--muted)" font-size="11">Dosing (0–${t_load})</text>
+    <text x="${xStop + 6}" y="${padT + 14}" fill="var(--muted)" font-size="11">Withdrawal &rarr;</text>
+    <text x="${W - padR - 125}" y="${yThresh - 4}" fill="var(--badge-ok-fg)" font-size="10.5">Clear shift (&Delta;E00 = 5)</text>
+    <text x="${padL - 8}" y="${padT + 6}" fill="var(--accent)" font-size="10.5" text-anchor="end">${maxDE.toFixed(0)}</text>
+    <text x="${padL - 8}" y="${H - padB}" fill="var(--accent)" font-size="10.5" text-anchor="end">0</text>
+    <text x="${W / 2}" y="${H - 8}" fill="var(--muted)" font-size="10.5" text-anchor="middle">Normalized time (cytosolic t1/2) &mdash; Cyan: &Delta;E00 | Amber: Effect E(t)${legendSuffix}</text>
   `;
 }
 
@@ -867,6 +1176,8 @@ function renderGSE() {
     if (q && !r.gene.toLowerCase().includes(q) && !r.group.toLowerCase().includes(q)) return false;
     return true;
   });
+  lastFilteredGSE = rows;
+  document.getElementById("gse-count").textContent = `${rows.length} / ${DATA.gse_genes.length} genes shown`;
   const bar = (v, cls = "") => `<span class="bar-cell"><span class="bar ${cls}" style="width:${Math.max(2, v * 0.55).toFixed(0)}px"></span><span class="mono">${v.toFixed(1)}%</span></span>`;
   document.getElementById("gse-tbody").innerHTML = rows.slice(0, 80).map((r) => {
     const ratio = (r.Uveal_Melanocyte / Math.max(r.Iris_PPE, 0.1)).toFixed(1);
@@ -890,6 +1201,8 @@ function renderChem() {
     return true;
   });
   rows.sort((a, b) => (a.g0b_pass === b.g0b_pass ? a.env_dist - b.env_dist : a.g0b_pass ? -1 : 1));
+  lastFilteredChem = rows;
+  document.getElementById("chem-count").textContent = `${rows.length} / ${DATA.compounds.length} compounds shown`;
   document.getElementById("chem-tbody").innerHTML = rows.map((r) => `
     <tr>
       <th>${r.id}</th>
@@ -903,7 +1216,7 @@ function renderChem() {
       <td class="mono">${r.env_dist < 9 ? r.env_dist.toFixed(2) : "n/a"}</td>
       <td>${r.g0b_pass ? '<span class="badge ok">PASS</span>' : '<span class="badge">ref/ctrl</span>'}</td>
     </tr>
-  `).join("");
+  `).join("") || `<tr><td colspan="10" style="color:var(--muted)">No matching compounds for current filter.</td></tr>`;
 
   // Mini scatter cLogP vs TPSA
   const W = 360, H = 270, pL = 38, pR = 14, pT = 16, pB = 30;
@@ -911,23 +1224,22 @@ function renderChem() {
   const yOf = (t) => H - pB - ((Math.max(30, Math.min(140, t)) - 30) / 110) * (H - pT - pB);
   const bx = xOf(2.0), bw = xOf(4.3) - bx, by = yOf(115), bh = yOf(65) - by;
   const pts = rows.map((r) => {
-    const col = r.g0b_pass ? "#66bb6a" : r.parent === "ophthalmic_benchmark" ? "#4dd0e1" : r.basic_n > 0 ? "#ffb74d" : "#98a6bd";
-    return `<circle cx="${xOf(r.clogp).toFixed(1)}" cy="${yOf(r.tpsa).toFixed(1)}" r="${r.g0b_pass ? 4.5 : 3.5}" fill="${col}" stroke="#0c1017" stroke-width="1"><title>${r.id}: cLogP=${r.clogp}, TPSA=${r.tpsa}</title></circle>`;
+    const col = r.g0b_pass ? "var(--accent-2)" : r.parent === "ophthalmic_benchmark" ? "var(--accent)" : r.basic_n > 0 ? "var(--warn)" : "var(--muted)";
+    return `<circle cx="${xOf(r.clogp).toFixed(1)}" cy="${yOf(r.tpsa).toFixed(1)}" r="${r.g0b_pass ? 4.5 : 3.5}" fill="${col}" stroke="var(--bg)" stroke-width="1"><title>${r.id}: cLogP=${r.clogp}, TPSA=${r.tpsa}</title></circle>`;
   }).join("");
   document.getElementById("chem-svg").innerHTML = `
-    <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="#66bb6a" opacity="0.13" stroke="#66bb6a" stroke-dasharray="3 3"/>
-    <line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#38465d"/>
-    <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="#38465d"/>
+    <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="var(--accent-2)" opacity="0.14" stroke="var(--accent-2)" stroke-dasharray="3 3"/>
+    <line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="var(--chart-axis)"/>
+    <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="var(--chart-axis)"/>
     ${pts}
-    <text x="${W / 2}" y="${H - 7}" fill="#98a6bd" font-size="10" text-anchor="middle">cLogP (1 to 7.5)</text>
-    <text x="${pL - 6}" y="${pT + 6}" fill="#98a6bd" font-size="9.5" text-anchor="end">140</text>
-    <text x="${pL - 6}" y="${H - pB}" fill="#98a6bd" font-size="9.5" text-anchor="end">30</text>
+    <text x="${W / 2}" y="${H - 7}" fill="var(--muted)" font-size="10" text-anchor="middle">cLogP (1 to 7.5)</text>
+    <text x="${pL - 6}" y="${pT + 6}" fill="var(--muted)" font-size="9.5" text-anchor="end">140</text>
+    <text x="${pL - 6}" y="${H - pB}" fill="var(--muted)" font-size="9.5" text-anchor="end">30</text>
   `;
 }
 
 function renderHERC2() {
   const s = DATA.herc2.local_seq_pm20;
-  // Target is index 20 (3'-most A of AAA: indices 18, 19 are bystander A's)
   let seqHtml = `5&prime;-`;
   for (let i = 0; i < s.length; i++) {
     if (i === 20) seqHtml += `<span class="seq-target">[${s[i]}/G]</span>`;
@@ -941,10 +1253,12 @@ function renderHERC2() {
   const pamF = state.herc2Pam;
   const thead = document.getElementById("herc2-thead");
   const tbody = document.getElementById("herc2-tbody");
+  let rowCount = 0;
 
   if (mode === "abe") {
     thead.innerHTML = `<tr><th>Guide ID</th><th>Spacer (5'&rarr;3')</th><th>PAM</th><th>PAM Class</th><th>Target Pos</th><th>ABE8e Byst. A</th><th>Y149V Byst. A</th><th>Clean Y149V?</th></tr>`;
     const rows = DATA.herc2.abe.filter((r) => pamF === "all" || r.pam_class === pamF);
+    rowCount = rows.length;
     tbody.innerHTML = rows.map((r) => `<tr>
       <th>${r.guide_id}</th><td class="mono">${r.spacer_5to3}</td><td class="mono">${r.pam_5to3}</td>
       <td class="mono">${r.pam_class}</td><td class="mono">${r.target_pos_1based}</td>
@@ -954,6 +1268,7 @@ function renderHERC2() {
   } else if (mode === "cbe") {
     thead.innerHTML = `<tr><th>Guide ID</th><th>Spacer (5'&rarr;3')</th><th>PAM</th><th>PAM Class</th><th>Target Pos</th><th>BE4max Byst. C</th><th>YE1 Byst. C</th><th>Clean YE1?</th></tr>`;
     const rows = DATA.herc2.cbe.filter((r) => pamF === "all" || r.pam_class === pamF);
+    rowCount = rows.length;
     tbody.innerHTML = rows.map((r) => `<tr>
       <th>${r.guide_id}</th><td class="mono">${r.spacer_5to3}</td><td class="mono">${r.pam_5to3}</td>
       <td class="mono">${r.pam_class}</td><td class="mono">${r.target_pos_1based}</td>
@@ -963,13 +1278,15 @@ function renderHERC2() {
   } else {
     thead.innerHTML = `<tr><th>Guide ID</th><th>Strand</th><th>Offset (bp)</th><th>Spacer (5'&rarr;3')</th><th>PAM</th><th>Allele-Invariant?</th><th>GC%</th></tr>`;
     const rows = DATA.herc2.crispri_ngg.filter((r) => pamF === "all" || r.pam_class === pamF);
+    rowCount = rows.length;
     tbody.innerHTML = rows.map((r) => `<tr>
       <th>${r.guide_id}</th><td class="mono">${r.strand}</td><td class="mono">${r.center_offset_from_rs12913832_bp}</td>
       <td class="mono">${r.spacer_5to3}</td><td class="mono">${r.pam_5to3}</td>
       <td>${r.overlaps_rs12913832_allele_sensitive === "False" ? '<span class="badge ok">Allele-invariant</span>' : '<span class="badge warn">Overlaps SNP</span>'}</td>
       <td class="mono">${(parseFloat(r.gc_fraction) * 100).toFixed(0)}%</td>
-    </tr>`).join("");
+    </tr>`).join("") || `<tr><td colspan="7" style="color:var(--muted)">0 CRISPRi guides for PAM filter ${pamF}.</td></tr>`;
   }
+  document.getElementById("herc2-count").textContent = `${rowCount} candidate guide(s)`;
 }
 
 function renderStruct() {
@@ -988,6 +1305,7 @@ function updatePrompt() {
   const parts = [];
   if (state.tab === "panel-pk") {
     parts.push(`Evaluate the coupled prodrug-PK -> Sarna & Swartz (1988) optics trajectory in reversible-iris-color-change for a ${BASELINES[state.baseline].label.toLowerCase()} baseline`);
+    if (state.compare !== "none") parts.push(`overlaid against receipted archetype ${state.compare}`);
     if (state.fperm !== DEFAULTS.fperm) parts.push(`with corneal uptake fraction ${state.fperm.toFixed(3)}`);
     if (state.khyd !== DEFAULTS.khyd) parts.push(`esterase unmasking ratio k_hyd/k_aq = ${state.khyd.toFixed(2)}`);
     if (state.cap !== DEFAULTS.cap) parts.push(`melanin binding capacity C = ${state.cap}`);
@@ -1008,21 +1326,23 @@ function updatePrompt() {
 }
 
 function selectTab(panelId, moveFocus = false) {
-  state.tab = panelId;
+  state.tab = VALID_TABS.has(panelId) ? panelId : DEFAULTS.tab;
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   for (const t of tabs) {
-    const active = t.dataset.panel === panelId;
+    const active = t.dataset.panel === state.tab;
     t.setAttribute("aria-selected", active ? "true" : "false");
     t.tabIndex = active ? 0 : -1;
     const panel = document.getElementById(t.dataset.panel);
     panel.hidden = !active;
     if (active && moveFocus) t.focus();
   }
+  writeHashFromState();
   updatePrompt();
 }
 
 function syncControlsFromState() {
   document.getElementById("pk-baseline").value = state.baseline;
+  document.getElementById("pk-compare").value = state.compare;
   document.getElementById("pk-fperm").value = state.fperm;
   document.getElementById("val-fperm").textContent = state.fperm.toFixed(3);
   document.getElementById("pk-khyd").value = state.khyd;
@@ -1045,13 +1365,14 @@ function syncControlsFromState() {
 }
 
 function updateAll() {
+  applyTheme(state.theme);
   syncControlsFromState();
   renderPKOptics();
   renderGSE();
   renderChem();
   renderHERC2();
   renderStruct();
-  updatePrompt();
+  selectTab(state.tab);
 }
 
 // Wire accessible tabs (selection follows focus + click)
@@ -1070,32 +1391,89 @@ tabEls.forEach((btn, idx) => {
   });
 });
 
+// Theme toggle
+document.getElementById("theme-toggle").addEventListener("click", () => {
+  applyTheme(state.theme === "dark" ? "light" : "dark");
+  writeHashFromState();
+});
+
 // Wire presets
 document.querySelectorAll(".preset-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     const pid = btn.dataset.preset;
-    Object.assign(state, DEFAULTS, PRESETS[pid], { preset: pid });
+    const savedTheme = state.theme;
+    Object.assign(state, DEFAULTS, PRESETS[pid], { preset: pid, theme: savedTheme });
     document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("active", b === btn));
-    selectTab(state.tab);
     updateAll();
   });
 });
 
+document.getElementById("reset-btn").addEventListener("click", () => {
+  const savedTheme = state.theme;
+  Object.assign(state, DEFAULTS, { theme: savedTheme });
+  document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("active", b.dataset.preset === DEFAULTS.preset));
+  updateAll();
+});
+
+document.getElementById("copy-link-btn").addEventListener("click", async () => {
+  writeHashFromState();
+  const b = document.getElementById("copy-link-btn");
+  const target = window.location.href;
+  try {
+    await navigator.clipboard.writeText(target);
+    b.textContent = "Hash Copied!";
+    setTimeout(() => { b.textContent = "Copy State Hash"; }, 1400);
+  } catch {
+    b.textContent = "Hash Ready";
+    setTimeout(() => { b.textContent = "Copy State Hash"; }, 1400);
+  }
+});
+
+// Zero-backend client-side exports
+document.getElementById("export-pk-json").addEventListener("click", () => {
+  if (!lastPKSnapshot) return;
+  downloadBlob(
+    `iris-pk-optics-${state.baseline}.json`,
+    "application/json;charset=utf-8",
+    JSON.stringify(lastPKSnapshot, null, 2) + "\\n"
+  );
+});
+
+document.getElementById("export-gse-csv").addEventListener("click", () => {
+  const header = ["gene", "group", "strict_anterior", "Uveal_Melanocyte", "Iris_PPE", "Iris_APE", "Iris_Fibro", "Vasc_Endo", "Ant_to_PPE_ratio"];
+  const lines = [header.join(",")];
+  for (const r of lastFilteredGSE) {
+    const ratio = (r.Uveal_Melanocyte / Math.max(r.Iris_PPE, 0.1)).toFixed(2);
+    lines.push([r.gene, r.group, r.strict_anterior, r.Uveal_Melanocyte, r.Iris_PPE, r.Iris_APE, r.Iris_Fibro, r.Vasc_Endo, ratio].map(csvCell).join(","));
+  }
+  downloadBlob("gse199013-filtered.csv", "text/csv;charset=utf-8", lines.join("\\n") + "\\n");
+});
+
+document.getElementById("export-chem-csv").addEventListener("click", () => {
+  const header = ["id", "parent", "class", "mw", "clogp", "tpsa", "hbd", "free_phenolic_oh", "basic_amines", "pains_alerts", "ophthalmic_envelope_dist", "g0b_pass"];
+  const lines = [header.join(",")];
+  for (const r of lastFilteredChem) {
+    lines.push([r.id, r.parent, r.cls, r.mw, r.clogp, r.tpsa, r.hbd, r.free_oh, r.basic_n, r.pains, r.env_dist, r.g0b_pass].map(csvCell).join(","));
+  }
+  downloadBlob("iris-prodrug-library-filtered.csv", "text/csv;charset=utf-8", lines.join("\\n") + "\\n");
+});
+
 // Wire live controls
-document.getElementById("pk-baseline").addEventListener("change", (e) => { state.baseline = e.target.value; updateAll(); });
-document.getElementById("pk-fperm").addEventListener("input", (e) => { state.fperm = parseFloat(e.target.value); updateAll(); });
-document.getElementById("pk-khyd").addEventListener("input", (e) => { state.khyd = parseFloat(e.target.value); updateAll(); });
-document.getElementById("pk-cap").addEventListener("input", (e) => { state.cap = parseInt(e.target.value, 10); updateAll(); });
-document.getElementById("pk-disp").addEventListener("input", (e) => { state.disp = parseFloat(e.target.value); updateAll(); });
-document.getElementById("pk-pers").addEventListener("input", (e) => { state.pers = parseInt(e.target.value, 10); updateAll(); });
-document.getElementById("pk-load").addEventListener("input", (e) => { state.load = parseInt(e.target.value, 10); updateAll(); });
-document.getElementById("gse-group").addEventListener("change", (e) => { state.gseGroup = e.target.value; renderGSE(); updatePrompt(); });
-document.getElementById("gse-search").addEventListener("input", (e) => { state.gseSearch = e.target.value; renderGSE(); updatePrompt(); });
-document.getElementById("gse-low-vasc").addEventListener("change", (e) => { state.gseLowVasc = e.target.checked; renderGSE(); updatePrompt(); });
-document.getElementById("chem-parent").addEventListener("change", (e) => { state.chemParent = e.target.value; renderChem(); updatePrompt(); });
-document.getElementById("chem-pass-only").addEventListener("change", (e) => { state.chemPassOnly = e.target.checked; renderChem(); updatePrompt(); });
-document.getElementById("herc2-mode").addEventListener("change", (e) => { state.herc2Mode = e.target.value; renderHERC2(); updatePrompt(); });
-document.getElementById("herc2-pam").addEventListener("change", (e) => { state.herc2Pam = e.target.value; renderHERC2(); updatePrompt(); });
+document.getElementById("pk-baseline").addEventListener("change", (e) => { state.baseline = e.target.value; renderPKOptics(); writeHashFromState(); updatePrompt(); });
+document.getElementById("pk-compare").addEventListener("change", (e) => { state.compare = e.target.value; renderPKOptics(); writeHashFromState(); updatePrompt(); });
+document.getElementById("pk-fperm").addEventListener("input", (e) => { state.fperm = parseFloat(e.target.value); syncControlsFromState(); renderPKOptics(); writeHashFromState(); updatePrompt(); });
+document.getElementById("pk-khyd").addEventListener("input", (e) => { state.khyd = parseFloat(e.target.value); syncControlsFromState(); renderPKOptics(); writeHashFromState(); updatePrompt(); });
+document.getElementById("pk-cap").addEventListener("input", (e) => { state.cap = parseInt(e.target.value, 10); syncControlsFromState(); renderPKOptics(); writeHashFromState(); updatePrompt(); });
+document.getElementById("pk-disp").addEventListener("input", (e) => { state.disp = parseFloat(e.target.value); syncControlsFromState(); renderPKOptics(); writeHashFromState(); updatePrompt(); });
+document.getElementById("pk-pers").addEventListener("input", (e) => { state.pers = parseInt(e.target.value, 10); syncControlsFromState(); renderPKOptics(); writeHashFromState(); updatePrompt(); });
+document.getElementById("pk-load").addEventListener("input", (e) => { state.load = parseInt(e.target.value, 10); syncControlsFromState(); renderPKOptics(); writeHashFromState(); updatePrompt(); });
+document.getElementById("gse-group").addEventListener("change", (e) => { state.gseGroup = e.target.value; renderGSE(); writeHashFromState(); updatePrompt(); });
+document.getElementById("gse-search").addEventListener("input", (e) => { state.gseSearch = e.target.value; renderGSE(); writeHashFromState(); updatePrompt(); });
+document.getElementById("gse-low-vasc").addEventListener("change", (e) => { state.gseLowVasc = e.target.checked; renderGSE(); writeHashFromState(); updatePrompt(); });
+document.getElementById("chem-parent").addEventListener("change", (e) => { state.chemParent = e.target.value; renderChem(); writeHashFromState(); updatePrompt(); });
+document.getElementById("chem-pass-only").addEventListener("change", (e) => { state.chemPassOnly = e.target.checked; renderChem(); writeHashFromState(); updatePrompt(); });
+document.getElementById("herc2-mode").addEventListener("change", (e) => { state.herc2Mode = e.target.value; renderHERC2(); writeHashFromState(); updatePrompt(); });
+document.getElementById("herc2-pam").addEventListener("change", (e) => { state.herc2Pam = e.target.value; renderHERC2(); writeHashFromState(); updatePrompt(); });
 
 document.getElementById("copy-btn").addEventListener("click", async () => {
   const txt = document.getElementById("prompt-out").textContent;
@@ -1109,6 +1487,13 @@ document.getElementById("copy-btn").addEventListener("click", async () => {
   }
 });
 
+window.addEventListener("hashchange", () => {
+  Object.assign(state, DEFAULTS);
+  loadStateFromHash();
+  updateAll();
+});
+
+loadStateFromHash();
 updateAll();
 </script>
 </body>
@@ -1130,6 +1515,7 @@ def build_explorer(out_path: Path = DEFAULT_OUT) -> dict[str, Any]:
         "gse_gene_count": len(payload["gse_genes"]),
         "compound_count": len(payload["compounds"]),
         "structure_count": len(payload["structures"]),
+        "trajectory_curve_count": len(payload["coupled_trajectories"]),
     }
 
 

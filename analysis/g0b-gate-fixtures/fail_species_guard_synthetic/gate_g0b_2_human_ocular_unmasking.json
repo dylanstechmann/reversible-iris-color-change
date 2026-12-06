@@ -1,0 +1,55 @@
+{
+  "report_version": "1.1",
+  "gate_id": "gate_g0b_2_human_ocular_unmasking",
+  "facility_id": "synthetic-g0b-test-harness",
+  "run_id": "g0b-synth-species-003",
+  "data_kind": "synthetic",
+  "provenance": {
+    "source_kind": "synthetic_fixture",
+    "source_reference": "synthetic-fixture:g0b-fail-species-guard"
+  },
+  "compounds": {
+    "thiamidol_bis_acetate": {
+      "c1_free_parent_conversion_60m_pct": {
+        "value": 78.0,
+        "unit": "%"
+      },
+      "c2_enzymatic_over_heat_inactivated_fold": {
+        "value": 12.4,
+        "unit": "fold"
+      },
+      "c3_triple_analyte_mass_balance_pct": {
+        "value": 94.5,
+        "unit": "%"
+      }
+    },
+    "kt939_bis_acetate": {
+      "c1_free_parent_conversion_60m_pct": {
+        "value": 71.2,
+        "unit": "%"
+      },
+      "c2_enzymatic_over_heat_inactivated_fold": {
+        "value": 9.8,
+        "unit": "fold"
+      },
+      "c3_triple_analyte_mass_balance_pct": {
+        "value": 93.1,
+        "unit": "%"
+      }
+    },
+    "thiamidol_mono4_ethyl_carbonate": {
+      "c1_free_parent_conversion_60m_pct": {
+        "value": 64.5,
+        "unit": "%"
+      },
+      "c2_enzymatic_over_heat_inactivated_fold": {
+        "value": 8.1,
+        "unit": "fold"
+      },
+      "c3_triple_analyte_mass_balance_pct": {
+        "value": 91.8,
+        "unit": "%"
+      }
+    }
+  }
+}

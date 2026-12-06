@@ -1,0 +1,134 @@
+"""Unit tests for the unified Wave 1-3 cryptographic receipt verifier."""
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ANALYSIS_DIR = Path(__file__).resolve().parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(ANALYSIS_DIR) not in sys.path:
+    sys.path.insert(0, str(ANALYSIS_DIR))
+
+import verify_wave_receipts as mod
+
+
+def _write_synthetic_run(
+    root: Path,
+    run_name: str = "demo-run-2026-12-06",
+) -> tuple[Path, Path]:
+    analysis_dir = root / "analysis"
+    run_dir = analysis_dir / run_name
+    run_dir.mkdir(parents=True, exist_ok=True)
+
+    script_path = analysis_dir / "demo_script.py"
+    script_path.write_text("print('ok')\n", encoding="utf-8")
+
+    assump_path = analysis_dir / "demo_assumptions.json"
+    assump_path.write_text('{"k": 1}\n', encoding="utf-8")
+
+    out_file = run_dir / "summary.json"
+    out_file.write_text('{"status": "ok"}\n', encoding="utf-8")
+
+    receipt = {
+        "schema": "demo/1",
+        "script": "analysis/demo_script.py",
+        "script_sha256": hashlib.sha256(script_path.read_bytes()).hexdigest(),
+        "assumptions_file": "analysis/demo_assumptions.json",
+        "assumptions_sha256": hashlib.sha256(assump_path.read_bytes()).hexdigest(),
+        "outputs": {
+            "summary.json": {
+                "bytes": out_file.stat().st_size,
+                "sha256": hashlib.sha256(out_file.read_bytes()).hexdigest(),
+            }
+        },
+    }
+    receipt_path = run_dir / "receipt.json"
+    receipt_path.write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+    return analysis_dir, receipt_path
+
+
+class WaveReceiptVerifierTests(unittest.TestCase):
+    def test_committed_wave_receipts_and_explorer_all_pass(self) -> None:
+        result = mod.verify_all_wave_receipts(check_explorer=True)
+        self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
+        self.assertEqual(result["runs_verified"], 9)
+        self.assertEqual(result["outputs_verified"], 57)
+        self.assertEqual(result["tracked_input_pins_verified"], 5)
+        self.assertIsNotNone(result["explorer"])
+        self.assertTrue(result["explorer"]["ok"])
+
+    def test_cli_json_mode_succeeds(self) -> None:
+        proc = subprocess.run(
+            [sys.executable, "-B", str(ANALYSIS_DIR / "verify_wave_receipts.py"), "--check-explorer", "--json"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+        payload = json.loads(proc.stdout)
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["runs_verified"], 9)
+        self.assertEqual(payload["outputs_verified"], 57)
+
+    def test_fails_closed_on_tampered_output_and_script_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            analysis_dir, receipt_path = _write_synthetic_run(root)
+
+            ok_res = mod.verify_all_wave_receipts(analysis_dir=analysis_dir, repo_root=root, min_runs=1)
+            self.assertTrue(ok_res["ok"])
+
+            # 1. Tamper output content (same byte length, different SHA-256)
+            out_file = receipt_path.parent / "summary.json"
+            out_file.write_text('{"status": "no"}\n', encoding="utf-8")
+            bad_hash = mod.verify_all_wave_receipts(analysis_dir=analysis_dir, repo_root=root, min_runs=1)
+            self.assertFalse(bad_hash["ok"])
+            self.assertTrue(any("sha256 mismatch" in e for e in bad_hash["errors"]))
+
+            # Restore output, tamper script
+            out_file.write_text('{"status": "ok"}\n', encoding="utf-8")
+            (analysis_dir / "demo_script.py").write_text("print('drifted')\n", encoding="utf-8")
+            bad_script = mod.verify_all_wave_receipts(analysis_dir=analysis_dir, repo_root=root, min_runs=1)
+            self.assertFalse(bad_script["ok"])
+            self.assertTrue(any("script_sha256 mismatch" in e for e in bad_script["errors"]))
+
+    def test_fails_closed_on_missing_output_assumptions_drift_and_path_traversal(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            analysis_dir, receipt_path = _write_synthetic_run(root)
+
+            # Tamper assumptions file
+            (analysis_dir / "demo_assumptions.json").write_text('{"k": 2}\n', encoding="utf-8")
+            bad_assump = mod.verify_all_wave_receipts(analysis_dir=analysis_dir, repo_root=root, min_runs=1)
+            self.assertFalse(bad_assump["ok"])
+            self.assertTrue(any("assumptions_sha256 mismatch" in e for e in bad_assump["errors"]))
+
+            # Restore assumptions, delete output
+            (analysis_dir / "demo_assumptions.json").write_text('{"k": 1}\n', encoding="utf-8")
+            (receipt_path.parent / "summary.json").unlink()
+            missing_out = mod.verify_all_wave_receipts(analysis_dir=analysis_dir, repo_root=root, min_runs=1)
+            self.assertFalse(missing_out["ok"])
+            self.assertTrue(any("missing output file" in e for e in missing_out["errors"]))
+
+            # Path traversal entry in outputs
+            data = json.loads(receipt_path.read_text(encoding="utf-8"))
+            data["outputs"] = {
+                "../demo_assumptions.json": {
+                    "bytes": 9,
+                    "sha256": hashlib.sha256(b'{"k": 1}\n').hexdigest(),
+                }
+            }
+            receipt_path.write_text(json.dumps(data), encoding="utf-8")
+            trav = mod.verify_all_wave_receipts(analysis_dir=analysis_dir, repo_root=root, min_runs=1)
+            self.assertFalse(trav["ok"])
+            self.assertTrue(any("escapes run directory" in e for e in trav["errors"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,25 @@
+{
+  "report_version": "1.1",
+  "gate_id": "gate_g0b_4_melanin_binding_reversibility",
+  "facility_id": "synthetic-g0b-test-harness",
+  "run_id": "g0b-synth-pass-001",
+  "data_kind": "synthetic",
+  "provenance": {
+    "source_kind": "synthetic_fixture",
+    "source_reference": "synthetic-fixture:g0b-pass-all"
+  },
+  "compounds": {
+    "thiamidol_parent": {
+      "c1_unbound_fraction_fu": {
+        "value": 0.42,
+        "unit": "fraction"
+      }
+    },
+    "kt939_parent": {
+      "c1_unbound_fraction_fu": {
+        "value": 0.36,
+        "unit": "fraction"
+      }
+    }
+  }
+}
