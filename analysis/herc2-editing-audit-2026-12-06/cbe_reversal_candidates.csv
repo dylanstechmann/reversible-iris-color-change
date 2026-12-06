@@ -1,0 +1,6 @@
+guide_id,direction,strand,spacer_5to3,pam_5to3,pam_class,target_pos_1based,genomic_spacer_start,genomic_spacer_end,in_be4max_window_4_8,bystander_C_positions_be4max,bystander_C_count_be4max,clean_intended_only_be4max,in_ye1_window_5_7,bystander_C_positions_ye1,bystander_C_count_ye1,clean_intended_only_ye1,gc_fraction,has_poly_t_terminator
+CBE_minus_pos4_ACT,G_to_A_blue_to_brown_reversal,-,ACACTTAATGCTCAAATGAA,ACT,SpRY-NYN,4,28120456,28120475,True,none,0,True,False,out_of_window,,False,0.3,False
+CBE_minus_pos5_AAC,G_to_A_blue_to_brown_reversal,-,GACACTTAATGCTCAAATGA,AAC,SpRY-NRN,5,28120457,28120476,True,none,0,True,True,none,0,True,0.35,False
+CBE_minus_pos6_AAA,G_to_A_blue_to_brown_reversal,-,TGACACTTAATGCTCAAATG,AAA,SpRY-NRN,6,28120458,28120477,True,4,1,False,True,none,0,True,0.35,False
+CBE_minus_pos7_GAA,G_to_A_blue_to_brown_reversal,-,TTGACACTTAATGCTCAAAT,GAA,SpRY-NRN,7,28120459,28120478,True,5,1,False,True,5,1,False,0.3,False
+CBE_minus_pos8_TGA,G_to_A_blue_to_brown_reversal,-,CTTGACACTTAATGCTCAAA,TGA,SpG-NGN,8,28120460,28120479,True,6,1,False,False,out_of_window,,False,0.35,False
