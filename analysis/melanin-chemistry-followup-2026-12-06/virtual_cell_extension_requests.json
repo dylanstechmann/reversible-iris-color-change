@@ -1,0 +1,119 @@
+{
+  "schema": "reversible-iris-color-change/virtual-cell-signaling-extension/1",
+  "status": "additive_exploratory_dry_run_fixture_pack",
+  "does_not_modify_settlement_007_pins": true,
+  "evidence_tier_ceiling": "in_silico_or_synthetic_only",
+  "confirmatory_claim_allowed": false,
+  "human_intervention_authorized": false,
+  "clinical_or_cosmetic_intervention_authorized": false,
+  "scientific_review": "not_established_by_this_tool",
+  "anchor_dataset": {
+    "accession": "GSE199013",
+    "n_primary_nuclei": 57422,
+    "overlapping_donor_caveat": "Six source donor labels overlap; never treat as six independent biological donors."
+  },
+  "extended_signaling_gene_panel": [
+    "TYR",
+    "OCA2",
+    "MITF",
+    "MLANA",
+    "MC1R",
+    "POMC",
+    "ASIP",
+    "MGRN1",
+    "MRAP2",
+    "KIT",
+    "KITLG",
+    "EDNRB",
+    "EDN1",
+    "PTGFR",
+    "PTGER2",
+    "ADRB2"
+  ],
+  "candidate_perturbations": [
+    {
+      "id": "thiamidol",
+      "track": "Track_A_ref",
+      "canonical_smiles": "CC(C)C(=O)Nc1nc(-c2ccc(O)cc2O)cs1",
+      "mw": 278.33,
+      "role": "Reference reversible human TYR inhibitor",
+      "required_negative_controls": [
+        "DMSO_vehicle",
+        "posterior_Iris_PPE_counter_screen",
+        "cytotoxicity_melanocyte_viability_gate"
+      ]
+    },
+    {
+      "id": "kt939",
+      "track": "Track_A_ref",
+      "canonical_smiles": "CC1(C(=O)Nc2nc(-c3ccc(O)cc3O)cs2)COC1",
+      "mw": 306.34,
+      "role": "Oxetane resorcinyl-thiazole TYR inhibitor (Hou et al. 2025)",
+      "required_negative_controls": [
+        "DMSO_vehicle",
+        "posterior_Iris_PPE_counter_screen",
+        "cytotoxicity_melanocyte_viability_gate"
+      ]
+    },
+    {
+      "id": "thiamidol_diacetate",
+      "track": "Track_A_prodrug",
+      "canonical_smiles": "CC(=O)Oc1ccc(-c2csc(NC(=O)C(C)C)n2)c(OC(C)=O)c1",
+      "mw": 362.41,
+      "role": "DESIGN: bis-acetate ester prodrug of thiamidol (eyedrop corneal permeation hypothesis)",
+      "required_negative_controls": [
+        "DMSO_vehicle",
+        "posterior_Iris_PPE_counter_screen",
+        "cytotoxicity_melanocyte_viability_gate"
+      ]
+    },
+    {
+      "id": "kt939_diacetate",
+      "track": "Track_A_prodrug",
+      "canonical_smiles": "CC(=O)Oc1ccc(-c2csc(NC(=O)C3(C)COC3)n2)c(OC(C)=O)c1",
+      "mw": 390.42,
+      "role": "DESIGN: bis-acetate ester prodrug of KT-939 (eyedrop corneal permeation hypothesis)",
+      "required_negative_controls": [
+        "DMSO_vehicle",
+        "posterior_Iris_PPE_counter_screen",
+        "cytotoxicity_melanocyte_viability_gate"
+      ]
+    },
+    {
+      "id": "thiamidol_cationic_amide",
+      "track": "Track_A_melanin_depot",
+      "canonical_smiles": "CN(C)CCCC(=O)Nc1nc(-c2ccc(O)cc2O)cs1",
+      "mw": 321.4,
+      "role": "DESIGN: basic-amine amide analogue probing melanin-binding iris depot trade-off",
+      "required_negative_controls": [
+        "DMSO_vehicle",
+        "posterior_Iris_PPE_counter_screen",
+        "cytotoxicity_melanocyte_viability_gate"
+      ]
+    },
+    {
+      "id": "bosentan",
+      "track": "Track_B_EDNRB_context",
+      "canonical_smiles": "COc1ccccc1Oc1c(NS(=O)(=O)c2ccc(C(C)(C)C)cc2)nc(-c2ncccn2)nc1OCCO",
+      "mw": 551.63,
+      "role": "Clinical dual ETA/ETB antagonist (structural comparator for GSE199013 EDNRB signal; hepatotoxic/vasoactive)",
+      "required_negative_controls": [
+        "DMSO_vehicle",
+        "posterior_Iris_PPE_counter_screen",
+        "cytotoxicity_melanocyte_viability_gate"
+      ]
+    },
+    {
+      "id": "ltt1_44_mc1r_antagonist",
+      "track": "Track_B_peptide",
+      "canonical_smiles": "CC(=O)N[C@H](Cc1ccc(I)cc1)C(=O)N[C@H](CCCNC(=N)N)C(=O)N[C@@H](Cc1ccc2ccccc2c1)C(=O)N[C@@H](CCCNC(=N)N)C(N)=O",
+      "mw": 841.76,
+      "role": "Ac-DPhe(pI)-DArg-Nal(2')-Arg-NH2 (40x mMC1R-selective antagonist, Ericson 2023)",
+      "required_negative_controls": [
+        "DMSO_vehicle",
+        "posterior_Iris_PPE_counter_screen",
+        "cytotoxicity_melanocyte_viability_gate"
+      ]
+    }
+  ]
+}

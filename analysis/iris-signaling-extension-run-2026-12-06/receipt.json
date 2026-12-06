@@ -1,0 +1,42 @@
+{
+  "activity": "declared-panel-16-gene-human-iris-signaling-extension",
+  "script": "analysis/check_iris_signaling_extension.py",
+  "script_sha256": "d334046a61f90588aca9c2e13cd94199a783e70afeb9bff8debe5c4153b90640",
+  "input_sha256": "dc50696b177eb47b5bc5160df69a3ab74aba60dc6a402ad6ebca0e5057c5ec4c",
+  "outputs": {
+    "IRIS_SIGNALING_REPORT.md": {
+      "sha256": "bedfd3f002c74c9fdc227caaffb9e062efbd11837157e233da3215d73d008002",
+      "bytes": 5218
+    },
+    "signaling_codetection.csv": {
+      "sha256": "69fe476da896b810961423b19c354f4197031e8596cf8a82062682d0d5843b82",
+      "bytes": 5263
+    },
+    "signaling_detection.csv": {
+      "sha256": "1e00cc71f9a3be9330523c29874a4850f36bc1676c2799dbbefef1a39a5fc52c",
+      "bytes": 117572
+    },
+    "signaling_detection_heatmap.svg": {
+      "sha256": "a660b4d0b5ea6f82d20276b672133e4b59531e092f3cdd4e3e980521c35569d7",
+      "bytes": 122084
+    },
+    "source_metadata.json": {
+      "sha256": "5a17e9428fa0def557fbfa92b9234c300b0555c31baa635fd4c8cc23c82e13cf",
+      "bytes": 4693
+    },
+    "summary.json": {
+      "sha256": "a116ca309209f65bc497cde6825a6544319e34177de7794c4ae3175242f0f379",
+      "bytes": 15661
+    }
+  },
+  "checks": [
+    "input sha256 verification",
+    "selected count values finite nonnegative integer",
+    "gene symbol unique resolution",
+    "anchor exact reconciliation against 2026-10-17 run",
+    "annotation totals reconciliation",
+    "co-detection bounds"
+  ],
+  "biological_efficacy_established": false,
+  "human_intervention_authorized": false
+}

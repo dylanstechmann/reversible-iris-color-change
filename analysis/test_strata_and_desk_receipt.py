@@ -33,11 +33,13 @@ from audit_strata_reporting import (  # noqa: E402
     sha256_file,
 )
 from export_desk_receipt import (  # noqa: E402
+    CANONICAL_PROJECT_ID,
     DEFAULT_ASSUMPTIONS,
     DEFAULT_EVIDENCE_GAP_MATRIX,
     DEFAULT_PAIRED_WASHOUT_DIR,
     PINNED_EVIDENCE_GAP_MATRIX_SHA256,
     RECEIPT_SCHEMA,
+    RECEIPT_SCHEMA_V2,
     DeskReceiptError,
     build_desk_receipt,
     serialize_receipt,
@@ -389,6 +391,29 @@ class DeskReceiptExportTests(unittest.TestCase):
             )
             self.assertEqual(overwrite_proc.returncode, 2)
             self.assertIn("already exists", overwrite_proc.stderr)
+
+    def test_v2_canonical_schema_emits_new_slug_and_preserves_v1_pins(self):
+        v2 = build_desk_receipt(schema_version=2)
+        self.assertEqual(v2["schema"], RECEIPT_SCHEMA_V2)
+        self.assertEqual(v2["project"], CANONICAL_PROJECT_ID)
+        self.assertEqual(v2["legacy_project_id"], "iris-color-without-contacts")
+        self.assertEqual(v2["legacy_schema"], RECEIPT_SCHEMA)
+        self.assertEqual(v2["evidence_gap_matrix_sha256"], PINNED_EVIDENCE_GAP_MATRIX_SHA256)
+        self.assertIs(v2["human_intervention_authorized"], False)
+        self.assertIs(v2["isotope_readout_mandatory"], True)
+
+        proc = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "export_desk_receipt.py"), "--schema-version", "2"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        cli_v2 = json.loads(proc.stdout)
+        self.assertEqual(cli_v2, v2)
+
+        with self.assertRaisesRegex(DeskReceiptError, "Unsupported receipt schema_version"):
+            build_desk_receipt(schema_version=3)
 
     def test_pinned_evidence_gap_matrix_and_paired_verifier_unchanged(self):
         self.assertEqual(
