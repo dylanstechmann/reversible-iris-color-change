@@ -1,0 +1,150 @@
+{
+  "schema": "reversible-iris-color-change/pk-optics-uncertainty-assumptions/1",
+  "generated_date": "2026-12-06",
+  "status": "hypothetical_uncalibrated_human_eye_color; sensitivity over hypothetical prior ranges, NOT clinical probability",
+  "framing": "Personal hobby and learning computational research project; AI-assisted Latin Hypercube Sampling (LHS) and Partial Rank Correlation Coefficient (PRCC) sensitivity sweep coupling 9-state ocular prodrug PK into pinned Sarna & Swartz (1988) layered optics.",
+  "caveat": "Sensitivity over hypothetical prior ranges, NOT clinical probability. All times are normalized to one cytosolic unbound-drug elimination half-life and the 550 nm melanin absorbance magnitude remains an uncalibrated order-of-magnitude assumption.",
+  "coupled_pk_optics_script_relpath": "simulate_coupled_pk_optics.py",
+  "coupled_pk_optics_assumptions_relpath": "coupled_pk_optics_assumptions.json",
+  "seed": 20261206,
+  "sample_count": 128,
+  "time_grid": {
+    "loading_points": 31,
+    "withdrawal_points": 81
+  },
+  "invariants": {
+    "max_rel_err_limit": 1e-8,
+    "min_state_limit": -1e-8,
+    "clear_shift_de00_threshold": 5.0,
+    "recovery_peak_de00_floor": 0.2
+  },
+  "parameter_order": [
+    "corneal_uptake_fraction",
+    "hydrolysis_to_aqueous_ratio",
+    "melanin_capacity",
+    "base_binding_Kd",
+    "hypothetical_native_pigment_half_time",
+    "hypothetical_added_disposal_half_time",
+    "persistent_fraction"
+  ],
+  "output_metrics_for_prcc": [
+    "peak_delta_E00",
+    "end_delta_E00",
+    "time_of_peak_delta_E00"
+  ],
+  "regimens": [
+    {
+      "id": "diacetate_plus_disposal",
+      "label": "Track A1 prodrug diester + hypothetical added clearance (disposal complement)",
+      "is_prodrug": true,
+      "added_disposal": true,
+      "priors": {
+        "corneal_uptake_fraction": {
+          "distribution": "uniform",
+          "min": 0.01,
+          "max": 0.10,
+          "target": "scenario",
+          "description": "Fraction of tear-drained dose entering cornea/anterior segment"
+        },
+        "hydrolysis_to_aqueous_ratio": {
+          "distribution": "log_uniform",
+          "min": 0.1,
+          "max": 10.0,
+          "target": "scenario",
+          "description": "Ratio of ocular esterase unmasking rate k_hyd to aqueous prodrug washout rate k_aq"
+        },
+        "melanin_capacity": {
+          "distribution": "uniform",
+          "min": 0.0,
+          "max": 20.0,
+          "target": "scenario",
+          "description": "Low-to-moderate nonspecific melanin binding capacity C"
+        },
+        "base_binding_Kd": {
+          "distribution": "log_uniform",
+          "min": 0.25,
+          "max": 4.0,
+          "target": "config",
+          "description": "Normalized melanin-binding dissociation constant Kd"
+        },
+        "hypothetical_native_pigment_half_time": {
+          "distribution": "uniform",
+          "min": 50.0,
+          "max": 200.0,
+          "target": "config",
+          "description": "Hypothetical native stromal pigment turnover half-time (normalized units)"
+        },
+        "hypothetical_added_disposal_half_time": {
+          "distribution": "uniform",
+          "min": 10.0,
+          "max": 50.0,
+          "target": "config",
+          "description": "Hypothetical added pigment disposal half-time at saturating effect (normalized units)"
+        },
+        "persistent_fraction": {
+          "distribution": "uniform",
+          "min": 0.0,
+          "max": 0.35,
+          "target": "scenario",
+          "description": "Fraction of stromal pigment locked in non-turning-over persistent pool"
+        }
+      }
+    },
+    {
+      "id": "cationic_depot_plus_disposal",
+      "label": "Direct cationic melanin-binding depot + hypothetical added clearance",
+      "is_prodrug": false,
+      "added_disposal": true,
+      "priors": {
+        "corneal_uptake_fraction": {
+          "distribution": "uniform",
+          "min": 0.01,
+          "max": 0.10,
+          "target": "scenario",
+          "description": "Fraction of tear-drained dose entering cornea/anterior segment"
+        },
+        "hydrolysis_to_aqueous_ratio": {
+          "distribution": "fixed",
+          "value": null,
+          "target": "scenario",
+          "description": "Not applicable to direct parent/depot regimen (zero-variance guard applies)"
+        },
+        "melanin_capacity": {
+          "distribution": "uniform",
+          "min": 5.0,
+          "max": 100.0,
+          "target": "scenario",
+          "description": "Moderate-to-high cationic melanin-depot binding capacity C"
+        },
+        "base_binding_Kd": {
+          "distribution": "log_uniform",
+          "min": 0.25,
+          "max": 4.0,
+          "target": "config",
+          "description": "Normalized melanin-binding dissociation constant Kd"
+        },
+        "hypothetical_native_pigment_half_time": {
+          "distribution": "uniform",
+          "min": 50.0,
+          "max": 200.0,
+          "target": "config",
+          "description": "Hypothetical native stromal pigment turnover half-time (normalized units)"
+        },
+        "hypothetical_added_disposal_half_time": {
+          "distribution": "uniform",
+          "min": 10.0,
+          "max": 50.0,
+          "target": "config",
+          "description": "Hypothetical added pigment disposal half-time at saturating effect (normalized units)"
+        },
+        "persistent_fraction": {
+          "distribution": "uniform",
+          "min": 0.0,
+          "max": 0.35,
+          "target": "scenario",
+          "description": "Fraction of stromal pigment locked in non-turning-over persistent pool"
+        }
+      }
+    }
+  ]
+}

@@ -1,8 +1,9 @@
-"""Build self-contained offline HTML Iris Research Explorer from receipted Wave 1-3 data.
+"""Build self-contained offline HTML Iris Research Explorer from receipted Wave 1-5 data.
 
 Reads pinned Sarna & Swartz (1988) measured melanin spectra, CIE 1931 2-deg / D65
-tables, and all receipted Wave 1-3 JSON/CSV outputs to emit a single zero-dependency
-interactive HTML explorer at `docs/iris-research-explorer.html`.
+tables, and all receipted Wave 1-5 JSON/CSV outputs (including Wave 5 LHS/PRCC
+parameter uncertainty and sensitivity) to emit a single zero-dependency interactive
+HTML explorer at `docs/iris-research-explorer.html`.
 
 Follows the playground data-explorer pattern and Modern Web Guidance standards
 (dark/light color-scheme support with user toggle, accessible role=tablist/tabpanel
@@ -37,7 +38,7 @@ def _read_json(path: Path) -> Any:
 
 
 def collect_explorer_payload() -> dict[str, Any]:
-    """Assemble compact, verified Wave 1-3 datasets + pinned optics tables for offline JS."""
+    """Assemble compact, verified Wave 1-5 datasets + pinned optics tables for offline JS."""
     # 1. Exact pinned Sarna & Swartz (1988) optics tables & Mie backscatter curve
     optics_dir = ANALYSIS_DIR / "optics-v1-measured-melanin-run-2026-11-09"
     spec = importlib.util.spec_from_file_location("pinned_optics_exp", optics_dir / "simulate_optics_v1.py")
@@ -232,11 +233,82 @@ def collect_explorer_payload() -> dict[str, Any]:
         {"target": "OCA2 / SLC45A2 / GPRC5B", "uniprot": "Q04671 / Q9UMX9 / Q9NZH0", "pdbs": "0 experimental entries", "tier": "no_experimental_structure_alphafold_only", "finding": "No experimental crystal or cryo-EM structures available in RCSB PDB as of 2026-12-06."},
     ]
 
+    # 7. Wave 5 LHS parameter uncertainty & PRCC sensitivity
+    unc_dir = ANALYSIS_DIR / "pk-optics-uncertainty-run-2026-12-06"
+    unc_summary = _read_json(unc_dir / "summary.json")
+    unc_quantiles_csv = _read_csv(unc_dir / "regime_quantiles.csv")
+    unc_prcc_csv = _read_csv(unc_dir / "sensitivity_prcc.csv")
+
+    def _opt_float(raw: str | None) -> float | None:
+        if raw is None or raw == "":
+            return None
+        return float(raw)
+
+    regime_labels = {
+        (q["baseline_id"], q["regimen_id"]): q["regimen_label"]
+        for q in unc_summary["regime_quantiles"]
+    }
+    uncertainty_quantiles = []
+    for row in unc_quantiles_csv:
+        bid = row["baseline_id"]
+        rid = row["regimen_id"]
+        uncertainty_quantiles.append(
+            {
+                "baseline_id": bid,
+                "regimen_id": rid,
+                "regimen_label": regime_labels.get((bid, rid), rid),
+                "sample_count": int(row["sample_count"]),
+                "interpretation_scope": row["interpretation_scope"],
+                "metrics": {
+                    m: {
+                        q_key: _opt_float(row[f"{m}_{q_key}"])
+                        for q_key in ("p5", "p25", "p50", "p75", "p95")
+                    }
+                    for m in ("peak_delta_E00", "end_delta_E00", "time_of_peak_delta_E00", "recovery_50pct_time")
+                },
+                "recovery_50pct_evaluable_count": int(row["recovery_50pct_evaluable_count"]),
+                "recovery_50pct_censored_count": int(row["recovery_50pct_censored_count"]),
+                "recovery_50pct_censored_fraction": float(row["recovery_50pct_censored_fraction"]),
+                "fraction_reaching_clear_shift": float(row["fraction_reaching_clear_shift"]),
+            }
+        )
+
+    uncertainty_prcc = [
+        {
+            "baseline_id": row["baseline_id"],
+            "regimen_id": row["regimen_id"],
+            "output_metric": row["output_metric"],
+            "parameter": row["parameter"],
+            "spearman_rho": _opt_float(row["spearman_rho"]),
+            "prcc": _opt_float(row["prcc"]),
+            "abs_prcc": _opt_float(row["abs_prcc"]),
+            "status": row["status"],
+            "note": row.get("note", ""),
+        }
+        for row in unc_prcc_csv
+    ]
+
+    uncertainty_bundle = {
+        "schema": unc_summary["schema"],
+        "generated_date": unc_summary["generated_date"],
+        "status": unc_summary["status"],
+        "caveat": unc_summary["caveat"],
+        "seed": int(unc_summary["seed"]),
+        "sample_count_per_regimen": int(unc_summary["sample_count_per_regimen"]),
+        "ode_integration_count": int(unc_summary["ode_integration_count"]),
+        "evaluation_row_count": int(unc_summary["evaluation_row_count"]),
+        "max_relative_mass_residual": float(unc_summary["max_relative_mass_residual"]),
+        "parameter_order": unc_summary["parameter_order"],
+        "regime_quantiles": uncertainty_quantiles,
+        "sensitivity_prcc": uncertainty_prcc,
+    }
+
     return {
         "generated_date": "2026-12-06",
         "optics": optics_bundle,
         "coupled_summary": coupled,
         "coupled_trajectories": traj_by_key,
+        "uncertainty": uncertainty_bundle,
         "gse_genes": gse_genes,
         "compounds": prodrugs + modulators,
         "herc2": herc2_bundle,
@@ -250,7 +322,7 @@ HTML_TEMPLATE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Reversible Iris Color Change — Interactive Research Explorer (Waves 1–4)</title>
+<title>Reversible Iris Color Change — Interactive Research Explorer (Waves 1–5)</title>
 <style>
   :root {
     color-scheme: dark;
@@ -448,6 +520,14 @@ HTML_TEMPLATE = """<!doctype html>
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
 
+  .caveat-banner {
+    margin: 0 0 0.85rem; padding: 0.55rem 0.75rem; border-radius: 6px;
+    border: 1px solid var(--badge-warn-border); background: var(--disclaimer-bg);
+    color: var(--warn); font-size: 0.81rem;
+  }
+  .unc-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem; align-items: start; margin-top: 0.75rem; }
+  @media (max-width: 980px) { .unc-grid { grid-template-columns: 1fr; } }
+
   footer.prompt-bar {
     border-top: 1px solid var(--border); background: var(--surface); padding: 0.85rem 1.4rem;
     position: sticky; bottom: 0; z-index: 10;
@@ -477,7 +557,7 @@ HTML_TEMPLATE = """<!doctype html>
 <header>
   <h1>Reversible Iris Color Change — Interactive Research Explorer</h1>
   <div class="header-right">
-    <span class="badge ok">Waves 1–3 Receipted Data</span>
+    <span class="badge ok">Waves 1–5 Receipted Data</span>
     <span class="badge">Offline Single-File</span>
     <span class="badge warn">Theoretical / AI-Run Only</span>
     <button type="button" class="action-btn" id="theme-toggle" aria-pressed="false" title="Toggle light/dark color theme">Theme: Dark</button>
@@ -546,6 +626,12 @@ HTML_TEMPLATE = """<!doctype html>
             <input type="range" id="pk-khyd" min="0.05" max="10.0" step="0.05" value="5.0">
           </div>
           <div class="ctrl">
+            <label style="justify-content:flex-start;gap:0.45rem;cursor:pointer;">
+              <input type="checkbox" id="pk-direct">
+              <span>Direct active drug (no esterase unmasking, 100%)</span>
+            </label>
+          </div>
+          <div class="ctrl">
             <label for="pk-cap">Melanin binding capacity (C) <span class="val" id="val-cap">0</span></label>
             <input type="range" id="pk-cap" min="0" max="100" step="2" value="0">
           </div>
@@ -577,6 +663,63 @@ HTML_TEMPLATE = """<!doctype html>
           <svg class="chart" id="pk-svg" viewBox="0 0 820 300" role="img" aria-label="Coupled PK and CIEDE2000 color shift trajectory"></svg>
         </section>
       </div>
+
+      <section class="card" id="uncertainty-section" style="margin-top:1.15rem;" aria-label="Wave 5 parameter uncertainty and PRCC sensitivity">
+        <div class="card-head">
+          <h2>Wave 5: Parameter Uncertainty &amp; PRCC Sensitivity (LHS, N=128)</h2>
+          <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+            <span class="status-pill" id="unc-meta" aria-live="polite"></span>
+            <button type="button" class="action-btn" id="export-uncertainty-csv">Export Uncertainty CSV</button>
+          </div>
+        </div>
+        <p class="caveat-banner" role="note">
+          <strong>Synthetic prior LHS sensitivity only — not clinical confidence intervals.</strong>
+          Bounded uniform/log-uniform priors across 7 uncalibrated parameters (times normalized to cytosolic t&frac12;; 550 nm melanin absorbance magnitude remains uncalibrated).
+        </p>
+        <div class="ctrl-row">
+          <div class="ctrl" style="min-width:210px;margin:0;">
+            <label for="unc-baseline">Optical baseline</label>
+            <select id="unc-baseline">
+              <option value="dark_brown">Dark brown (M_eu=4.0, M_ph=0.20)</option>
+              <option value="hazel_light_brown">Light brown / hazel (M_eu=1.8, M_ph=0.35)</option>
+            </select>
+          </div>
+          <div class="ctrl" style="min-width:250px;margin:0;">
+            <label for="unc-regimen">PK regimen</label>
+            <select id="unc-regimen">
+              <option value="diacetate_plus_disposal">Track A1 prodrug diester + disposal</option>
+              <option value="cationic_depot_plus_disposal">Direct cationic melanin depot + disposal</option>
+            </select>
+          </div>
+          <div class="ctrl" style="min-width:220px;margin:0;">
+            <label for="unc-sort">Rank PRCC bars by</label>
+            <select id="unc-sort">
+              <option value="peak_delta_E00">|PRCC| on Peak &Delta;E00</option>
+              <option value="end_delta_E00">|PRCC| on End &Delta;E00</option>
+            </select>
+          </div>
+        </div>
+        <div class="kpi-row" id="unc-quantiles"></div>
+        <div class="unc-grid">
+          <div>
+            <svg class="chart" id="unc-prcc-svg" viewBox="0 0 640 310" role="img" aria-label="Ranked PRCC sensitivity drivers for Peak delta E00 and End delta E00"></svg>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="unc-prcc-cap">
+            <table>
+              <caption id="unc-prcc-cap">Partial Rank Correlation Coefficients (PRCC) and Spearman &rho; across 128 seeded LHS samples (null / N/A on non-prodrug hydrolysis ratio).</caption>
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>PRCC (Peak)</th>
+                  <th>PRCC (End)</th>
+                  <th>Spearman &rho; (Peak)</th>
+                </tr>
+              </thead>
+              <tbody id="unc-prcc-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -781,10 +924,14 @@ const DEFAULTS = {
   compare: "none",
   fperm: 0.05,
   khyd: 5.0,
+  direct: false,
   cap: 0,
   disp: 1.0,
   pers: 0,
   load: 60,
+  uncBaseline: "dark_brown",
+  uncRegimen: "diacetate_plus_disposal",
+  uncSort: "peak_delta_E00",
   gseGroup: "all",
   gseSearch: "",
   gseLowVasc: false,
@@ -796,6 +943,8 @@ const DEFAULTS = {
 
 const VALID_TABS = new Set(["panel-pk", "panel-gse", "panel-chem", "panel-herc2", "panel-struct"]);
 const VALID_BASELINES = new Set(["dark_brown", "hazel_light_brown"]);
+const VALID_UNC_REGIMENS = new Set(["diacetate_plus_disposal", "cationic_depot_plus_disposal"]);
+const VALID_UNC_SORTS = new Set(["peak_delta_E00", "end_delta_E00"]);
 const VALID_COMPARES = new Set([
   "none",
   "diacetate_plus_disposal",
@@ -830,10 +979,10 @@ const BASELINES = {
 };
 
 const PRESETS = {
-  diacetate_disposal: { tab: "panel-pk", baseline: "dark_brown", compare: "diacetate_synthesis_only", fperm: 0.05, khyd: 5.0, cap: 0, disp: 1.0, pers: 0, load: 60 },
-  diacetate_syn_only: { tab: "panel-pk", baseline: "dark_brown", compare: "diacetate_plus_disposal", fperm: 0.05, khyd: 5.0, cap: 0, disp: 0.0, pers: 0, load: 60 },
-  dipivalate_trap: { tab: "panel-pk", baseline: "dark_brown", compare: "diacetate_plus_disposal", fperm: 0.08, khyd: 0.1, cap: 0, disp: 1.0, pers: 0, load: 60 },
-  cationic_squeeze: { tab: "panel-pk", baseline: "dark_brown", compare: "diacetate_plus_disposal", fperm: 0.03, khyd: 10.0, cap: 100, disp: 1.0, pers: 0, load: 60 },
+  diacetate_disposal: { tab: "panel-pk", baseline: "dark_brown", compare: "diacetate_synthesis_only", fperm: 0.05, khyd: 5.0, direct: false, cap: 0, disp: 1.0, pers: 0, load: 60, uncBaseline: "dark_brown", uncRegimen: "diacetate_plus_disposal" },
+  diacetate_syn_only: { tab: "panel-pk", baseline: "dark_brown", compare: "diacetate_plus_disposal", fperm: 0.05, khyd: 5.0, direct: false, cap: 0, disp: 0.0, pers: 0, load: 60 },
+  dipivalate_trap: { tab: "panel-pk", baseline: "dark_brown", compare: "diacetate_plus_disposal", fperm: 0.08, khyd: 0.1, direct: false, cap: 0, disp: 1.0, pers: 0, load: 60 },
+  cationic_squeeze: { tab: "panel-pk", baseline: "dark_brown", compare: "cationic_depot_C100_plus_disposal", fperm: 0.03, khyd: 10.0, direct: true, cap: 100, disp: 1.0, pers: 0, load: 60, uncBaseline: "dark_brown", uncRegimen: "cationic_depot_plus_disposal" },
   herc2_crispri: { tab: "panel-herc2", herc2Mode: "abe", herc2Pam: "all" },
   track_b_falsifier: { tab: "panel-gse", gseGroup: "all", gseSearch: "MC1R", gseLowVasc: false },
 };
@@ -868,10 +1017,14 @@ function loadStateFromHash() {
   if (VALID_COMPARES.has(p.get("compare"))) state.compare = p.get("compare");
   if (p.has("fperm")) state.fperm = clamp(parseFloat(p.get("fperm")), 0.01, 0.10, DEFAULTS.fperm);
   if (p.has("khyd")) state.khyd = clamp(parseFloat(p.get("khyd")), 0.05, 10.0, DEFAULTS.khyd);
+  if (p.has("direct")) state.direct = p.get("direct") === "1";
   if (p.has("cap")) state.cap = Math.round(clamp(parseFloat(p.get("cap")), 0, 100, DEFAULTS.cap));
   if (p.has("disp")) state.disp = clamp(parseFloat(p.get("disp")), 0, 2.0, DEFAULTS.disp);
   if (p.has("pers")) state.pers = Math.round(clamp(parseFloat(p.get("pers")), 0, 50, DEFAULTS.pers));
   if (p.has("load")) state.load = Math.round(clamp(parseFloat(p.get("load")), 20, 120, DEFAULTS.load));
+  if (VALID_BASELINES.has(p.get("uncBaseline"))) state.uncBaseline = p.get("uncBaseline");
+  if (VALID_UNC_REGIMENS.has(p.get("uncRegimen"))) state.uncRegimen = p.get("uncRegimen");
+  if (VALID_UNC_SORTS.has(p.get("uncSort"))) state.uncSort = p.get("uncSort");
   if (VALID_GSE_GROUPS.has(p.get("gseGroup"))) state.gseGroup = p.get("gseGroup");
   if (p.has("gseSearch")) state.gseSearch = p.get("gseSearch").slice(0, 64);
   if (p.has("gseLowVasc")) state.gseLowVasc = p.get("gseLowVasc") === "1";
@@ -889,10 +1042,14 @@ function writeHashFromState() {
   if (state.compare !== DEFAULTS.compare) p.set("compare", state.compare);
   if (Math.abs(state.fperm - DEFAULTS.fperm) > 1e-6) p.set("fperm", state.fperm.toFixed(3));
   if (Math.abs(state.khyd - DEFAULTS.khyd) > 1e-6) p.set("khyd", state.khyd.toFixed(2));
+  if (state.direct) p.set("direct", "1");
   if (state.cap !== DEFAULTS.cap) p.set("cap", String(state.cap));
   if (Math.abs(state.disp - DEFAULTS.disp) > 1e-6) p.set("disp", state.disp.toFixed(1));
   if (state.pers !== DEFAULTS.pers) p.set("pers", String(state.pers));
   if (state.load !== DEFAULTS.load) p.set("load", String(state.load));
+  if (state.uncBaseline !== DEFAULTS.uncBaseline) p.set("uncBaseline", state.uncBaseline);
+  if (state.uncRegimen !== DEFAULTS.uncRegimen) p.set("uncRegimen", state.uncRegimen);
+  if (state.uncSort !== DEFAULTS.uncSort) p.set("uncSort", state.uncSort);
   if (state.gseGroup !== DEFAULTS.gseGroup) p.set("gseGroup", state.gseGroup);
   if (state.gseSearch) p.set("gseSearch", state.gseSearch);
   if (state.gseLowVasc) p.set("gseLowVasc", "1");
@@ -990,7 +1147,7 @@ function ciede2000(c1, c2) {
   return Math.sqrt(Math.max(0, (dLp / SL) ** 2 + (dCp / SC) ** 2 + (dHp / SH) ** 2 + RT * (dCp / SC) * (dHp / SH)));
 }
 
-/* --- Fast stable quasi-steady tear/prodrug + sub-stepped melanosome ODE --- */
+/* --- Fast stable quasi-steady tear/prodrug + stiff-safe sub-stepped melanosome ODE --- */
 function simulateCoupledJS() {
   const ln2 = Math.LN2;
   const ke = ln2, vl = 0.1, G = ln2 * vl / 1.0;
@@ -999,11 +1156,12 @@ function simulateCoupledJS() {
   const k_add = state.disp * (ln2 / 20.0);
   const pers = state.pers / 100.0;
   const C = state.cap;
-  const unmask = state.khyd / (state.khyd + 1.0);
+  const unmask = state.direct ? 1.0 : state.khyd / (state.khyd + 1.0);
   const cyt_in_load = 100.0 * state.fperm * unmask;
   const t_load = state.load, t_end = t_load + 400;
   const dt = 0.2;
-  const substeps = Math.max(5, Math.ceil(dt * (15 + 3.0 * C)));
+  // Melanin-binding stiffness scales as kon * C / vl (~6.93 * C); keep h * lambda <= 0.28 for stability.
+  const substeps = Math.max(8, Math.ceil(dt * (20 + 25.0 * C)));
   const h = dt / substeps;
 
   let FC = 0, FL = 0, BM = 0, BP = 0, M = 1 - pers;
@@ -1067,7 +1225,7 @@ function renderPKOptics() {
   `).join("");
   document.getElementById("swatch-grid").innerHTML = swatchHTML;
 
-  const unmaskPct = (100 * state.khyd / (state.khyd + 1)).toFixed(0);
+  const unmaskPct = state.direct ? "100" : (100 * state.khyd / (state.khyd + 1)).toFixed(0);
   const postPeak = series.filter((p) => p.t >= peak.t);
   const rec50 = postPeak.find((p) => p.de00 <= 0.5 * peak.de00);
   const recTxt = peak.de00 < 0.3 ? "n/a" : rec50 ? `${(rec50.t - t_load).toFixed(0)} u` : ">400 u";
@@ -1103,7 +1261,8 @@ function renderPKOptics() {
       baseline: state.baseline,
       compare_archetype: state.compare,
       fperm: state.fperm,
-      khyd_over_kaq: state.khyd,
+      khyd_over_kaq: state.direct ? null : state.khyd,
+      direct_active_drug: state.direct,
       melanin_capacity_C: state.cap,
       disposal_multiplier: state.disp,
       persistent_fraction_pct: state.pers,
@@ -1164,6 +1323,140 @@ function renderPKOptics() {
     <text x="${padL - 8}" y="${padT + 6}" fill="var(--accent)" font-size="10.5" text-anchor="end">${maxDE.toFixed(0)}</text>
     <text x="${padL - 8}" y="${H - padB}" fill="var(--accent)" font-size="10.5" text-anchor="end">0</text>
     <text x="${W / 2}" y="${H - 8}" fill="var(--muted)" font-size="10.5" text-anchor="middle">Normalized time (cytosolic t1/2) &mdash; Cyan: &Delta;E00 | Amber: Effect E(t)${legendSuffix}</text>
+  `;
+}
+
+const PARAM_LABELS = {
+  corneal_uptake_fraction: "Corneal uptake (f_perm)",
+  hydrolysis_to_aqueous_ratio: "Esterase unmask (k_hyd/k_aq)",
+  melanin_capacity: "Melanin capacity (C)",
+  base_binding_Kd: "Binding Kd",
+  hypothetical_native_pigment_half_time: "Native pigment t1/2",
+  hypothetical_added_disposal_half_time: "Added disposal t1/2",
+  persistent_fraction: "Persistent fraction",
+};
+
+function renderUncertainty() {
+  const U = DATA.uncertainty;
+  if (!U) return;
+  const qRow = U.regime_quantiles.find(
+    (q) => q.baseline_id === state.uncBaseline && q.regimen_id === state.uncRegimen
+  );
+  if (!qRow) return;
+
+  const censPct = (qRow.recovery_50pct_censored_fraction * 100).toFixed(1);
+  const clearPct = (qRow.fraction_reaching_clear_shift * 100).toFixed(1);
+  document.getElementById("unc-meta").textContent =
+    `Seed ${U.seed} · N=${qRow.sample_count} LHS · max residual ${U.max_relative_mass_residual.toExponential(2)}`;
+
+  const fmtBand = (m, dec) => {
+    if (!m || m.p50 === null) return { mid: "N/A", band: "0 evaluable", iqr: "n/a" };
+    return {
+      mid: m.p50.toFixed(dec),
+      band: `[${m.p5.toFixed(dec)}, ${m.p95.toFixed(dec)}]`,
+      iqr: `[${m.p25.toFixed(dec)}, ${m.p75.toFixed(dec)}]`,
+    };
+  };
+  const pkB = fmtBand(qRow.metrics.peak_delta_E00, 2);
+  const endB = fmtBand(qRow.metrics.end_delta_E00, 2);
+  const tpB = fmtBand(qRow.metrics.time_of_peak_delta_E00, 0);
+  const recB = fmtBand(qRow.metrics.recovery_50pct_time, 0);
+
+  document.getElementById("unc-quantiles").innerHTML = `
+    <div class="kpi">
+      <div class="k-lbl">Peak &Delta;E00 p50 [p5, p95]</div>
+      <div class="k-val" style="color:var(--accent)">${pkB.mid} <span style="font-size:0.78rem;font-weight:400;color:var(--muted)">${pkB.band}</span></div>
+      <div class="k-lbl" style="margin-top:0.2rem">IQR ${pkB.iqr} &middot; &ge;5 &Delta;E00: ${clearPct}%</div>
+    </div>
+    <div class="kpi">
+      <div class="k-lbl">End &Delta;E00 p50 [p5, p95]</div>
+      <div class="k-val" style="color:var(--warn)">${endB.mid} <span style="font-size:0.78rem;font-weight:400;color:var(--muted)">${endB.band}</span></div>
+      <div class="k-lbl" style="margin-top:0.2rem">IQR ${endB.iqr}</div>
+    </div>
+    <div class="kpi">
+      <div class="k-lbl">Time of Peak p50 [p5, p95]</div>
+      <div class="k-val">${tpB.mid} u <span style="font-size:0.78rem;font-weight:400;color:var(--muted)">${tpB.band}</span></div>
+      <div class="k-lbl" style="margin-top:0.2rem">IQR ${tpB.iqr} (normalized t&frac12;)</div>
+    </div>
+    <div class="kpi">
+      <div class="k-lbl">50% Recovery Time p50 [p5, p95]</div>
+      <div class="k-val" style="color:${qRow.recovery_50pct_censored_fraction > 0.25 ? "var(--danger)" : "var(--accent-2)"}">${recB.mid} u <span style="font-size:0.78rem;font-weight:400;color:var(--muted)">${recB.band}</span></div>
+      <div class="k-lbl" style="margin-top:0.2rem">${qRow.recovery_50pct_evaluable_count}/${qRow.sample_count} evaluable (${censPct}% censored)</div>
+    </div>
+  `;
+
+  const slice = U.sensitivity_prcc.filter(
+    (r) => r.baseline_id === state.uncBaseline && r.regimen_id === state.uncRegimen
+  );
+  const byParam = {};
+  for (const r of slice) {
+    if (!Object.hasOwn(byParam, r.parameter)) byParam[r.parameter] = { parameter: r.parameter };
+    byParam[r.parameter][r.output_metric] = r;
+  }
+  const sortMetric = state.uncSort;
+  const ranked = Object.values(byParam).toSorted((a, b) => {
+    const va = a[sortMetric] && a[sortMetric].abs_prcc !== null ? a[sortMetric].abs_prcc : -1;
+    const vb = b[sortMetric] && b[sortMetric].abs_prcc !== null ? b[sortMetric].abs_prcc : -1;
+    return vb - va;
+  });
+
+  const fmtNum = (val) => (val === null ? "N/A" : (val >= 0 ? "+" : "") + val.toFixed(3));
+  document.getElementById("unc-prcc-tbody").innerHTML = ranked.map((row) => {
+    const pk = row.peak_delta_E00;
+    const en = row.end_delta_E00;
+    const isNull = pk.prcc === null;
+    return `<tr>
+      <th>${PARAM_LABELS[row.parameter] || row.parameter}</th>
+      <td class="mono" style="color:${isNull ? "var(--muted)" : pk.prcc >= 0 ? "var(--accent)" : "var(--danger)"}">${isNull ? "N/A (non-prodrug)" : fmtNum(pk.prcc)}</td>
+      <td class="mono" style="color:${isNull ? "var(--muted)" : en.prcc >= 0 ? "var(--accent-2)" : "var(--warn)"}">${isNull ? "N/A (non-prodrug)" : fmtNum(en.prcc)}</td>
+      <td class="mono">${isNull ? "N/A" : fmtNum(pk.spearman_rho)}</td>
+    </tr>`;
+  }).join("");
+
+  // Diverging PRCC horizontal bar chart (-1 to +1)
+  const W = 640, H = 310, padL = 195, padR = 64, padT = 28, padB = 34;
+  const plotW = W - padL - padR;
+  const xZero = padL + plotW / 2;
+  const xVal = (v) => xZero + (v * plotW) / 2;
+  const rowH = (H - padT - padB) / ranked.length;
+
+  const barsSvg = ranked.map((row, i) => {
+    const y0 = padT + i * rowH;
+    const lbl = PARAM_LABELS[row.parameter] || row.parameter;
+    const pk = row.peak_delta_E00;
+    const en = row.end_delta_E00;
+    const pkNull = pk.prcc === null;
+    const barRow = (val, yBar, color) => {
+      if (val === null) return "";
+      const x1 = Math.min(xZero, xVal(val));
+      const bw = Math.max(1.5, Math.abs(xVal(val) - xZero));
+      return `<rect x="${x1.toFixed(1)}" y="${yBar.toFixed(1)}" width="${bw.toFixed(1)}" height="9.5" rx="2" fill="${color}"/>`;
+    };
+    const rightTxt = pkNull
+      ? "N/A (non-prodrug)"
+      : `${fmtNum(pk.prcc)} / ${fmtNum(en.prcc)}`;
+    return `
+      <text x="${padL - 8}" y="${(y0 + 18).toFixed(1)}" fill="var(--text)" font-size="11" text-anchor="end">${lbl}</text>
+      ${pkNull
+        ? `<text x="${xZero + 6}" y="${(y0 + 18).toFixed(1)}" fill="var(--muted)" font-size="10.5">N/A (undefined_zero_variance)</text>`
+        : `${barRow(pk.prcc, y0 + 5, "var(--accent)")}${barRow(en.prcc, y0 + 17, "var(--warn)")}`
+      }
+      <text x="${W - padR + 6}" y="${(y0 + 18).toFixed(1)}" fill="var(--muted)" font-size="10" font-family="var(--mono)">${pkNull ? "N/A" : fmtNum(pk.prcc)}</text>
+    `;
+  }).join("");
+
+  document.getElementById("unc-prcc-svg").innerHTML = `
+    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--chart-axis)" stroke-dasharray="2 3"/>
+    <line x1="${xZero}" y1="${padT}" x2="${xZero}" y2="${H - padB}" stroke="var(--muted)"/>
+    <line x1="${W - padR}" y1="${padT}" x2="${W - padR}" y2="${H - padB}" stroke="var(--chart-axis)" stroke-dasharray="2 3"/>
+    <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--chart-axis)"/>
+    ${barsSvg}
+    <text x="${padL}" y="${H - 14}" fill="var(--muted)" font-size="10" text-anchor="middle">-1.0</text>
+    <text x="${xZero}" y="${H - 14}" fill="var(--muted)" font-size="10" text-anchor="middle">0.0</text>
+    <text x="${W - padR}" y="${H - 14}" fill="var(--muted)" font-size="10" text-anchor="middle">+1.0</text>
+    <text x="${padL}" y="16" fill="var(--accent)" font-size="10.5" font-weight="600">&#9632; Peak &Delta;E00 PRCC</text>
+    <text x="${padL + 135}" y="16" fill="var(--warn)" font-size="10.5" font-weight="600">&#9632; End &Delta;E00 PRCC</text>
+    <text x="${W - padR + 6}" y="16" fill="var(--muted)" font-size="10">Peak PRCC</text>
   `;
 }
 
@@ -1307,7 +1600,8 @@ function updatePrompt() {
     parts.push(`Evaluate the coupled prodrug-PK -> Sarna & Swartz (1988) optics trajectory in reversible-iris-color-change for a ${BASELINES[state.baseline].label.toLowerCase()} baseline`);
     if (state.compare !== "none") parts.push(`overlaid against receipted archetype ${state.compare}`);
     if (state.fperm !== DEFAULTS.fperm) parts.push(`with corneal uptake fraction ${state.fperm.toFixed(3)}`);
-    if (state.khyd !== DEFAULTS.khyd) parts.push(`esterase unmasking ratio k_hyd/k_aq = ${state.khyd.toFixed(2)}`);
+    if (state.direct) parts.push("using direct active drug (100% unmasked)");
+    else if (state.khyd !== DEFAULTS.khyd) parts.push(`esterase unmasking ratio k_hyd/k_aq = ${state.khyd.toFixed(2)}`);
     if (state.cap !== DEFAULTS.cap) parts.push(`melanin binding capacity C = ${state.cap}`);
     if (state.disp !== DEFAULTS.disp) parts.push(state.disp === 0 ? "with synthesis inhibition only (no added disposal)" : `added disposal multiplier ${state.disp.toFixed(1)}x`);
     if (state.pers !== DEFAULTS.pers) parts.push(`${state.pers}% persistent stromal pigment`);
@@ -1346,7 +1640,9 @@ function syncControlsFromState() {
   document.getElementById("pk-fperm").value = state.fperm;
   document.getElementById("val-fperm").textContent = state.fperm.toFixed(3);
   document.getElementById("pk-khyd").value = state.khyd;
-  document.getElementById("val-khyd").textContent = state.khyd.toFixed(2);
+  document.getElementById("pk-khyd").disabled = state.direct;
+  document.getElementById("val-khyd").textContent = state.direct ? "N/A (direct)" : state.khyd.toFixed(2);
+  document.getElementById("pk-direct").checked = state.direct;
   document.getElementById("pk-cap").value = state.cap;
   document.getElementById("val-cap").textContent = String(state.cap);
   document.getElementById("pk-disp").value = state.disp;
@@ -1355,6 +1651,9 @@ function syncControlsFromState() {
   document.getElementById("val-pers").textContent = `${state.pers}%`;
   document.getElementById("pk-load").value = state.load;
   document.getElementById("val-load").textContent = String(state.load);
+  document.getElementById("unc-baseline").value = state.uncBaseline;
+  document.getElementById("unc-regimen").value = state.uncRegimen;
+  document.getElementById("unc-sort").value = state.uncSort;
   document.getElementById("gse-group").value = state.gseGroup;
   document.getElementById("gse-search").value = state.gseSearch;
   document.getElementById("gse-low-vasc").checked = state.gseLowVasc;
@@ -1368,6 +1667,7 @@ function updateAll() {
   applyTheme(state.theme);
   syncControlsFromState();
   renderPKOptics();
+  renderUncertainty();
   renderGSE();
   renderChem();
   renderHERC2();
@@ -1458,15 +1758,61 @@ document.getElementById("export-chem-csv").addEventListener("click", () => {
   downloadBlob("iris-prodrug-library-filtered.csv", "text/csv;charset=utf-8", lines.join("\\n") + "\\n");
 });
 
+document.getElementById("export-uncertainty-csv").addEventListener("click", () => {
+  const U = DATA.uncertainty;
+  if (!U) return;
+  const qRow = U.regime_quantiles.find(
+    (q) => q.baseline_id === state.uncBaseline && q.regimen_id === state.uncRegimen
+  );
+  const prccRows = U.sensitivity_prcc.filter(
+    (r) => r.baseline_id === state.uncBaseline && r.regimen_id === state.uncRegimen
+  );
+  const header = [
+    "record_type", "baseline_id", "regimen_id", "metric_or_parameter", "output_metric",
+    "p5", "p25", "p50", "p75", "p95", "evaluable_count", "censored_fraction",
+    "clear_shift_fraction", "spearman_rho", "prcc", "abs_prcc", "status", "note", "interpretation_scope"
+  ];
+  const lines = [header.join(",")];
+  const scope = "Synthetic prior LHS sensitivity only - not clinical confidence intervals.";
+  if (qRow) {
+    for (const [mName, band] of Object.entries(qRow.metrics)) {
+      lines.push([
+        "quantile", qRow.baseline_id, qRow.regimen_id, mName, mName,
+        band.p5 ?? "", band.p25 ?? "", band.p50 ?? "", band.p75 ?? "", band.p95 ?? "",
+        mName === "recovery_50pct_time" ? qRow.recovery_50pct_evaluable_count : qRow.sample_count,
+        mName === "recovery_50pct_time" ? qRow.recovery_50pct_censored_fraction : 0,
+        mName === "peak_delta_E00" ? qRow.fraction_reaching_clear_shift : "",
+        "", "", "", "ok", "", scope
+      ].map(csvCell).join(","));
+    }
+  }
+  for (const r of prccRows) {
+    lines.push([
+      "prcc", r.baseline_id, r.regimen_id, r.parameter, r.output_metric,
+      "", "", "", "", "", "", "", "",
+      r.spearman_rho ?? "", r.prcc ?? "", r.abs_prcc ?? "", r.status, r.note, scope
+    ].map(csvCell).join(","));
+  }
+  downloadBlob(
+    `iris-uncertainty-${state.uncBaseline}-${state.uncRegimen}.csv`,
+    "text/csv;charset=utf-8",
+    lines.join("\\n") + "\\n"
+  );
+});
+
 // Wire live controls
 document.getElementById("pk-baseline").addEventListener("change", (e) => { state.baseline = e.target.value; renderPKOptics(); writeHashFromState(); updatePrompt(); });
 document.getElementById("pk-compare").addEventListener("change", (e) => { state.compare = e.target.value; renderPKOptics(); writeHashFromState(); updatePrompt(); });
 document.getElementById("pk-fperm").addEventListener("input", (e) => { state.fperm = parseFloat(e.target.value); syncControlsFromState(); renderPKOptics(); writeHashFromState(); updatePrompt(); });
 document.getElementById("pk-khyd").addEventListener("input", (e) => { state.khyd = parseFloat(e.target.value); syncControlsFromState(); renderPKOptics(); writeHashFromState(); updatePrompt(); });
+document.getElementById("pk-direct").addEventListener("change", (e) => { state.direct = e.target.checked; syncControlsFromState(); renderPKOptics(); writeHashFromState(); updatePrompt(); });
 document.getElementById("pk-cap").addEventListener("input", (e) => { state.cap = parseInt(e.target.value, 10); syncControlsFromState(); renderPKOptics(); writeHashFromState(); updatePrompt(); });
 document.getElementById("pk-disp").addEventListener("input", (e) => { state.disp = parseFloat(e.target.value); syncControlsFromState(); renderPKOptics(); writeHashFromState(); updatePrompt(); });
 document.getElementById("pk-pers").addEventListener("input", (e) => { state.pers = parseInt(e.target.value, 10); syncControlsFromState(); renderPKOptics(); writeHashFromState(); updatePrompt(); });
 document.getElementById("pk-load").addEventListener("input", (e) => { state.load = parseInt(e.target.value, 10); syncControlsFromState(); renderPKOptics(); writeHashFromState(); updatePrompt(); });
+document.getElementById("unc-baseline").addEventListener("change", (e) => { state.uncBaseline = e.target.value; renderUncertainty(); writeHashFromState(); });
+document.getElementById("unc-regimen").addEventListener("change", (e) => { state.uncRegimen = e.target.value; renderUncertainty(); writeHashFromState(); });
+document.getElementById("unc-sort").addEventListener("change", (e) => { state.uncSort = e.target.value; renderUncertainty(); writeHashFromState(); });
 document.getElementById("gse-group").addEventListener("change", (e) => { state.gseGroup = e.target.value; renderGSE(); writeHashFromState(); updatePrompt(); });
 document.getElementById("gse-search").addEventListener("input", (e) => { state.gseSearch = e.target.value; renderGSE(); writeHashFromState(); updatePrompt(); });
 document.getElementById("gse-low-vasc").addEventListener("change", (e) => { state.gseLowVasc = e.target.checked; renderGSE(); writeHashFromState(); updatePrompt(); });

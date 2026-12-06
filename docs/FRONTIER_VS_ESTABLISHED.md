@@ -172,3 +172,19 @@ modifying any pinned historical run (`2026-10-17..26`, `2026-11-09`,
   vascular risk, posterior `Iris_PPE` effects, and human eye-color change remain
   unestablished and outside the scope of this personal hobby and learning repo.
 
+## Update — Wave 5 parameter uncertainty/PRCC sensitivity, R1 audit, CRO pre-review & Pages workflow (2026-12-06, agent-run)
+
+This addendum covers the additive Wave 5 uncertainty/sensitivity expansion, R1 adversarial audit, R4 CRO pre-review package, and GitHub Pages explorer workflow. All prior `2026-11-28` and Waves 1–4 sections above are preserved verbatim, and all pinned historical artifacts (`2026-10-17..26`, `2026-11-09`, `settlement-001..007`), `analysis/verify_artifacts.py`, `analysis/evaluate_gates.py`, `analysis/gate_criteria.json`, `.github/workflows/paired-washout.yml`, and open PR #3 remain untouched.
+
+### Established within software, archive, and deterministic-computation scope
+
+- **Wave 5 LHS/PRCC computation & mass conservation:** `analysis/simulate_pk_optics_uncertainty.py` (`seed = 20261206`, `128` Latin Hypercube samples × `2` regimens = `256` Radau ODE integrations across `2` baselines = `512` evaluation rows in `analysis/pk-optics-uncertainty-run-2026-12-06/`) conserves drug mass (`max_relative_mass_residual = 5.91e-15 < 1e-8`) and non-negativity (`min_state_value = -1.65e-15 >= -1e-8`), enforces explicit `recovery_50pct_time` censoring (`recovery_50pct_evaluable_count` + `recovery_50pct_censored_fraction`, never coercing censored samples to `0` or `400.0`), and returns `null`/`""` (`undefined_zero_variance`) without `NaN` on fixed non-prodrug `hydrolysis_to_aqueous_ratio`.
+- **Unified Wave 1–5 receipt & explorer determinism verification:** `analysis/verify_wave_receipts.py --check-explorer` now verifies **10** `*-2026-12-06/receipt.json` manifests (**63** output artifacts, **10** tracked in-repo input pins including all 4 Wave 5 upstream coupled/optics pins) and deterministic rebuild of `docs/iris-research-explorer.html` (including Wave 5 LHS/PRCC sub-panel and stiffness-safe `simulateCoupledJS` sub-stepping fixing the `C=100` explicit-Euler overshoot identified in `docs/WAVE1_4_ADVERSARIAL_AUDIT.md`).
+- **R1 adversarial audit & R4 CRO pre-review documentation:** `docs/WAVE1_4_ADVERSARIAL_AUDIT.md` records Waves 1–4 code/receipt/claim-boundary findings (including the `gate_criteria.json` `c1_no_visible_precipitate` negative-polarity convention and open PR #3 conflict/supersession status without editing pinned files). `research/cro-prereview-2026-12-06/` packages owner-reviewable pre-review drafts (`CONSOLIDATED_RFQ.md`, `G0B_G1_PROTOCOL_BUNDLE.md`, `EXECUTIVE_SUMMARY_DOSSIER.md`) with `$0` committed spend and `0` quotes sent.
+
+### Frontier and not established (scientific and experimental scope)
+
+- **Sensitivity over hypothetical prior ranges, NOT clinical probability:** Wave 5 LHS quantiles (`peak_delta_E00`, `end_delta_E00`, `recovery_50pct_time`, `fraction_reaching_clear_shift`) and PRCC rankings reflect bounded uniform/log-uniform synthetic priors on uncalibrated parameters (times normalized to cytosolic $t_{1/2}$; 550 nm melanin absorbance magnitude uncalibrated); they are **not** clinical confidence intervals or human eye-color probabilities.
+- **Historical & Wave 1–4 caveats remain open:** Corneal/iris-ciliary human S9 esterase unmasking (`CES1`/`CES2`/`ESD`/`PON2`), melanin equilibrium-dialysis $f_u$, paired KT-939/thiamidol isotope washout kinetics, and measured living-iris optical spectra remain experimentally unestablished (`$0` committed spend, `0` quotes sent, pending owner review).
+
+
