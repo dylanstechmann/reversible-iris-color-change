@@ -1,8 +1,14 @@
 # Reversible cosmetic iris pigmentation through drugs
 
+> **Repository name:** `reversible-iris-color-change` (renamed 2026-12-06 from `iris-color-without-contacts`; GitHub redirects the old URL). Versioned schema IDs, campaign IDs and `repo` fields in saved receipts and cross-repository contracts intentionally keep the legacy slug `iris-color-without-contacts`, because pinned records and regen-workbench checks match on it.
+
 A theoretical research project about cosmetic iris-color change without contacts or surgery. The lead question is whether sustained, reversible drug modulation of melanin production could gradually lighten an iris over months or years, and permit repigmentation after stopping. This is a personal hobby and learning project with AI-assisted synthesis.
 
 The earlier bidirectional goal remains: **blue → dark brown → the same person's original blue**. Lightening a naturally brown iris and reversing a drug-induced darkening are related questions with potentially different kinetics.
+
+## Melanin-inhibition theory sweep (2026-12-06)
+
+An AI-run Research Desk sweep of local (eyedrop, oral melanin-affinity, intracameral depot, gene-level) and systemic ("opposite of melanotan") routes to suppress iris melanin reversibly. It proposes phenol-masked resorcinyl-thiazole prodrug structures, a D-Nal(2')/D-Phe(pI) MC1R-antagonist peptide template, and flags one peer-reviewed report that cultured human iris and choroid melanocytes lack MC1R, which would blunt any systemic MC1R antagonist. Hypotheses only, not owner-reviewed: [THEORY_REPORT.md](research/melanin-inhibition-theory-2026-12-06/THEORY_REPORT.md).
 
 ## Latest completed exploration
 

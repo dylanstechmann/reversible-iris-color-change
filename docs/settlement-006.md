@@ -1,4 +1,4 @@
-# Settlement-006 Gate-Readiness Summary, Melanocyte Triage Hooks & Operations Contribution (`iris-color-without-contacts`)
+# Settlement-006 Gate-Readiness Summary, Melanocyte Triage Hooks & Operations Contribution (`reversible-iris-color-change`; legacy contract slug `iris-color-without-contacts`)
 
 *Created: 2026-12-02. Zone: `medical-research`. Active task sites: 6 enclosed crewed habitats (`earth-subsurface`, `earth-underwater`, `mars-subsurface`, `moon-subsurface`, `orbital-station`, `sky-island`) plus `deep-space-ship` (`comparative_transit_ledger`, offline archive and washout verification only); `satellite-platform` and `earth-surface-rural-florida` remain excluded.*
 

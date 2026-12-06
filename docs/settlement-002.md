@@ -1,4 +1,4 @@
-# Settlement-002 Multi-Site Contribution & Desk Handoff (`iris-color-without-contacts`)
+# Settlement-002 Multi-Site Contribution & Desk Handoff (`reversible-iris-color-change`; legacy contract slug `iris-color-without-contacts`)
 
 *Created: 2026-12-01. Zone: `medical-research`. Sites: 7 modeled (`earth-subsurface`, `earth-underwater`, `mars-subsurface`, `moon-subsurface`, `orbital-station`, `satellite-platform`, `sky-island`); `deep-space-ship` deferred.*
 

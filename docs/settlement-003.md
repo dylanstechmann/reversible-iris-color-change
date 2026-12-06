@@ -1,4 +1,4 @@
-# Settlement-003 Operations Contribution (`iris-color-without-contacts`)
+# Settlement-003 Operations Contribution (`reversible-iris-color-change`; legacy contract slug `iris-color-without-contacts`)
 
 *Created: 2026-12-01. Zone: `medical-research`. Active task sites: 6 crewed research sites (`earth-subsurface`, `earth-underwater`, `mars-subsurface`, `moon-subsurface`, `orbital-station`, `sky-island`); `satellite-platform` and `earth-surface-rural-florida` excluded; `deep-space-ship` remains `exploratory_deferred`.*
 

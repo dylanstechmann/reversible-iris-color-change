@@ -1,4 +1,4 @@
-# Settlement-001 Contribution (`iris-color-without-contacts`)
+# Settlement-001 Contribution (`reversible-iris-color-change`; legacy contract slug `iris-color-without-contacts`)
 
 *Created: 2026-12-01. Zone: `medical-research`. Site: `earth-subsurface`.*
 
