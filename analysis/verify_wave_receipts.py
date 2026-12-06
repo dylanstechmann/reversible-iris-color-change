@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""Read-only cryptographic receipt verifier for Wave 1-3 analysis runs (2026-12-06).
+
+Verifies every `analysis/*-2026-12-06/receipt.json` manifest against live files on disk:
+- Generating script SHA-256 matches `script_sha256`.
+- Every listed output artifact exists with exact byte length and SHA-256 digest.
+- Every tracked in-repo input/assumptions/pinned-model SHA-256 matches its file on disk.
+- External cached input hashes (large h5ad / RCSB / AlphaFold caches) are format-validated
+  and reported transparently as declared external pins rather than skipped silently.
+- With `--check-explorer`, verifies `docs/iris-research-explorer.html` matches a fresh
+  deterministic build from `analysis/build_iris_explorer.py`.
+
+Pure Python standard library; leaves `analysis/verify_artifacts.py` and all historical
+receipts completely untouched. Developed with AI assistance; pending owner review.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import re
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_ANALYSIS_DIR = Path(__file__).resolve().parent
+HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+
+TRACKED_INPUT_PINS: dict[str, dict[str, str]] = {
+    "coupled-pk-optics-run-2026-12-06": {
+        "assumptions_sha256": "analysis/coupled_pk_optics_assumptions.json",
+        "pinned_optics_script_sha256": "analysis/optics-v1-measured-melanin-run-2026-11-09/simulate_optics_v1.py",
+        "pinned_optics_assumptions_sha256": "analysis/optics-v1-measured-melanin-run-2026-11-09/assumptions.json",
+    },
+    "melanin-chemistry-followup-2026-12-06": {
+        "binding_reference_identities_sha256": "analysis/binding-benchmark-run-2026-10-17/identities.csv",
+    },
+}
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _is_hex64(value: Any) -> bool:
+    return isinstance(value, str) and bool(HEX64_RE.match(value))
+
+
+def _resolve_within(base: Path, rel_name: str) -> Path | None:
+    if not isinstance(rel_name, str) or not rel_name or rel_name.startswith("/"):
+        return None
+    base_resolved = base.resolve()
+    candidate = (base_resolved / rel_name).resolve()
+    try:
+        candidate.relative_to(base_resolved)
+    except ValueError:
+        return None
+    return candidate
+
+
+def verify_single_receipt(
+    receipt_path: Path,
+    repo_root: Path,
+) -> tuple[dict[str, Any], list[str]]:
+    errors: list[str] = []
+    run_dir = receipt_path.parent
+    run_name = run_dir.name
+
+    try:
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return {"run": run_name, "ok": False}, [f"{run_name}: failed to parse receipt.json: {exc}"]
+
+    if not isinstance(receipt, dict):
+        return {"run": run_name, "ok": False}, [f"{run_name}: receipt root must be a JSON object"]
+
+    # 1. Verify generating script SHA-256
+    script_rel = receipt.get("script")
+    script_sha = receipt.get("script_sha256")
+    script_ok = False
+    if not isinstance(script_rel, str) or not _is_hex64(script_sha):
+        errors.append(f"{run_name}: missing or malformed script/script_sha256")
+    else:
+        script_path = _resolve_within(repo_root, script_rel)
+        if script_path is None or not script_path.is_file():
+            errors.append(f"{run_name}: script file missing or escapes repo root: {script_rel}")
+        else:
+            actual_script_sha = sha256_file(script_path)
+            if actual_script_sha != script_sha:
+                errors.append(
+                    f"{run_name}: script_sha256 mismatch for {script_rel} "
+                    f"(expected {script_sha}, got {actual_script_sha})"
+                )
+            else:
+                script_ok = True
+
+    # 2. Verify all listed outputs (existence, byte size, SHA-256)
+    outputs = receipt.get("outputs")
+    verified_outputs = 0
+    if not isinstance(outputs, dict) or not outputs:
+        errors.append(f"{run_name}: receipt outputs must be a non-empty mapping")
+    else:
+        for rel_out, spec in sorted(outputs.items()):
+            if not isinstance(spec, dict):
+                errors.append(f"{run_name}: output entry {rel_out!r} must be a JSON object")
+                continue
+            exp_sha = spec.get("sha256")
+            exp_bytes = spec.get("bytes")
+            if not _is_hex64(exp_sha) or type(exp_bytes) is not int or exp_bytes < 0:
+                errors.append(f"{run_name}: output entry {rel_out!r} has invalid sha256/bytes metadata")
+                continue
+            out_path = _resolve_within(run_dir, rel_out)
+            if out_path is None:
+                errors.append(f"{run_name}: output path escapes run directory: {rel_out!r}")
+                continue
+            if not out_path.is_file():
+                errors.append(f"{run_name}: missing output file: {rel_out}")
+                continue
+            actual_bytes = out_path.stat().st_size
+            if actual_bytes != exp_bytes:
+                errors.append(
+                    f"{run_name}: byte size mismatch for {rel_out} "
+                    f"(expected {exp_bytes}, got {actual_bytes})"
+                )
+                continue
+            actual_sha = sha256_file(out_path)
+            if actual_sha != exp_sha:
+                errors.append(
+                    f"{run_name}: sha256 mismatch for {rel_out} "
+                    f"(expected {exp_sha}, got {actual_sha})"
+                )
+                continue
+            verified_outputs += 1
+
+    # 3. Verify tracked in-repo input/assumptions SHA-256 pins
+    tracked_pins_verified: list[str] = []
+    if "assumptions_file" in receipt and "assumptions_sha256" in receipt:
+        af_rel = receipt["assumptions_file"]
+        af_sha = receipt["assumptions_sha256"]
+        if not isinstance(af_rel, str) or not _is_hex64(af_sha):
+            errors.append(f"{run_name}: malformed assumptions_file/assumptions_sha256")
+        else:
+            af_path = _resolve_within(repo_root, af_rel)
+            if af_path is None or not af_path.is_file():
+                errors.append(f"{run_name}: missing tracked assumptions file: {af_rel}")
+            else:
+                actual_af = sha256_file(af_path)
+                if actual_af != af_sha:
+                    errors.append(
+                        f"{run_name}: assumptions_sha256 mismatch for {af_rel} "
+                        f"(expected {af_sha}, got {actual_af})"
+                    )
+                else:
+                    tracked_pins_verified.append(af_rel)
+
+    for key, rel_target in sorted(TRACKED_INPUT_PINS.get(run_name, {}).items()):
+        if key not in receipt:
+            errors.append(f"{run_name}: expected tracked input pin {key!r} missing from receipt")
+            continue
+        exp_pin = receipt[key]
+        if not _is_hex64(exp_pin):
+            errors.append(f"{run_name}: tracked input pin {key!r} is not a 64-hex SHA-256")
+            continue
+        target_path = _resolve_within(repo_root, rel_target)
+        if target_path is None or not target_path.is_file():
+            errors.append(f"{run_name}: tracked input file missing: {rel_target}")
+            continue
+        actual_pin = sha256_file(target_path)
+        if actual_pin != exp_pin:
+            errors.append(
+                f"{run_name}: {key} mismatch for {rel_target} "
+                f"(expected {exp_pin}, got {actual_pin})"
+            )
+        else:
+            tracked_pins_verified.append(rel_target)
+
+    # 4. Format-validate external cached input pins (reported transparently)
+    external_pins: dict[str, Any] = {}
+    for ext_key in ("input_sha256", "input_h5ad_sha256"):
+        if ext_key in receipt:
+            val = receipt[ext_key]
+            if not _is_hex64(val):
+                errors.append(f"{run_name}: external pin {ext_key!r} is not a valid 64-hex SHA-256")
+            else:
+                external_pins[ext_key] = val
+    if "input_structures_cached_external" in receipt:
+        ext_structs = receipt["input_structures_cached_external"]
+        if not isinstance(ext_structs, dict) or not ext_structs:
+            errors.append(f"{run_name}: input_structures_cached_external must be a non-empty object")
+        else:
+            valid_count = 0
+            for fname, meta in sorted(ext_structs.items()):
+                if (
+                    not isinstance(meta, dict)
+                    or not _is_hex64(meta.get("sha256"))
+                    or type(meta.get("bytes")) is not int
+                    or meta["bytes"] <= 0
+                ):
+                    errors.append(f"{run_name}: invalid external cache metadata for {fname!r}")
+                else:
+                    valid_count += 1
+            external_pins["input_structures_cached_external_count"] = valid_count
+
+    summary = {
+        "run": run_name,
+        "script": script_rel,
+        "script_verified": script_ok,
+        "outputs_verified": verified_outputs,
+        "outputs_expected": len(outputs) if isinstance(outputs, dict) else 0,
+        "tracked_input_pins_verified": tracked_pins_verified,
+        "external_input_pins": external_pins,
+        "ok": len(errors) == 0,
+    }
+    return summary, errors
+
+
+def verify_explorer_determinism(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
+    errors: list[str] = []
+    builder_path = repo_root / "analysis" / "build_iris_explorer.py"
+    committed_path = repo_root / "docs" / "iris-research-explorer.html"
+    if not builder_path.is_file():
+        return {"ok": False}, [f"explorer builder missing: {builder_path}"]
+    if not committed_path.is_file():
+        return {"ok": False}, [f"committed explorer HTML missing: {committed_path}"]
+
+    spec = importlib.util.spec_from_file_location("verify_wave_explorer_builder", builder_path)
+    if spec is None or spec.loader is None:
+        return {"ok": False}, [f"unable to load explorer builder module from {builder_path}"]
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        fresh_path = Path(tmp) / "explorer.html"
+        meta = mod.build_explorer(fresh_path)
+        committed_bytes = committed_path.read_bytes()
+        fresh_bytes = fresh_path.read_bytes()
+        committed_sha = hashlib.sha256(committed_bytes).hexdigest()
+        fresh_sha = hashlib.sha256(fresh_bytes).hexdigest()
+        if committed_bytes != fresh_bytes:
+            errors.append(
+                f"docs/iris-research-explorer.html drifts from fresh build "
+                f"(committed {committed_sha}, fresh {fresh_sha})"
+            )
+
+    return {
+        "path": "docs/iris-research-explorer.html",
+        "bytes": len(committed_bytes),
+        "sha256": committed_sha,
+        "gse_gene_count": meta.get("gse_gene_count"),
+        "compound_count": meta.get("compound_count"),
+        "structure_count": meta.get("structure_count"),
+        "ok": len(errors) == 0,
+    }, errors
+
+
+def verify_all_wave_receipts(
+    analysis_dir: Path = DEFAULT_ANALYSIS_DIR,
+    repo_root: Path = REPO_ROOT,
+    *,
+    glob_pattern: str = "*-2026-12-06/receipt.json",
+    min_runs: int = 9,
+    check_explorer: bool = False,
+) -> dict[str, Any]:
+    receipt_paths = sorted(analysis_dir.glob(glob_pattern))
+    errors: list[str] = []
+    if len(receipt_paths) < min_runs:
+        errors.append(
+            f"expected at least {min_runs} wave receipt manifests matching {glob_pattern!r}, "
+            f"found {len(receipt_paths)}"
+        )
+
+    runs: list[dict[str, Any]] = []
+    total_outputs = 0
+    total_tracked_pins = 0
+    for rpath in receipt_paths:
+        run_summary, run_errors = verify_single_receipt(rpath, repo_root)
+        runs.append(run_summary)
+        errors.extend(run_errors)
+        total_outputs += int(run_summary.get("outputs_verified", 0))
+        total_tracked_pins += len(run_summary.get("tracked_input_pins_verified", []))
+
+    explorer_report: dict[str, Any] | None = None
+    if check_explorer:
+        explorer_report, explorer_errors = verify_explorer_determinism(repo_root)
+        errors.extend(explorer_errors)
+
+    return {
+        "schema": "reversible-iris-color-change/wave-receipt-verification/1",
+        "ok": len(errors) == 0,
+        "runs_verified": len(runs),
+        "outputs_verified": total_outputs,
+        "tracked_input_pins_verified": total_tracked_pins,
+        "runs": runs,
+        "explorer": explorer_report,
+        "errors": errors,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--analysis-dir", type=Path, default=DEFAULT_ANALYSIS_DIR)
+    parser.add_argument("--repo-root", type=Path, default=REPO_ROOT)
+    parser.add_argument("--glob", default="*-2026-12-06/receipt.json")
+    parser.add_argument("--min-runs", type=int, default=9)
+    parser.add_argument("--check-explorer", action="store_true")
+    parser.add_argument("--json", action="store_true", dest="as_json")
+    args = parser.parse_args(argv)
+
+    result = verify_all_wave_receipts(
+        analysis_dir=args.analysis_dir,
+        repo_root=args.repo_root,
+        glob_pattern=args.glob,
+        min_runs=args.min_runs,
+        check_explorer=args.check_explorer,
+    )
+
+    if args.as_json:
+        print(json.dumps(result, indent=2))
+    else:
+        status = "OK" if result["ok"] else "FAILED"
+        print(
+            f"Wave receipt verification {status}: "
+            f"{result['runs_verified']} runs, {result['outputs_verified']} outputs, "
+            f"{result['tracked_input_pins_verified']} tracked input pins verified."
+        )
+        if result["explorer"] is not None:
+            ex = result["explorer"]
+            print(
+                f"Explorer determinism {'OK' if ex['ok'] else 'FAILED'}: "
+                f"{ex.get('path')} ({ex.get('bytes')} bytes, sha256={ex.get('sha256')})"
+            )
+        for err in result["errors"]:
+            print(f"ERROR: {err}", file=sys.stderr)
+
+    return 0 if result["ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

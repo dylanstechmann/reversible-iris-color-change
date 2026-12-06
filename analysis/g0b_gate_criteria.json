@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.1",
+  "source": "research/g0-g1-ocular-esterase-prodrug-addendum.md §3-§4",
+  "data_kind": "predeclared_criteria",
+  "notes": "Strictly additive pre-G1 Gate G0b criteria for Track A1 ocular-esterase prodrug screening; leaves analysis/gate_criteria.json and analysis/evaluate_gates.py unmodified. All numerical thresholds are PROPOSED and require owner confirmation before any facility run.",
+  "gates": {
+    "gate_g0b_1_chemical_stability": {
+      "name": "Gate G0b-1 — Non-enzymatic buffer & formulation stability",
+      "fallback": "Exclude unstable diester from G1 and evaluate a more sterically shielded propionate, isobutyrate, or soft carbonate analog.",
+      "per_compound": true,
+      "required_compounds": [
+        "thiamidol_bis_acetate",
+        "kt939_bis_acetate",
+        "thiamidol_mono4_ethyl_carbonate"
+      ],
+      "criteria": {
+        "c1_formulated_24h_intact_pct": {
+          "description": "Intact prodrug remaining after 24 h at room temperature in formulated vehicle",
+          "comparator": ">=",
+          "target": 90.0,
+          "unit": "%",
+          "provenance": "g0-g1-ocular-esterase-prodrug-addendum.md §4 G0b-1",
+          "status": "PROPOSED"
+        },
+        "c2_artificial_tear_2h_intact_pct": {
+          "description": "Intact prodrug remaining after 2 h in pH 7.4 artificial tear buffer at 35 C",
+          "comparator": ">=",
+          "target": 80.0,
+          "unit": "%",
+          "provenance": "g0-g1-ocular-esterase-prodrug-addendum.md §4 G0b-1",
+          "status": "PROPOSED"
+        }
+      }
+    },
+    "gate_g0b_2_human_ocular_unmasking": {
+      "name": "Gate G0b-2 — Human cornea & iris-ciliary S9 enzymatic unmasking",
+      "fallback": "Flag slow-unmasking trap (analogous to dipivalate ODE failure mode) and do not advance candidate to paired G1 washout.",
+      "per_compound": true,
+      "required_compounds": [
+        "thiamidol_bis_acetate",
+        "kt939_bis_acetate",
+        "thiamidol_mono4_ethyl_carbonate"
+      ],
+      "criteria": {
+        "c1_free_parent_conversion_60m_pct": {
+          "description": "Stoichiometric conversion to free active parent within 60 min in human ocular S9 (without mono-ester stall)",
+          "comparator": ">=",
+          "target": 50.0,
+          "unit": "%",
+          "provenance": "g0-g1-ocular-esterase-prodrug-addendum.md §4 G0b-2",
+          "status": "PROPOSED"
+        },
+        "c2_enzymatic_over_heat_inactivated_fold": {
+          "description": "Parent release rate fold-excess over heat-inactivated tissue negative control",
+          "comparator": ">=",
+          "target": 5.0,
+          "unit": "fold",
+          "provenance": "g0-g1-ocular-esterase-prodrug-addendum.md §4 G0b-2",
+          "status": "PROPOSED"
+        },
+        "c3_triple_analyte_mass_balance_pct": {
+          "description": "Triple-analyte LC-MS/MS mass balance (bis-prodrug + mono-ester + free parent)",
+          "comparator": ">=",
+          "target": 85.0,
+          "unit": "%",
+          "provenance": "g0-g1-ocular-esterase-prodrug-addendum.md §3 Matrix B",
+          "status": "PROPOSED"
+        }
+      }
+    },
+    "gate_g0b_3_human_isoform_species_guard": {
+      "name": "Gate G0b-3 — Human hydrolase attribution & rabbit-AADAC species guard",
+      "fallback": "Block preclinical translation based on rabbit ocular homogenates alone; require human/cynomolgus confirmation.",
+      "per_compound": false,
+      "criteria": {
+        "c1_human_ocular_s9_validated": {
+          "description": "Human donor cornea and iris-ciliary S9 batch validated with positive hydrolase controls",
+          "comparator": "==",
+          "target": true,
+          "unit": "boolean",
+          "provenance": "g0-g1-ocular-esterase-prodrug-addendum.md §3 Matrix B",
+          "status": "PROPOSED"
+        },
+        "c2_human_isoform_confirmed_non_rabbit_aadac": {
+          "description": "Activity confirmed via human CES1/CES2/ESD/PON2 panel rather than rabbit-only AADAC",
+          "comparator": "==",
+          "target": true,
+          "unit": "boolean",
+          "provenance": "g0-g1-ocular-esterase-prodrug-addendum.md §4 G0b-3",
+          "status": "PROPOSED"
+        }
+      }
+    },
+    "gate_g0b_4_melanin_binding_reversibility": {
+      "name": "Gate G0b-4 — Equilibrium dialysis melanin-binding reversibility screen",
+      "fallback": "Flag strong melanin binder (f_u < 0.05) for extended paired G1 washout rather than treating as fast-reversing.",
+      "per_compound": true,
+      "required_compounds": [
+        "thiamidol_parent",
+        "kt939_parent"
+      ],
+      "criteria": {
+        "c1_unbound_fraction_fu": {
+          "description": "Unbound fraction f_u in 1 mg/mL melanin suspension by rapid equilibrium dialysis",
+          "comparator": ">=",
+          "target": 0.05,
+          "unit": "fraction",
+          "provenance": "g0-g1-ocular-esterase-prodrug-addendum.md §4 G0b-4",
+          "status": "PROPOSED"
+        }
+      }
+    }
+  }
+}
