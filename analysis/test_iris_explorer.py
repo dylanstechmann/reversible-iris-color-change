@@ -40,17 +40,25 @@ class IrisExplorerTests(unittest.TestCase):
             self.assertIn('accent-color:', html)
             self.assertIn('@media print', html)
 
-            # Wave 4 interactive controls: archetype overlay, zero-backend exports, URL hash, reset
+            # Wave 4-5 interactive controls: archetype overlay, zero-backend exports, URL hash, reset, Wave 5 LHS/PRCC
             self.assertIn('id="pk-compare"', html)
+            self.assertIn('id="pk-direct"', html)
             self.assertIn('id="export-pk-json"', html)
             self.assertIn('id="export-gse-csv"', html)
             self.assertIn('id="export-chem-csv"', html)
+            self.assertIn('id="export-uncertainty-csv"', html)
+            self.assertIn('id="unc-baseline"', html)
+            self.assertIn('id="unc-regimen"', html)
+            self.assertIn('id="unc-sort"', html)
             self.assertIn('id="copy-link-btn"', html)
             self.assertIn('id="reset-btn"', html)
             self.assertIn('loadStateFromHash()', html)
             self.assertIn('Copy Prompt', html)
+            self.assertIn('Synthetic prior LHS sensitivity only', html)
+            # Stiffness-safe substeps for C=100 melanin binding (fixes Euler overshoot)
+            self.assertIn('25.0 * C', html)
 
-            # Embedded DATA JSON parses cleanly and contains real Wave 1-3 records
+            # Embedded DATA JSON parses cleanly and contains real Wave 1-5 records
             m = re.search(r"const DATA = (\{.*?\});\n", html)
             self.assertIsNotNone(m)
             data = json.loads(m.group(1).replace("<\\/", "</"))
@@ -61,6 +69,25 @@ class IrisExplorerTests(unittest.TestCase):
             self.assertEqual(len(data["herc2"]["abe"]), 5)
             self.assertGreaterEqual(len(data["structures"]), 9)
             self.assertGreater(meta["bytes"], 20000)
+
+            # Wave 5 uncertainty & PRCC sensitivity assertions
+            unc = data["uncertainty"]
+            self.assertEqual(unc["sample_count_per_regimen"], 128)
+            self.assertEqual(unc["evaluation_row_count"], 512)
+            self.assertEqual(len(unc["regime_quantiles"]), 4)
+            self.assertEqual(len(unc["sensitivity_prcc"]), 84)
+            for q_row in unc["regime_quantiles"]:
+                self.assertIn("recovery_50pct_evaluable_count", q_row)
+                self.assertIn("recovery_50pct_censored_fraction", q_row)
+                self.assertGreaterEqual(q_row["recovery_50pct_evaluable_count"], 0)
+            cat_khyd = [
+                r for r in unc["sensitivity_prcc"]
+                if r["regimen_id"] == "cationic_depot_plus_disposal" and r["parameter"] == "hydrolysis_to_aqueous_ratio"
+            ]
+            self.assertEqual(len(cat_khyd), 6)
+            for r in cat_khyd:
+                self.assertIsNone(r["prcc"])
+                self.assertEqual(r["status"], "undefined_zero_variance")
 
     def test_committed_docs_explorer_matches_fresh_build(self) -> None:
         committed = mod.DEFAULT_OUT

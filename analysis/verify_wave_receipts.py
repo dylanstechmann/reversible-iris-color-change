@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only cryptographic receipt verifier for Wave 1-3 analysis runs (2026-12-06).
+"""Read-only cryptographic receipt verifier for Wave 1-5 analysis runs (2026-12-06).
 
 Verifies every `analysis/*-2026-12-06/receipt.json` manifest against live files on disk:
 - Generating script SHA-256 matches `script_sha256`.
@@ -37,6 +37,12 @@ TRACKED_INPUT_PINS: dict[str, dict[str, str]] = {
     },
     "melanin-chemistry-followup-2026-12-06": {
         "binding_reference_identities_sha256": "analysis/binding-benchmark-run-2026-10-17/identities.csv",
+    },
+    "pk-optics-uncertainty-run-2026-12-06": {
+        "coupled_pk_optics_script_sha256": "analysis/simulate_coupled_pk_optics.py",
+        "coupled_pk_optics_assumptions_sha256": "analysis/coupled_pk_optics_assumptions.json",
+        "pinned_optics_script_sha256": "analysis/optics-v1-measured-melanin-run-2026-11-09/simulate_optics_v1.py",
+        "pinned_optics_assumptions_sha256": "analysis/optics-v1-measured-melanin-run-2026-11-09/assumptions.json",
     },
 }
 
@@ -265,7 +271,7 @@ def verify_all_wave_receipts(
     repo_root: Path = REPO_ROOT,
     *,
     glob_pattern: str = "*-2026-12-06/receipt.json",
-    min_runs: int = 9,
+    min_runs: int = 10,
     check_explorer: bool = False,
 ) -> dict[str, Any]:
     receipt_paths = sorted(analysis_dir.glob(glob_pattern))
@@ -308,7 +314,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--analysis-dir", type=Path, default=DEFAULT_ANALYSIS_DIR)
     parser.add_argument("--repo-root", type=Path, default=REPO_ROOT)
     parser.add_argument("--glob", default="*-2026-12-06/receipt.json")
-    parser.add_argument("--min-runs", type=int, default=9)
+    parser.add_argument("--min-runs", type=int, default=10)
     parser.add_argument("--check-explorer", action="store_true")
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args(argv)
