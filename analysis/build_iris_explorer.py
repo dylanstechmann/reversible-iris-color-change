@@ -1567,6 +1567,8 @@ function renderStructuralStress() {
   const tbodyEl = document.getElementById("stress-tbody");
   const capEl = document.getElementById("stress-cap");
 
+  const fmtRec = (v, digits = 0) => (v === null || v === undefined ? "censored" : `${v.toFixed(digits)} u`);
+  const fmtSigned = (v, digits = 2) => `${v >= 0 ? "+" : ""}${v.toFixed(digits)}`;
   const W = 640, H = 310, padL = 56, padR = 24, padT = 30, padB = 42;
   const plotW = W - padL - padR, plotH = H - padT - padB;
 
@@ -1641,8 +1643,8 @@ function renderStructuralStress() {
     const c20q1 = rows.find((r) => r.regimen_id === "prodrug_moderate_depot_C20_plus_disposal" && r.returned_fraction_q === 1);
     kpisEl.innerHTML = `
       <div class="kpi"><div class="k-lbl">C=100 Peak &Delta;E00 (q=0 vs q=1)</div><div class="k-val" style="color:var(--danger)">${c100q0.peak_delta_E00.toFixed(2)} vs ${c100q1.peak_delta_E00.toFixed(2)}</div><div class="k-lbl">Self-unloading feedback collapses at q=0</div></div>
-      <div class="kpi"><div class="k-lbl">C=100 End &Delta;E00 (q=0 vs q=1)</div><div class="k-val" style="color:var(--warn)">${c100q0.end_delta_E00.toFixed(2)} vs ${c100q1.end_delta_E00.toFixed(2)}</div><div class="k-lbl">&Delta;End = ${c100q0.delta_end_vs_q1.toFixed(2)} (recovery ${c100q0.recovery_50pct_time_continuous.toFixed(0)} u vs censored)</div></div>
-      <div class="kpi"><div class="k-lbl">Prodrug C=20 End &Delta;E00 (q=0 vs q=1)</div><div class="k-val" style="color:var(--accent)">${c20q0.end_delta_E00.toFixed(2)} vs ${c20q1.end_delta_E00.toFixed(2)}</div><div class="k-lbl">Continuous Rec50: ${c20q0.recovery_50pct_time_continuous.toFixed(1)} vs ${c20q1.recovery_50pct_time_continuous.toFixed(1)} u</div></div>
+      <div class="kpi"><div class="k-lbl">C=100 End &Delta;E00 (q=0 vs q=1)</div><div class="k-val" style="color:var(--warn)">${c100q0.end_delta_E00.toFixed(2)} vs ${c100q1.end_delta_E00.toFixed(2)}</div><div class="k-lbl">&Delta;End = ${fmtSigned(c100q0.delta_end_vs_q1)} (recovery ${fmtRec(c100q0.recovery_50pct_time_continuous, 0)} vs ${fmtRec(c100q1.recovery_50pct_time_continuous, 0)})</div></div>
+      <div class="kpi"><div class="k-lbl">Prodrug C=20 End &Delta;E00 (q=0 vs q=1)</div><div class="k-val" style="color:var(--accent)">${c20q0.end_delta_E00.toFixed(2)} vs ${c20q1.end_delta_E00.toFixed(2)}</div><div class="k-lbl">Continuous Rec50: ${fmtRec(c20q0.recovery_50pct_time_continuous, 1)} vs ${fmtRec(c20q1.recovery_50pct_time_continuous, 1)}</div></div>
       <div class="kpi"><div class="k-lbl">C=0 Invariance Control Drift</div><div class="k-val" style="color:var(--accent-2)">${S.max_c0_q_invariance_drift.toExponential(2)}</div><div class="k-lbl">Exact zero q-sensitivity when BM=0</div></div>
     `;
 
@@ -1703,9 +1705,9 @@ function renderStructuralStress() {
     const ipe75 = rows.find((r) => r.optical_pathway_id === "ipe_leakage_75pct");
     const ipeRatio = ipe75.peak_ipe_550nm_transmittance_proxy / prop.peak_ipe_550nm_transmittance_proxy;
     kpisEl.innerHTML = `
-      <div class="kpi"><div class="k-lbl">Proportional Peak &Delta;E00</div><div class="k-val" style="color:var(--accent)">${prop.peak_delta_E00.toFixed(2)}</div><div class="k-lbl">L*=${prop.peak_L_star.toFixed(1)}, b*=${prop.peak_b_star >= 0 ? "+" : ""}${prop.peak_b_star.toFixed(1)} (${prop.peak_srgb_hex})</div></div>
-      <div class="kpi"><div class="k-lbl">MC1R +15% Pheo Switch</div><div class="k-val" style="color:var(--warn)">${mc1r.peak_delta_E00.toFixed(2)} (${mc1r.delta_peak_E00_vs_proportional.toFixed(2)})</div><div class="k-lbl">&Delta;b* = +${mc1r.delta_b_star_vs_proportional.toFixed(2)} warmer amber (${mc1r.peak_srgb_hex})</div></div>
-      <div class="kpi"><div class="k-lbl">75% Posterior IPE Leakage</div><div class="k-val" style="color:var(--danger)">${ipe75.peak_delta_E00.toFixed(2)} (+${ipe75.delta_peak_E00_vs_proportional.toFixed(2)})</div><div class="k-lbl">Min M_ipe = ${ipe75.min_M_ipe_ug_per_cm2.toFixed(2)} &mu;g/cm&sup2;</div></div>
+      <div class="kpi"><div class="k-lbl">Proportional Peak &Delta;E00</div><div class="k-val" style="color:var(--accent)">${prop.peak_delta_E00.toFixed(2)}</div><div class="k-lbl">L*=${prop.peak_L_star.toFixed(1)}, b*=${fmtSigned(prop.peak_b_star, 1)} (${prop.peak_srgb_hex})</div></div>
+      <div class="kpi"><div class="k-lbl">MC1R +15% Pheo Switch</div><div class="k-val" style="color:var(--warn)">${mc1r.peak_delta_E00.toFixed(2)} (${fmtSigned(mc1r.delta_peak_E00_vs_proportional)})</div><div class="k-lbl">&Delta;b* = ${fmtSigned(mc1r.delta_b_star_vs_proportional)} warmer amber (${mc1r.peak_srgb_hex})</div></div>
+      <div class="kpi"><div class="k-lbl">75% Posterior IPE Leakage</div><div class="k-val" style="color:var(--danger)">${ipe75.peak_delta_E00.toFixed(2)} (${fmtSigned(ipe75.delta_peak_E00_vs_proportional)})</div><div class="k-lbl">Min M_ipe = ${ipe75.min_M_ipe_ug_per_cm2.toFixed(2)} &mu;g/cm&sup2;</div></div>
       <div class="kpi"><div class="k-lbl">550 nm IPE Transm. Proxy</div><div class="k-val" style="color:var(--danger)">${ipeRatio.toFixed(2)}x</div><div class="k-lbl">${prop.peak_ipe_550nm_transmittance_proxy.toFixed(3)} &rarr; ${ipe75.peak_ipe_550nm_transmittance_proxy.toFixed(3)} (why anterior selectivity matters)</div></div>
     `;
 
@@ -1730,21 +1732,38 @@ function renderStructuralStress() {
       <td class="mono">${r.peak_ipe_550nm_transmittance_proxy.toFixed(4)}</td>
     </tr>`).join("");
 
-    const minB = Math.min(...rows.map((r) => r.peak_b_star)) - 1.5;
-    const maxB = Math.max(...rows.map((r) => r.peak_b_star)) + 2.8;
-    const minL = Math.min(...rows.map((r) => r.peak_L_star)) - 2.5;
-    const maxL = Math.max(...rows.map((r) => r.peak_L_star)) + 3.0;
+    const minB = Math.min(...rows.map((r) => r.peak_b_star)) - 2.0;
+    const maxB = Math.max(...rows.map((r) => r.peak_b_star)) + 3.8;
+    const minL = Math.min(...rows.map((r) => r.peak_L_star)) - 3.6;
+    const maxL = Math.max(...rows.map((r) => r.peak_L_star)) + 3.6;
     const xOf = (bv) => padL + ((bv - minB) / Math.max(1e-6, maxB - minB)) * plotW;
     const yOf = (lv) => H - padB - ((lv - minL) / Math.max(1e-6, maxL - minL)) * plotH;
+    const optOffsets = {
+      proportional_fixed_ipe: [-36, -50, "start"],
+      eumelanin_selective_pheo_spared: [-8, 24, "end"],
+      mc1r_switch_pheo_enriched_15pct: [12, 4, "start"],
+      ipe_leakage_25pct: [12, 4, "start"],
+      ipe_leakage_50pct: [-12, 4, "end"],
+      ipe_leakage_75pct: [-12, 4, "end"],
+    };
     const pts = rows.map((r) => {
       const cx = xOf(r.peak_b_star);
       const cy = yOf(r.peak_L_star);
       const tag = shortOpt[r.optical_pathway_id] || r.optical_pathway_id;
-      const dx = r.optical_pathway_id.startsWith("ipe_") ? -10 : 10;
-      const anc = dx < 0 ? "end" : "start";
+      let [dx, dy, anc] = optOffsets[r.optical_pathway_id] || [12, 4, "start"];
+      if (anc === "start" && cx + dx > W - padR - 135) {
+        dx = -12;
+        anc = "end";
+      } else if (anc === "end" && cx + dx < padL + 85) {
+        dx = 12;
+        anc = "start";
+      }
+      const tx = Math.max(padL + 4, Math.min(W - padR - 4, cx + dx));
+      const ty = Math.max(padT + 10, Math.min(H - padB - 6, cy + dy));
       return `
-        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8" fill="${r.peak_srgb_hex}" stroke="var(--text)" stroke-width="1.5"><title>${tag}: L*=${r.peak_L_star.toFixed(1)}, b*=${r.peak_b_star.toFixed(1)}, ΔE00=${r.peak_delta_E00.toFixed(2)}</title></circle>
-        <text x="${(cx + dx).toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" fill="var(--text)" font-size="10" text-anchor="${anc}">${tag}</text>
+        <line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${(ty - 3).toFixed(1)}" stroke="var(--muted)" stroke-width="0.8" opacity="0.55"/>
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7.5" fill="${r.peak_srgb_hex}" stroke="var(--text)" stroke-width="1.5"><title>${tag}: L*=${r.peak_L_star.toFixed(1)}, b*=${r.peak_b_star.toFixed(1)}, ΔE00=${r.peak_delta_E00.toFixed(2)}</title></circle>
+        <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="var(--text)" font-size="9.8" text-anchor="${anc}">${tag}</text>
       `;
     }).join("");
     svgEl.innerHTML = `
@@ -2123,8 +2142,9 @@ document.getElementById("export-stress-csv").addEventListener("click", () => {
   for (const r of rows) {
     lines.push(header.map((k) => csvCell(r[k] === null ? "" : r[k])).join(","));
   }
+  const suffix = view === "optical" ? `${view}-${base}-${state.stressScenario}` : `${view}-${base}`;
   downloadBlob(
-    `iris-wave6-stress-${view}-${base}.csv`,
+    `iris-wave6-stress-${suffix}.csv`,
     "text/csv;charset=utf-8",
     lines.join("\\n") + "\\n"
   );

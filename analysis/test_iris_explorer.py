@@ -55,6 +55,8 @@ class IrisExplorerTests(unittest.TestCase):
             self.assertIn('id="stress-view"', html)
             self.assertIn('id="stress-baseline"', html)
             self.assertIn('id="stress-scenario"', html)
+            self.assertIn('iris-wave6-stress-${suffix}.csv', html)
+            self.assertIn('const fmtRec =', html)
             self.assertIn('id="copy-link-btn"', html)
             self.assertIn('id="reset-btn"', html)
             self.assertIn('loadStateFromHash()', html)

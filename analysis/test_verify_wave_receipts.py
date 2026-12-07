@@ -142,12 +142,42 @@ class WaveReceiptVerifierTests(unittest.TestCase):
             self.assertFalse(res_dup["ok"])
             self.assertTrue(any("duplicate JSON key" in e for e in res_dup["errors"]))
 
-            # Non-finite NaN constant
-            nan_raw = '{"script": "analysis/demo_script.py", "extra": NaN}'
-            receipt_path.write_text(nan_raw, encoding="utf-8")
-            res_nan = mod.verify_all_wave_receipts(analysis_dir=analysis_dir, repo_root=root, min_runs=1)
-            self.assertFalse(res_nan["ok"])
-            self.assertTrue(any("non-finite JSON constant" in e for e in res_nan["errors"]))
+            # Non-finite NaN & Infinity constants
+            for tok in ("NaN", "Infinity", "-Infinity"):
+                nan_raw = f'{{"script": "analysis/demo_script.py", "extra": {tok}}}'
+                receipt_path.write_text(nan_raw, encoding="utf-8")
+                res_nan = mod.verify_all_wave_receipts(analysis_dir=analysis_dir, repo_root=root, min_runs=1)
+                self.assertFalse(res_nan["ok"])
+                self.assertTrue(any("non-finite JSON constant" in e for e in res_nan["errors"]))
+
+            # Nested duplicate key
+            nested_dup = '{"script": "analysis/demo_script.py", "nested": {"k": 1, "k": 2}}'
+            receipt_path.write_text(nested_dup, encoding="utf-8")
+            res_ndup = mod.verify_all_wave_receipts(analysis_dir=analysis_dir, repo_root=root, min_runs=1)
+            self.assertFalse(res_ndup["ok"])
+            self.assertTrue(any("duplicate JSON key" in e for e in res_ndup["errors"]))
+
+    def test_fails_closed_on_half_present_assumptions_pin(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            analysis_dir, receipt_path = _write_synthetic_run(root)
+            base_receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+
+            # assumptions_file without assumptions_sha256 must fail closed
+            no_sha = dict(base_receipt)
+            no_sha.pop("assumptions_sha256")
+            receipt_path.write_text(json.dumps(no_sha), encoding="utf-8")
+            res1 = mod.verify_all_wave_receipts(analysis_dir=analysis_dir, repo_root=root, min_runs=1)
+            self.assertFalse(res1["ok"])
+            self.assertTrue(any("assumptions_file declared without assumptions_sha256" in e for e in res1["errors"]))
+
+            # assumptions_sha256 without assumptions_file (and unmapped in TRACKED_INPUT_PINS) must fail closed
+            no_file = dict(base_receipt)
+            no_file.pop("assumptions_file")
+            receipt_path.write_text(json.dumps(no_file), encoding="utf-8")
+            res2 = mod.verify_all_wave_receipts(analysis_dir=analysis_dir, repo_root=root, min_runs=1)
+            self.assertFalse(res2["ok"])
+            self.assertTrue(any("assumptions_sha256 declared without assumptions_file" in e for e in res2["errors"]))
 
 
 if __name__ == "__main__":

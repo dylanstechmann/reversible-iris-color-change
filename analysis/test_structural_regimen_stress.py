@@ -215,10 +215,75 @@ class StructuralRegimenStressTests(unittest.TestCase):
         c10_ratio = m_c10_dt6["peak_delta_E00"] / m_c10_cont["peak_delta_E00"]
         self.assertGreater(c10_ratio, c0_ratio)
 
-        # Last-cycle trough drops under pulsed dosing
+        # Last-cycle trough drops under pulsed dosing and captures post-instillation lag trough
         s_cont = mod.compute_loading_effect_stats(t_c0_cont, None)
         s_dt6 = mod.compute_loading_effect_stats(t_c0_dt6, 6.0)
         self.assertLess(s_dt6["trough_loading_effect_last_cycle"], s_cont["trough_loading_effect_last_cycle"])
+        # Post-instillation transport/hydrolysis lag dips below t=54.0 value (~0.671) to ~0.6666
+        eff_at_cycle_start = t_c0_dt6.eval_luminal_and_effect(54.0)[1]
+        self.assertLess(s_dt6["trough_loading_effect_last_cycle"], eff_at_cycle_start - 3e-3)
+        self.assertAlmostEqual(s_dt6["trough_loading_effect_last_cycle"], 0.666621, places=4)
+
+    def test_censored_below_floor_reordered_schedules_and_custom_plot_robustness(self) -> None:
+        # 1. persistent_fraction=0.99 hits censored_below_floor cleanly without crashing
+        scen_p99 = dict(self.coupled_config["scenarios"][1], persistent_fraction=0.99)
+        p99 = mod.build_validated_ode_params(self.coupled_config, scen_p99, returned_fraction_q=1.0)
+        traj99, _, _ = mod.integrate_piecewise_ode(self.coupled_config, p99)
+        ev_db = mod.PathwayOpticsEvaluator(self.optics_model, self.coupled_config["baselines"][0])
+        pw0 = self.stress_config["optical_pathway_stress"]["pathways"][0]
+        m99 = mod.extract_continuous_optical_metrics(traj99, ev_db, pw0)
+        self.assertTrue(m99["recovery_50pct_censored"])
+        self.assertEqual(m99["recovery_50pct_status"], "censored_below_floor")
+        self.assertIsNone(m99["recovery_50pct_time_continuous"])
+        self.assertIsNone(m99["grid_quantization_delta"])
+
+        # 2. Reordered schedules (continuous last) + custom baseline/regimen IDs + non-default scenario
+        small_coupled = json.loads(json.dumps(self.coupled_config))
+        small_coupled["loading_duration"] = 12.0
+        small_coupled["withdrawal_horizon"] = 40.0
+        small_coupled["baselines"] = [dict(self.coupled_config["baselines"][1])]  # hazel_light_brown only
+
+        small_stress = json.loads(json.dumps(self.stress_config))
+        small_stress["pulsed_dosing"]["schedules"] = [
+            self.stress_config["pulsed_dosing"]["schedules"][4],  # pulsed_dt_6 FIRST
+            self.stress_config["pulsed_dosing"]["schedules"][0],  # continuous SECOND
+        ]
+        small_stress["pulsed_dosing"]["regimens"] = [
+            dict(self.stress_config["pulsed_dosing"]["regimens"][0], id="custom_prodrug_regimen"),
+        ]
+        small_stress["recycling_q_sweep"]["q_values"] = [0.0, 1.0]
+        small_stress["recycling_q_sweep"]["regimens"] = [
+            dict(self.stress_config["recycling_q_sweep"]["regimens"][1], id="custom_depot_regimen"),
+        ]
+        small_stress["optical_pathway_stress"]["reference_scenario_ids"] = ["cationic_depot_C100_plus_disposal"]
+
+        res = mod.run_structural_stress_suite(small_stress, small_coupled, self.optics_model)
+        self.assertEqual(len(res["pulsed_dosing_rows"]), 2)
+        self.assertAlmostEqual(res["total_instilled_dose"], 1200.0, places=6)
+        with tempfile.TemporaryDirectory() as tmp:
+            svg_path = Path(tmp) / "custom.svg"
+            mod.make_plot(res, svg_path)
+            svg_txt = svg_path.read_text(encoding="utf-8")
+            self.assertIn("custom_prodrug_regimen", svg_txt)
+            self.assertIn("custom_depot_regimen", svg_txt)
+            self.assertIn("1200", svg_txt)
+            self.assertIn("t=52", svg_txt)
+
+        # 3. Missing continuous baseline, missing q=1.0, or missing proportional pathway fail closed
+        bad_sched = json.loads(json.dumps(small_stress))
+        bad_sched["pulsed_dosing"]["schedules"] = [self.stress_config["pulsed_dosing"]["schedules"][4]]
+        with self.assertRaises(ValueError):
+            mod.run_structural_stress_suite(bad_sched, small_coupled, self.optics_model)
+
+        bad_q = json.loads(json.dumps(small_stress))
+        bad_q["recycling_q_sweep"]["q_values"] = [0.0, 0.5]
+        with self.assertRaises(ValueError):
+            mod.run_structural_stress_suite(bad_q, small_coupled, self.optics_model)
+
+        bad_opt = json.loads(json.dumps(small_stress))
+        bad_opt["optical_pathway_stress"]["pathways"] = [self.stress_config["optical_pathway_stress"]["pathways"][1]]
+        with self.assertRaises(ValueError):
+            mod.run_structural_stress_suite(bad_opt, small_coupled, self.optics_model)
 
     def test_cli_determinism_and_fail_closed_overwrite(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

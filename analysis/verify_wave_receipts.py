@@ -175,7 +175,15 @@ def verify_single_receipt(
 
     # 3. Verify tracked in-repo input/assumptions SHA-256 pins
     tracked_pins_verified: list[str] = []
-    if "assumptions_file" in receipt and "assumptions_sha256" in receipt:
+    has_af = "assumptions_file" in receipt
+    has_as = "assumptions_sha256" in receipt
+    if has_af and not has_as:
+        errors.append(f"{run_name}: assumptions_file declared without assumptions_sha256")
+    elif has_as and not has_af and "assumptions_sha256" not in TRACKED_INPUT_PINS.get(run_name, {}):
+        errors.append(
+            f"{run_name}: assumptions_sha256 declared without assumptions_file or tracked pin mapping"
+        )
+    elif has_af and has_as:
         af_rel = receipt["assumptions_file"]
         af_sha = receipt["assumptions_sha256"]
         if not isinstance(af_rel, str) or not _is_hex64(af_sha):
