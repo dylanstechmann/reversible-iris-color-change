@@ -69,6 +69,27 @@ def _require_finite(name: str, value: Any) -> float:
     return out
 
 
+def _unique_json_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"Duplicate JSON key not permitted: {k!r}")
+        out[k] = v
+    return out
+
+
+def _reject_nonfinite_constant(token: str) -> Any:
+    raise ValueError(f"Non-finite JSON constant not permitted: {token!r}")
+
+
+def _load_strict_json(path: Path) -> Any:
+    return json.loads(
+        path.read_text(encoding="utf-8"),
+        object_pairs_hook=_unique_json_pairs,
+        parse_constant=_reject_nonfinite_constant,
+    )
+
+
 def build_validated_ode_params(
     coupled_config: dict[str, Any],
     scen: dict[str, Any],
@@ -587,10 +608,27 @@ def extract_continuous_optical_metrics(
                 peak_t = cand_t
                 peak_de = cand_de
 
-    # Full optical readout at continuous peak & window end
+    # Full optical readout at continuous peak & window end, plus true trajectory minimum pigment
     peak_pf = traj.eval_pigment_fraction(peak_t)
     peak_masses = compute_pathway_masses(evaluator.base, peak_pf, pathway)
     peak_opt = evaluator.eval_single(*peak_masses)
+
+    scan_pf = [traj.eval_pigment_fraction(t) for t in scan_times]
+    idx_min_pf = int(np.argmin(scan_pf))
+    min_pf = scan_pf[idx_min_pf]
+    pf_left = scan_times[max(0, idx_min_pf - 1)]
+    pf_right = scan_times[min(len(scan_times) - 1, idx_min_pf + 1)]
+    if pf_right > pf_left + 1e-6:
+        res_pf = minimize_scalar(
+            lambda x: traj.eval_pigment_fraction(float(x)),
+            bounds=(pf_left, pf_right),
+            method="bounded",
+            options={"xatol": 1e-5},
+        )
+        if res_pf.success:
+            min_pf = min(min_pf, float(traj.eval_pigment_fraction(float(res_pf.x))))
+    min_pf = min(min_pf, peak_pf)
+    min_pf_masses = compute_pathway_masses(evaluator.base, min_pf, pathway)
 
     end_pf = traj.eval_pigment_fraction(traj.t_end)
     end_masses = compute_pathway_masses(evaluator.base, end_pf, pathway)
@@ -654,7 +692,7 @@ def extract_continuous_optical_metrics(
         "peak_delta_E00": float(peak_opt["delta_E00"]),
         "end_delta_E00": float(end_opt["delta_E00"]),
         "time_of_peak_delta_E00": float(peak_t),
-        "min_pigment_fraction": float(peak_pf),
+        "min_pigment_fraction": float(min_pf),
         "end_pigment_fraction": float(end_pf),
         "recovery_50pct_time_continuous": None if rec_cont is None else float(rec_cont),
         "recovery_50pct_time_discrete_dt5": None if rec_disc is None else float(rec_disc),
@@ -668,7 +706,7 @@ def extract_continuous_optical_metrics(
         "peak_hue_deg": float(peak_opt["hue_deg"]),
         "peak_srgb_hex": str(peak_opt["srgb_hex"]),
         "end_srgb_hex": str(end_opt["srgb_hex"]),
-        "min_M_ipe_ug_per_cm2": float(peak_masses[2]),
+        "min_M_ipe_ug_per_cm2": float(min(peak_masses[2], min_pf_masses[2])),
         "peak_ipe_550nm_transmittance_proxy": float(peak_opt["ipe_550nm_transmittance_proxy"]),
     }
 
@@ -677,24 +715,73 @@ def compute_loading_effect_stats(
     traj: PiecewiseTrajectory,
     dose_interval: float | None,
 ) -> dict[str, float]:
-    """Compute time-averaged loading effect, peak luminal free concentration, and last-cycle trough."""
-    n_pts = max(241, int(round(traj.t_load * 20)) + 1)
-    t_grid = np.linspace(0.0, traj.t_load, n_pts)
-    lums = np.empty(n_pts, dtype=float)
-    effs = np.empty(n_pts, dtype=float)
-    for i, t in enumerate(t_grid):
-        lum, eff = traj.eval_luminal_and_effect(float(t))
-        lums[i] = lum
-        effs[i] = eff
-    mean_eff = float(np.trapezoid(effs, t_grid) / traj.t_load)
-    peak_lum = float(np.max(lums))
+    """Compute segment-aware loading mean effect, refined peak luminal free drug, and refined last-cycle trough."""
+    eff_integral = 0.0
+    peak_lum = 0.0
+    peak_bracket: tuple[float, float] | None = None
+
+    for t0, t1, sol in traj.segments:
+        if t0 >= traj.t_load:
+            continue
+        seg_end = min(t1, traj.t_load)
+        span = seg_end - t0
+        if span <= 0.0:
+            continue
+        n_seg = max(25, min(201, int(math.ceil(span * 40.0)) + 1))
+        ts = np.linspace(t0, seg_end, n_seg)
+        ys = sol.sol(ts)
+        lums = np.maximum(0.0, np.asarray(ys[FL], dtype=float) / traj.melanosome_volume)
+        effs = lums / (1.0 + lums)
+        eff_integral += float(np.trapezoid(effs, ts))
+        idx_max = int(np.argmax(lums))
+        seg_peak = float(lums[idx_max])
+        if seg_peak > peak_lum:
+            peak_lum = seg_peak
+            lo = float(ts[max(0, idx_max - 1)])
+            hi = float(ts[min(n_seg - 1, idx_max + 1)])
+            peak_bracket = (lo, hi)
+
+    if peak_bracket is not None and peak_bracket[1] > peak_bracket[0] + 1e-8:
+        res_pk = minimize_scalar(
+            lambda x: -traj.eval_luminal_and_effect(float(x))[0],
+            bounds=peak_bracket,
+            method="bounded",
+            options={"xatol": 1e-6},
+        )
+        if res_pk.success:
+            peak_lum = max(peak_lum, traj.eval_luminal_and_effect(float(res_pk.x))[0])
+
+    mean_eff = eff_integral / traj.t_load
 
     if dose_interval is None:
         _, trough_eff = traj.eval_luminal_and_effect(traj.t_load)
     else:
         cycle_start = max(0.0, traj.t_load - dose_interval)
-        cyc_grid = np.linspace(cycle_start, traj.t_load, 41)
-        trough_eff = min(traj.eval_luminal_and_effect(float(t))[1] for t in cyc_grid)
+        cyc_pts: list[np.ndarray] = []
+        for t0, t1, _sol in traj.segments:
+            a = max(cycle_start, t0)
+            b = min(traj.t_load, t1)
+            if b > a:
+                # Dense coverage inside pulse and early post-instillation hydrolysis/transport lag
+                n_sub = max(33, min(161, int(math.ceil((b - a) * 60.0)) + 1))
+                cyc_pts.append(np.linspace(a, b, n_sub))
+                if b - a > 0.3:
+                    cyc_pts.append(np.linspace(a, min(b, a + 0.3), 41))
+        cyc_grid = np.unique(np.concatenate(cyc_pts)) if cyc_pts else np.linspace(cycle_start, traj.t_load, 81)
+        cyc_effs = [traj.eval_luminal_and_effect(float(t))[1] for t in cyc_grid]
+        idx_min = int(np.argmin(cyc_effs))
+        trough_eff = float(cyc_effs[idx_min])
+        lo = float(cyc_grid[max(0, idx_min - 1)])
+        hi = float(cyc_grid[min(len(cyc_grid) - 1, idx_min + 1)])
+        if hi > lo + 1e-8:
+            res_min = minimize_scalar(
+                lambda x: traj.eval_luminal_and_effect(float(x))[1],
+                bounds=(lo, hi),
+                method="bounded",
+                options={"xatol": 1e-7},
+            )
+            if res_min.success:
+                trough_eff = min(trough_eff, traj.eval_luminal_and_effect(float(res_min.x))[1])
 
     return {
         "mean_loading_effect": mean_eff,
@@ -730,8 +817,17 @@ def run_structural_stress_suite(
     # --- Analysis 1: Pulsed topical eyedrop dosing vs continuous infusion ---
     pulsed_cfg = stress_config["pulsed_dosing"]
     pulse_width = float(pulsed_cfg["pulse_width"])
+    cont_schedules = [s for s in pulsed_cfg["schedules"] if s["dose_interval"] is None]
+    if len(cont_schedules) != 1:
+        raise ValueError(
+            f"pulsed_dosing.schedules must include exactly one continuous baseline (dose_interval=null), "
+            f"found {len(cont_schedules)}"
+        )
     pulsed_rows: list[dict[str, Any]] = []
     cont_peak_lookup: dict[tuple[str, str], float] = {}
+    temp_pulsed: list[tuple[dict[str, Any], dict[str, Any], int, float, dict[str, float], float, dict[str, dict[str, Any]]]] = []
+    total_dose_ref = float(coupled_config["instilled_dose_rate"]) * float(coupled_config["loading_duration"])
+    t_end_ref = float(coupled_config["loading_duration"]) + float(coupled_config["withdrawal_horizon"])
 
     for reg in pulsed_cfg["regimens"]:
         p = build_validated_ode_params(coupled_config, reg)
@@ -748,63 +844,72 @@ def run_structural_stress_suite(
             max_rel_err_global = max(max_rel_err_global, traj.max_rel_err)
             min_state_global = min(min_state_global, traj.min_state_value)
             load_stats = compute_loading_effect_stats(traj, sched["dose_interval"])
-
+            base_metrics: dict[str, dict[str, Any]] = {}
             for base in baselines:
                 bid = base["id"]
                 metrics = extract_continuous_optical_metrics(
                     traj, evaluators[bid], prop_pathway, recovery_peak_de00_floor=rec_floor
                 )
-                if sched["id"] == "continuous":
+                base_metrics[bid] = metrics
+                if sched["dose_interval"] is None:
                     cont_peak_lookup[(bid, reg["id"])] = metrics["peak_delta_E00"]
-                cont_pk = cont_peak_lookup[(bid, reg["id"])]
-                pulsed_rows.append(
-                    {
-                        "baseline_id": bid,
-                        "regimen_id": reg["id"],
-                        "regimen_label": reg["label"],
-                        "dosing_schedule_id": sched["id"],
-                        "dose_interval": sched["dose_interval"],
-                        "pulse_count": n_pulses,
-                        "pulse_width": None if sched["dose_interval"] is None else pulse_width,
-                        "total_instilled_dose": round(total_dose, 6),
-                        "peak_delta_E00": round(metrics["peak_delta_E00"], 6),
-                        "end_delta_E00": round(metrics["end_delta_E00"], 6),
-                        "time_of_peak_delta_E00": round(metrics["time_of_peak_delta_E00"], 4),
-                        "min_pigment_fraction": round(metrics["min_pigment_fraction"], 6),
-                        "recovery_50pct_time_continuous": (
-                            None
-                            if metrics["recovery_50pct_time_continuous"] is None
-                            else round(metrics["recovery_50pct_time_continuous"], 4)
-                        ),
-                        "recovery_50pct_time_discrete_dt5": (
-                            None
-                            if metrics["recovery_50pct_time_discrete_dt5"] is None
-                            else round(metrics["recovery_50pct_time_discrete_dt5"], 4)
-                        ),
-                        "grid_quantization_delta": (
-                            None
-                            if metrics["grid_quantization_delta"] is None
-                            else round(metrics["grid_quantization_delta"], 4)
-                        ),
-                        "recovery_50pct_censored": metrics["recovery_50pct_censored"],
-                        "recovery_50pct_status": metrics["recovery_50pct_status"],
-                        "pulsed_vs_continuous_peak_delta_E00": round(metrics["peak_delta_E00"] - cont_pk, 6),
-                        "pulsed_vs_continuous_peak_ratio": round(
-                            metrics["peak_delta_E00"] / cont_pk if cont_pk > 0.0 else 0.0, 6
-                        ),
-                        "mean_loading_effect": round(load_stats["mean_loading_effect"], 6),
-                        "trough_loading_effect_last_cycle": round(
-                            load_stats["trough_loading_effect_last_cycle"], 6
-                        ),
-                        "peak_loading_free_luminal": round(load_stats["peak_loading_free_luminal"], 6),
-                        "peak_srgb_hex": metrics["peak_srgb_hex"],
-                        "max_rel_err": traj.max_rel_err,
-                    }
-                )
+            temp_pulsed.append((reg, sched, n_pulses, total_dose, load_stats, traj.max_rel_err, base_metrics))
+
+    for reg, sched, n_pulses, total_dose, load_stats, seg_err, base_metrics in temp_pulsed:
+        for base in baselines:
+            bid = base["id"]
+            metrics = base_metrics[bid]
+            cont_pk = cont_peak_lookup[(bid, reg["id"])]
+            pulsed_rows.append(
+                {
+                    "baseline_id": bid,
+                    "regimen_id": reg["id"],
+                    "regimen_label": reg["label"],
+                    "dosing_schedule_id": sched["id"],
+                    "dose_interval": sched["dose_interval"],
+                    "pulse_count": n_pulses,
+                    "pulse_width": None if sched["dose_interval"] is None else pulse_width,
+                    "total_instilled_dose": round(total_dose, 6),
+                    "peak_delta_E00": round(metrics["peak_delta_E00"], 6),
+                    "end_delta_E00": round(metrics["end_delta_E00"], 6),
+                    "time_of_peak_delta_E00": round(metrics["time_of_peak_delta_E00"], 4),
+                    "min_pigment_fraction": round(metrics["min_pigment_fraction"], 6),
+                    "recovery_50pct_time_continuous": (
+                        None
+                        if metrics["recovery_50pct_time_continuous"] is None
+                        else round(metrics["recovery_50pct_time_continuous"], 4)
+                    ),
+                    "recovery_50pct_time_discrete_dt5": (
+                        None
+                        if metrics["recovery_50pct_time_discrete_dt5"] is None
+                        else round(metrics["recovery_50pct_time_discrete_dt5"], 4)
+                    ),
+                    "grid_quantization_delta": (
+                        None
+                        if metrics["grid_quantization_delta"] is None
+                        else round(metrics["grid_quantization_delta"], 4)
+                    ),
+                    "recovery_50pct_censored": metrics["recovery_50pct_censored"],
+                    "recovery_50pct_status": metrics["recovery_50pct_status"],
+                    "pulsed_vs_continuous_peak_delta_E00": round(metrics["peak_delta_E00"] - cont_pk, 6),
+                    "pulsed_vs_continuous_peak_ratio": round(
+                        metrics["peak_delta_E00"] / cont_pk if cont_pk > 0.0 else 0.0, 6
+                    ),
+                    "mean_loading_effect": round(load_stats["mean_loading_effect"], 6),
+                    "trough_loading_effect_last_cycle": round(
+                        load_stats["trough_loading_effect_last_cycle"], 6
+                    ),
+                    "peak_loading_free_luminal": round(load_stats["peak_loading_free_luminal"], 6),
+                    "peak_srgb_hex": metrics["peak_srgb_hex"],
+                    "max_rel_err": seg_err,
+                }
+            )
 
     # --- Analysis 2: Carried-drug recycling fraction q in [0, 1] sweep ---
     q_cfg = stress_config["recycling_q_sweep"]
-    q_values = [float(qv) for qv in q_cfg["q_values"]]
+    q_values = [_require_finite("q_value", qv) for qv in q_cfg["q_values"]]
+    if not any(abs(qv - 1.0) < 1e-12 for qv in q_values):
+        raise ValueError("recycling_q_sweep.q_values must include reference value 1.0")
     recycling_rows: list[dict[str, Any]] = []
     q1_ref_lookup: dict[tuple[str, str], dict[str, Any]] = {}
 
@@ -901,6 +1006,10 @@ def run_structural_stress_suite(
 
     # --- Analysis 3: Decoupled eumelanin/pheomelanin & posterior IPE optical stress ---
     opt_cfg = stress_config["optical_pathway_stress"]
+    prop_candidates = [pw for pw in opt_cfg["pathways"] if pw.get("kind") == "proportional"]
+    if not prop_candidates:
+        raise ValueError("optical_pathway_stress.pathways must include a 'proportional' baseline pathway")
+    ref_prop_pw = prop_candidates[0]
     scen_by_id = {s["id"]: s for s in coupled_config["scenarios"]}
     optical_rows: list[dict[str, Any]] = []
 
@@ -922,12 +1031,12 @@ def run_structural_stress_suite(
             bid = base["id"]
             ev = evaluators[bid]
             prop_metrics = extract_continuous_optical_metrics(
-                traj, ev, opt_cfg["pathways"][0], recovery_peak_de00_floor=rec_floor
+                traj, ev, ref_prop_pw, recovery_peak_de00_floor=rec_floor
             )
             for pw in opt_cfg["pathways"]:
                 m = (
                     prop_metrics
-                    if pw["id"] == opt_cfg["pathways"][0]["id"]
+                    if pw["id"] == ref_prop_pw["id"]
                     else extract_continuous_optical_metrics(
                         traj, ev, pw, recovery_peak_de00_floor=rec_floor
                     )
@@ -970,6 +1079,8 @@ def run_structural_stress_suite(
 
     return {
         "ode_solve_count": ode_solve_count,
+        "total_instilled_dose": total_dose_ref,
+        "t_end": t_end_ref,
         "max_relative_mass_residual": max_rel_err_global,
         "min_state_value": min_state_global,
         "max_c0_q_invariance_drift": max_c0_q_drift,
@@ -1000,15 +1111,27 @@ def make_plot(eval_result: dict[str, Any], out_svg: Path) -> None:
     fig, axes = plt.subplots(1, 3, figsize=(15.6, 4.9), dpi=120)
     fig.patch.set_facecolor("#ffffff")
 
-    # Panel A: Pulsed topical eyedrop interval vs Peak ΔE00 (dark_brown)
+    def _pick_baseline(rows: list[dict[str, Any]]) -> str | None:
+        if not rows:
+            return None
+        b_ids = [r["baseline_id"] for r in rows]
+        return "dark_brown" if "dark_brown" in b_ids else b_ids[0]
+
+    fallback_palette = ["#00738c", "#d97706", "#7c3aed", "#b91c1c", "#0f766e", "#4338ca", "#be123c"]
+    fallback_markers = ["o", "s", "^", "D", "v", "P", "X"]
+    total_dose_lbl = f"{eval_result.get('total_instilled_dose', 6000):.0f}"
+    t_end_lbl = f"{eval_result.get('t_end', 460):.0f}"
+
+    # Panel A: Pulsed topical eyedrop interval vs Peak ΔE00
     ax = axes[0]
-    p_rows = [r for r in eval_result["pulsed_dosing_rows"] if r["baseline_id"] == "dark_brown"]
-    reg_styles = [
-        ("diacetate_plus_disposal", "Prodrug diacetate (C=0)", "#00738c", "o"),
-        ("direct_parent_no_depot_plus_disposal", "Direct parent (C=0)", "#d97706", "s"),
-        ("dipivalate_slow_unmask_plus_disposal", "Slow dipivalate (C=0)", "#7c3aed", "^"),
-        ("cationic_depot_C10_plus_disposal", "Moderate depot (C=10)", "#b91c1c", "D"),
-    ]
+    p_base = _pick_baseline(eval_result["pulsed_dosing_rows"])
+    p_rows = [r for r in eval_result["pulsed_dosing_rows"] if r["baseline_id"] == p_base]
+    reg_style_map = {
+        "diacetate_plus_disposal": ("Prodrug diacetate (C=0)", "#00738c", "o"),
+        "direct_parent_no_depot_plus_disposal": ("Direct parent (C=0)", "#d97706", "s"),
+        "dipivalate_slow_unmask_plus_disposal": ("Slow dipivalate (C=0)", "#7c3aed", "^"),
+        "cationic_depot_C10_plus_disposal": ("Moderate depot (C=10)", "#b91c1c", "D"),
+    }
     sched_labels = {
         "continuous": "Cont.",
         "pulsed_dt_1": "dt=1",
@@ -1017,59 +1140,90 @@ def make_plot(eval_result: dict[str, Any], out_svg: Path) -> None:
         "pulsed_dt_6": "dt=6",
     }
     present_scheds: list[str] = []
+    ordered_p_regs: list[str] = []
     for r in p_rows:
         if r["dosing_schedule_id"] not in present_scheds:
             present_scheds.append(r["dosing_schedule_id"])
+        if r["regimen_id"] not in ordered_p_regs:
+            ordered_p_regs.append(r["regimen_id"])
     x_labels = [sched_labels.get(s, s) for s in present_scheds]
     x_pos = list(range(len(present_scheds)))
-    present_p_regs = {r["regimen_id"] for r in p_rows}
-    for rid, lbl, col, mk in reg_styles:
-        if rid not in present_p_regs:
-            continue
+    p_plotted = 0
+    for idx, rid in enumerate(ordered_p_regs):
+        lbl, col, mk = reg_style_map.get(
+            rid,
+            (rid, fallback_palette[idx % len(fallback_palette)], fallback_markers[idx % len(fallback_markers)]),
+        )
         by_s = {r["dosing_schedule_id"]: r["peak_delta_E00"] for r in p_rows if r["regimen_id"] == rid}
         xs = [i for i, s in enumerate(present_scheds) if s in by_s]
         ys = [by_s[present_scheds[i]] for i in xs]
         if xs:
             ax.plot(xs, ys, marker=mk, color=col, linewidth=2.0, markersize=5.5, label=lbl)
+            p_plotted += 1
     ax.axhline(5.0, color="#16a34a", linestyle="--", linewidth=1.1, alpha=0.75)
+    if x_pos:
+        ax.text(
+            x_pos[-1],
+            5.25,
+            "Clear shift (ΔE00 = 5)",
+            fontsize=7.0,
+            color="#15803d",
+            ha="right",
+            va="bottom",
+        )
     ax.set_xticks(x_pos)
     ax.set_xticklabels(x_labels, fontsize=8.5)
-    ax.set_ylabel("Peak ΔE00 (dark brown baseline)", fontsize=9)
-    ax.set_title("A. Pulsed Eyedrops vs Continuous\n(Conserved Total Dose = 6000)", fontsize=9.8, fontweight="bold")
+    base_title = (p_base or "baseline").replace("_", " ")
+    ax.set_ylabel(f"Peak ΔE00 ({base_title} baseline)", fontsize=9)
+    ax.set_title(
+        f"A. Pulsed Eyedrops vs Continuous\n(Conserved Total Dose = {total_dose_lbl})",
+        fontsize=9.8,
+        fontweight="bold",
+    )
     ax.grid(True, linestyle=":", alpha=0.45)
-    ax.legend(fontsize=7.3, loc="lower left", framealpha=0.9)
+    if p_plotted > 0:
+        ax.legend(fontsize=7.3, loc="center left", bbox_to_anchor=(0.01, 0.25), framealpha=0.9)
 
     # Panel B: Carried-drug recycling q vs End ΔE00 (washout retention)
     ax = axes[1]
-    q_rows = [r for r in eval_result["recycling_q_rows"] if r["baseline_id"] == "dark_brown"]
-    q_styles = [
-        ("diacetate_plus_disposal_c0_control", "Diacetate C=0 (invariance ctrl)", "#00738c", "o"),
-        ("cationic_depot_C10_plus_disposal", "Cationic depot C=10", "#d97706", "s"),
-        ("prodrug_moderate_depot_C20_plus_disposal", "Prodrug depot C=20", "#7c3aed", "^"),
-        ("cationic_depot_C100_plus_disposal", "Cationic depot C=100", "#b91c1c", "D"),
-    ]
-    present_q_regs = {r["regimen_id"] for r in q_rows}
-    for rid, lbl, col, mk in q_styles:
-        if rid not in present_q_regs:
-            continue
+    q_base = _pick_baseline(eval_result["recycling_q_rows"])
+    q_rows = [r for r in eval_result["recycling_q_rows"] if r["baseline_id"] == q_base]
+    q_style_map = {
+        "diacetate_plus_disposal_c0_control": ("Diacetate C=0 (invariance ctrl)", "#00738c", "o"),
+        "cationic_depot_C10_plus_disposal": ("Cationic depot C=10", "#d97706", "s"),
+        "prodrug_moderate_depot_C20_plus_disposal": ("Prodrug depot C=20", "#7c3aed", "^"),
+        "cationic_depot_C100_plus_disposal": ("Cationic depot C=100", "#b91c1c", "D"),
+    }
+    ordered_q_regs: list[str] = []
+    for r in q_rows:
+        if r["regimen_id"] not in ordered_q_regs:
+            ordered_q_regs.append(r["regimen_id"])
+    q_plotted = 0
+    for idx, rid in enumerate(ordered_q_regs):
+        lbl, col, mk = q_style_map.get(
+            rid,
+            (rid, fallback_palette[idx % len(fallback_palette)], fallback_markers[idx % len(fallback_markers)]),
+        )
         sub = sorted([r for r in q_rows if r["regimen_id"] == rid], key=lambda r: r["returned_fraction_q"])
         xs = [r["returned_fraction_q"] for r in sub]
         ys = [r["end_delta_E00"] for r in sub]
         if xs:
             ax.plot(xs, ys, marker=mk, color=col, linewidth=2.0, markersize=5.5, label=lbl)
+            q_plotted += 1
     ax.set_xlabel("Carried-drug recycling fraction q (0=co-clear, 1=recycle)", fontsize=8.5)
-    ax.set_ylabel("End-of-Window Residual ΔE00 (t=460)", fontsize=9)
+    ax.set_ylabel(f"End-of-Window Residual ΔE00 (t={t_end_lbl})", fontsize=9)
     ax.set_title("B. Melanin-Bound Drug Co-Clearance\nEffect on Post-Withdrawal Retention", fontsize=9.8, fontweight="bold")
     ax.grid(True, linestyle=":", alpha=0.45)
-    ax.legend(fontsize=7.3, loc="upper left", framealpha=0.9)
+    if q_plotted > 0:
+        ax.legend(fontsize=7.3, loc="upper left", framealpha=0.9)
 
-    # Panel C: Optical pathway stress (peak L* vs peak b* for diacetate_plus_disposal on dark_brown)
+    # Panel C: Optical pathway stress (peak L* vs peak b*)
     ax = axes[2]
-    o_rows = [
-        r
-        for r in eval_result["optical_pathway_rows"]
-        if r["baseline_id"] == "dark_brown" and r["scenario_id"] == "diacetate_plus_disposal"
-    ]
+    o_base = _pick_baseline(eval_result["optical_pathway_rows"])
+    o_base_rows = [r for r in eval_result["optical_pathway_rows"] if r["baseline_id"] == o_base]
+    scen_ids = [r["scenario_id"] for r in o_base_rows]
+    o_scen = "diacetate_plus_disposal" if "diacetate_plus_disposal" in scen_ids else (scen_ids[0] if scen_ids else None)
+    o_rows = [r for r in o_base_rows if r["scenario_id"] == o_scen]
     label_offsets = {
         "proportional_fixed_ipe": ("Proportional\n(fixed IPE)", (0.35, 1.35), "left"),
         "eumelanin_selective_pheo_spared": ("Pheo spared", (0.35, -1.75), "left"),
@@ -1104,11 +1258,18 @@ def make_plot(eval_result: dict[str, Any], out_svg: Path) -> None:
             va="center",
             arrowprops={"arrowstyle": "-", "color": "#94a3b8", "lw": 0.8},
         )
-    ax.set_xlim(min(b_vals) - 1.5, max(b_vals) + 2.5)
-    ax.set_ylim(min(l_vals) - 3.0, max(l_vals) + 3.0)
+    if b_vals and l_vals:
+        ax.set_xlim(min(b_vals) - 1.5, max(b_vals) + 2.5)
+        ax.set_ylim(min(l_vals) - 3.0, max(l_vals) + 3.0)
     ax.set_xlabel("Peak CIELAB b* (higher = warmer/amber)", fontsize=8.5)
     ax.set_ylabel("Peak CIELAB L* (Lightness)", fontsize=9)
-    ax.set_title("C. Optical Pathway & IPE Leakage Stress\n(Dark Brown, Diacetate + Disposal)", fontsize=9.8, fontweight="bold")
+    o_base_title = (o_base or "baseline").replace("_", " ").title()
+    o_scen_title = "Diacetate + Disposal" if o_scen == "diacetate_plus_disposal" else (o_scen or "scenario")
+    ax.set_title(
+        f"C. Optical Pathway & IPE Leakage Stress\n({o_base_title}, {o_scen_title})",
+        fontsize=9.8,
+        fontweight="bold",
+    )
     ax.grid(True, linestyle=":", alpha=0.45)
 
     fig.suptitle(
@@ -1127,6 +1288,25 @@ def render_report(
     eval_result: dict[str, Any],
 ) -> str:
     """Render concise, auditable Markdown summary report."""
+    total_dose_lbl = f"{eval_result.get('total_instilled_dose', 6000):.0f}"
+    p_base = (
+        "dark_brown"
+        if any(r["baseline_id"] == "dark_brown" for r in eval_result["pulsed_dosing_rows"])
+        else (eval_result["pulsed_dosing_rows"][0]["baseline_id"] if eval_result["pulsed_dosing_rows"] else "dark_brown")
+    )
+    q_base = (
+        "dark_brown"
+        if any(r["baseline_id"] == "dark_brown" for r in eval_result["recycling_q_rows"])
+        else (eval_result["recycling_q_rows"][0]["baseline_id"] if eval_result["recycling_q_rows"] else "dark_brown")
+    )
+    o_base = (
+        "dark_brown"
+        if any(r["baseline_id"] == "dark_brown" for r in eval_result["optical_pathway_rows"])
+        else (eval_result["optical_pathway_rows"][0]["baseline_id"] if eval_result["optical_pathway_rows"] else "dark_brown")
+    )
+    o_scens = [r["scenario_id"] for r in eval_result["optical_pathway_rows"] if r["baseline_id"] == o_base]
+    o_scen = "diacetate_plus_disposal" if "diacetate_plus_disposal" in o_scens else (o_scens[0] if o_scens else "diacetate_plus_disposal")
+
     lines = [
         "# Wave 6 Structural-Model, Pulsed Topical Dosing, Recycling (`q`) & Optical Pathway Stress Report (2026-12-07)",
         "",
@@ -1139,14 +1319,14 @@ def render_report(
         f"- **Exact `C = 0` recycling invariance:** Maximum `|ΔE00|` drift across `q in [0.0, 1.0]` when `melanin_capacity = 0` = `{eval_result['max_c0_q_invariance_drift']:.2e}` (`< 1e-10` physics sanity guard).",
         "- **Continuous vs. `dt = 5.0` recovery quantization:** All 50% optical recovery times are solved continuously via `scipy.optimize.brentq` on the dense `Radau` interpolant (`sol.sol(t)`) alongside the Wave 3 `dt = 5.0` discrete withdrawal grid so quantization error (`discrete - continuous`) is reported explicitly without coercing censored windows.",
         "",
-        "## 1. Pulsed Topical Eyedrop Dosing vs. Continuous Infusion (`dark_brown`, Conserved Total Dose = 6000)",
+        f"## 1. Pulsed Topical Eyedrop Dosing vs. Continuous Infusion (`{p_base}`, Conserved Total Dose = {total_dose_lbl})",
         "",
         "| Regimen | Schedule | Drops | Peak ΔE00 | vs Continuous | Ratio | End ΔE00 | Mean Effect | Last-Cycle Trough | Continuous 50% Rec | `dt=5` Quant Δ |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
 
     for r in eval_result["pulsed_dosing_rows"]:
-        if r["baseline_id"] != "dark_brown":
+        if r["baseline_id"] != p_base:
             continue
         rec_s = "censored" if r["recovery_50pct_time_continuous"] is None else f"{r['recovery_50pct_time_continuous']:.2f}"
         q_s = "n/a" if r["grid_quantization_delta"] is None else f"{r['grid_quantization_delta']:+.2f}"
@@ -1160,7 +1340,7 @@ def render_report(
     lines.extend(
         [
             "",
-            "## 2. Carried-Drug Recycling Fraction `q` Sweep (`dark_brown`)",
+            f"## 2. Carried-Drug Recycling Fraction `q` Sweep (`{q_base}`)",
             "",
             "| Regimen | Capacity `C` | `q` | Peak ΔE00 | End ΔE00 | `ΔEnd` vs `q=1` | Time of Peak | Continuous 50% Rec | `dt=5` Quant Δ | Co-Cleared Dose Frac |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -1168,7 +1348,7 @@ def render_report(
     )
 
     for r in eval_result["recycling_q_rows"]:
-        if r["baseline_id"] != "dark_brown":
+        if r["baseline_id"] != q_base:
             continue
         rec_s = "censored" if r["recovery_50pct_time_continuous"] is None else f"{r['recovery_50pct_time_continuous']:.2f}"
         q_s = "n/a" if r["grid_quantization_delta"] is None else f"{r['grid_quantization_delta']:+.2f}"
@@ -1181,7 +1361,7 @@ def render_report(
     lines.extend(
         [
             "",
-            "## 3. Decoupled Eumelanin/Pheomelanin & Posterior IPE Co-Depletion Stress (`dark_brown`, `diacetate_plus_disposal`)",
+            f"## 3. Decoupled Eumelanin/Pheomelanin & Posterior IPE Co-Depletion Stress (`{o_base}`, `{o_scen}`)",
             "",
             "| Optical Pathway | Peak ΔE00 | vs Proportional | Peak `L*` | Peak `a*` | Peak `b*` | `Δb*` vs Prop | Peak sRGB | Min `M_ipe` (μg/cm²) | 550 nm IPE Transm. Proxy |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |",
@@ -1189,7 +1369,7 @@ def render_report(
     )
 
     for r in eval_result["optical_pathway_rows"]:
-        if r["baseline_id"] != "dark_brown" or r["scenario_id"] != "diacetate_plus_disposal":
+        if r["baseline_id"] != o_base or r["scenario_id"] != o_scen:
             continue
         lines.append(
             f"| `{r['optical_pathway_id']}` | **{r['peak_delta_E00']:.2f}** | {r['delta_peak_E00_vs_proportional']:+.2f} | "
@@ -1223,10 +1403,10 @@ def run_structural_stress_pipeline(
             f"Output directory already exists: {out_dir} (pass --overwrite to replace)"
         )
 
-    stress_config = json.loads(assumptions_path.read_text(encoding="utf-8"))
+    stress_config = _load_strict_json(assumptions_path)
     coupled_script_path = (ANALYSIS_DIR / stress_config["coupled_pk_optics_script_relpath"]).resolve()
     coupled_assump_path = (ANALYSIS_DIR / stress_config["coupled_pk_optics_assumptions_relpath"]).resolve()
-    coupled_config = json.loads(coupled_assump_path.read_text(encoding="utf-8"))
+    coupled_config = _load_strict_json(coupled_assump_path)
     optics_model, _, optics_script_path, optics_assump_path = coupled.load_optics_model(coupled_config)
 
     eval_result = run_structural_stress_suite(stress_config, coupled_config, optics_model)
