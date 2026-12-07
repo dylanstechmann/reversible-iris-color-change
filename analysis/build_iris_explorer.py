@@ -1,12 +1,14 @@
-"""Build self-contained offline HTML Iris Research Explorer from receipted Wave 1-5 data.
+"""Build self-contained offline HTML Iris Research Explorer from receipted Wave 1-6 data.
 
 Reads pinned Sarna & Swartz (1988) measured melanin spectra, CIE 1931 2-deg / D65
-tables, and all receipted Wave 1-5 JSON/CSV outputs (including Wave 5 LHS/PRCC
-parameter uncertainty and sensitivity) to emit a single zero-dependency interactive
+tables, and all receipted Wave 1-6 JSON/CSV outputs (including Wave 5 LHS/PRCC
+parameter uncertainty and Wave 6 pulsed-dosing, carried-drug recycling q, and
+decoupled optical-pathway stress tests) to emit a single zero-dependency interactive
 HTML explorer at `docs/iris-research-explorer.html`.
 
 Follows the playground data-explorer pattern and Modern Web Guidance standards
-(dark/light color-scheme support with user toggle, accessible role=tablist/tabpanel
+(inline SVG data-URI favicon with zero external network requests, dark/light
+color-scheme support with user toggle, accessible role=tablist/tabpanel
 roving-tabindex keyboard navigation, aria-live status announcements, non-color-only
 aria-selected indicators, responsive container-query sticky tables, native
 accent-color form controls with fallbacks, URL-hash state sharing, zero-backend
@@ -303,12 +305,32 @@ def collect_explorer_payload() -> dict[str, Any]:
         "sensitivity_prcc": uncertainty_prcc,
     }
 
+    # 8. Wave 6 structural-assumption & regimen stress tests (pulsed dosing, q-recycling, optical pathways)
+    stress_dir = ANALYSIS_DIR / "structural-regimen-stress-run-2026-12-07"
+    stress_summary = _read_json(stress_dir / "summary.json")
+    structural_stress_bundle = {
+        "schema": stress_summary["schema"],
+        "generated_date": stress_summary["generated_date"],
+        "status": stress_summary["status"],
+        "caveat": stress_summary["caveat"],
+        "ode_solve_count": int(stress_summary["ode_solve_count"]),
+        "pulsed_dosing_row_count": int(stress_summary["pulsed_dosing_row_count"]),
+        "recycling_q_row_count": int(stress_summary["recycling_q_row_count"]),
+        "optical_pathway_row_count": int(stress_summary["optical_pathway_row_count"]),
+        "max_relative_mass_residual": float(stress_summary["max_relative_mass_residual"]),
+        "max_c0_q_invariance_drift": float(stress_summary["max_c0_q_invariance_drift"]),
+        "pulsed_dosing_sweep": stress_summary["pulsed_dosing_sweep"],
+        "recycling_q_sweep": stress_summary["recycling_q_sweep"],
+        "optical_pathway_stress": stress_summary["optical_pathway_stress"],
+    }
+
     return {
-        "generated_date": "2026-12-06",
+        "generated_date": "2026-12-07",
         "optics": optics_bundle,
         "coupled_summary": coupled,
         "coupled_trajectories": traj_by_key,
         "uncertainty": uncertainty_bundle,
+        "structural_stress": structural_stress_bundle,
         "gse_genes": gse_genes,
         "compounds": prodrugs + modulators,
         "herc2": herc2_bundle,
@@ -320,9 +342,10 @@ HTML_TEMPLATE = """<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark light">
-<title>Reversible Iris Color Change — Interactive Research Explorer (Waves 1–5)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230c1017' stroke='%234dd0e1' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%232e5968' stroke='%23ffb74d' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%2305070a'/%3E%3Ccircle cx='27' cy='27' r='2.5' fill='%23ffffff' opacity='0.85'/%3E%3C/svg%3E">
+<title>Reversible Iris Color Change — Interactive Research Explorer (Waves 1–6)</title>
 <style>
   :root {
     color-scheme: dark;
@@ -557,7 +580,7 @@ HTML_TEMPLATE = """<!doctype html>
 <header>
   <h1>Reversible Iris Color Change — Interactive Research Explorer</h1>
   <div class="header-right">
-    <span class="badge ok">Waves 1–5 Receipted Data</span>
+    <span class="badge ok">Waves 1–6 Receipted Data</span>
     <span class="badge">Offline Single-File</span>
     <span class="badge warn">Theoretical / AI-Run Only</span>
     <button type="button" class="action-btn" id="theme-toggle" aria-pressed="false" title="Toggle light/dark color theme">Theme: Dark</button>
@@ -716,6 +739,58 @@ HTML_TEMPLATE = """<!doctype html>
                 </tr>
               </thead>
               <tbody id="unc-prcc-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="structural-stress-section" style="margin-top:1.15rem;" aria-label="Wave 6 structural-model and regimen stress tests">
+        <div class="card-head">
+          <h2>Wave 6: Structural-Model &amp; Regimen Stress Tests (Pulsed Dosing &middot; Recycling q &middot; Optical Pathways)</h2>
+          <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+            <span class="status-pill" id="stress-meta" aria-live="polite"></span>
+            <button type="button" class="action-btn" id="export-stress-csv">Export Stress CSV</button>
+          </div>
+        </div>
+        <p class="caveat-banner" role="note">
+          <strong>Hypothetical structural stress test only — not clinical dosing schedules or safety thresholds.</strong>
+          Tests pulsed topical eyedrops at equal total dose, carried-drug recycling <code>q &isin; [0, 1]</code>, continuous <code>brentq</code> vs <code>dt=5</code> recovery quantization, and decoupled eumelanin/pheomelanin + posterior IPE co-depletion on pinned Sarna &amp; Swartz (1988) optics.
+        </p>
+        <div class="ctrl-row">
+          <div class="ctrl" style="min-width:250px;margin:0;">
+            <label for="stress-view">Stress test module</label>
+            <select id="stress-view">
+              <option value="pulsed">1. Pulsed Topical Eyedrops vs Continuous Infusion</option>
+              <option value="recycling">2. Carried-Drug Recycling q Sweep (0.0 &rarr; 1.0)</option>
+              <option value="optical">3. Decoupled Eumelanin/Pheomelanin &amp; IPE Leakage</option>
+            </select>
+          </div>
+          <div class="ctrl" style="min-width:210px;margin:0;">
+            <label for="stress-baseline">Optical baseline</label>
+            <select id="stress-baseline">
+              <option value="dark_brown">Dark brown (M_eu=4.0, M_ph=0.20)</option>
+              <option value="hazel_light_brown">Light brown / hazel (M_eu=1.8, M_ph=0.35)</option>
+            </select>
+          </div>
+          <div class="ctrl" id="stress-scen-wrap" style="min-width:240px;margin:0;" hidden>
+            <label for="stress-scenario">PK archetype (optical stress)</label>
+            <select id="stress-scenario">
+              <option value="diacetate_plus_disposal">Track A1 diacetate + disposal</option>
+              <option value="diacetate_plus_disposal_persistent25">Diacetate + disposal (25% persistent)</option>
+              <option value="cationic_depot_C100_plus_disposal">Cationic depot C=100 + disposal</option>
+            </select>
+          </div>
+        </div>
+        <div class="kpi-row" id="stress-kpis"></div>
+        <div class="unc-grid">
+          <div>
+            <svg class="chart" id="stress-svg" viewBox="0 0 640 310" role="img" aria-label="Wave 6 structural model and regimen stress comparison chart"></svg>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="stress-cap">
+            <table>
+              <caption id="stress-cap">Wave 6 receipted structural stress results (continuous brentq recovery times; censored windows never coerced to 0 or 400).</caption>
+              <thead id="stress-thead"></thead>
+              <tbody id="stress-tbody"></tbody>
             </table>
           </div>
         </div>
@@ -932,6 +1007,9 @@ const DEFAULTS = {
   uncBaseline: "dark_brown",
   uncRegimen: "diacetate_plus_disposal",
   uncSort: "peak_delta_E00",
+  stressView: "recycling",
+  stressBaseline: "dark_brown",
+  stressScenario: "diacetate_plus_disposal",
   gseGroup: "all",
   gseSearch: "",
   gseLowVasc: false,
@@ -945,6 +1023,12 @@ const VALID_TABS = new Set(["panel-pk", "panel-gse", "panel-chem", "panel-herc2"
 const VALID_BASELINES = new Set(["dark_brown", "hazel_light_brown"]);
 const VALID_UNC_REGIMENS = new Set(["diacetate_plus_disposal", "cationic_depot_plus_disposal"]);
 const VALID_UNC_SORTS = new Set(["peak_delta_E00", "end_delta_E00"]);
+const VALID_STRESS_VIEWS = new Set(["pulsed", "recycling", "optical"]);
+const VALID_STRESS_SCENARIOS = new Set([
+  "diacetate_plus_disposal",
+  "diacetate_plus_disposal_persistent25",
+  "cationic_depot_C100_plus_disposal",
+]);
 const VALID_COMPARES = new Set([
   "none",
   "diacetate_plus_disposal",
@@ -1025,6 +1109,9 @@ function loadStateFromHash() {
   if (VALID_BASELINES.has(p.get("uncBaseline"))) state.uncBaseline = p.get("uncBaseline");
   if (VALID_UNC_REGIMENS.has(p.get("uncRegimen"))) state.uncRegimen = p.get("uncRegimen");
   if (VALID_UNC_SORTS.has(p.get("uncSort"))) state.uncSort = p.get("uncSort");
+  if (VALID_STRESS_VIEWS.has(p.get("stressView"))) state.stressView = p.get("stressView");
+  if (VALID_BASELINES.has(p.get("stressBaseline"))) state.stressBaseline = p.get("stressBaseline");
+  if (VALID_STRESS_SCENARIOS.has(p.get("stressScenario"))) state.stressScenario = p.get("stressScenario");
   if (VALID_GSE_GROUPS.has(p.get("gseGroup"))) state.gseGroup = p.get("gseGroup");
   if (p.has("gseSearch")) state.gseSearch = p.get("gseSearch").slice(0, 64);
   if (p.has("gseLowVasc")) state.gseLowVasc = p.get("gseLowVasc") === "1";
@@ -1050,6 +1137,9 @@ function writeHashFromState() {
   if (state.uncBaseline !== DEFAULTS.uncBaseline) p.set("uncBaseline", state.uncBaseline);
   if (state.uncRegimen !== DEFAULTS.uncRegimen) p.set("uncRegimen", state.uncRegimen);
   if (state.uncSort !== DEFAULTS.uncSort) p.set("uncSort", state.uncSort);
+  if (state.stressView !== DEFAULTS.stressView) p.set("stressView", state.stressView);
+  if (state.stressBaseline !== DEFAULTS.stressBaseline) p.set("stressBaseline", state.stressBaseline);
+  if (state.stressScenario !== DEFAULTS.stressScenario) p.set("stressScenario", state.stressScenario);
   if (state.gseGroup !== DEFAULTS.gseGroup) p.set("gseGroup", state.gseGroup);
   if (state.gseSearch) p.set("gseSearch", state.gseSearch);
   if (state.gseLowVasc) p.set("gseLowVasc", "1");
@@ -1460,6 +1550,216 @@ function renderUncertainty() {
   `;
 }
 
+function renderStructuralStress() {
+  const S = DATA.structural_stress;
+  if (!S) return;
+  const view = state.stressView;
+  const base = state.stressBaseline;
+  const scen = state.stressScenario;
+
+  document.getElementById("stress-scen-wrap").hidden = view !== "optical";
+  document.getElementById("stress-meta").textContent =
+    `${S.ode_solve_count} Radau solves · max residual ${S.max_relative_mass_residual.toExponential(2)} · C=0 drift ${S.max_c0_q_invariance_drift.toExponential(2)}`;
+
+  const kpisEl = document.getElementById("stress-kpis");
+  const svgEl = document.getElementById("stress-svg");
+  const theadEl = document.getElementById("stress-thead");
+  const tbodyEl = document.getElementById("stress-tbody");
+  const capEl = document.getElementById("stress-cap");
+
+  const W = 640, H = 310, padL = 56, padR = 24, padT = 30, padB = 42;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+
+  if (view === "pulsed") {
+    const rows = S.pulsed_dosing_sweep.filter((r) => r.baseline_id === base);
+    const diacCont = rows.find((r) => r.regimen_id === "diacetate_plus_disposal" && r.dosing_schedule_id === "continuous");
+    const diacDt6 = rows.find((r) => r.regimen_id === "diacetate_plus_disposal" && r.dosing_schedule_id === "pulsed_dt_6");
+    const depDt6 = rows.find((r) => r.regimen_id === "cationic_depot_C10_plus_disposal" && r.dosing_schedule_id === "pulsed_dt_6");
+    kpisEl.innerHTML = `
+      <div class="kpi"><div class="k-lbl">Diacetate Cont. &rarr; dt=6 Peak &Delta;E00</div><div class="k-val" style="color:var(--accent)">${diacCont.peak_delta_E00.toFixed(2)} &rarr; ${diacDt6.peak_delta_E00.toFixed(2)}</div><div class="k-lbl">Ratio ${diacDt6.pulsed_vs_continuous_peak_ratio.toFixed(3)} (${diacDt6.pulsed_vs_continuous_peak_delta_E00.toFixed(2)})</div></div>
+      <div class="kpi"><div class="k-lbl">Diacetate dt=6 Last-Cycle Trough</div><div class="k-val" style="color:var(--warn)">${diacDt6.trough_loading_effect_last_cycle.toFixed(3)}</div><div class="k-lbl">vs ${diacCont.trough_loading_effect_last_cycle.toFixed(3)} continuous</div></div>
+      <div class="kpi"><div class="k-lbl">C=10 Depot dt=6 Peak Retention</div><div class="k-val" style="color:var(--accent-2)">${(depDt6.pulsed_vs_continuous_peak_ratio * 100).toFixed(1)}%</div><div class="k-lbl">Trough ${depDt6.trough_loading_effect_last_cycle.toFixed(3)} (buffered)</div></div>
+      <div class="kpi"><div class="k-lbl">Total Instilled Dose</div><div class="k-val">6000 u</div><div class="k-lbl">Conserved across all 5 schedules</div></div>
+    `;
+
+    capEl.textContent = "Pulsed topical eyedrop schedules (0.05-unit drop width, exact total dose = 6000) vs continuous infusion; continuous brentq 50% recovery and dt=5.0 grid quantization delta.";
+    theadEl.innerHTML = `<tr><th>Regimen</th><th>Schedule</th><th>Peak &Delta;E00</th><th>vs Cont.</th><th>Trough E</th><th>Cont. Rec50</th><th>dt=5 Quant &Delta;</th></tr>`;
+    const shortReg = {
+      diacetate_plus_disposal: "Diacetate (C=0)",
+      direct_parent_no_depot_plus_disposal: "Direct parent (C=0)",
+      dipivalate_slow_unmask_plus_disposal: "Slow dipivalate",
+      cationic_depot_C10_plus_disposal: "Depot (C=10)",
+    };
+    tbodyEl.innerHTML = rows.map((r) => `<tr>
+      <th>${shortReg[r.regimen_id] || r.regimen_id}</th>
+      <td class="mono">${r.dosing_schedule_id}</td>
+      <td class="mono">${r.peak_delta_E00.toFixed(2)}</td>
+      <td class="mono">${r.pulsed_vs_continuous_peak_delta_E00 >= 0 ? "+" : ""}${r.pulsed_vs_continuous_peak_delta_E00.toFixed(2)}</td>
+      <td class="mono">${r.trough_loading_effect_last_cycle.toFixed(3)}</td>
+      <td class="mono">${r.recovery_50pct_time_continuous === null ? "censored" : r.recovery_50pct_time_continuous.toFixed(2)}</td>
+      <td class="mono">${r.grid_quantization_delta === null ? "n/a" : (r.grid_quantization_delta >= 0 ? "+" : "") + r.grid_quantization_delta.toFixed(2)}</td>
+    </tr>`).join("");
+
+    const scheds = ["continuous", "pulsed_dt_1", "pulsed_dt_2", "pulsed_dt_4", "pulsed_dt_6"];
+    const xLbls = ["Cont.", "dt=1", "dt=2", "dt=4", "dt=6"];
+    const seriesSpec = [
+      ["diacetate_plus_disposal", "Diacetate (C=0)", "var(--accent)"],
+      ["direct_parent_no_depot_plus_disposal", "Direct (C=0)", "var(--warn)"],
+      ["dipivalate_slow_unmask_plus_disposal", "Dipivalate", "var(--compare)"],
+      ["cationic_depot_C10_plus_disposal", "Depot (C=10)", "var(--danger)"],
+    ];
+    const maxY = Math.max(20, ...rows.map((r) => r.peak_delta_E00)) * 1.08;
+    const xOf = (idx) => padL + (idx / (scheds.length - 1)) * plotW;
+    const yOf = (v) => H - padB - (v / maxY) * plotH;
+    const paths = seriesSpec.map(([rid, _lbl, col]) => {
+      const pts = scheds.map((sid, i) => {
+        const match = rows.find((r) => r.regimen_id === rid && r.dosing_schedule_id === sid);
+        return [xOf(i), yOf(match ? match.peak_delta_E00 : 0)];
+      });
+      const d = pts.map((pt, i) => `${i === 0 ? "M" : "L"}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
+      const dots = pts.map((pt) => `<circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="3.6" fill="${col}" stroke="var(--bg)" stroke-width="1"/>`).join("");
+      return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.2"/>${dots}`;
+    }).join("");
+    const legend = seriesSpec.map(([_rid, lbl, col], idx) => `<text x="${padL + idx * 140}" y="16" fill="${col}" font-size="10.2" font-weight="600">&#9632; ${lbl}</text>`).join("");
+    const xTicks = xLbls.map((t, i) => `<text x="${xOf(i).toFixed(1)}" y="${H - 18}" fill="var(--muted)" font-size="10.5" text-anchor="middle">${t}</text>`).join("");
+    svgEl.innerHTML = `
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--chart-axis)"/>
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--chart-axis)"/>
+      <line x1="${padL}" y1="${yOf(5).toFixed(1)}" x2="${W - padR}" y2="${yOf(5).toFixed(1)}" stroke="var(--accent-2)" stroke-dasharray="3 3" opacity="0.6"/>
+      ${paths}
+      ${legend}
+      ${xTicks}
+      <text x="${padL - 8}" y="${padT + 6}" fill="var(--muted)" font-size="10" text-anchor="end">${maxY.toFixed(0)}</text>
+      <text x="${padL - 8}" y="${H - padB}" fill="var(--muted)" font-size="10" text-anchor="end">0</text>
+      <text x="${W / 2}" y="${H - 4}" fill="var(--muted)" font-size="10" text-anchor="middle">Dosing schedule (equal total dose = 6000) &mdash; Y-axis: Peak &Delta;E00</text>
+    `;
+  } else if (view === "recycling") {
+    const rows = S.recycling_q_sweep.filter((r) => r.baseline_id === base);
+    const c100q0 = rows.find((r) => r.regimen_id === "cationic_depot_C100_plus_disposal" && r.returned_fraction_q === 0);
+    const c100q1 = rows.find((r) => r.regimen_id === "cationic_depot_C100_plus_disposal" && r.returned_fraction_q === 1);
+    const c20q0 = rows.find((r) => r.regimen_id === "prodrug_moderate_depot_C20_plus_disposal" && r.returned_fraction_q === 0);
+    const c20q1 = rows.find((r) => r.regimen_id === "prodrug_moderate_depot_C20_plus_disposal" && r.returned_fraction_q === 1);
+    kpisEl.innerHTML = `
+      <div class="kpi"><div class="k-lbl">C=100 Peak &Delta;E00 (q=0 vs q=1)</div><div class="k-val" style="color:var(--danger)">${c100q0.peak_delta_E00.toFixed(2)} vs ${c100q1.peak_delta_E00.toFixed(2)}</div><div class="k-lbl">Self-unloading feedback collapses at q=0</div></div>
+      <div class="kpi"><div class="k-lbl">C=100 End &Delta;E00 (q=0 vs q=1)</div><div class="k-val" style="color:var(--warn)">${c100q0.end_delta_E00.toFixed(2)} vs ${c100q1.end_delta_E00.toFixed(2)}</div><div class="k-lbl">&Delta;End = ${c100q0.delta_end_vs_q1.toFixed(2)} (recovery ${c100q0.recovery_50pct_time_continuous.toFixed(0)} u vs censored)</div></div>
+      <div class="kpi"><div class="k-lbl">Prodrug C=20 End &Delta;E00 (q=0 vs q=1)</div><div class="k-val" style="color:var(--accent)">${c20q0.end_delta_E00.toFixed(2)} vs ${c20q1.end_delta_E00.toFixed(2)}</div><div class="k-lbl">Continuous Rec50: ${c20q0.recovery_50pct_time_continuous.toFixed(1)} vs ${c20q1.recovery_50pct_time_continuous.toFixed(1)} u</div></div>
+      <div class="kpi"><div class="k-lbl">C=0 Invariance Control Drift</div><div class="k-val" style="color:var(--accent-2)">${S.max_c0_q_invariance_drift.toExponential(2)}</div><div class="k-lbl">Exact zero q-sensitivity when BM=0</div></div>
+    `;
+
+    capEl.textContent = "Carried-drug recycling fraction q (0 = co-cleared with degraded melanin, 1 = 100% returned to free melanosomal pool).";
+    theadEl.innerHTML = `<tr><th>Regimen</th><th>C</th><th>q</th><th>Peak &Delta;E00</th><th>End &Delta;E00</th><th>&Delta;End vs q=1</th><th>Cont. Rec50</th><th>Co-Cleared Frac</th></tr>`;
+    const shortQ = {
+      diacetate_plus_disposal_c0_control: "Diacetate ctrl",
+      cationic_depot_C10_plus_disposal: "Cationic C=10",
+      prodrug_moderate_depot_C20_plus_disposal: "Prodrug C=20",
+      cationic_depot_C100_plus_disposal: "Cationic C=100",
+    };
+    tbodyEl.innerHTML = rows.map((r) => `<tr>
+      <th>${shortQ[r.regimen_id] || r.regimen_id}</th>
+      <td class="mono">${r.melanin_capacity.toFixed(0)}</td>
+      <td class="mono">${r.returned_fraction_q.toFixed(2)}</td>
+      <td class="mono">${r.peak_delta_E00.toFixed(2)}</td>
+      <td class="mono">${r.end_delta_E00.toFixed(2)}</td>
+      <td class="mono" style="color:${r.delta_end_vs_q1 < -1 ? "var(--accent-2)" : "var(--muted)"}">${r.delta_end_vs_q1 >= 0 ? "+" : ""}${r.delta_end_vs_q1.toFixed(2)}</td>
+      <td class="mono">${r.recovery_50pct_time_continuous === null ? "censored" : r.recovery_50pct_time_continuous.toFixed(1)}</td>
+      <td class="mono">${r.fraction_dose_cocleared_with_pigment.toFixed(4)}</td>
+    </tr>`).join("");
+
+    const qs = [0, 0.25, 0.5, 0.75, 1.0];
+    const qSpec = [
+      ["diacetate_plus_disposal_c0_control", "Diacetate C=0", "var(--accent)"],
+      ["cationic_depot_C10_plus_disposal", "Cationic C=10", "var(--warn)"],
+      ["prodrug_moderate_depot_C20_plus_disposal", "Prodrug C=20", "var(--compare)"],
+      ["cationic_depot_C100_plus_disposal", "Cationic C=100", "var(--danger)"],
+    ];
+    const maxY = Math.max(10.5, ...rows.map((r) => r.end_delta_E00)) * 1.1;
+    const xOf = (qv) => padL + qv * plotW;
+    const yOf = (v) => H - padB - (v / maxY) * plotH;
+    const paths = qSpec.map(([rid, _lbl, col]) => {
+      const pts = qs.map((qv) => {
+        const match = rows.find((r) => r.regimen_id === rid && Math.abs(r.returned_fraction_q - qv) < 1e-6);
+        return [xOf(qv), yOf(match ? match.end_delta_E00 : 0)];
+      });
+      const d = pts.map((pt, i) => `${i === 0 ? "M" : "L"}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
+      const dots = pts.map((pt) => `<circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="3.8" fill="${col}" stroke="var(--bg)" stroke-width="1"/>`).join("");
+      return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.3"/>${dots}`;
+    }).join("");
+    const legend = qSpec.map(([_rid, lbl, col], idx) => `<text x="${padL + idx * 140}" y="16" fill="${col}" font-size="10.2" font-weight="600">&#9632; ${lbl}</text>`).join("");
+    const xTicks = qs.map((qv) => `<text x="${xOf(qv).toFixed(1)}" y="${H - 18}" fill="var(--muted)" font-size="10.5" text-anchor="middle">${qv.toFixed(2)}</text>`).join("");
+    svgEl.innerHTML = `
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--chart-axis)"/>
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--chart-axis)"/>
+      ${paths}
+      ${legend}
+      ${xTicks}
+      <text x="${padL - 8}" y="${padT + 6}" fill="var(--muted)" font-size="10" text-anchor="end">${maxY.toFixed(1)}</text>
+      <text x="${padL - 8}" y="${H - padB}" fill="var(--muted)" font-size="10" text-anchor="end">0</text>
+      <text x="${W / 2}" y="${H - 4}" fill="var(--muted)" font-size="10" text-anchor="middle">Carried-drug recycling fraction q (0=co-cleared, 1=recycled) &mdash; Y-axis: End &Delta;E00</text>
+    `;
+  } else {
+    const rows = S.optical_pathway_stress.filter((r) => r.baseline_id === base && r.scenario_id === scen);
+    const prop = rows.find((r) => r.optical_pathway_id === "proportional_fixed_ipe");
+    const mc1r = rows.find((r) => r.optical_pathway_id === "mc1r_switch_pheo_enriched_15pct");
+    const ipe75 = rows.find((r) => r.optical_pathway_id === "ipe_leakage_75pct");
+    const ipeRatio = ipe75.peak_ipe_550nm_transmittance_proxy / prop.peak_ipe_550nm_transmittance_proxy;
+    kpisEl.innerHTML = `
+      <div class="kpi"><div class="k-lbl">Proportional Peak &Delta;E00</div><div class="k-val" style="color:var(--accent)">${prop.peak_delta_E00.toFixed(2)}</div><div class="k-lbl">L*=${prop.peak_L_star.toFixed(1)}, b*=${prop.peak_b_star >= 0 ? "+" : ""}${prop.peak_b_star.toFixed(1)} (${prop.peak_srgb_hex})</div></div>
+      <div class="kpi"><div class="k-lbl">MC1R +15% Pheo Switch</div><div class="k-val" style="color:var(--warn)">${mc1r.peak_delta_E00.toFixed(2)} (${mc1r.delta_peak_E00_vs_proportional.toFixed(2)})</div><div class="k-lbl">&Delta;b* = +${mc1r.delta_b_star_vs_proportional.toFixed(2)} warmer amber (${mc1r.peak_srgb_hex})</div></div>
+      <div class="kpi"><div class="k-lbl">75% Posterior IPE Leakage</div><div class="k-val" style="color:var(--danger)">${ipe75.peak_delta_E00.toFixed(2)} (+${ipe75.delta_peak_E00_vs_proportional.toFixed(2)})</div><div class="k-lbl">Min M_ipe = ${ipe75.min_M_ipe_ug_per_cm2.toFixed(2)} &mu;g/cm&sup2;</div></div>
+      <div class="kpi"><div class="k-lbl">550 nm IPE Transm. Proxy</div><div class="k-val" style="color:var(--danger)">${ipeRatio.toFixed(2)}x</div><div class="k-lbl">${prop.peak_ipe_550nm_transmittance_proxy.toFixed(3)} &rarr; ${ipe75.peak_ipe_550nm_transmittance_proxy.toFixed(3)} (why anterior selectivity matters)</div></div>
+    `;
+
+    capEl.textContent = "Decoupled stromal eumelanin/pheomelanin pathways and posterior IPE co-depletion evaluated through untouched pinned OpticsV1Model (Sarna & Swartz 1988).";
+    theadEl.innerHTML = `<tr><th>Pathway</th><th>Swatch</th><th>Peak &Delta;E00</th><th>vs Prop.</th><th>Peak L*</th><th>Peak b*</th><th>&Delta;b*</th><th>550nm IPE Proxy</th></tr>`;
+    const shortOpt = {
+      proportional_fixed_ipe: "Proportional (fixed IPE)",
+      eumelanin_selective_pheo_spared: "Pheo spared",
+      mc1r_switch_pheo_enriched_15pct: "MC1R switch (+15% pheo)",
+      ipe_leakage_25pct: "IPE leakage 25%",
+      ipe_leakage_50pct: "IPE leakage 50%",
+      ipe_leakage_75pct: "IPE leakage 75%",
+    };
+    tbodyEl.innerHTML = rows.map((r) => `<tr>
+      <th>${shortOpt[r.optical_pathway_id] || r.optical_pathway_id}</th>
+      <td class="mono"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:${r.peak_srgb_hex};border:1px solid var(--border);vertical-align:middle;margin-right:5px;"></span>${r.peak_srgb_hex}</td>
+      <td class="mono">${r.peak_delta_E00.toFixed(2)}</td>
+      <td class="mono">${r.delta_peak_E00_vs_proportional >= 0 ? "+" : ""}${r.delta_peak_E00_vs_proportional.toFixed(2)}</td>
+      <td class="mono">${r.peak_L_star.toFixed(1)}</td>
+      <td class="mono">${r.peak_b_star >= 0 ? "+" : ""}${r.peak_b_star.toFixed(1)}</td>
+      <td class="mono">${r.delta_b_star_vs_proportional >= 0 ? "+" : ""}${r.delta_b_star_vs_proportional.toFixed(2)}</td>
+      <td class="mono">${r.peak_ipe_550nm_transmittance_proxy.toFixed(4)}</td>
+    </tr>`).join("");
+
+    const minB = Math.min(...rows.map((r) => r.peak_b_star)) - 1.5;
+    const maxB = Math.max(...rows.map((r) => r.peak_b_star)) + 2.8;
+    const minL = Math.min(...rows.map((r) => r.peak_L_star)) - 2.5;
+    const maxL = Math.max(...rows.map((r) => r.peak_L_star)) + 3.0;
+    const xOf = (bv) => padL + ((bv - minB) / Math.max(1e-6, maxB - minB)) * plotW;
+    const yOf = (lv) => H - padB - ((lv - minL) / Math.max(1e-6, maxL - minL)) * plotH;
+    const pts = rows.map((r) => {
+      const cx = xOf(r.peak_b_star);
+      const cy = yOf(r.peak_L_star);
+      const tag = shortOpt[r.optical_pathway_id] || r.optical_pathway_id;
+      const dx = r.optical_pathway_id.startsWith("ipe_") ? -10 : 10;
+      const anc = dx < 0 ? "end" : "start";
+      return `
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8" fill="${r.peak_srgb_hex}" stroke="var(--text)" stroke-width="1.5"><title>${tag}: L*=${r.peak_L_star.toFixed(1)}, b*=${r.peak_b_star.toFixed(1)}, ΔE00=${r.peak_delta_E00.toFixed(2)}</title></circle>
+        <text x="${(cx + dx).toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" fill="var(--text)" font-size="10" text-anchor="${anc}">${tag}</text>
+      `;
+    }).join("");
+    svgEl.innerHTML = `
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--chart-axis)"/>
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--chart-axis)"/>
+      ${pts}
+      <text x="${padL}" y="${H - 18}" fill="var(--muted)" font-size="10">${minB.toFixed(1)}</text>
+      <text x="${W - padR}" y="${H - 18}" fill="var(--muted)" font-size="10" text-anchor="end">${maxB.toFixed(1)}</text>
+      <text x="${padL - 8}" y="${padT + 6}" fill="var(--muted)" font-size="10" text-anchor="end">${maxL.toFixed(0)}</text>
+      <text x="${padL - 8}" y="${H - padB}" fill="var(--muted)" font-size="10" text-anchor="end">${minL.toFixed(0)}</text>
+      <text x="${W / 2}" y="${H - 4}" fill="var(--muted)" font-size="10" text-anchor="middle">Peak CIELAB b* (higher = warmer/amber) vs Peak L* (dots colored by simulated D65 sRGB)</text>
+    `;
+  }
+}
+
 function renderGSE() {
   const q = state.gseSearch.trim().toLowerCase();
   const rows = DATA.gse_genes.filter((r) => {
@@ -1654,6 +1954,9 @@ function syncControlsFromState() {
   document.getElementById("unc-baseline").value = state.uncBaseline;
   document.getElementById("unc-regimen").value = state.uncRegimen;
   document.getElementById("unc-sort").value = state.uncSort;
+  document.getElementById("stress-view").value = state.stressView;
+  document.getElementById("stress-baseline").value = state.stressBaseline;
+  document.getElementById("stress-scenario").value = state.stressScenario;
   document.getElementById("gse-group").value = state.gseGroup;
   document.getElementById("gse-search").value = state.gseSearch;
   document.getElementById("gse-low-vasc").checked = state.gseLowVasc;
@@ -1668,6 +1971,7 @@ function updateAll() {
   syncControlsFromState();
   renderPKOptics();
   renderUncertainty();
+  renderStructuralStress();
   renderGSE();
   renderChem();
   renderHERC2();
@@ -1800,6 +2104,32 @@ document.getElementById("export-uncertainty-csv").addEventListener("click", () =
   );
 });
 
+document.getElementById("export-stress-csv").addEventListener("click", () => {
+  const S = DATA.structural_stress;
+  if (!S) return;
+  const view = state.stressView;
+  const base = state.stressBaseline;
+  let rows = [];
+  if (view === "pulsed") {
+    rows = S.pulsed_dosing_sweep.filter((r) => r.baseline_id === base);
+  } else if (view === "recycling") {
+    rows = S.recycling_q_sweep.filter((r) => r.baseline_id === base);
+  } else {
+    rows = S.optical_pathway_stress.filter((r) => r.baseline_id === base && r.scenario_id === state.stressScenario);
+  }
+  if (!rows.length) return;
+  const header = Object.keys(rows[0]);
+  const lines = [header.join(",")];
+  for (const r of rows) {
+    lines.push(header.map((k) => csvCell(r[k] === null ? "" : r[k])).join(","));
+  }
+  downloadBlob(
+    `iris-wave6-stress-${view}-${base}.csv`,
+    "text/csv;charset=utf-8",
+    lines.join("\\n") + "\\n"
+  );
+});
+
 // Wire live controls
 document.getElementById("pk-baseline").addEventListener("change", (e) => { state.baseline = e.target.value; renderPKOptics(); writeHashFromState(); updatePrompt(); });
 document.getElementById("pk-compare").addEventListener("change", (e) => { state.compare = e.target.value; renderPKOptics(); writeHashFromState(); updatePrompt(); });
@@ -1813,6 +2143,9 @@ document.getElementById("pk-load").addEventListener("input", (e) => { state.load
 document.getElementById("unc-baseline").addEventListener("change", (e) => { state.uncBaseline = e.target.value; renderUncertainty(); writeHashFromState(); });
 document.getElementById("unc-regimen").addEventListener("change", (e) => { state.uncRegimen = e.target.value; renderUncertainty(); writeHashFromState(); });
 document.getElementById("unc-sort").addEventListener("change", (e) => { state.uncSort = e.target.value; renderUncertainty(); writeHashFromState(); });
+document.getElementById("stress-view").addEventListener("change", (e) => { state.stressView = e.target.value; renderStructuralStress(); writeHashFromState(); });
+document.getElementById("stress-baseline").addEventListener("change", (e) => { state.stressBaseline = e.target.value; renderStructuralStress(); writeHashFromState(); });
+document.getElementById("stress-scenario").addEventListener("change", (e) => { state.stressScenario = e.target.value; renderStructuralStress(); writeHashFromState(); });
 document.getElementById("gse-group").addEventListener("change", (e) => { state.gseGroup = e.target.value; renderGSE(); writeHashFromState(); updatePrompt(); });
 document.getElementById("gse-search").addEventListener("input", (e) => { state.gseSearch = e.target.value; renderGSE(); writeHashFromState(); updatePrompt(); });
 document.getElementById("gse-low-vasc").addEventListener("change", (e) => { state.gseLowVasc = e.target.checked; renderGSE(); writeHashFromState(); updatePrompt(); });
