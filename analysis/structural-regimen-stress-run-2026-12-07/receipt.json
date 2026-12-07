@@ -1,0 +1,40 @@
+{
+  "schema": "reversible-iris-color-change/structural-regimen-stress-receipt/1",
+  "script": "analysis/simulate_structural_regimen_stress.py",
+  "script_sha256": "f6075ab6099d84fb21633abaa279322d65d641581188cfa2317f9c96940b4b26",
+  "assumptions_file": "analysis/structural_regimen_stress_assumptions.json",
+  "assumptions_sha256": "ca8f2fbd08c7ed12f3b5800fe7257b17aa68ffc8187e552d88c72afd6bf10011",
+  "coupled_pk_optics_script_sha256": "90ac50a0b5171bbfca1827f67120faedc50bdbc6de5732d8fd85ea233ac02dd2",
+  "coupled_pk_optics_assumptions_sha256": "30397a2d17cfd730c1697eca3578877f6d56b8a9d1779a8f37009fe4a12caa34",
+  "pinned_optics_script_sha256": "4d2cf8a30044308e5a998e599d9a652d772616c5ed0b57550b568f830133e326",
+  "pinned_optics_assumptions_sha256": "eb820aa2e059169c557928a9990983fbae4e201b5aebf48632a7f06b09dd4633",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "outputs": {
+    "STRUCTURAL_STRESS_REPORT.md": {
+      "bytes": 8676,
+      "sha256": "44c54daabbf1a96622df8d8fd89e9f2ee5780a1bc1cbe50c487bc74873fbf282"
+    },
+    "optical_pathway_stress.csv": {
+      "bytes": 10128,
+      "sha256": "a544c76c818ca2c5bb6f24382dd4b4f3576f5e7a5e24473b4bd0b83d5e9513b6"
+    },
+    "pulsed_dosing_sweep.csv": {
+      "bytes": 12187,
+      "sha256": "ddd97d6794bae5473cbd20cdccc03b20f61a468e9b4c87e016bedc1223aafadc"
+    },
+    "recycling_q_sweep.csv": {
+      "bytes": 10346,
+      "sha256": "33a74713d982c5dd01ac000d3902f17a39fed1dd7f094ace69e214b9211c6c98"
+    },
+    "structural_regimen_stress_overview.svg": {
+      "bytes": 153364,
+      "sha256": "f8c0f2f84edaa6d128695427f1be9bca2efb4b67b63230e85043391354c80fbd"
+    },
+    "summary.json": {
+      "bytes": 110039,
+      "sha256": "414668cb1778cc2c15af0403b989af315691f712376ed7936491b647ba3aa271"
+    }
+  }
+}
