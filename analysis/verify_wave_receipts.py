@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Read-only cryptographic receipt verifier for Wave 1-5 analysis runs (2026-12-06).
+"""Read-only cryptographic receipt verifier for Wave 1-6 analysis runs (2026-12-06..07).
 
-Verifies every `analysis/*-2026-12-06/receipt.json` manifest against live files on disk:
+Verifies every `analysis/*-2026-12-*/receipt.json` manifest against live files on disk:
+- Rejects duplicate JSON keys and non-finite constants (`NaN`/`Infinity`) in receipts.
 - Generating script SHA-256 matches `script_sha256`.
 - Every listed output artifact exists with exact byte length and SHA-256 digest.
 - Every tracked in-repo input/assumptions/pinned-model SHA-256 matches its file on disk.
@@ -44,7 +45,34 @@ TRACKED_INPUT_PINS: dict[str, dict[str, str]] = {
         "pinned_optics_script_sha256": "analysis/optics-v1-measured-melanin-run-2026-11-09/simulate_optics_v1.py",
         "pinned_optics_assumptions_sha256": "analysis/optics-v1-measured-melanin-run-2026-11-09/assumptions.json",
     },
+    "structural-regimen-stress-run-2026-12-07": {
+        "coupled_pk_optics_script_sha256": "analysis/simulate_coupled_pk_optics.py",
+        "coupled_pk_optics_assumptions_sha256": "analysis/coupled_pk_optics_assumptions.json",
+        "pinned_optics_script_sha256": "analysis/optics-v1-measured-melanin-run-2026-11-09/simulate_optics_v1.py",
+        "pinned_optics_assumptions_sha256": "analysis/optics-v1-measured-melanin-run-2026-11-09/assumptions.json",
+    },
 }
+
+
+def _unique_json_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"duplicate JSON key: {k!r}")
+        out[k] = v
+    return out
+
+
+def _reject_nonfinite_constant(token: str) -> Any:
+    raise ValueError(f"non-finite JSON constant not permitted: {token!r}")
+
+
+def _load_strict_json(path: Path) -> Any:
+    return json.loads(
+        path.read_text(encoding="utf-8"),
+        object_pairs_hook=_unique_json_pairs,
+        parse_constant=_reject_nonfinite_constant,
+    )
 
 
 def sha256_file(path: Path) -> str:
@@ -80,8 +108,8 @@ def verify_single_receipt(
     run_name = run_dir.name
 
     try:
-        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+        receipt = _load_strict_json(receipt_path)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
         return {"run": run_name, "ok": False}, [f"{run_name}: failed to parse receipt.json: {exc}"]
 
     if not isinstance(receipt, dict):
@@ -147,7 +175,15 @@ def verify_single_receipt(
 
     # 3. Verify tracked in-repo input/assumptions SHA-256 pins
     tracked_pins_verified: list[str] = []
-    if "assumptions_file" in receipt and "assumptions_sha256" in receipt:
+    has_af = "assumptions_file" in receipt
+    has_as = "assumptions_sha256" in receipt
+    if has_af and not has_as:
+        errors.append(f"{run_name}: assumptions_file declared without assumptions_sha256")
+    elif has_as and not has_af and "assumptions_sha256" not in TRACKED_INPUT_PINS.get(run_name, {}):
+        errors.append(
+            f"{run_name}: assumptions_sha256 declared without assumptions_file or tracked pin mapping"
+        )
+    elif has_af and has_as:
         af_rel = receipt["assumptions_file"]
         af_sha = receipt["assumptions_sha256"]
         if not isinstance(af_rel, str) or not _is_hex64(af_sha):
@@ -270,8 +306,8 @@ def verify_all_wave_receipts(
     analysis_dir: Path = DEFAULT_ANALYSIS_DIR,
     repo_root: Path = REPO_ROOT,
     *,
-    glob_pattern: str = "*-2026-12-06/receipt.json",
-    min_runs: int = 10,
+    glob_pattern: str = "*-2026-12-*/receipt.json",
+    min_runs: int = 11,
     check_explorer: bool = False,
 ) -> dict[str, Any]:
     receipt_paths = sorted(analysis_dir.glob(glob_pattern))
@@ -313,8 +349,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--analysis-dir", type=Path, default=DEFAULT_ANALYSIS_DIR)
     parser.add_argument("--repo-root", type=Path, default=REPO_ROOT)
-    parser.add_argument("--glob", default="*-2026-12-06/receipt.json")
-    parser.add_argument("--min-runs", type=int, default=10)
+    parser.add_argument("--glob", default="*-2026-12-*/receipt.json")
+    parser.add_argument("--min-runs", type=int, default=11)
     parser.add_argument("--check-explorer", action="store_true")
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args(argv)

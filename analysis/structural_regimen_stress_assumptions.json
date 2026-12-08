@@ -1,0 +1,195 @@
+{
+  "schema": "reversible-iris-color-change/structural-regimen-stress-assumptions/1",
+  "generated_date": "2026-12-07",
+  "status": "hypothetical_uncalibrated_human_eye_color; structural model sensitivity and pulsed-dosing stress test, NOT clinical efficacy, dosing guidance, or safety validation",
+  "framing": "Personal hobby and learning computational research project; AI-assisted structural-assumption stress test extending the 9-state ocular prodrug-PK ODE and untouched pinned Sarna & Swartz (1988) layered OpticsV1Model.",
+  "caveat": "All times are normalized to one cytosolic unbound-drug elimination half-life and the 550 nm melanin absorbance magnitude remains an order-of-magnitude assumption. Pulsed instillation profiles, carried-drug recycling fractions (q), selective pheomelanin sparing/switching, and IPE co-depletion scenarios are theoretical stress tests — not clinical dosing schedules or safety thresholds.",
+  "coupled_pk_optics_script_relpath": "simulate_coupled_pk_optics.py",
+  "coupled_pk_optics_assumptions_relpath": "coupled_pk_optics_assumptions.json",
+  "invariants": {
+    "max_rel_err_limit": 1e-8,
+    "min_state_limit": -1e-8,
+    "c0_q_invariance_tol": 1e-10,
+    "recovery_peak_de00_floor": 0.2,
+    "clear_shift_de00_threshold": 5.0
+  },
+  "solver": {
+    "method": "Radau",
+    "rtol": 1e-9,
+    "atol": 1e-11,
+    "max_step_load": 1.0,
+    "max_step_withdrawal": 2.0
+  },
+  "pulsed_dosing": {
+    "pulse_width": 0.05,
+    "schedules": [
+      {
+        "id": "continuous",
+        "label": "Continuous infusion (Wave 3 baseline)",
+        "dose_interval": null
+      },
+      {
+        "id": "pulsed_dt_1",
+        "label": "Pulsed eyedrops every 1.0 cytosolic t1/2 (60 drops)",
+        "dose_interval": 1.0
+      },
+      {
+        "id": "pulsed_dt_2",
+        "label": "Pulsed eyedrops every 2.0 cytosolic t1/2 (30 drops)",
+        "dose_interval": 2.0
+      },
+      {
+        "id": "pulsed_dt_4",
+        "label": "Pulsed eyedrops every 4.0 cytosolic t1/2 (15 drops)",
+        "dose_interval": 4.0
+      },
+      {
+        "id": "pulsed_dt_6",
+        "label": "Pulsed eyedrops every 6.0 cytosolic t1/2 (10 drops)",
+        "dose_interval": 6.0
+      }
+    ],
+    "regimens": [
+      {
+        "id": "diacetate_plus_disposal",
+        "label": "Track A1 fast-unmasking prodrug (k_hyd/k_aq=5, C=0) + disposal",
+        "is_prodrug": true,
+        "corneal_uptake_fraction": 0.05,
+        "hydrolysis_to_aqueous_ratio": 5.0,
+        "melanin_capacity": 0.0,
+        "added_disposal": true,
+        "persistent_fraction": 0.0,
+        "returned_fraction_q": 1.0
+      },
+      {
+        "id": "direct_parent_no_depot_plus_disposal",
+        "label": "Direct unmasked parent (no prodrug buffer, f_perm=0.05, C=0) + disposal",
+        "is_prodrug": false,
+        "corneal_uptake_fraction": 0.05,
+        "hydrolysis_to_aqueous_ratio": null,
+        "melanin_capacity": 0.0,
+        "added_disposal": true,
+        "persistent_fraction": 0.0,
+        "returned_fraction_q": 1.0
+      },
+      {
+        "id": "dipivalate_slow_unmask_plus_disposal",
+        "label": "Slow-unmasking dipivalate (k_hyd/k_aq=0.1, f_perm=0.08, C=0) + disposal",
+        "is_prodrug": true,
+        "corneal_uptake_fraction": 0.08,
+        "hydrolysis_to_aqueous_ratio": 0.1,
+        "melanin_capacity": 0.0,
+        "added_disposal": true,
+        "persistent_fraction": 0.0,
+        "returned_fraction_q": 1.0
+      },
+      {
+        "id": "cationic_depot_C10_plus_disposal",
+        "label": "Direct moderate melanin depot (C=10, f_perm=0.03) + disposal",
+        "is_prodrug": false,
+        "corneal_uptake_fraction": 0.03,
+        "hydrolysis_to_aqueous_ratio": null,
+        "melanin_capacity": 10.0,
+        "added_disposal": true,
+        "persistent_fraction": 0.0,
+        "returned_fraction_q": 1.0
+      }
+    ]
+  },
+  "recycling_q_sweep": {
+    "q_values": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "regimens": [
+      {
+        "id": "diacetate_plus_disposal_c0_control",
+        "label": "Track A1 diacetate (C=0 invariance control) + disposal",
+        "is_prodrug": true,
+        "corneal_uptake_fraction": 0.05,
+        "hydrolysis_to_aqueous_ratio": 5.0,
+        "melanin_capacity": 0.0,
+        "added_disposal": true,
+        "persistent_fraction": 0.0
+      },
+      {
+        "id": "cationic_depot_C10_plus_disposal",
+        "label": "Direct cationic melanin depot (C=10) + disposal",
+        "is_prodrug": false,
+        "corneal_uptake_fraction": 0.03,
+        "hydrolysis_to_aqueous_ratio": null,
+        "melanin_capacity": 10.0,
+        "added_disposal": true,
+        "persistent_fraction": 0.0
+      },
+      {
+        "id": "prodrug_moderate_depot_C20_plus_disposal",
+        "label": "Fast-unmasking prodrug with moderate melanin affinity (C=20) + disposal",
+        "is_prodrug": true,
+        "corneal_uptake_fraction": 0.05,
+        "hydrolysis_to_aqueous_ratio": 5.0,
+        "melanin_capacity": 20.0,
+        "added_disposal": true,
+        "persistent_fraction": 0.0
+      },
+      {
+        "id": "cationic_depot_C100_plus_disposal",
+        "label": "Direct cationic melanin depot (C=100, double-squeeze) + disposal",
+        "is_prodrug": false,
+        "corneal_uptake_fraction": 0.03,
+        "hydrolysis_to_aqueous_ratio": null,
+        "melanin_capacity": 100.0,
+        "added_disposal": true,
+        "persistent_fraction": 0.0
+      }
+    ]
+  },
+  "optical_pathway_stress": {
+    "reference_scenario_ids": [
+      "diacetate_plus_disposal",
+      "diacetate_plus_disposal_persistent25",
+      "cationic_depot_C100_plus_disposal"
+    ],
+    "pathways": [
+      {
+        "id": "proportional_fixed_ipe",
+        "label": "Proportional stroma (eu & pheo co-clear), fixed IPE (Wave 3 baseline)",
+        "kind": "proportional",
+        "ipe_depletion_coupling": 0.0,
+        "pheo_switch_fraction": 0.0
+      },
+      {
+        "id": "eumelanin_selective_pheo_spared",
+        "label": "Eumelanin-selective clearance (pheomelanin spared at M_ph0), fixed IPE",
+        "kind": "pheo_spared",
+        "ipe_depletion_coupling": 0.0,
+        "pheo_switch_fraction": 0.0
+      },
+      {
+        "id": "mc1r_switch_pheo_enriched_15pct",
+        "label": "Hypothetical MC1R/ASIP switch (15% of lost eumelanin diverted to pheomelanin)",
+        "kind": "pheo_switch",
+        "ipe_depletion_coupling": 0.0,
+        "pheo_switch_fraction": 0.15
+      },
+      {
+        "id": "ipe_leakage_25pct",
+        "label": "Posterior IPE leakage stress (25% coupled IPE co-depletion)",
+        "kind": "ipe_leakage",
+        "ipe_depletion_coupling": 0.25,
+        "pheo_switch_fraction": 0.0
+      },
+      {
+        "id": "ipe_leakage_50pct",
+        "label": "Posterior IPE leakage stress (50% coupled IPE co-depletion)",
+        "kind": "ipe_leakage",
+        "ipe_depletion_coupling": 0.50,
+        "pheo_switch_fraction": 0.0
+      },
+      {
+        "id": "ipe_leakage_75pct",
+        "label": "Posterior IPE leakage stress (75% coupled IPE co-depletion)",
+        "kind": "ipe_leakage",
+        "ipe_depletion_coupling": 0.75,
+        "pheo_switch_fraction": 0.0
+      }
+    ]
+  }
+}

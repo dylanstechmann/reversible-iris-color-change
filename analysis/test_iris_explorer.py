@@ -27,7 +27,8 @@ class IrisExplorerTests(unittest.TestCase):
             self.assertNotRegex(html, r'<link[^>]+href=["\']https?://')
             self.assertNotRegex(html, r'<img[^>]+src=["\']https?://')
 
-            # Modern Web Guidance accessibility, dark/light mode, and print checks
+            # Modern Web Guidance accessibility, inline SVG favicon, dark/light mode, and print checks
+            self.assertIn('<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,', html)
             self.assertIn('<meta name="color-scheme" content="dark light">', html)
             self.assertIn(':root[data-theme="light"]', html)
             self.assertIn('id="theme-toggle"', html)
@@ -40,21 +41,28 @@ class IrisExplorerTests(unittest.TestCase):
             self.assertIn('accent-color:', html)
             self.assertIn('@media print', html)
 
-            # Wave 4-5 interactive controls: archetype overlay, zero-backend exports, URL hash, reset, Wave 5 LHS/PRCC
+            # Wave 4-6 interactive controls: archetype overlay, zero-backend exports, URL hash, reset, Wave 5 LHS/PRCC, Wave 6 stress
             self.assertIn('id="pk-compare"', html)
             self.assertIn('id="pk-direct"', html)
             self.assertIn('id="export-pk-json"', html)
             self.assertIn('id="export-gse-csv"', html)
             self.assertIn('id="export-chem-csv"', html)
             self.assertIn('id="export-uncertainty-csv"', html)
+            self.assertIn('id="export-stress-csv"', html)
             self.assertIn('id="unc-baseline"', html)
             self.assertIn('id="unc-regimen"', html)
             self.assertIn('id="unc-sort"', html)
+            self.assertIn('id="stress-view"', html)
+            self.assertIn('id="stress-baseline"', html)
+            self.assertIn('id="stress-scenario"', html)
+            self.assertIn('iris-wave6-stress-${suffix}.csv', html)
+            self.assertIn('const fmtRec =', html)
             self.assertIn('id="copy-link-btn"', html)
             self.assertIn('id="reset-btn"', html)
             self.assertIn('loadStateFromHash()', html)
             self.assertIn('Copy Prompt', html)
             self.assertIn('Synthetic prior LHS sensitivity only', html)
+            self.assertIn('Hypothetical structural stress test only', html)
             # Stiffness-safe substeps for C=100 melanin binding (fixes Euler overshoot)
             self.assertIn('25.0 * C', html)
 
@@ -88,6 +96,15 @@ class IrisExplorerTests(unittest.TestCase):
             for r in cat_khyd:
                 self.assertIsNone(r["prcc"])
                 self.assertEqual(r["status"], "undefined_zero_variance")
+
+            # Wave 6 structural-model & regimen stress assertions
+            stress = data["structural_stress"]
+            self.assertEqual(stress["ode_solve_count"], 43)
+            self.assertEqual(len(stress["pulsed_dosing_sweep"]), 40)
+            self.assertEqual(len(stress["recycling_q_sweep"]), 40)
+            self.assertEqual(len(stress["optical_pathway_stress"]), 36)
+            self.assertLess(stress["max_relative_mass_residual"], 1e-8)
+            self.assertLess(stress["max_c0_q_invariance_drift"], 1e-10)
 
     def test_committed_docs_explorer_matches_fresh_build(self) -> None:
         committed = mod.DEFAULT_OUT
