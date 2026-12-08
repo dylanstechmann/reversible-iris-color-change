@@ -51,6 +51,11 @@ TRACKED_INPUT_PINS: dict[str, dict[str, str]] = {
         "pinned_optics_script_sha256": "analysis/optics-v1-measured-melanin-run-2026-11-09/simulate_optics_v1.py",
         "pinned_optics_assumptions_sha256": "analysis/optics-v1-measured-melanin-run-2026-11-09/assumptions.json",
     },
+    "chemistry-comparator-reconciliation-run-2026-12-08": {
+        "binding_reference_identities_sha256": "analysis/binding-benchmark-run-2026-10-17/identities.csv",
+        "binding_benchmark_inputs_sha256": "analysis/binding_benchmark_inputs.json",
+        "pinned_kt939_structures_sha256": "analysis/kt939-comparison-run-2026-10-22/structures.csv",
+    },
 }
 
 

@@ -1,0 +1,46 @@
+{
+  "schema": "reversible-iris-color-change/chemistry-comparator-reconciliation-assumptions/1",
+  "generated_date": "2026-12-08",
+  "purpose": "Corrected comparator recomputation for the two medium Wave 1-4 audit findings (MST 11-reference loader and canonical oxetane KT-939), additive to archived runs.",
+  "seed": 20261206,
+  "morgan": {
+    "radius": 2,
+    "bits": 2048,
+    "chirality": false,
+    "implementation": "rdFingerprintGenerator.GetMorganGenerator"
+  },
+  "conformer": {
+    "method": "ETKDGv3",
+    "force_field": "MMFF94s",
+    "max_iters": 400,
+    "heavy_atom_only": true
+  },
+  "canonical_kt939_smiles": "CC1(C(=O)Nc2nc(-c3ccc(O)cc3O)cs2)COC1",
+  "expected": {
+    "reference_count": 11,
+    "library_structure_count": 29,
+    "followup_structure_count": 22,
+    "dipivefrin_nearest_ref": "nadolol",
+    "dipivefrin_max_tanimoto": 0.238,
+    "kt939_bis_pivalate_nearest_ref": "timolol",
+    "kt939_bis_pivalate_max_tanimoto": 0.153,
+    "kt939_heavy_atoms": 21,
+    "kt939_diacetate_heavy_atoms": 27,
+    "kt939_span_A": 12.5,
+    "kt939_diacetate_span_A": 14.74
+  },
+  "input_pins": {
+    "binding_reference_identities_sha256": "ed4b270255e54531f5611298c6e62b56c71484f2f6c9b5a2da27b51435262789",
+    "binding_benchmark_inputs_sha256": "6ad404e887dc120c370e6ddd293978f9f6d4b3930a6a97dbceba8112108eb621",
+    "prodrug_library_csv_sha256": "800defcb617c3322311fdee61b2e9684e07d2098b524004a2d2274436b66b51d",
+    "chemistry_followup_descriptors_sha256": "f6d330b2a488aa083a28e1fe6ef765a87157c41fb904c4d8726bde6e82f1cd5a",
+    "structural_modeling_steric_comparison_sha256": "4821746fbf620d9369565883ed480e94261a391122fdfc08da8ee9569faadc1d",
+    "pinned_kt939_structures_sha256": "dc796cf779bb5d3407d916ace0dbc1b0f084bf5d49d1a33d045f15c8ac146f39"
+  },
+  "scope": {
+    "affinity_predicted": false,
+    "wet_lab_validation": false,
+    "scientific_validity_established": false,
+    "note": "2D Morgan similarity and one deterministic heavy-atom conformer per compound only; archived artifacts remain byte-identical."
+  }
+}

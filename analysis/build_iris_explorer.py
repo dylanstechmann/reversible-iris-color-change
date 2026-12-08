@@ -324,8 +324,27 @@ def collect_explorer_payload() -> dict[str, Any]:
         "optical_pathway_stress": stress_summary["optical_pathway_stress"],
     }
 
+    # 9. Wave 7 corrected-comparator reconciliation (audit medium bugs)
+    reconcile_dir = ANALYSIS_DIR / "chemistry-comparator-reconciliation-run-2026-12-08"
+    reconcile_summary = _read_json(reconcile_dir / "summary.json")
+    reconcile_changed = [
+        r for r in _read_csv(reconcile_dir / "comparison_deltas.csv") if r["changed"] == "True"
+    ]
+    chemistry_reconciliation = {
+        "status": reconcile_summary["status"],
+        "reference_count": int(reconcile_summary["reference_count"]),
+        "library_structure_count": int(reconcile_summary["library_structure_count"]),
+        "followup_structure_count": int(reconcile_summary["followup_structure_count"]),
+        "changed_metric_count": int(reconcile_summary["changed_metric_count"]),
+        "caveat": reconcile_summary["caveat"],
+        "changed": [
+            {k: r[k] for k in ("panel", "id", "metric", "archived_value", "recomputed_value", "delta")}
+            for r in reconcile_changed
+        ],
+    }
+
     return {
-        "generated_date": "2026-12-07",
+        "generated_date": "2026-12-08",
         "optics": optics_bundle,
         "coupled_summary": coupled,
         "coupled_trajectories": traj_by_key,
@@ -333,6 +352,7 @@ def collect_explorer_payload() -> dict[str, Any]:
         "structural_stress": structural_stress_bundle,
         "gse_genes": gse_genes,
         "compounds": prodrugs + modulators,
+        "chemistry_reconciliation": chemistry_reconciliation,
         "herc2": herc2_bundle,
         "structures": structures,
     }
@@ -911,6 +931,35 @@ HTML_TEMPLATE = """<!doctype html>
           </div>
         </section>
       </div>
+      <section class="card" id="chem-reconcile-section" style="margin-top:1.15rem;" aria-label="Wave 7 corrected chemistry comparator reconciliation">
+        <div class="card-head">
+          <h2>Wave 7 Corrected Comparator Reconciliation</h2>
+          <span class="status-pill" id="chem-reconcile-count" aria-live="polite"></span>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin:0 0 0.55rem;">
+          All <code>11</code> MST references reloaded and canonical oxetane KT-939
+          (<code>CC1(C(=O)Nc2nc(-c3ccc(O)cc3O)cs2)COC1</code>, <code>21</code> heavy atoms) restored.
+          Archived Runs 3 and 2 stay byte-identical; only material deltas are listed.
+          Similarity is a 2D structural proxy and spans are single-conformer 3D descriptors &mdash;
+          <strong>not affinity, kinetics, or clinical evidence</strong>.
+        </p>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="chem-reconcile-cap">
+          <table>
+            <caption id="chem-reconcile-cap">Audit-corrected values versus archived comparator runs (12 material metric shifts, including <code>dipivefrin_ref</code> nearest <code>0.238 nadolol</code>, <code>kt939_bis_pivalate</code> nearest <code>0.153 timolol</code>, and <code>21</code>/<code>27</code> heavy atoms with <code>12.50</code>/<code>14.74 &Aring;</code> spans).</caption>
+            <thead>
+              <tr>
+                <th>Panel</th>
+                <th>ID</th>
+                <th>Metric</th>
+                <th>Archived</th>
+                <th>Recomputed</th>
+                <th>Delta</th>
+              </tr>
+            </thead>
+            <tbody id="chem-reconcile-tbody"></tbody>
+          </table>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -1901,6 +1950,22 @@ function renderHERC2() {
   document.getElementById("herc2-count").textContent = `${rowCount} candidate guide(s)`;
 }
 
+function renderChemReconcile() {
+  const R = DATA.chemistry_reconciliation;
+  document.getElementById("chem-reconcile-count").textContent =
+    `${R.changed_metric_count} shifted metrics · ${R.reference_count} refs · ${R.library_structure_count}+${R.followup_structure_count} structures`;
+  document.getElementById("chem-reconcile-tbody").innerHTML = R.changed.map((r) => `
+    <tr>
+      <td class="mono" style="color:var(--muted)">${r.panel}</td>
+      <th>${r.id}</th>
+      <td class="mono">${r.metric}</td>
+      <td class="mono" style="color:var(--muted)">${r.archived_value}</td>
+      <td class="mono">${r.recomputed_value}</td>
+      <td class="mono" style="color:var(--warn)">${r.delta}</td>
+    </tr>
+  `).join("") || `<tr><td colspan="6" style="color:var(--muted)">No shifted metrics.</td></tr>`;
+}
+
 function renderStruct() {
   document.getElementById("struct-tbody").innerHTML = DATA.structures.map((s) => `
     <tr>
@@ -1993,6 +2058,7 @@ function updateAll() {
   renderStructuralStress();
   renderGSE();
   renderChem();
+  renderChemReconcile();
   renderHERC2();
   renderStruct();
   selectTab(state.tab);

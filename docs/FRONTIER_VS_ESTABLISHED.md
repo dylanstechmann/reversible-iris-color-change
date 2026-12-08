@@ -206,3 +206,17 @@ This addendum covers the additive Wave 6 structural-assumption stress module (`a
 
 
 
+
+## Update — Wave 7 corrected chemistry-comparator reconciliation (2026-12-08, agent-run)
+
+This addendum covers the additive Wave 7 corrected comparator set that closes the two medium Wave 1–4 audit findings (`load_mst_fingerprints` 8/11 fallback and the isovaleryl KT-939 drift). All prior sections above and all pinned historical artifacts (`2026-10-17..26`, `2026-11-09`, `2026-11-10`, `2026-11-15`, `settlement-001..007`), `analysis/verify_artifacts.py`, `analysis/evaluate_gates.py`, `analysis/gate_criteria.json`, `.github/workflows/paired-washout.yml`, and open PR #3 remain untouched; the archived `ocular-prodrug-library-2026-12-06` and `structural-modeling-2026-12-06` outputs are byte-identical.
+
+### Established within software, archive, and deterministic-computation scope
+
+- **Full 11-reference MST comparator set:** `analysis/reconcile_chemistry_comparators.py` loads all `11` references from `binding-benchmark-run-2026-10-17/identities.csv`, cross-checks the ids against `binding_benchmark_inputs.json`, and fails closed unless exactly `11` distinct parseable references load. The receipted run recomputes Morgan Tanimoto (radius `2`, `2048` bits) for all `29` library and `22` follow-up structures: `dipivefrin_ref` shifts to `0.238 nadolol` and `kt939_bis_pivalate` to `0.153 timolol`, while all `24` unsynthesized designs remain `<= 0.188` (`affinity_predicted: false`).
+- **Canonical oxetane KT-939 restoration:** the 7-compound Track A steric panel is rebuilt from the pinned `kt939-comparison-run-2026-10-22/structures.csv:3` SMILES (`CC1(C(=O)Nc2nc(-c3ccc(O)cc3O)cs2)COC1`, asserted equal before embedding), yielding `21`/`27` heavy atoms and `12.50`/`14.74 Å` heavy-atom ETKDGv3/MMFF94s spans (seed `20261206`) instead of `20`/`26` atoms and `12.32`/`15.68 Å`.
+- **Machine-readable, receipted deltas:** `analysis/chemistry-comparator-reconciliation-run-2026-12-08/` preserves `mst_all11_tanimoto.csv` (51 × 11 similarity matrix), `structural_panel_oxetane.csv`, `comparison_deltas.csv` (all rows flagged, `12` material shifts), `summary.json`, `SUMMARY.md`, and a `receipt.json` with script SHA-256, six input pins, versions and output hashes. `verify_wave_receipts.py` pins `identities.csv`, `binding_benchmark_inputs.json` and `structures.csv`; the explorer carries the corrected sub-panel.
+
+### Frontier and not established (scientific and experimental scope)
+
+- **2D similarity and one conformer per compound remain proxies:** Morgan Tanimoto is not an affinity predictor, and a single deterministic ETKDGv3 embedding is neither a conformational ensemble nor a docking score. Neither the corrected nearest references nor the `12.50`/`14.74 Å` spans establish ocular permeation, melanin binding, efficacy, safety, or human iris-color change; archived reports retain their original values, so cite the Wave 7 run for corrected comparator numbers.

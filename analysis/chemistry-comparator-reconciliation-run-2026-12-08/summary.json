@@ -1,0 +1,140 @@
+{
+  "schema": "reversible-iris-color-change/chemistry-comparator-reconciliation/1",
+  "generated_date": "2026-12-08",
+  "status": "deterministic_recomputation_software_only",
+  "audit_findings": [
+    "docs/WAVE1_4_ADVERSARIAL_AUDIT.md#12-smiles--chemical-structure-consistency",
+    "docs/WAVE1_4_ADVERSARIAL_AUDIT.md#16-prodrug-library-structural-modeling--explorer"
+  ],
+  "method": {
+    "morgan_radius": 2,
+    "morgan_bits": 2048,
+    "morgan_chirality": false,
+    "conformer": "ETKDGv3+MMFF94s_heavy_atom_only",
+    "mmff_max_iters": 400,
+    "seed": 20261206,
+    "canonical_kt939_smiles": "CC1(C(=O)Nc2nc(-c3ccc(O)cc3O)cs2)COC1"
+  },
+  "reference_count": 11,
+  "library_structure_count": 29,
+  "followup_structure_count": 22,
+  "panel_structure_count": 7,
+  "changed_metric_count": 12,
+  "changed_rows": [
+    {
+      "panel": "mst_all11",
+      "id": "dipivefrin_ref",
+      "metric": "max_mst_morgan_tanimoto",
+      "archived_value": "0.203000",
+      "recomputed_value": "0.238095",
+      "delta": "+0.035095"
+    },
+    {
+      "panel": "mst_all11",
+      "id": "dipivefrin_ref",
+      "metric": "nearest_mst_ref",
+      "archived_value": "propranolol",
+      "recomputed_value": "nadolol",
+      "delta": ""
+    },
+    {
+      "panel": "mst_all11",
+      "id": "kt939_bis_pivalate",
+      "metric": "max_mst_morgan_tanimoto",
+      "archived_value": "0.141000",
+      "recomputed_value": "0.152941",
+      "delta": "+0.011941"
+    },
+    {
+      "panel": "mst_all11",
+      "id": "kt939_bis_pivalate",
+      "metric": "nearest_mst_ref",
+      "archived_value": "penicillin G",
+      "recomputed_value": "timolol",
+      "delta": ""
+    },
+    {
+      "panel": "structural_panel_oxetane",
+      "id": "kt939",
+      "metric": "heavy_atoms",
+      "archived_value": "20.000000",
+      "recomputed_value": "21.000000",
+      "delta": "+1.000000"
+    },
+    {
+      "panel": "structural_panel_oxetane",
+      "id": "kt939",
+      "metric": "rdkit_3d_max_span_A",
+      "archived_value": "12.320000",
+      "recomputed_value": "12.497881",
+      "delta": "+0.177881"
+    },
+    {
+      "panel": "structural_panel_oxetane",
+      "id": "kt939",
+      "metric": "rdkit_3d_rg_A",
+      "archived_value": "3.930000",
+      "recomputed_value": "3.968706",
+      "delta": "+0.038706"
+    },
+    {
+      "panel": "structural_panel_oxetane",
+      "id": "kt939",
+      "metric": "span_delta_vs_thiamidol_A",
+      "archived_value": "-0.150000",
+      "recomputed_value": "0.028071",
+      "delta": "+0.178071"
+    },
+    {
+      "panel": "structural_panel_oxetane",
+      "id": "kt939_diacetate",
+      "metric": "heavy_atoms",
+      "archived_value": "26.000000",
+      "recomputed_value": "27.000000",
+      "delta": "+1.000000"
+    },
+    {
+      "panel": "structural_panel_oxetane",
+      "id": "kt939_diacetate",
+      "metric": "rdkit_3d_max_span_A",
+      "archived_value": "15.680000",
+      "recomputed_value": "14.741622",
+      "delta": "-0.938378"
+    },
+    {
+      "panel": "structural_panel_oxetane",
+      "id": "kt939_diacetate",
+      "metric": "rdkit_3d_rg_A",
+      "archived_value": "4.620000",
+      "recomputed_value": "4.600337",
+      "delta": "-0.019663"
+    },
+    {
+      "panel": "structural_panel_oxetane",
+      "id": "kt939_diacetate",
+      "metric": "span_delta_vs_thiamidol_A",
+      "archived_value": "3.210000",
+      "recomputed_value": "2.271813",
+      "delta": "-0.938187"
+    }
+  ],
+  "expected": {
+    "dipivefrin_nearest_ref": "nadolol",
+    "dipivefrin_max_tanimoto": 0.238095,
+    "kt939_bis_pivalate_nearest_ref": "timolol",
+    "kt939_bis_pivalate_max_tanimoto": 0.152941,
+    "kt939_heavy_atoms": 21,
+    "kt939_diacetate_heavy_atoms": 27,
+    "kt939_span_A": 12.4979,
+    "kt939_diacetate_span_A": 14.7416
+  },
+  "max_abs_tanimoto_delta": 0.035095,
+  "max_abs_span_delta_A": 0.938378,
+  "rdkit_version": "2026.09.3",
+  "numpy_version": "2.5.4",
+  "python_version": "3.12.16",
+  "affinity_predicted": false,
+  "wet_lab_validation": false,
+  "scientific_validity_established": false,
+  "caveat": "2D similarity and single-conformer 3D descriptors only; not affinity, kinetics, safety, or clinical evidence."
+}

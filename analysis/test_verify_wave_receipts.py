@@ -57,9 +57,9 @@ class WaveReceiptVerifierTests(unittest.TestCase):
     def test_committed_wave_receipts_and_explorer_all_pass(self) -> None:
         result = mod.verify_all_wave_receipts(check_explorer=True)
         self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
-        self.assertEqual(result["runs_verified"], 11)
-        self.assertEqual(result["outputs_verified"], 69)
-        self.assertEqual(result["tracked_input_pins_verified"], 15)
+        self.assertEqual(result["runs_verified"], 12)
+        self.assertEqual(result["outputs_verified"], 74)
+        self.assertEqual(result["tracked_input_pins_verified"], 19)
         self.assertIsNotNone(result["explorer"])
         self.assertTrue(result["explorer"]["ok"])
 
@@ -73,9 +73,9 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)
         payload = json.loads(proc.stdout)
         self.assertTrue(payload["ok"])
-        self.assertEqual(payload["runs_verified"], 11)
-        self.assertEqual(payload["outputs_verified"], 69)
-        self.assertEqual(payload["tracked_input_pins_verified"], 15)
+        self.assertEqual(payload["runs_verified"], 12)
+        self.assertEqual(payload["outputs_verified"], 74)
+        self.assertEqual(payload["tracked_input_pins_verified"], 19)
 
     def test_fails_closed_on_tampered_output_and_script_drift(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
