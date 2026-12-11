@@ -89,9 +89,9 @@ python3 -B -m unittest discover -s analysis -p 'test_settlement_multisite.py' -v
 | Artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
 | `examples/settlement-002/scenario.json` (vendored canonical scenario v2) | 9129 | `6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea` |
-| `examples/settlement-002/contribution.json` (committed v2 contribution) | 37454 | `e7345fdce7a05b253054466976fcf54d5f97e452ec002ca9135699045fac0836` |
-| `examples/settlement-002/desk-handoff.json` (committed Research Desk handoff) | 6872 | `6e3906297aff72e51ddd613659abb2f2478fb1cba0e1aedb5227f963e72ba244` |
-| `research/evidence-gap-matrix.md` (read-only pin) | 13037 | `8ca4c4adc376c886256806d39aa78e94068d2d26353990b5fa484edd8d5ea9d7` |
+| `examples/settlement-002/contribution.json` (committed v2 contribution; regenerated 2026-12-11, hash-only change) | 37454 | `33f194d0c53329eb406f2fdd3c7d04551c7072b9bbd401ef182884c7f89ddc6e` |
+| `examples/settlement-002/desk-handoff.json` (committed Research Desk handoff; regenerated 2026-12-11, hash-only change) | 6872 | `323263e3e38ab6987cb9e5601783b83a55d42c93ff3a64bd67591a128348d48b` |
+| `research/evidence-gap-matrix.md` (read-only pin) | 14113 | `c69398676b73286b799e742c7e756ffc0ce9928d62334f5f735edffebad8775e` |
 | `analysis/washout-paired-design-simulation-run-2026-11-15/receipt.json` (read-only pin) | 6066 | `1d148ac8e49a084824f42fedce94dfd74e1d621ce5d569e12329999ada575082` |
 | `analysis/washout-paired-design-simulation-run-2026-11-15/results.json` (read-only pin) | 1442961 | `15b93eb9598093d710c57f0074604968c39dd5fecc1f778e75523a8d2ad3a11d` |
 | `analysis/washout_design_assumptions.json` (read-only pin) | 4385 | `c16af9c21afaea313eb5bead6d229f67eb7c3e42b98c1e69378d19c81dc9ef3f` |
@@ -99,6 +99,8 @@ python3 -B -m unittest discover -s analysis -p 'test_settlement_multisite.py' -v
 | `analysis/melanin-spectra/sarna_swartz_1988_eumelanin.csv` (read-only pin) | 1244 | `103a08947ae68d86fd013abbe5e7d443f2ab3fc45d8953110c340ddaec110e63` |
 | `analysis/melanin-spectra/sarna_swartz_1988_pheomelanin.csv` (read-only pin) | 1276 | `7cbd64699fef8e319d1503fd8651f954ba6886ffe6e4d7d8623ab37726488df5` |
 | `examples/settlement-001/scenario.json` (preserved untouched) | 6432 | `7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00` |
-| `examples/settlement-001/contribution.json` (preserved untouched) | 7594 | `f23e60018ba012f42a732e27c2ae696347ec5ee9264747f6f732c360fd4de793` |
+| `examples/settlement-001/contribution.json` (regenerated 2026-12-11; hash-only change) | 7594 | `79defa13933f7c5e8e54626a211058407e269ad1f5125f1921e058f3bfa61b1c` |
+
+Wave 8 regenerated the settlement example receipts on 2026-12-11; the regenerated files differ only in embedded pin digests, while scenario JSON and validator/contract files remain byte-unchanged.
 
 These digests check software reproducibility and archived file identity only; they do not establish scientific, biological, ocular-delivery, or clinical suitability.

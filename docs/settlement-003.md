@@ -81,16 +81,18 @@ python3 -B /workspace/habitat-resource-sandbox/settlement_operations.py validate
 | --- | ---: | --- |
 | `examples/settlement-003/scenario.json` (vendored canonical scenario) | 11221 | `c5ec0463af9f6ed752ff8cb39713ca837bd8c80b98f7d0114fa46f3c4c8219c6` |
 | `analysis/settlement_operations.py` (vendored byte-exact validator/helpers) | 43666 | `fb45a5010c0db2917913efa9fc7dfab8d63b81b9a0612ff7718751b9122ec402` |
-| `examples/settlement-003/operations-contribution.json` (committed contribution) | 7001 | `ef29060149d37b6057fef7ae24476e7e5bf75918714b58c6ecaf504466a1cf27` |
-| `research/evidence-gap-matrix.md` (read-only pin) | 13037 | `8ca4c4adc376c886256806d39aa78e94068d2d26353990b5fa484edd8d5ea9d7` |
+| `examples/settlement-003/operations-contribution.json` (committed contribution; regenerated 2026-12-11, hash-only change) | 7001 | `f8f65125fab9c1fbcb375f92f058f8da9c750f0edfd67b3309ac27f7a1a3d2db` |
+| `research/evidence-gap-matrix.md` (read-only pin) | 14113 | `c69398676b73286b799e742c7e756ffc0ce9928d62334f5f735edffebad8775e` |
 | `analysis/washout-paired-design-simulation-run-2026-11-15/receipt.json` (read-only pin) | 6066 | `1d148ac8e49a084824f42fedce94dfd74e1d621ce5d569e12329999ada575082` |
 | `analysis/strata-reporting-fixture.json` (read-only pin) | 8598 | `c4571e17852ba2775b478118ab6b42440d6c17e6c7a6cf7e5e3e01a59e2aa974` |
 | `analysis/melanin-spectra/sarna_swartz_1988_eumelanin.csv` (read-only pin) | 1244 | `103a08947ae68d86fd013abbe5e7d443f2ab3fc45d8953110c340ddaec110e63` |
 | `analysis/melanin-spectra/sarna_swartz_1988_pheomelanin.csv` (read-only pin) | 1276 | `7cbd64699fef8e319d1503fd8651f954ba6886ffe6e4d7d8623ab37726488df5` |
 | `examples/settlement-002/scenario.json` (preserved untouched) | 9129 | `6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea` |
-| `examples/settlement-002/contribution.json` (preserved untouched) | 37454 | `e7345fdce7a05b253054466976fcf54d5f97e452ec002ca9135699045fac0836` |
-| `examples/settlement-002/desk-handoff.json` (preserved untouched) | 6872 | `6e3906297aff72e51ddd613659abb2f2478fb1cba0e1aedb5227f963e72ba244` |
+| `examples/settlement-002/contribution.json` (regenerated 2026-12-11; hash-only change) | 37454 | `33f194d0c53329eb406f2fdd3c7d04551c7072b9bbd401ef182884c7f89ddc6e` |
+| `examples/settlement-002/desk-handoff.json` (regenerated 2026-12-11; hash-only change) | 6872 | `323263e3e38ab6987cb9e5601783b83a55d42c93ff3a64bd67591a128348d48b` |
 | `examples/settlement-001/scenario.json` (preserved untouched) | 6432 | `7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00` |
-| `examples/settlement-001/contribution.json` (preserved untouched) | 7594 | `f23e60018ba012f42a732e27c2ae696347ec5ee9264747f6f732c360fd4de793` |
+| `examples/settlement-001/contribution.json` (regenerated 2026-12-11; hash-only change) | 7594 | `79defa13933f7c5e8e54626a211058407e269ad1f5125f1921e058f3bfa61b1c` |
+
+Wave 8 regenerated the settlement example receipts on 2026-12-11; the regenerated files differ only in embedded pin digests, while scenario JSON and validator/contract files remain byte-unchanged.
 
 These digests check software reproducibility and archived file identity only; they do not establish scientific, biological, longevity, ocular-delivery, or clinical suitability.

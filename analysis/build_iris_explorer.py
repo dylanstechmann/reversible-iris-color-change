@@ -1,7 +1,7 @@
-"""Build self-contained offline HTML Iris Research Explorer from receipted Wave 1-6 data.
+"""Build self-contained offline HTML Iris Research Explorer from receipted Wave 1-8 data.
 
 Reads pinned Sarna & Swartz (1988) measured melanin spectra, CIE 1931 2-deg / D65
-tables, and all receipted Wave 1-6 JSON/CSV outputs (including Wave 5 LHS/PRCC
+tables, and all receipted Wave 1-8 JSON/CSV outputs (including Wave 5 LHS/PRCC
 parameter uncertainty and Wave 6 pulsed-dosing, carried-drug recycling q, and
 decoupled optical-pathway stress tests) to emit a single zero-dependency interactive
 HTML explorer at `docs/iris-research-explorer.html`.

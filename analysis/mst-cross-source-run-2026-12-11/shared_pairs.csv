@@ -1,0 +1,7 @@
+compound_id,role,compound_2020,kd_2020_uM,confidence_68pct_2020_uM,mode_2020,kd_2026_combined_uM,mode_2026,time_window_2026_s,mode_changed,ratio_2026_over_2020,log2_ratio,run_intervals_2026_uM,overlapping_runs,runs_with_intervals,ci_overlap_any_run,ci_overlap_all_runs,verdict,class_2020_raw,class_2026_raw
+terazosin,primary,terazosin,29,28,initial_fluorescence,10.17,MST,4.0-5.0,True,0.3506896551724138,-1.5117332210447967,1.35-11.61;1.22-10.18;7.28-17.72,3,3,True,True,2026_lower_kd_stronger,extreme,"High binder1,2"
+penicillin_g,primary,penicillin G,3.2,7.6,thermophoresis,34.24,MST,0.5-1.5,False,10.7,3.4195388915137843,20.1-67.7;4.4-40.2,1,2,True,False,2026_higher_kd_weaker,high,High binder2
+papaverine,primary,papaverine,28,23,initial_fluorescence,53.37,MST,1.5-2.5,True,1.9060714285714284,0.9306021841559871,27.1-103.9;39.9-108.7;20.8-61.8,3,3,True,True,2026_higher_kd_weaker,high,High binder2
+papaverine,mode_sensitivity,papaverine,28,23,initial_fluorescence,53.37,IF,,False,1.9060714285714284,0.9306021841559871,28.7-183.3;49.7-88.1;36.1-101.1,3,3,True,True,2026_higher_kd_weaker,,High binder2
+propranolol,primary,propranolol,80,92,initial_fluorescence,157.9,MST,0.5-1.5,True,1.9737500000000001,0.9809392660855123,76-190;141.5-238.5;116.1-201.9,3,3,True,True,2026_higher_kd_weaker,high,High / intermediate binder3
+atropine,primary,atropine,912,1318,thermophoresis,742.4,MST,0.5-1.5,False,0.8140350877192982,-0.29683711392453194,197-1649;352-822;259-1031,3,3,True,True,concordant_within_1.5x,intermediate,"Intermediate binder1,2"

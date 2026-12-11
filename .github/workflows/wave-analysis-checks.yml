@@ -19,17 +19,17 @@ jobs:
           persist-credentials: false
       - name: Install offline scientific dependencies
         run: |
-          python -m pip install --only-binary=:all: numpy scipy matplotlib rdkit
+          python -m pip install --only-binary=:all: numpy scipy matplotlib rdkit pypdf==7.3.1
       - name: Verify pinned artifact SHA-256 receipts
         run: python -B analysis/verify_artifacts.py
-      - name: Verify Wave 1-7 SHA-256 receipts and explorer determinism
+      - name: Verify Wave 1-8 SHA-256 receipts and explorer determinism
         run: python -B analysis/verify_wave_receipts.py --check-explorer
       - name: Verify settlement gate readiness when present on branch
         run: |
           if [ -f analysis/gate_readiness_summary.py ]; then
             python -B analysis/gate_readiness_summary.py check
           fi
-      - name: Run offline Wave 1-7 receipt, PK, optics, uncertainty, structural stress, HERC2, chemistry reconciliation & explorer tests
+      - name: Run offline Wave 1-8 receipt, PK, MST cross-source, optics, uncertainty, structural stress, HERC2, chemistry reconciliation & explorer tests
         run: |
           python -B -m unittest \
             analysis/test_strata_and_desk_receipt.py \
@@ -41,4 +41,5 @@ jobs:
             analysis/test_iris_explorer.py \
             analysis/test_verify_wave_receipts.py \
             analysis/test_reconcile_chemistry_comparators.py \
+            analysis/test_compare_mst_sources_2026.py \
             analysis/test_g0b_gate_criteria.py -v

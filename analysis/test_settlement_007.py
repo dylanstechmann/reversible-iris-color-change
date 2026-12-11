@@ -88,7 +88,7 @@ from virtual_cell_request_fixtures import (  # noqa: E402
 )
 
 EXPECTED_CONTRIBUTION_V7_SHA256 = (
-    "77dab9d71ac4213ed1936b26d4e3ca583408acd1e31522b0a2ea7c5123db9885"
+    "391c49705da0cba5f3ebbc83ae63b7ce913a333e47106d82d43487959576064e"
 )
 EXPECTED_CONTRIBUTION_V7_BYTES = 19458
 
@@ -144,16 +144,16 @@ EXPECTED_FIXTURE_PINS: dict[str, tuple[int, str, str, int, str]] = {
 
 PRIOR_AND_PINNED_ARTIFACT_PINS = (
     (REPO_ROOT / "examples/settlement-001/scenario.json", 6432, "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00"),
-    (REPO_ROOT / "examples/settlement-002/contribution.json", 37454, "e7345fdce7a05b253054466976fcf54d5f97e452ec002ca9135699045fac0836"),
-    (REPO_ROOT / "examples/settlement-003/operations-contribution.json", 7001, "ef29060149d37b6057fef7ae24476e7e5bf75918714b58c6ecaf504466a1cf27"),
-    (REPO_ROOT / "examples/settlement-004/operations-contribution.json", 7989, "55ff573dda7ce447ad8b4df6c32bd8ce18d7f246a3b2792b159dbbacaa12e9de"),
-    (REPO_ROOT / "examples/settlement-005/operations-contribution.json", 9962, "d34e5f2ab8e53db290b0c7a544183c48c7bff2bc0f27cd572be94d948dc8554e"),
+    (REPO_ROOT / "examples/settlement-002/contribution.json", 37454, "33f194d0c53329eb406f2fdd3c7d04551c7072b9bbd401ef182884c7f89ddc6e"),
+    (REPO_ROOT / "examples/settlement-003/operations-contribution.json", 7001, "f8f65125fab9c1fbcb375f92f058f8da9c750f0edfd67b3309ac27f7a1a3d2db"),
+    (REPO_ROOT / "examples/settlement-004/operations-contribution.json", 7989, "f93faba1831f8c4126d5e7e074be2d8629b2fccc5fc28360b52dfdf3141c763a"),
+    (REPO_ROOT / "examples/settlement-005/operations-contribution.json", 9962, "122a19bbec92255cdbd8fb0845b6855e65db84a7be4a28f01b5b4baa5f79cc09"),
     (REPO_ROOT / "examples/settlement-006/scenario.json", 16069, "ede4fbba0218b1fc2a05c4cf329e0730f952c81094161a45395d13ed16e92ff8"),
-    (REPO_ROOT / "examples/settlement-006/gate-readiness-summary.json", 21385, "b6d5e1c275389614c12688e0ff9488250bfd9e4579da85a28fc9d6f9fe5bd95c"),
-    (REPO_ROOT / "examples/settlement-006/operations-contribution.json", 12830, "a7d6fe4229f13062fceda3fc8948483b2a15d605e953ca3f33777e5a920f8104"),
+    (REPO_ROOT / "examples/settlement-006/gate-readiness-summary.json", 21385, "c8d4bfa41e127b24be0dc6d15a4eec72d9d6383fa492aabd236b880d8477931d"),
+    (REPO_ROOT / "examples/settlement-006/operations-contribution.json", 12830, "a53725d4b841532f1dee9624bc7bad823b43ee8e526efa2972a6e100e1106005"),
     (ROOT / "settlement_006_contract.py", 96957, "334ecabac318a5b1de02e80c9c0de48862f680bea3ca8269428d02e5cadc6aca"),
     (ROOT / "settlement_006_contribution.py", 32927, "f824b558f541789974b10b0de9f48023d65a80da868296fc5b1d9446732b37c2"),
-    (ROOT / "gate_readiness_summary.py", 44578, "6d09414878bfcbc7812cf89418db056ed0c49ec5252cd2057e607ed6aed80e8c"),
+    (ROOT / "gate_readiness_summary.py", 44578, "02e599219b396fff93a7b2db0576a0a62c50b3f22660f5ca7d07b5a8ddc7bd8a"),
     (DEFAULT_ATLAS_SUMMARY_PATH, PINNED_ATLAS_SUMMARY_BYTES, PINNED_ATLAS_SUMMARY_SHA256),
     (DEFAULT_GATE_CRITERIA_PATH, 4413, "ce3c52322065695cc926b78c3cc00901d7a078d1d63c809fb72cb410eb848f96"),
     (DEFAULT_OPTICS_GATE_STATUS_PATH, 441, "ec7c77b66cd5ea073c1c79883b0f5da58832250ad1dcc7595f6e87de66600580"),

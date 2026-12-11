@@ -1,0 +1,181 @@
+{
+  "status": "Cross-source transcription benchmark with ratios, rank association and neighbour sensitivity; no affinity predictor",
+  "doi_2020": "10.3390/pharmaceutics12060554",
+  "doi_2026": "10.1016/j.ijpharm.2026.126964",
+  "pmid_2026": "42103108",
+  "licence_2026": "CC BY 4.0",
+  "source_pinning": {
+    "pdf_sha256": "982fa2e8a86085a10985e9e6181406f91c89d66a91389b0691c231b3a7d09d6e",
+    "pdf_bytes": 3933635,
+    "retrieved_utc": "2026-12-11T03:43:36Z",
+    "table_2_locator": "PDF page 6 (printed page 6), Table 2",
+    "table_3_locator": "PDF page 7 (printed page 7), Table 3"
+  },
+  "counts": {
+    "probes": 9,
+    "table_2_rows": 10,
+    "table_3_rows": 9,
+    "shared_pairs": 5,
+    "only_2026": 3,
+    "na": 1,
+    "run_3_excluded": 1,
+    "neighbour_structures": 14
+  },
+  "shared_ids": [
+    "terazosin",
+    "penicillin_g",
+    "papaverine",
+    "propranolol",
+    "atropine"
+  ],
+  "only_2026_ids": [
+    "dexmedetomidine",
+    "amitriptyline",
+    "carteolol"
+  ],
+  "na_ids": [
+    "methotrexate"
+  ],
+  "papaverine_modes_preserved": [
+    "MST",
+    "IF"
+  ],
+  "combined_value_note": "Table 3 values are combined three-run curve fits, not per-run medians; no combined CI is published",
+  "statistics": {
+    "n_compounds": 5,
+    "geometric_mean_ratio": 1.6295820582176261,
+    "geometric_mean_ratio_bootstrap_ci": {
+      "lower": 0.6890555994385863,
+      "upper": 4.558451308345866,
+      "valid_resamples": 10000,
+      "resamples": 10000
+    },
+    "bland_altman_log2": {
+      "n": 5,
+      "bias_log2": 0.704502001357191,
+      "sd_log2": 1.8312115356855745,
+      "lower_log2": -2.884672608586535,
+      "upper_log2": 4.293676611300917,
+      "bias_ratio": 1.6295820582176261,
+      "lower_ratio": 0.1354026041764524,
+      "upper_ratio": 19.612161085204697,
+      "limits_multiplier": 1.96
+    },
+    "spearman_rho": 0.6999999999999998,
+    "spearman_rho_bootstrap_ci": {
+      "lower": -0.6666666666666666,
+      "upper": 1.0000000000000002,
+      "valid_resamples": 9983,
+      "resamples": 10000
+    },
+    "kendall_tau_b": 0.6,
+    "kendall_tau_b_bootstrap_ci": {
+      "lower": -0.7142857142857143,
+      "upper": 1.0,
+      "valid_resamples": 9979,
+      "resamples": 10000
+    },
+    "ci_overlap_count_any_run": 5,
+    "ci_overlap_count_all_runs": 4,
+    "seed": 20261211,
+    "bootstrap_resamples": 10000,
+    "bootstrap_method": "percentile bootstrap over compounds, resampling pairs with replacement, fixed stdlib random.Random(seed); 2.5th and 97.5th percentiles by sorted index"
+  },
+  "per_compound": [
+    {
+      "compound_id": "terazosin",
+      "ratio_2026_over_2020": 0.3506896551724138,
+      "direction": "2026_lower_kd_stronger",
+      "ci_overlap_any_run": true,
+      "ci_overlap_all_runs": true,
+      "text": "2026 Kd 0.351x the 2020 value; 3/3 2026 run intervals overlap the 2020 68% interval"
+    },
+    {
+      "compound_id": "penicillin_g",
+      "ratio_2026_over_2020": 10.7,
+      "direction": "2026_higher_kd_weaker",
+      "ci_overlap_any_run": true,
+      "ci_overlap_all_runs": false,
+      "text": "2026 Kd 10.700x the 2020 value; 1/2 2026 run intervals overlap the 2020 68% interval"
+    },
+    {
+      "compound_id": "papaverine",
+      "ratio_2026_over_2020": 1.9060714285714284,
+      "direction": "2026_higher_kd_weaker",
+      "ci_overlap_any_run": true,
+      "ci_overlap_all_runs": true,
+      "text": "2026 Kd 1.906x the 2020 value; 3/3 2026 run intervals overlap the 2020 68% interval"
+    },
+    {
+      "compound_id": "propranolol",
+      "ratio_2026_over_2020": 1.9737500000000001,
+      "direction": "2026_higher_kd_weaker",
+      "ci_overlap_any_run": true,
+      "ci_overlap_all_runs": true,
+      "text": "2026 Kd 1.974x the 2020 value; 3/3 2026 run intervals overlap the 2020 68% interval"
+    },
+    {
+      "compound_id": "atropine",
+      "ratio_2026_over_2020": 0.8140350877192982,
+      "direction": "concordant_within_1.5x",
+      "ci_overlap_any_run": true,
+      "ci_overlap_all_runs": true,
+      "text": "2026 Kd 0.814x the 2020 value; 3/3 2026 run intervals overlap the 2020 68% interval"
+    }
+  ],
+  "direction_counts": {
+    "2026_lower_kd_stronger": 1,
+    "2026_higher_kd_weaker": 3,
+    "concordant_within_1.5x": 1
+  },
+  "papaverine_mode_sensitivity_ratio": 1.9060714285714284,
+  "classification": {
+    "agreement_count": 5,
+    "n": 5,
+    "confusion_matrix_2020_rows_2026_cols": {
+      "low": {
+        "low": 0,
+        "intermediate": 0,
+        "high": 0
+      },
+      "intermediate": {
+        "low": 0,
+        "intermediate": 1,
+        "high": 0
+      },
+      "high": {
+        "low": 0,
+        "intermediate": 0,
+        "high": 4
+      }
+    },
+    "mapping": "extreme->high; High / intermediate->high; low/non-binder->low"
+  },
+  "variability": {
+    "penicillin_g_run_3_excluded": true,
+    "methotrexate_na": true,
+    "largest_geometric_run_sd_factor": 1.6143670631113092
+  },
+  "neighbours": {
+    "reference_count": 11,
+    "new_count": 3,
+    "morgan_radius": 2,
+    "bits": 2048,
+    "chirality": false,
+    "reference_nearest_changed_by_addition": 1,
+    "rdkit_version": "2026.09.3"
+  },
+  "limits": [
+    "Not an independent method lineage: Hellinen 2020 and Vanhanen 2026 share senior authors, laboratory lineage, synthetic melanin supplier and core MST approach.",
+    "Only five paired compounds; bootstrap intervals are percentile intervals from n=5 and are not calibrated coverage guarantees.",
+    "The 2026 method changes the MNP preparation (TFF 30-50 kDa fraction), uses a different analysis mode for three of the five shared compounds and different time windows for all, so source differences and method differences are confounded.",
+    "Table 3 values are combined three-run curve fits and are not per-run medians; the paper publishes no combined confidence interval.",
+    "2020 confidence values are source-reported 68% confidence values, often wider than the estimate; interval overlap is insensitive to large point shifts.",
+    "The 2026 items are a single developer-affiliated study; no raw traces or per-point data are public (data on request).",
+    "Classification levels are coarse and source-stated; agreement does not validate numeric equality. The extreme->high mapping is imposed for comparability only.",
+    "Structural nearest-neighbour similarity is representation-specific and is not an affinity, exposure or iris prediction.",
+    "No iris tissue, ocular pharmacokinetics, free-drug exposure or recovery/withdrawal endpoint is measured here.",
+    "PubChem resolution is of the named parent, not the purchased salt, stereoisomer mixture or assay-pH species."
+  ],
+  "gate_status": "No gate is passed by this run"
+}

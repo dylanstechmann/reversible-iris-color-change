@@ -91,9 +91,9 @@ All task hours are synthetic `declared_assumption` placeholders (`1.75` h/wk `S0
 | --- | ---: | --- |
 | `analysis/settlement_006_contract.py` (vendored byte-exact validator/helpers) | 96957 | `334ecabac318a5b1de02e80c9c0de48862f680bea3ca8269428d02e5cadc6aca` |
 | `examples/settlement-006/scenario.json` (vendored canonical scenario v4) | 16069 | `ede4fbba0218b1fc2a05c4cf329e0730f952c81094161a45395d13ed16e92ff8` |
-| `examples/settlement-006/gate-readiness-summary.json` (read-only gate-readiness summary) | 21385 | `b6d5e1c275389614c12688e0ff9488250bfd9e4579da85a28fc9d6f9fe5bd95c` |
-| `examples/settlement-006/operations-contribution.json` (committed contribution v4) | 12830 | `a7d6fe4229f13062fceda3fc8948483b2a15d605e953ca3f33777e5a920f8104` |
-| `research/evidence-gap-matrix.md` (pinned research/gate artifact #1) | 13037 | `8ca4c4adc376c886256806d39aa78e94068d2d26353990b5fa484edd8d5ea9d7` |
+| `examples/settlement-006/gate-readiness-summary.json` (read-only gate-readiness summary; regenerated 2026-12-11, hash-only change) | 21385 | `c8d4bfa41e127b24be0dc6d15a4eec72d9d6383fa492aabd236b880d8477931d` |
+| `examples/settlement-006/operations-contribution.json` (committed contribution v4; regenerated 2026-12-11, hash-only change) | 12830 | `a53725d4b841532f1dee9624bc7bad823b43ee8e526efa2972a6e100e1106005` |
+| `research/evidence-gap-matrix.md` (pinned research/gate artifact #1) | 14113 | `c69398676b73286b799e742c7e756ffc0ce9928d62334f5f735edffebad8775e` |
 | `research/milestone-budget-ledger.md` (pinned research/gate artifact #2) | 8342 | `313b615e5bff16c36564cf51faa4cb026d22f93ae70bc4ecaab4168b64f993b8` |
 | `research/feasibility-verdict-v2.md` (pinned research/gate artifact #3) | 9302 | `1c66203a4466115d923b07197530836bd82e1130fbf4742484ab0eb596705924` |
 | `research/iris-cell-sourcing-note.md` (pinned research/gate artifact #4) | 8212 | `3d9f0ea2e6fc4c06f38434b70210f110f6f45f1434074ec4c9a4a309dacf7166` |
@@ -105,5 +105,7 @@ All task hours are synthetic `declared_assumption` placeholders (`1.75` h/wk `S0
 | `analysis/melanin-spectra/sarna_swartz_1988_pheomelanin.csv` (optics reference pin) | 1276 | `7cbd64699fef8e319d1503fd8651f954ba6886ffe6e4d7d8623ab37726488df5` |
 | `analysis/cie-tables/CIE_xyz_1931_2deg.csv` (optics reference pin) | 24021 | `fa663e3535a7e0763a745993a1f0a192eb0275ac46ad2d1befd7626841e713c1` |
 | `analysis/cie-tables/CIE_std_illum_D65.csv` (optics reference pin) | 6820 | `e76f210bffff3d552ef7113025da5f325d5dfec200dd4b878b1a2f3a507032cb` |
+
+Wave 8 regenerated the settlement example receipts on 2026-12-11; the regenerated files differ only in embedded pin digests, while scenario JSON and validator/contract files remain byte-unchanged.
 
 These digests verify software reproducibility and archived file identity only; they do not establish scientific, biological, longevity, ocular-delivery, flight, habitation, or clinical suitability.

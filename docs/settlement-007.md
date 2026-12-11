@@ -83,7 +83,7 @@ All task hours are synthetic `declared_assumption` placeholders (`1.75` h/wk `S0
 | --- | ---: | --- |
 | `analysis/settlement_007_contract.py` (vendored byte-exact validator/helpers) | 107744 | `90c3245a41067833281c309ffb885be0e30c7be7a5256885f92b5f444c2f511e` |
 | `examples/settlement-007/scenario.json` (vendored canonical scenario v5) | 16908 | `c116fd948ed6bd31aa4b4f4145330ab20ae06b77cb656273a021050c145ab475` |
-| `examples/settlement-007/operations-contribution.json` (committed contribution v5) | 19458 | `77dab9d71ac4213ed1936b26d4e3ca583408acd1e31522b0a2ea7c5123db9885` |
+| `examples/settlement-007/operations-contribution.json` (committed contribution v5; regenerated 2026-12-11, hash-only change) | 19458 | `391c49705da0cba5f3ebbc83ae63b7ce913a333e47106d82d43487959576064e` |
 | `examples/settlement-007/virtual-cell-fixtures/manifest.json` | 15414 | `04824aeef8c3dde2b4bf64cf4015fbcceab917e3262e62218962384ab539471a` |
 | `examples/settlement-007/virtual-cell-fixtures/cellgemma-iris-melanocyte.json` | 2342 | `803c96f1a08e33a66d9df51cff98978d03d105e72e594c968f258f06002c219f` |
 | `examples/settlement-007/virtual-cell-fixtures/arc-state-st-iris-selectivity.json` | 2301 | `271c1fa1a4e99ff8c8aae5fa5085a3565c5dd0eb099c6f8582bcd3d88bb610aa` |
@@ -96,5 +96,7 @@ All task hours are synthetic `declared_assumption` placeholders (`1.75` h/wk `S0
 | `analysis/target-snapshots-2026-10-17/structure_assessment.json` (7RK7 rejection pin) | 646 | `22f6deca6ae67adf004417b5afc8489a4cb2369612e5bc32bd3396c40452723b` |
 | `analysis/kt939-comparison-run-2026-10-22/structures.csv` (KT-939/Thiamidol SMILES pin) | 577 | `dc796cf779bb5d3407d916ace0dbc1b0f084bf5d49d1a33d045f15c8ac146f39` |
 | `analysis/binding-benchmark-run-2026-10-17/pubchem/ampyrone.pubchem.json` (CID 2151 pin) | 337 | `a8d1c6eb923a3b89639f4d057e728aebb84ad94e87ac2b36a112494915c3b11a` |
+
+Wave 8 regenerated the settlement example receipts on 2026-12-11; the regenerated files differ only in embedded pin digests, while scenario JSON and validator/contract files remain byte-unchanged.
 
 These digests verify offline software reproducibility and archived file identity only; they do not establish scientific, biological, longevity, ocular-delivery, flight, habitation, or clinical suitability.

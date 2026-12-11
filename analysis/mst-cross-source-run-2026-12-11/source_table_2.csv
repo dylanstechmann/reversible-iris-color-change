@@ -1,0 +1,11 @@
+compound_id,compound_label,analysis_mode,time_window_s,run_1_kd_uM,run_1_68pct_confidence_uM,run_2_kd_uM,run_2_68pct_confidence_uM,run_3_kd_uM,run_3_68pct_confidence_uM,run_3_excluded,numeric,footnote
+terazosin,Terazosin,MST,4.0-5.0,6.48,5.13,5.7,4.48,12.5,5.22,False,True,
+penicillin_g,Penicillin G,MST,0.5-1.5,43.9,23.8,22.3,17.9,,,True,True,* Penicillin G run 3 was excluded from further data-analysis due to low signal-to- noise ratio.
+papaverine,Papaverine,MST,1.5-2.5,65.5,38.4,74.3,34.4,41.3,20.5,False,True,
+papaverine,Papaverine,IF,,106.0,77.3,68.9,19.2,68.6,32.5,False,True,
+propranolol,Propranolol,MST,0.5-1.5,133.0,57.0,190.0,48.5,159.0,42.9,False,True,
+dexmedetomidine,Dexmedetomidine,MST,1.5-2.5,307.0,67.0,374.0,62.7,318.0,40.6,False,True,
+amitriptyline,Amitriptyline,MST,1.5-2.5,398.0,119.0,433.0,87.0,451.0,175.0,False,True,
+carteolol,Carteolol,MST,0.5-1.5,680.0,355.0,832.0,223.0,664.0,191.0,False,True,
+atropine,Atropine,MST,0.5-1.5,923.0,726.0,587.0,235.0,645.0,386.0,False,True,
+methotrexate,Methotrexate,,,,,,,,,False,False,** Methotrexate binding could not be quantified due to negligible interaction.

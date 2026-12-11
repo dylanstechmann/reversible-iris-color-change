@@ -8,7 +8,7 @@
 **Audited Branch / Baseline:** `agy/settlement-007` (`bdf3d48`) and `origin/main` (`dc19424`)  
 **Baseline Verifier Checks Executed (Read-Only):**
 - `analysis/verify_artifacts.py`: `{"selected_artifacts_verified": 120, "analysis_scripts_match_receipts": true}` (`exit 0`)
-- `analysis/verify_wave_receipts.py --check-explorer`: `9` runs, `57` outputs, `5` tracked input pins verified; `docs/iris-research-explorer.html` deterministic (`124,197` bytes, `sha256=1b2482d196b269e359e7ffede982b591d7c23bd2a51e2b612c3f0c6f70b1de99`, `exit 0`)
+- `analysis/verify_wave_receipts.py --check-explorer`: `9` runs, `57` outputs, `5` tracked input pins verified; `docs/iris-research-explorer.html` deterministic (`124,197` bytes, `sha256=1b2482d196b269e359e7ffede982b591d7c23bd2a51e2b612c3f0c6f70b1de99`, `exit 0`; Wave 1–4 snapshot — the current rebuild is `281,890` bytes at `532796a322bcd68dc3e41d44b179e5a0b94f850d9170832bbbae59d299f67394`)
 
 ---
 
@@ -41,7 +41,7 @@
 - **Subtle Defect #2 — Asymmetry on `readout_flags` for non-evaluable arms (lines 272–296):** When `arm.get("readout_flags")` is `None`, line 274 only raises if `bucket == "evaluable"`. Thus an `"unevaluable"` (`not_evaluable*`) arm omitting `readout_flags` passes silently, and line 296 hardcodes `"old_fraction_present_in_every_readout": True` even if `readouts_checked == 0` (unlike `audit_strata_reporting.py:158`, which enforces `old_fraction is True` on every `unevaluable` entry).
 
 #### `analysis/export_desk_receipt.py`
-- **Read-only pinning & TOCTOU guard (lines 57–59, 123–153):** Verifies `research/evidence-gap-matrix.md` against `PINNED_EVIDENCE_GAP_MATRIX_SHA256 = "8ca4c4adc376c886256806d39aa78e94068d2d26353990b5fa484edd8d5ea9d7"`, runs `verify_paired_washout()`, re-hashes `results.json` bytes against `verified_paired["results_sha256"]` (lines 140–142), parses via `load_unique_json`, runs `verify_reporting_invariants()` + `scenario_summary()` + `audit_strata_file()`, and carries distinct per-status strata lists via `_strata_status_carriage()` (lines 66–98).
+- **Read-only pinning & TOCTOU guard (lines 57–59, 123–153):** Verifies `research/evidence-gap-matrix.md` against `PINNED_EVIDENCE_GAP_MATRIX_SHA256 = "c69398676b73286b799e742c7e756ffc0ce9928d62334f5f735edffebad8775e"`, runs `verify_paired_washout()`, re-hashes `results.json` bytes against `verified_paired["results_sha256"]` (lines 140–142), parses via `load_unique_json`, runs `verify_reporting_invariants()` + `scenario_summary()` + `audit_strata_file()`, and carries distinct per-status strata lists via `_strata_status_carriage()` (lines 66–98).
 - **v1 vs v2 schema support (lines 47–51, 116–122, 189–194, 252–254):** Defaults to `schema_version=1` (`iris-color-without-contacts/desk-receipt/1`) for backward compatibility with pinned `regen-workbench` checks, while `--schema-version 2` emits `reversible-iris-color-change/desk-receipt/2` with `legacy_project_id` and `legacy_schema` and strict non-clinical guardrails (`human_intervention_authorized: false`, `owner_wet_lab_gates_pending: true`, `scientific_review: "not_established_by_this_tool"`, lines 167–176).
 
 ---

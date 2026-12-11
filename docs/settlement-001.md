@@ -85,13 +85,15 @@ python3 -B -m unittest discover -s analysis -p 'test_settlement_contribution.py'
 | Artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
 | `examples/settlement-001/scenario.json` (vendored canonical scenario) | 6432 | `7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00` |
-| `examples/settlement-001/contribution.json` (committed contribution) | 7594 | `f23e60018ba012f42a732e27c2ae696347ec5ee9264747f6f732c360fd4de793` |
-| `research/evidence-gap-matrix.md` (read-only pin) | — | `8ca4c4adc376c886256806d39aa78e94068d2d26353990b5fa484edd8d5ea9d7` |
+| `examples/settlement-001/contribution.json` (committed contribution; regenerated 2026-12-11, hash-only change) | 7594 | `79defa13933f7c5e8e54626a211058407e269ad1f5125f1921e058f3bfa61b1c` |
+| `research/evidence-gap-matrix.md` (read-only pin) | — | `c69398676b73286b799e742c7e756ffc0ce9928d62334f5f735edffebad8775e` |
 | `analysis/washout-paired-design-simulation-run-2026-11-15/receipt.json` (read-only pin) | — | `1d148ac8e49a084824f42fedce94dfd74e1d621ce5d569e12329999ada575082` |
 | `analysis/washout-paired-design-simulation-run-2026-11-15/results.json` (read-only pin) | — | `15b93eb9598093d710c57f0074604968c39dd5fecc1f778e75523a8d2ad3a11d` |
 | `analysis/washout_design_assumptions.json` (read-only pin) | — | `c16af9c21afaea313eb5bead6d229f67eb7c3e42b98c1e69378d19c81dc9ef3f` |
 | `analysis/strata-reporting-fixture.json` (read-only pin) | — | `c4571e17852ba2775b478118ab6b42440d6c17e6c7a6cf7e5e3e01a59e2aa974` |
-| Serialized `desk-receipt/1` (`analysis/export_desk_receipt.py`) | 21957 | `6ed9608b6581c7bb5e1265f089d90eabde6b2c53984dbc918bbf127e4c58b662` |
+| Serialized `desk-receipt/1` (`analysis/export_desk_receipt.py`; regenerated 2026-12-11, hash-only change) | 21957 | `eba61fbe9e831d9f0228ed86686144049025e84dbbc53a2c32933ca860bdac4b` |
 | Serialized `iris-scenario-coverage-audit/1` (`analysis/audit_scenario_coverage.py`) | — | `42ef513796ed3b9f753e83956d57fdd435655ae8de29065313ba99e9f75b84ca` |
+
+Wave 8 regenerated the settlement example receipts on 2026-12-11; the regenerated files differ only in embedded pin digests, while scenario JSON and validator/contract files remain byte-unchanged.
 
 These digests check software reproducibility and archived file identity only; they do not establish scientific, biological, or clinical suitability.

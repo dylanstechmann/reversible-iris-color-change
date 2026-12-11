@@ -521,6 +521,7 @@ def check():
         ("withdrawal-evidence-run-2026-10-17", "outputs"),
         ("recovery-identifiability-run-2026-10-17", "outputs"),
         ("kt939-comparison-run-2026-10-22", "outputs"),
+        ("mst-cross-source-run-2026-12-11", "outputs"),
         ("hue-window-run-2026-10-26-calibrated", "outputs"),
         ("iris-atlas-run-2026-10-17", "outputs"),
         ("workbench-comparison-2026-10-17", "files"),
@@ -579,6 +580,25 @@ def check():
     reference = ROOT / "binding-benchmark-run-2026-10-17/pubchem/thiamidol.pubchem.json"
     if digest(reference) != comparison["reference_sha256"]:
         raise ValueError("KT-939 comparison reference differs from run receipt.")
+    mst = load_unique_json((ROOT / "mst-cross-source-run-2026-12-11" / "receipt.json").read_bytes())
+    if digest(ROOT / "compare_mst_sources_2026.py") != mst["script_sha256"]:
+        raise ValueError("MST cross-source script differs from run receipt.")
+    if digest(ROOT / "mst-cross-source-2026-assumptions.json") != mst["assumptions_sha256"]:
+        raise ValueError("MST cross-source assumptions differ from run receipt.")
+    for key in ("binding_benchmark_inputs_sha256", "source_table_rows_sha256"):
+        if digest(ROOT / ("binding_benchmark_inputs.json" if key.startswith("binding") else
+                          "binding-benchmark-run-2026-10-17/source_table_rows.json")) != mst["inputs"][key]:
+            raise ValueError("MST cross-source input differs from run receipt: " + key)
+    pinned = {"pdf": mst["sources"]["pdf"], "item_page": mst["sources"]["item_page"],
+              "source_pin": mst["sources"]["source_pin"]}
+    for name, spec in pinned.items():
+        path = ROOT.parent / spec["file"]
+        if path.stat().st_size != spec["bytes"] or digest(path) != spec["sha256"]:
+            raise ValueError("MST cross-source pin differs from run receipt: " + name)
+    for name, spec in mst["sources"]["pubchem"].items():
+        path = ROOT.parent / spec["file"]
+        if path.stat().st_size != spec["bytes"] or digest(path) != spec["sha256"]:
+            raise ValueError("MST cross-source PubChem pin differs from run receipt: " + name)
     prior_sources = load_unique_json((ROOT / "withdrawal-evidence-run-2026-10-17/sources.json").read_bytes())
     if comparison["source_xml_sha256"] != next(row["sha256"] for row in prior_sources if row["file"] == "kt939.xml"):
         raise ValueError("KT-939 XML source hash differs from qualified withdrawal snapshot.")

@@ -5,7 +5,7 @@ All scenario, washout, strata, and 7-site ocular boundary fixtures are synthetic
 These tests verify strict JSON parsing, vendored scenario v2 SHA-256 pinning,
 deterministic settlement-contribution/2 and settlement-desk-handoff/1 emission,
 all-9 not_assessed resource invariants across all 7 sites, fail-closed rejection
-paths, and read-only preservation of settlement-001 plus the 120-artifact archive
+paths, and read-only preservation of settlement-001 plus the 129-artifact archive
 — not scientific, biological, ocular-delivery, clinical, or habitation readiness.
 """
 from __future__ import annotations
@@ -81,17 +81,17 @@ from settlement_multisite import (  # noqa: E402
 )
 
 EXPECTED_CONTRIBUTION_V2_SHA256 = (
-    "e7345fdce7a05b253054466976fcf54d5f97e452ec002ca9135699045fac0836"
+    "33f194d0c53329eb406f2fdd3c7d04551c7072b9bbd401ef182884c7f89ddc6e"
 )
 EXPECTED_CONTRIBUTION_V2_BYTES = 37454
 
 EXPECTED_DESK_HANDOFF_SHA256 = (
-    "6e3906297aff72e51ddd613659abb2f2478fb1cba0e1aedb5227f963e72ba244"
+    "323263e3e38ab6987cb9e5601783b83a55d42c93ff3a64bd67591a128348d48b"
 )
 EXPECTED_DESK_HANDOFF_BYTES = 6872
 
 EXPECTED_S001_CONTRIBUTION_SHA256 = (
-    "f23e60018ba012f42a732e27c2ae696347ec5ee9264747f6f732c360fd4de793"
+    "79defa13933f7c5e8e54626a211058407e269ad1f5125f1921e058f3bfa61b1c"
 )
 EXPECTED_S001_CONTRIBUTION_BYTES = 7594
 
@@ -105,13 +105,13 @@ EXPECTED_ASSUMPTIONS_SHA256 = (
     "c16af9c21afaea313eb5bead6d229f67eb7c3e42b98c1e69378d19c81dc9ef3f"
 )
 EXPECTED_DESK_RECEIPT_SHA256 = (
-    "6ed9608b6581c7bb5e1265f089d90eabde6b2c53984dbc918bbf127e4c58b662"
+    "eba61fbe9e831d9f0228ed86686144049025e84dbbc53a2c32933ca860bdac4b"
 )
 EXPECTED_DESK_RECEIPT_BYTES = 21957
 EXPECTED_COVERAGE_AUDIT_SHA256 = (
     "42ef513796ed3b9f753e83956d57fdd435655ae8de29065313ba99e9f75b84ca"
 )
-EXPECTED_SELECTED_ARTIFACTS = 120
+EXPECTED_SELECTED_ARTIFACTS = 129
 
 
 class ScenarioV2PinTests(unittest.TestCase):
@@ -585,7 +585,7 @@ class SettlementMultisiteCLITests(unittest.TestCase):
         cov_bytes = serialize_coverage_audit(audit_scenario_coverage_files()).encode("utf-8")
         self.assertEqual(sha256_bytes(cov_bytes), EXPECTED_COVERAGE_AUDIT_SHA256)
 
-        # Existing 120-artifact archive verifier intact
+        # Existing 129-artifact archive verifier intact
         output = subprocess.check_output(
             [sys.executable, "-B", str(ROOT / "verify_artifacts.py")],
             cwd=str(ROOT),

@@ -71,30 +71,30 @@ from settlement_006_contribution import (  # noqa: E402
 from settlement_contribution import REPO_NAME, ZONE_ID  # noqa: E402
 
 EXPECTED_GATE_SUMMARY_SHA256 = (
-    "b6d5e1c275389614c12688e0ff9488250bfd9e4579da85a28fc9d6f9fe5bd95c"
+    "c8d4bfa41e127b24be0dc6d15a4eec72d9d6383fa492aabd236b880d8477931d"
 )
 EXPECTED_GATE_SUMMARY_BYTES = 21385
 
 EXPECTED_CONTRIBUTION_V6_SHA256 = (
-    "a7d6fe4229f13062fceda3fc8948483b2a15d605e953ca3f33777e5a920f8104"
+    "a53725d4b841532f1dee9624bc7bad823b43ee8e526efa2972a6e100e1106005"
 )
 EXPECTED_CONTRIBUTION_V6_BYTES = 12830
 
 PRIOR_WAVE_PINS = (
     (REPO_ROOT / "examples/settlement-001/scenario.json", 6432, "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00"),
-    (REPO_ROOT / "examples/settlement-001/contribution.json", 7594, "f23e60018ba012f42a732e27c2ae696347ec5ee9264747f6f732c360fd4de793"),
+    (REPO_ROOT / "examples/settlement-001/contribution.json", 7594, "79defa13933f7c5e8e54626a211058407e269ad1f5125f1921e058f3bfa61b1c"),
     (REPO_ROOT / "examples/settlement-002/scenario.json", 9129, "6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea"),
-    (REPO_ROOT / "examples/settlement-002/contribution.json", 37454, "e7345fdce7a05b253054466976fcf54d5f97e452ec002ca9135699045fac0836"),
-    (REPO_ROOT / "examples/settlement-002/desk-handoff.json", 6872, "6e3906297aff72e51ddd613659abb2f2478fb1cba0e1aedb5227f963e72ba244"),
+    (REPO_ROOT / "examples/settlement-002/contribution.json", 37454, "33f194d0c53329eb406f2fdd3c7d04551c7072b9bbd401ef182884c7f89ddc6e"),
+    (REPO_ROOT / "examples/settlement-002/desk-handoff.json", 6872, "323263e3e38ab6987cb9e5601783b83a55d42c93ff3a64bd67591a128348d48b"),
     (REPO_ROOT / "examples/settlement-003/scenario.json", 11221, "c5ec0463af9f6ed752ff8cb39713ca837bd8c80b98f7d0114fa46f3c4c8219c6"),
-    (REPO_ROOT / "examples/settlement-003/operations-contribution.json", 7001, "ef29060149d37b6057fef7ae24476e7e5bf75918714b58c6ecaf504466a1cf27"),
+    (REPO_ROOT / "examples/settlement-003/operations-contribution.json", 7001, "f8f65125fab9c1fbcb375f92f058f8da9c750f0edfd67b3309ac27f7a1a3d2db"),
     (ROOT / "settlement_operations.py", 43666, "fb45a5010c0db2917913efa9fc7dfab8d63b81b9a0612ff7718751b9122ec402"),
     (REPO_ROOT / "examples/settlement-004/scenario.json", 12094, "a6294aebab8d506ac3039c3cfb3256060952581cf8ce54d9908264246b12846b"),
-    (REPO_ROOT / "examples/settlement-004/operations-contribution.json", 7989, "55ff573dda7ce447ad8b4df6c32bd8ce18d7f246a3b2792b159dbbacaa12e9de"),
+    (REPO_ROOT / "examples/settlement-004/operations-contribution.json", 7989, "f93faba1831f8c4126d5e7e074be2d8629b2fccc5fc28360b52dfdf3141c763a"),
     (ROOT / "settlement_004_contract.py", 47100, "79caca0e4e5c874382bf08ba822a8ce6b73cd934e2cd99ef1244705afa416a47"),
     (ROOT / "settlement_004_contribution.py", 25465, "9c482541793f8933d18bb83a13ec997a3432d076cc7a3214e6bf836785129950"),
     (REPO_ROOT / "examples/settlement-005/scenario.json", 15581, "0be359efe13d7fd471f9e825d8a384507638dda0080895e984ff94ad61611217"),
-    (REPO_ROOT / "examples/settlement-005/operations-contribution.json", 9962, "d34e5f2ab8e53db290b0c7a544183c48c7bff2bc0f27cd572be94d948dc8554e"),
+    (REPO_ROOT / "examples/settlement-005/operations-contribution.json", 9962, "122a19bbec92255cdbd8fb0845b6855e65db84a7be4a28f01b5b4baa5f79cc09"),
     (ROOT / "settlement_005_contract.py", 66976, "e7835fac2ac0c7d4af753f0c92c229546ca0ee2c5e6a015a1b4ac8db3dfd5607"),
     (ROOT / "settlement_005_contribution.py", 30415, "5d059d3a2968ac8a6e441476da5607bfb537b746ea27eead83efffce8bac4b62"),
 )

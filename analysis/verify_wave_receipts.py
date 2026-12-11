@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only cryptographic receipt verifier for Wave 1-6 analysis runs (2026-12-06..07).
+"""Read-only cryptographic receipt verifier for Wave 1-8 analysis runs (2026-12-06..11).
 
 Verifies every `analysis/*-2026-12-*/receipt.json` manifest against live files on disk:
 - Rejects duplicate JSON keys and non-finite constants (`NaN`/`Infinity`) in receipts.
@@ -312,7 +312,7 @@ def verify_all_wave_receipts(
     repo_root: Path = REPO_ROOT,
     *,
     glob_pattern: str = "*-2026-12-*/receipt.json",
-    min_runs: int = 11,
+    min_runs: int = 13,
     check_explorer: bool = False,
 ) -> dict[str, Any]:
     receipt_paths = sorted(analysis_dir.glob(glob_pattern))
@@ -355,7 +355,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--analysis-dir", type=Path, default=DEFAULT_ANALYSIS_DIR)
     parser.add_argument("--repo-root", type=Path, default=REPO_ROOT)
     parser.add_argument("--glob", default="*-2026-12-*/receipt.json")
-    parser.add_argument("--min-runs", type=int, default=11)
+    parser.add_argument("--min-runs", type=int, default=13)
     parser.add_argument("--check-explorer", action="store_true")
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args(argv)

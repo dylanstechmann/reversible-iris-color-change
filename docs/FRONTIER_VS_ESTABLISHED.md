@@ -19,7 +19,7 @@ biological or clinical evidence.
 - The read-only paired archived verifier passed: it verified the receipted
   results and report, frozen assumptions, and four runtime sources before
   computing the nested-design comparison.
-- The general read-only archived verifier passed for **120 selected artifacts**,
+- The general read-only archived verifier passed for **129 selected artifacts**,
   with analysis scripts matching their receipts. These checks establish the
   tested software behavior and archived file identity, not scientific validity.
 - The archived scenarios contain descriptive per-design counts of distinct
@@ -83,7 +83,7 @@ with no skips. The archived paired verifier with `--compare-nested`,
 `--scenario-summary`, and `--ratio-cutoff 1.497` verified two outputs, four
 sources, and the frozen assumptions. The full-to-minimal `ratio_1_50`
 comparison had one strict-ratio disagreement at 1.497 and zero at each of
-1.49, 1.50, and 1.51. The general verifier passed **120 selected artifacts**.
+1.49, 1.50, and 1.51. The general verifier passed **129 selected artifacts**.
 Archived artifact and receipt bytes are unchanged. Counts remain descriptive
 per scenario; nested/reused/common-random-number records are not independent,
 and no pooled fractions, Wilson intervals, or significance tests were added.
@@ -111,7 +111,7 @@ single disagreement is MNT-1 replicate 0 (1.495056284293369 versus
 synthetic_donor_1 is 1/1 with no disagreement; synthetic_donor_2 has no
 matched evaluable pairs and 0/0 below counts. Fresh validation passed
 **132/132** analysis tests in 30.627 seconds and the general verifier again
-passed **120 selected artifacts**. All counts stay within scenario and system;
+passed **129 selected artifacts**. All counts stay within scenario and system;
 no pooled-scenario aggregate, Wilson interval, significance test, probability,
 independent-replication claim, or preferred design is added.
 
@@ -119,17 +119,21 @@ independent-replication claim, or preferred design is added.
 
 This addendum applies strictly to the additive 2026-12-06 computational analyses,
 interactive explorer, cryptographic receipt verifier, and synthetic Gate G0b
-evaluator fixtures. It preserves the original 2026-11-28 boundary above without
-modifying any pinned historical run (`2026-10-17..26`, `2026-11-09`,
-`settlement-001..007`), `analysis/verify_artifacts.py`, `analysis/evaluate_gates.py`,
-`analysis/gate_criteria.json`, or `.github/workflows/paired-washout.yml`.
+evaluator fixtures. It preserved the original 2026-11-28 boundary above and, at the
+time, did not modify any pinned historical run (`2026-10-17..26`, `2026-11-09`),
+`analysis/evaluate_gates.py`, `analysis/gate_criteria.json`, or
+`.github/workflows/paired-washout.yml`. Wave 8 later regenerated the
+`settlement-001..007` artifacts, docs and tests with hash-only changes and added
+MST pin checks to `analysis/verify_artifacts.py` (see the Wave 8 addendum).
 
 ### Established within software, archive, and deterministic-computation scope
 
 - **Historical archive integrity unchanged:** `analysis/verify_artifacts.py`
-  continues to pass **120/120 selected historical artifacts** with generating
-  scripts matching their receipts; `export_desk_receipt.py` default v1 output
-  remains byte-identical (`6ed9608b6581…`).
+  passes **129/129 selected historical artifacts** with generating scripts
+  matching their receipts. The `export_desk_receipt.py` default v1 output was
+  later regenerated in Wave 8 with hash-only changes and is now 21,957 bytes at
+  `eba61fbe9e831d9f0228ed86686144049025e84dbbc53a2c32933ca860bdac4b`
+  (formerly `6ed9608b6581…`), matching `analysis/test_settlement_contribution.py:78`.
 - **Unified Wave 1–3 cryptographic receipt verification:**
   `analysis/verify_wave_receipts.py --check-explorer` (wired into
   `.github/workflows/wave-analysis-checks.yml`) verifies all **9** additive
@@ -174,7 +178,7 @@ modifying any pinned historical run (`2026-10-17..26`, `2026-11-09`,
 
 ## Update — Wave 5 parameter uncertainty/PRCC sensitivity, R1 audit, CRO pre-review & Pages workflow (2026-12-06, agent-run)
 
-This addendum covers the additive Wave 5 uncertainty/sensitivity expansion, R1 adversarial audit, R4 CRO pre-review package, and GitHub Pages explorer workflow. All prior `2026-11-28` and Waves 1–4 sections above are preserved verbatim, and all pinned historical artifacts (`2026-10-17..26`, `2026-11-09`, `settlement-001..007`), `analysis/verify_artifacts.py`, `analysis/evaluate_gates.py`, `analysis/gate_criteria.json`, `.github/workflows/paired-washout.yml`, and open PR #3 remain untouched.
+This addendum covers the additive Wave 5 uncertainty/sensitivity expansion, R1 adversarial audit, R4 CRO pre-review package, and GitHub Pages explorer workflow. All prior `2026-11-28` and Waves 1–4 sections above are preserved verbatim, and all pinned historical artifacts (`2026-10-17..26`, `2026-11-09`), `analysis/evaluate_gates.py`, `analysis/gate_criteria.json`, `.github/workflows/paired-washout.yml`, and open PR #3 remained untouched at the time. Wave 8 later regenerated the `settlement-001..007` artifacts, docs and tests with hash-only changes and added MST pin checks to `analysis/verify_artifacts.py` (see the Wave 8 addendum).
 
 ### Established within software, archive, and deterministic-computation scope
 
@@ -189,7 +193,7 @@ This addendum covers the additive Wave 5 uncertainty/sensitivity expansion, R1 a
 
 ## Update — Wave 6 structural-model & regimen stress tests, verifier hardening & live Pages favicon polish (2026-12-07, agent-run)
 
-This addendum covers the additive Wave 6 structural-assumption stress module (`analysis/simulate_structural_regimen_stress.py`), receipt-verifier strict JSON hardening, and live GitHub Pages (`https://dylanstechmann.github.io/reversible-iris-color-change/`) explorer/favicon update following PR #10 merge (`5a6012b`). All prior sections above and all pinned historical artifacts (`2026-10-17..26`, `2026-11-09`, `2026-11-10`, `2026-11-15`, `settlement-001..007`), `analysis/verify_artifacts.py`, `analysis/evaluate_gates.py`, `analysis/gate_criteria.json`, `.github/workflows/paired-washout.yml`, and open PR #3 remain untouched.
+This addendum covers the additive Wave 6 structural-assumption stress module (`analysis/simulate_structural_regimen_stress.py`), receipt-verifier strict JSON hardening, and live GitHub Pages (`https://dylanstechmann.github.io/reversible-iris-color-change/`) explorer/favicon update following PR #10 merge (`5a6012b`). All prior sections above and all pinned historical artifacts (`2026-10-17..26`, `2026-11-09`, `2026-11-10`, `2026-11-15`), `analysis/evaluate_gates.py`, `analysis/gate_criteria.json`, `.github/workflows/paired-washout.yml`, and open PR #3 remained untouched at the time. Wave 8 later regenerated the `settlement-001..007` artifacts, docs and tests with hash-only changes and added MST pin checks to `analysis/verify_artifacts.py` (see the Wave 8 addendum).
 
 ### Established within software, archive, and deterministic-computation scope
 
@@ -209,7 +213,7 @@ This addendum covers the additive Wave 6 structural-assumption stress module (`a
 
 ## Update — Wave 7 corrected chemistry-comparator reconciliation (2026-12-08, agent-run)
 
-This addendum covers the additive Wave 7 corrected comparator set that closes the two medium Wave 1–4 audit findings (`load_mst_fingerprints` 8/11 fallback and the isovaleryl KT-939 drift). All prior sections above and all pinned historical artifacts (`2026-10-17..26`, `2026-11-09`, `2026-11-10`, `2026-11-15`, `settlement-001..007`), `analysis/verify_artifacts.py`, `analysis/evaluate_gates.py`, `analysis/gate_criteria.json`, `.github/workflows/paired-washout.yml`, and open PR #3 remain untouched; the archived `ocular-prodrug-library-2026-12-06` and `structural-modeling-2026-12-06` outputs are byte-identical.
+This addendum covers the additive Wave 7 corrected comparator set that closes the two medium Wave 1–4 audit findings (`load_mst_fingerprints` 8/11 fallback and the isovaleryl KT-939 drift). All prior sections above and all pinned historical artifacts (`2026-10-17..26`, `2026-11-09`, `2026-11-10`, `2026-11-15`), `analysis/evaluate_gates.py`, `analysis/gate_criteria.json`, `.github/workflows/paired-washout.yml`, and open PR #3 remained untouched at the time; the archived `ocular-prodrug-library-2026-12-06` and `structural-modeling-2026-12-06` outputs are byte-identical. Wave 8 later regenerated the `settlement-001..007` artifacts, docs and tests with hash-only changes and added MST pin checks to `analysis/verify_artifacts.py` (see the Wave 8 addendum).
 
 ### Established within software, archive, and deterministic-computation scope
 
@@ -220,3 +224,18 @@ This addendum covers the additive Wave 7 corrected comparator set that closes th
 ### Frontier and not established (scientific and experimental scope)
 
 - **2D similarity and one conformer per compound remain proxies:** Morgan Tanimoto is not an affinity predictor, and a single deterministic ETKDGv3 embedding is neither a conformational ensemble nor a docking score. Neither the corrected nearest references nor the `12.50`/`14.74 Å` spans establish ocular permeation, melanin binding, efficacy, safety, or human iris-color change; archived reports retain their original values, so cite the Wave 7 run for corrected comparator numbers.
+
+## Update — Wave 8 settlement-pin reconciliation and 2020-vs-2026 MST cross-source increment (2026-12-11, agent-run)
+
+This addendum records Wave 8, which supersedes the blanket "untouched" scope in the earlier addenda for the settlement surface only. The nine settlement example receipts (`settlement-001..007` contribution, desk-handoff, operations-contribution and gate-readiness-summary where applicable), the seven settlement docs and their tests were regenerated after the evidence-gap matrix gained the binding-comparator note; the regenerated receipt bytes differ only in embedded pin digests. `analysis/export_desk_receipt.py` and `analysis/gate_readiness_summary.py` changed only to emit and pin the refreshed values, and `analysis/verify_artifacts.py` gained additive MST cross-source pin checks. The protected pre-existing runs `binding-benchmark-run-2026-10-17` and `washout-paired-design-simulation-run-2026-11-15` plus `binding_benchmark_inputs.json` remain byte-unchanged.
+
+### Established within software, archive, and deterministic-computation scope
+
+- **Regenerated settlement pins are hash-only:** the default `desk-receipt/1` output is now 21,957 bytes at `eba61fbe9e831d9f0228ed86686144049025e84dbbc53a2c32933ca860bdac4b`, matching the pin at `analysis/test_settlement_contribution.py:78`; `research/evidence-gap-matrix.md` is 14,113 bytes at `c69398676b73286b799e742c7e756ffc0ce9928d62334f5f735edffebad8775e`. Settlement scenario JSON and validator/contract files remain byte-unchanged.
+- **Pinned 2020-vs-2026 MST cross-source transcription benchmark:** `analysis/compare_mst_sources_2026.py` re-extracts Vanhanen et al. 2026 Tables 2 and 3 (10 and 9 rows) from the pinned CC BY 4.0 PDF (`982fa2e8…09d6e`, 3,933,635 bytes) and fails closed on the exact 9 probes / 5 shared / 3 2026-only partition, N/A methotrexate and excluded penicillin G run 3. Five paired compounds give a geometric mean Kd ratio of `1.630` (bootstrap 95% CI `0.689–4.558`), Bland–Altman log2 bias `0.705`, Spearman `0.700`, any-run overlap `5/5`, all-run overlap `4/5` (penicillin `1/2`), and source-class agreement `5/5`. The receipt pins the script (`a7fc71b37e72d06c9c931df1b8a1a88b9589664b4c5ff970feca6f8c6f68053d`), assumptions (`8f47c1b0f7276a15643b707f64c2427323d8117b255960c8b3d1004ca8e0e0d6`) and source table (`d98288291f23d2122a7320b374ef61d056853317e6686ebdf3445f73eb8cc3fd`); the receipt itself hashes to `af3570353ebfc5477d60e327a6c5da4366bf9069226f1172da49db1eeda9cb8c`.
+- **Classification agreement is largely a literature/transcription check:** the 2026 "Previous classification" column repeats prior-literature labels rather than remeasuring classes, and 4/5 entries cite Hellinen 2020 via references 1 and 2 (`analysis/mst-cross-source-2026-assumptions.json:410`). The `5/5` result is retained but is not independent concordance.
+
+### Frontier and not established (scientific and experimental scope)
+
+- **MST deltas do not establish affinity or iris behaviour:** the panels share senior authors, laboratory lineage, synthetic melanin supplier and core MST approach; only five compounds are paired, the bootstrap interval is wide, method changes are confounded with source differences, and neither run measures iris tissue, ocular exposure, free drug, recovery or withdrawal.
+- **Classification levels are coarse:** the extreme→high and mixed→high mappings are imposed for comparability, and agreement hides Kd ratios from 0.35 to 10.7. No gate status, threshold, affinity prediction or clinical claim changes.
