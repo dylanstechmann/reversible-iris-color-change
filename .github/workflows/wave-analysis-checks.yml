@@ -22,17 +22,25 @@ jobs:
           python -m pip install --only-binary=:all: numpy scipy matplotlib rdkit pypdf==7.3.1
       - name: Verify pinned artifact SHA-256 receipts
         run: python -B analysis/verify_artifacts.py
-      - name: Verify Wave 1-8 SHA-256 receipts and explorer determinism
+      - name: Verify Wave 1-9 SHA-256 receipts and explorer determinism
         run: python -B analysis/verify_wave_receipts.py --check-explorer
+      - name: Verify Wave 9 synthetic washout-identifiability receipt independently
+        run: |
+          python -B analysis/verify_washout_identifiability.py \
+            --run analysis/washout-identifiability-sweep-run-2026-12-15 \
+            --assumptions analysis/washout_identifiability_assumptions.json \
+            --receipt-sha256 54ec92c8254636523256911e404fab4f7bdd15f6466006b4f58037a8e1f0edd6
       - name: Verify settlement gate readiness when present on branch
         run: |
           if [ -f analysis/gate_readiness_summary.py ]; then
             python -B analysis/gate_readiness_summary.py check
           fi
-      - name: Run offline Wave 1-8 receipt, PK, MST cross-source, optics, uncertainty, structural stress, HERC2, chemistry reconciliation & explorer tests
+      - name: Run offline Wave 1-9 receipt, PK, MST cross-source, optics, uncertainty, structural stress, HERC2, chemistry reconciliation & explorer tests
         run: |
           python -B -m unittest \
             analysis/test_strata_and_desk_receipt.py \
+            analysis/test_washout_identifiability.py \
+            analysis/test_verify_washout_identifiability.py \
             analysis/test_prodrug_ocular_pk.py \
             analysis/test_herc2_rs12913832_editing.py \
             analysis/test_coupled_pk_optics.py \
