@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T07:46:58.699788+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "human BACE2 ligand bound crystal structure inhibitor",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "ef1c2051197c999c57af7775e2ef17c02a065bac8aae06b3e60167107faa29a0",
+      "bytes": 4560
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "552c35645a7261110ad3313bed19eaa669b67c15a7678cac2b8d6dc13e02cb0a",
+      "bytes": 273
+    },
+    "openalex.json": {
+      "sha256": "27bc1cf3a0e60bb2e182b196b94823ba2e85c6986ffc19991c1d448c957b6ebc",
+      "bytes": 492009
+    },
+    "parameters.json": {
+      "sha256": "f901dbb168dd0496e1e5cd888ea875b244df651d9910919d6d2048d4535ca4aa",
+      "bytes": 280
+    },
+    "pubmed.json": {
+      "sha256": "e46c6003cc531ef55d0ec031706ce8b8bf3265ba8af3a8d1792d6c8d8ec67d03",
+      "bytes": 4112
+    },
+    "result.json": {
+      "sha256": "c53f915c1484ba10e5e5ffdafe0959ddcde4c47c34570f3bb9359d3650c857c2",
+      "bytes": 6375
+    },
+    "submission.json": {
+      "sha256": "ef1c2051197c999c57af7775e2ef17c02a065bac8aae06b3e60167107faa29a0",
+      "bytes": 4560
+    }
+  }
+}

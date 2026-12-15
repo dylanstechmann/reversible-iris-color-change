@@ -1,0 +1,118 @@
+{
+  "schema": "reversible-iris-color-change/bace-ligand-preparation-plan/1",
+  "docking_executed": false,
+  "docking_ready": false,
+  "candidate_promotion_allowed": false,
+  "native_reference_rule": "use the committed deposited-frame SDF; never replace it with a generated conformer; exact isomeric InChIKey round-trip required",
+  "stereo_rule": "preserve CCD/Desk isomeric stereo; lanabecestat and provisional neighbors remain not_docking_ready while unspecified stereo remains",
+  "protonation_tautomer_rule": "deposited/CCD form is the primary labeled state; any alternative protonation/tautomer is a separate named input and result; no pooled interpretation",
+  "conformer_settings": {
+    "native_redocking": "single deposited conformer as the input pose; flexible sampling only inside the docking run; all modes retained",
+    "candidate_future": "ETKDGv3 only after controls pass; exact stereo and state-specific input; no candidate conformers generated in this wave"
+  },
+  "pdbqt_ligand_tool": {
+    "name": "Meeko",
+    "version": "0.8.0",
+    "status": "proposed_not_installed_or_executed"
+  },
+  "entries": [
+    {
+      "ligand_name": "verubecestat",
+      "status": "paired_native_reference__not_docking_ready",
+      "full_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+      "structure_linkage": "7D2V;7D5B",
+      "blocker": "receptor preparation, protonation variants, PDBQT conversion, and paired native redocking not executed"
+    },
+    {
+      "ligand_name": "compound22",
+      "status": "paired_native_reference__not_docking_ready",
+      "full_inchikey": "DZTJZUAOGBUBNK-HXUWFJFHSA-N",
+      "structure_linkage": "6JSN;6JSZ",
+      "blocker": "receptor preparation, protonation variants, PDBQT conversion, and paired native redocking not executed"
+    },
+    {
+      "ligand_name": "compound7",
+      "status": "paired_native_reference__not_docking_ready",
+      "full_inchikey": "GBDJTQDCHCBNSY-HSZRJFAPSA-N",
+      "structure_linkage": "7D5A;7D5U",
+      "blocker": "receptor preparation, protonation variants, PDBQT conversion, and paired native redocking not executed"
+    },
+    {
+      "ligand_name": "compound6",
+      "status": "paired_native_reference__not_docking_ready",
+      "full_inchikey": "LQVIUEMPEFSVOL-CPRIZNHFSA-N",
+      "structure_linkage": "7F1D;7F1G",
+      "blocker": "receptor preparation, protonation variants, PDBQT conversion, and paired native redocking not executed"
+    },
+    {
+      "ligand_name": "NB-360",
+      "status": "singleton_native_reference__not_docking_ready",
+      "full_inchikey": "BQFHTVUWPJXLOW-VQTJNVASSA-N",
+      "structure_linkage": "7B1Q",
+      "blocker": "receptor preparation, protonation variants, PDBQT conversion, and paired native redocking not executed"
+    },
+    {
+      "ligand_name": "AM-6494",
+      "status": "singleton_native_reference__not_docking_ready",
+      "full_inchikey": "IPUJINDWAGRAHN-KNXBSLHKSA-N",
+      "structure_linkage": "6PZ4",
+      "blocker": "receptor preparation, protonation variants, PDBQT conversion, and paired native redocking not executed"
+    },
+    {
+      "ligand_name": "CNP520",
+      "status": "singleton_native_reference__not_docking_ready",
+      "full_inchikey": "PSBBWFNMHDUTRH-DLBZAZTESA-N",
+      "structure_linkage": "6EQM",
+      "blocker": "receptor preparation, protonation variants, PDBQT conversion, and paired native redocking not executed"
+    },
+    {
+      "ligand_name": "lanabecestat",
+      "status": "identity_or_close_analog__not_docking_ready",
+      "full_inchikey": "WKDNQONLGXOZRG-BOPKNSRXSA-N",
+      "structure_linkage": "none; no protein-bound native reference",
+      "blocker": "no native-pose reference and two additional unspecified-stereo flags"
+    },
+    {
+      "ligand_name": "PF-06751979",
+      "status": "identity_or_close_analog__not_docking_ready",
+      "full_inchikey": "ZLZUHACSRMOLLV-RAALSFIWSA-N",
+      "structure_linkage": "none; CCDC 1829109 is small-molecule only",
+      "blocker": "no protein-bound native-pose reference; protonation/tautomer preparation unresolved"
+    },
+    {
+      "ligand_name": "BACE2-IN-1/3l",
+      "status": "identity_or_close_analog__not_docking_ready",
+      "full_inchikey": "KQGVKXJLEHXBDS-CBHGIOBQSA-N",
+      "structure_linkage": "none; published BACE2 binding mode is computational",
+      "blocker": "no experimental BACE2-3l native pose"
+    },
+    {
+      "ligand_name": "JNJ-67569762",
+      "status": "identity_or_close_analog__not_docking_ready",
+      "full_inchikey": "NDIQAOIHFVWZJQ-NHCUHLMSSA-N",
+      "structure_linkage": "7N66 BACE1 compound12; not extracted in this wave",
+      "blocker": "7N66/7N4N are different ligands; not an exact pair"
+    },
+    {
+      "ligand_name": "BACE2 compound36",
+      "status": "identity_or_close_analog__not_docking_ready",
+      "full_inchikey": "XXQXCRMADCRFEB-WOJBJXKFSA-N",
+      "structure_linkage": "7N4N BACE2 compound36; not extracted in this wave",
+      "blocker": "7N66/7N4N are different ligands; not an exact pair"
+    },
+    {
+      "ligand_name": "provisional_neighbor_CID57387166",
+      "status": "provisional_neighbor__not_docking_ready",
+      "full_inchikey": "OYVJXWZSTBCONR-UHFFFAOYSA-N",
+      "structure_linkage": "none",
+      "blocker": "undefined stereo and no native-pose reference; no property or activity inheritance"
+    },
+    {
+      "ligand_name": "provisional_neighbor_CID67979311",
+      "status": "provisional_neighbor__not_docking_ready",
+      "full_inchikey": "YTYDNLGBBFZDFG-UHFFFAOYSA-N",
+      "structure_linkage": "none",
+      "blocker": "undefined stereo and no native-pose reference; no property or activity inheritance"
+    }
+  ]
+}

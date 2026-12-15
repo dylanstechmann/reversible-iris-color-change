@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T07:48:28.546529+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "BACE2 selective inhibitor structure based design",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "4a9191d62ff5477dbe66dc50a5c7eba3ac90902375c62d54c2517403c599ad58",
+      "bytes": 4556
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "af710a256ac5de1f816e9818a440633318dfc376ed1a7e110cf9071ce3b48ce1",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "c183e06939ebd82aa1f0882387831e2b2945f11e43f688cae172a5a23f30a8da",
+      "bytes": 130474
+    },
+    "openalex.json": {
+      "sha256": "cbb0965311a8ae4ca18e7ef022062288460d168f3feb674284e215591d06e0ce",
+      "bytes": 436303
+    },
+    "parameters.json": {
+      "sha256": "b429b22a7e58f185764b1ba247d32280685714041f07aae66a12e3b9d375ebc2",
+      "bytes": 276
+    },
+    "pubmed.json": {
+      "sha256": "89c916edb03458bf787c02556ed2feb24760e621046a41b47d07c9637a9f1170",
+      "bytes": 43726
+    },
+    "result.json": {
+      "sha256": "9df76b6583a1069fc259fec203220c9843351e5ec1c017e2a5b6d7cd9fbea44b",
+      "bytes": 41886
+    },
+    "submission.json": {
+      "sha256": "4a9191d62ff5477dbe66dc50a5c7eba3ac90902375c62d54c2517403c599ad58",
+      "bytes": 4556
+    }
+  }
+}

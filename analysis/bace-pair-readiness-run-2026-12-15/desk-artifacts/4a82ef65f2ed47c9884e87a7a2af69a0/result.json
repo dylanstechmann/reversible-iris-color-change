@@ -1,0 +1,40 @@
+{
+  "molecules": [
+    {
+      "label": "Umibecestat",
+      "cid": 88602735,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/88602735",
+      "smiles": "C[C@@]1(c2nc(NC(=O)c3ncc(C(F)(F)F)cc3Cl)ccc2F)CO[C@@](C)(C(F)(F)F)C(N)=N1",
+      "record": {
+        "CID": 88602735,
+        "MolecularWeight": "513.8",
+        "SMILES": "C[C@]1(CO[C@@](C(=N1)N)(C)C(F)(F)F)C2=C(C=CC(=N2)NC(=O)C3=C(C=C(C=N3)C(F)(F)F)Cl)F",
+        "ConnectivitySMILES": "CC1(COC(C(=N1)N)(C)C(F)(F)F)C2=C(C=CC(=N2)NC(=O)C3=C(C=C(C=N3)C(F)(F)F)Cl)F",
+        "InChIKey": "PSBBWFNMHDUTRH-DLBZAZTESA-N",
+        "IUPACName": "N-[6-[(3R,6R)-5-amino-3,6-dimethyl-6-(trifluoromethyl)-2H-1,4-oxazin-3-yl]-5-fluoro-2-pyridinyl]-3-chloro-5-(trifluoromethyl)pyridine-2-carboxamide",
+        "Title": "Umibecestat"
+      },
+      "status": "computed descriptors",
+      "mw": 513.801,
+      "logp": 4.464,
+      "tpsa": 102.49,
+      "hbd": 2,
+      "hba": 6,
+      "rotatable": 3,
+      "pains": [],
+      "unspecified_stereo": 0,
+      "similarity": 1.0,
+      "image": "/api/artifact/4a82ef65f2ed47c9884e87a7a2af69a0/pubchem-88602735.png"
+    }
+  ],
+  "snapshots": [
+    {
+      "file": "pubchem-reference.json",
+      "sha256": "f176829178602d91439785ff692c333049e510020b073fc51454763c1c2af0bc",
+      "receipt": "1797321302681635441_desk-fetch.json"
+    }
+  ],
+  "rdkit_version": "2026.09.3",
+  "identity_note": "",
+  "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+}

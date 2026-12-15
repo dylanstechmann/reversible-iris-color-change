@@ -1,0 +1,318 @@
+{
+  "id": "dca885c0b4c240e7b3fecc45ecebec7b",
+  "kind": "search",
+  "blueprint_id": "e76067b152af423186516d038575e59b",
+  "campaign_id": "347ec4c4709c4541adba587da4e78375",
+  "created_utc": "2026-12-15T07:49:15.689842+00:00",
+  "status": "complete",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "lanabecestat AZD3293 crystal structure BACE1 PDB",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "submission_sha256": "79eacad6b5b2cea08bc75b01c9698cfc7612959982b36423aa52644cd478e6b1",
+  "result": {
+    "hits": [
+      {
+        "provider": "europepmc",
+        "title": "Integrated Virtual Screening and Molecular Electrostatic Surface Potential Descriptors for Predicting BACE1 Inhibitor Interactions in Alzheimer's Disease.",
+        "url": "https://europepmc.org/article/MED/42626185",
+        "date": "2026-08-07",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "42626185",
+        "doi": "10.1021/acsomega.6c02969",
+        "abstract": "Developing brain-penetrant BACE1 inhibitors remains a major challenge in Alzheimer's disease. Unlike conventional studies focusing solely on binding affinity, this work presents an integrated computational pipeline that prioritizes both potency and pharmacokinetic developability from the outset. A robust quantitative structure-activity relationship (QSAR) model was built for 41 N-(pyridin-3-yl)-picolinamide derivatives using Molecular Electrostatic Surface Potential (MESP) descriptors. Principal component analysis identified three key electrostatic features - mean MESP, variance of negative MESP, and number of local MESP maxima/minima as drivers of BACE1 inhibitory activity. A key novelty is the early integration of Absorption, Distribution, Metabolism, Excretion and Toxicity (ADMET) filtering, using ADMETlab 3.0, to ensure blood-brain barrier (BBB) permeability and low P-glycoprotein efflux properties whose absence contributed to the failure of several clinical BACE1 inhibitors. Only compound N-[3-[(1S,5S,6S)-3-amino-1-(difluoromethyl)-5-(fluoromethyl)-2-thia-4-azabicyclo[4.1.0]-hept-3-en-5-yl]-4-fluorophenyl]-5-chloropyrazine-2-carboxamide (5) simultaneously satisfied the criteria for high predicted potency, favorable BBB penetration, low PgP efflux, and good synthetic accessibility. Molecular docking revealed that compound 5 binds strategically to the S1 and S3 substrate-recognition pockets through hydrogen bonds with THR280, GLN121, LYS155, as well as a halogen interaction with ARG283, while avoiding direct interaction with the catalytic dyad. This binding mode balances affinity and permeability, distinguishing compound 5 from clinically unsuccessful inhibitors. The practical implication is a rational framework that rapidly prioritizes candidates with high potency and favorable Central Nervous System (CNS) drug-like properties, thereby reducing the risk of late-stage attrition. All predictions are computational and require experimental validation (enzymatic, cellular, and in vivo) before any translational claims can be made. Thus, combining QSAR, ADMET, and molecular docking with an early emphasis on BBB penetration offers a time-efficient strategy for CNS drug discovery against Alzheimer's disease.",
+        "publication_types": [
+          "research-article",
+          "Journal Article"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.1021/acsomega.6c02969",
+        "retrieved_utc": "2026-12-15T07:49:23.891477+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "Multitarget 8-methoxypsoralens against Alzheimer's disease: extraction, synthesis, &lt;i&gt;in vitro&lt;/i&gt; and &lt;i&gt;in silico&lt;/i&gt; studies.",
+        "url": "https://europepmc.org/article/MED/40833319",
+        "date": "2025-08-20",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "40833319",
+        "doi": "10.1080/17568919.2025.2546776",
+        "abstract": "<h4>Aim</h4>Alzheimer's disease poses a serious global health challenge, and there is an urgent need for novel therapeutic agents, as existing drugs have limited efficacy and notable adverse effects. Chromenones, known for their diverse biological activities, have emerged as promising drug candidates for AD treatment due to their capacity to target multiple enzymes. In this study, investigated the chromenone derivative 8-methoxypsoralen (8-MOP) as a potential multi-target inhibitor of key AD targets, highlighting the importance of the scaffold in target-based drug design.<h4>Material and methods</h4>8-MOP, a phytochemical extracted and isolated from parsley leaves, was utilized to synthesize new derivatives, which were then screened against enzymes involved in AD progression (BACE1, AChE, BuChE) and targets involved in oxidative pathways (DPPH, NO). In support of the <i>in vitro</i> activity, <i>in silico</i> ADMET predictions and docking experiments were performed.<h4>Results and conclusions</h4>Among the synthesized compounds, <b>3d</b> and <b>3e</b> demonstrated significant inhibitory effects against the chosen targets, exhibiting IC<sub>50</sub> values between 5.8\u2009\u00b1\u20090.13\u2009\u03bcM and 13\u2009\u00b1\u20090.12\u2009\u03bcM. Furthermore, the docking experiments showed important binding interactions of these compounds with BACE1, AChE, and BuChE. The study demonstrates the potential of 8-MOP derivatives for targeting AD drug targets.",
+        "publication_types": [
+          "research-article",
+          "Journal Article"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.1080/17568919.2025.2546776",
+        "retrieved_utc": "2026-12-15T07:49:23.891510+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "BACE1: A Key Regulator in Alzheimer's Disease Progression and Current Development of its Inhibitors.",
+        "url": "https://europepmc.org/article/MED/34852746",
+        "date": "2022-01-01",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "34852746",
+        "doi": "10.2174/1570159x19666211201094031",
+        "abstract": "<h4>Background</h4>Alzheimer's disease (AD) is a chronic neurodegenerative disease with no specific disease-modifying treatment. \u03b2-secretase (BACE1) is considered the potential and rationale target because it is involved in the rate-limiting step, which produces toxic A\u03b2<sub>42</sub> peptides that leads to deposits in the form of amyloid plaques extracellularly, resulting in AD.<h4>Objective</h4>This study aims to discuss the role and implications of BACE1 and its inhibitors in the management of AD.<h4>Methods</h4>We have searched and collected the relevant quality work from PubMed using the following keywords \"BACE1\", BACE2\", \"inhibitors\", and \"Alzheimer's disease\". In addition, we included the work which discusses the role of BACE1 in AD and the recent work on its inhibitors.<h4>Results</h4>In this review, we have discussed the importance of BACE1 in regulating AD progression and the current development of BACE1 inhibitors. However, the development of a BACE1 inhibitor is very challenging due to the large active site of BACE1. Nevertheless, some of the BACE1 inhibitors have managed to enter advanced phases of clinical trials, such as MK-8931 (Verubecestat), E2609 (Elenbecestat), AZD3293 (Lanabecestat), and JNJ-54861911 (Atabecestat). This review also sheds light on the prospect of BACE1 inhibitors as the most effective therapeutic approach in delaying or preventing AD progression.<h4>Conclusion</h4>BACE1 is involved in the progression of AD. The current ongoing or failed clinical trials may help understand the role of BACE1 inhibition in regulating the A\u03b2 load and cognitive status of AD patients.",
+        "publication_types": [
+          "review-article",
+          "Review",
+          "Journal Article"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.2174/1570159x19666211201094031",
+        "retrieved_utc": "2026-12-15T07:49:23.891514+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "Targeting Amyloidogenic Processing of APP in Alzheimer's Disease.",
+        "url": "https://europepmc.org/article/MED/32848600",
+        "date": "2020-08-04",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "32848600",
+        "doi": "10.3389/fnmol.2020.00137",
+        "abstract": "Alzheimer's disease (AD) is the most common type of senile dementia, characterized by neurofibrillary tangle and amyloid plaque in brain pathology. Major efforts in AD drug were devoted to the interference with the production and accumulation of amyloid-\u03b2 peptide (A\u03b2), which plays a causal role in the pathogenesis of AD. A\u03b2 is generated from amyloid precursor protein (APP), by consecutive cleavage by \u03b2-secretase and \u03b3-secretase. Therefore, \u03b2-secretase and \u03b3-secretase inhibition have been the focus for AD drug discovery efforts for amyloid reduction. Here, we review \u03b2-secretase inhibitors and \u03b3-secretase inhibitors/modulators, and their efficacies in clinical trials. In addition, we discussed the novel concept of specifically targeting the \u03b3-secretase substrate APP. Targeting amyloidogenic processing of APP is still a fundamentally sound strategy to develop disease-modifying AD therapies and recent advance in \u03b3-secretase/APP complex structure provides new opportunities in designing selective inhibitors/modulators for AD.",
+        "publication_types": [
+          "review-article",
+          "Review",
+          "Journal Article"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.3389/fnmol.2020.00137",
+        "retrieved_utc": "2026-12-15T07:49:23.891517+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "Design, Synthesis, and Biological Evaluation of Notopterol Derivatives as Triple Inhibitors of AChE/BACE1/GSK3\u03b2 for the Treatment of Alzheimer's Disease.",
+        "url": "https://europepmc.org/article/MED/36120034",
+        "date": "2022-08-30",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "36120034",
+        "doi": "10.1021/acsomega.2c03368",
+        "abstract": "The pathogenesis of Alzheimer's disease (AD) is very complex, and there are many hypotheses. Therefore, the development of a multi-target-directed-ligand may be an effective therapeutic strategy. Our previous study showed that notopterol (a natural product from <i>Notopterygium</i>) is a dual BACE1/GSK3\u03b2 inhibitor. In this study, we designed and synthesized 48 notopterol derivatives with furacoumarin as a scaffold in order to enhance their balanced AChE/BACE1/GSK3\u03b2 inhibitory activity. Fortunately, <b>1c</b> showed effective inhibitory activity against AChE (58.7% at 1.0 \u03bcM), BACE1 (48.3% at 20 \u03bcM), and GSK3\u03b2 (40.3% at 10 \u03bcM). Furthermore, <b>1c</b> showed good blood-brain barrier penetrability, suitable bioavailability, and oral safety. More importantly, <b>1c</b> could ameliorate the impaired learning and memory in A\u03b2-induced AD mice. In conclusion, we reported the triple inhibitor of AChE/BACE1/GSK3\u03b2 lead compounds based on a furocoumarin scaffold of notopterol for the first time, which provides a potential new strategy for the treatment of AD.",
+        "publication_types": [
+          "Retracted Publication",
+          "research-article",
+          "Journal Article"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.1021/acsomega.2c03368",
+        "retrieved_utc": "2026-12-15T07:49:23.891521+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "Prospects of \u03b2-Secretase Inhibitors for the Treatment of Alzheimer's Disease.",
+        "url": "https://europepmc.org/article/MED/26140607",
+        "date": "2015-07-03",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "26140607",
+        "doi": "10.1002/cmdc.201500216",
+        "abstract": "\u03b2-Secretase continues to be an attractive drug discovery target for the therapeutic intervention of Alzheimer's disease (AD). This enzyme plays a critical role in the production of neurotoxic \u03b2-amyloid (A\u03b2) peptides in the brain. Over the years, extensive research efforts have led to the development of many promising classes of inhibitors against this protease. Many small-molecule, peptidomimetic, and nonpeptide \u03b2-secretase inhibitors have now overcome the key challenging development hurdles such as selectivity and brain penetration. A number of inhibitors have also shown further promise in reducing brain A\u03b2 and rescuing cognitive decline in animal models. Recently, several \u03b2-secretase inhibitors have entered into preclinical and phase\u2005I studies, and at least one of these inhibitors has advanced to phase\u2005II/III human trials. The outlook on \u03b2-secretase inhibitor drugs for the treatment of AD patients is discussed herein.",
+        "publication_types": [
+          "Research Support, Non-U.S. Gov't",
+          "research-article",
+          "Journal Article",
+          "Research Support, N.I.H., Extramural"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.1002/cmdc.201500216",
+        "retrieved_utc": "2026-12-15T07:49:23.891525+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "NMR-Fragment Based Virtual Screening: A Brief Overview.",
+        "url": "https://europepmc.org/article/MED/29370102",
+        "date": "2018-01-25",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "29370102",
+        "doi": "10.3390/molecules23020233",
+        "abstract": "Fragment-based drug discovery (FBDD) using NMR has become a central approach over the last twenty years for development of small molecule inhibitors against biological macromolecules, to control a variety of cellular processes. Yet, several considerations should be taken into account for obtaining a therapeutically relevant agent. In this review, we aim to list the considerations that make NMR fragment screening a successful process for yielding potent inhibitors. Factors that may govern the competence of NMR in fragment based drug discovery are discussed, as well as later steps that involve optimization of hits obtained by NMR-FBDD.",
+        "publication_types": [
+          "review-article",
+          "Review",
+          "Journal Article"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.3390/molecules23020233",
+        "retrieved_utc": "2026-12-15T07:49:23.891528+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "BACE1: A Key Regulator in Alzheimer\u2019s Disease Progression and Current Development of its Inhibitors",
+        "url": "https://doi.org/10.2174/1570159x19666211201094031",
+        "date": "2021-12-02",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.2174/1570159x19666211201094031",
+        "publication_types": [
+          "review"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.2174/1570159x19666211201094031",
+        "retrieved_utc": "2026-12-15T07:49:24.383127+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "BACE1 Function and Inhibition: Implications of Intervention in the Amyloid Pathway of Alzheimer\u2019s Disease Pathology",
+        "url": "https://doi.org/10.3390/molecules22101723",
+        "date": "2017-10-13",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.3390/molecules22101723",
+        "publication_types": [
+          "review"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.3390/molecules22101723",
+        "retrieved_utc": "2026-12-15T07:49:24.383145+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Bacopa monnieri phytochemicals as promising BACE1 inhibitors for Alzheimer\u2019s disease therapy",
+        "url": "https://doi.org/10.1038/s41598-025-92644-y",
+        "date": "2025-04-18",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.1038/s41598-025-92644-y",
+        "publication_types": [
+          "article"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.1038/s41598-025-92644-y",
+        "retrieved_utc": "2026-12-15T07:49:24.383148+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Machine Learning-Enhanced Drug Discovery for BACE1: A Novel Approach to Alzheimer's Therapeutics",
+        "url": "https://doi.org/10.1101/2024.09.24.614844",
+        "date": "2024-09-26",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.1101/2024.09.24.614844",
+        "publication_types": [
+          "preprint"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.1101/2024.09.24.614844",
+        "retrieved_utc": "2026-12-15T07:49:24.383150+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "BACE1 Inhibitors: Design, Synthesis, Structure\u2013Activity Relationships, and Therapeutic Applications in Alzheimer\u2019s Disease and Beyond \u2013 An Updated Review",
+        "url": "https://doi.org/10.18596/jotcsa.1827742",
+        "date": "2026-05-17",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.18596/jotcsa.1827742",
+        "publication_types": [
+          "review"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.18596/jotcsa.1827742",
+        "retrieved_utc": "2026-12-15T07:49:24.383153+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Design, synthesis, and evaluation of multifunctional inhibitors targeting BACE1/QC/ROS",
+        "url": "https://doi.org/10.1016/j.rechem.2026.103656",
+        "date": "2026-07-17",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.1016/j.rechem.2026.103656",
+        "publication_types": [
+          "article"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.1016/j.rechem.2026.103656",
+        "retrieved_utc": "2026-12-15T07:49:24.383155+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Comprehensive Chemical Space Exploration in De Novo Drug Design: An Algorithmically Constrained, Parallel Dual-Paradigm Framework Validated on BACE1",
+        "url": "https://doi.org/10.26434/chemrxiv-2025-bj970/v3",
+        "date": "2026-09-16",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.26434/chemrxiv-2025-bj970/v3",
+        "publication_types": [
+          "preprint"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.26434/chemrxiv-2025-bj970/v3",
+        "retrieved_utc": "2026-12-15T07:49:24.383158+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Algorithmically Constrained Dual-Paradigm De Novo Drug Design: Exploring Chemical Space via Parallel Ligand- and Structure-Based Framework Validated on BACE1",
+        "url": "https://doi.org/10.26434/chemrxiv-2025-bj970/v2",
+        "date": "2025-12-15",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.26434/chemrxiv-2025-bj970/v2",
+        "publication_types": [
+          "preprint"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.26434/chemrxiv-2025-bj970/v2",
+        "retrieved_utc": "2026-12-15T07:49:24.383160+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Integrated Virtual Screening and Molecular Electrostatic Surface Potential Descriptors for Predicting BACE1 Inhibitor Interactions in Alzheimer\u2019s Disease",
+        "url": "https://doi.org/10.1021/acsomega.6c02969",
+        "date": "2026-08-07",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.1021/acsomega.6c02969",
+        "publication_types": [
+          "article"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.1021/acsomega.6c02969",
+        "retrieved_utc": "2026-12-15T07:49:24.383163+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Synthesis, single crystal analysis, hirshfeld surface analysis, computational insights of thiophene-linked triazole derivatives and evaluation of their BACE-1 inhibition",
+        "url": "https://doi.org/10.1038/s41598-026-72710-9",
+        "date": "2026-09-26",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.1038/s41598-026-72710-9",
+        "publication_types": [
+          "article"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.1038/s41598-026-72710-9",
+        "retrieved_utc": "2026-12-15T07:49:24.383165+00:00"
+      }
+    ],
+    "providers": [
+      {
+        "provider": "pubmed",
+        "status": "ok",
+        "count": 0,
+        "file": "pubmed.json",
+        "sha256": "d10b2191875608c7453b8476388f926401b8e9df11d465dded5ca4bb6d354da1",
+        "receipt": "1797320958039050855_desk-fetch.json"
+      },
+      {
+        "provider": "europepmc",
+        "status": "ok",
+        "count": 7,
+        "file": "europepmc.json",
+        "sha256": "d5295c3d0a8f7fb77e613629c0c19a83f358b4af112155345a0bd7d88bb31b3b",
+        "receipt": "1797320963886293283_desk-fetch.json"
+      },
+      {
+        "provider": "openalex",
+        "status": "ok",
+        "count": 10,
+        "file": "openalex.json",
+        "sha256": "012df23196b50ec7bda9901cf01ddd2b7d3f8dba3a289e9a70678ad842eb11d3",
+        "receipt": "1797320964376421647_desk-fetch.json"
+      }
+    ]
+  },
+  "summary": "17 source records; 3/3 providers succeeded",
+  "finished_utc": "2026-12-15T07:49:24.390325+00:00"
+}

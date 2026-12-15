@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T07:51:54.373202+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "BACE2 catalytic site flap residues selectivity mutagenesis",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "90da1679f1cb85ba893c63ddaa01ad4e5b87117ce55cf06bb5559e258b4868a2",
+      "bytes": 4566
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "1e26efa203eb43c240c0e37ca8c15e7718f538e66e8ba5d6e37e34698336a31f",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "e32eff3e28ac2319610540f16070132db03d8f482e7e62aa7005481935caf84e",
+      "bytes": 64655
+    },
+    "openalex.json": {
+      "sha256": "e03d76c274391a599a2c8c49298fd3948ec6501ddfa61b44e4549160a8dbff37",
+      "bytes": 464800
+    },
+    "parameters.json": {
+      "sha256": "353edf833a4930e73b5571ff699384f73c4b7a5bec4ee2f455afe08709172078",
+      "bytes": 286
+    },
+    "pubmed.json": {
+      "sha256": "0dc1eaadba5466bb014ed39961859e8f39b8eed93c8566c9e945e390d34b2d84",
+      "bytes": 3081
+    },
+    "result.json": {
+      "sha256": "f6314fbd2d72e6ee987e6e34441eccb2d37549b6acbabb6760e3bb03d3741a11",
+      "bytes": 16999
+    },
+    "submission.json": {
+      "sha256": "90da1679f1cb85ba893c63ddaa01ad4e5b87117ce55cf06bb5559e258b4868a2",
+      "bytes": 4566
+    }
+  }
+}

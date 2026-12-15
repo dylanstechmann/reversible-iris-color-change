@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T07:57:49.050622+00:00",
+  "parameters": {
+    "kind": "compound",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "N-{3-[(2S,5R)-6-amino-2-(fluoromethyl)-5-(methanesulfonyl)-5-methyl-2,3,4,5-tetrahydropyridin-2-yl]-4-fluorophenyl}-6-methoxypyrimidine-4-carboxamide",
+    "threshold": 90,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "2026.09.3"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "f7d5fc9cc19536215f8a5a7871482ac3257312782caf55e3eb22c3c570760e9c",
+      "bytes": 4616
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "e2a35749d3d9659a2dd820bbf315b718dd8acc1d348111835e9d52457f1b9611",
+      "bytes": 255
+    },
+    "parameters.json": {
+      "sha256": "f9ff98439cf39ff715c6f11d8d5a5a3fb0c73327e55d5d0a1ca241d6cba42096",
+      "bytes": 314
+    },
+    "pubchem-156612913.png": {
+      "sha256": "367547a874c24888eb6c9a9a27f6f71aa1d4f4417729a2bd42b1f1f55976c979",
+      "bytes": 21476
+    },
+    "pubchem-reference.json": {
+      "sha256": "fc9407b23b714ac3a1b25bc4600a2f29ece31765e78744857e3a06fbf24abec7",
+      "bytes": 712
+    },
+    "result.json": {
+      "sha256": "18507938b394b61725cebe9cdf5d28ad6359bd52ce2206c618d64edaa96d19a7",
+      "bytes": 1812
+    },
+    "submission.json": {
+      "sha256": "f7d5fc9cc19536215f8a5a7871482ac3257312782caf55e3eb22c3c570760e9c",
+      "bytes": 4616
+    }
+  }
+}

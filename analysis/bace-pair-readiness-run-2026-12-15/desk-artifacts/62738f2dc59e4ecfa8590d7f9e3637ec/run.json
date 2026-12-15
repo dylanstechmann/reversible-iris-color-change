@@ -1,0 +1,58 @@
+{
+  "id": "62738f2dc59e4ecfa8590d7f9e3637ec",
+  "kind": "compound",
+  "blueprint_id": "e76067b152af423186516d038575e59b",
+  "campaign_id": "347ec4c4709c4541adba587da4e78375",
+  "created_utc": "2026-12-15T07:55:00.209237+00:00",
+  "status": "complete",
+  "parameters": {
+    "kind": "compound",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "AM-6494",
+    "threshold": 90,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "submission_sha256": "a589cfed708d05c2f06899b1c287d18d729c787986fbff7e53f483592a44424b",
+  "summary": "1 database structures",
+  "result": {
+    "molecules": [
+      {
+        "label": "AM-6494",
+        "cid": 118866105,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/118866105",
+        "smiles": "C#CCOc1cnc(C(=O)Nc2cc(F)c(F)c([C@@]3(C)N=C(N)S[C@@]4(COC)C[C@H]43)c2)cn1",
+        "record": {
+          "CID": 118866105,
+          "MolecularWeight": "473.5",
+          "SMILES": "C[C@]1([C@@H]2C[C@@]2(SC(=N1)N)COC)C3=C(C(=CC(=C3)NC(=O)C4=CN=C(C=N4)OCC#C)F)F",
+          "ConnectivitySMILES": "CC1(C2CC2(SC(=N1)N)COC)C3=C(C(=CC(=C3)NC(=O)C4=CN=C(C=N4)OCC#C)F)F",
+          "InChIKey": "IPUJINDWAGRAHN-KNXBSLHKSA-N",
+          "IUPACName": "N-[3-[(1S,5S,6S)-3-amino-1-(methoxymethyl)-5-methyl-2-thia-4-azabicyclo[4.1.0]hept-3-en-5-yl]-4,5-difluorophenyl]-5-prop-2-ynoxypyrazine-2-carboxamide",
+          "Title": "AM-6494"
+        },
+        "status": "computed descriptors",
+        "mw": 473.505,
+        "logp": 2.701,
+        "tpsa": 111.72,
+        "hbd": 2,
+        "hba": 8,
+        "rotatable": 7,
+        "pains": [],
+        "unspecified_stereo": 0,
+        "similarity": 1.0,
+        "image": "/api/artifact/62738f2dc59e4ecfa8590d7f9e3637ec/pubchem-118866105.png"
+      }
+    ],
+    "snapshots": [
+      {
+        "file": "pubchem-reference.json",
+        "sha256": "45cc6fa8fe600f8a07cdc8f19ec22c1fe70991f0aaaf50c1ef8fe96f295baf76",
+        "receipt": "1797321300639620043_desk-fetch.json"
+      }
+    ],
+    "rdkit_version": "2026.09.3",
+    "identity_note": "",
+    "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+  },
+  "finished_utc": "2026-12-15T07:55:00.699407+00:00"
+}

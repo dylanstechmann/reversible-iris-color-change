@@ -1,0 +1,57 @@
+{
+  "id": "aa9637f7f6604e67910206a975a04077",
+  "kind": "compound",
+  "blueprint_id": "e76067b152af423186516d038575e59b",
+  "campaign_id": "347ec4c4709c4541adba587da4e78375",
+  "created_utc": "2026-12-15T07:54:54.858705+00:00",
+  "status": "complete",
+  "parameters": {
+    "kind": "compound",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "lanabecestat",
+    "threshold": 90,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "submission_sha256": "40807f619a95e29c469ea6765f3da7d3b0c229305f1b2bedae2aa434fd3ce473",
+  "summary": "1 database structures",
+  "result": {
+    "molecules": [
+      {
+        "label": "Lanabecestat",
+        "cid": 67979346,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/67979346",
+        "smiles": "CC#Cc1cncc(-c2ccc3c(c2)[C@@]2(N=C(C)C(N)=N2)C2(CCC(OC)CC2)C3)c1",
+        "record": {
+          "CID": 67979346,
+          "MolecularWeight": "412.5",
+          "SMILES": "CC#CC1=CC(=CN=C1)C2=CC3=C(CC4([C@]35N=C(C(=N5)N)C)CCC(CC4)OC)C=C2",
+          "ConnectivitySMILES": "CC#CC1=CC(=CN=C1)C2=CC3=C(CC4(C35N=C(C(=N5)N)C)CCC(CC4)OC)C=C2",
+          "InChIKey": "WKDNQONLGXOZRG-BOPKNSRXSA-N",
+          "Title": "Lanabecestat"
+        },
+        "status": "computed descriptors",
+        "mw": 412.537,
+        "logp": 4.236,
+        "tpsa": 72.86,
+        "hbd": 1,
+        "hba": 5,
+        "rotatable": 2,
+        "pains": [],
+        "unspecified_stereo": 2,
+        "similarity": 1.0,
+        "image": "/api/artifact/aa9637f7f6604e67910206a975a04077/pubchem-67979346.png"
+      }
+    ],
+    "snapshots": [
+      {
+        "file": "pubchem-reference.json",
+        "sha256": "12c6f28b23fbc459911a4f746d125d0c0791d69578d98c01d93b515ab9a5d5f6",
+        "receipt": "1797321295440146662_desk-fetch.json"
+      }
+    ],
+    "rdkit_version": "2026.09.3",
+    "identity_note": "",
+    "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+  },
+  "finished_utc": "2026-12-15T07:54:58.549606+00:00"
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T07:55:00.754315+00:00",
+  "parameters": {
+    "kind": "compound",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "AM-6494",
+    "threshold": 90,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "2026.09.3"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "a589cfed708d05c2f06899b1c287d18d729c787986fbff7e53f483592a44424b",
+      "bytes": 4474
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "51d946f792c2b3314d542f7beb99e392982de9eff04d333dcf4bd70f021c72a5",
+      "bytes": 255
+    },
+    "parameters.json": {
+      "sha256": "37ff535f0b1bd8896e2acb98026cef0f3afaf3ce2549518ffed7629dc49c7c10",
+      "bytes": 172
+    },
+    "pubchem-118866105.png": {
+      "sha256": "b1e49fc76282fc154434f4ca6e425cb46b52d7a91b931b5196db53b4f5330a08",
+      "bytes": 16934
+    },
+    "pubchem-reference.json": {
+      "sha256": "45cc6fa8fe600f8a07cdc8f19ec22c1fe70991f0aaaf50c1ef8fe96f295baf76",
+      "bytes": 586
+    },
+    "result.json": {
+      "sha256": "14c868788fb0d392be8c5c2ba50cc3db77fb6db002359e93210198e89502be99",
+      "bytes": 1547
+    },
+    "submission.json": {
+      "sha256": "a589cfed708d05c2f06899b1c287d18d729c787986fbff7e53f483592a44424b",
+      "bytes": 4474
+    }
+  }
+}

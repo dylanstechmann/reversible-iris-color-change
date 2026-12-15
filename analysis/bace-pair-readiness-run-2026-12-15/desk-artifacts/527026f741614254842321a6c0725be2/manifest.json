@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T07:49:14.638151+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "BACE1 BACE2 structural differences catalytic site flap selectivity",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "85e765e5b31d1b910ed32a3d1877959153e0817e3aaafc6e9014552f48e7922d",
+      "bytes": 4574
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "da098f3b0c23569c79201cd8cf88b8e091c6560c5c9e3f3e7d8017f130815713",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "85ba644896d3c8f8e2a950c3f8155927d87ae67f71696defe28a050133da199b",
+      "bytes": 119702
+    },
+    "openalex.json": {
+      "sha256": "be271806708ac28f908889cab762117021cbe7fbd607a5843517a2db3cd74af3",
+      "bytes": 465802
+    },
+    "parameters.json": {
+      "sha256": "d8f8ba2f846ca5877f04b1946937e38ebce33c744ae34316d5613687a4bd28eb",
+      "bytes": 294
+    },
+    "pubmed.json": {
+      "sha256": "e7a6f2fb84d27ebbd994f84d2cb3d4199ae1539b4631779f5dd53e8d223b254a",
+      "bytes": 4233
+    },
+    "result.json": {
+      "sha256": "4eea858d676b87c957b14e0e61cad5f4ba947f0c6926af6e8f4c0e02931a6d24",
+      "bytes": 26558
+    },
+    "submission.json": {
+      "sha256": "85e765e5b31d1b910ed32a3d1877959153e0817e3aaafc6e9014552f48e7922d",
+      "bytes": 4574
+    }
+  }
+}

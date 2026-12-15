@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T07:50:08.159708+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "AM-6494 BACE1 crystal structure",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "c8c7d267d993c069f91e23ea6db81c2f765e8d5e3f0ae35c4f8dac744d603489",
+      "bytes": 4539
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "86560d1e24f3db8c0670519005f3d4999fbeb9b2f0c1189aa0ba68fc31dba0f2",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "834e0e5a570080323036d8bbf282e579c31aaf77008e24a18f8ad779a1e65578",
+      "bytes": 32186
+    },
+    "openalex.json": {
+      "sha256": "f7cd61e21f0d3df5ee2e372e2331d43fbf2928689924342a21792f9f48f64007",
+      "bytes": 416389
+    },
+    "parameters.json": {
+      "sha256": "95bc18f1444e04e78669456ecb2a8aaa53a0fbc5f78f1c7212ce5fbdcbbf9e8d",
+      "bytes": 259
+    },
+    "pubmed.json": {
+      "sha256": "844b669358d5b930ead8ef8330512212743148c5824e93f9a02be1ae24837c60",
+      "bytes": 2818
+    },
+    "result.json": {
+      "sha256": "6dfcf75c7a07414f75eeb945ce8649d333a0306145aca93d8e0c964d338e4a30",
+      "bytes": 13785
+    },
+    "submission.json": {
+      "sha256": "c8c7d267d993c069f91e23ea6db81c2f765e8d5e3f0ae35c4f8dac744d603489",
+      "bytes": 4539
+    }
+  }
+}

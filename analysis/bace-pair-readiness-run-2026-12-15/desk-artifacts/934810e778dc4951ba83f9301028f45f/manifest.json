@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T07:49:49.731677+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "NB-360 BACE1 BACE2 crystal structure",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "bb09fb7d387f8d59f6ab99990e45bbf16e8577adf6b1079c2d16020edd12f078",
+      "bytes": 4544
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "2e8f83ce81d98b38fe26d6978828e290d37e936fa7df415cfe6b69145290cd63",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "bfbb807ca5399c0c6405bd52079e33cfb88aa14b228b6a7df76cf8f509c6ba31",
+      "bytes": 90435
+    },
+    "openalex.json": {
+      "sha256": "732bf0cdb86f511c24defe88b8be11ce04468de15f4ec9c919700e528f3350d0",
+      "bytes": 424283
+    },
+    "parameters.json": {
+      "sha256": "54f7cd796ad1381cb4f7db2e97be283387f34595e3899b9ac146b2efaa6a08eb",
+      "bytes": 264
+    },
+    "pubmed.json": {
+      "sha256": "3a95fa6c8eff42f71a3ed8376f62a9aa7c465e6604bb0ad92bbe1583482ee0c3",
+      "bytes": 3061
+    },
+    "result.json": {
+      "sha256": "7b332434f0b6de6151ffd5fc388e1415d850ef20830b65806ccf47eb0f479866",
+      "bytes": 16627
+    },
+    "submission.json": {
+      "sha256": "bb09fb7d387f8d59f6ab99990e45bbf16e8577adf6b1079c2d16020edd12f078",
+      "bytes": 4544
+    }
+  }
+}

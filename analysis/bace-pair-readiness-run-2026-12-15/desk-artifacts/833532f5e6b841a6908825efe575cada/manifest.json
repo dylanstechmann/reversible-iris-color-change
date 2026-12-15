@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T07:52:05.830628+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "BACE1 closed open flap BACE2 selectivity inhibitor",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "b4d4add58698d0f825772f1c6d7334164b5a8aa88944fb1c9badf14422c03ba5",
+      "bytes": 4558
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "c636a52943955bc793b74c872316c1e0a3bb0a637eb9f290c982a47ae819248f",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "c8052ca25574e8f9872eb4e5b5a4dc3c270bd5928f48b8884361a67a8bdd0031",
+      "bytes": 104279
+    },
+    "openalex.json": {
+      "sha256": "1023159b53199433a76a1ce6b65ddbd6453e62f5aacadb91e993062951396083",
+      "bytes": 395753
+    },
+    "parameters.json": {
+      "sha256": "66ab2c2784ac98a5f93d008da865a340766d25d21adac3107dd361781a4ed977",
+      "bytes": 278
+    },
+    "pubmed.json": {
+      "sha256": "0309c36879a5b265f25fbf096ccca9aa8c7be475ddaa47b9f18743f3adff6004",
+      "bytes": 3580
+    },
+    "result.json": {
+      "sha256": "746401b7747dc21f04beaf635192145a14310d884f853af193e44e4febaae382",
+      "bytes": 24990
+    },
+    "submission.json": {
+      "sha256": "b4d4add58698d0f825772f1c6d7334164b5a8aa88944fb1c9badf14422c03ba5",
+      "bytes": 4558
+    }
+  }
+}

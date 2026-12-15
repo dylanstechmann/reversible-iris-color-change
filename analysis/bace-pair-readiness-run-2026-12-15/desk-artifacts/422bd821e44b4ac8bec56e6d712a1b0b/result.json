@@ -1,0 +1,40 @@
+{
+  "molecules": [
+    {
+      "label": "Pf-06751979",
+      "cid": 118435360,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/118435360",
+      "smiles": "C[C@H]1C[C@H]2CSC(N)=N[C@@]2(c2nc(NC(=O)c3ccc(OC(F)F)cn3)cs2)CO1",
+      "record": {
+        "CID": 118435360,
+        "MolecularWeight": "455.5",
+        "SMILES": "C[C@H]1C[C@H]2CSC(=N[C@]2(CO1)C3=NC(=CS3)NC(=O)C4=NC=C(C=C4)OC(F)F)N",
+        "ConnectivitySMILES": "CC1CC2CSC(=NC2(CO1)C3=NC(=CS3)NC(=O)C4=NC=C(C=C4)OC(F)F)N",
+        "InChIKey": "ZLZUHACSRMOLLV-RAALSFIWSA-N",
+        "IUPACName": "N-[2-[(4aR,6S,8aR)-2-amino-6-methyl-4a,5,6,8-tetrahydro-4H-pyrano[3,4-d][1,3]thiazin-8a-yl]-1,3-thiazol-4-yl]-5-(difluoromethoxy)pyridine-2-carboxamide",
+        "Title": "Pf-06751979"
+      },
+      "status": "computed descriptors",
+      "mw": 455.512,
+      "logp": 3.074,
+      "tpsa": 111.72,
+      "hbd": 2,
+      "hba": 9,
+      "rotatable": 5,
+      "pains": [],
+      "unspecified_stereo": 0,
+      "similarity": 1.0,
+      "image": "/api/artifact/422bd821e44b4ac8bec56e6d712a1b0b/pubchem-118435360.png"
+    }
+  ],
+  "snapshots": [
+    {
+      "file": "pubchem-reference.json",
+      "sha256": "33f95043f62d402139bce33e147b3b7ee5f5b3f65fdaba5b749fefafec0199cc",
+      "receipt": "1797321301703856391_desk-fetch.json"
+    }
+  ],
+  "rdkit_version": "2026.09.3",
+  "identity_note": "",
+  "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+}
