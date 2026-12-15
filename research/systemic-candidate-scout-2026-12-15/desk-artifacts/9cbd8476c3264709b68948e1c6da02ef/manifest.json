@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T03:28:40.861619+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "BACE2 inhibitor oral hair depigmentation AZD3293",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "b4d8d88ab9114204dd88c51473f6a5a616a3a5692edc26af59d815f6c07495f8",
+      "bytes": 4186
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "dc0640e998498356fdc2afebb8c84aa3c851935fdbe63aa8aca91e4fe817c39a",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "200482e5cd958a20d941a918beddb9141742afc95bf36b5f09562dcfdebaac16",
+      "bytes": 73295
+    },
+    "openalex.json": {
+      "sha256": "09d0d5fc7bcd735df5b4045cf1472d78d88de34a509f89005ad2cb9ede740a08",
+      "bytes": 511186
+    },
+    "parameters.json": {
+      "sha256": "5008a4e72158f0eab046b3d1e678a0927406001148172b2b54d8576b3544edb1",
+      "bytes": 276
+    },
+    "pubmed.json": {
+      "sha256": "d2362b81772d320a6aa7b77c5c58f2719f733cf64549bb06725bd552c61f179c",
+      "bytes": 5600
+    },
+    "result.json": {
+      "sha256": "28525f926eb45c8fa7fcb3ca84d06b42da62618025dfbaea994717a241dcf0c2",
+      "bytes": 22327
+    },
+    "submission.json": {
+      "sha256": "b4d8d88ab9114204dd88c51473f6a5a616a3a5692edc26af59d815f6c07495f8",
+      "bytes": 4186
+    }
+  }
+}

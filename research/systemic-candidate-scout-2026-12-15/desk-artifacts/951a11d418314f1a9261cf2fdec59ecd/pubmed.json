@@ -1,0 +1,37 @@
+{
+  "search": {
+    "header": {
+      "type": "esearch",
+      "version": "0.3"
+    },
+    "esearchresult": {
+      "count": "0",
+      "retmax": "0",
+      "retstart": "0",
+      "idlist": [],
+      "translationset": [
+        {
+          "from": "bis(4-hydroxybenzyl)sulfide",
+          "to": "\"bis(4-hydroxybenzyl)sulfide\"[Supplementary Concept] OR \"bis(4-hydroxybenzyl)sulfide\"[All Fields] OR \"bis 4 hydroxybenzyl sulfide\"[All Fields]"
+        },
+        {
+          "from": "pharmacokinetics",
+          "to": "\"pharmacokinetic\"[All Fields] OR \"pharmacokinetical\"[All Fields] OR \"pharmacokinetically\"[All Fields] OR \"pharmacokinetics\"[Subheading] OR \"pharmacokinetics\"[All Fields] OR \"pharmacokinetics\"[MeSH Terms]"
+        },
+        {
+          "from": "systemic",
+          "to": "\"systemic\"[All Fields] OR \"systemically\"[All Fields] OR \"systemics\"[All Fields]"
+        }
+      ],
+      "querytranslation": "(\"bis 4 hydroxybenzyl sulfide\"[Supplementary Concept] OR \"bis 4 hydroxybenzyl sulfide\"[All Fields] OR \"bis 4 hydroxybenzyl sulfide\"[All Fields]) AND (\"pharmacokinetic\"[All Fields] OR \"pharmacokinetical\"[All Fields] OR \"pharmacokinetically\"[All Fields] OR \"pharmacokinetics\"[MeSH Subheading] OR \"pharmacokinetics\"[All Fields] OR \"pharmacokinetics\"[MeSH Terms]) AND (\"systemic\"[All Fields] OR \"systemically\"[All Fields] OR \"systemics\"[All Fields])",
+      "warninglist": {
+        "phrasesignored": [],
+        "quotedphrasesnotfound": [],
+        "outputmessages": [
+          "No items found."
+        ]
+      }
+    }
+  },
+  "summaries": {}
+}

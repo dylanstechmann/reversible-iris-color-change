@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T03:50:51.201441+00:00",
+  "parameters": {
+    "kind": "compound",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "bis(4-hydroxybenzyl)sulfide",
+    "threshold": 90,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "2026.09.3"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "ac28aa45fb1667b11cb3ff2a37d42e7212bd18aed4a4ded07fbe102e63d505d0",
+      "bytes": 4124
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "054bd853c2b6fcc9bf638d4896f978f9104a8ee5c9f09df5055d068102e1b9e5",
+      "bytes": 255
+    },
+    "parameters.json": {
+      "sha256": "cdcb712feaa4fbe3af2246de718fa46d46e700fdbc617fff5735f9384ad9233e",
+      "bytes": 192
+    },
+    "pubchem-23651847.png": {
+      "sha256": "fff27201be9cfb4e43146216c4a96cca2828e51b7094580d504f1d9ad934e567",
+      "bytes": 8249
+    },
+    "pubchem-reference.json": {
+      "sha256": "ef29bf311cef4c0283c48e66259b31464f3697fd7ef7512f9db506405b97b86e",
+      "bytes": 421
+    },
+    "result.json": {
+      "sha256": "1de79c61bd267c1fdd9b641096217e2c718336a8958935b3ce1301fc5256e415",
+      "bytes": 1351
+    },
+    "submission.json": {
+      "sha256": "ac28aa45fb1667b11cb3ff2a37d42e7212bd18aed4a4ded07fbe102e63d505d0",
+      "bytes": 4124
+    }
+  }
+}

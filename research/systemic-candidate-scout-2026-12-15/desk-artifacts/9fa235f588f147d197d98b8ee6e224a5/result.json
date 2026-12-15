@@ -1,0 +1,42 @@
+{
+  "molecules": [
+    {
+      "label": "ML233",
+      "cid": 46905036,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/46905036",
+      "smiles": "CC1=CC(=O)C(C2CCCCC2)=C/C1=N/OS(=O)(=O)c1ccccc1",
+      "record": {
+        "CID": 46905036,
+        "MolecularWeight": "359.4",
+        "SMILES": "CC\\1=CC(=O)C(=C/C1=N/OS(=O)(=O)C2=CC=CC=C2)C3CCCCC3",
+        "ConnectivitySMILES": "CC1=CC(=O)C(=CC1=NOS(=O)(=O)C2=CC=CC=C2)C3CCCCC3",
+        "InChIKey": "RSMZOLWJZGIWOV-ZZEZOPTASA-N",
+        "IUPACName": "[(Z)-(5-cyclohexyl-2-methyl-4-oxocyclohexa-2,5-dien-1-ylidene)amino] benzenesulfonate",
+        "Title": "ML233"
+      },
+      "status": "computed descriptors",
+      "mw": 359.447,
+      "logp": 3.784,
+      "tpsa": 72.8,
+      "hbd": 0,
+      "hba": 5,
+      "rotatable": 4,
+      "pains": [
+        "quinone_A(370)"
+      ],
+      "unspecified_stereo": 0,
+      "similarity": 1.0,
+      "image": "/api/artifact/9fa235f588f147d197d98b8ee6e224a5/pubchem-46905036.png"
+    }
+  ],
+  "snapshots": [
+    {
+      "file": "pubchem-reference.json",
+      "sha256": "3eceecfd3288aced3e88dea5c175f88cac51c6758890e9d8478325eb2fd7b579",
+      "receipt": "1797307719373156419_desk-fetch.json"
+    }
+  ],
+  "rdkit_version": "2026.09.3",
+  "identity_note": "",
+  "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+}

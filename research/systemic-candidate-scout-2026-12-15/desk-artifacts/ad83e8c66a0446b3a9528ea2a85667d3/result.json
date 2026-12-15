@@ -1,0 +1,39 @@
+{
+  "molecules": [
+    {
+      "label": "Lanabecestat",
+      "cid": 67979346,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/67979346",
+      "smiles": "CC#Cc1cncc(-c2ccc3c(c2)[C@@]2(N=C(C)C(N)=N2)C2(CCC(OC)CC2)C3)c1",
+      "record": {
+        "CID": 67979346,
+        "MolecularWeight": "412.5",
+        "SMILES": "CC#CC1=CC(=CN=C1)C2=CC3=C(CC4([C@]35N=C(C(=N5)N)C)CCC(CC4)OC)C=C2",
+        "ConnectivitySMILES": "CC#CC1=CC(=CN=C1)C2=CC3=C(CC4(C35N=C(C(=N5)N)C)CCC(CC4)OC)C=C2",
+        "InChIKey": "WKDNQONLGXOZRG-BOPKNSRXSA-N",
+        "Title": "Lanabecestat"
+      },
+      "status": "computed descriptors",
+      "mw": 412.537,
+      "logp": 4.236,
+      "tpsa": 72.86,
+      "hbd": 1,
+      "hba": 5,
+      "rotatable": 2,
+      "pains": [],
+      "unspecified_stereo": 2,
+      "similarity": 1.0,
+      "image": "/api/artifact/ad83e8c66a0446b3a9528ea2a85667d3/pubchem-67979346.png"
+    }
+  ],
+  "snapshots": [
+    {
+      "file": "pubchem-reference.json",
+      "sha256": "12c6f28b23fbc459911a4f746d125d0c0791d69578d98c01d93b515ab9a5d5f6",
+      "receipt": "1797306648242668148_desk-fetch.json"
+    }
+  ],
+  "rdkit_version": "2026.09.3",
+  "identity_note": "",
+  "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T03:59:29.034079+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "eye drop tyrosinase inhibitor iris pigmentation",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "af0d3bfedfcb93811c78f322d69a69ffdb723526a041bc15f83e00c82a581dbe",
+      "bytes": 4185
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "c2ca917d054d5bbf3640b55e96810ce8615ca09d42aaa3a38e3b11e8ca64c755",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "f75b41d45bdee7ec0ae0fad4d5c3267a9b6d773215eec9faeba688be0667e926",
+      "bytes": 125480
+    },
+    "openalex.json": {
+      "sha256": "ed9d8ebdc967463175e3a46d30e9a39ee251318c78b1815914c5cbb9e62426f9",
+      "bytes": 392945
+    },
+    "parameters.json": {
+      "sha256": "b380b13a66ff753d11b03085fa5a4fb83c889738940a905451865a02cfb99ad4",
+      "bytes": 275
+    },
+    "pubmed.json": {
+      "sha256": "b4e0ad3e47782f6562f61be752fcb000546fa726a8de99bca8505e92518c1e1f",
+      "bytes": 8395
+    },
+    "result.json": {
+      "sha256": "c1405db09479b53d0ded715001e357083692dfd663fa620cd980960e842b79c3",
+      "bytes": 30201
+    },
+    "submission.json": {
+      "sha256": "af0d3bfedfcb93811c78f322d69a69ffdb723526a041bc15f83e00c82a581dbe",
+      "bytes": 4185
+    }
+  }
+}

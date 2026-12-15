@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T03:27:22.627473+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "nitisinone eye skin pigmentation oculocutaneous albinism",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "741045f8cd77394fea85b531a33ec4ba01975790b14d898f1675de92936e1e21",
+      "bytes": 4194
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "3fff15b51b5715b6ef91691bcda23e3062eecd6f08b2b3fec71bf543bb37d846",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "e64edb3b294f655d71ac21bc97dc67829445e9a2f9600b56d796b6cdc3a54828",
+      "bytes": 149991
+    },
+    "openalex.json": {
+      "sha256": "813cfc1eb5551961181d01ad3f2419eb96b4ebf7bf9192c0e6499a7bf96d22f5",
+      "bytes": 542006
+    },
+    "parameters.json": {
+      "sha256": "1705b690723f9f95f360bfcc3c3dce260da69940cf06ddb402a0d69339ef0959",
+      "bytes": 284
+    },
+    "pubmed.json": {
+      "sha256": "95a9b941fdd87415376398fcd3a3164abb49acf45c01c2edbd4cdf535d96c701",
+      "bytes": 18389
+    },
+    "result.json": {
+      "sha256": "f55d3ecd35488f5218991631eebc6d2ef7abf0cc7a0378a86224611986fde5f3",
+      "bytes": 31096
+    },
+    "submission.json": {
+      "sha256": "741045f8cd77394fea85b531a33ec4ba01975790b14d898f1675de92936e1e21",
+      "bytes": 4194
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:16:21.906005+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "bis(4-hydroxybenzyl)sulfide pharmacokinetics systemic",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "b83d3b312b37c77c88835b4bb66f9d9a6b8920f5c1c666159a7ffd2c88af07b0",
+      "bytes": 4191
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "12578c1a3bc7c4ecd540a0db3e3e819f2206c5d7b510f492d002cc0b5ecff0e7",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "fc35574b7d5b6d4c784767948d1ca21258c3745545e55313862732071cc4e930",
+      "bytes": 123056
+    },
+    "openalex.json": {
+      "sha256": "bf38506d5797beb8caad6854335522c9d4f846292bc70f07f74f3cf2879cc662",
+      "bytes": 461532
+    },
+    "parameters.json": {
+      "sha256": "193431d16bfae28e3dbbcc0c078672ac9618beeb2671b77ba98dd453b8399eff",
+      "bytes": 281
+    },
+    "pubmed.json": {
+      "sha256": "f7fb24152055533d0e02497537735c9ab468cc70b0abaea1b854e0b0c175d0ab",
+      "bytes": 1607
+    },
+    "result.json": {
+      "sha256": "18b3f20c5116f07c5e1aa9c31589761ffe77c00f85af373283513f86e7c19e58",
+      "bytes": 26977
+    },
+    "submission.json": {
+      "sha256": "b83d3b312b37c77c88835b4bb66f9d9a6b8920f5c1c666159a7ffd2c88af07b0",
+      "bytes": 4191
+    }
+  }
+}

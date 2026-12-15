@@ -1,0 +1,4504 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. The mailto parameter doesn't raise this limit. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 3,
+    "db_response_time_ms": 45,
+    "page": 1,
+    "per_page": 10,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works with (neferine liensinine melanophagy pigmentation) in the title, abstract, or full text",
+      "x_new_oql": "get works with (neferine liensinine melanophagy pigmentation) in the title, abstract, or full text",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "fulltext.search",
+            "value": "neferine liensinine melanophagy pigmentation",
+            "operator": "has"
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:neferine liensinine melanophagy pigmentation&per_page=10",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W4416222834",
+      "doi": "https://doi.org/10.1038/s12276-025-01581-3",
+      "title": "Emerging perspectives on the selective autophagy of melanosomes: melanophagy",
+      "display_name": "Emerging perspectives on the selective autophagy of melanosomes: melanophagy",
+      "alternate_titles": [],
+      "relevance_score": 54.00849,
+      "publication_year": 2025,
+      "publication_date": "2025-11-14",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W4416222834",
+        "doi": "https://doi.org/10.1038/s12276-025-01581-3",
+        "pmid": "https://pubmed.ncbi.nlm.nih.gov/41258074",
+        "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/12800028"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.1038/s12276-025-01581-3",
+        "doi": "https://doi.org/10.1038/s12276-025-01581-3",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1038/s12276-025-01581-3",
+        "pdf_url": "https://www.nature.com/articles/s12276-025-01581-3_reference.pdf",
+        "source": {
+          "id": "https://openalex.org/S57588113",
+          "display_name": "Experimental & Molecular Medicine",
+          "issn_l": "1226-3613",
+          "issn": [
+            "1226-3613",
+            "2092-6413"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "dongbi-a",
+            "jufo-1",
+            "kci-registered",
+            "medline",
+            "norway-1",
+            "oarl",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319965",
+          "host_organization_name": "Springer Nature",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Springer Nature"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Experimental &amp; Molecular Medicine",
+        "raw_type": "journal-article"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W4416222834"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "review",
+      "is_traditional": true,
+      "indexed_in": [
+        "crossref",
+        "doaj",
+        "pubmed"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://www.nature.com/articles/s12276-025-01581-3_reference.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5043087443",
+            "display_name": "Na Yeon Park",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0004-3552-0062",
+            "observed_orcids": [
+              "https://orcid.org/0009-0004-3552-0062"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I31419693",
+              "display_name": "Kyungpook National University",
+              "ror": "https://ror.org/040c17130",
+              "country_code": "KR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I31419693"
+              ]
+            }
+          ],
+          "countries": [
+            "KR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Na Yeon Park",
+          "raw_affiliation_strings": [
+            "Organelle Institute, Kyungpook National University, Daegu, Republic of Korea"
+          ],
+          "raw_orcid": "https://orcid.org/0009-0004-3552-0062",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Organelle Institute, Kyungpook National University, Daegu, Republic of Korea",
+              "institution_ids": [
+                "https://openalex.org/I31419693"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5101397025",
+            "display_name": "Seong Hyun Kim",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2414-1185",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2414-1185"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I31419693",
+              "display_name": "Kyungpook National University",
+              "ror": "https://ror.org/040c17130",
+              "country_code": "KR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I31419693"
+              ]
+            }
+          ],
+          "countries": [
+            "KR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Seong Hyun Kim",
+          "raw_affiliation_strings": [
+            "School of Life Sciences, BK21 FOUR KNU Creative BioResearch Group, Kyungpook National University, Daegu, Republic of Korea"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "School of Life Sciences, BK21 FOUR KNU Creative BioResearch Group, Kyungpook National University, Daegu, Republic of Korea",
+              "institution_ids": [
+                "https://openalex.org/I31419693"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5080810490",
+            "display_name": "Doo Sin Jo",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0406-4901",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0406-4901"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I31419693",
+              "display_name": "Kyungpook National University",
+              "ror": "https://ror.org/040c17130",
+              "country_code": "KR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I31419693"
+              ]
+            }
+          ],
+          "countries": [
+            "KR"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Doo Sin Jo",
+          "raw_affiliation_strings": [
+            "ORGASIS Corporation, Suwon, Republic of Korea. [redacted-email]",
+            "Organelle Institute, Kyungpook National University, Daegu, Republic of Korea. [redacted-email]",
+            "Organelle Institute, Kyungpook National University, Daegu, Republic of Korea"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "ORGASIS Corporation, Suwon, Republic of Korea. [redacted-email]",
+              "institution_ids": []
+            },
+            {
+              "raw_affiliation_string": "Organelle Institute, Kyungpook National University, Daegu, Republic of Korea. [redacted-email]",
+              "institution_ids": [
+                "https://openalex.org/I31419693"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Organelle Institute, Kyungpook National University, Daegu, Republic of Korea",
+              "institution_ids": [
+                "https://openalex.org/I31419693"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5112845002",
+            "display_name": "Dong-Hyung Cho",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I31419693",
+              "display_name": "Kyungpook National University",
+              "ror": "https://ror.org/040c17130",
+              "country_code": "KR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I31419693"
+              ]
+            }
+          ],
+          "countries": [
+            "KR"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Dong-Hyung Cho",
+          "raw_affiliation_strings": [
+            "ORGASIS Corporation, Suwon, Republic of Korea. [redacted-email]",
+            "Organelle Institute, Kyungpook National University, Daegu, Republic of Korea. [redacted-email]",
+            "School of Life Sciences, BK21 FOUR KNU Creative BioResearch Group, Kyungpook National University, Daegu, Republic of Korea. [redacted-email]",
+            "ORGASIS Corporation, Suwon, Republic of Korea",
+            "Organelle Institute, Kyungpook National University, Daegu, Republic of Korea"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "ORGASIS Corporation, Suwon, Republic of Korea. [redacted-email]",
+              "institution_ids": []
+            },
+            {
+              "raw_affiliation_string": "Organelle Institute, Kyungpook National University, Daegu, Republic of Korea. [redacted-email]",
+              "institution_ids": [
+                "https://openalex.org/I31419693"
+              ]
+            },
+            {
+              "raw_affiliation_string": "School of Life Sciences, BK21 FOUR KNU Creative BioResearch Group, Kyungpook National University, Daegu, Republic of Korea. [redacted-email]",
+              "institution_ids": [
+                "https://openalex.org/I31419693"
+              ]
+            },
+            {
+              "raw_affiliation_string": "ORGASIS Corporation, Suwon, Republic of Korea",
+              "institution_ids": []
+            },
+            {
+              "raw_affiliation_string": "Organelle Institute, Kyungpook National University, Daegu, Republic of Korea",
+              "institution_ids": [
+                "https://openalex.org/I31419693"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 1,
+      "corresponding_author_ids": [
+        "https://openalex.org/A5080810490",
+        "https://openalex.org/A5112845002"
+      ],
+      "corresponding_institution_ids": [
+        "https://openalex.org/I31419693"
+      ],
+      "apc_list": {
+        "value": 4490,
+        "currency": "USD",
+        "value_usd": 4490
+      },
+      "apc_paid": {
+        "value": 4490,
+        "currency": "USD",
+        "value_usd": 4490
+      },
+      "fwci": 0.3685,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 5,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.33023975,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": false
+      },
+      "cited_by_percentile_year": {
+        "min": 89,
+        "max": 91
+      },
+      "biblio": {
+        "volume": "57",
+        "issue": "12",
+        "first_page": "2709",
+        "last_page": "2716"
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "has_ai_disclosure": false,
+      "ai_disclosure": null,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T11144",
+        "display_name": "melanin and skin pigmentation",
+        "score": 0.4934000074863434,
+        "subfield": {
+          "id": "https://openalex.org/subfields/1307",
+          "display_name": "Cell Biology"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/13",
+          "display_name": "Biochemistry, Genetics and Molecular Biology"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/1",
+          "display_name": "Life Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T11144",
+          "display_name": "melanin and skin pigmentation",
+          "score": 0.4934000074863434,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1307",
+            "display_name": "Cell Biology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T10587",
+          "display_name": "Autophagy in Disease and Therapy",
+          "score": 0.48019999265670776,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1307",
+            "display_name": "Cell Biology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T13415",
+          "display_name": "Calcium signaling and nucleotide metabolism",
+          "score": 0.006599999964237213,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1314",
+            "display_name": "Physiology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/selective-autophagy",
+          "display_name": "selective autophagy",
+          "score": 0.8619999885559082
+        },
+        {
+          "id": "https://openalex.org/keywords/melanosomes",
+          "display_name": "melanosomes",
+          "score": 0.9929999709129333
+        },
+        {
+          "id": "https://openalex.org/keywords/melanosome-degradation",
+          "display_name": "melanosome degradation",
+          "score": 0.8579999804496765
+        },
+        {
+          "id": "https://openalex.org/keywords/melanocyte-pigmentation",
+          "display_name": "melanocyte pigmentation",
+          "score": 0.7310000061988831
+        },
+        {
+          "id": "https://openalex.org/keywords/hyperpigmentation",
+          "display_name": "hyperpigmentation",
+          "score": 0.796999990940094
+        },
+        {
+          "id": "https://openalex.org/keywords/melanin-synthesis",
+          "display_name": "melanogenesis",
+          "score": 0.6169999837875366
+        },
+        {
+          "id": "https://openalex.org/keywords/melanosome-biogenesis",
+          "display_name": "melanosome biogenesis",
+          "score": 0.6359999775886536
+        },
+        {
+          "id": "https://openalex.org/keywords/signaling-pathways",
+          "display_name": "signaling pathways",
+          "score": 0.5120000243186951
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C94435474",
+          "wikidata": "https://www.wikidata.org/wiki/Q1065756",
+          "display_name": "Melanosome",
+          "level": 3,
+          "score": 0.9097999930381775
+        },
+        {
+          "id": "https://openalex.org/C203522944",
+          "wikidata": "https://www.wikidata.org/wiki/Q288322",
+          "display_name": "Autophagy",
+          "level": 3,
+          "score": 0.8123000264167786
+        },
+        {
+          "id": "https://openalex.org/C168240541",
+          "wikidata": "https://www.wikidata.org/wiki/Q45948",
+          "display_name": "Organelle",
+          "level": 2,
+          "score": 0.5976999998092651
+        },
+        {
+          "id": "https://openalex.org/C95444343",
+          "wikidata": "https://www.wikidata.org/wiki/Q7141",
+          "display_name": "Cell biology",
+          "level": 1,
+          "score": 0.593500018119812
+        },
+        {
+          "id": "https://openalex.org/C131934819",
+          "wikidata": "https://www.wikidata.org/wiki/Q135390",
+          "display_name": "Biogenesis",
+          "level": 3,
+          "score": 0.592199981212616
+        },
+        {
+          "id": "https://openalex.org/C89611455",
+          "wikidata": "https://www.wikidata.org/wiki/Q6804646",
+          "display_name": "Mechanism (biology)",
+          "level": 2,
+          "score": 0.5587999820709229
+        },
+        {
+          "id": "https://openalex.org/C107538193",
+          "wikidata": "https://www.wikidata.org/wiki/Q187526",
+          "display_name": "Melanin",
+          "level": 2,
+          "score": 0.5189999938011169
+        },
+        {
+          "id": "https://openalex.org/C86803240",
+          "wikidata": "https://www.wikidata.org/wiki/Q420",
+          "display_name": "Biology",
+          "level": 0,
+          "score": 0.5156000256538391
+        },
+        {
+          "id": "https://openalex.org/C155432671",
+          "wikidata": "https://www.wikidata.org/wiki/Q17073362",
+          "display_name": "Organelle biogenesis",
+          "level": 4,
+          "score": 0.5080000162124634
+        },
+        {
+          "id": "https://openalex.org/C102747710",
+          "wikidata": "https://www.wikidata.org/wiki/Q824237",
+          "display_name": "Endosome",
+          "level": 3,
+          "score": 0.3492000102996826
+        },
+        {
+          "id": "https://openalex.org/C62478195",
+          "wikidata": "https://www.wikidata.org/wiki/Q828130",
+          "display_name": "Signal transduction",
+          "level": 2,
+          "score": 0.33160001039505005
+        },
+        {
+          "id": "https://openalex.org/C169760540",
+          "wikidata": "https://www.wikidata.org/wiki/Q207011",
+          "display_name": "Neuroscience",
+          "level": 1,
+          "score": 0.3181999921798706
+        },
+        {
+          "id": "https://openalex.org/C70721500",
+          "wikidata": "https://www.wikidata.org/wiki/Q177005",
+          "display_name": "Computational biology",
+          "level": 1,
+          "score": 0.28949999809265137
+        },
+        {
+          "id": "https://openalex.org/C185592680",
+          "wikidata": "https://www.wikidata.org/wiki/Q2329",
+          "display_name": "Chemistry",
+          "level": 0,
+          "score": 0.2854999899864197
+        },
+        {
+          "id": "https://openalex.org/C2779324830",
+          "wikidata": "https://www.wikidata.org/wiki/Q1806192",
+          "display_name": "Mitophagy",
+          "level": 4,
+          "score": 0.2800999879837036
+        },
+        {
+          "id": "https://openalex.org/C3018449070",
+          "wikidata": "https://www.wikidata.org/wiki/Q828130",
+          "display_name": "Signalling pathways",
+          "level": 3,
+          "score": 0.2621999979019165
+        },
+        {
+          "id": "https://openalex.org/C39743133",
+          "wikidata": "https://www.wikidata.org/wiki/Q3262595",
+          "display_name": "Signalling",
+          "level": 2,
+          "score": 0.2615000009536743
+        }
+      ],
+      "mesh": [
+        {
+          "descriptor_ui": "D000818",
+          "descriptor_name": "Animals",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D001343",
+          "descriptor_name": "Autophagy",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D006801",
+          "descriptor_name": "Humans",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D008543",
+          "descriptor_name": "Melanins",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D008544",
+          "descriptor_name": "Melanocytes",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D012880",
+          "descriptor_name": "Skin Pigmentation",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D015398",
+          "descriptor_name": "Signal Transduction",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D020460",
+          "descriptor_name": "Melanosomes",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": true
+        }
+      ],
+      "locations_count": 4,
+      "locations": [
+        {
+          "id": "doi:10.1038/s12276-025-01581-3",
+          "doi": "https://doi.org/10.1038/s12276-025-01581-3",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1038/s12276-025-01581-3",
+          "pdf_url": "https://www.nature.com/articles/s12276-025-01581-3_reference.pdf",
+          "source": {
+            "id": "https://openalex.org/S57588113",
+            "display_name": "Experimental & Molecular Medicine",
+            "issn_l": "1226-3613",
+            "issn": [
+              "1226-3613",
+              "2092-6413"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "anvur-scientific",
+              "cwts-core",
+              "doaj",
+              "dongbi-a",
+              "jufo-1",
+              "kci-registered",
+              "medline",
+              "norway-1",
+              "oarl",
+              "poland-140",
+              "russia-white-list-1"
+            ],
+            "host_organization": "https://openalex.org/P4310319965",
+            "host_organization_name": "Springer Nature",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319965"
+            ],
+            "host_organization_lineage_names": [
+              "Springer Nature"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Experimental &amp; Molecular Medicine",
+          "raw_type": "journal-article"
+        },
+        {
+          "id": "pmh:oai:pubmedcentral.nih.gov:12800028",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12800028/",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S2764455111",
+            "display_name": "PubMed Central",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Exp Mol Med",
+          "raw_type": "Text"
+        },
+        {
+          "id": "pmid:41258074",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/41258074",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306525036",
+            "display_name": "PubMed",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Experimental & molecular medicine",
+          "raw_type": "Journal Article"
+        },
+        {
+          "id": "pmh:oai:doaj.org/article:947bcf4ce15d412f9b92b86e851f3d5f",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://doaj.org/article/947bcf4ce15d412f9b92b86e851f3d5f",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306401280",
+            "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Experimental and Molecular Medicine, Vol 57, Iss 12, Pp 2709-2716 (2025)",
+          "raw_type": "article"
+        }
+      ],
+      "best_oa_location": {
+        "id": "doi:10.1038/s12276-025-01581-3",
+        "doi": "https://doi.org/10.1038/s12276-025-01581-3",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1038/s12276-025-01581-3",
+        "pdf_url": "https://www.nature.com/articles/s12276-025-01581-3_reference.pdf",
+        "source": {
+          "id": "https://openalex.org/S57588113",
+          "display_name": "Experimental & Molecular Medicine",
+          "issn_l": "1226-3613",
+          "issn": [
+            "1226-3613",
+            "2092-6413"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "dongbi-a",
+            "jufo-1",
+            "kci-registered",
+            "medline",
+            "norway-1",
+            "oarl",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319965",
+          "host_organization_name": "Springer Nature",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Springer Nature"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Experimental &amp; Molecular Medicine",
+        "raw_type": "journal-article"
+      },
+      "sustainable_development_goals": [],
+      "study_designs": [],
+      "awards": [
+        {
+          "id": "https://openalex.org/G2415629078",
+          "display_name": null,
+          "funder_award_id": "RS-2024-00453488",
+          "funder_id": "https://openalex.org/F4320322120",
+          "funder_display_name": "National Research Foundation of Korea"
+        },
+        {
+          "id": "https://openalex.org/G3187504792",
+          "display_name": null,
+          "funder_award_id": "RS-2024-00342057",
+          "funder_id": "https://openalex.org/F4320322034",
+          "funder_display_name": "Ministry of Health and Welfare"
+        },
+        {
+          "id": "https://openalex.org/G47688133",
+          "display_name": null,
+          "funder_award_id": "P0025489",
+          "funder_id": "https://openalex.org/F4320322120",
+          "funder_display_name": "National Research Foundation of Korea"
+        },
+        {
+          "id": "https://openalex.org/G5032061725",
+          "display_name": null,
+          "funder_award_id": "P0025489",
+          "funder_id": "https://openalex.org/F4320322064",
+          "funder_display_name": "Korea Institute for Advancement of Technology"
+        },
+        {
+          "id": "https://openalex.org/G6425839826",
+          "display_name": null,
+          "funder_award_id": "RS-2024-00463344",
+          "funder_id": "https://openalex.org/F4320322120",
+          "funder_display_name": "National Research Foundation of Korea"
+        },
+        {
+          "id": "https://openalex.org/G7525553898",
+          "display_name": null,
+          "funder_award_id": "P0025489",
+          "funder_id": "https://openalex.org/F4320321681",
+          "funder_display_name": "Ministry of Trade, Industry and Energy"
+        }
+      ],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4320320671",
+          "display_name": "National Research Foundation",
+          "ror": "https://ror.org/05s0g1g46"
+        },
+        {
+          "id": "https://openalex.org/F4320321681",
+          "display_name": "Ministry of Trade, Industry and Energy",
+          "ror": "https://ror.org/008nkqk13"
+        },
+        {
+          "id": "https://openalex.org/F4320322034",
+          "display_name": "Ministry of Health and Welfare",
+          "ror": "https://ror.org/00vxgjw72"
+        },
+        {
+          "id": "https://openalex.org/F4320322064",
+          "display_name": "Korea Institute for Advancement of Technology",
+          "ror": "https://ror.org/015w1qa96"
+        },
+        {
+          "id": "https://openalex.org/F4320322107",
+          "display_name": "Korea Health Industry Development Institute",
+          "ror": "https://ror.org/00fdzyk40"
+        },
+        {
+          "id": "https://openalex.org/F4320322120",
+          "display_name": "National Research Foundation of Korea",
+          "ror": "https://ror.org/013aysd81"
+        }
+      ],
+      "has_content": {
+        "pdf": true,
+        "grobid_xml": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W4416222834.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W4416222834.grobid-xml"
+      },
+      "referenced_works_count": 99,
+      "referenced_works": [
+        "https://openalex.org/W1507230419",
+        "https://openalex.org/W1699096659",
+        "https://openalex.org/W1860864010",
+        "https://openalex.org/W1968266715",
+        "https://openalex.org/W1974607230",
+        "https://openalex.org/W1976467219",
+        "https://openalex.org/W1979762856",
+        "https://openalex.org/W1980450480",
+        "https://openalex.org/W1981142105",
+        "https://openalex.org/W1982407702",
+        "https://openalex.org/W1983009742",
+        "https://openalex.org/W1993773159",
+        "https://openalex.org/W2000045486",
+        "https://openalex.org/W2001239820",
+        "https://openalex.org/W2017828774",
+        "https://openalex.org/W2018467600",
+        "https://openalex.org/W2021836407",
+        "https://openalex.org/W2026916325",
+        "https://openalex.org/W2038843436",
+        "https://openalex.org/W2040903642",
+        "https://openalex.org/W2041816798",
+        "https://openalex.org/W2045560488",
+        "https://openalex.org/W2048747800",
+        "https://openalex.org/W2057133720",
+        "https://openalex.org/W2060356452",
+        "https://openalex.org/W2065989662",
+        "https://openalex.org/W2067831963",
+        "https://openalex.org/W2075435354",
+        "https://openalex.org/W2081500438",
+        "https://openalex.org/W2092537131",
+        "https://openalex.org/W2095441417",
+        "https://openalex.org/W2102354517",
+        "https://openalex.org/W2106782182",
+        "https://openalex.org/W2133187342",
+        "https://openalex.org/W2134091914",
+        "https://openalex.org/W2145227200",
+        "https://openalex.org/W2158668161",
+        "https://openalex.org/W2165377430",
+        "https://openalex.org/W2170235747",
+        "https://openalex.org/W2275402822",
+        "https://openalex.org/W2434369424",
+        "https://openalex.org/W2471321097",
+        "https://openalex.org/W2515264152",
+        "https://openalex.org/W2528648874",
+        "https://openalex.org/W2560000662",
+        "https://openalex.org/W2587181665",
+        "https://openalex.org/W2592824004",
+        "https://openalex.org/W2622940266",
+        "https://openalex.org/W2767874245",
+        "https://openalex.org/W2768031766",
+        "https://openalex.org/W2785845074",
+        "https://openalex.org/W2793416058",
+        "https://openalex.org/W2802389581",
+        "https://openalex.org/W2807936422",
+        "https://openalex.org/W2899871244",
+        "https://openalex.org/W2941172165",
+        "https://openalex.org/W2945852765",
+        "https://openalex.org/W2982631247",
+        "https://openalex.org/W3007007659",
+        "https://openalex.org/W3011802680",
+        "https://openalex.org/W3018746946",
+        "https://openalex.org/W3047835630",
+        "https://openalex.org/W3048723838",
+        "https://openalex.org/W3087640253",
+        "https://openalex.org/W3102210963",
+        "https://openalex.org/W3127113383",
+        "https://openalex.org/W3127176788",
+        "https://openalex.org/W3127540965",
+        "https://openalex.org/W3132529030",
+        "https://openalex.org/W3163297994",
+        "https://openalex.org/W3166099141",
+        "https://openalex.org/W3184504351",
+        "https://openalex.org/W3197330687",
+        "https://openalex.org/W3203866020",
+        "https://openalex.org/W4210628738",
+        "https://openalex.org/W4223525128",
+        "https://openalex.org/W4283325956",
+        "https://openalex.org/W4296569445",
+        "https://openalex.org/W4297348634",
+        "https://openalex.org/W4303627998",
+        "https://openalex.org/W4307366279",
+        "https://openalex.org/W4312094513",
+        "https://openalex.org/W4313319152",
+        "https://openalex.org/W4319316081",
+        "https://openalex.org/W4383955267",
+        "https://openalex.org/W4385828734",
+        "https://openalex.org/W4386068759",
+        "https://openalex.org/W4392163180",
+        "https://openalex.org/W4392358036",
+        "https://openalex.org/W4392510270",
+        "https://openalex.org/W4393219034",
+        "https://openalex.org/W4396626853",
+        "https://openalex.org/W4396738837",
+        "https://openalex.org/W4396906787",
+        "https://openalex.org/W4401859383",
+        "https://openalex.org/W4402696568",
+        "https://openalex.org/W4403903083",
+        "https://openalex.org/W4405079106",
+        "https://openalex.org/W4407176522"
+      ],
+      "related_works": [
+        "https://openalex.org/W3109067372",
+        "https://openalex.org/W3087640253",
+        "https://openalex.org/W4283755111",
+        "https://openalex.org/W1699096659",
+        "https://openalex.org/W6943875299",
+        "https://openalex.org/W2982631247",
+        "https://openalex.org/W3048723838",
+        "https://openalex.org/W4393219034",
+        "https://openalex.org/W4399860665",
+        "https://openalex.org/W4400825767"
+      ],
+      "abstract_inverted_index": {
+        "Melanosomes": [
+          0
+        ],
+        "are": [
+          1
+        ],
+        "highly": [
+          2
+        ],
+        "specialized": [
+          3
+        ],
+        "organelles": [
+          4
+        ],
+        "responsible": [
+          5
+        ],
+        "for": [
+          6,
+          61,
+          99
+        ],
+        "melanin": [
+          7,
+          112
+        ],
+        "synthesis,": [
+          8
+        ],
+        "storage": [
+          9
+        ],
+        "and": [
+          10,
+          20,
+          26,
+          81
+        ],
+        "transport": [
+          11
+        ],
+        "in": [
+          12,
+          18,
+          40,
+          126
+        ],
+        "melanocytes,": [
+          13
+        ],
+        "playing": [
+          14
+        ],
+        "a": [
+          15,
+          93,
+          123
+        ],
+        "central": [
+          16
+        ],
+        "role": [
+          17,
+          117
+        ],
+        "pigmentation": [
+          19
+        ],
+        "skin": [
+          21,
+          130
+        ],
+        "homeostasis.": [
+          22
+        ],
+        "Although": [
+          23
+        ],
+        "melanosome": [
+          24,
+          38
+        ],
+        "biogenesis": [
+          25
+        ],
+        "trafficking": [
+          27
+        ],
+        "have": [
+          28
+        ],
+        "been": [
+          29
+        ],
+        "well": [
+          30
+        ],
+        "characterized,": [
+          31
+        ],
+        "emerging": [
+          32
+        ],
+        "evidence": [
+          33
+        ],
+        "emphasizes": [
+          34
+        ],
+        "the": [
+          35,
+          45,
+          62,
+          87,
+          116,
+          127
+        ],
+        "importance": [
+          36
+        ],
+        "of": [
+          37,
+          51,
+          64,
+          89,
+          118,
+          129
+        ],
+        "degradation": [
+          39,
+          46
+        ],
+        "regulating": [
+          41
+        ],
+        "pigment": [
+          42
+        ],
+        "levels.": [
+          43
+        ],
+        "Among": [
+          44
+        ],
+        "pathways,": [
+          47
+        ],
+        "melanophagy-a": [
+          48
+        ],
+        "selective": [
+          49
+        ],
+        "form": [
+          50
+        ],
+        "autophagy": [
+          52
+        ],
+        "targeting": [
+          53
+        ],
+        "melanosomes-has": [
+          54
+        ],
+        "recently": [
+          55
+        ],
+        "emerged": [
+          56
+        ],
+        "as": [
+          57,
+          92
+        ],
+        "an": [
+          58,
+          103
+        ],
+        "important": [
+          59
+        ],
+        "mechanism": [
+          60
+        ],
+        "turnover": [
+          63
+        ],
+        "damaged,": [
+          65
+        ],
+        "immature,": [
+          66
+        ],
+        "or": [
+          67,
+          96
+        ],
+        "excess": [
+          68
+        ],
+        "melanosomes.": [
+          69
+        ],
+        "Here": [
+          70
+        ],
+        "we": [
+          71
+        ],
+        "highlight": [
+          72
+        ],
+        "current": [
+          73
+        ],
+        "insights": [
+          74
+        ],
+        "into": [
+          75
+        ],
+        "melanophagy": [
+          76,
+          91,
+          121
+        ],
+        "mechanisms,": [
+          77
+        ],
+        "including": [
+          78
+        ],
+        "molecular": [
+          79
+        ],
+        "regulators": [
+          80
+        ],
+        "signaling": [
+          82
+        ],
+        "pathways.": [
+          83
+        ],
+        "We": [
+          84
+        ],
+        "also": [
+          85
+        ],
+        "discuss": [
+          86
+        ],
+        "potential": [
+          88
+        ],
+        "modulating": [
+          90
+        ],
+        "novel": [
+          94
+        ],
+        "cosmetic": [
+          95
+        ],
+        "therapeutic": [
+          97
+        ],
+        "approach": [
+          98
+        ],
+        "managing": [
+          100
+        ],
+        "hyperpigmentation,": [
+          101
+        ],
+        "offering": [
+          102
+        ],
+        "alternative": [
+          104
+        ],
+        "to": [
+          105
+        ],
+        "traditional": [
+          106
+        ],
+        "strategies": [
+          107
+        ],
+        "focused": [
+          108
+        ],
+        "solely": [
+          109
+        ],
+        "on": [
+          110
+        ],
+        "inhibiting": [
+          111
+        ],
+        "synthesis.": [
+          113
+        ],
+        "By": [
+          114
+        ],
+        "emphasizing": [
+          115
+        ],
+        "organelle": [
+          119
+        ],
+        "clearance,": [
+          120
+        ],
+        "provides": [
+          122
+        ],
+        "new": [
+          124
+        ],
+        "paradigm": [
+          125
+        ],
+        "regulation": [
+          128
+        ],
+        "pigmentation.": [
+          131
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4416222834",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 5
+        }
+      ],
+      "updated_date": "2026-12-12T07:42:16.572039",
+      "created_date": "2025-11-14T00:00:00"
+    },
+    {
+      "id": "https://openalex.org/W4402696568",
+      "doi": "https://doi.org/10.1111/jocd.16587",
+      "title": "Lotus Sprout Extract Induces Selective Melanosomal Autophagy and Reduces Pigmentation",
+      "display_name": "Lotus Sprout Extract Induces Selective Melanosomal Autophagy and Reduces Pigmentation",
+      "alternate_titles": [],
+      "relevance_score": 49.223316,
+      "publication_year": 2024,
+      "publication_date": "2024-09-21",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W4402696568",
+        "doi": "https://doi.org/10.1111/jocd.16587",
+        "pmid": "https://pubmed.ncbi.nlm.nih.gov/39305105",
+        "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/11743048"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.1111/jocd.16587",
+        "doi": "https://doi.org/10.1111/jocd.16587",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1111/jocd.16587",
+        "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jocd.16587",
+        "source": {
+          "id": "https://openalex.org/S169297576",
+          "display_name": "Journal of Cosmetic Dermatology",
+          "issn_l": "1473-2130",
+          "issn": [
+            "1473-2130",
+            "1473-2165"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-b",
+            "doyens",
+            "jufo-1",
+            "ki-jl-1",
+            "medline",
+            "norway-1",
+            "poland-70",
+            "russia-white-list-2",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320595",
+          "host_organization_name": "Wiley",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320595"
+          ],
+          "host_organization_lineage_names": [
+            "Wiley"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Journal of Cosmetic Dermatology",
+        "raw_type": "journal-article"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W4402696568"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "article",
+      "is_traditional": true,
+      "indexed_in": [
+        "crossref",
+        "pubmed"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "hybrid",
+        "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jocd.16587",
+        "any_repository_has_fulltext": true
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5076500932",
+            "display_name": "Mikhail Geyfman",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8813-4710",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8813-4710"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2948539688",
+              "display_name": "AbbVie (United States)",
+              "ror": "https://ror.org/02g5p4n58",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2948539688"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210139498",
+              "display_name": "Allergan (United States)",
+              "ror": "https://ror.org/03pfqk412",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2948728702",
+                "https://openalex.org/I4210139498"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mikhail Geyfman",
+          "raw_affiliation_strings": [
+            "Allergan Aesthetics, An AbbVie Company  Irvine California USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Allergan Aesthetics, An AbbVie Company  Irvine California USA",
+              "institution_ids": [
+                "https://openalex.org/I2948539688",
+                "https://openalex.org/I4210139498"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5046321875",
+            "display_name": "Robin Chung",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2948539688",
+              "display_name": "AbbVie (United States)",
+              "ror": "https://ror.org/02g5p4n58",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2948539688"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210139498",
+              "display_name": "Allergan (United States)",
+              "ror": "https://ror.org/03pfqk412",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2948728702",
+                "https://openalex.org/I4210139498"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Robin Chung",
+          "raw_affiliation_strings": [
+            "Allergan Aesthetics, An AbbVie Company  Irvine California USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Allergan Aesthetics, An AbbVie Company  Irvine California USA",
+              "institution_ids": [
+                "https://openalex.org/I2948539688",
+                "https://openalex.org/I4210139498"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5111707603",
+            "display_name": "Raymond E. Boissy",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I63135867",
+              "display_name": "University of Cincinnati",
+              "ror": "https://ror.org/01e3m7079",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I63135867"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Raymond Boissy",
+          "raw_affiliation_strings": [
+            "University of Cincinnati  Cincinnati Ohio USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Cincinnati  Cincinnati Ohio USA",
+              "institution_ids": [
+                "https://openalex.org/I63135867"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5067186168",
+            "display_name": "Neil J. Poloso",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8575-4199",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8575-4199"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2948539688",
+              "display_name": "AbbVie (United States)",
+              "ror": "https://ror.org/02g5p4n58",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2948539688"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210139498",
+              "display_name": "Allergan (United States)",
+              "ror": "https://ror.org/03pfqk412",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2948728702",
+                "https://openalex.org/I4210139498"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Neil Poloso",
+          "raw_affiliation_strings": [
+            "Allergan Aesthetics, An AbbVie Company  Irvine California USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Allergan Aesthetics, An AbbVie Company  Irvine California USA",
+              "institution_ids": [
+                "https://openalex.org/I2948539688",
+                "https://openalex.org/I4210139498"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5063937409",
+            "display_name": "Kuniko Kadoya",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8758-6635",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8758-6635"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2948539688",
+              "display_name": "AbbVie (United States)",
+              "ror": "https://ror.org/02g5p4n58",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2948539688"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210139498",
+              "display_name": "Allergan (United States)",
+              "ror": "https://ror.org/03pfqk412",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2948728702",
+                "https://openalex.org/I4210139498"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Kuniko Kadoya",
+          "raw_affiliation_strings": [
+            "Allergan Aesthetics, An AbbVie Company  Irvine California USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Allergan Aesthetics, An AbbVie Company  Irvine California USA",
+              "institution_ids": [
+                "https://openalex.org/I2948539688",
+                "https://openalex.org/I4210139498"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5038360291",
+            "display_name": "Prithwiraj Maitra",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0455-1411",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0455-1411"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2948539688",
+              "display_name": "AbbVie (United States)",
+              "ror": "https://ror.org/02g5p4n58",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2948539688"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210139498",
+              "display_name": "Allergan (United States)",
+              "ror": "https://ror.org/03pfqk412",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2948728702",
+                "https://openalex.org/I4210139498"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Prithwiraj Maitra",
+          "raw_affiliation_strings": [
+            "Allergan Aesthetics, An AbbVie Company  Irvine California USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Allergan Aesthetics, An AbbVie Company  Irvine California USA",
+              "institution_ids": [
+                "https://openalex.org/I2948539688",
+                "https://openalex.org/I4210139498"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5051112784",
+            "display_name": "Rahul Mehta",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-7613-5847",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-7613-5847"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2948539688",
+              "display_name": "AbbVie (United States)",
+              "ror": "https://ror.org/02g5p4n58",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2948539688"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210139498",
+              "display_name": "Allergan (United States)",
+              "ror": "https://ror.org/03pfqk412",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2948728702",
+                "https://openalex.org/I4210139498"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Rahul Mehta",
+          "raw_affiliation_strings": [
+            "Allergan Aesthetics, An AbbVie Company  Irvine California USA"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-7613-5847",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Allergan Aesthetics, An AbbVie Company  Irvine California USA",
+              "institution_ids": [
+                "https://openalex.org/I2948539688",
+                "https://openalex.org/I4210139498"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 3,
+      "corresponding_author_ids": [
+        "https://openalex.org/A5038360291"
+      ],
+      "corresponding_institution_ids": [
+        "https://openalex.org/I2948539688",
+        "https://openalex.org/I4210139498"
+      ],
+      "apc_list": {
+        "value": 2500,
+        "currency": "USD",
+        "value_usd": 2500
+      },
+      "apc_paid": {
+        "value": 2500,
+        "currency": "USD",
+        "value_usd": 2500
+      },
+      "fwci": 1.62,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 14,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.8147915,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": false
+      },
+      "cited_by_percentile_year": {
+        "min": 91,
+        "max": 92
+      },
+      "biblio": {
+        "volume": "24",
+        "issue": "1",
+        "first_page": "e16587",
+        "last_page": "e16587"
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "has_ai_disclosure": false,
+      "ai_disclosure": null,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T11144",
+        "display_name": "melanin and skin pigmentation",
+        "score": 0.9984999895095825,
+        "subfield": {
+          "id": "https://openalex.org/subfields/1307",
+          "display_name": "Cell Biology"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/13",
+          "display_name": "Biochemistry, Genetics and Molecular Biology"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/1",
+          "display_name": "Life Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T11144",
+          "display_name": "melanin and skin pigmentation",
+          "score": 0.9984999895095825,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1307",
+            "display_name": "Cell Biology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11172",
+          "display_name": "Dermatologic Treatments and Research",
+          "score": 0.00039999998989515007,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2708",
+            "display_name": "Dermatology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11533",
+          "display_name": "Melanoma and MAPK Pathways",
+          "score": 9.999999747378752e-05,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1312",
+            "display_name": "Molecular Biology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/neferine",
+          "display_name": "neferine",
+          "score": 0.9240000247955322
+        },
+        {
+          "id": "https://openalex.org/keywords/liensinine",
+          "display_name": "liensinine",
+          "score": 1.0
+        },
+        {
+          "id": "https://openalex.org/keywords/melanin-accumulation",
+          "display_name": "melanin accumulation",
+          "score": 0.7900000214576721
+        },
+        {
+          "id": "https://openalex.org/keywords/hyperpigmentation",
+          "display_name": "hyperpigmentation",
+          "score": 0.9020000100135803
+        },
+        {
+          "id": "https://openalex.org/keywords/melanosome-degradation",
+          "display_name": "melanosome degradation",
+          "score": 0.7059999704360962
+        },
+        {
+          "id": "https://openalex.org/keywords/melanosome-maturation",
+          "display_name": "melanosome maturation",
+          "score": 0.9010000228881836
+        },
+        {
+          "id": "https://openalex.org/keywords/autophagic-flux",
+          "display_name": "autophagic flux",
+          "score": 0.8349999785423279
+        },
+        {
+          "id": "https://openalex.org/keywords/tyrosinase",
+          "display_name": "tyrosinase",
+          "score": 0.8180000185966492
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C94435474",
+          "wikidata": "https://www.wikidata.org/wiki/Q1065756",
+          "display_name": "Melanosome",
+          "level": 3,
+          "score": 0.9782967567443848
+        },
+        {
+          "id": "https://openalex.org/C107538193",
+          "wikidata": "https://www.wikidata.org/wiki/Q187526",
+          "display_name": "Melanin",
+          "level": 2,
+          "score": 0.8428781032562256
+        },
+        {
+          "id": "https://openalex.org/C203522944",
+          "wikidata": "https://www.wikidata.org/wiki/Q288322",
+          "display_name": "Autophagy",
+          "level": 3,
+          "score": 0.7599086761474609
+        },
+        {
+          "id": "https://openalex.org/C87554066",
+          "wikidata": "https://www.wikidata.org/wiki/Q85942926",
+          "display_name": "Tyrosinase",
+          "level": 3,
+          "score": 0.7471086978912354
+        },
+        {
+          "id": "https://openalex.org/C2776728111",
+          "wikidata": "https://www.wikidata.org/wiki/Q1641068",
+          "display_name": "Hyperpigmentation",
+          "level": 2,
+          "score": 0.6357632279396057
+        },
+        {
+          "id": "https://openalex.org/C185592680",
+          "wikidata": "https://www.wikidata.org/wiki/Q2329",
+          "display_name": "Chemistry",
+          "level": 0,
+          "score": 0.5559322834014893
+        },
+        {
+          "id": "https://openalex.org/C95444343",
+          "wikidata": "https://www.wikidata.org/wiki/Q7141",
+          "display_name": "Cell biology",
+          "level": 1,
+          "score": 0.5089678764343262
+        },
+        {
+          "id": "https://openalex.org/C2779769559",
+          "wikidata": "https://www.wikidata.org/wiki/Q247101",
+          "display_name": "Melanocyte",
+          "level": 3,
+          "score": 0.4933713972568512
+        },
+        {
+          "id": "https://openalex.org/C127561419",
+          "wikidata": "https://www.wikidata.org/wiki/Q224527",
+          "display_name": "Downregulation and upregulation",
+          "level": 3,
+          "score": 0.46943333745002747
+        },
+        {
+          "id": "https://openalex.org/C2777459323",
+          "wikidata": "https://www.wikidata.org/wiki/Q5259911",
+          "display_name": "Human skin",
+          "level": 2,
+          "score": 0.44720354676246643
+        },
+        {
+          "id": "https://openalex.org/C55493867",
+          "wikidata": "https://www.wikidata.org/wiki/Q7094",
+          "display_name": "Biochemistry",
+          "level": 1,
+          "score": 0.36385148763656616
+        },
+        {
+          "id": "https://openalex.org/C86803240",
+          "wikidata": "https://www.wikidata.org/wiki/Q420",
+          "display_name": "Biology",
+          "level": 0,
+          "score": 0.3305870592594147
+        },
+        {
+          "id": "https://openalex.org/C98274493",
+          "wikidata": "https://www.wikidata.org/wiki/Q128406",
+          "display_name": "Pharmacology",
+          "level": 1,
+          "score": 0.3204415440559387
+        },
+        {
+          "id": "https://openalex.org/C2777658100",
+          "wikidata": "https://www.wikidata.org/wiki/Q180614",
+          "display_name": "Melanoma",
+          "level": 2,
+          "score": 0.2237972617149353
+        },
+        {
+          "id": "https://openalex.org/C502942594",
+          "wikidata": "https://www.wikidata.org/wiki/Q3421914",
+          "display_name": "Cancer research",
+          "level": 1,
+          "score": 0.15142622590065002
+        },
+        {
+          "id": "https://openalex.org/C181199279",
+          "wikidata": "https://www.wikidata.org/wiki/Q8047",
+          "display_name": "Enzyme",
+          "level": 2,
+          "score": 0.13541918992996216
+        },
+        {
+          "id": "https://openalex.org/C190283241",
+          "wikidata": "https://www.wikidata.org/wiki/Q14599311",
+          "display_name": "Apoptosis",
+          "level": 2,
+          "score": 0.11001333594322205
+        },
+        {
+          "id": "https://openalex.org/C104317684",
+          "wikidata": "https://www.wikidata.org/wiki/Q7187",
+          "display_name": "Gene",
+          "level": 2,
+          "score": 0.0900614857673645
+        },
+        {
+          "id": "https://openalex.org/C54355233",
+          "wikidata": "https://www.wikidata.org/wiki/Q7162",
+          "display_name": "Genetics",
+          "level": 1,
+          "score": 0.0
+        }
+      ],
+      "mesh": [
+        {
+          "descriptor_ui": "D000070116",
+          "descriptor_name": "Lotus",
+          "qualifier_ui": "Q000737",
+          "qualifier_name": "chemistry",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D001343",
+          "descriptor_name": "Autophagy",
+          "qualifier_ui": "Q000187",
+          "qualifier_name": "drug effects",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D006801",
+          "descriptor_name": "Humans",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D008543",
+          "descriptor_name": "Melanins",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D008544",
+          "descriptor_name": "Melanocytes",
+          "qualifier_ui": "Q000187",
+          "qualifier_name": "drug effects",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D008544",
+          "descriptor_name": "Melanocytes",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D008545",
+          "descriptor_name": "Melanoma",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D010936",
+          "descriptor_name": "Plant Extracts",
+          "qualifier_ui": "Q000494",
+          "qualifier_name": "pharmacology",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D010936",
+          "descriptor_name": "Plant Extracts",
+          "qualifier_ui": "Q000627",
+          "qualifier_name": "therapeutic use",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D012880",
+          "descriptor_name": "Skin Pigmentation",
+          "qualifier_ui": "Q000187",
+          "qualifier_name": "drug effects",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D017495",
+          "descriptor_name": "Hyperpigmentation",
+          "qualifier_ui": "Q000188",
+          "qualifier_name": "drug therapy",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D020460",
+          "descriptor_name": "Melanosomes",
+          "qualifier_ui": "Q000187",
+          "qualifier_name": "drug effects",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D020460",
+          "descriptor_name": "Melanosomes",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D020460",
+          "descriptor_name": "Melanosomes",
+          "qualifier_ui": "Q000648",
+          "qualifier_name": "ultrastructure",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D045744",
+          "descriptor_name": "Cell Line, Tumor",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D062327",
+          "descriptor_name": "Skin Lightening Preparations",
+          "qualifier_ui": "Q000494",
+          "qualifier_name": "pharmacology",
+          "is_major_topic": true
+        }
+      ],
+      "locations_count": 3,
+      "locations": [
+        {
+          "id": "doi:10.1111/jocd.16587",
+          "doi": "https://doi.org/10.1111/jocd.16587",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1111/jocd.16587",
+          "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jocd.16587",
+          "source": {
+            "id": "https://openalex.org/S169297576",
+            "display_name": "Journal of Cosmetic Dermatology",
+            "issn_l": "1473-2130",
+            "issn": [
+              "1473-2130",
+              "1473-2165"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "cwts-core",
+              "dongbi-b",
+              "doyens",
+              "jufo-1",
+              "ki-jl-1",
+              "medline",
+              "norway-1",
+              "poland-70",
+              "russia-white-list-2",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/P4310320595",
+            "host_organization_name": "Wiley",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310320595"
+            ],
+            "host_organization_lineage_names": [
+              "Wiley"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Journal of Cosmetic Dermatology",
+          "raw_type": "journal-article"
+        },
+        {
+          "id": "pmh:oai:pubmedcentral.nih.gov:11743048",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/11743048",
+          "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11743048/pdf/JOCD-24-e16587.pdf",
+          "source": {
+            "id": "https://openalex.org/S2764455111",
+            "display_name": "PubMed Central",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "J Cosmet Dermatol",
+          "raw_type": "Text"
+        },
+        {
+          "id": "pmid:39305105",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/39305105",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306525036",
+            "display_name": "PubMed",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Journal of cosmetic dermatology",
+          "raw_type": "Journal Article"
+        }
+      ],
+      "best_oa_location": {
+        "id": "doi:10.1111/jocd.16587",
+        "doi": "https://doi.org/10.1111/jocd.16587",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1111/jocd.16587",
+        "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jocd.16587",
+        "source": {
+          "id": "https://openalex.org/S169297576",
+          "display_name": "Journal of Cosmetic Dermatology",
+          "issn_l": "1473-2130",
+          "issn": [
+            "1473-2130",
+            "1473-2165"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-b",
+            "doyens",
+            "jufo-1",
+            "ki-jl-1",
+            "medline",
+            "norway-1",
+            "poland-70",
+            "russia-white-list-2",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320595",
+          "host_organization_name": "Wiley",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320595"
+          ],
+          "host_organization_lineage_names": [
+            "Wiley"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Journal of Cosmetic Dermatology",
+        "raw_type": "journal-article"
+      },
+      "sustainable_development_goals": [
+        {
+          "score": 0.8371999859809875,
+          "id": "https://metadata.un.org/sdg/3",
+          "display_name": "Good health and well-being"
+        }
+      ],
+      "study_designs": [],
+      "awards": [],
+      "funders": [],
+      "has_content": {
+        "pdf": true,
+        "grobid_xml": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W4402696568.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W4402696568.grobid-xml"
+      },
+      "referenced_works_count": 33,
+      "referenced_works": [
+        "https://openalex.org/W1556728010",
+        "https://openalex.org/W1699096659",
+        "https://openalex.org/W1974607230",
+        "https://openalex.org/W1981284335",
+        "https://openalex.org/W1983009742",
+        "https://openalex.org/W1989094999",
+        "https://openalex.org/W1996359625",
+        "https://openalex.org/W1996988264",
+        "https://openalex.org/W1999211990",
+        "https://openalex.org/W1999277572",
+        "https://openalex.org/W2001239820",
+        "https://openalex.org/W2007582870",
+        "https://openalex.org/W2025665129",
+        "https://openalex.org/W2026994377",
+        "https://openalex.org/W2037974791",
+        "https://openalex.org/W2129045562",
+        "https://openalex.org/W2136994247",
+        "https://openalex.org/W2502078709",
+        "https://openalex.org/W2767648737",
+        "https://openalex.org/W2982631247",
+        "https://openalex.org/W3047835630",
+        "https://openalex.org/W3087640253",
+        "https://openalex.org/W3100507477",
+        "https://openalex.org/W3109067372",
+        "https://openalex.org/W3129521722",
+        "https://openalex.org/W3160982785",
+        "https://openalex.org/W3213567165",
+        "https://openalex.org/W4210985581",
+        "https://openalex.org/W4220752190",
+        "https://openalex.org/W4297243641",
+        "https://openalex.org/W4303182669",
+        "https://openalex.org/W4383955267",
+        "https://openalex.org/W4399726708"
+      ],
+      "related_works": [
+        "https://openalex.org/W4366184256",
+        "https://openalex.org/W3100507477",
+        "https://openalex.org/W7124837773",
+        "https://openalex.org/W7214752302",
+        "https://openalex.org/W3187157589",
+        "https://openalex.org/W1954200460",
+        "https://openalex.org/W4417178546",
+        "https://openalex.org/W2164708259",
+        "https://openalex.org/W4387909021",
+        "https://openalex.org/W3025979953"
+      ],
+      "abstract_inverted_index": {
+        "BACKGROUND:": [
+          0
+        ],
+        "Hyperpigmentation": [
+          1
+        ],
+        "disorders": [
+          2
+        ],
+        "are": [
+          3
+        ],
+        "caused": [
+          4
+        ],
+        "by": [
+          5,
+          117,
+          187
+        ],
+        "the": [
+          6,
+          24,
+          42,
+          61,
+          107,
+          160,
+          222
+        ],
+        "excess": [
+          7
+        ],
+        "production": [
+          8
+        ],
+        "and": [
+          9,
+          20,
+          65,
+          70,
+          75,
+          93,
+          122,
+          136,
+          175,
+          182,
+          193,
+          215,
+          226,
+          235
+        ],
+        "irregular": [
+          10
+        ],
+        "accumulation": [
+          11,
+          74,
+          85,
+          140,
+          174
+        ],
+        "of": [
+          12,
+          26,
+          63,
+          106,
+          224
+        ],
+        "melanin.": [
+          13
+        ],
+        "Existing": [
+          14
+        ],
+        "treatments": [
+          15
+        ],
+        "often": [
+          16
+        ],
+        "have": [
+          17
+        ],
+        "limited": [
+          18
+        ],
+        "efficacy": [
+          19
+        ],
+        "adverse": [
+          21
+        ],
+        "effects,": [
+          22
+        ],
+        "necessitating": [
+          23
+        ],
+        "development": [
+          25
+        ],
+        "new": [
+          27
+        ],
+        "skin-brightening": [
+          28
+        ],
+        "agents.": [
+          29
+        ],
+        "Lotus": [
+          30
+        ],
+        "sprout": [
+          31
+        ],
+        "extract": [
+          32
+        ],
+        "(LSE)": [
+          33
+        ],
+        "was": [
+          34,
+          86,
+          127,
+          164
+        ],
+        "identified": [
+          35
+        ],
+        "as": [
+          36
+        ],
+        "a": [
+          37,
+          209
+        ],
+        "potential": [
+          38
+        ],
+        "pigment-correcting": [
+          39
+        ],
+        "agent.": [
+          40
+        ],
+        "However,": [
+          41
+        ],
+        "active": [
+          43,
+          67
+        ],
+        "compounds": [
+          44,
+          108,
+          154,
+          239
+        ],
+        "responsible": [
+          45
+        ],
+        "for": [
+          46,
+          212,
+          244
+        ],
+        "driving": [
+          47
+        ],
+        "mechanisms": [
+          48
+        ],
+        "related": [
+          49
+        ],
+        "to": [
+          50,
+          59,
+          76,
+          166
+        ],
+        "this": [
+          51
+        ],
+        "activity": [
+          52
+        ],
+        "remain": [
+          53
+        ],
+        "unknown.": [
+          54
+        ],
+        "AIMS:": [
+          55
+        ],
+        "This": [
+          56,
+          206
+        ],
+        "study": [
+          57,
+          207
+        ],
+        "aimed": [
+          58
+        ],
+        "investigate": [
+          60
+        ],
+        "effects": [
+          62,
+          105
+        ],
+        "LSE": [
+          64,
+          79,
+          102,
+          170,
+          188,
+          200,
+          234
+        ],
+        "its": [
+          66,
+          236
+        ],
+        "components,": [
+          68
+        ],
+        "neferine": [
+          69
+        ],
+        "liensinine,": [
+          71,
+          100
+        ],
+        "on": [
+          72,
+          109
+        ],
+        "melanin": [
+          73,
+          113,
+          139,
+          168,
+          173
+        ],
+        "understand": [
+          77
+        ],
+        "how": [
+          78
+        ],
+        "reduces": [
+          80
+        ],
+        "skin": [
+          81,
+          96
+        ],
+        "pigmentation.": [
+          82
+        ],
+        "METHODS:": [
+          83
+        ],
+        "Melanin": [
+          84
+        ],
+        "analyzed": [
+          87
+        ],
+        "in": [
+          88,
+          141,
+          162,
+          178,
+          196,
+          217
+        ],
+        "MNT-1": [
+          89,
+          142
+        ],
+        "human": [
+          90,
+          95,
+          180
+        ],
+        "melanoma": [
+          91
+        ],
+        "cells": [
+          92,
+          143
+        ],
+        "MelanoDerm": [
+          94,
+          183
+        ],
+        "equivalents": [
+          97
+        ],
+        "following": [
+          98
+        ],
+        "neferine,": [
+          99,
+          214
+        ],
+        "or": [
+          101,
+          148
+        ],
+        "treatment.": [
+          103
+        ],
+        "The": [
+          104
+        ],
+        "different": [
+          110
+        ],
+        "pathways": [
+          111
+        ],
+        "regulating": [
+          112
+        ],
+        "levels": [
+          114
+        ],
+        "were": [
+          115
+        ],
+        "evaluated": [
+          116
+        ],
+        "gene": [
+          118
+        ],
+        "expression,": [
+          119
+        ],
+        "biochemical": [
+          120
+        ],
+        "assays,": [
+          121
+        ],
+        "western": [
+          123
+        ],
+        "blotting.": [
+          124
+        ],
+        "Melanosome": [
+          125
+        ],
+        "ultrastructure": [
+          126
+        ],
+        "monitored": [
+          128
+        ],
+        "using": [
+          129
+        ],
+        "transmission": [
+          130
+        ],
+        "electron": [
+          131
+        ],
+        "microscopy": [
+          132
+        ],
+        "(TEM).": [
+          133
+        ],
+        "RESULTS:": [
+          134
+        ],
+        "Neferine": [
+          135
+        ],
+        "liensinine": [
+          137,
+          216
+        ],
+        "reduced": [
+          138,
+          172
+        ],
+        "without": [
+          144
+        ],
+        "downregulating": [
+          145
+        ],
+        "melanogenesis-related": [
+          146
+        ],
+        "genes": [
+          147
+        ],
+        "inhibiting": [
+          149
+        ],
+        "tyrosinase": [
+          150
+        ],
+        "activity.": [
+          151
+        ],
+        "Instead,": [
+          152
+        ],
+        "these": [
+          153
+        ],
+        "increased": [
+          155,
+          167
+        ],
+        "autophagic": [
+          156
+        ],
+        "flux,": [
+          157
+        ],
+        "suggesting": [
+          158
+        ],
+        "that": [
+          159,
+          199,
+          233
+        ],
+        "reduction": [
+          161
+        ],
+        "pigmentation": [
+          163
+        ],
+        "due": [
+          165
+        ],
+        "degradation.": [
+          169,
+          229
+        ],
+        "also": [
+          171
+        ],
+        "activated": [
+          176
+        ],
+        "autophagy": [
+          177,
+          225
+        ],
+        "normal": [
+          179
+        ],
+        "melanocytes": [
+          181
+        ],
+        "tissue.": [
+          184
+        ],
+        "Autophagosomes": [
+          185
+        ],
+        "induced": [
+          186
+        ],
+        "treatment": [
+          189
+        ],
+        "contained": [
+          190
+        ],
+        "only": [
+          191
+        ],
+        "melanosomes,": [
+          192
+        ],
+        "structural": [
+          194
+        ],
+        "changes": [
+          195
+        ],
+        "melanosomes": [
+          197
+        ],
+        "suggested": [
+          198
+        ],
+        "may": [
+          201
+        ],
+        "disrupt": [
+          202
+        ],
+        "melanosome": [
+          203,
+          228
+        ],
+        "maturation.": [
+          204
+        ],
+        "CONCLUSION:": [
+          205
+        ],
+        "revealed": [
+          208
+        ],
+        "novel": [
+          210
+        ],
+        "mechanism": [
+          211
+        ],
+        "LSE,": [
+          213
+        ],
+        "reducing": [
+          218
+        ],
+        "pigmentation,": [
+          219
+        ],
+        "potentially": [
+          220
+        ],
+        "through": [
+          221
+        ],
+        "induction": [
+          223
+        ],
+        "subsequent": [
+          227
+        ],
+        "These": [
+          230
+        ],
+        "findings": [
+          231
+        ],
+        "suggest": [
+          232
+        ],
+        "enriched": [
+          237
+        ],
+        "bioactive": [
+          238
+        ],
+        "could": [
+          240
+        ],
+        "be": [
+          241
+        ],
+        "promising": [
+          242
+        ],
+        "agents": [
+          243
+        ],
+        "treating": [
+          245
+        ],
+        "hyperpigmentation.": [
+          246
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4402696568",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 10
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 4
+        }
+      ],
+      "updated_date": "2026-12-08T11:01:30.141942",
+      "created_date": "2024-09-21T00:00:00"
+    },
+    {
+      "id": "https://openalex.org/W7150733233",
+      "doi": "https://doi.org/10.3390/cimb48040377",
+      "title": "Plant-Derived Bioactive Compounds: Antioxidation, Autophagy, and Translational Applications in Skin Protection",
+      "display_name": "Plant-Derived Bioactive Compounds: Antioxidation, Autophagy, and Translational Applications in Skin Protection",
+      "alternate_titles": [],
+      "relevance_score": 6.3667316,
+      "publication_year": 2026,
+      "publication_date": "2026-04-05",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W7150733233",
+        "doi": "https://doi.org/10.3390/cimb48040377",
+        "pmid": "https://pubmed.ncbi.nlm.nih.gov/42042037",
+        "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/13114311"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.3390/cimb48040377",
+        "doi": "https://doi.org/10.3390/cimb48040377",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.3390/cimb48040377",
+        "pdf_url": "https://www.mdpi.com/1467-3045/48/4/377/pdf?version=1775378809",
+        "source": {
+          "id": "https://openalex.org/S62841813",
+          "display_name": "Current Issues in Molecular Biology",
+          "issn_l": "1467-3037",
+          "issn": [
+            "1467-3037",
+            "1467-3045"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "doaj",
+            "norway-1",
+            "poland-70",
+            "russia-white-list-3"
+          ],
+          "host_organization": "https://openalex.org/P4310310987",
+          "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310310987"
+          ],
+          "host_organization_lineage_names": [
+            "Multidisciplinary Digital Publishing Institute"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Current Issues in Molecular Biology",
+        "raw_type": "journal-article"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W7150733233"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "review",
+      "is_traditional": true,
+      "indexed_in": [
+        "crossref",
+        "doaj",
+        "pubmed"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://www.mdpi.com/1467-3045/48/4/377/pdf?version=1775378809",
+        "any_repository_has_fulltext": true
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5004919629",
+            "display_name": "Liangyu Zhu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-6094-4845",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-6094-4845"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210092224",
+              "display_name": "Heilongjiang Academy of Sciences",
+              "ror": "https://ror.org/00hqwyj63",
+              "country_code": "CN",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I4210092224"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Liangyu Zhu",
+          "raw_affiliation_strings": [
+            "Department of Natural Products Function, Institute of Natural Resources and Ecology, Heilongjiang Academy of Sciences, Harbin 150040, China"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-6094-4845",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Natural Products Function, Institute of Natural Resources and Ecology, Heilongjiang Academy of Sciences, Harbin 150040, China",
+              "institution_ids": [
+                "https://openalex.org/I4210092224"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5133025435",
+            "display_name": "Mengsha Li",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210092224",
+              "display_name": "Heilongjiang Academy of Sciences",
+              "ror": "https://ror.org/00hqwyj63",
+              "country_code": "CN",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I4210092224"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mengsha Li",
+          "raw_affiliation_strings": [
+            "Department of Natural Products Function, Institute of Natural Resources and Ecology, Heilongjiang Academy of Sciences, Harbin 150040, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Natural Products Function, Institute of Natural Resources and Ecology, Heilongjiang Academy of Sciences, Harbin 150040, China",
+              "institution_ids": [
+                "https://openalex.org/I4210092224"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5133012821",
+            "display_name": "Dianwen Wei",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210092224",
+              "display_name": "Heilongjiang Academy of Sciences",
+              "ror": "https://ror.org/00hqwyj63",
+              "country_code": "CN",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I4210092224"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Dianwen Wei",
+          "raw_affiliation_strings": [
+            "Department of Natural Products Function, Institute of Natural Resources and Ecology, Heilongjiang Academy of Sciences, Harbin 150040, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Natural Products Function, Institute of Natural Resources and Ecology, Heilongjiang Academy of Sciences, Harbin 150040, China",
+              "institution_ids": [
+                "https://openalex.org/I4210092224"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5101782459",
+            "display_name": "Liping Zhou",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0000-1725-8671",
+            "observed_orcids": [
+              "https://orcid.org/0009-0000-1725-8671"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210092224",
+              "display_name": "Heilongjiang Academy of Sciences",
+              "ror": "https://ror.org/00hqwyj63",
+              "country_code": "CN",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I4210092224"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Liping Zhou",
+          "raw_affiliation_strings": [
+            "Department of Natural Products Function, Institute of Natural Resources and Ecology, Heilongjiang Academy of Sciences, Harbin 150040, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Natural Products Function, Institute of Natural Resources and Ecology, Heilongjiang Academy of Sciences, Harbin 150040, China",
+              "institution_ids": [
+                "https://openalex.org/I4210092224"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 1,
+      "corresponding_author_ids": [
+        "https://openalex.org/A5101782459"
+      ],
+      "corresponding_institution_ids": [
+        "https://openalex.org/I4210092224"
+      ],
+      "apc_list": {
+        "value": 2200,
+        "currency": "CHF",
+        "value_usd": 2654
+      },
+      "apc_paid": {
+        "value": 2200,
+        "currency": "CHF",
+        "value_usd": 2654
+      },
+      "fwci": 2.5592,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 3,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.8513149,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": false
+      },
+      "cited_by_percentile_year": {
+        "min": 97,
+        "max": 98
+      },
+      "biblio": {
+        "volume": "48",
+        "issue": "4",
+        "first_page": "377",
+        "last_page": null
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "has_ai_disclosure": false,
+      "ai_disclosure": null,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T11013",
+        "display_name": "Skin Protection and Aging",
+        "score": 0.9945999979972839,
+        "subfield": {
+          "id": "https://openalex.org/subfields/2708",
+          "display_name": "Dermatology"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/27",
+          "display_name": "Medicine"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/4",
+          "display_name": "Health Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T11013",
+          "display_name": "Skin Protection and Aging",
+          "score": 0.9945999979972839,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2708",
+            "display_name": "Dermatology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11144",
+          "display_name": "melanin and skin pigmentation",
+          "score": 0.002400000113993883,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1307",
+            "display_name": "Cell Biology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T10035",
+          "display_name": "Phytochemicals and Antioxidant Activities",
+          "score": 0.0010999999940395355,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2704",
+            "display_name": "Biochemistry (medical)"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/phytochemicals",
+          "display_name": "phytochemicals",
+          "score": 0.9990000128746033
+        },
+        {
+          "id": "https://openalex.org/keywords/skin-protection",
+          "display_name": "skin protection",
+          "score": 0.9520000219345093
+        },
+        {
+          "id": "https://openalex.org/keywords/antioxidation",
+          "display_name": "anti-oxidation",
+          "score": 0.7519999742507935
+        },
+        {
+          "id": "https://openalex.org/keywords/autophagy",
+          "display_name": "autophagy",
+          "score": 1.0
+        },
+        {
+          "id": "https://openalex.org/keywords/oxidative-stress",
+          "display_name": "oxidative stress",
+          "score": 0.9769999980926514
+        },
+        {
+          "id": "https://openalex.org/keywords/skin-aging",
+          "display_name": "skin aging",
+          "score": 0.9980000257492065
+        },
+        {
+          "id": "https://openalex.org/keywords/hyperpigmentation",
+          "display_name": "hyperpigmentation",
+          "score": 0.9929999709129333
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C41008148",
+          "wikidata": "https://www.wikidata.org/wiki/Q21198",
+          "display_name": "Computer science",
+          "level": 0,
+          "score": 0.46230000257492065
+        },
+        {
+          "id": "https://openalex.org/C70721500",
+          "wikidata": "https://www.wikidata.org/wiki/Q177005",
+          "display_name": "Computational biology",
+          "level": 1,
+          "score": 0.44040000438690186
+        },
+        {
+          "id": "https://openalex.org/C2991981033",
+          "wikidata": "https://www.wikidata.org/wiki/Q428253",
+          "display_name": "Skin barrier",
+          "level": 2,
+          "score": 0.4129999876022339
+        },
+        {
+          "id": "https://openalex.org/C128544194",
+          "wikidata": "https://www.wikidata.org/wiki/Q474859",
+          "display_name": "Translational research",
+          "level": 2,
+          "score": 0.39419999718666077
+        },
+        {
+          "id": "https://openalex.org/C2780791683",
+          "wikidata": "https://www.wikidata.org/wiki/Q846785",
+          "display_name": "Action (physics)",
+          "level": 2,
+          "score": 0.3521000146865845
+        },
+        {
+          "id": "https://openalex.org/C2779396153",
+          "wikidata": "https://www.wikidata.org/wiki/Q901227",
+          "display_name": "Natural product",
+          "level": 2,
+          "score": 0.35010001063346863
+        },
+        {
+          "id": "https://openalex.org/C2780980858",
+          "wikidata": "https://www.wikidata.org/wiki/Q110022",
+          "display_name": "Dual (grammatical number)",
+          "level": 2,
+          "score": 0.34290000796318054
+        },
+        {
+          "id": "https://openalex.org/C90673727",
+          "wikidata": "https://www.wikidata.org/wiki/Q901718",
+          "display_name": "Product (mathematics)",
+          "level": 2,
+          "score": 0.33180001378059387
+        },
+        {
+          "id": "https://openalex.org/C162264550",
+          "wikidata": "https://www.wikidata.org/wiki/Q17112037",
+          "display_name": "Translational medicine",
+          "level": 2,
+          "score": 0.33059999346733093
+        },
+        {
+          "id": "https://openalex.org/C2909910311",
+          "wikidata": "https://www.wikidata.org/wiki/Q5259911",
+          "display_name": "Skin Aging",
+          "level": 2,
+          "score": 0.32710000872612
+        },
+        {
+          "id": "https://openalex.org/C112930515",
+          "wikidata": "https://www.wikidata.org/wiki/Q4389547",
+          "display_name": "Risk analysis (engineering)",
+          "level": 1,
+          "score": 0.32120001316070557
+        },
+        {
+          "id": "https://openalex.org/C3018346242",
+          "wikidata": "https://www.wikidata.org/wiki/Q4826986",
+          "display_name": "Skin sensitization",
+          "level": 3,
+          "score": 0.31450000405311584
+        },
+        {
+          "id": "https://openalex.org/C89611455",
+          "wikidata": "https://www.wikidata.org/wiki/Q6804646",
+          "display_name": "Mechanism (biology)",
+          "level": 2,
+          "score": 0.3109000027179718
+        },
+        {
+          "id": "https://openalex.org/C100631289",
+          "wikidata": "https://www.wikidata.org/wiki/Q898362",
+          "display_name": "Posttranslational modification",
+          "level": 3,
+          "score": 0.2953999936580658
+        },
+        {
+          "id": "https://openalex.org/C183696295",
+          "wikidata": "https://www.wikidata.org/wiki/Q2487696",
+          "display_name": "Biochemical engineering",
+          "level": 1,
+          "score": 0.2922999858856201
+        },
+        {
+          "id": "https://openalex.org/C171250308",
+          "wikidata": "https://www.wikidata.org/wiki/Q11468",
+          "display_name": "Nanotechnology",
+          "level": 1,
+          "score": 0.27950000762939453
+        },
+        {
+          "id": "https://openalex.org/C86803240",
+          "wikidata": "https://www.wikidata.org/wiki/Q420",
+          "display_name": "Biology",
+          "level": 0,
+          "score": 0.2791000008583069
+        },
+        {
+          "id": "https://openalex.org/C152662350",
+          "wikidata": "https://www.wikidata.org/wiki/Q815297",
+          "display_name": "Systems biology",
+          "level": 2,
+          "score": 0.27459999918937683
+        },
+        {
+          "id": "https://openalex.org/C81917197",
+          "wikidata": "https://www.wikidata.org/wiki/Q628760",
+          "display_name": "Selection (genetic algorithm)",
+          "level": 2,
+          "score": 0.260699987411499
+        }
+      ],
+      "mesh": [],
+      "locations_count": 4,
+      "locations": [
+        {
+          "id": "doi:10.3390/cimb48040377",
+          "doi": "https://doi.org/10.3390/cimb48040377",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.3390/cimb48040377",
+          "pdf_url": "https://www.mdpi.com/1467-3045/48/4/377/pdf?version=1775378809",
+          "source": {
+            "id": "https://openalex.org/S62841813",
+            "display_name": "Current Issues in Molecular Biology",
+            "issn_l": "1467-3037",
+            "issn": [
+              "1467-3037",
+              "1467-3045"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "cwts-core",
+              "doaj",
+              "norway-1",
+              "poland-70",
+              "russia-white-list-3"
+            ],
+            "host_organization": "https://openalex.org/P4310310987",
+            "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310310987"
+            ],
+            "host_organization_lineage_names": [
+              "Multidisciplinary Digital Publishing Institute"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Current Issues in Molecular Biology",
+          "raw_type": "journal-article"
+        },
+        {
+          "id": "pmh:oai:pubmedcentral.nih.gov:13114311",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13114311/",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S2764455111",
+            "display_name": "PubMed Central",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Curr Issues Mol Biol",
+          "raw_type": "Text"
+        },
+        {
+          "id": "pmid:42042037",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/42042037",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306525036",
+            "display_name": "PubMed",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Current issues in molecular biology",
+          "raw_type": "Journal Article"
+        },
+        {
+          "id": "pmh:oai:doaj.org/article:47e97cedaefa40adb502281a90be671f",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://doaj.org/article/47e97cedaefa40adb502281a90be671f",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306401280",
+            "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Current Issues in Molecular Biology, Vol 48, Iss 4, p 377 (2026)",
+          "raw_type": "article"
+        }
+      ],
+      "best_oa_location": {
+        "id": "doi:10.3390/cimb48040377",
+        "doi": "https://doi.org/10.3390/cimb48040377",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.3390/cimb48040377",
+        "pdf_url": "https://www.mdpi.com/1467-3045/48/4/377/pdf?version=1775378809",
+        "source": {
+          "id": "https://openalex.org/S62841813",
+          "display_name": "Current Issues in Molecular Biology",
+          "issn_l": "1467-3037",
+          "issn": [
+            "1467-3037",
+            "1467-3045"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "doaj",
+            "norway-1",
+            "poland-70",
+            "russia-white-list-3"
+          ],
+          "host_organization": "https://openalex.org/P4310310987",
+          "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310310987"
+          ],
+          "host_organization_lineage_names": [
+            "Multidisciplinary Digital Publishing Institute"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Current Issues in Molecular Biology",
+        "raw_type": "journal-article"
+      },
+      "sustainable_development_goals": [
+        {
+          "score": 0.8371999859809875,
+          "id": "https://metadata.un.org/sdg/3",
+          "display_name": "Good health and well-being"
+        }
+      ],
+      "study_designs": [],
+      "awards": [
+        {
+          "id": "https://openalex.org/G1055284115",
+          "display_name": null,
+          "funder_award_id": "\u7b2c2022\u53f7YFF1300503",
+          "funder_id": "https://openalex.org/F4320335777",
+          "funder_display_name": "National Key Research and Development Program of China"
+        },
+        {
+          "id": "https://openalex.org/G2065109160",
+          "display_name": null,
+          "funder_award_id": "2022YFF1300503-03",
+          "funder_id": "https://openalex.org/F4320335777",
+          "funder_display_name": "National Key Research and Development Program of China"
+        },
+        {
+          "id": "https://openalex.org/G3338519792",
+          "display_name": null,
+          "funder_award_id": "No. 2022YFF1300503",
+          "funder_id": "https://openalex.org/F4320335777",
+          "funder_display_name": "National Key Research and Development Program of China"
+        },
+        {
+          "id": "https://openalex.org/G6900090253",
+          "display_name": null,
+          "funder_award_id": "LBH-Z23264",
+          "funder_id": "https://openalex.org/F4320326178",
+          "funder_display_name": "Heilongjiang Provincial Postdoctoral Science Foundation"
+        }
+      ],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4320326178",
+          "display_name": "Heilongjiang Provincial Postdoctoral Science Foundation",
+          "ror": null
+        },
+        {
+          "id": "https://openalex.org/F4320335777",
+          "display_name": "National Key Research and Development Program of China",
+          "ror": null
+        }
+      ],
+      "has_content": {
+        "pdf": true,
+        "grobid_xml": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W7150733233.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W7150733233.grobid-xml"
+      },
+      "referenced_works_count": 129,
+      "referenced_works": [
+        "https://openalex.org/W3118614518",
+        "https://openalex.org/W3121008513",
+        "https://openalex.org/W3127176788",
+        "https://openalex.org/W3129521722",
+        "https://openalex.org/W3154458328",
+        "https://openalex.org/W3155210723",
+        "https://openalex.org/W3156833871",
+        "https://openalex.org/W3159767445",
+        "https://openalex.org/W3161399547",
+        "https://openalex.org/W3162430362",
+        "https://openalex.org/W3163297994",
+        "https://openalex.org/W3177019376",
+        "https://openalex.org/W3177530567",
+        "https://openalex.org/W3185775131",
+        "https://openalex.org/W3193740231",
+        "https://openalex.org/W3198930285",
+        "https://openalex.org/W3200344303",
+        "https://openalex.org/W3202913865",
+        "https://openalex.org/W3212508200",
+        "https://openalex.org/W3213367686",
+        "https://openalex.org/W3213567165",
+        "https://openalex.org/W4205861263",
+        "https://openalex.org/W4206263944",
+        "https://openalex.org/W4210939839",
+        "https://openalex.org/W4213151738",
+        "https://openalex.org/W4214571294",
+        "https://openalex.org/W4220782699",
+        "https://openalex.org/W4220808829",
+        "https://openalex.org/W4220975210",
+        "https://openalex.org/W4229440671",
+        "https://openalex.org/W4281747869",
+        "https://openalex.org/W4281805377",
+        "https://openalex.org/W4283746784",
+        "https://openalex.org/W4283778735",
+        "https://openalex.org/W4283820282",
+        "https://openalex.org/W4285009130",
+        "https://openalex.org/W4285594508",
+        "https://openalex.org/W4291156530",
+        "https://openalex.org/W4295571832",
+        "https://openalex.org/W4296620258",
+        "https://openalex.org/W4306751714",
+        "https://openalex.org/W4307705539",
+        "https://openalex.org/W4308909295",
+        "https://openalex.org/W4309718540",
+        "https://openalex.org/W4310944885",
+        "https://openalex.org/W4317209393",
+        "https://openalex.org/W4319316081",
+        "https://openalex.org/W4320731246",
+        "https://openalex.org/W4320918446",
+        "https://openalex.org/W4321492441",
+        "https://openalex.org/W4323046072",
+        "https://openalex.org/W4324045083",
+        "https://openalex.org/W4362673191",
+        "https://openalex.org/W4365452465",
+        "https://openalex.org/W4366453276",
+        "https://openalex.org/W4378072190",
+        "https://openalex.org/W4378515677",
+        "https://openalex.org/W4380606678",
+        "https://openalex.org/W4382405038",
+        "https://openalex.org/W4384304143",
+        "https://openalex.org/W4386569508",
+        "https://openalex.org/W4387231738",
+        "https://openalex.org/W4387802609",
+        "https://openalex.org/W4388037929",
+        "https://openalex.org/W4388302426",
+        "https://openalex.org/W4388946435",
+        "https://openalex.org/W4389628423",
+        "https://openalex.org/W4389914904",
+        "https://openalex.org/W4390839660",
+        "https://openalex.org/W4391281440",
+        "https://openalex.org/W4391882190",
+        "https://openalex.org/W4392600342",
+        "https://openalex.org/W4392882913",
+        "https://openalex.org/W4393254343",
+        "https://openalex.org/W4394613780",
+        "https://openalex.org/W4398146730",
+        "https://openalex.org/W4399322800",
+        "https://openalex.org/W4399597159",
+        "https://openalex.org/W4399860665",
+        "https://openalex.org/W4400388044",
+        "https://openalex.org/W4401022899",
+        "https://openalex.org/W4401461840",
+        "https://openalex.org/W4401946955",
+        "https://openalex.org/W4402240376",
+        "https://openalex.org/W4402696568",
+        "https://openalex.org/W4402781662",
+        "https://openalex.org/W4402819768",
+        "https://openalex.org/W4402964284",
+        "https://openalex.org/W4403078240",
+        "https://openalex.org/W4403135730",
+        "https://openalex.org/W4403457859",
+        "https://openalex.org/W4403680653",
+        "https://openalex.org/W4404642336",
+        "https://openalex.org/W4404695830",
+        "https://openalex.org/W4404985186",
+        "https://openalex.org/W4405191752",
+        "https://openalex.org/W4405204756",
+        "https://openalex.org/W4405460853",
+        "https://openalex.org/W4405646704",
+        "https://openalex.org/W4405944065",
+        "https://openalex.org/W4406242493",
+        "https://openalex.org/W4406381873",
+        "https://openalex.org/W4406777021",
+        "https://openalex.org/W4407029186",
+        "https://openalex.org/W4407767903",
+        "https://openalex.org/W4408156386",
+        "https://openalex.org/W4408805814",
+        "https://openalex.org/W4408838604",
+        "https://openalex.org/W4409434073",
+        "https://openalex.org/W4409725989",
+        "https://openalex.org/W4410067494",
+        "https://openalex.org/W4410200825",
+        "https://openalex.org/W4410643830",
+        "https://openalex.org/W4411079241",
+        "https://openalex.org/W4411329317",
+        "https://openalex.org/W4411350763",
+        "https://openalex.org/W4411383055",
+        "https://openalex.org/W4411926498",
+        "https://openalex.org/W4411973078",
+        "https://openalex.org/W4412162038",
+        "https://openalex.org/W4412195175",
+        "https://openalex.org/W4412200281",
+        "https://openalex.org/W4412619131",
+        "https://openalex.org/W4412891332",
+        "https://openalex.org/W4412987696",
+        "https://openalex.org/W4414044335",
+        "https://openalex.org/W4414972463",
+        "https://openalex.org/W4415388148",
+        "https://openalex.org/W4416664776"
+      ],
+      "related_works": [
+        "https://openalex.org/W7202290090",
+        "https://openalex.org/W7221603379",
+        "https://openalex.org/W7139997119",
+        "https://openalex.org/W7165571409",
+        "https://openalex.org/W7215564759",
+        "https://openalex.org/W4205209788",
+        "https://openalex.org/W3010236282",
+        "https://openalex.org/W7214096612",
+        "https://openalex.org/W7084088983",
+        "https://openalex.org/W2886272186"
+      ],
+      "abstract_inverted_index": {
+        "Oxidative": [
+          0
+        ],
+        "stress": [
+          1
+        ],
+        "from": [
+          2,
+          79
+        ],
+        "exogenous": [
+          3
+        ],
+        "insults": [
+          4
+        ],
+        "is": [
+          5
+        ],
+        "a": [
+          6,
+          122,
+          131,
+          173
+        ],
+        "major": [
+          7
+        ],
+        "driver": [
+          8
+        ],
+        "of": [
+          9,
+          46,
+          85,
+          161
+        ],
+        "skin": [
+          10,
+          67,
+          148,
+          166,
+          191
+        ],
+        "aging": [
+          11
+        ],
+        "and": [
+          12,
+          53,
+          88,
+          102,
+          116,
+          150,
+          168,
+          182,
+          187
+        ],
+        "hyperpigmentation.": [
+          13
+        ],
+        "Plant-derived": [
+          14
+        ],
+        "bioactive": [
+          15,
+          163
+        ],
+        "compounds": [
+          16,
+          164
+        ],
+        "represent": [
+          17
+        ],
+        "promising": [
+          18
+        ],
+        "multifunctional": [
+          19
+        ],
+        "agents": [
+          20,
+          34
+        ],
+        "with": [
+          21,
+          35
+        ],
+        "protective": [
+          22,
+          50,
+          159
+        ],
+        "effects": [
+          23
+        ],
+        "on": [
+          24,
+          112,
+          190
+        ],
+        "skin.": [
+          25
+        ],
+        "They": [
+          26
+        ],
+        "meet": [
+          27
+        ],
+        "the": [
+          28,
+          136,
+          157
+        ],
+        "demand": [
+          29
+        ],
+        "for": [
+          30,
+          106,
+          165,
+          176
+        ],
+        "natural,": [
+          31
+        ],
+        "safe": [
+          32
+        ],
+        "skin-protective": [
+          33
+        ],
+        "well-defined": [
+          36
+        ],
+        "action": [
+          37
+        ],
+        "mechanisms.": [
+          38
+        ],
+        "However,": [
+          39
+        ],
+        "current": [
+          40
+        ],
+        "studies": [
+          41,
+          98,
+          186
+        ],
+        "lack": [
+          42
+        ],
+        "an": [
+          43
+        ],
+        "integrated": [
+          44
+        ],
+        "understanding": [
+          45,
+          177
+        ],
+        "their": [
+          47,
+          178
+        ],
+        "dual": [
+          48,
+          158
+        ],
+        "cellular": [
+          49
+        ],
+        "mechanisms:": [
+          51
+        ],
+        "antioxidation": [
+          52
+        ],
+        "autophagy.": [
+          54
+        ],
+        "A": [
+          55
+        ],
+        "unified": [
+          56
+        ],
+        "\"component-pathway-efficacy\"": [
+          57,
+          137
+        ],
+        "regulatory": [
+          58,
+          126,
+          180
+        ],
+        "network": [
+          59
+        ],
+        "remains": [
+          60
+        ],
+        "lacking,": [
+          61
+        ],
+        "which": [
+          62
+        ],
+        "limits": [
+          63
+        ],
+        "mechanistic": [
+          64,
+          185
+        ],
+        "insights": [
+          65
+        ],
+        "into": [
+          66
+        ],
+        "protection.": [
+          68,
+          192
+        ],
+        "To": [
+          69
+        ],
+        "address": [
+          70
+        ],
+        "this": [
+          71,
+          73
+        ],
+        "gap,": [
+          72
+        ],
+        "comprehensive": [
+          74
+        ],
+        "narrative": [
+          75
+        ],
+        "review": [
+          76,
+          120
+        ],
+        "retrieved": [
+          77
+        ],
+        "literature": [
+          78
+        ],
+        "four": [
+          80
+        ],
+        "authoritative": [
+          81
+        ],
+        "databases:": [
+          82
+        ],
+        "PubMed,": [
+          83
+        ],
+        "Web": [
+          84
+        ],
+        "Science,": [
+          86
+        ],
+        "Scopus,": [
+          87
+        ],
+        "Wiley": [
+          89
+        ],
+        "Online": [
+          90
+        ],
+        "Library.": [
+          91
+        ],
+        "With": [
+          92
+        ],
+        "targeted": [
+          93
+        ],
+        "keyword": [
+          94
+        ],
+        "retrieval,": [
+          95
+        ],
+        "129": [
+          96
+        ],
+        "core": [
+          97
+        ],
+        "published": [
+          99
+        ],
+        "between": [
+          100
+        ],
+        "2021": [
+          101
+        ],
+        "2025": [
+          103
+        ],
+        "were": [
+          104
+        ],
+        "selected": [
+          105
+        ],
+        "synthesis.": [
+          107
+        ],
+        "The": [
+          108
+        ],
+        "selection": [
+          109
+        ],
+        "was": [
+          110
+        ],
+        "based": [
+          111
+        ],
+        "relevance,": [
+          113
+        ],
+        "methodological": [
+          114
+        ],
+        "rigor,": [
+          115
+        ],
+        "scientific": [
+          117
+        ],
+        "impact.": [
+          118
+        ],
+        "This": [
+          119,
+          139,
+          154
+        ],
+        "constructs": [
+          121
+        ],
+        "novel": [
+          123
+        ],
+        "\"antioxidation-autophagy\"": [
+          124
+        ],
+        "synergistic": [
+          125
+        ],
+        "model.": [
+          127
+        ],
+        "It": [
+          128,
+          171
+        ],
+        "also": [
+          129
+        ],
+        "establishes": [
+          130
+        ],
+        "consolidated": [
+          132
+        ],
+        "dual-mechanism": [
+          133
+        ],
+        "framework": [
+          134,
+          140
+        ],
+        "outlining": [
+          135
+        ],
+        "axis.": [
+          138
+        ],
+        "reduces": [
+          141
+        ],
+        "knowledge": [
+          142
+        ],
+        "fragmentation": [
+          143
+        ],
+        "across": [
+          144
+        ],
+        "natural": [
+          145
+        ],
+        "product": [
+          146
+        ],
+        "research,": [
+          147
+        ],
+        "biology": [
+          149
+        ],
+        "translational": [
+          151,
+          169,
+          188
+        ],
+        "molecular": [
+          152,
+          179
+        ],
+        "biology.": [
+          153
+        ],
+        "work": [
+          155
+        ],
+        "integrates": [
+          156
+        ],
+        "mechanisms": [
+          160
+        ],
+        "plant-derived": [
+          162
+        ],
+        "protection": [
+          167
+        ],
+        "applications.": [
+          170
+        ],
+        "provides": [
+          172
+        ],
+        "theoretical": [
+          174
+        ],
+        "basis": [
+          175
+        ],
+        "logic": [
+          181
+        ],
+        "facilitates": [
+          183
+        ],
+        "further": [
+          184
+        ],
+        "research": [
+          189
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7150733233",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 3
+        }
+      ],
+      "updated_date": "2026-12-11T08:11:17.765722",
+      "created_date": "2026-04-07T00:00:00"
+    }
+  ],
+  "group_by": []
+}

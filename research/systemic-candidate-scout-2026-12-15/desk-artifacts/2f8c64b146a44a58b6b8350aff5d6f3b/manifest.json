@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:08:40.497849+00:00",
+  "parameters": {
+    "kind": "compound",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "alpha-methyl-DL-tyrosine",
+    "threshold": 90,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "2026.09.3"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "4394e1e438359b65670918e49307fcef6e9e302a253912eae54c2b69648c9b77",
+      "bytes": 4121
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "ba520b61679b72fa76dfce279b5cc7dbea47ad710e2ae5e3c9ad06caea967bb2",
+      "bytes": 255
+    },
+    "parameters.json": {
+      "sha256": "94ae3e5c7e6bca5b08946dffef128099cc146195b1ce8093e286a294612a4251",
+      "bytes": 189
+    },
+    "pubchem-3125.png": {
+      "sha256": "1fdb2f636a0e4a3034a67a00148c0e0531e6590fd1d9b2d55a9d7dd662c986b1",
+      "bytes": 13035
+    },
+    "pubchem-reference.json": {
+      "sha256": "f6b14f5e5ca462a934e9398d1355ffeb8fb3ea49091d5f3a9948c17920bb0253",
+      "bytes": 410
+    },
+    "result.json": {
+      "sha256": "3e2db76a55ce4659950cc73d7fdf8a442ac9f8b8dac7ee192b0b08b3907c635a",
+      "bytes": 1324
+    },
+    "submission.json": {
+      "sha256": "4394e1e438359b65670918e49307fcef6e9e302a253912eae54c2b69648c9b77",
+      "bytes": 4121
+    }
+  }
+}

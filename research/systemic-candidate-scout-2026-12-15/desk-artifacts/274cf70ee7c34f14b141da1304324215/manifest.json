@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T03:51:27.813534+00:00",
+  "parameters": {
+    "kind": "neighbors",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "67979346",
+    "threshold": 85,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "2026.09.3"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "6a9991923cdc0feb9669ac2b068c1d28078674b382b4a872d1c0ba0fdda8350c",
+      "bytes": 4106
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "d56adb7e7436e483172a7f5931bb2cf8b7d98b8dd70651096f1f47000f556e15",
+      "bytes": 257
+    },
+    "parameters.json": {
+      "sha256": "494110386e4a587ffede5aa11c471877129631b2b2b24f8201f29b5e1e8055db",
+      "bytes": 174
+    },
+    "pubchem-137641085.png": {
+      "sha256": "fd99b5cc1fab6bf6b63437cfc254135dd45c70d1a6c6208bfdde5dc2555aea21",
+      "bytes": 18610
+    },
+    "pubchem-57385372.png": {
+      "sha256": "be10f32c8674c4df9e3886222588cb2e6c61da23d857c6c208222003188381a9",
+      "bytes": 18925
+    },
+    "pubchem-57386919.png": {
+      "sha256": "e21e1f65150ed6f6c577871cfd11a61516a4150b2debfaf6389134875e1bcee0",
+      "bytes": 15777
+    },
+    "pubchem-57387166.png": {
+      "sha256": "79c038f7ba7630e67b0614f83f9bc0809e976e4eb0214126c0879218727d5eb0",
+      "bytes": 14102
+    },
+    "pubchem-57404290.png": {
+      "sha256": "e31556b7708ba0ceb507bba798de936f779a461d7ef5964d2eafaddbd1a7a210",
+      "bytes": 15648
+    },
+    "pubchem-67979311.png": {
+      "sha256": "709d31ba876208c947330ec7ad6d9e5007d6f3d412334a20fc9cb5c0028608ec",
+      "bytes": 18915
+    },
+    "pubchem-67979331.png": {
+      "sha256": "4ac00a4fd634c95400349b407f742d50e6ce2daf8a3864fbee5d90b6456b4b23",
+      "bytes": 19025
+    },
+    "pubchem-67979346.png": {
+      "sha256": "b3dbf97c568c1c2cf2ee24ce8226db5e21fb571485e40bb05f13493f1de3d93b",
+      "bytes": 15677
+    },
+    "pubchem-67979371.png": {
+      "sha256": "ac29807b602bf0a3f282906149a37221b0528eed49d6dabbe5b33fa2643b1422",
+      "bytes": 15717
+    },
+    "pubchem-67979403.png": {
+      "sha256": "0f5bc7ef044103f0ad4cb58d2cc98dead7ada278723e4dbdcdb5ac3273ac7e87",
+      "bytes": 15798
+    },
+    "pubchem-71548079.png": {
+      "sha256": "4508463852583c451b1b9a50bce5134372b7ebf69a231bb2a039e5cdc5970112",
+      "bytes": 15723
+    },
+    "pubchem-71550071.png": {
+      "sha256": "d6ec13ce460e74074cf5d6913d34487118c019bdb3c08bcfa83d3ef1dcb39f3f",
+      "bytes": 18756
+    },
+    "pubchem-neighbors.json": {
+      "sha256": "b89483574dc4c64206cafa2a600fffe347435a86a99f7b7c6d727915c18ba362",
+      "bytes": 4305
+    },
+    "pubchem-reference.json": {
+      "sha256": "12c6f28b23fbc459911a4f746d125d0c0791d69578d98c01d93b515ab9a5d5f6",
+      "bytes": 398
+    },
+    "result.json": {
+      "sha256": "0c74c9bf0fe9c8a45f80645688a9292d88cda6733672da18919c7060a3c8428e",
+      "bytes": 11578
+    },
+    "submission.json": {
+      "sha256": "6a9991923cdc0feb9669ac2b068c1d28078674b382b4a872d1c0ba0fdda8350c",
+      "bytes": 4106
+    }
+  }
+}

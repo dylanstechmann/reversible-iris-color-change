@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T03:29:20.666812+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "moxifloxacin oral bilateral acute iris transillumination",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "ad992878149335e281bf009a95bc7f0e3f7af631c0edb9d380764ab8e35a8064",
+      "bytes": 4194
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "f0e5632a88ec7fc7751d4a6b894c1dbd34f14d9d75b50d3a411e5e84f8412bed",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "0fb142668a6131a82ad3eba89997613fbf1e103d7548f80d86b8eb06027ce520",
+      "bytes": 102984
+    },
+    "openalex.json": {
+      "sha256": "c32a9e200507e1b751a655a704bf5b8dc61578869a15dd0e7113f922dae1443b",
+      "bytes": 342726
+    },
+    "parameters.json": {
+      "sha256": "6474133be3dc7a3775704dcdd90f0c20e4943b444d043e11f4cb0c94b1a31e53",
+      "bytes": 284
+    },
+    "pubmed.json": {
+      "sha256": "287fe8074cb8c0fbb07a85120333eb1b405d446fe03bad91dfc5f521e281a67a",
+      "bytes": 35553
+    },
+    "result.json": {
+      "sha256": "90ada0bf93b6e954a685d0a1e0a7c1f796fa9c314d6e6051e3fbb766c28cf02d",
+      "bytes": 32752
+    },
+    "submission.json": {
+      "sha256": "ad992878149335e281bf009a95bc7f0e3f7af631c0edb9d380764ab8e35a8064",
+      "bytes": 4194
+    }
+  }
+}

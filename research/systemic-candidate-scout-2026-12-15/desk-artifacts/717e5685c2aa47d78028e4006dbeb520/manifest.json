@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:17:02.691928+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "neferine liensinine systemic pharmacokinetics toxicity melanophagy",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "f09f09b4b1267f2b766753c19fd47bce5750e37d7c2ded4cb4986a851a8f9b08",
+      "bytes": 4204
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "92b51c608f8f491b2c41a9d0afd396c0ba4a3a09400b8fe9eb8079d7e3f372cf",
+      "bytes": 273
+    },
+    "europepmc.json": {
+      "sha256": "96fea0dc8ee07f4e3fc222af27cd5b5cbd6cce17fc06ebf62ed8a40ad3059047",
+      "bytes": 295
+    },
+    "openalex.json": {
+      "sha256": "f749c8e753a2043bc06b9d8ac87cef30503d1492e2885242641558d4cba2584f",
+      "bytes": 1488
+    },
+    "parameters.json": {
+      "sha256": "5075a6d4a27aeecb8db10198172ce6ceb61a7652a6e88bab90791992c8e9a0b3",
+      "bytes": 294
+    },
+    "pubmed.json": {
+      "sha256": "cdb7b900bdcebae9f223d98adeda2472bedaaa25a16063160505959c73a95d88",
+      "bytes": 2475
+    },
+    "result.json": {
+      "sha256": "5743ac51bea6775919cdce36269a350b826e700a87329b5a17e8119be7aea192",
+      "bytes": 795
+    },
+    "submission.json": {
+      "sha256": "f09f09b4b1267f2b766753c19fd47bce5750e37d7c2ded4cb4986a851a8f9b08",
+      "bytes": 4204
+    }
+  }
+}

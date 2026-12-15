@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T03:50:54.196781+00:00",
+  "parameters": {
+    "kind": "compound",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "methimazole",
+    "threshold": 90,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "2026.09.3"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "ec8f3aeeecd21ef8a6de49c2cc1e13a728d13ce1b0dd0e4ce9b6e1f9bd2fecdb",
+      "bytes": 4108
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "fd6dcb07cd31cc09f4a1af6568aa7a9d5377e92471e0a6cb0cc9ce8d5208e66e",
+      "bytes": 255
+    },
+    "parameters.json": {
+      "sha256": "3928997f3cc1246fb5e69c6047c885a9a8419795f9eea2ef4fbad15a89c009c9",
+      "bytes": 176
+    },
+    "pubchem-1349907.png": {
+      "sha256": "7d6cf12ca570044cd6f750b2080618b9b3c968b75af52f1e097959b9e2ce428c",
+      "bytes": 13416
+    },
+    "pubchem-reference.json": {
+      "sha256": "c0d746406b4595da3d65f7b1d514b60fce8796b78e62884415ca354b8004a8fc",
+      "bytes": 347
+    },
+    "result.json": {
+      "sha256": "9bed1d3530832ff10330cb37bdd08685e2dd8dafe4ffd71fffe28be288d8f39d",
+      "bytes": 1246
+    },
+    "submission.json": {
+      "sha256": "ec8f3aeeecd21ef8a6de49c2cc1e13a728d13ce1b0dd0e4ce9b6e1f9bd2fecdb",
+      "bytes": 4108
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:09:30.665554+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "lanabecestat healthy Japanese phase 1 pharmacokinetics cerebrospinal fluid",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "71777fcccddaa3707f84b45aaa860383af0b4457ee603cf7f002bfb26f5c5ad8",
+      "bytes": 4212
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "3c7fd36152aad43c6989dbd8b0aaf153ad93626e633cee9f751bc287cfa6c5b4",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "b1f32f68458368a2ef271670dd8d7ceacef887a1b82a3af65a4f04b9ba4b3d28",
+      "bytes": 87965
+    },
+    "openalex.json": {
+      "sha256": "501b5d3e3414684115b102ce2ebc54f68ff777207d33913e770bbf87430d0edf",
+      "bytes": 487796
+    },
+    "parameters.json": {
+      "sha256": "023fc70f1ab23e934832bb51d5a1998d32318e855e2365758d098a6a1f6ef628",
+      "bytes": 302
+    },
+    "pubmed.json": {
+      "sha256": "759fcd543ed2261b775c4e395dd45293d11d0bd00f1438c58581432b3d27f7d9",
+      "bytes": 6779
+    },
+    "result.json": {
+      "sha256": "3df3c80c8b9d449d03bc3c5a42c45fa05eb313412981f27a7f7aab7ae4476320",
+      "bytes": 21735
+    },
+    "submission.json": {
+      "sha256": "71777fcccddaa3707f84b45aaa860383af0b4457ee603cf7f002bfb26f5c5ad8",
+      "bytes": 4212
+    }
+  }
+}

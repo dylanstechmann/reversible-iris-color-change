@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T03:25:40.349596+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "methimazole pharmacokinetics toxicity",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "6ec143875642582007fbc5a5073f2ab99d2a10cd7ad91a73ac142ac7fbc6bb03",
+      "bytes": 4175
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "701e7e210812f51bc57926fda2012a95f06157035698a1372ca1d564320dd2e9",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "121eff7cfc74766000699cffc18fcf7a914736683b7d44afdfccbf08ce53691f",
+      "bytes": 94372
+    },
+    "openalex.json": {
+      "sha256": "828bed6bebd9801b9298359c461014bfd3191fdfdd59ce687f705f4dcac19a0b",
+      "bytes": 394327
+    },
+    "parameters.json": {
+      "sha256": "26bb2cac10b6648ae308aada6c4b5a9360a432c055f356514614519ac49c5902",
+      "bytes": 265
+    },
+    "pubmed.json": {
+      "sha256": "fcb13b78721bc990a15362e6bb7febcd84582e3787a6fa9b0d7a89f5a3452ac1",
+      "bytes": 33802
+    },
+    "result.json": {
+      "sha256": "d8739aa8297e8d290b19fa759682a5a3c7a38dd2000ae86e0923bd3b6927f482",
+      "bytes": 32926
+    },
+    "submission.json": {
+      "sha256": "6ec143875642582007fbc5a5073f2ab99d2a10cd7ad91a73ac142ac7fbc6bb03",
+      "bytes": 4175
+    }
+  }
+}

@@ -30,6 +30,8 @@ jobs:
             --run analysis/washout-identifiability-sweep-run-2026-12-15 \
             --assumptions analysis/washout_identifiability_assumptions.json \
             --receipt-sha256 54ec92c8254636523256911e404fab4f7bdd15f6466006b4f58037a8e1f0edd6
+      - name: Verify additive systemic-candidate Research Desk dossier offline
+        run: python -B analysis/verify_systemic_candidate_scout.py --receipt-sha256 93aed8b7e19aa1e5b7c6b62c7082a53619b58e3afb666e7f48c5591f7860f0f2
       - name: Verify settlement gate readiness when present on branch
         run: |
           if [ -f analysis/gate_readiness_summary.py ]; then
@@ -39,6 +41,7 @@ jobs:
         run: |
           python -B -m unittest \
             analysis/test_strata_and_desk_receipt.py \
+            analysis/test_systemic_candidate_scout.py \
             analysis/test_washout_identifiability.py \
             analysis/test_verify_washout_identifiability.py \
             analysis/test_prodrug_ocular_pk.py \

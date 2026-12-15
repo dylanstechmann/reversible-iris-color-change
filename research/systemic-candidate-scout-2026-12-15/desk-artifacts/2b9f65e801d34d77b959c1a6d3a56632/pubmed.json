@@ -1,0 +1,37 @@
+{
+  "search": {
+    "header": {
+      "type": "esearch",
+      "version": "0.3"
+    },
+    "esearchresult": {
+      "count": "0",
+      "retmax": "0",
+      "retstart": "0",
+      "idlist": [],
+      "translationset": [
+        {
+          "from": "neferine",
+          "to": "\"neferine\"[Supplementary Concept] OR \"neferine\"[All Fields]"
+        },
+        {
+          "from": "liensinine",
+          "to": "\"liensinine\"[Supplementary Concept] OR \"liensinine\"[All Fields]"
+        },
+        {
+          "from": "pigmentation",
+          "to": "\"pigment\"[All Fields] OR \"pigmental\"[All Fields] OR \"pigmentation\"[MeSH Terms] OR \"pigmentation\"[All Fields] OR \"pigmentations\"[All Fields] OR \"pigmented\"[All Fields] OR \"pigmenting\"[All Fields] OR \"pigmentous\"[All Fields] OR \"pigments\"[All Fields]"
+        }
+      ],
+      "querytranslation": "(\"neferine\"[Supplementary Concept] OR \"neferine\"[All Fields]) AND (\"liensinine\"[Supplementary Concept] OR \"liensinine\"[All Fields]) AND \"melanophagy\"[All Fields] AND (\"pigment\"[All Fields] OR \"pigmental\"[All Fields] OR \"pigmentation\"[MeSH Terms] OR \"pigmentation\"[All Fields] OR \"pigmentations\"[All Fields] OR \"pigmented\"[All Fields] OR \"pigmenting\"[All Fields] OR \"pigmentous\"[All Fields] OR \"pigments\"[All Fields])",
+      "warninglist": {
+        "phrasesignored": [],
+        "quotedphrasesnotfound": [],
+        "outputmessages": [
+          "No items found."
+        ]
+      }
+    }
+  },
+  "summaries": {}
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:02:42.566828+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "BACE2 selective PMEL human melanocyte",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "7e8152c51bba3f6f83fcb7327f94ca492b73ed01f6a1d1a2c78d08ce925411b0",
+      "bytes": 4175
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "4361b8dc9e02eeb70c51b9d8e3078c4811fa06b60872f8322151a0b8dd03538c",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "e79bcc9117edcd4451ddf72e48538fefd22865f50aae7821afa771c5fe41b497",
+      "bytes": 159125
+    },
+    "openalex.json": {
+      "sha256": "21f108f504cce73ea4e3dad96a70efc189ee33eb703b392d2000c39f81964387",
+      "bytes": 542605
+    },
+    "parameters.json": {
+      "sha256": "9aeebeae85c84d69afe1b56f42c8a40701d902750effceca871a0bbfe1a36fea",
+      "bytes": 265
+    },
+    "pubmed.json": {
+      "sha256": "a3fb68ed3f130b0d2fbf79dfb181819e3cc384e692877bb68addb234e51c6aff",
+      "bytes": 19063
+    },
+    "result.json": {
+      "sha256": "f8e41033daae27f94f7576e54a23270bf4b257a50061a26d9786aca6600b9ae8",
+      "bytes": 30766
+    },
+    "submission.json": {
+      "sha256": "7e8152c51bba3f6f83fcb7327f94ca492b73ed01f6a1d1a2c78d08ce925411b0",
+      "bytes": 4175
+    }
+  }
+}

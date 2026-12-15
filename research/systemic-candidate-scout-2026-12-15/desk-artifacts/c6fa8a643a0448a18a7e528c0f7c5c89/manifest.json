@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:09:16.277632+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "lanabecestat AMARANTH DAYBREAK efficacy safety",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "a7fe7928d89acb12d57aab51f762057abe1bbff6a0c9caf6ab0fc23c5b0de2a6",
+      "bytes": 4184
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "097577af2c2cca1d2ae8648c05a123706e869a92694eeec65ca0cd0ca1e17d21",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "e08e6c07df85ba712f48f28c1a58b695bbe5e211187def0263ee6cb94438fa9d",
+      "bytes": 108405
+    },
+    "openalex.json": {
+      "sha256": "45678ee0993b1af83f2a2135b98f801e9836b3af361ca91c37dc0f880623fe5c",
+      "bytes": 494352
+    },
+    "parameters.json": {
+      "sha256": "452af9561df3db5d96700f0452f68205720a472ffca534b31477926c039ced39",
+      "bytes": 274
+    },
+    "pubmed.json": {
+      "sha256": "8a40dcd05a2ee3d9e2cb776498cc38e6351badfe97f1f229ae689eb8a0d03690",
+      "bytes": 7494
+    },
+    "result.json": {
+      "sha256": "38d8f692366debdce644862beb812a60499307e3042c87d20fb8c46f31296a70",
+      "bytes": 28933
+    },
+    "submission.json": {
+      "sha256": "a7fe7928d89acb12d57aab51f762057abe1bbff6a0c9caf6ab0fc23c5b0de2a6",
+      "bytes": 4184
+    }
+  }
+}

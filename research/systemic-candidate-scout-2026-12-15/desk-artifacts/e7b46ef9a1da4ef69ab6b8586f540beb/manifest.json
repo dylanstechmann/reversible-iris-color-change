@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T03:26:26.650842+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "hydroquinone oral pharmacokinetics toxicity",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "314620fde3606ea87a30be958219f25c55013ff3ac987e50c49309eb32e2bd02",
+      "bytes": 4181
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "e98cbc9e26cb9ebbdd2960a276afa9a66e0eb463289bdeabfa426e11845cd10f",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "4c1f49cf7fc12ea84090a6d3536d0a4be3f8c65f446417b9efd8b37bf3334394",
+      "bytes": 133003
+    },
+    "openalex.json": {
+      "sha256": "a12db5d24a846188d81308136d9c3bbf849539a0d8b303e348be1dfb5290ffd6",
+      "bytes": 324187
+    },
+    "parameters.json": {
+      "sha256": "a74eae9c7b960de441196279e7df17e4a70212d28ec0b14f4377b7e788caf46f",
+      "bytes": 271
+    },
+    "pubmed.json": {
+      "sha256": "bf297da39ce427cf7953c6dfbb22aa6ab718ca0cd3c9ca30fd4c05b9c24849b3",
+      "bytes": 32443
+    },
+    "result.json": {
+      "sha256": "62f9443be65bcf6110c3d67626e90b00f7ecb906c2ae7a6659078cfa124682ac",
+      "bytes": 34203
+    },
+    "submission.json": {
+      "sha256": "314620fde3606ea87a30be958219f25c55013ff3ac987e50c49309eb32e2bd02",
+      "bytes": 4181
+    }
+  }
+}

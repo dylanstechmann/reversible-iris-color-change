@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T03:50:53.253446+00:00",
+  "parameters": {
+    "kind": "compound",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "liensinine",
+    "threshold": 90,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "2026.09.3"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "5d5e0b4a3a5175e9eb1276aebff6ebbf1f6564a6ae9c0350a4a3402767b65d33",
+      "bytes": 4107
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "1d96ce435170766e33c50ac482257c31cb2a1885b433abc533084d09f0fa2952",
+      "bytes": 255
+    },
+    "parameters.json": {
+      "sha256": "25019a730b2f24a34e2c126d82a19cb21f3b155732732237aeade0c6c57e3fb7",
+      "bytes": 175
+    },
+    "pubchem-160644.png": {
+      "sha256": "3e92f37cd1dc8435f4a5c0e1cbba0fd18ef706cd57c0c0836c83c7a16cdb34ee",
+      "bytes": 19281
+    },
+    "pubchem-reference.json": {
+      "sha256": "930d8edad6f46e5019a3a8825323e16edcf20f1305604f23fc86152a60000590",
+      "bytes": 637
+    },
+    "result.json": {
+      "sha256": "97b30829c828233a7500fd1bae96ea012575a330f523cfbe5cf0befce26e27ba",
+      "bytes": 1602
+    },
+    "submission.json": {
+      "sha256": "5d5e0b4a3a5175e9eb1276aebff6ebbf1f6564a6ae9c0350a4a3402767b65d33",
+      "bytes": 4107
+    }
+  }
+}

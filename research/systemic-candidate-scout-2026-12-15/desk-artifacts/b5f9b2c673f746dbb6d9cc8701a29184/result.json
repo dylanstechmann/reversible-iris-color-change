@@ -1,0 +1,40 @@
+{
+  "molecules": [
+    {
+      "label": "Bis(4-Hydroxybenzyl)Sulfide",
+      "cid": 23651847,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/23651847",
+      "smiles": "Oc1ccc(CSCc2ccc(O)cc2)cc1",
+      "record": {
+        "CID": 23651847,
+        "MolecularWeight": "246.33",
+        "SMILES": "C1=CC(=CC=C1CSCC2=CC=C(C=C2)O)O",
+        "ConnectivitySMILES": "C1=CC(=CC=C1CSCC2=CC=C(C=C2)O)O",
+        "InChIKey": "OEISQDWSEZCYNH-UHFFFAOYSA-N",
+        "IUPACName": "4-[(4-hydroxyphenyl)methylsulfanylmethyl]phenol",
+        "Title": "Bis(4-Hydroxybenzyl)Sulfide"
+      },
+      "status": "computed descriptors",
+      "mw": 246.331,
+      "logp": 3.531,
+      "tpsa": 40.46,
+      "hbd": 2,
+      "hba": 3,
+      "rotatable": 4,
+      "pains": [],
+      "unspecified_stereo": 0,
+      "similarity": 1.0,
+      "image": "/api/artifact/b5f9b2c673f746dbb6d9cc8701a29184/pubchem-23651847.png"
+    }
+  ],
+  "snapshots": [
+    {
+      "file": "pubchem-reference.json",
+      "sha256": "ef29bf311cef4c0283c48e66259b31464f3697fd7ef7512f9db506405b97b86e",
+      "receipt": "1797306651076952259_desk-fetch.json"
+    }
+  ],
+  "rdkit_version": "2026.09.3",
+  "identity_note": "",
+  "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+}

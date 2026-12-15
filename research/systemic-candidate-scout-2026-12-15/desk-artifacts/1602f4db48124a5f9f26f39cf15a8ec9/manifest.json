@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T03:25:13.745600+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "methimazole depigmentation melanogenesis",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "890d95e64c75a89b679b9fa1985336ddc765b0642cf677c548dd26a55997d248",
+      "bytes": 4178
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "2a3836d87420eea8bdc9103cbc1c4f8917eee534f4db76d0832c50233874ad14",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "fa95f4124640e8549811f91e24035fb0faadfc6c10f03b51b59e845a26c7665e",
+      "bytes": 115287
+    },
+    "openalex.json": {
+      "sha256": "57f918170b814c6d2ae243a4498fe0c327da2b52175f54b57ed375ed1d914c56",
+      "bytes": 326266
+    },
+    "parameters.json": {
+      "sha256": "1d81726235c0f6dc628db42cbe85e4cda9c137292614db37c57b89e3e44a2e26",
+      "bytes": 268
+    },
+    "pubmed.json": {
+      "sha256": "3b1e8b5bbd0876b2fd15479dd9910f0737a8c65db6674ebee7af7b1e10ee63ee",
+      "bytes": 1351
+    },
+    "result.json": {
+      "sha256": "7db35f21686a15f532400f3c006ae8b3f974f0e1d09eb9916fbd22834bbde891",
+      "bytes": 26892
+    },
+    "submission.json": {
+      "sha256": "890d95e64c75a89b679b9fa1985336ddc765b0642cf677c548dd26a55997d248",
+      "bytes": 4178
+    }
+  }
+}

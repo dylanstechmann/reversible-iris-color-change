@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:01:50.046556+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "thiamidol KT-939 ocular eye iris",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "ac59ab24b79886779c1afb08d2824ab4343afb61821cef87e36527f867df0e75",
+      "bytes": 4170
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "09a9b3f19a798faac4b2fecf47e1e435f385050ef7add3c28cd99d19ded558dc",
+      "bytes": 273
+    },
+    "europepmc.json": {
+      "sha256": "8be44db7f1b9486d536657466eb1d3f7b0cff749e2bddb83f554aa057e864ea5",
+      "bytes": 261
+    },
+    "openalex.json": {
+      "sha256": "7226ddb3001dcd1f0f63df3f61b66170a84b7fc6c3235d0db42fd560835eac27",
+      "bytes": 1352
+    },
+    "parameters.json": {
+      "sha256": "654f80906fc8811b6a04e167808812fbd5b0e2398bc7a9f16392d8781d9c8c8e",
+      "bytes": 260
+    },
+    "pubmed.json": {
+      "sha256": "47d164807cef6b949da565f8fc5cd612998b74cce51e70c11b4c17cb4918c45d",
+      "bytes": 1177
+    },
+    "result.json": {
+      "sha256": "3c7d0e4a6c381136849203d1ca5551a47f16a57d31f79e3ecc5afe79c77f1939",
+      "bytes": 795
+    },
+    "submission.json": {
+      "sha256": "ac59ab24b79886779c1afb08d2824ab4343afb61821cef87e36527f867df0e75",
+      "bytes": 4170
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T03:50:52.186657+00:00",
+  "parameters": {
+    "kind": "compound",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "neferine",
+    "threshold": 90,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "2026.09.3"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "38e15f2cdb67b911b032adcd734a39774eeb1b8ea6d2f8ff8b0555ed0c620e32",
+      "bytes": 4105
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "5b84c38ebcbbe24c4629b7b85d9643f4e87350cc988f1753ff7af10155113153",
+      "bytes": 255
+    },
+    "parameters.json": {
+      "sha256": "42e09b51d3eb12038c860f1fcde4e47358cb0988d3dc76491b1d1b1cf9b06653",
+      "bytes": 173
+    },
+    "pubchem-159654.png": {
+      "sha256": "ee7b1781067d2fe3a07beac2a8b523bb0e9341722d3cf58ccf8dbfa08ede0aa7",
+      "bytes": 19255
+    },
+    "pubchem-reference.json": {
+      "sha256": "418afa447311b1b64b97c4d6e0fd233636395b6f48e03d698df7f1e41a21532f",
+      "bytes": 637
+    },
+    "result.json": {
+      "sha256": "a16b95ca76842fb5829e2cfe15c5d2c97c65edf0245d6893732742a2c78ff8d7",
+      "bytes": 1598
+    },
+    "submission.json": {
+      "sha256": "38e15f2cdb67b911b032adcd734a39774eeb1b8ea6d2f8ff8b0555ed0c620e32",
+      "bytes": 4105
+    }
+  }
+}
