@@ -1,13 +1,16 @@
 {
-  "schema": "reversible-iris-color-change/bace-verubecestat-command-provenance/1",
+  "schema": "reversible-iris-color-change/bace-verubecestat-command-provenance/2",
   "scientific_driver": "python analysis/run_bace_verubecestat_redocking.py --tool-bin /tmp/kilo/bace-wave12/venv/bin --execute",
   "receipt_regeneration": "python analysis/run_bace_verubecestat_redocking.py --finalize",
-  "standalone_verifier": "python analysis/verify_bace_verubecestat_redocking.py --json",
-  "raw_logs": "provenance/*.log; diagnostic commands and return codes are embedded at the start of generated preparation logs",
+  "standalone_verifier": "python analysis/verify_bace_verubecestat_redocking.py --receipt-sha256 <release-receipt-sha256> --json",
+  "standalone_verifier_pinned": ".github/workflows/bace-verubecestat-redocking.yml contains the final literal release receipt SHA-256",
+  "raw_logs": "provenance/*.log; diagnostic commands and return codes are embedded in preparation logs; scientific-driver-execution.log is strict zero-run JSON",
   "vina_interface_probe": "provenance/vina-python-api.txt",
   "meeko_interface_probes": [
     "provenance/mk_prepare_receptor-help.txt",
     "provenance/mk_prepare_ligand-help.txt",
     "provenance/mk_export-help.txt"
-  ]
+  ],
+  "mutation_test_pin_policy": "in-process no-pin verification is only for temporary mutation tests; production CLI requires --receipt-sha256",
+  "external_ci_trust_root": "external workflow + commit, not a receipt hash embedded in receipt-hashed test source"
 }

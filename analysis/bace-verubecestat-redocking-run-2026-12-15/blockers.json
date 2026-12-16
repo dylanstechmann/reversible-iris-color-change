@@ -1,7 +1,48 @@
 {
-  "schema": "reversible-iris-color-change/bace-verubecestat-blockers/1",
+  "schema": "reversible-iris-color-change/bace-verubecestat-blockers/2",
   "acceptance_passed": false,
   "blockers": [
+    {
+      "code": "UNRESOLVED_DEPOSITED_CHAIN_GAP",
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "chain": "A",
+      "range": "A157-168",
+      "residues": [
+        "ALA:157",
+        "GLY:158",
+        "PHE:159",
+        "PRO:160",
+        "LEU:161",
+        "ASN:162",
+        "GLN:163",
+        "SER:164",
+        "GLU:165",
+        "VAL:166",
+        "LEU:167",
+        "ALA:168"
+      ],
+      "role": "internal_chain_gap",
+      "effect": "wholly unmodelled internal chain segment blocks target receptor preparation; no homology repair permitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif; receptor_preparation.json"
+    },
+    {
+      "code": "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "chain": "A",
+      "residue": "LYS A 9",
+      "role": "loop",
+      "missing_heavy_atoms": [
+        "CD",
+        "CE",
+        "CG",
+        "NZ"
+      ],
+      "effect": "target receptor is not docking eligible; paired acceptance fails closed",
+      "forbidden_workaround": "homology/modelled heavy-atom repair",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif; receptor_preparation.json"
+    },
     {
       "code": "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
       "pdb_id": "7D2V",
@@ -18,7 +59,93 @@
       ],
       "effect": "target receptor is not docking eligible; paired acceptance fails closed",
       "forbidden_workaround": "homology/modelled heavy-atom repair",
-      "evidence": "raw deposited mmCIF and receptor_preparation.json"
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif; receptor_preparation.json"
+    },
+    {
+      "code": "UNRESOLVED_DEPOSITED_CHAIN_GAP",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "range": "A176-182",
+      "residues": [
+        "PRO:176",
+        "VAL:177",
+        "ALA:178",
+        "GLY:179",
+        "SER:180",
+        "GLY:181",
+        "THR:182"
+      ],
+      "role": "internal_chain_gap",
+      "effect": "wholly unmodelled internal chain segment blocks target receptor preparation; no homology repair permitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif; receptor_preparation.json"
+    },
+    {
+      "code": "UNRESOLVED_DEPOSITED_CHAIN_GAP",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "range": "A286-287",
+      "residues": [
+        "SER:286",
+        "GLU:287"
+      ],
+      "role": "internal_chain_gap",
+      "effect": "wholly unmodelled internal chain segment blocks target receptor preparation; no homology repair permitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif; receptor_preparation.json"
+    },
+    {
+      "code": "UNRESOLVED_DEPOSITED_CHAIN_GAP",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "range": "A323-329",
+      "residues": [
+        "MET:323",
+        "GLY:324",
+        "ALA:325",
+        "GLY:326",
+        "LEU:327",
+        "ASN:328",
+        "TYR:329"
+      ],
+      "role": "internal_chain_gap",
+      "effect": "wholly unmodelled internal chain segment blocks target receptor preparation; no homology repair permitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif; receptor_preparation.json"
+    },
+    {
+      "code": "EQUAL_OCCUPANCY_NATIVE_CONTACT_ALTLOCS_UNRESOLVED",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue": "ILE A 134",
+      "role": "native_contact_altloc",
+      "altlocs": [
+        "A",
+        "B"
+      ],
+      "occupancies": [
+        0.5
+      ],
+      "effect": "A and B are complete separate native-contact inventories; no averaging or alphabetical promotion; preparation reference unresolved",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif; native_contacts.json; receptor_preparation.json"
+    },
+    {
+      "code": "EQUAL_OCCUPANCY_NATIVE_CONTACT_ALTLOCS_UNRESOLVED",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue": "THR A 245",
+      "role": "native_contact_altloc",
+      "altlocs": [
+        "A",
+        "B"
+      ],
+      "occupancies": [
+        0.5
+      ],
+      "effect": "A and B are complete separate native-contact inventories; no averaging or alphabetical promotion; preparation reference unresolved",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif; native_contacts.json; receptor_preparation.json"
     },
     {
       "code": "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
@@ -26,7 +153,7 @@
       "target": "BACE2",
       "chain": "A",
       "residue": "ARG A 28",
-      "role": "native_contact",
+      "role": "loop_and_native_contact",
       "missing_heavy_atoms": [
         "CZ",
         "NE",
@@ -35,7 +162,22 @@
       ],
       "effect": "target receptor is not docking eligible; paired acceptance fails closed",
       "forbidden_workaround": "homology/modelled heavy-atom repair",
-      "evidence": "raw deposited mmCIF and receptor_preparation.json"
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif; receptor_preparation.json"
+    },
+    {
+      "code": "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue": "LYS A 86",
+      "role": "flap",
+      "missing_heavy_atoms": [
+        "CE",
+        "NZ"
+      ],
+      "effect": "target receptor is not docking eligible; paired acceptance fails closed",
+      "forbidden_workaround": "homology/modelled heavy-atom repair",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif; receptor_preparation.json"
     },
     {
       "code": "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
@@ -52,22 +194,7 @@
       ],
       "effect": "target receptor is not docking eligible; paired acceptance fails closed",
       "forbidden_workaround": "homology/modelled heavy-atom repair",
-      "evidence": "raw deposited mmCIF and receptor_preparation.json"
-    },
-    {
-      "code": "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
-      "pdb_id": "7D5B",
-      "target": "BACE2",
-      "chain": "A",
-      "residue": "LYS A 86",
-      "role": "flap",
-      "missing_heavy_atoms": [
-        "CE",
-        "NZ"
-      ],
-      "effect": "target receptor is not docking eligible; paired acceptance fails closed",
-      "forbidden_workaround": "homology/modelled heavy-atom repair",
-      "evidence": "raw deposited mmCIF and receptor_preparation.json"
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif; receptor_preparation.json"
     },
     {
       "code": "DIAGNOSTIC_TOOL_REPAIRED_DEPOSITED_FRAME",

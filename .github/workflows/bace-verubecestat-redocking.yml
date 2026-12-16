@@ -1,0 +1,25 @@
+name: BACE verubecestat blocker dossier checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-blocker-dossier:
+    runs-on: ubuntu-24.04
+    container: python:3.12-bookworm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install offline verification dependency
+        run: python -m pip install --only-binary=:all: rdkit==2026.9.3
+      - name: Verify exact Wave 12 blocker receipt offline
+        run: python -B analysis/verify_bace_verubecestat_redocking.py --receipt-sha256 0320ac1c3269820aa465af94d6f661ff8981e93676819f44dba623a6a22d84f0 --json
+      - name: Run Wave 12 adversarial verifier tests
+        run: python -B -m unittest analysis.test_bace_verubecestat_redocking -v

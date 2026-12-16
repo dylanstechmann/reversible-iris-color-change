@@ -1,5 +1,5 @@
 {
-  "schema": "reversible-iris-color-change/bace-verubecestat-ligand-preparation/1",
+  "schema": "reversible-iris-color-change/bace-verubecestat-ligand-preparation/2",
   "native_single_conformer": true,
   "targets": {
     "7D2V": {
@@ -17,10 +17,26 @@
       "hydrogenated_sdf_sha256": "c50f0ed88c440cb64c034359db50400c53f42943c67ebf8fef26cbad569153b6",
       "pdbqt": "prepared_ligand/7D2V_66F_native.pdbqt",
       "pdbqt_sha256": "156c6cbc6b67eebd49e66cbd4a3e4fb778c30ba951d2635e8fcd82e64f030314",
-      "pdbqt_native_heavy_coordinates_present": true,
+      "roundtrip_sdf": "prepared_ligand/7D2V_66F_native_roundtrip.sdf",
+      "roundtrip_sdf_sha256": "6b8cd32ca01b531db1fba06ac03452a430ed2e0bd4cc731daeff66ad6de47afe",
+      "pdbqt_validation": {
+        "input_index_map_count": 31,
+        "pdbqt_atom_count": 31,
+        "native_heavy_atom_count": 28,
+        "polar_hydrogen_atom_count": 3,
+        "branch_count": 3,
+        "torsdof": 3,
+        "embedded_smiles_valid": true,
+        "embedded_smiles_index_map_valid": true,
+        "input_index_atom_types_valid": true,
+        "input_index_coordinates_valid": true,
+        "export_atom_count": 45,
+        "export_inchikey_valid": true,
+        "export_heavy_coordinate_mapping_valid": true
+      },
       "flexible_sampling": "delegated to Vina only; no conformer generation",
       "log": "provenance/7D2V-ligand-preparation.log",
-      "status": "prepared_not_docked"
+      "status": "diagnostic_roundtrip_validated_not_docked"
     },
     "7D5B": {
       "pdb_id": "7D5B",
@@ -37,10 +53,26 @@
       "hydrogenated_sdf_sha256": "9e9beb14cf72286388df5e453a6b388a10b72919197a9ffd7d2cf3677519bfe0",
       "pdbqt": "prepared_ligand/7D5B_66F_native.pdbqt",
       "pdbqt_sha256": "5eefe48709126e69eb5fb9ddcc49531e337a5f80ac582c9a0941b08d5ceb0560",
-      "pdbqt_native_heavy_coordinates_present": true,
+      "roundtrip_sdf": "prepared_ligand/7D5B_66F_native_roundtrip.sdf",
+      "roundtrip_sdf_sha256": "820aeeaee58d3c174cda06cecd241b6deec49ac3da6643d044eb4659870f422e",
+      "pdbqt_validation": {
+        "input_index_map_count": 31,
+        "pdbqt_atom_count": 31,
+        "native_heavy_atom_count": 28,
+        "polar_hydrogen_atom_count": 3,
+        "branch_count": 3,
+        "torsdof": 3,
+        "embedded_smiles_valid": true,
+        "embedded_smiles_index_map_valid": true,
+        "input_index_atom_types_valid": true,
+        "input_index_coordinates_valid": true,
+        "export_atom_count": 45,
+        "export_inchikey_valid": true,
+        "export_heavy_coordinate_mapping_valid": true
+      },
       "flexible_sampling": "delegated to Vina only; no conformer generation",
       "log": "provenance/7D5B-ligand-preparation.log",
-      "status": "prepared_not_docked"
+      "status": "diagnostic_roundtrip_validated_not_docked"
     }
   }
 }

@@ -4,7 +4,7 @@ These are AI-run research calculations on hypothetical balances and existing pub
 
 ## Outputs
 
-- [Wave 12 verubecestat native-redocking blocker dossier (2026-12-15)](bace-verubecestat-redocking-run-2026-12-15/VERUBECESTAT_REDOCKING.md): Wave 12 uses Vina `1.2.7` and Meeko `0.8.0` installed and interface-probed in a disposable environment; `analysis/run_bace_verubecestat_redocking.py` prepares and coordinate-checks both exact native CCD `66F` PDBQT inputs, defines equivalent native-centroid boxes, native catalytic contacts, five exact protonation states and exact water-ID variants per target, then fails closed before docking. The `80` fully specified runs were not executed because unresolved deposited heavy atoms block both receptors: 7D2V GLN A73, plus 7D5B ARG A28, LYS A86 and GLN A89. PDB2PQR's heavy-atom repair is retained only as a non-accepted diagnostic. No docking modes, scores, RMSD values, candidate promotion, mechanism-pair docking or biological/clinical claims are made. The additive receipt is outside the unified `14/85/21` accounting.
+- [Wave 12 corrected verubecestat native-redocking blocker dossier (2026-12-15/16)](bace-verubecestat-redocking-run-2026-12-15/VERUBECESTAT_REDOCKING.md): `blocked_before_docking`, `80` planned / `0` actual runs, no scores/modes/RMSD. Twelve exact blockers cover four internal chain gaps, five loop/flap/native-contact missing-heavy-atom residues, two 0.5/0.5 A/B native-contact altloc residues and the diagnostic repair. A/B native-contact inventories are complete and separate; unique full-key waters preserve 7D2V 231/9, 7D5B 355/12 and Xaperone 112/180. Both PDBQTs have exact index/element/AutoDock-type/coordinate/topology and Meeko SDF-roundtrip validation but are diagnostic artifacts, not docking-ready receptors. The additive receipt remains outside unified `14/85/21` accounting; no candidate promotion or mechanism-pair docking occurred.
 
 - [Wave 11 zero-docking BACE pair structural readiness (2026-12-15)](bace-pair-readiness-run-2026-12-15/BACE_PAIR_READINESS.md): `analysis/audit_bace_pair_structural_readiness.py` caches 11 public human mmCIF structures and CCD/metadata/templates, preserves 11 native deposited-frame reference SDF poses, independently verifies four exact BACE1/BACE2 ligand pairs and three singleton BACE1 controls, and packages a 14-ligand control panel plus all 31 Desk runs and 89 bounded artifacts. It is an additive receipt outside the unified `14/85/21` accounting. No docking, PDBQT conversion, conformer generation, affinity/selectivity scoring, candidate promotion, PMEL/pigment/iris/safety/oral-activity/dose/regimen or human-use claim occurred. The proposed next-wave contract uses Meeko `0.8.0`, four seeds, all-mode retention, equivalent boxes, catalytic-Asp and explicit-water variants, and native heavy-atom symmetry-aware RMSD `<=2.0 A` plus contact recovery on both targets; this criterion is not owner-approved and either-side failure stops interpretation.
 
@@ -61,14 +61,15 @@ The checks cover strict JSON/path confinement, exact `91`-run/`1,258`-record acc
 
 ## Verify the Wave 12 verubecestat native-redocking blocker dossier
 
-The independent verifier reads committed source coordinates and the dossier offline. It recomputes native identities, coordinate hashes, contact definitions, box centers, missing/altloc/water audits and the planned run matrix; it rejects missing/truncated evidence, reference substitution, altered settings, fabricated modes/scores/RMSD and any acceptance of the repaired diagnostic receptor.
+The independent verifier recomputes native identities, separate A/B contacts, exact altloc states, declared-range completeness, internal gaps, unique waters, boxes, the ordered blocker list, PDBQT identity/index/type/topology/SDF roundtrip, diagnostic PDB/PQR atom content, semantic zero-run evidence and the verifier-owned report hash. Every JSON document has exact top-level schema/keys and security-relevant nested keys. The production CLI requires `--receipt-sha256`; `.github/workflows/bace-verubecestat-redocking.yml` carries the final literal release pin. In-process no-pin calls are only for temporary mutation tests.
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/verify_bace_verubecestat_redocking.py --json
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/verify_bace_verubecestat_redocking.py \
+  --receipt-sha256 <release-receipt-sha256> --json
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -m unittest analysis.test_bace_verubecestat_redocking -v
 ```
 
-The focused suite includes positive verification and negative controls for wrong identity, missing/truncated logs, contact truncation, RMSD-reference substitution, box/seed/exhaustiveness drift, fabricated success/scores, dropped protonation/water variants, altered PDBQT coordinates, duplicate JSON and unexpected files. The receipt is additive and has its own verifier; the unified `14` runs / `85` outputs / `21` tracked pins are unchanged.
+Eighteen focused methods include direct whole-residue deletion, zero/partial-zero occupancy, duplicate waters, A/B deletion/falsification/occupancy flips, coordinated blocker substitution/duplication/deletion/reordering, bare-ATOM and TORSDOF/ENDBRANCH deletion, index/type/reorder/duplicate corruption, stale diagnostic PDB/PQR, execution/report edits, every-document schema/key drift, duplicate/nonfinite JSON, unexpected files and failed-rerun receipt invalidation. Unified `14/85/21` accounting is unchanged.
 
 ## Verify the zero-docking BACE pair structural-readiness dossier
 

@@ -1,9 +1,23 @@
 {
-  "schema": "reversible-iris-color-change/bace-verubecestat-no-runs/1",
+  "schema": "reversible-iris-color-change/bace-verubecestat-no-runs/2",
   "docking_executed": false,
   "run_count": 0,
   "modes": [],
   "scores": [],
   "rmsd_values": [],
-  "reason": "7D2V unresolved flap GLN A73 heavy atoms; diagnostic tool repair is not accepted; wave stops before paired docking"
+  "reason": "7D2V A157-168 internal chain gap; 7D5B A176-182/A286-287/A323-329 internal chain gaps; 7D5B ILE134/THR245 equal-occupancy native-contact A/B altlocs unresolved; 7D2V LYS9/GLN73 and 7D5B ARG28/LYS86/GLN89 missing heavy atoms; diagnostic repair not accepted; wave stops before paired docking",
+  "blocker_codes": [
+    "UNRESOLVED_DEPOSITED_CHAIN_GAP",
+    "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+    "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+    "UNRESOLVED_DEPOSITED_CHAIN_GAP",
+    "UNRESOLVED_DEPOSITED_CHAIN_GAP",
+    "UNRESOLVED_DEPOSITED_CHAIN_GAP",
+    "EQUAL_OCCUPANCY_NATIVE_CONTACT_ALTLOCS_UNRESOLVED",
+    "EQUAL_OCCUPANCY_NATIVE_CONTACT_ALTLOCS_UNRESOLVED",
+    "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+    "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+    "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+    "DIAGNOSTIC_TOOL_REPAIRED_DEPOSITED_FRAME"
+  ]
 }
