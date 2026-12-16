@@ -316,7 +316,7 @@ def verify_all_wave_receipts(
     check_explorer: bool = False,
 ) -> dict[str, Any]:
     # Explicitly separate additive dossiers with their own verifiers/accounting.
-    additive_receipts_outside_unified = {'bace-pair-readiness-run-2026-12-15', 'bace-verubecestat-redocking-run-2026-12-15'}
+    additive_receipts_outside_unified = {'bace-pair-readiness-run-2026-12-15', 'bace-verubecestat-redocking-run-2026-12-15', 'bace-receptor-state-policy-run-2026-12-16'}
     receipt_paths = sorted(path for path in analysis_dir.glob(glob_pattern) if path.parent.name not in additive_receipts_outside_unified)
     errors: list[str] = []
     if len(receipt_paths) < min_runs:

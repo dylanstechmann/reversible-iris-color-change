@@ -1,0 +1,9 @@
+{
+  "schema": "reversible-iris-color-change/bace-receptor-state-commands/1",
+  "scientific_driver": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/run_bace_receptor_state_policy.py --execute",
+  "receipt_regeneration": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/run_bace_receptor_state_policy.py --finalize",
+  "standalone_verifier": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/verify_bace_receptor_state_policy.py --receipt-sha256 <release-receipt-sha256> --json",
+  "focused_tests": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -m unittest analysis.test_bace_receptor_state_policy -v",
+  "external_pin": ".github/workflows/bace-receptor-state-policy.yml contains the final literal receipt SHA-256",
+  "mutation_test_pin_policy": "in-process no-pin calls are temporary mutation tests only; production CLI always requires --receipt-sha256"
+}

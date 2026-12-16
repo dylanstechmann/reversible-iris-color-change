@@ -1,0 +1,130 @@
+{
+  "schema": "reversible-iris-color-change/bace-receptor-state-policy/1",
+  "wave": 13,
+  "date": "2026-12-16",
+  "status": "PREPARATION_BLOCKED",
+  "docking_executed": false,
+  "native_coordinate_contract": "only deposited model-1 chain-A coordinates with positive occupancy are observed; PDB2PQR/MODELLER/model-built atoms and archived alternate structures are not native 66F-frame receptor coordinates",
+  "completeness_rules": {
+    "expected_heavy_atoms": "standard deposited amino-acid heavy-atom inventory; zero occupancy is unobserved; whole-residue absence yields the full residue inventory",
+    "partial_residues": "inventory every chain-A residue; classify catalytic, 10s-loop, flap, native-contact, observed-pocket (8 A), 26 A control-box and outside-box control regions",
+    "internal_gaps": "always block without a conservative missing-segment-envelope/box analysis and sensitivity control; distant flanks/contact cutoffs cannot clear a gap",
+    "terminal_tails": "N-terminal expression tags/tails and C-terminal tails are separate from internal gaps and remain labeled",
+    "metrics": "missing atoms have no direct distances; only observed-atom, observed-CA and observed-flank metrics are reported"
+  },
+  "altloc_rules": {
+    "inventory": "preserve complete separate A/B atom and native-contact inventories plus shared blank-altloc atoms",
+    "selection": "never average coordinates, select A alphabetically, promote 0.6/0.4, or infer global conformers from matching altloc letters",
+    "local_candidates": "ILE134/THR245 AA/AB/BA/BB are local computational candidates only; the other 13 altloc residues remain audited and unresolved",
+    "admission": "no state admitted while native chemistry, geometry or global coherence is unresolved"
+  },
+  "water_rules": {
+    "identity": "chain/resname/resseq/atom/altloc full key; zero occupancy is not observed; occupancy is never rewritten",
+    "retention": "retain only full-occupancy chain-A waters; partial waters are explicitly excluded by full ID",
+    "displacement": "full-occupancy water O within 5.0 A of native 66F heavy atoms is displaced only in the sensitivity variant; exact IDs are preserved",
+    "clashes_contacts": "state-specific observed-coordinate contacts at 4.5 A and clashes at 2.2 A are inventories, not energy or plausibility validation",
+    "variants": "retained and displaced are separate sensitivity variants; neither proves transferability; chain-D/Xaperone waters are excluded"
+  },
+  "unchanged_redocking_gates": {
+    "same_frame_native_heavy_atom_RMSD_max_angstrom": 2.0,
+    "symmetry_aware_exact_mapping": true,
+    "alignment_allowed": false,
+    "reference_pose_substitution_allowed": false,
+    "all_required_native_catalytic_contacts": true,
+    "every_seed": [
+      20261215,
+      20261216,
+      20261217,
+      20261218
+    ],
+    "affinity_score_is_pose_validation": false
+  },
+  "future_modeling_if_separately_authorized": {
+    "native_by_default": false,
+    "required": [
+      "atom-level ledger",
+      "template provenance",
+      "multiple uncertainty states",
+      "geometry and clash checks",
+      "unchanged same-frame RMSD/contact/all-seed gates"
+    ],
+    "archived_alternate_structures_supply_native_66F_coordinates": false
+  },
+  "claim_boundaries": {
+    "structural_policy_defined": true,
+    "docking": false,
+    "pose_recovery": false,
+    "affinity": false,
+    "selectivity": false,
+    "iris_efficacy": false,
+    "safety": false,
+    "reversibility": false,
+    "pharmacokinetics": false,
+    "clinical_readiness": false,
+    "dose_or_regimen": false,
+    "human_or_animal_use_recommendation": false
+  },
+  "method_sources": [
+    {
+      "method": "wwPDB mmCIF alternate-location dictionary",
+      "locator": "https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_atom_site.label_alt_id.html",
+      "use": "alternate-location identity; not a global-conformer assignment"
+    },
+    {
+      "method": "wwPDB mmCIF occupancy dictionary",
+      "locator": "https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_atom_site.occupancy.html",
+      "use": "deposited occupancy is preserved, never normalized or promoted"
+    },
+    {
+      "method": "qFit 3",
+      "locator": "https://doi.org/10.1002/pro.4001",
+      "use": "multiconformer modeling context, not validation of these states"
+    },
+    {
+      "method": "correlated multiconformer discussion",
+      "locator": "https://elifesciences.org/articles/90606",
+      "use": "local alternatives do not establish global all-A/all-B conformers"
+    },
+    {
+      "method": "PDB2PQR examples and repair limitations",
+      "locator": "https://pdb2pqr.readthedocs.io/en/latest/using/examples.html",
+      "use": "diagnostic repair/debumping limitations"
+    },
+    {
+      "method": "PDB2PQR algorithms",
+      "locator": "https://pdb2pqr.readthedocs.io/en/latest/using/algorithms.html",
+      "use": "rebuilt atoms are synthetic diagnostics, not deposited native coordinates"
+    },
+    {
+      "method": "MODELLER missing-residue guidance",
+      "locator": "https://salilab.org/modeller/manual/node17.html",
+      "use": "any future modeling needs separate templates and uncertainty states"
+    },
+    {
+      "method": "Fiser, Do and Sali",
+      "locator": "https://doi.org/10.1110/ps.9.9.1753",
+      "use": "loop/modeling uncertainty context"
+    },
+    {
+      "method": "Roberts and Mancera",
+      "locator": "https://doi.org/10.1021/ci700285e",
+      "use": "receptor-flexibility and docking limitations"
+    },
+    {
+      "method": "DockRMSD",
+      "locator": "https://doi.org/10.1186/s13321-019-0362-7",
+      "use": "future exact-mapped symmetry-aware heavy-atom RMSD only"
+    },
+    {
+      "method": "PoseBusters",
+      "locator": "https://doi.org/10.1039/D3SC04185A",
+      "use": "future geometry/plausibility checks, not a state endorsement"
+    },
+    {
+      "method": "MolProbity",
+      "locator": "https://doi.org/10.1002/pro.3330",
+      "use": "future geometry/clash checks, not a state endorsement"
+    }
+  ],
+  "citation_boundary": "method citations explain controls and limitations; none validates these receptor states"
+}

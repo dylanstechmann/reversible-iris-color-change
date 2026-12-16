@@ -1,0 +1,3422 @@
+{
+  "schema": "reversible-iris-color-change/bace-completeness-inventory/1",
+  "targets": {
+    "7D2V": {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "chain": "A",
+      "summary": {
+        "deposited_unobserved_polymer_heavy_atoms_on_partial_residues": 52,
+        "partial_residue_count": 15,
+        "wholly_unobserved_residue_count": 37,
+        "blocking_partial_residue_count": 3,
+        "internal_gap_count": 1,
+        "terminal_gap_count": 2
+      },
+      "partial_residues": [
+        {
+          "chain": "A",
+          "resname": "ARG",
+          "resseq": "-5",
+          "residue_id": "A:ARG:-5",
+          "terminal_classification": "n_terminal_expression_tag",
+          "expected_heavy_atom_count": 11,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "-5",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "-5",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "-5",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "-5",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "-5",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "CZ",
+            "NE",
+            "NH1",
+            "NH2"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:ARG:-5:CD:deposited-unobserved",
+            "A:ARG:-5:CG:deposited-unobserved",
+            "A:ARG:-5:CZ:deposited-unobserved",
+            "A:ARG:-5:NE:deposited-unobserved",
+            "A:ARG:-5:NH1:deposited-unobserved",
+            "A:ARG:-5:NH2:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 27.84840113902412,
+          "observed_CA_to_native_centroid_angstrom": 31.489346171987844,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "LYS",
+          "resseq": "9",
+          "residue_id": "A:LYS:9",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "9",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "9",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "9",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "9",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "9",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD",
+            "CE",
+            "CG",
+            "NZ"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:LYS:9:CD:deposited-unobserved",
+            "A:LYS:9:CE:deposited-unobserved",
+            "A:LYS:9:CG:deposited-unobserved",
+            "A:LYS:9:NZ:deposited-unobserved"
+          ],
+          "regions": [
+            "10s_loop",
+            "pocket_observed_8A",
+            "control_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 6.032465333510007,
+          "observed_CA_to_native_centroid_angstrom": 13.538394700021543,
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "9",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "9",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "9",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "9",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "9",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            }
+          ],
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "blocking_control_region_partial_residue"
+        },
+        {
+          "chain": "A",
+          "resname": "GLN",
+          "resseq": "73",
+          "residue_id": "A:GLN:73",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "73",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "73",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "73",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "73",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CB",
+            "CD",
+            "CG",
+            "NE2",
+            "OE1"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:GLN:73:CB:deposited-unobserved",
+            "A:GLN:73:CD:deposited-unobserved",
+            "A:GLN:73:CG:deposited-unobserved",
+            "A:GLN:73:NE2:deposited-unobserved",
+            "A:GLN:73:OE1:deposited-unobserved"
+          ],
+          "regions": [
+            "flap",
+            "pocket_observed_8A",
+            "control_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 4,
+          "observed_min_heavy_to_native_angstrom": 6.645226256494206,
+          "observed_CA_to_native_centroid_angstrom": 10.129668841540957,
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "73",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "73",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "73",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "73",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "blocking_control_region_partial_residue"
+        },
+        {
+          "chain": "A",
+          "resname": "LYS",
+          "resseq": "142",
+          "residue_id": "A:LYS:142",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "142",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "142",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "142",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "142",
+              "inscode": "",
+              "atom": "CD",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "142",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "142",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "142",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CE",
+            "NZ"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:LYS:142:CE:deposited-unobserved",
+            "A:LYS:142:NZ:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 7,
+          "observed_min_heavy_to_native_angstrom": 22.51087916985918,
+          "observed_CA_to_native_centroid_angstrom": 26.469092645614865,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "GLN",
+          "resseq": "211",
+          "residue_id": "A:GLN:211",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "211",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "211",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "211",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "211",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "211",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "NE2",
+            "OE1"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:GLN:211:CD:deposited-unobserved",
+            "A:GLN:211:CG:deposited-unobserved",
+            "A:GLN:211:NE2:deposited-unobserved",
+            "A:GLN:211:OE1:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 25.985996017085814,
+          "observed_CA_to_native_centroid_angstrom": 31.49558623810871,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "LYS",
+          "resseq": "214",
+          "residue_id": "A:LYS:214",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "214",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "214",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "214",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "214",
+              "inscode": "",
+              "atom": "CD",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "214",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "214",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "214",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CE",
+            "NZ"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:LYS:214:CE:deposited-unobserved",
+            "A:LYS:214:NZ:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 7,
+          "observed_min_heavy_to_native_angstrom": 27.24921094270438,
+          "observed_CA_to_native_centroid_angstrom": 31.278944914784812,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "LYS",
+          "resseq": "246",
+          "residue_id": "A:LYS:246",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "246",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "246",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "246",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "246",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "246",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD",
+            "CE",
+            "CG",
+            "NZ"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:LYS:246:CD:deposited-unobserved",
+            "A:LYS:246:CE:deposited-unobserved",
+            "A:LYS:246:CG:deposited-unobserved",
+            "A:LYS:246:NZ:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 23.621769154743685,
+          "observed_CA_to_native_centroid_angstrom": 27.647852409170696,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "LYS",
+          "resseq": "256",
+          "residue_id": "A:LYS:256",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "256",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "256",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "256",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "256",
+              "inscode": "",
+              "atom": "CD",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "256",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "256",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "256",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CE",
+            "NZ"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:LYS:256:CE:deposited-unobserved",
+            "A:LYS:256:NZ:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 7,
+          "observed_min_heavy_to_native_angstrom": 26.49961252546912,
+          "observed_CA_to_native_centroid_angstrom": 31.750263337209393,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "GLN",
+          "resseq": "271",
+          "residue_id": "A:GLN:271",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "271",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "271",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "271",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "271",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "271",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "NE2",
+            "OE1"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:GLN:271:CD:deposited-unobserved",
+            "A:GLN:271:CG:deposited-unobserved",
+            "A:GLN:271:NE2:deposited-unobserved",
+            "A:GLN:271:OE1:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 23.9479757390891,
+          "observed_CA_to_native_centroid_angstrom": 30.98182984053487,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "THR",
+          "resseq": "274",
+          "residue_id": "A:THR:274",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 7,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "274",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "274",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "274",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "274",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "274",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CG2",
+            "OG1"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:THR:274:CG2:deposited-unobserved",
+            "A:THR:274:OG1:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 23.768981172948912,
+          "observed_CA_to_native_centroid_angstrom": 31.247035288796365,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "GLU",
+          "resseq": "310",
+          "residue_id": "A:GLU:310",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "310",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "310",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "310",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "310",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "310",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "OE1",
+            "OE2"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:GLU:310:CD:deposited-unobserved",
+            "A:GLU:310:CG:deposited-unobserved",
+            "A:GLU:310:OE1:deposited-unobserved",
+            "A:GLU:310:OE2:deposited-unobserved"
+          ],
+          "regions": [
+            "control_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 12.777438006110614,
+          "observed_CA_to_native_centroid_angstrom": 19.319893581025305,
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "310",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            }
+          ],
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "blocking_control_region_partial_residue"
+        },
+        {
+          "chain": "A",
+          "resname": "ASP",
+          "resseq": "311",
+          "residue_id": "A:ASP:311",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 8,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "ASP",
+              "resseq": "311",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASP",
+              "resseq": "311",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASP",
+              "resseq": "311",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASP",
+              "resseq": "311",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASP",
+              "resseq": "311",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CG",
+            "OD1",
+            "OD2"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:ASP:311:CG:deposited-unobserved",
+            "A:ASP:311:OD1:deposited-unobserved",
+            "A:ASP:311:OD2:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 13.55000405903998,
+          "observed_CA_to_native_centroid_angstrom": 19.17576494981919,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "SER",
+          "resseq": "315",
+          "residue_id": "A:SER:315",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 6,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "SER",
+              "resseq": "315",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "SER",
+              "resseq": "315",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "SER",
+              "resseq": "315",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "SER",
+              "resseq": "315",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CB",
+            "OG"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:SER:315:CB:deposited-unobserved",
+            "A:SER:315:OG:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 4,
+          "observed_min_heavy_to_native_angstrom": 21.636307009284184,
+          "observed_CA_to_native_centroid_angstrom": 27.174802971752552,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "GLN",
+          "resseq": "316",
+          "residue_id": "A:GLN:316",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "316",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "316",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "316",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "316",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "316",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "NE2",
+            "OE1"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:GLN:316:CD:deposited-unobserved",
+            "A:GLN:316:CG:deposited-unobserved",
+            "A:GLN:316:NE2:deposited-unobserved",
+            "A:GLN:316:OE1:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 23.053140827227857,
+          "observed_CA_to_native_centroid_angstrom": 28.747246077730146,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "GLU",
+          "resseq": "364",
+          "residue_id": "A:GLU:364",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "364",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "364",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "364",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "364",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "364",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "OE1",
+            "OE2"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:GLU:364:CD:deposited-unobserved",
+            "A:GLU:364:CG:deposited-unobserved",
+            "A:GLU:364:OE1:deposited-unobserved",
+            "A:GLU:364:OE2:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 23.71539240662064,
+          "observed_CA_to_native_centroid_angstrom": 32.08908201815466,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        }
+      ],
+      "gap_segments": [
+        {
+          "chain": "A",
+          "start": -22,
+          "end": -6,
+          "range": "A-22--6",
+          "classification": "n_terminal_expression_tail",
+          "residue_count": 17,
+          "unobserved_residues": [
+            "A:GLY:-22",
+            "A:SER:-21",
+            "A:HIS:-20",
+            "A:MET:-19",
+            "A:LEU:-18",
+            "A:PRO:-17",
+            "A:ARG:-16",
+            "A:GLU:-15",
+            "A:THR:-14",
+            "A:ASP:-13",
+            "A:GLU:-12",
+            "A:GLU:-11",
+            "A:PRO:-10",
+            "A:GLU:-9",
+            "A:GLU:-8",
+            "A:PRO:-7",
+            "A:GLY:-6"
+          ],
+          "observed_flanks": {
+            "before": null,
+            "after": {
+              "residue_id": "A:ARG:-5",
+              "observed_CA_xyz_angstrom": [
+                9.15,
+                23.513,
+                17.798
+              ],
+              "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+              "observed_heavy_atom_count": 5,
+              "observed_min_heavy_to_native_angstrom": 27.84840113902412,
+              "observed_CA_to_native_centroid_angstrom": 31.489346171987844,
+              "observed_atoms_in_26A_control_box": []
+            },
+            "flank_CA_distance_angstrom": null
+          },
+          "missing_coordinate_distance_policy": "no direct distances for unobserved residues; flank/CA metrics are observed-coordinate labels only",
+          "conservative_segment_envelope_box_analysis": "not_available_missing_coordinates_have_no_deposited_envelope",
+          "segment_envelope_sensitivity_control": "absent",
+          "box_clearance_established": false,
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "terminal_tail_separately_classified_not_an_internal_gap_blocker"
+        },
+        {
+          "chain": "A",
+          "start": 157,
+          "end": 168,
+          "range": "A157-168",
+          "classification": "internal_chain_gap",
+          "residue_count": 12,
+          "unobserved_residues": [
+            "A:ALA:157",
+            "A:GLY:158",
+            "A:PHE:159",
+            "A:PRO:160",
+            "A:LEU:161",
+            "A:ASN:162",
+            "A:GLN:163",
+            "A:SER:164",
+            "A:GLU:165",
+            "A:VAL:166",
+            "A:LEU:167",
+            "A:ALA:168"
+          ],
+          "observed_flanks": {
+            "before": {
+              "residue_id": "A:GLY:156",
+              "observed_CA_xyz_angstrom": [
+                22.465,
+                46.126,
+                8.161
+              ],
+              "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+              "observed_heavy_atom_count": 4,
+              "observed_min_heavy_to_native_angstrom": 8.793238936819582,
+              "observed_CA_to_native_centroid_angstrom": 16.117111121746174,
+              "observed_atoms_in_26A_control_box": []
+            },
+            "after": {
+              "residue_id": "A:SER:169",
+              "observed_CA_xyz_angstrom": [
+                29.873,
+                43.073,
+                6.772
+              ],
+              "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+              "observed_heavy_atom_count": 6,
+              "observed_min_heavy_to_native_angstrom": 11.403635253725016,
+              "observed_CA_to_native_centroid_angstrom": 17.469550882995573,
+              "observed_atoms_in_26A_control_box": []
+            },
+            "flank_CA_distance_angstrom": 8.131948966883646
+          },
+          "missing_coordinate_distance_policy": "no direct distances for unobserved residues; flank/CA metrics are observed-coordinate labels only",
+          "conservative_segment_envelope_box_analysis": "not_available_missing_coordinates_have_no_deposited_envelope",
+          "segment_envelope_sensitivity_control": "absent",
+          "box_clearance_established": false,
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "internal_gap_blocks_until_conservative_envelope_and_sensitivity_control"
+        },
+        {
+          "chain": "A",
+          "start": 386,
+          "end": 393,
+          "range": "A386-393",
+          "classification": "c_terminal_tail",
+          "residue_count": 8,
+          "unobserved_residues": [
+            "A:ILE:386",
+            "A:PRO:387",
+            "A:GLN:388",
+            "A:THR:389",
+            "A:ASP:390",
+            "A:GLU:391",
+            "A:SER:392",
+            "A:THR:393"
+          ],
+          "observed_flanks": {
+            "before": {
+              "residue_id": "A:ASN:385",
+              "observed_CA_xyz_angstrom": [
+                -5.996,
+                46.015,
+                -11.7
+              ],
+              "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+              "observed_heavy_atom_count": 8,
+              "observed_min_heavy_to_native_angstrom": 21.565788856427208,
+              "observed_CA_to_native_centroid_angstrom": 25.933278268816252,
+              "observed_atoms_in_26A_control_box": []
+            },
+            "after": null,
+            "flank_CA_distance_angstrom": null
+          },
+          "missing_coordinate_distance_policy": "no direct distances for unobserved residues; flank/CA metrics are observed-coordinate labels only",
+          "conservative_segment_envelope_box_analysis": "not_available_missing_coordinates_have_no_deposited_envelope",
+          "segment_envelope_sensitivity_control": "absent",
+          "box_clearance_established": false,
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "terminal_tail_separately_classified_not_an_internal_gap_blocker"
+        }
+      ],
+      "xaperone_separate_from_target": {
+        "present": false,
+        "chain": null,
+        "polymer_residue_count": 0,
+        "wholly_unobserved_residues": [],
+        "deposited_unobserved_partial_atom_ids": [],
+        "water_count": 0,
+        "target_only_preparation_excludes": [
+          "66F",
+          "ions and non-water heteroatoms"
+        ],
+        "target_chain_A_blocker_count_contribution": 0
+      }
+    },
+    "7D5B": {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "summary": {
+        "deposited_unobserved_polymer_heavy_atoms_on_partial_residues": 55,
+        "partial_residue_count": 18,
+        "wholly_unobserved_residue_count": 17,
+        "blocking_partial_residue_count": 8,
+        "internal_gap_count": 3,
+        "terminal_gap_count": 1
+      },
+      "partial_residues": [
+        {
+          "chain": "A",
+          "resname": "ARG",
+          "resseq": "28",
+          "residue_id": "A:ARG:28",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 11,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "28",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "28",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "28",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "28",
+              "inscode": "",
+              "atom": "CD",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "28",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "28",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "28",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CZ",
+            "NE",
+            "NH1",
+            "NH2"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:ARG:28:CZ:deposited-unobserved",
+            "A:ARG:28:NE:deposited-unobserved",
+            "A:ARG:28:NH1:deposited-unobserved",
+            "A:ARG:28:NH2:deposited-unobserved"
+          ],
+          "regions": [
+            "10s_loop",
+            "native_contact",
+            "pocket_observed_8A",
+            "control_box"
+          ],
+          "native_contact_pair_count_any_state": 14,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 7,
+          "observed_min_heavy_to_native_angstrom": 3.6110616167548284,
+          "observed_CA_to_native_centroid_angstrom": 9.032652029510741,
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "28",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "28",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "28",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "28",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "28",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "28",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "28",
+              "inscode": "",
+              "atom": "CD",
+              "altloc": ""
+            }
+          ],
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "blocking_control_region_partial_residue"
+        },
+        {
+          "chain": "A",
+          "resname": "LYS",
+          "resseq": "42",
+          "residue_id": "A:LYS:42",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "42",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "42",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "42",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "42",
+              "inscode": "",
+              "atom": "CD",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "42",
+              "inscode": "",
+              "atom": "CE",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "42",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "42",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "42",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "NZ"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:LYS:42:NZ:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 8,
+          "observed_min_heavy_to_native_angstrom": 17.828751638855703,
+          "observed_CA_to_native_centroid_angstrom": 20.717613337460236,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "SER",
+          "resseq": "62",
+          "residue_id": "A:SER:62",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 6,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "SER",
+              "resseq": "62",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "SER",
+              "resseq": "62",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "SER",
+              "resseq": "62",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "SER",
+              "resseq": "62",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "SER",
+              "resseq": "62",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "OG"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:SER:62:OG:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 14.535327344095144,
+          "observed_CA_to_native_centroid_angstrom": 17.967054863609082,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "TYR",
+          "resseq": "63",
+          "residue_id": "A:TYR:63",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 12,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "TYR",
+              "resseq": "63",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "TYR",
+              "resseq": "63",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "TYR",
+              "resseq": "63",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "TYR",
+              "resseq": "63",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "TYR",
+              "resseq": "63",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD1",
+            "CD2",
+            "CE1",
+            "CE2",
+            "CG",
+            "CZ",
+            "OH"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:TYR:63:CD1:deposited-unobserved",
+            "A:TYR:63:CD2:deposited-unobserved",
+            "A:TYR:63:CE1:deposited-unobserved",
+            "A:TYR:63:CE2:deposited-unobserved",
+            "A:TYR:63:CG:deposited-unobserved",
+            "A:TYR:63:CZ:deposited-unobserved",
+            "A:TYR:63:OH:deposited-unobserved"
+          ],
+          "regions": [
+            "control_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 10.969516169822624,
+          "observed_CA_to_native_centroid_angstrom": 15.179002476652558,
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "TYR",
+              "resseq": "63",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "TYR",
+              "resseq": "63",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "TYR",
+              "resseq": "63",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            }
+          ],
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "blocking_control_region_partial_residue"
+        },
+        {
+          "chain": "A",
+          "resname": "ARG",
+          "resseq": "72",
+          "residue_id": "A:ARG:72",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 11,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "72",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "72",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "72",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "72",
+              "inscode": "",
+              "atom": "CD",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "72",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "72",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "72",
+              "inscode": "",
+              "atom": "NE",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "72",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CZ",
+            "NH1",
+            "NH2"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:ARG:72:CZ:deposited-unobserved",
+            "A:ARG:72:NH1:deposited-unobserved",
+            "A:ARG:72:NH2:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 8,
+          "observed_min_heavy_to_native_angstrom": 25.09819766437423,
+          "observed_CA_to_native_centroid_angstrom": 28.2218059784668,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "LYS",
+          "resseq": "86",
+          "residue_id": "A:LYS:86",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "86",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "86",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "86",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "86",
+              "inscode": "",
+              "atom": "CD",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "86",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "86",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "86",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CE",
+            "NZ"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:LYS:86:CE:deposited-unobserved",
+            "A:LYS:86:NZ:deposited-unobserved"
+          ],
+          "regions": [
+            "flap",
+            "pocket_observed_8A",
+            "control_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 7,
+          "observed_min_heavy_to_native_angstrom": 6.615394923963345,
+          "observed_CA_to_native_centroid_angstrom": 12.085204834859448,
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "86",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "86",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "86",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "86",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "86",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "86",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "86",
+              "inscode": "",
+              "atom": "CD",
+              "altloc": ""
+            }
+          ],
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "blocking_control_region_partial_residue"
+        },
+        {
+          "chain": "A",
+          "resname": "GLN",
+          "resseq": "89",
+          "residue_id": "A:GLN:89",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "89",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "89",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "89",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "89",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "89",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "NE2",
+            "OE1"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:GLN:89:CD:deposited-unobserved",
+            "A:GLN:89:CG:deposited-unobserved",
+            "A:GLN:89:NE2:deposited-unobserved",
+            "A:GLN:89:OE1:deposited-unobserved"
+          ],
+          "regions": [
+            "flap",
+            "pocket_observed_8A",
+            "control_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 6.350665319476379,
+          "observed_CA_to_native_centroid_angstrom": 10.488248402062537,
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "89",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "89",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "89",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "89",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "89",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            }
+          ],
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "blocking_control_region_partial_residue"
+        },
+        {
+          "chain": "A",
+          "resname": "GLU",
+          "resseq": "122",
+          "residue_id": "A:GLU:122",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "122",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "122",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "122",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "122",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "122",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "122",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD",
+            "OE1",
+            "OE2"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:GLU:122:CD:deposited-unobserved",
+            "A:GLU:122:OE1:deposited-unobserved",
+            "A:GLU:122:OE2:deposited-unobserved"
+          ],
+          "regions": [
+            "pocket_observed_8A",
+            "control_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 6,
+          "observed_min_heavy_to_native_angstrom": 7.011000784481486,
+          "observed_CA_to_native_centroid_angstrom": 13.005384880906455,
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "122",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "122",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "122",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "122",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "122",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "122",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            }
+          ],
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "blocking_control_region_partial_residue"
+        },
+        {
+          "chain": "A",
+          "resname": "LEU",
+          "resseq": "126",
+          "residue_id": "A:LEU:126",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 8,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "LEU",
+              "resseq": "126",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LEU",
+              "resseq": "126",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LEU",
+              "resseq": "126",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LEU",
+              "resseq": "126",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LEU",
+              "resseq": "126",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LEU",
+              "resseq": "126",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD1",
+            "CD2"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:LEU:126:CD1:deposited-unobserved",
+            "A:LEU:126:CD2:deposited-unobserved"
+          ],
+          "regions": [
+            "pocket_observed_8A",
+            "control_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 6,
+          "observed_min_heavy_to_native_angstrom": 5.162329416067907,
+          "observed_CA_to_native_centroid_angstrom": 9.70650923941228,
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "LEU",
+              "resseq": "126",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LEU",
+              "resseq": "126",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LEU",
+              "resseq": "126",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LEU",
+              "resseq": "126",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LEU",
+              "resseq": "126",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LEU",
+              "resseq": "126",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            }
+          ],
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "blocking_control_region_partial_residue"
+        },
+        {
+          "chain": "A",
+          "resname": "LYS",
+          "resseq": "130",
+          "residue_id": "A:LYS:130",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "CD",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "CE",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "NZ"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:LYS:130:NZ:deposited-unobserved"
+          ],
+          "regions": [
+            "control_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 8,
+          "observed_min_heavy_to_native_angstrom": 8.682400935225232,
+          "observed_CA_to_native_centroid_angstrom": 13.123293022624049,
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "CD",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "130",
+              "inscode": "",
+              "atom": "CE",
+              "altloc": ""
+            }
+          ],
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "blocking_control_region_partial_residue"
+        },
+        {
+          "chain": "A",
+          "resname": "LYS",
+          "resseq": "198",
+          "residue_id": "A:LYS:198",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "198",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "198",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "198",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "198",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "198",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "LYS",
+              "resseq": "198",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD",
+            "CE",
+            "NZ"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:LYS:198:CD:deposited-unobserved",
+            "A:LYS:198:CE:deposited-unobserved",
+            "A:LYS:198:NZ:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 6,
+          "observed_min_heavy_to_native_angstrom": 21.96833598614151,
+          "observed_CA_to_native_centroid_angstrom": 28.866155322709602,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "ASN",
+          "resseq": "227",
+          "residue_id": "A:ASN:227",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 8,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "ASN",
+              "resseq": "227",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASN",
+              "resseq": "227",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASN",
+              "resseq": "227",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASN",
+              "resseq": "227",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASN",
+              "resseq": "227",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CG",
+            "ND2",
+            "OD1"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:ASN:227:CG:deposited-unobserved",
+            "A:ASN:227:ND2:deposited-unobserved",
+            "A:ASN:227:OD1:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 26.795824544133737,
+          "observed_CA_to_native_centroid_angstrom": 30.89969062444193,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "ARG",
+          "resseq": "263",
+          "residue_id": "A:ARG:263",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 11,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "263",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "263",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "263",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "263",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "263",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ARG",
+              "resseq": "263",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD",
+            "CZ",
+            "NE",
+            "NH1",
+            "NH2"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:ARG:263:CD:deposited-unobserved",
+            "A:ARG:263:CZ:deposited-unobserved",
+            "A:ARG:263:NE:deposited-unobserved",
+            "A:ARG:263:NH1:deposited-unobserved",
+            "A:ARG:263:NH2:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 6,
+          "observed_min_heavy_to_native_angstrom": 27.373062725972044,
+          "observed_CA_to_native_centroid_angstrom": 32.12615970181037,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "GLU",
+          "resseq": "269",
+          "residue_id": "A:GLU:269",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "269",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "269",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "269",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "269",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "269",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "OE1",
+            "OE2"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:GLU:269:CD:deposited-unobserved",
+            "A:GLU:269:CG:deposited-unobserved",
+            "A:GLU:269:OE1:deposited-unobserved",
+            "A:GLU:269:OE2:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 27.145771641270397,
+          "observed_CA_to_native_centroid_angstrom": 32.56405422899737,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "ASN",
+          "resseq": "285",
+          "residue_id": "A:ASN:285",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 8,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "ASN",
+              "resseq": "285",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASN",
+              "resseq": "285",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASN",
+              "resseq": "285",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASN",
+              "resseq": "285",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASN",
+              "resseq": "285",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CG",
+            "ND2",
+            "OD1"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:ASN:285:CG:deposited-unobserved",
+            "A:ASN:285:ND2:deposited-unobserved",
+            "A:ASN:285:OD1:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 26.2476697060901,
+          "observed_CA_to_native_centroid_angstrom": 33.38150063776465,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "GLU",
+          "resseq": "330",
+          "residue_id": "A:GLU:330",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 9,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "330",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "330",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "330",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "330",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "GLU",
+              "resseq": "330",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "OE1",
+            "OE2"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:GLU:330:CD:deposited-unobserved",
+            "A:GLU:330:CG:deposited-unobserved",
+            "A:GLU:330:OE1:deposited-unobserved",
+            "A:GLU:330:OE2:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 20.859245839675033,
+          "observed_CA_to_native_centroid_angstrom": 26.97886809497805,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        },
+        {
+          "chain": "A",
+          "resname": "THR",
+          "resseq": "340",
+          "residue_id": "A:THR:340",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 7,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "340",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "340",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "340",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "340",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "340",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CG2",
+            "OG1"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:THR:340:CG2:deposited-unobserved",
+            "A:THR:340:OG1:deposited-unobserved"
+          ],
+          "regions": [
+            "control_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 11.684193296928973,
+          "observed_CA_to_native_centroid_angstrom": 15.974494851407762,
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "340",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            }
+          ],
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "blocking_control_region_partial_residue"
+        },
+        {
+          "chain": "A",
+          "resname": "ASP",
+          "resseq": "390",
+          "residue_id": "A:ASP:390",
+          "terminal_classification": "internal_or_nonterminal",
+          "expected_heavy_atom_count": 8,
+          "observed_atom_keys": [
+            {
+              "chain": "A",
+              "resname": "ASP",
+              "resseq": "390",
+              "inscode": "",
+              "atom": "C",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASP",
+              "resseq": "390",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASP",
+              "resseq": "390",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASP",
+              "resseq": "390",
+              "inscode": "",
+              "atom": "N",
+              "altloc": ""
+            },
+            {
+              "chain": "A",
+              "resname": "ASP",
+              "resseq": "390",
+              "inscode": "",
+              "atom": "O",
+              "altloc": ""
+            }
+          ],
+          "zero_occupancy_atom_keys": [],
+          "missing_heavy_atoms": [
+            "CG",
+            "OD1",
+            "OD2"
+          ],
+          "deposited_unobserved_atom_ids": [
+            "A:ASP:390:CG:deposited-unobserved",
+            "A:ASP:390:OD1:deposited-unobserved",
+            "A:ASP:390:OD2:deposited-unobserved"
+          ],
+          "regions": [
+            "control_region_outside_box"
+          ],
+          "native_contact_pair_count_any_state": 0,
+          "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+          "observed_heavy_atom_count": 5,
+          "observed_min_heavy_to_native_angstrom": 31.228017051999952,
+          "observed_CA_to_native_centroid_angstrom": 35.83482758096728,
+          "observed_atoms_in_26A_control_box": [],
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "inventoried_outside_control_regions_not_repaired_or_promoted"
+        }
+      ],
+      "gap_segments": [
+        {
+          "chain": "A",
+          "start": 176,
+          "end": 182,
+          "range": "A176-182",
+          "classification": "internal_chain_gap",
+          "residue_count": 7,
+          "unobserved_residues": [
+            "A:PRO:176",
+            "A:VAL:177",
+            "A:ALA:178",
+            "A:GLY:179",
+            "A:SER:180",
+            "A:GLY:181",
+            "A:THR:182"
+          ],
+          "observed_flanks": {
+            "before": {
+              "residue_id": "A:LEU:175",
+              "observed_CA_xyz_angstrom": [
+                28.111,
+                -24.21,
+                -11.433
+              ],
+              "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+              "observed_heavy_atom_count": 8,
+              "observed_min_heavy_to_native_angstrom": 9.240019155824301,
+              "observed_CA_to_native_centroid_angstrom": 18.074052916517694,
+              "observed_atoms_in_26A_control_box": []
+            },
+            "after": {
+              "residue_id": "A:ASN:183",
+              "observed_CA_xyz_angstrom": [
+                26.193,
+                -20.922,
+                -3.304
+              ],
+              "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+              "observed_heavy_atom_count": 8,
+              "observed_min_heavy_to_native_angstrom": 11.818413472205142,
+              "observed_CA_to_native_centroid_angstrom": 19.460389987663113,
+              "observed_atoms_in_26A_control_box": [
+                {
+                  "chain": "A",
+                  "resname": "ASN",
+                  "resseq": "183",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": ""
+                }
+              ]
+            },
+            "flank_CA_distance_angstrom": 8.976096534685887
+          },
+          "missing_coordinate_distance_policy": "no direct distances for unobserved residues; flank/CA metrics are observed-coordinate labels only",
+          "conservative_segment_envelope_box_analysis": "not_available_missing_coordinates_have_no_deposited_envelope",
+          "segment_envelope_sensitivity_control": "absent",
+          "box_clearance_established": false,
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "internal_gap_blocks_until_conservative_envelope_and_sensitivity_control"
+        },
+        {
+          "chain": "A",
+          "start": 286,
+          "end": 287,
+          "range": "A286-287",
+          "classification": "internal_chain_gap",
+          "residue_count": 2,
+          "unobserved_residues": [
+            "A:SER:286",
+            "A:GLU:287"
+          ],
+          "observed_flanks": {
+            "before": {
+              "residue_id": "A:ASN:285",
+              "observed_CA_xyz_angstrom": [
+                33.291,
+                -39.706,
+                -15.301
+              ],
+              "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+              "observed_heavy_atom_count": 5,
+              "observed_min_heavy_to_native_angstrom": 26.2476697060901,
+              "observed_CA_to_native_centroid_angstrom": 33.38150063776465,
+              "observed_atoms_in_26A_control_box": []
+            },
+            "after": {
+              "residue_id": "A:THR:288",
+              "observed_CA_xyz_angstrom": [
+                36.252,
+                -34.322,
+                -15.458
+              ],
+              "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+              "observed_heavy_atom_count": 7,
+              "observed_min_heavy_to_native_angstrom": 22.06164388707242,
+              "observed_CA_to_native_centroid_angstrom": 29.789755259157644,
+              "observed_atoms_in_26A_control_box": []
+            },
+            "flank_CA_distance_angstrom": 6.146513320574522
+          },
+          "missing_coordinate_distance_policy": "no direct distances for unobserved residues; flank/CA metrics are observed-coordinate labels only",
+          "conservative_segment_envelope_box_analysis": "not_available_missing_coordinates_have_no_deposited_envelope",
+          "segment_envelope_sensitivity_control": "absent",
+          "box_clearance_established": false,
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "internal_gap_blocks_until_conservative_envelope_and_sensitivity_control"
+        },
+        {
+          "chain": "A",
+          "start": 323,
+          "end": 329,
+          "range": "A323-329",
+          "classification": "internal_chain_gap",
+          "residue_count": 7,
+          "unobserved_residues": [
+            "A:MET:323",
+            "A:GLY:324",
+            "A:ALA:325",
+            "A:GLY:326",
+            "A:LEU:327",
+            "A:ASN:328",
+            "A:TYR:329"
+          ],
+          "observed_flanks": {
+            "before": {
+              "residue_id": "A:MET:322",
+              "observed_CA_xyz_angstrom": [
+                24.873,
+                -27.993,
+                -18.079
+              ],
+              "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+              "observed_heavy_atom_count": 8,
+              "observed_min_heavy_to_native_angstrom": 11.498302526895003,
+              "observed_CA_to_native_centroid_angstrom": 19.698296049599136,
+              "observed_atoms_in_26A_control_box": []
+            },
+            "after": {
+              "residue_id": "A:GLU:330",
+              "observed_CA_xyz_angstrom": [
+                27.953,
+                -34.774,
+                -17.935
+              ],
+              "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+              "observed_heavy_atom_count": 5,
+              "observed_min_heavy_to_native_angstrom": 20.859245839675033,
+              "observed_CA_to_native_centroid_angstrom": 26.97886809497805,
+              "observed_atoms_in_26A_control_box": []
+            },
+            "flank_CA_distance_angstrom": 7.449100415486424
+          },
+          "missing_coordinate_distance_policy": "no direct distances for unobserved residues; flank/CA metrics are observed-coordinate labels only",
+          "conservative_segment_envelope_box_analysis": "not_available_missing_coordinates_have_no_deposited_envelope",
+          "segment_envelope_sensitivity_control": "absent",
+          "box_clearance_established": false,
+          "blocking_under_no_modeled_repair": true,
+          "policy_effect": "internal_gap_blocks_until_conservative_envelope_and_sensitivity_control"
+        },
+        {
+          "chain": "A",
+          "start": 398,
+          "end": 398,
+          "range": "A398-398",
+          "classification": "c_terminal_tail",
+          "residue_count": 1,
+          "unobserved_residues": [
+            "A:ALA:398"
+          ],
+          "observed_flanks": {
+            "before": {
+              "residue_id": "A:PRO:397",
+              "observed_CA_xyz_angstrom": [
+                41.122,
+                4.476,
+                -28.574
+              ],
+              "metric_scope": "observed deposited coordinates only; missing atoms have no direct distances",
+              "observed_heavy_atom_count": 7,
+              "observed_min_heavy_to_native_angstrom": 20.084327048721345,
+              "observed_CA_to_native_centroid_angstrom": 26.147076410740105,
+              "observed_atoms_in_26A_control_box": []
+            },
+            "after": null,
+            "flank_CA_distance_angstrom": null
+          },
+          "missing_coordinate_distance_policy": "no direct distances for unobserved residues; flank/CA metrics are observed-coordinate labels only",
+          "conservative_segment_envelope_box_analysis": "not_available_missing_coordinates_have_no_deposited_envelope",
+          "segment_envelope_sensitivity_control": "absent",
+          "box_clearance_established": false,
+          "blocking_under_no_modeled_repair": false,
+          "policy_effect": "terminal_tail_separately_classified_not_an_internal_gap_blocker"
+        }
+      ],
+      "xaperone_separate_from_target": {
+        "present": true,
+        "chain": "D",
+        "polymer_residue_count": 112,
+        "wholly_unobserved_residues": [],
+        "deposited_unobserved_partial_atom_ids": [
+          "D:LYS:202:NZ",
+          "D:LYS:224:CD",
+          "D:LYS:224:CE",
+          "D:LYS:224:NZ"
+        ],
+        "water_count": 180,
+        "target_only_preparation_excludes": [
+          "chain D Xaperone polymer and defects",
+          "chain D waters",
+          "66F",
+          "ions and non-water heteroatoms"
+        ],
+        "target_chain_A_blocker_count_contribution": 0
+      }
+    }
+  }
+}

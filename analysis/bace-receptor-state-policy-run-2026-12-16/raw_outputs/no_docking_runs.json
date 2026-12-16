@@ -1,0 +1,33 @@
+{
+  "schema": "reversible-iris-color-change/bace-receptor-state-no-runs/1",
+  "status": "PREPARATION_BLOCKED",
+  "eligible_state_count": 0,
+  "executable_planned_run_count": 0,
+  "docking_executed": false,
+  "run_count": 0,
+  "modes": [],
+  "scores": [],
+  "rmsd_values": [],
+  "blocker_codes": [
+    "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+    "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+    "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "NATIVE_CONTACT_ALTLOC_STATE_UNRESOLVED",
+    "NATIVE_CONTACT_ALTLOC_STATE_UNRESOLVED",
+    "OTHER_ALTLOC_COHERENCE_UNRESOLVED",
+    "PARTIAL_OCCUPANCY_WATERS_NOT_ADMITTED"
+  ],
+  "reason": "structural completeness, altloc coherence and water-occupancy policy gates fail closed; no candidate or mechanism-pair docking"
+}
