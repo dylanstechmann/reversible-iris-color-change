@@ -12,6 +12,10 @@ import json
 import math
 import re
 import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -26,7 +30,7 @@ INCHIKEY = "YHYKUSGACIYRML-KRWDZBQOSA-N"  # SECRETS-GUARD-IGNORE: public CCD iso
 SEEDS = [20261215, 20261216, 20261217, 20261218]
 EXPECTED_FILE_SET_SHA256 = "a292e5e9f21592655432ca3a6b1da3117147da8030e0c260b434de1276c662b5"
 EXPECTED_DIRECTORY_SET_SHA256 = "b7eeb657e495322b560f4a87347cd1ba2ebe4baa25645be7cf1fea0a09157bbf"
-EXPECTED_REPORT_SHA256 = "bb36bfecc6eae5aedb330982af9799603f9929866bc37187effce6d6aefa98ba"
+EXPECTED_REPORT_SHA256 = "8cc9ab9902446bcce6a0ae57027caeaf2af98baec6dda832c0625497224da94e"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 TARGETS = {
     "7D2V": {"target": "BACE1", "entity": "4", "ligand_resseq": "506", "asps": [32, 228], "loop": list(range(9, 17)), "flap": list(range(67, 78)), "raw_sha256": "2ae0b06b2f2f787eb5e6e1c1daea7b858e239c47c68c5179e345d6b17ae9735c", "pose_sha256": "ff026450faa07cba75e3541347a2061e70ca757ec009939c1e5ed33dee3dc946", "coordinate_sha256": "ccb76b72647a403120a8f5ed3266d7599ad3588bdbeef8da36557e7848cdbd88"},
@@ -331,15 +335,89 @@ def parse_pdbqt(path: Path) -> dict[str, Any]:
     index_map = {index_values[i]: index_values[i + 1] for i in range(0, len(index_values), 2)}
     require(len(index_map) == 31 and set(index_map) == set(range(1, 29)) | {34, 35, 42} and set(index_map.values()) == set(range(1, 32)), "INDEX MAP duplicate/identity invalid")
     require(len(h_parent) == 6, "H PARENT count/truncation invalid")
-    return {"atoms": atoms, "index_map": index_map, "h_parent": h_parent}
+    return {"atoms": atoms, "index_map": index_map, "smiles_map": smiles_map, "smiles": smiles[0], "h_parent": h_parent}
 
 
-def validate_ligand(dossier: Path, record: dict[str, Any]) -> dict[str, Any]:
+def default_mk_export() -> Path | None:
+    sibling = Path(sys.executable).with_name("mk_export.py")
+    if sibling.is_file():
+        return sibling
+    discovered = shutil.which("mk_export.py")
+    return Path(discovered) if discovered else None
+
+
+def compare_export_to_native(parsed: dict[str, Any], native: Chem.Mol, exported: Chem.Mol, label: str) -> None:
+    """Validate SMILES/PDBQT/native graph and heavy/H coordinates by exact indices."""
+    require(exported is not None and exported.GetNumConformers() == 1 and exported.GetNumAtoms() == 45 and exported.GetNumHeavyAtoms() == 28 and Chem.MolToInchiKey(Chem.RemoveHs(exported)) == INCHIKEY, f"{label} export atom count/identity invalid")
+    embedded = Chem.MolFromSmiles(parsed["smiles"])
+    require(embedded is not None and embedded.GetNumAtoms() == 28, f"{label} embedded SMILES heavy count invalid")
+    native_heavy = Chem.RemoveHs(native)
+    inverse_index = {pdbqt: input_index for input_index, pdbqt in parsed["index_map"].items()}
+    smiles_to_native = {smiles: inverse_index[pdbqt] for smiles, pdbqt in parsed["smiles_map"].items()}
+    require(set(smiles_to_native) == set(range(1, 29)), f"{label} SMILES-to-native map incomplete")
+    for smiles_index, native_index in smiles_to_native.items():
+        smiles_atom = embedded.GetAtomWithIdx(smiles_index - 1)
+        native_atom = native_heavy.GetAtomWithIdx(native_index - 1)
+        require(smiles_atom.GetAtomicNum() == native_atom.GetAtomicNum() and smiles_atom.GetIsAromatic() == native_atom.GetIsAromatic() and smiles_atom.GetFormalCharge() == native_atom.GetFormalCharge(), f"{label} SMILES/native atom chemical mismatch at {smiles_index}")
+        exported_atom = exported.GetAtomWithIdx(smiles_index - 1)
+        require(exported_atom.GetAtomicNum() == native_atom.GetAtomicNum(), f"{label} export/native element mismatch at {smiles_index}")
+        expected = list(native_heavy.GetConformer().GetAtomPosition(native_index - 1))
+        actual = list(exported.GetConformer().GetAtomPosition(smiles_index - 1))
+        require(distance(expected, actual) < 1e-4, f"{label} export native heavy-coordinate mismatch at {smiles_index}")
+    require(embedded.GetNumBonds() == native_heavy.GetNumBonds(), f"{label} SMILES/native bond count mismatch")
+    for bond in embedded.GetBonds():
+        begin = smiles_to_native[bond.GetBeginAtomIdx() + 1]
+        end = smiles_to_native[bond.GetEndAtomIdx() + 1]
+        native_bond = native_heavy.GetBondBetweenAtoms(begin - 1, end - 1)
+        require(native_bond is not None and native_bond.GetBondTypeAsDouble() == bond.GetBondTypeAsDouble(), f"{label} SMILES/native bond mapping mismatch at {bond.GetBeginAtomIdx() + 1}/{bond.GetEndAtomIdx() + 1}")
+    used_export_h = set()
+    for parent_smiles, pdbqt_hydrogen in zip(parsed["h_parent"][0::2], parsed["h_parent"][1::2]):
+        native_h_index = inverse_index[pdbqt_hydrogen]
+        native_h = native.GetAtomWithIdx(native_h_index - 1)
+        require(native_h.GetAtomicNum() == 1, f"{label} H PARENT does not map to native H at {native_h_index}")
+        native_parents = [neighbor.GetIdx() + 1 for neighbor in native_h.GetNeighbors() if neighbor.GetAtomicNum() > 1]
+        require(len(native_parents) == 1 and parsed["smiles_map"][parent_smiles] == parsed["index_map"][native_parents[0]], f"{label} H PARENT chemical parent mismatch at {parent_smiles}/{pdbqt_hydrogen}")
+        parent_atom = exported.GetAtomWithIdx(parent_smiles - 1)
+        candidates = [neighbor.GetIdx() for neighbor in parent_atom.GetNeighbors() if neighbor.GetAtomicNum() == 1 and neighbor.GetIdx() not in used_export_h]
+        require(candidates, f"{label} exported H missing for parent {parent_smiles}")
+        exported_h_index = candidates[0]
+        used_export_h.add(exported_h_index)
+        expected = list(native.GetConformer().GetAtomPosition(native_h_index - 1))
+        actual = list(exported.GetConformer().GetAtomPosition(exported_h_index))
+        require(max(abs(a - b) for a, b in zip(expected, actual)) < 5.1e-4, f"{label} export native polar-H coordinate mismatch at {native_h_index}")
+
+
+def compare_fresh_to_retained(fresh: Chem.Mol, retained: Chem.Mol) -> None:
+    require(fresh.GetNumAtoms() == retained.GetNumAtoms() == 45 and fresh.GetNumBonds() == retained.GetNumBonds(), "fresh/retained export atom or bond count mismatch")
+    for index in range(45):
+        left, right = fresh.GetAtomWithIdx(index), retained.GetAtomWithIdx(index)
+        require(left.GetAtomicNum() == right.GetAtomicNum() and left.GetIsAromatic() == right.GetIsAromatic() and left.GetFormalCharge() == right.GetFormalCharge() and left.GetIsotope() == right.GetIsotope() and left.GetChiralTag() == right.GetChiralTag(), f"fresh/retained atom order/element/stereo mismatch at {index + 1}")
+        require(distance(list(fresh.GetConformer().GetAtomPosition(index)), list(retained.GetConformer().GetAtomPosition(index))) < 1e-6, f"fresh/retained coordinate mismatch at {index + 1}")
+    for index in range(fresh.GetNumBonds()):
+        left, right = fresh.GetBondWithIdx(index), retained.GetBondWithIdx(index)
+        require((left.GetBeginAtomIdx(), left.GetEndAtomIdx(), left.GetBondType(), left.GetStereo()) == (right.GetBeginAtomIdx(), right.GetEndAtomIdx(), right.GetBondType(), right.GetStereo()), f"fresh/retained bond order/stereo mismatch at {index + 1}")
+    require(Chem.MolToSmiles(fresh, isomericSmiles=True) == Chem.MolToSmiles(retained, isomericSmiles=True), "fresh/retained isomeric SMILES mismatch")
+
+
+def fresh_export_and_validate(pdbqt: Path, parsed: dict[str, Any], native: Chem.Mol, retained: Chem.Mol, mk_export: Path) -> None:
+    require(mk_export.is_file(), f"fresh Meeko exporter not found: {mk_export}")
+    with tempfile.TemporaryDirectory(prefix="bace-wave12-fresh-export-") as temporary:
+        fresh_path = Path(temporary) / "fresh_roundtrip.sdf"
+        completed = subprocess.run([str(mk_export), str(pdbqt), "-s", str(fresh_path)], capture_output=True, text=True, timeout=60, check=False)
+        require(completed.returncode == 0 and fresh_path.is_file(), f"fresh mk_export failed: {completed.stdout}{completed.stderr}")
+        fresh = Chem.MolFromMolFile(str(fresh_path), removeHs=False, sanitize=True)
+        require(fresh is not None, "fresh exported SDF parse failed")
+        compare_export_to_native(parsed, native, fresh, "fresh")
+        compare_fresh_to_retained(fresh, retained)
+
+
+def validate_ligand(dossier: Path, record: dict[str, Any], mk_export: Path) -> dict[str, Any]:
     hydrogenated = Chem.MolFromMolFile(str(dossier / record["hydrogenated_sdf"]), removeHs=False, sanitize=True)
     exported = Chem.MolFromMolFile(str(dossier / record["roundtrip_sdf"]), removeHs=False, sanitize=True)
     require(hydrogenated is not None and hydrogenated.GetNumAtoms() == 45 and hydrogenated.GetNumHeavyAtoms() == 28 and Chem.MolToInchiKey(Chem.RemoveHs(hydrogenated)) == INCHIKEY, "hydrogenated identity/count invalid")
     parsed = parse_pdbqt(dossier / record["pdbqt"])
     atom_lines, index_map = parsed["atoms"], parsed["index_map"]
+    fresh_export_and_validate(dossier / record["pdbqt"], parsed, hydrogenated, exported, mk_export)
     for input_index, pdbqt_index in index_map.items():
         input_atom = hydrogenated.GetAtomWithIdx(input_index - 1)
         line = atom_lines[pdbqt_index - 1]
@@ -351,13 +429,8 @@ def validate_ligand(dossier: Path, record: dict[str, Any]) -> dict[str, Any]:
         valid = distance(expected, actual) < 1e-4 if input_atom.GetSymbol() != "H" else max(abs(a - b) for a, b in zip(expected, actual)) < 5.1e-4
         require(valid, f"PDBQT input-index coordinate mismatch at {input_index}")
     require(sum(line[12:16].strip()[0].upper() != "H" for line in atom_lines) == 28 and sum(line[12:16].strip()[0].upper() == "H" for line in atom_lines) == 3, "PDBQT heavy/hydrogen counts invalid")
-    for parent, hydrogen in zip(parsed["h_parent"][0::2], parsed["h_parent"][1::2]):
-        require(atom_lines[parent - 1][12:16].strip()[0].upper() != "H" and atom_lines[hydrogen - 1].split()[-1] == "HD", "PDBQT H PARENT atom types invalid")
-    require(exported is not None and exported.GetNumConformers() == 1 and exported.GetNumAtoms() == 45 and exported.GetNumHeavyAtoms() == 28 and Chem.MolToInchiKey(Chem.RemoveHs(exported)) == INCHIKEY, "PDBQT export atom count/type/identity invalid")
-    ref_heavy, out_heavy = Chem.RemoveHs(hydrogenated), Chem.RemoveHs(exported)
-    mappings = out_heavy.GetSubstructMatches(ref_heavy, uniquify=False, useChirality=True)
-    require(mappings and any(all(distance(list(ref_heavy.GetConformer().GetAtomPosition(ref)), list(out_heavy.GetConformer().GetAtomPosition(match[ref]))) < 1e-4 for ref in range(28)) for match in mappings), "PDBQT export heavy-coordinate mapping invalid")
-    return {"input_index_map_count": 31, "pdbqt_atom_count": 31, "native_heavy_atom_count": 28, "polar_hydrogen_atom_count": 3, "branch_count": 3, "torsdof": 3, "embedded_smiles_valid": True, "embedded_smiles_index_map_valid": True, "input_index_atom_types_valid": True, "input_index_coordinates_valid": True, "export_atom_count": 45, "export_inchikey_valid": True, "export_heavy_coordinate_mapping_valid": True}
+    compare_export_to_native(parsed, hydrogenated, exported, "retained")
+    return {"input_index_map_count": 31, "pdbqt_atom_count": 31, "native_heavy_atom_count": 28, "polar_hydrogen_atom_count": 3, "branch_count": 3, "torsdof": 3, "embedded_smiles_valid": True, "embedded_smiles_index_map_valid": True, "embedded_smiles_chemical_mapping_valid": True, "h_parent_chemical_mapping_valid": True, "input_index_atom_types_valid": True, "input_index_coordinates_valid": True, "export_atom_count": 45, "export_inchikey_valid": True, "export_atom_order_elements_stereo_valid": True, "export_heavy_coordinate_mapping_valid": True, "export_polar_h_coordinate_mapping_valid": True, "fresh_export_invoked": True, "fresh_export_matches_retained": True}
 
 
 def parse_pdb_or_pqr(path: Path, pqr: bool = False) -> list[dict[str, Any]]:
@@ -404,7 +477,9 @@ def verify_diagnostic_structure(dossier: Path, diagnostic: dict[str, Any], raw_a
     require(log_added == diagnostic["tool_added_heavy_atoms"] and len(log_added) == 53, "diagnostic repair log/record drift")
 
 
-def verify_dossier(dossier: Path = DEFAULT_DOSSIER, repo_root: Path = REPO_ROOT, expected_receipt_sha256: str | None = None) -> dict[str, Any]:
+def verify_dossier(dossier: Path = DEFAULT_DOSSIER, repo_root: Path = REPO_ROOT, expected_receipt_sha256: str | None = None, mk_export: Path | None = None) -> dict[str, Any]:
+    resolved_mk_export = mk_export or default_mk_export()
+    require(resolved_mk_export is not None and resolved_mk_export.is_file(), "fresh Meeko mk_export.py is required for verification")
     dossier = dossier.resolve()
     receipt_path = dossier / "receipt.json"
     receipt_sha = sha(receipt_path)
@@ -523,7 +598,7 @@ def verify_dossier(dossier: Path = DEFAULT_DOSSIER, repo_root: Path = REPO_ROOT,
         ligand_record = ligand_records["targets"][pdb]
         require_keys(ligand_record, {"pdb_id", "ligand_name", "ccd_id", "isomeric_inchikey", "source_sdf", "source_sdf_sha256", "native_coordinate_sha256", "input_conformer_count", "heavy_atom_coordinates_preserved", "coordinate_frame_preserved", "hydrogenated_sdf", "hydrogenated_sdf_sha256", "pdbqt", "pdbqt_sha256", "roundtrip_sdf", "roundtrip_sdf_sha256", "pdbqt_validation", "flexible_sampling", "log", "status"}, f"ligand target {pdb}")
         require(ligand_record["status"] == "diagnostic_roundtrip_validated_not_docked" and ligand_record["isomeric_inchikey"] == INCHIKEY and ligand_record["native_coordinate_sha256"] == spec["coordinate_sha256"] and ligand_record["input_conformer_count"] == 1, f"{pdb}: ligand identity/status drift")
-        require(ligand_record["pdbqt_validation"] == validate_ligand(dossier, ligand_record), f"{pdb}: PDBQT validation record drift")
+        require(ligand_record["pdbqt_validation"] == validate_ligand(dossier, ligand_record, resolved_mk_export), f"{pdb}: PDBQT validation record drift")
         preparation_log = (dossier / ligand_record["log"]).read_text(encoding="utf-8")
         require("RETURN_CODE: 0" in preparation_log and "EXPORT_RETURN_CODE: 0" in preparation_log, f"{pdb}: ligand preparation/export log missing")
 
@@ -542,9 +617,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dossier", type=Path, default=DEFAULT_DOSSIER)
     parser.add_argument("--receipt-sha256", required=True)
+    parser.add_argument("--mk-export", type=Path, help="Meeko 0.8.0 exporter; defaults to the active Python environment")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(verify_dossier(args.dossier, expected_receipt_sha256=args.receipt_sha256), indent=2))
+    print(json.dumps(verify_dossier(args.dossier, expected_receipt_sha256=args.receipt_sha256, mk_export=args.mk_export), indent=2))
 
 
 if __name__ == "__main__":

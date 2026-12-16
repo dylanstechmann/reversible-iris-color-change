@@ -340,7 +340,42 @@ def parse_pdbqt(pdbqt_path: Path) -> dict[str, Any]:
     index_map = {index_values[i]: index_values[i + 1] for i in range(0, len(index_values), 2)}
     require(len(index_map) == 31 and set(index_map) == set(range(1, 29)) | {34, 35, 42} and set(index_map.values()) == set(range(1, 32)), "INDEX MAP duplicate/identity invalid")
     require(len(h_parent) == 6, "H PARENT count/truncation invalid")
-    return {"atoms": atoms, "index_map": index_map, "smiles_map": smiles_map, "h_parent": h_parent, "branches": branches}
+    return {"atoms": atoms, "index_map": index_map, "smiles_map": smiles_map, "smiles": smiles[0], "h_parent": h_parent, "branches": branches}
+
+
+def compare_export_to_native(parsed: dict[str, Any], native: Chem.Mol, exported: Chem.Mol) -> None:
+    require(exported is not None and exported.GetNumConformers() == 1 and exported.GetNumAtoms() == 45 and exported.GetNumHeavyAtoms() == 28 and Chem.MolToInchiKey(Chem.RemoveHs(exported)) == INCHIKEY, "generated export atom count/identity invalid")
+    embedded = Chem.MolFromSmiles(parsed["smiles"])
+    require(embedded is not None and embedded.GetNumAtoms() == 28, "embedded SMILES heavy count invalid")
+    native_heavy = Chem.RemoveHs(native)
+    inverse_index = {pdbqt: input_index for input_index, pdbqt in parsed["index_map"].items()}
+    smiles_to_native = {smiles: inverse_index[pdbqt] for smiles, pdbqt in parsed["smiles_map"].items()}
+    require(set(smiles_to_native) == set(range(1, 29)), "SMILES-to-native map incomplete")
+    for smiles_index, native_index in smiles_to_native.items():
+        smiles_atom = embedded.GetAtomWithIdx(smiles_index - 1)
+        native_atom = native_heavy.GetAtomWithIdx(native_index - 1)
+        require(smiles_atom.GetAtomicNum() == native_atom.GetAtomicNum() and smiles_atom.GetIsAromatic() == native_atom.GetIsAromatic() and smiles_atom.GetFormalCharge() == native_atom.GetFormalCharge(), f"SMILES/native atom chemical mismatch at {smiles_index}")
+        exported_atom = exported.GetAtomWithIdx(smiles_index - 1)
+        require(exported_atom.GetAtomicNum() == native_atom.GetAtomicNum(), f"export/native element mismatch at {smiles_index}")
+        require(distance(list(native_heavy.GetConformer().GetAtomPosition(native_index - 1)), list(exported.GetConformer().GetAtomPosition(smiles_index - 1))) < 1e-4, f"export native heavy-coordinate mismatch at {smiles_index}")
+    require(embedded.GetNumBonds() == native_heavy.GetNumBonds(), "SMILES/native bond count mismatch")
+    for bond in embedded.GetBonds():
+        native_bond = native_heavy.GetBondBetweenAtoms(smiles_to_native[bond.GetBeginAtomIdx() + 1] - 1, smiles_to_native[bond.GetEndAtomIdx() + 1] - 1)
+        require(native_bond is not None and native_bond.GetBondTypeAsDouble() == bond.GetBondTypeAsDouble(), f"SMILES/native bond mapping mismatch at {bond.GetBeginAtomIdx() + 1}/{bond.GetEndAtomIdx() + 1}")
+    used_export_h = set()
+    for parent_smiles, pdbqt_hydrogen in zip(parsed["h_parent"][0::2], parsed["h_parent"][1::2]):
+        native_h_index = inverse_index[pdbqt_hydrogen]
+        native_h = native.GetAtomWithIdx(native_h_index - 1)
+        require(native_h.GetAtomicNum() == 1, f"H PARENT does not map to native H at {native_h_index}")
+        native_parents = [neighbor.GetIdx() + 1 for neighbor in native_h.GetNeighbors() if neighbor.GetAtomicNum() > 1]
+        require(len(native_parents) == 1 and parsed["smiles_map"][parent_smiles] == parsed["index_map"][native_parents[0]], f"H PARENT chemical parent mismatch at {parent_smiles}/{pdbqt_hydrogen}")
+        candidates = [neighbor.GetIdx() for neighbor in exported.GetAtomWithIdx(parent_smiles - 1).GetNeighbors() if neighbor.GetAtomicNum() == 1 and neighbor.GetIdx() not in used_export_h]
+        require(candidates, f"exported H missing for parent {parent_smiles}")
+        exported_h_index = candidates[0]
+        used_export_h.add(exported_h_index)
+        expected = list(native.GetConformer().GetAtomPosition(native_h_index - 1))
+        actual = list(exported.GetConformer().GetAtomPosition(exported_h_index))
+        require(max(abs(a - b) for a, b in zip(expected, actual)) < 5.1e-4, f"export native polar-H coordinate mismatch at {native_h_index}")
 
 
 def validate_pdbqt(pdbqt_path: Path, hydrogenated: Chem.Mol, exported: Chem.Mol) -> dict[str, Any]:
@@ -359,13 +394,8 @@ def validate_pdbqt(pdbqt_path: Path, hydrogenated: Chem.Mol, exported: Chem.Mol)
         coordinate_valid = distance(expected, actual) < 1e-4 if input_atom.GetSymbol() != "H" else max(abs(a - b) for a, b in zip(expected, actual)) < 5.1e-4
         require(coordinate_valid, f"PDBQT input-index coordinate mismatch at {input_index}")
     require(sum(line[12:16].strip()[0].upper() != "H" for line in atom_lines) == 28 and sum(line[12:16].strip()[0].upper() == "H" for line in atom_lines) == 3, "PDBQT heavy/hydrogen counts invalid")
-    for parent, hydrogen in zip(parsed["h_parent"][0::2], parsed["h_parent"][1::2]):
-        require(atom_lines[parent - 1][12:16].strip()[0].upper() != "H" and atom_lines[hydrogen - 1].split()[-1] == "HD", "PDBQT H PARENT atom types invalid")
-    require(exported is not None and exported.GetNumConformers() == 1 and exported.GetNumAtoms() == 45 and exported.GetNumHeavyAtoms() == 28 and Chem.MolToInchiKey(Chem.RemoveHs(exported)) == INCHIKEY, "PDBQT export atom count/type/identity invalid")
-    ref_heavy, out_heavy = Chem.RemoveHs(hydrogenated), Chem.RemoveHs(exported)
-    mappings = out_heavy.GetSubstructMatches(ref_heavy, uniquify=False, useChirality=True)
-    require(mappings and any(all(distance(list(ref_heavy.GetConformer().GetAtomPosition(ref)), list(out_heavy.GetConformer().GetAtomPosition(match[ref]))) < 1e-4 for ref in range(28)) for match in mappings), "PDBQT export heavy-coordinate mapping invalid")
-    return {"input_index_map_count": len(index_map), "pdbqt_atom_count": 31, "native_heavy_atom_count": 28, "polar_hydrogen_atom_count": 3, "branch_count": 3, "torsdof": 3, "embedded_smiles_valid": True, "embedded_smiles_index_map_valid": True, "input_index_atom_types_valid": True, "input_index_coordinates_valid": True, "export_atom_count": 45, "export_inchikey_valid": True, "export_heavy_coordinate_mapping_valid": True}
+    compare_export_to_native(parsed, hydrogenated, exported)
+    return {"input_index_map_count": len(index_map), "pdbqt_atom_count": 31, "native_heavy_atom_count": 28, "polar_hydrogen_atom_count": 3, "branch_count": 3, "torsdof": 3, "embedded_smiles_valid": True, "embedded_smiles_index_map_valid": True, "embedded_smiles_chemical_mapping_valid": True, "h_parent_chemical_mapping_valid": True, "input_index_atom_types_valid": True, "input_index_coordinates_valid": True, "export_atom_count": 45, "export_inchikey_valid": True, "export_atom_order_elements_stereo_valid": True, "export_heavy_coordinate_mapping_valid": True, "export_polar_h_coordinate_mapping_valid": True, "fresh_export_invoked": True, "fresh_export_matches_retained": True}
 
 
 def prepare_ligand(pdb: str, tools: Path) -> dict[str, Any]:
@@ -539,7 +569,7 @@ PDB2PQR 3.8.0 attempted to rebuild GLN73 and 52 other heavy atoms during a retai
 
 ## Scope and controls
 
-Only verubecestat (CCD 66F; isomeric InChIKey `{INCHIKEY}`) on BACE1 7D2V and BACE2 7D5B was in scope. Both native SDFs retained one deposited conformer, exact identity and deposited coordinate hashes. Hydrogenation added only hydrogens. Both PDBQTs passed embedded-SMILES/index-map, 31-atom/28-heavy+3-polar-H, ROOT/ENDROOT, three-BRANCH/ENDBRANCH, TORSDOF 3, exact input-index atom-type/coordinate and Meeko 45-atom SDF export/InChIKey/heavy-coordinate checks. They are diagnostic validated artifacts, not docking-ready receptors or an executed docking result. No other ligand/target was docked and no candidate was promoted.
+Only verubecestat (CCD 66F; isomeric InChIKey `{INCHIKEY}`) on BACE1 7D2V and BACE2 7D5B was in scope. Both native SDFs retained one deposited conformer, exact identity and deposited coordinate hashes. Hydrogenation added only hydrogens. Both PDBQTs passed embedded-SMILES/index-map, 31-atom/28-heavy+3-polar-H, ROOT/ENDROOT, three-BRANCH/ENDBRANCH, TORSDOF 3, exact input-index atom-type/coordinate and Meeko 45-atom SDF export/InChIKey/heavy-coordinate checks. SMILES IDX is validated as SMILES-index to PDBQT-index chemical/bond mapping, and H PARENT as parent-SMILES-index to PDBQT-hydrogen mapping against native N-H bonds. Every verifier invocation freshly reruns mk_export in a temporary directory and compares all native heavy coordinates, polar-H coordinates, exact exported atom/bond order, elements and stereo against the native input and retained export. They are diagnostic validated artifacts, not docking-ready receptors or an executed docking result. No other ligand/target was docked and no candidate was promoted.
 
 The predeclared, non-owner-approved acceptance contract remains every seed with a same-frame symmetry-aware heavy-atom RMSD <=2.0 A mode and all required native catalytic-Asp contacts on both targets. Affinity scores are not pose validation. No RMSD, fitting, alignment, reference substitution, or success claim was made.
 

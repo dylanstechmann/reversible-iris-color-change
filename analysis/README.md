@@ -61,7 +61,7 @@ The checks cover strict JSON/path confinement, exact `91`-run/`1,258`-record acc
 
 ## Verify the Wave 12 verubecestat native-redocking blocker dossier
 
-The independent verifier recomputes native identities, separate A/B contacts, exact altloc states, declared-range completeness, internal gaps, unique waters, boxes, the ordered blocker list, PDBQT identity/index/type/topology/SDF roundtrip, diagnostic PDB/PQR atom content, semantic zero-run evidence and the verifier-owned report hash. Every JSON document has exact top-level schema/keys and security-relevant nested keys. The production CLI requires `--receipt-sha256`; `.github/workflows/bace-verubecestat-redocking.yml` carries the final literal release pin. In-process no-pin calls are only for temporary mutation tests.
+The independent verifier recomputes native identities, separate A/B contacts, exact altloc states, declared-range completeness, internal gaps, unique waters, boxes, the ordered blocker list, PDBQT identity/index/type/topology, chemically correct SMILES-IDX and H-PARENT semantics, fresh temporary-directory mk_export on every verification, native heavy/polar-H coordinates, exact exported atom/bond/stereo and retained-artifact agreement, diagnostic PDB/PQR atom content, semantic zero-run evidence and the verifier-owned report hash. Every JSON document has exact top-level schema/keys and security-relevant nested keys. The production CLI requires `--receipt-sha256`; `.github/workflows/bace-verubecestat-redocking.yml` carries the final literal release pin. In-process no-pin calls are only for temporary mutation tests.
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/verify_bace_verubecestat_redocking.py \

@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ANALYSIS = Path(__file__).resolve().parent
@@ -25,6 +26,11 @@ import verify_bace_verubecestat_redocking as verifier
 
 DOSSIER = REPO_ROOT / "analysis" / "bace-verubecestat-redocking-run-2026-12-15"
 WORKFLOW = REPO_ROOT / ".github" / "workflows" / "bace-verubecestat-redocking.yml"
+MK_EXPORT = Path("/tmp/kilo/bace-wave12/venv/bin/mk_export.py") if Path("/tmp/kilo/bace-wave12/venv/bin/mk_export.py").is_file() else Path(sys.executable).with_name("mk_export.py")
+
+
+def verify(dossier: Path = DOSSIER, **kwargs):
+    return verifier.verify_dossier(dossier, mk_export=MK_EXPORT, **kwargs)
 
 
 def load(path: Path):
@@ -84,21 +90,21 @@ def falsify_b_contact_altloc(payload) -> None:
 class BaceVerubecestatRedockingTests(unittest.TestCase):
     def test_committed_positive_and_production_cli_pin(self) -> None:
         expected = hashlib.sha256((DOSSIER / "receipt.json").read_bytes()).hexdigest()
-        result = verifier.verify_dossier(expected_receipt_sha256=expected)
+        result = verify(expected_receipt_sha256=expected)
         self.assertTrue(result["ok"])
         self.assertFalse(result["docking_executed"])
         self.assertEqual(result["planned_runs"], 80)
         self.assertEqual(result["actual_runs"], 0)
         self.assertEqual(result["blockers_verified"], 12)
-        proc = subprocess.run([sys.executable, "-B", str(ANALYSIS / "verify_bace_verubecestat_redocking.py"), "--receipt-sha256", expected, "--json"], capture_output=True, text=True, check=False)
+        proc = subprocess.run([sys.executable, "-B", str(ANALYSIS / "verify_bace_verubecestat_redocking.py"), "--mk-export", str(MK_EXPORT), "--receipt-sha256", expected, "--json"], capture_output=True, text=True, check=False)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertEqual(json.loads(proc.stdout)["blockers_verified"], 12)
         missing_pin = subprocess.run([sys.executable, "-B", str(ANALYSIS / "verify_bace_verubecestat_redocking.py"), "--json"], capture_output=True, text=True, check=False)
         self.assertNotEqual(missing_pin.returncode, 0)
         with self.assertRaisesRegex(ValueError, "64 lowercase hexadecimal"):
-            verifier.verify_dossier(expected_receipt_sha256="bad")
+            verify(expected_receipt_sha256="bad")
         with self.assertRaisesRegex(ValueError, "receipt SHA-256 mismatch"):
-            verifier.verify_dossier(expected_receipt_sha256="0" * 64)
+            verify(expected_receipt_sha256="0" * 64)
 
     def test_external_workflow_contains_literal_release_pin(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
@@ -137,7 +143,7 @@ class BaceVerubecestatRedockingTests(unittest.TestCase):
             dossier = copy_dossier(Path(tmp))
             mutate_json(dossier, "receptor_preparation.json", lambda p: p["targets"]["7D5B"]["chain_gap_audit"].pop())
             with self.assertRaisesRegex(ValueError, "receptor gap/altloc/completeness audit drift"):
-                verifier.verify_dossier(dossier)
+                verify(dossier)
 
     def test_altloc_complete_inventories_and_negative_mutations(self) -> None:
         native = load(DOSSIER / "native_contacts.json")
@@ -159,7 +165,7 @@ class BaceVerubecestatRedockingTests(unittest.TestCase):
                 relative = "native_contacts.json" if "contact" in name else "receptor_preparation.json"
                 mutate_json(dossier, relative, mutation)
                 with self.assertRaisesRegex(ValueError, "native-contact inventory drift|receptor gap/altloc/completeness audit drift"):
-                    verifier.verify_dossier(dossier)
+                    verify(dossier)
 
     def test_direct_occupancy_flip_changes_altloc_audit(self) -> None:
         atoms, _ = driver.source_atoms("7D5B")
@@ -184,7 +190,7 @@ class BaceVerubecestatRedockingTests(unittest.TestCase):
             dossier = copy_dossier(Path(tmp))
             mutate_json(dossier, "receptor_preparation.json", lambda p: p["targets"]["7D5B"]["waters"].append(copy.deepcopy(p["targets"]["7D5B"]["waters"][0])))
             with self.assertRaisesRegex(ValueError, "unique water inventory drift"):
-                verifier.verify_dossier(dossier)
+                verify(dossier)
 
     def test_blocker_substitution_duplicate_deletion_reorder(self) -> None:
         mutations = {
@@ -198,14 +204,14 @@ class BaceVerubecestatRedockingTests(unittest.TestCase):
                 dossier = copy_dossier(Path(tmp))
                 coordinated_blocker_mutation(dossier, mutation)
                 with self.assertRaisesRegex(ValueError, "independently derived exact blocker list/order drift"):
-                    verifier.verify_dossier(dossier)
+                    verify(dossier)
 
     def test_manifest_blocker_list_must_equal_blockers_document(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             dossier = copy_dossier(Path(tmp))
             mutate_json(dossier, "run_manifest.json", lambda p: p["blockers"].pop())
             with self.assertRaisesRegex(ValueError, "manifest/no-run blocker lists differ"):
-                verifier.verify_dossier(dossier)
+                verify(dossier)
 
     def test_pdbqt_bare_atom_and_topology_corruption(self) -> None:
         relative = "prepared_ligand/7D2V_66F_native.pdbqt"
@@ -220,7 +226,7 @@ class BaceVerubecestatRedockingTests(unittest.TestCase):
                 dossier = copy_dossier(Path(tmp))
                 mutate_text(dossier, relative, mutation)
                 with self.assertRaises(ValueError):
-                    verifier.verify_dossier(dossier)
+                    verify(dossier)
 
     def test_pdbqt_index_type_reorder_duplicate_corruption(self) -> None:
         relative = "prepared_ligand/7D2V_66F_native.pdbqt"
@@ -241,7 +247,38 @@ class BaceVerubecestatRedockingTests(unittest.TestCase):
                 dossier = copy_dossier(Path(tmp))
                 mutate_text(dossier, relative, mutation)
                 with self.assertRaisesRegex(ValueError, "PDBQT|SMILES|INDEX MAP"):
-                    verifier.verify_dossier(dossier)
+                    verify(dossier)
+
+    def test_fresh_export_invoked_for_both_targets_and_retained_comparison(self) -> None:
+        expected = hashlib.sha256((DOSSIER / "receipt.json").read_bytes()).hexdigest()
+        with mock.patch.object(verifier.subprocess, "run", wraps=subprocess.run) as exporter:
+            verify(expected_receipt_sha256=expected)
+        calls = [call for call in exporter.call_args_list if call.args and "mk_export.py" in call.args[0][0]]
+        self.assertEqual(len(calls), 2)
+        for call in calls:
+            command = call.args[0]
+            self.assertEqual(command[2], "-s")
+            fresh_path = Path(command[3])
+            self.assertIn("bace-wave12-fresh-export-", fresh_path.parts[-2])
+            self.assertNotEqual(fresh_path, DOSSIER / command[1].split("/")[-1])
+            self.assertFalse(fresh_path.exists(), "fresh export must remain temporary and be removed")
+
+    def test_smiles_idx_and_h_parent_exact_mutations_fresh_export(self) -> None:
+        relative = "prepared_ligand/7D2V_66F_native.pdbqt"
+        mutations = {
+            "SMILES_IDX_exact_swap": lambda text: text.replace("REMARK SMILES IDX 8 1 9 2", "REMARK SMILES IDX 8 2 9 1", 1),
+            "H_PARENT_exact_parent_swap": lambda text: text.replace("REMARK H PARENT 4 19 4 20 11 24", "REMARK H PARENT 11 19 4 20 11 24", 1),
+            "H_PARENT_hydrogen_swap": lambda text: text.replace("REMARK H PARENT 4 19 4 20", "REMARK H PARENT 4 20 4 19", 1),
+            "INDEX_MAP_hydrogen_swap": lambda text: text.replace("34 19 35 20", "35 19 34 20", 1),
+        }
+        for name, mutation in mutations.items():
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
+                dossier = copy_dossier(Path(tmp))
+                mutate_text(dossier, relative, mutation)
+                with mock.patch.object(verifier.subprocess, "run", wraps=subprocess.run) as exporter:
+                    with self.assertRaisesRegex(ValueError, "heavy-coordinate|H PARENT chemical parent|polar-H|SMILES/native|fresh/retained"):
+                        verify(dossier)
+                self.assertTrue(any(call.args and "mk_export.py" in call.args[0][0] for call in exporter.call_args_list), name)
 
     def test_execution_log_semantics_and_exact_report_hash(self) -> None:
         with self.subTest("execution success fabrication"), tempfile.TemporaryDirectory() as tmp:
@@ -250,13 +287,13 @@ class BaceVerubecestatRedockingTests(unittest.TestCase):
             (dossier / relative).write_text('{"actual_runs":1,"docking_executed":true,"native_ligand_pdbqt_validated":["7D2V","7D5B"],"planned_runs":80,"status":"success"}', encoding="utf-8")
             rehash(dossier, relative)
             with self.assertRaisesRegex(ValueError, "scientific-driver execution semantics drift"):
-                verifier.verify_dossier(dossier)
+                verify(dossier)
         with self.subTest("report appended RMSD success"), tempfile.TemporaryDirectory() as tmp:
             dossier = copy_dossier(Path(tmp))
             relative = "VERUBECESTAT_REDOCKING.md"
             mutate_text(dossier, relative, lambda text: text + "\nRMSD 1.0 A; docking succeeded.\n")
             with self.assertRaisesRegex(ValueError, "exact report hash drift"):
-                verifier.verify_dossier(dossier)
+                verify(dossier)
 
     def test_diagnostic_pdb_pqr_structural_parse_negative(self) -> None:
         for relative in ["prepared_receptors/diagnostic/7D2V_deprotonated_reference_pdb2pqr_attempt.pdb", "prepared_receptors/diagnostic/7D2V_deprotonated_reference_pdb2pqr_attempt.pqr"]:
@@ -264,7 +301,7 @@ class BaceVerubecestatRedockingTests(unittest.TestCase):
                 dossier = copy_dossier(Path(tmp))
                 mutate_text(dossier, relative, lambda text: "ATOM truncated stale text\n")
                 with self.assertRaisesRegex(ValueError, "diagnostic|truncated"):
-                    verifier.verify_dossier(dossier)
+                    verify(dossier)
 
     def test_top_level_schema_and_keys_for_every_json_document(self) -> None:
         for relative in sorted(verifier.SCHEMAS):
@@ -283,7 +320,7 @@ class BaceVerubecestatRedockingTests(unittest.TestCase):
                     if relative != "receipt.json":
                         rehash(dossier, relative)
                     with self.assertRaisesRegex(ValueError, "top-level keys/schema drift"):
-                        verifier.verify_dossier(dossier)
+                        verify(dossier)
 
     def test_security_relevant_nested_keys(self) -> None:
         cases = {
@@ -300,7 +337,7 @@ class BaceVerubecestatRedockingTests(unittest.TestCase):
                 dossier = copy_dossier(Path(tmp))
                 mutate_json(dossier, relative, mutation)
                 with self.assertRaises(ValueError):
-                    verifier.verify_dossier(dossier)
+                    verify(dossier)
 
     def test_duplicate_key_nonfinite_and_unexpected_inventory(self) -> None:
         with self.subTest("duplicate JSON key"), tempfile.TemporaryDirectory() as tmp:
@@ -308,18 +345,18 @@ class BaceVerubecestatRedockingTests(unittest.TestCase):
             relative = "run_manifest.json"
             mutate_text(dossier, relative, lambda text: text.replace("{", '{"docking_executed":false,', 1))
             with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
-                verifier.verify_dossier(dossier)
+                verify(dossier)
         with self.subTest("nonfinite JSON"), tempfile.TemporaryDirectory() as tmp:
             dossier = copy_dossier(Path(tmp))
             relative = "run_manifest.json"
             mutate_text(dossier, relative, lambda text: text.replace('"run_count": 0', '"run_count": NaN', 1))
             with self.assertRaisesRegex(ValueError, "non-finite JSON"):
-                verifier.verify_dossier(dossier)
+                verify(dossier)
         with self.subTest("unexpected file"), tempfile.TemporaryDirectory() as tmp:
             dossier = copy_dossier(Path(tmp))
             (dossier / "unexpected.txt").write_text("unexpected", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "file/directory pins|inventory"):
-                verifier.verify_dossier(dossier)
+                verify(dossier)
 
     def test_failed_rerun_invalidates_stale_receipt_and_report(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,250 +1,250 @@
-2026-12-16 01:55:43,514 INFO:main.py:265:print_splash_screen:PDB2PQR v3.8.0: biomolecular structure conversion software.
-2026-12-16 01:55:43,514 INFO:main.py:267:print_splash_screen:Please cite:  Jurrus E, et al.  Improvements to the APBS biomolecular solvation software suite.  Protein Sci 27 112-128 (2018).
-2026-12-16 01:55:43,515 INFO:main.py:267:print_splash_screen:Please cite:  Dolinsky TJ, et al.  PDB2PQR: expanding and upgrading automated preparation of biomolecular structures for molecular simulations. Nucleic Acids Res 35 W522-W525 (2007).
-2026-12-16 01:55:43,516 INFO:main.py:808:main_driver:Checking and transforming input arguments.
-2026-12-16 01:55:43,516 INFO:main.py:812:main_driver:Loading topology files.
-2026-12-16 01:55:43,557 INFO:main.py:814:main_driver:Loading molecule: /workspace/reversible-iris-color-change/analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_receptors/diagnostic/7D2V_target_chainA_waters.pdb
-2026-12-16 01:55:43,560 ERROR:pdb.py:2587:read_pdb:Error parsing line: invalid literal for int() with base 10: ''
-2026-12-16 01:55:43,560 ERROR:pdb.py:2588:read_pdb:<CRYST1    1.000    1.000    1.000  90.00  90.00  90.00 P 1>
-2026-12-16 01:55:43,560 ERROR:pdb.py:2589:read_pdb:Truncating remaining errors for record type:CRYST1
-2026-12-16 01:55:43,574 WARNING:io.py:511:get_molecule:Warning: /workspace/reversible-iris-color-change/analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_receptors/diagnostic/7D2V_target_chainA_waters.pdb is a non-standard PDB file.
+2026-12-16 02:24:26,943 INFO:main.py:265:print_splash_screen:PDB2PQR v3.8.0: biomolecular structure conversion software.
+2026-12-16 02:24:26,944 INFO:main.py:267:print_splash_screen:Please cite:  Jurrus E, et al.  Improvements to the APBS biomolecular solvation software suite.  Protein Sci 27 112-128 (2018).
+2026-12-16 02:24:26,944 INFO:main.py:267:print_splash_screen:Please cite:  Dolinsky TJ, et al.  PDB2PQR: expanding and upgrading automated preparation of biomolecular structures for molecular simulations. Nucleic Acids Res 35 W522-W525 (2007).
+2026-12-16 02:24:26,945 INFO:main.py:808:main_driver:Checking and transforming input arguments.
+2026-12-16 02:24:26,946 INFO:main.py:812:main_driver:Loading topology files.
+2026-12-16 02:24:26,983 INFO:main.py:814:main_driver:Loading molecule: /workspace/reversible-iris-color-change/analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_receptors/diagnostic/7D2V_target_chainA_waters.pdb
+2026-12-16 02:24:26,986 ERROR:pdb.py:2587:read_pdb:Error parsing line: invalid literal for int() with base 10: ''
+2026-12-16 02:24:26,986 ERROR:pdb.py:2588:read_pdb:<CRYST1    1.000    1.000    1.000  90.00  90.00  90.00 P 1>
+2026-12-16 02:24:26,986 ERROR:pdb.py:2589:read_pdb:Truncating remaining errors for record type:CRYST1
+2026-12-16 02:24:27,001 WARNING:io.py:511:get_molecule:Warning: /workspace/reversible-iris-color-change/analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_receptors/diagnostic/7D2V_target_chainA_waters.pdb is a non-standard PDB file.
 
-2026-12-16 01:55:43,574 ERROR:io.py:512:get_molecule:['CRYST1']
-2026-12-16 01:55:43,574 INFO:main.py:819:main_driver:Setting up molecule.
-2026-12-16 01:55:43,584 INFO:main.py:451:setup_molecule:Created biomolecule object with 610 residues and 3166 atoms.
-2026-12-16 01:55:43,585 INFO:main.py:823:main_driver:Setting termini states for biomolecule chains.
-2026-12-16 01:55:43,591 WARNING:biomolecule.py:624:update_bonds:Gap in backbone detected between GLY A 156 and SER A 169!
-2026-12-16 01:55:43,593 INFO:main.py:652:non_trivial:Loading forcefield.
-2026-12-16 01:55:43,601 INFO:main.py:656:non_trivial:Loading hydrogen topology definitions.
-2026-12-16 01:55:43,602 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue ARG A -5
-2026-12-16 01:55:43,603 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue ARG A -5
-2026-12-16 01:55:43,603 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE in residue ARG A -5
-2026-12-16 01:55:43,603 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CZ in residue ARG A -5
-2026-12-16 01:55:43,603 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NH1 in residue ARG A -5
-2026-12-16 01:55:43,603 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NH2 in residue ARG A -5
-2026-12-16 01:55:43,604 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue LYS A 9
-2026-12-16 01:55:43,604 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue LYS A 9
-2026-12-16 01:55:43,604 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 9
-2026-12-16 01:55:43,604 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 9
-2026-12-16 01:55:43,604 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CB in residue GLN A 73
-2026-12-16 01:55:43,605 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 73
-2026-12-16 01:55:43,605 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 73
-2026-12-16 01:55:43,605 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 73
-2026-12-16 01:55:43,605 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 73
-2026-12-16 01:55:43,606 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 142
-2026-12-16 01:55:43,606 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 142
-2026-12-16 01:55:43,606 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 211
-2026-12-16 01:55:43,606 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 211
-2026-12-16 01:55:43,607 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 211
-2026-12-16 01:55:43,607 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 211
-2026-12-16 01:55:43,607 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 214
-2026-12-16 01:55:43,607 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 214
-2026-12-16 01:55:43,607 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue LYS A 246
-2026-12-16 01:55:43,607 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue LYS A 246
-2026-12-16 01:55:43,608 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 246
-2026-12-16 01:55:43,608 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 246
-2026-12-16 01:55:43,608 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 256
-2026-12-16 01:55:43,608 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 256
-2026-12-16 01:55:43,608 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 271
-2026-12-16 01:55:43,608 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 271
-2026-12-16 01:55:43,609 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 271
-2026-12-16 01:55:43,609 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 271
-2026-12-16 01:55:43,609 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OG1 in residue THR A 274
-2026-12-16 01:55:43,609 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG2 in residue THR A 274
-2026-12-16 01:55:43,609 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLU A 310
-2026-12-16 01:55:43,610 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLU A 310
-2026-12-16 01:55:43,610 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLU A 310
-2026-12-16 01:55:43,610 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE2 in residue GLU A 310
-2026-12-16 01:55:43,610 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue ASP A 311
-2026-12-16 01:55:43,610 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OD1 in residue ASP A 311
-2026-12-16 01:55:43,610 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OD2 in residue ASP A 311
-2026-12-16 01:55:43,611 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CB in residue SER A 315
-2026-12-16 01:55:43,611 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OG in residue SER A 315
-2026-12-16 01:55:43,611 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 316
-2026-12-16 01:55:43,611 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 316
-2026-12-16 01:55:43,611 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 316
-2026-12-16 01:55:43,611 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 316
-2026-12-16 01:55:43,612 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLU A 364
-2026-12-16 01:55:43,612 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLU A 364
-2026-12-16 01:55:43,612 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLU A 364
-2026-12-16 01:55:43,612 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE2 in residue GLU A 364
-2026-12-16 01:55:43,612 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OXT in residue ASN A 385
-2026-12-16 01:55:43,613 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue ARG A -5
-2026-12-16 01:55:43,613 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue ARG A -5
-2026-12-16 01:55:43,613 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE in residue ARG A -5
-2026-12-16 01:55:43,613 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CZ in residue ARG A -5
-2026-12-16 01:55:43,613 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NH1 in residue ARG A -5
-2026-12-16 01:55:43,613 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NH2 in residue ARG A -5
-2026-12-16 01:55:43,614 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue LYS A 9
-2026-12-16 01:55:43,614 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue LYS A 9
-2026-12-16 01:55:43,614 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 9
-2026-12-16 01:55:43,614 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 9
-2026-12-16 01:55:43,615 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CB in residue GLN A 73
-2026-12-16 01:55:43,615 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 73
-2026-12-16 01:55:43,615 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 73
-2026-12-16 01:55:43,615 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 73
-2026-12-16 01:55:43,615 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 73
-2026-12-16 01:55:43,616 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 142
-2026-12-16 01:55:43,616 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 142
-2026-12-16 01:55:43,616 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 211
-2026-12-16 01:55:43,616 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 211
-2026-12-16 01:55:43,617 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 211
-2026-12-16 01:55:43,617 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 211
-2026-12-16 01:55:43,617 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 214
-2026-12-16 01:55:43,617 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 214
-2026-12-16 01:55:43,617 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue LYS A 246
-2026-12-16 01:55:43,618 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue LYS A 246
-2026-12-16 01:55:43,618 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 246
-2026-12-16 01:55:43,618 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 246
-2026-12-16 01:55:43,618 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 256
-2026-12-16 01:55:43,618 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 256
-2026-12-16 01:55:43,619 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 271
-2026-12-16 01:55:43,619 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 271
-2026-12-16 01:55:43,619 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 271
-2026-12-16 01:55:43,619 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 271
-2026-12-16 01:55:43,619 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OG1 in residue THR A 274
-2026-12-16 01:55:43,620 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG2 in residue THR A 274
-2026-12-16 01:55:43,620 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLU A 310
-2026-12-16 01:55:43,620 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLU A 310
-2026-12-16 01:55:43,620 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLU A 310
-2026-12-16 01:55:43,620 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE2 in residue GLU A 310
-2026-12-16 01:55:43,621 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue ASP A 311
-2026-12-16 01:55:43,621 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OD1 in residue ASP A 311
-2026-12-16 01:55:43,621 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OD2 in residue ASP A 311
-2026-12-16 01:55:43,621 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CB in residue SER A 315
-2026-12-16 01:55:43,621 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OG in residue SER A 315
-2026-12-16 01:55:43,621 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 316
-2026-12-16 01:55:43,622 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 316
-2026-12-16 01:55:43,622 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 316
-2026-12-16 01:55:43,622 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 316
-2026-12-16 01:55:43,622 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLU A 364
-2026-12-16 01:55:43,622 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLU A 364
-2026-12-16 01:55:43,623 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLU A 364
-2026-12-16 01:55:43,623 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE2 in residue GLU A 364
-2026-12-16 01:55:43,623 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OXT in residue ASN A 385
-2026-12-16 01:55:43,623 INFO:main.py:666:non_trivial:Attempting to repair 53 missing atoms in biomolecule.
-2026-12-16 01:55:43,623 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue ARG A -5
-2026-12-16 01:55:43,624 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue ARG A -5
-2026-12-16 01:55:43,624 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE in residue ARG A -5
-2026-12-16 01:55:43,624 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CZ in residue ARG A -5
-2026-12-16 01:55:43,624 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NH1 in residue ARG A -5
-2026-12-16 01:55:43,624 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NH2 in residue ARG A -5
-2026-12-16 01:55:43,625 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue LYS A 9
-2026-12-16 01:55:43,625 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue LYS A 9
-2026-12-16 01:55:43,625 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 9
-2026-12-16 01:55:43,625 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 9
-2026-12-16 01:55:43,626 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CB in residue GLN A 73
-2026-12-16 01:55:43,626 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 73
-2026-12-16 01:55:43,626 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 73
-2026-12-16 01:55:43,626 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 73
-2026-12-16 01:55:43,626 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 73
-2026-12-16 01:55:43,627 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 142
-2026-12-16 01:55:43,627 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 142
-2026-12-16 01:55:43,627 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 211
-2026-12-16 01:55:43,627 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 211
-2026-12-16 01:55:43,627 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 211
-2026-12-16 01:55:43,628 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 211
-2026-12-16 01:55:43,628 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 214
-2026-12-16 01:55:43,628 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 214
-2026-12-16 01:55:43,628 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue LYS A 246
-2026-12-16 01:55:43,628 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue LYS A 246
-2026-12-16 01:55:43,629 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 246
-2026-12-16 01:55:43,629 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 246
-2026-12-16 01:55:43,629 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 256
-2026-12-16 01:55:43,629 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 256
-2026-12-16 01:55:43,629 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 271
-2026-12-16 01:55:43,630 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 271
-2026-12-16 01:55:43,630 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 271
-2026-12-16 01:55:43,630 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 271
-2026-12-16 01:55:43,630 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OG1 in residue THR A 274
-2026-12-16 01:55:43,630 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG2 in residue THR A 274
-2026-12-16 01:55:43,631 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLU A 310
-2026-12-16 01:55:43,631 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLU A 310
-2026-12-16 01:55:43,631 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLU A 310
-2026-12-16 01:55:43,631 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE2 in residue GLU A 310
-2026-12-16 01:55:43,631 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue ASP A 311
-2026-12-16 01:55:43,632 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OD1 in residue ASP A 311
-2026-12-16 01:55:43,632 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OD2 in residue ASP A 311
-2026-12-16 01:55:43,632 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CB in residue SER A 315
-2026-12-16 01:55:43,632 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OG in residue SER A 315
-2026-12-16 01:55:43,632 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 316
-2026-12-16 01:55:43,632 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 316
-2026-12-16 01:55:43,633 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 316
-2026-12-16 01:55:43,633 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 316
-2026-12-16 01:55:43,633 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLU A 364
-2026-12-16 01:55:43,633 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLU A 364
-2026-12-16 01:55:43,633 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLU A 364
-2026-12-16 01:55:43,634 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE2 in residue GLU A 364
-2026-12-16 01:55:43,634 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OXT in residue ASN A 385
-2026-12-16 01:55:43,634 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue ARG A -5 at coordinates 11.479, 22.401, 17.927
-2026-12-16 01:55:43,634 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue ARG A -5 at coordinates 12.915, 22.561, 17.568
-2026-12-16 01:55:43,635 INFO:biomolecule.py:1088:repair_heavy:Added atom NE to residue ARG A -5 at coordinates 13.716, 21.425, 18.004
-2026-12-16 01:55:43,635 INFO:biomolecule.py:1088:repair_heavy:Added atom CZ to residue ARG A -5 at coordinates 15.025, 21.335, 17.799
-2026-12-16 01:55:43,636 INFO:biomolecule.py:1088:repair_heavy:Added atom NH1 to residue ARG A -5 at coordinates 15.665, 22.189, 17.008
-2026-12-16 01:55:43,636 INFO:biomolecule.py:1088:repair_heavy:Added atom NH2 to residue ARG A -5 at coordinates 15.705, 20.336, 18.358
-2026-12-16 01:55:43,636 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue LYS A 9 at coordinates 30.763, 41.183, 2.123
-2026-12-16 01:55:43,636 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue LYS A 9 at coordinates 31.930, 41.066, 1.156
-2026-12-16 01:55:43,637 INFO:biomolecule.py:1088:repair_heavy:Added atom CE to residue LYS A 9 at coordinates 32.887, 39.958, 1.538
-2026-12-16 01:55:43,637 INFO:biomolecule.py:1088:repair_heavy:Added atom NZ to residue LYS A 9 at coordinates 34.009, 39.880, 0.568
-2026-12-16 01:55:43,637 INFO:biomolecule.py:1088:repair_heavy:Added atom CB to residue GLN A 73 at coordinates 21.223, 45.795, -15.075
-2026-12-16 01:55:43,638 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue GLN A 73 at coordinates 20.607, 47.110, -15.500
-2026-12-16 01:55:43,638 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue GLN A 73 at coordinates 21.146, 48.277, -14.711
-2026-12-16 01:55:43,638 INFO:biomolecule.py:1088:repair_heavy:Added atom OE1 to residue GLN A 73 at coordinates 21.992, 48.148, -13.826
-2026-12-16 01:55:43,639 INFO:biomolecule.py:1088:repair_heavy:Added atom NE2 to residue GLN A 73 at coordinates 20.623, 49.470, -15.028
-2026-12-16 01:55:43,639 INFO:biomolecule.py:1088:repair_heavy:Added atom CE to residue LYS A 142 at coordinates 3.149, 18.389, -3.723
-2026-12-16 01:55:43,639 INFO:biomolecule.py:1088:repair_heavy:Added atom NZ to residue LYS A 142 at coordinates 3.285, 17.674, -5.018
-2026-12-16 01:55:43,640 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue GLN A 211 at coordinates 3.973, 66.745, 7.119
-2026-12-16 01:55:43,640 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue GLN A 211 at coordinates 4.714, 67.942, 6.588
-2026-12-16 01:55:43,640 INFO:biomolecule.py:1088:repair_heavy:Added atom OE1 to residue GLN A 211 at coordinates 4.999, 68.071, 5.396
-2026-12-16 01:55:43,640 INFO:biomolecule.py:1088:repair_heavy:Added atom NE2 to residue GLN A 211 at coordinates 5.064, 68.853, 7.505
-2026-12-16 01:55:43,641 INFO:biomolecule.py:1088:repair_heavy:Added atom CE to residue LYS A 214 at coordinates -4.276, 66.593, 2.607
-2026-12-16 01:55:43,641 INFO:biomolecule.py:1088:repair_heavy:Added atom NZ to residue LYS A 214 at coordinates -5.077, 67.842, 2.562
-2026-12-16 01:55:43,642 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue LYS A 246 at coordinates 8.633, 66.702, -5.321
-2026-12-16 01:55:43,642 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue LYS A 246 at coordinates 7.280, 66.905, -5.982
-2026-12-16 01:55:43,642 INFO:biomolecule.py:1088:repair_heavy:Added atom CE to residue LYS A 246 at coordinates 7.331, 66.710, -7.481
-2026-12-16 01:55:43,642 INFO:biomolecule.py:1088:repair_heavy:Added atom NZ to residue LYS A 246 at coordinates 5.990, 66.918, -8.082
-2026-12-16 01:55:43,643 INFO:biomolecule.py:1088:repair_heavy:Added atom CE to residue LYS A 256 at coordinates 17.996, 73.723, -2.075
-2026-12-16 01:55:43,643 INFO:biomolecule.py:1088:repair_heavy:Added atom NZ to residue LYS A 256 at coordinates 16.655, 74.021, -1.510
-2026-12-16 01:55:43,643 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue GLN A 271 at coordinates 34.371, 66.401, 7.752
-2026-12-16 01:55:43,643 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue GLN A 271 at coordinates 34.857, 67.602, 8.515
-2026-12-16 01:55:43,644 INFO:biomolecule.py:1088:repair_heavy:Added atom OE1 to residue GLN A 271 at coordinates 34.791, 67.673, 9.745
-2026-12-16 01:55:43,644 INFO:biomolecule.py:1088:repair_heavy:Added atom NE2 to residue GLN A 271 at coordinates 35.347, 68.598, 7.770
-2026-12-16 01:55:43,644 INFO:biomolecule.py:1088:repair_heavy:Added atom OG1 to residue THR A 274 at coordinates 30.900, 65.303, 12.513
-2026-12-16 01:55:43,645 INFO:biomolecule.py:1088:repair_heavy:Added atom CG2 to residue THR A 274 at coordinates 29.241, 66.647, 11.239
-2026-12-16 01:55:43,645 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue GLU A 310 at coordinates 31.633, 50.088, 3.665
-2026-12-16 01:55:43,645 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue GLU A 310 at coordinates 31.692, 48.762, 4.357
-2026-12-16 01:55:43,645 INFO:biomolecule.py:1088:repair_heavy:Added atom OE1 to residue GLU A 310 at coordinates 32.443, 47.854, 4.029
-2026-12-16 01:55:43,646 INFO:biomolecule.py:1088:repair_heavy:Added atom OE2 to residue GLU A 310 at coordinates 30.879, 48.682, 5.301
-2026-12-16 01:55:43,646 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue ASP A 311 at coordinates 34.140, 48.380, -1.700
-2026-12-16 01:55:43,646 INFO:biomolecule.py:1088:repair_heavy:Added atom OD1 to residue ASP A 311 at coordinates 34.412, 48.338, -0.483
-2026-12-16 01:55:43,647 INFO:biomolecule.py:1088:repair_heavy:Added atom OD2 to residue ASP A 311 at coordinates 33.891, 47.366, -2.375
-2026-12-16 01:55:43,647 INFO:biomolecule.py:1088:repair_heavy:Added atom CB to residue SER A 315 at coordinates 35.831, 60.085, -0.724
-2026-12-16 01:55:43,647 INFO:biomolecule.py:1088:repair_heavy:Added atom OG to residue SER A 315 at coordinates 35.132, 58.856, -0.697
-2026-12-16 01:55:43,648 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue GLN A 316 at coordinates 40.960, 60.012, 2.481
-2026-12-16 01:55:43,648 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue GLN A 316 at coordinates 42.211, 60.700, 2.955
-2026-12-16 01:55:43,648 INFO:biomolecule.py:1088:repair_heavy:Added atom OE1 to residue GLN A 316 at coordinates 42.243, 61.381, 3.983
-2026-12-16 01:55:43,649 INFO:biomolecule.py:1088:repair_heavy:Added atom NE2 to residue GLN A 316 at coordinates 43.287, 60.539, 2.175
-2026-12-16 01:55:43,649 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue GLU A 364 at coordinates 21.143, 57.558, 21.890
-2026-12-16 01:55:43,649 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue GLU A 364 at coordinates 22.080, 58.100, 22.923
-2026-12-16 01:55:43,650 INFO:biomolecule.py:1088:repair_heavy:Added atom OE1 to residue GLU A 364 at coordinates 21.888, 59.139, 23.539
-2026-12-16 01:55:43,650 INFO:biomolecule.py:1088:repair_heavy:Added atom OE2 to residue GLU A 364 at coordinates 23.087, 57.379, 23.077
-2026-12-16 01:55:43,650 INFO:biomolecule.py:1088:repair_heavy:Added atom OXT to residue ASN A 385 at coordinates -6.295, 47.638, -13.581
-2026-12-16 01:55:43,650 INFO:main.py:671:non_trivial:Updating disulfide bridges.
-2026-12-16 01:55:43,651 INFO:main.py:699:non_trivial:Adding hydrogens to biomolecule.
-2026-12-16 01:55:43,879 INFO:main.py:704:non_trivial:Optimizing hydrogen bonds
-2026-12-16 01:55:43,880 INFO:__init__.py:375:initialize_wat_optimization:Initializing water bonding optimization...
-2026-12-16 01:55:44,114 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H1 in HOH A 797 skipped when optimizing H2 in HOH A 623
-2026-12-16 01:55:44,116 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H1 in HOH A 797 skipped when optimizing H2 in HOH A 623
-2026-12-16 01:55:44,118 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H1 in HOH A 797 skipped when optimizing H2 in HOH A 623
-2026-12-16 01:55:44,119 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H1 in HOH A 797 skipped when optimizing H2 in HOH A 623
-2026-12-16 01:55:44,120 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H1 in HOH A 797 skipped when optimizing H2 in HOH A 623
-2026-12-16 01:55:44,121 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H1 in HOH A 797 skipped when optimizing H2 in HOH A 623
-2026-12-16 01:55:44,124 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H2 in HOH A 623 skipped when optimizing H2 in HOH A 797
-2026-12-16 01:55:44,125 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H2 in HOH A 623 skipped when optimizing H2 in HOH A 797
-2026-12-16 01:55:44,126 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H2 in HOH A 623 skipped when optimizing H2 in HOH A 797
-2026-12-16 01:55:44,127 WARNING:io.py:45:filter:Suppressing further "Skipped atom during water optimization" messages
-2026-12-16 01:55:45,732 INFO:main.py:716:non_trivial:Applying force field to biomolecule states.
-2026-12-16 01:55:45,738 INFO:main.py:763:non_trivial:Regenerating headers.
-2026-12-16 01:55:45,740 INFO:main.py:788:non_trivial:Regenerating PDB lines.
-2026-12-16 01:55:45,764 WARNING:main.py:345:print_pqr:Ignoring 391 header lines in output.
-2026-12-16 01:55:45,809 WARNING:main.py:397:print_pdb:Ignoring 391 header lines in output.
+2026-12-16 02:24:27,001 ERROR:io.py:512:get_molecule:['CRYST1']
+2026-12-16 02:24:27,001 INFO:main.py:819:main_driver:Setting up molecule.
+2026-12-16 02:24:27,013 INFO:main.py:451:setup_molecule:Created biomolecule object with 610 residues and 3166 atoms.
+2026-12-16 02:24:27,013 INFO:main.py:823:main_driver:Setting termini states for biomolecule chains.
+2026-12-16 02:24:27,021 WARNING:biomolecule.py:624:update_bonds:Gap in backbone detected between GLY A 156 and SER A 169!
+2026-12-16 02:24:27,022 INFO:main.py:652:non_trivial:Loading forcefield.
+2026-12-16 02:24:27,031 INFO:main.py:656:non_trivial:Loading hydrogen topology definitions.
+2026-12-16 02:24:27,034 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue ARG A -5
+2026-12-16 02:24:27,035 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue ARG A -5
+2026-12-16 02:24:27,035 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE in residue ARG A -5
+2026-12-16 02:24:27,035 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CZ in residue ARG A -5
+2026-12-16 02:24:27,036 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NH1 in residue ARG A -5
+2026-12-16 02:24:27,036 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NH2 in residue ARG A -5
+2026-12-16 02:24:27,036 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue LYS A 9
+2026-12-16 02:24:27,036 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue LYS A 9
+2026-12-16 02:24:27,037 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 9
+2026-12-16 02:24:27,037 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 9
+2026-12-16 02:24:27,038 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CB in residue GLN A 73
+2026-12-16 02:24:27,038 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 73
+2026-12-16 02:24:27,038 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 73
+2026-12-16 02:24:27,038 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 73
+2026-12-16 02:24:27,039 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 73
+2026-12-16 02:24:27,039 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 142
+2026-12-16 02:24:27,039 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 142
+2026-12-16 02:24:27,040 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 211
+2026-12-16 02:24:27,040 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 211
+2026-12-16 02:24:27,040 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 211
+2026-12-16 02:24:27,041 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 211
+2026-12-16 02:24:27,041 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 214
+2026-12-16 02:24:27,041 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 214
+2026-12-16 02:24:27,041 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue LYS A 246
+2026-12-16 02:24:27,042 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue LYS A 246
+2026-12-16 02:24:27,042 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 246
+2026-12-16 02:24:27,042 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 246
+2026-12-16 02:24:27,042 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 256
+2026-12-16 02:24:27,043 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 256
+2026-12-16 02:24:27,043 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 271
+2026-12-16 02:24:27,043 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 271
+2026-12-16 02:24:27,043 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 271
+2026-12-16 02:24:27,043 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 271
+2026-12-16 02:24:27,043 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OG1 in residue THR A 274
+2026-12-16 02:24:27,044 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG2 in residue THR A 274
+2026-12-16 02:24:27,044 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLU A 310
+2026-12-16 02:24:27,044 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLU A 310
+2026-12-16 02:24:27,044 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLU A 310
+2026-12-16 02:24:27,044 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE2 in residue GLU A 310
+2026-12-16 02:24:27,045 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue ASP A 311
+2026-12-16 02:24:27,045 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OD1 in residue ASP A 311
+2026-12-16 02:24:27,045 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OD2 in residue ASP A 311
+2026-12-16 02:24:27,045 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CB in residue SER A 315
+2026-12-16 02:24:27,046 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OG in residue SER A 315
+2026-12-16 02:24:27,046 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 316
+2026-12-16 02:24:27,046 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 316
+2026-12-16 02:24:27,046 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 316
+2026-12-16 02:24:27,047 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 316
+2026-12-16 02:24:27,047 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLU A 364
+2026-12-16 02:24:27,047 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLU A 364
+2026-12-16 02:24:27,047 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLU A 364
+2026-12-16 02:24:27,048 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE2 in residue GLU A 364
+2026-12-16 02:24:27,048 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OXT in residue ASN A 385
+2026-12-16 02:24:27,048 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue ARG A -5
+2026-12-16 02:24:27,048 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue ARG A -5
+2026-12-16 02:24:27,048 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE in residue ARG A -5
+2026-12-16 02:24:27,049 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CZ in residue ARG A -5
+2026-12-16 02:24:27,049 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NH1 in residue ARG A -5
+2026-12-16 02:24:27,049 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NH2 in residue ARG A -5
+2026-12-16 02:24:27,049 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue LYS A 9
+2026-12-16 02:24:27,050 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue LYS A 9
+2026-12-16 02:24:27,050 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 9
+2026-12-16 02:24:27,050 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 9
+2026-12-16 02:24:27,051 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CB in residue GLN A 73
+2026-12-16 02:24:27,051 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 73
+2026-12-16 02:24:27,051 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 73
+2026-12-16 02:24:27,051 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 73
+2026-12-16 02:24:27,051 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 73
+2026-12-16 02:24:27,052 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 142
+2026-12-16 02:24:27,052 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 142
+2026-12-16 02:24:27,053 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 211
+2026-12-16 02:24:27,053 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 211
+2026-12-16 02:24:27,053 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 211
+2026-12-16 02:24:27,053 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 211
+2026-12-16 02:24:27,053 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 214
+2026-12-16 02:24:27,054 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 214
+2026-12-16 02:24:27,054 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue LYS A 246
+2026-12-16 02:24:27,054 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue LYS A 246
+2026-12-16 02:24:27,054 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 246
+2026-12-16 02:24:27,054 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 246
+2026-12-16 02:24:27,055 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 256
+2026-12-16 02:24:27,055 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 256
+2026-12-16 02:24:27,055 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 271
+2026-12-16 02:24:27,055 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 271
+2026-12-16 02:24:27,056 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 271
+2026-12-16 02:24:27,056 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 271
+2026-12-16 02:24:27,056 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OG1 in residue THR A 274
+2026-12-16 02:24:27,056 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG2 in residue THR A 274
+2026-12-16 02:24:27,056 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLU A 310
+2026-12-16 02:24:27,057 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLU A 310
+2026-12-16 02:24:27,057 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLU A 310
+2026-12-16 02:24:27,057 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE2 in residue GLU A 310
+2026-12-16 02:24:27,057 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue ASP A 311
+2026-12-16 02:24:27,057 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OD1 in residue ASP A 311
+2026-12-16 02:24:27,058 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OD2 in residue ASP A 311
+2026-12-16 02:24:27,058 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CB in residue SER A 315
+2026-12-16 02:24:27,058 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OG in residue SER A 315
+2026-12-16 02:24:27,058 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 316
+2026-12-16 02:24:27,058 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 316
+2026-12-16 02:24:27,058 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 316
+2026-12-16 02:24:27,059 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 316
+2026-12-16 02:24:27,059 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLU A 364
+2026-12-16 02:24:27,059 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLU A 364
+2026-12-16 02:24:27,059 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLU A 364
+2026-12-16 02:24:27,059 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE2 in residue GLU A 364
+2026-12-16 02:24:27,060 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OXT in residue ASN A 385
+2026-12-16 02:24:27,060 INFO:main.py:666:non_trivial:Attempting to repair 53 missing atoms in biomolecule.
+2026-12-16 02:24:27,060 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue ARG A -5
+2026-12-16 02:24:27,060 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue ARG A -5
+2026-12-16 02:24:27,061 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE in residue ARG A -5
+2026-12-16 02:24:27,061 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CZ in residue ARG A -5
+2026-12-16 02:24:27,061 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NH1 in residue ARG A -5
+2026-12-16 02:24:27,061 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NH2 in residue ARG A -5
+2026-12-16 02:24:27,061 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue LYS A 9
+2026-12-16 02:24:27,062 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue LYS A 9
+2026-12-16 02:24:27,062 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 9
+2026-12-16 02:24:27,062 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 9
+2026-12-16 02:24:27,063 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CB in residue GLN A 73
+2026-12-16 02:24:27,063 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 73
+2026-12-16 02:24:27,063 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 73
+2026-12-16 02:24:27,063 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 73
+2026-12-16 02:24:27,063 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 73
+2026-12-16 02:24:27,064 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 142
+2026-12-16 02:24:27,064 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 142
+2026-12-16 02:24:27,064 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 211
+2026-12-16 02:24:27,065 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 211
+2026-12-16 02:24:27,065 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 211
+2026-12-16 02:24:27,065 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 211
+2026-12-16 02:24:27,065 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 214
+2026-12-16 02:24:27,065 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 214
+2026-12-16 02:24:27,066 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue LYS A 246
+2026-12-16 02:24:27,066 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue LYS A 246
+2026-12-16 02:24:27,066 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 246
+2026-12-16 02:24:27,067 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 246
+2026-12-16 02:24:27,067 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CE in residue LYS A 256
+2026-12-16 02:24:27,067 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NZ in residue LYS A 256
+2026-12-16 02:24:27,067 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 271
+2026-12-16 02:24:27,067 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 271
+2026-12-16 02:24:27,067 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 271
+2026-12-16 02:24:27,068 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 271
+2026-12-16 02:24:27,068 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OG1 in residue THR A 274
+2026-12-16 02:24:27,068 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG2 in residue THR A 274
+2026-12-16 02:24:27,068 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLU A 310
+2026-12-16 02:24:27,068 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLU A 310
+2026-12-16 02:24:27,069 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLU A 310
+2026-12-16 02:24:27,069 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE2 in residue GLU A 310
+2026-12-16 02:24:27,069 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue ASP A 311
+2026-12-16 02:24:27,069 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OD1 in residue ASP A 311
+2026-12-16 02:24:27,069 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OD2 in residue ASP A 311
+2026-12-16 02:24:27,070 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CB in residue SER A 315
+2026-12-16 02:24:27,070 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OG in residue SER A 315
+2026-12-16 02:24:27,070 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLN A 316
+2026-12-16 02:24:27,070 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLN A 316
+2026-12-16 02:24:27,070 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLN A 316
+2026-12-16 02:24:27,071 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom NE2 in residue GLN A 316
+2026-12-16 02:24:27,071 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CG in residue GLU A 364
+2026-12-16 02:24:27,071 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom CD in residue GLU A 364
+2026-12-16 02:24:27,071 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE1 in residue GLU A 364
+2026-12-16 02:24:27,071 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OE2 in residue GLU A 364
+2026-12-16 02:24:27,072 WARNING:biomolecule.py:163:num_missing_heavy:Missing atom OXT in residue ASN A 385
+2026-12-16 02:24:27,072 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue ARG A -5 at coordinates 11.479, 22.401, 17.927
+2026-12-16 02:24:27,072 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue ARG A -5 at coordinates 12.915, 22.561, 17.568
+2026-12-16 02:24:27,073 INFO:biomolecule.py:1088:repair_heavy:Added atom NE to residue ARG A -5 at coordinates 13.716, 21.425, 18.004
+2026-12-16 02:24:27,073 INFO:biomolecule.py:1088:repair_heavy:Added atom CZ to residue ARG A -5 at coordinates 15.025, 21.335, 17.799
+2026-12-16 02:24:27,073 INFO:biomolecule.py:1088:repair_heavy:Added atom NH1 to residue ARG A -5 at coordinates 15.665, 22.189, 17.008
+2026-12-16 02:24:27,074 INFO:biomolecule.py:1088:repair_heavy:Added atom NH2 to residue ARG A -5 at coordinates 15.705, 20.336, 18.358
+2026-12-16 02:24:27,074 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue LYS A 9 at coordinates 30.763, 41.183, 2.123
+2026-12-16 02:24:27,075 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue LYS A 9 at coordinates 31.930, 41.066, 1.156
+2026-12-16 02:24:27,075 INFO:biomolecule.py:1088:repair_heavy:Added atom CE to residue LYS A 9 at coordinates 32.887, 39.958, 1.538
+2026-12-16 02:24:27,075 INFO:biomolecule.py:1088:repair_heavy:Added atom NZ to residue LYS A 9 at coordinates 34.009, 39.880, 0.568
+2026-12-16 02:24:27,076 INFO:biomolecule.py:1088:repair_heavy:Added atom CB to residue GLN A 73 at coordinates 21.223, 45.795, -15.075
+2026-12-16 02:24:27,076 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue GLN A 73 at coordinates 20.607, 47.110, -15.500
+2026-12-16 02:24:27,076 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue GLN A 73 at coordinates 21.146, 48.277, -14.711
+2026-12-16 02:24:27,077 INFO:biomolecule.py:1088:repair_heavy:Added atom OE1 to residue GLN A 73 at coordinates 21.992, 48.148, -13.826
+2026-12-16 02:24:27,077 INFO:biomolecule.py:1088:repair_heavy:Added atom NE2 to residue GLN A 73 at coordinates 20.623, 49.470, -15.028
+2026-12-16 02:24:27,077 INFO:biomolecule.py:1088:repair_heavy:Added atom CE to residue LYS A 142 at coordinates 3.149, 18.389, -3.723
+2026-12-16 02:24:27,077 INFO:biomolecule.py:1088:repair_heavy:Added atom NZ to residue LYS A 142 at coordinates 3.285, 17.674, -5.018
+2026-12-16 02:24:27,078 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue GLN A 211 at coordinates 3.973, 66.745, 7.119
+2026-12-16 02:24:27,078 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue GLN A 211 at coordinates 4.714, 67.942, 6.588
+2026-12-16 02:24:27,078 INFO:biomolecule.py:1088:repair_heavy:Added atom OE1 to residue GLN A 211 at coordinates 4.999, 68.071, 5.396
+2026-12-16 02:24:27,079 INFO:biomolecule.py:1088:repair_heavy:Added atom NE2 to residue GLN A 211 at coordinates 5.064, 68.853, 7.505
+2026-12-16 02:24:27,079 INFO:biomolecule.py:1088:repair_heavy:Added atom CE to residue LYS A 214 at coordinates -4.276, 66.593, 2.607
+2026-12-16 02:24:27,079 INFO:biomolecule.py:1088:repair_heavy:Added atom NZ to residue LYS A 214 at coordinates -5.077, 67.842, 2.562
+2026-12-16 02:24:27,080 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue LYS A 246 at coordinates 8.633, 66.702, -5.321
+2026-12-16 02:24:27,080 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue LYS A 246 at coordinates 7.280, 66.905, -5.982
+2026-12-16 02:24:27,080 INFO:biomolecule.py:1088:repair_heavy:Added atom CE to residue LYS A 246 at coordinates 7.331, 66.710, -7.481
+2026-12-16 02:24:27,080 INFO:biomolecule.py:1088:repair_heavy:Added atom NZ to residue LYS A 246 at coordinates 5.990, 66.918, -8.082
+2026-12-16 02:24:27,081 INFO:biomolecule.py:1088:repair_heavy:Added atom CE to residue LYS A 256 at coordinates 17.996, 73.723, -2.075
+2026-12-16 02:24:27,081 INFO:biomolecule.py:1088:repair_heavy:Added atom NZ to residue LYS A 256 at coordinates 16.655, 74.021, -1.510
+2026-12-16 02:24:27,081 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue GLN A 271 at coordinates 34.371, 66.401, 7.752
+2026-12-16 02:24:27,082 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue GLN A 271 at coordinates 34.857, 67.602, 8.515
+2026-12-16 02:24:27,082 INFO:biomolecule.py:1088:repair_heavy:Added atom OE1 to residue GLN A 271 at coordinates 34.791, 67.673, 9.745
+2026-12-16 02:24:27,082 INFO:biomolecule.py:1088:repair_heavy:Added atom NE2 to residue GLN A 271 at coordinates 35.347, 68.598, 7.770
+2026-12-16 02:24:27,083 INFO:biomolecule.py:1088:repair_heavy:Added atom OG1 to residue THR A 274 at coordinates 30.900, 65.303, 12.513
+2026-12-16 02:24:27,083 INFO:biomolecule.py:1088:repair_heavy:Added atom CG2 to residue THR A 274 at coordinates 29.241, 66.647, 11.239
+2026-12-16 02:24:27,083 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue GLU A 310 at coordinates 31.633, 50.088, 3.665
+2026-12-16 02:24:27,084 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue GLU A 310 at coordinates 31.692, 48.762, 4.357
+2026-12-16 02:24:27,084 INFO:biomolecule.py:1088:repair_heavy:Added atom OE1 to residue GLU A 310 at coordinates 32.443, 47.854, 4.029
+2026-12-16 02:24:27,084 INFO:biomolecule.py:1088:repair_heavy:Added atom OE2 to residue GLU A 310 at coordinates 30.879, 48.682, 5.301
+2026-12-16 02:24:27,084 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue ASP A 311 at coordinates 34.140, 48.380, -1.700
+2026-12-16 02:24:27,085 INFO:biomolecule.py:1088:repair_heavy:Added atom OD1 to residue ASP A 311 at coordinates 34.412, 48.338, -0.483
+2026-12-16 02:24:27,085 INFO:biomolecule.py:1088:repair_heavy:Added atom OD2 to residue ASP A 311 at coordinates 33.891, 47.366, -2.375
+2026-12-16 02:24:27,085 INFO:biomolecule.py:1088:repair_heavy:Added atom CB to residue SER A 315 at coordinates 35.831, 60.085, -0.724
+2026-12-16 02:24:27,086 INFO:biomolecule.py:1088:repair_heavy:Added atom OG to residue SER A 315 at coordinates 35.132, 58.856, -0.697
+2026-12-16 02:24:27,086 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue GLN A 316 at coordinates 40.960, 60.012, 2.481
+2026-12-16 02:24:27,086 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue GLN A 316 at coordinates 42.211, 60.700, 2.955
+2026-12-16 02:24:27,087 INFO:biomolecule.py:1088:repair_heavy:Added atom OE1 to residue GLN A 316 at coordinates 42.243, 61.381, 3.983
+2026-12-16 02:24:27,087 INFO:biomolecule.py:1088:repair_heavy:Added atom NE2 to residue GLN A 316 at coordinates 43.287, 60.539, 2.175
+2026-12-16 02:24:27,088 INFO:biomolecule.py:1088:repair_heavy:Added atom CG to residue GLU A 364 at coordinates 21.143, 57.558, 21.890
+2026-12-16 02:24:27,088 INFO:biomolecule.py:1088:repair_heavy:Added atom CD to residue GLU A 364 at coordinates 22.080, 58.100, 22.923
+2026-12-16 02:24:27,088 INFO:biomolecule.py:1088:repair_heavy:Added atom OE1 to residue GLU A 364 at coordinates 21.888, 59.139, 23.539
+2026-12-16 02:24:27,089 INFO:biomolecule.py:1088:repair_heavy:Added atom OE2 to residue GLU A 364 at coordinates 23.087, 57.379, 23.077
+2026-12-16 02:24:27,089 INFO:biomolecule.py:1088:repair_heavy:Added atom OXT to residue ASN A 385 at coordinates -6.295, 47.638, -13.581
+2026-12-16 02:24:27,089 INFO:main.py:671:non_trivial:Updating disulfide bridges.
+2026-12-16 02:24:27,090 INFO:main.py:699:non_trivial:Adding hydrogens to biomolecule.
+2026-12-16 02:24:27,331 INFO:main.py:704:non_trivial:Optimizing hydrogen bonds
+2026-12-16 02:24:27,331 INFO:__init__.py:375:initialize_wat_optimization:Initializing water bonding optimization...
+2026-12-16 02:24:27,567 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H1 in HOH A 797 skipped when optimizing H2 in HOH A 623
+2026-12-16 02:24:27,569 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H1 in HOH A 797 skipped when optimizing H2 in HOH A 623
+2026-12-16 02:24:27,570 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H1 in HOH A 797 skipped when optimizing H2 in HOH A 623
+2026-12-16 02:24:27,571 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H1 in HOH A 797 skipped when optimizing H2 in HOH A 623
+2026-12-16 02:24:27,572 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H1 in HOH A 797 skipped when optimizing H2 in HOH A 623
+2026-12-16 02:24:27,573 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H1 in HOH A 797 skipped when optimizing H2 in HOH A 623
+2026-12-16 02:24:27,576 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H2 in HOH A 623 skipped when optimizing H2 in HOH A 797
+2026-12-16 02:24:27,577 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H2 in HOH A 623 skipped when optimizing H2 in HOH A 797
+2026-12-16 02:24:27,578 WARNING:debump.py:361:get_closest_atom:Skipped atom during water optimization: H2 in HOH A 623 skipped when optimizing H2 in HOH A 797
+2026-12-16 02:24:27,579 WARNING:io.py:45:filter:Suppressing further "Skipped atom during water optimization" messages
+2026-12-16 02:24:29,322 INFO:main.py:716:non_trivial:Applying force field to biomolecule states.
+2026-12-16 02:24:29,327 INFO:main.py:763:non_trivial:Regenerating headers.
+2026-12-16 02:24:29,329 INFO:main.py:788:non_trivial:Regenerating PDB lines.
+2026-12-16 02:24:29,354 WARNING:main.py:345:print_pqr:Ignoring 391 header lines in output.
+2026-12-16 02:24:29,401 WARNING:main.py:397:print_pdb:Ignoring 391 header lines in output.
