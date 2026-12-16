@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
       - name: Install offline verification dependency
         run: |
-          python -m pip install --only-binary=:all: scipy==1.18.1 rdkit==2026.9.3 meeko==0.8.0
+          python -m pip install --only-binary=:all: scipy==1.18.1 gemmi==0.7.5 rdkit==2026.9.3 meeko==0.8.0
       - name: Verify exact Wave 12 blocker receipt offline
         run: python -B analysis/verify_bace_verubecestat_redocking.py --receipt-sha256 b27ccfde8c95f3d277d51b572943e37423a5041118a332d3c7d361be5728f237 --json
       - name: Run Wave 12 adversarial verifier tests
