@@ -1,0 +1,188 @@
+{
+  "schema": "reversible-iris-color-change/bace-template-feasibility-receipt/1",
+  "wave": 14,
+  "date": "2026-12-16",
+  "base_commit": "f68014fdb2caa2c36f64ee506a319239859e3f7f",
+  "branch": "wave14-template-feasibility-2026-12-16",
+  "status": "TEMPLATE_FEASIBILITY_BLOCKED",
+  "generated_model_count": 0,
+  "eligible_state_count": 0,
+  "executable_planned_docking_run_count": 0,
+  "actual_docking_run_count": 0,
+  "docking_executed": false,
+  "candidate_promotion_allowed": false,
+  "acceptance_passed": false,
+  "conditional_future_model_cap": 30,
+  "historical_wave13": {
+    "manifest_sha256": "ebee50c05ae8a4a3cc28970372daf2d0d46e07bf8754aa19270b857937c0a43c",
+    "receipt_sha256": "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe",
+    "independent_structural_blocker_count": 19,
+    "manifest_unchanged": true
+  },
+  "structure_identity_pins": {
+    "7D2V": {
+      "raw_mmcif_sha256": "2ae0b06b2f2f787eb5e6e1c1daea7b858e239c47c68c5179e345d6b17ae9735c"
+    },
+    "7D5A": {
+      "raw_mmcif_sha256": "44dc5b3c991c71b96056eef2083df145a608bd14b1a3c96734ae37bcdd4cb8ce"
+    },
+    "7F1D": {
+      "raw_mmcif_sha256": "1f7fa29e943b88208e07cb007adfddbacf720ce8c6b060f92b99be6e06be719a"
+    },
+    "7B1Q": {
+      "raw_mmcif_sha256": "59d823c56b7e021ced8fed2f9ad6161fb5dd96158b1f28770ea17d385439ff2b"
+    },
+    "6JSN": {
+      "raw_mmcif_sha256": "a341a3df30aa3448b5b2ecc377d70a2e25c042e9a58c959e996bdd2d2813b6c6"
+    },
+    "6PZ4": {
+      "raw_mmcif_sha256": "a3f5eb8bfa258cac6eec36282d50bd358066ec4785102f6fe80a62815055fca1"
+    },
+    "6EQM": {
+      "raw_mmcif_sha256": "672c5d326c99a32d2efcf51673f4e7f93443b54bd157b19420134b258c875313"
+    },
+    "7D5B": {
+      "raw_mmcif_sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f"
+    },
+    "6JSZ": {
+      "raw_mmcif_sha256": "902758c08ba46b74202fe3ee7970dfb86ff0dd03204539254313ebbb1bd83983"
+    },
+    "7D5U": {
+      "raw_mmcif_sha256": "98a72ac5d8e055bae5754ed6afae1b78e04a97bce7f502206d444eb7f9f4a3a7"
+    },
+    "7F1G": {
+      "raw_mmcif_sha256": "36ddc6fd6dd7a2d9adb6246159d19dc2524ad45260af9422863dc87c0639c622"
+    }
+  },
+  "historical_preservation": {
+    "wave11": {
+      "file_count": 203,
+      "tree_sha256": "9d7ba9a30a2ad352303cc697260fed1ea346148ab54f8f4b847f8c73c0c9c913"
+    },
+    "wave12": {
+      "file_count": 43,
+      "tree_sha256": "d85345f9dcb16218aba04dc0763ec58ee8ab16db0f7fcd1263ae841c5f3a2843"
+    },
+    "wave13": {
+      "file_count": 20,
+      "tree_sha256": "b9637b5a7d992fc6fe394facc45674fedb531e72a6d01f7fd4d481718f95073c"
+    }
+  },
+  "claim_flags": {
+    "template_feasibility_inventory_defined": true,
+    "models": false,
+    "generated_models": false,
+    "eligible_states": false,
+    "candidate_promotion": false,
+    "model_geometry_validation": false,
+    "docking": false,
+    "executable_planned_docking_runs": false,
+    "actual_docking_runs": false,
+    "pose_recovery": false,
+    "native_contact_recovery": false,
+    "affinity": false,
+    "selectivity": false,
+    "iris_efficacy": false,
+    "safety": false,
+    "reversibility": false,
+    "pharmacokinetics": false,
+    "clinical_readiness": false,
+    "dose_or_regimen": false,
+    "human_or_animal_use_recommendation": false
+  },
+  "unified_wave_accounting": {
+    "additive_template_feasibility_receipt": true,
+    "included_in_unified_numerical_wave_count": false,
+    "existing_unified_counts_expected": {
+      "runs": 14,
+      "outputs": 85,
+      "tracked_input_pins": 21
+    },
+    "unified_wave_receipt_counts_modified": false
+  },
+  "wave13_independent_structural_blocker_count": 19,
+  "analysis_sources": {
+    "analysis/run_bace_template_feasibility.py": "464012eecc9b09c81a504d49641322c124e26b136852bf43703b325fb6891247",
+    "analysis/verify_bace_template_feasibility.py": "93c9a860154949fc121c79e1a0a96b38dcbf527c210733ad870b5479d9d0790c",
+    "analysis/test_bace_template_feasibility.py": "a1bafe4f070a1b729a5a10ef8140469738594bd4f1578a6af55d4996fb0fc893"
+  },
+  "expected_file_inventory": [
+    "BACE_TEMPLATE_FEASIBILITY.md",
+    "atom_donation_inventory.json",
+    "blockers.json",
+    "historical-preservation.json",
+    "model_uncertainty_policy.json",
+    "provenance/commands.json",
+    "provenance/environment.json",
+    "provenance/scientific-driver-execution.log",
+    "raw_outputs/no_models_or_docking.json",
+    "run_manifest.json",
+    "source_provenance.json",
+    "state_reference_policy.json",
+    "target_template_mappings.json",
+    "template_coverage_inventory.json",
+    "toolchain_inventory.json"
+  ],
+  "outputs": {
+    "BACE_TEMPLATE_FEASIBILITY.md": {
+      "bytes": 5868,
+      "sha256": "688d3e0ba153e21338dc4de742fbaef7ccf7e2385433aca3cd0228404f71d394"
+    },
+    "atom_donation_inventory.json": {
+      "bytes": 87393,
+      "sha256": "efd307a8c81eef9f910f2590403188d750f4d6239ad2fef2224541374c0731b8"
+    },
+    "blockers.json": {
+      "bytes": 11848,
+      "sha256": "386a22535366b0445f43f014d820ada43f97fb075e5f5fbc95ad0c95d2c1f79b"
+    },
+    "historical-preservation.json": {
+      "bytes": 11787,
+      "sha256": "1211c3e0496718cfe9921bc2777ee3825b602826f1956c1b60ed244867776dec"
+    },
+    "model_uncertainty_policy.json": {
+      "bytes": 2018,
+      "sha256": "c6442c8b47efa3c7db3eb10d60823fdb8dc0807e827abf0a9bd45e2828460e82"
+    },
+    "provenance/commands.json": {
+      "bytes": 1342,
+      "sha256": "541d2c98fa25fae6ab8ed72ab4799f40201a178d255c76a0eae6be376331dfb5"
+    },
+    "provenance/environment.json": {
+      "bytes": 479,
+      "sha256": "b0b2874ee7cf8e150721666c092d36ad4a508be836c9caed07a2576247809ce6"
+    },
+    "provenance/scientific-driver-execution.log": {
+      "bytes": 351,
+      "sha256": "57baab322b0452c983063088bb554d43a7cdb52f9c48745a9de18383541dc626"
+    },
+    "raw_outputs/no_models_or_docking.json": {
+      "bytes": 533,
+      "sha256": "75eed88aaa10b1c05966af2e6d6f099095ba7356b44453c80c936db4a59b1e83"
+    },
+    "run_manifest.json": {
+      "bytes": 1717,
+      "sha256": "f3ca7a31ea7c648ce2bfa38e2dfadde0337bb445c9d0d598453a171f27b05873"
+    },
+    "source_provenance.json": {
+      "bytes": 4822,
+      "sha256": "31f8e9d5c9d7065c9c99c988766ccf34b53ab68a6d27de391c4e64aa99a54658"
+    },
+    "state_reference_policy.json": {
+      "bytes": 4438,
+      "sha256": "7dcd61c075ae1963b396525aea007e813516f083e2c1fe9fddffeaf01e094344"
+    },
+    "target_template_mappings.json": {
+      "bytes": 48921,
+      "sha256": "f531c2799435950b025b693500a2f8b9bbee8378a0212163a6d7292a1120396e"
+    },
+    "template_coverage_inventory.json": {
+      "bytes": 146765,
+      "sha256": "ce5f7bf75ecdcfd4786a397b2816c1f62bd54af04c996f9b0479faa97917024a"
+    },
+    "toolchain_inventory.json": {
+      "bytes": 1613,
+      "sha256": "4d3798f11a5114c4b4a80ee8ef5da3ccf913d22da703a450e06367a841658b2c"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "reversible-iris-color-change/bace-template-feasibility-run-manifest/1",
+  "wave": 14,
+  "date": "2026-12-16",
+  "base_commit": "f68014fdb2caa2c36f64ee506a319239859e3f7f",
+  "branch": "wave14-template-feasibility-2026-12-16",
+  "status": "TEMPLATE_FEASIBILITY_BLOCKED",
+  "generated_model_count": 0,
+  "generated_models": [],
+  "eligible_state_count": 0,
+  "conditional_future_model_cap": 30,
+  "conditional_future_model_counts": {
+    "7D2V": 6,
+    "7D5B_AA": 6,
+    "7D5B_AB": 6,
+    "7D5B_BA": 6,
+    "7D5B_BB": 6
+  },
+  "executable_planned_docking_run_count": 0,
+  "planned_docking_runs": [],
+  "actual_docking_run_count": 0,
+  "completed_docking_run_count": 0,
+  "failed_docking_run_count": 0,
+  "docking_executed": false,
+  "docking_engine_invoked": false,
+  "scores": [],
+  "rmsd_values": [],
+  "candidate_promotion_allowed": false,
+  "acceptance": {
+    "same_frame_symmetry_aware_exact_mapped_native_heavy_atom_RMSD_max_angstrom": 2.0,
+    "alignment_allowed": false,
+    "reference_substitution_allowed": false,
+    "seed_relaxation_allowed": false,
+    "all_required_native_catalytic_contacts_both_targets": true,
+    "every_seed": [
+      20261215,
+      20261216,
+      20261217,
+      20261218
+    ],
+    "affinity_score_is_pose_validation": false,
+    "passed": false
+  },
+  "historical_wave13": {
+    "manifest_sha256": "ebee50c05ae8a4a3cc28970372daf2d0d46e07bf8754aa19270b857937c0a43c",
+    "receipt_sha256": "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe",
+    "independent_structural_blocker_count": 19,
+    "candidate_state_count": 4,
+    "eligible_state_count": 0,
+    "actual_run_count": 0,
+    "manifest_unchanged": true
+  },
+  "next_scope_permitted": false
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "reversible-iris-color-change/bace-template-toolchain/1",
+  "inspection_scope": "deterministic Wave 14 capability contract; no host package or executable presence is recorded and no claim is made about uninspected external systems",
+  "deterministic_capabilities": {
+    "offline_raw_mmcif_recomputation": "Python standard library",
+    "full_construct_sequence_mapping": "Python standard library",
+    "receipt_and_hash_verification": "Python standard library",
+    "third_party_packages_required": false
+  },
+  "role_boundaries": {
+    "PDB2PQR": "diagnostic repair/debump only; not internal-loop modeling or independent geometry validation",
+    "RDKit": "molecular graph/chemistry toolkit; not a receptor loop/sidechain modeler or independent protein-geometry validator",
+    "Gemmi": "structure parsing/manipulation; not loop/sidechain modeling or independent validation",
+    "ProDy": "structure analysis; not loop/sidechain modeling or independent validation",
+    "scipy": "numerical algorithms; not loop/sidechain modeling or independent validation",
+    "Vina": "docking engine; not a receptor modeler or independent validator",
+    "Meeko": "ligand/receptor preparation; not a receptor modeler or independent validator",
+    "MODELLER_or_equivalent": "required serious modeling role; installation alone would not validate or activate it",
+    "MolProbity_or_PHENIX_class": "required independent geometry-validation role"
+  },
+  "validated_modeling_and_independent_validation_toolchain_provisioned": false,
+  "modeling_activation_allowed": false,
+  "software_installed_by_wave14": false
+}

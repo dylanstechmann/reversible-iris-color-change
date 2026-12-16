@@ -63,6 +63,18 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertIsNotNone(result["explorer"])
         self.assertTrue(result["explorer"]["ok"])
 
+    def test_wave14_additive_receipt_stays_outside_unified_counts(self) -> None:
+        receipt_path = REPO_ROOT / "analysis" / "bace-template-feasibility-run-2026-12-16" / "receipt.json"
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt["status"], "TEMPLATE_FEASIBILITY_BLOCKED")
+        self.assertEqual(receipt["unified_wave_accounting"]["existing_unified_counts_expected"], {"runs": 14, "outputs": 85, "tracked_input_pins": 21})
+        self.assertTrue(receipt["unified_wave_accounting"]["additive_template_feasibility_receipt"])
+        self.assertFalse(receipt["unified_wave_accounting"]["included_in_unified_numerical_wave_count"])
+        result = mod.verify_all_wave_receipts(check_explorer=True)
+        self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
+        self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
+        self.assertNotIn("bace-template-feasibility-run-2026-12-16", {row["run"] for row in result["runs"]})
+
     def test_default_min_runs_requires_all_current_receipts(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
