@@ -1,0 +1,29 @@
+usage: mk_export.py [-h] [-s output_SDF_filename] [-p output_PDB_filename]
+                    [--suffix SUFFIX] [-j input_JSON_filename]
+                    [--all_dlg_poses] [-k] [--only_hs_with_coords] [-]
+                    docking_results_filename [docking_results_filename ...]
+
+Export docked ligand to SDF, and receptor to PDB
+
+positional arguments:
+  docking_results_filename
+                        Docking output file(s), either PDBQT file from Vina or
+                        DLG file from AD-GPU.
+
+options:
+  -h, --help            show this help message and exit
+  -s output_SDF_filename, --write_sdf output_SDF_filename
+                        defaults to input filename with suffix from --sufix
+  -p output_PDB_filename, --write_pdb output_PDB_filename
+                        defaults to input filename with suffix from --suffix
+  --suffix SUFFIX       suffix for output filesnames that are not explicitly
+                        set
+  -j input_JSON_filename, --read_json input_JSON_filename
+                        receptor written by mk_prepare_receptor
+                        -j/--write_json
+  --all_dlg_poses       write all AutoDock-GPU poses, not just cluster leads.
+  -k, --keep_flexres_sdf
+                        add flexres, if any, to SDF ouput
+  --only_hs_with_coords
+                        do not add Hs without position from docking
+  -, --                 do not write SDF file, just print it to STDOUT

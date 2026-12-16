@@ -1,0 +1,36 @@
+{
+  "schema": "reversible-iris-color-change/bace-verubecestat-boxes/1",
+  "equivalent_rule": true,
+  "targets": {
+    "7D2V": {
+      "target": "BACE1",
+      "center_angstrom": [
+        18.90157142857143,
+        40.820035714285716,
+        -6.634607142857143
+      ],
+      "size_angstrom": [
+        26.0,
+        26.0,
+        26.0
+      ],
+      "rule": "native deposited ligand all-heavy-atom centroid; cubic 26 A edge; same rule both targets",
+      "native_coordinate_sha256": "ccb76b72647a403120a8f5ed3266d7599ad3588bdbeef8da36557e7848cdbd88"
+    },
+    "7D5B": {
+      "target": "BACE2",
+      "center_angstrom": [
+        21.340535714285714,
+        -8.62042857142857,
+        -17.580964285714284
+      ],
+      "size_angstrom": [
+        26.0,
+        26.0,
+        26.0
+      ],
+      "rule": "native deposited ligand all-heavy-atom centroid; cubic 26 A edge; same rule both targets",
+      "native_coordinate_sha256": "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0"
+    }
+  }
+}

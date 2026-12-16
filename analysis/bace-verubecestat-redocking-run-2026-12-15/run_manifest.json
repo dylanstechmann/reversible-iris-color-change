@@ -1,0 +1,784 @@
+{
+  "schema": "reversible-iris-color-change/bace-verubecestat-redocking-manifest/1",
+  "date": "2026-12-15",
+  "wave": 12,
+  "base_commit": "2bdbf2f3a0036b13d4ad35f5271b355325e8a868",
+  "branch": "wave12-verubecestat-redocking-2026-12-15",
+  "scope": {
+    "ligand_name": "verubecestat",
+    "ccd_id": "66F",
+    "isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+    "targets": {
+      "BACE1": "7D2V",
+      "BACE2": "7D5B"
+    },
+    "other_ligands_docked": false,
+    "candidate_promotion_allowed": false
+  },
+  "status": "blocked_before_docking",
+  "docking_executed": false,
+  "docking_engine": "AutoDock Vina Python 1.2.7 (installed and interface-probed; not run because structural gate failed)",
+  "run_count": 0,
+  "completed_run_count": 0,
+  "failed_run_count": 0,
+  "retained_mode_count": 0,
+  "planned_run_count": 80,
+  "planned_runs": [
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_32_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "protonation_variant": "ASP_228_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "deprotonated_reference",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_48_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD1_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD1_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD2_monoprotonated",
+      "water_variant": "deposited_water_retention",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261215,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261216,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261217,
+      "status": "not_run_preparation_gate_failed"
+    },
+    {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "protonation_variant": "ASP_241_OD2_monoprotonated",
+      "water_variant": "target_defined_displacement_sensitivity",
+      "seed": 20261218,
+      "status": "not_run_preparation_gate_failed"
+    }
+  ],
+  "settings": {
+    "seeds": [
+      20261215,
+      20261216,
+      20261217,
+      20261218
+    ],
+    "exhaustiveness": 32,
+    "num_modes": 40,
+    "cpu_per_run": 1,
+    "min_rmsd": 1.0,
+    "energy_range_angstrom_note": "Vina energy_range is kcal/mol, not an RMSD setting; default 3.0 would be used only if execution were eligible",
+    "all_modes_retained_required": true
+  },
+  "acceptance": {
+    "criterion": "every seed must have at least one same-frame symmetry-aware heavy-atom RMSD <=2.0 A mode with all required native catalytic contacts on BOTH targets",
+    "owner_approved": false,
+    "passed": false,
+    "failure_action": "either-side preparation or docking failure stops wave; no mechanism-pair or candidate docking"
+  },
+  "rmsd": {
+    "computed": false,
+    "values": [],
+    "reference_substitution_allowed": false,
+    "alignment_allowed": false
+  },
+  "results": {
+    "scores": [],
+    "contacts_recovered": [],
+    "passing_modes": []
+  },
+  "blockers": [
+    {
+      "code": "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "chain": "A",
+      "residue": "GLN A 73",
+      "role": "flap",
+      "missing_heavy_atoms": [
+        "CB",
+        "CD",
+        "CG",
+        "NE2",
+        "OE1"
+      ],
+      "effect": "target receptor is not docking eligible; paired acceptance fails closed",
+      "forbidden_workaround": "homology/modelled heavy-atom repair",
+      "evidence": "raw deposited mmCIF and receptor_preparation.json"
+    },
+    {
+      "code": "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue": "ARG A 28",
+      "role": "native_contact",
+      "missing_heavy_atoms": [
+        "CZ",
+        "NE",
+        "NH1",
+        "NH2"
+      ],
+      "effect": "target receptor is not docking eligible; paired acceptance fails closed",
+      "forbidden_workaround": "homology/modelled heavy-atom repair",
+      "evidence": "raw deposited mmCIF and receptor_preparation.json"
+    },
+    {
+      "code": "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue": "GLN A 89",
+      "role": "flap",
+      "missing_heavy_atoms": [
+        "CD",
+        "CG",
+        "NE2",
+        "OE1"
+      ],
+      "effect": "target receptor is not docking eligible; paired acceptance fails closed",
+      "forbidden_workaround": "homology/modelled heavy-atom repair",
+      "evidence": "raw deposited mmCIF and receptor_preparation.json"
+    },
+    {
+      "code": "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue": "LYS A 86",
+      "role": "flap",
+      "missing_heavy_atoms": [
+        "CE",
+        "NZ"
+      ],
+      "effect": "target receptor is not docking eligible; paired acceptance fails closed",
+      "forbidden_workaround": "homology/modelled heavy-atom repair",
+      "evidence": "raw deposited mmCIF and receptor_preparation.json"
+    },
+    {
+      "code": "DIAGNOSTIC_TOOL_REPAIRED_DEPOSITED_FRAME",
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "tool_added_heavy_atom_count": 53,
+      "flap_GLN73_rebuilt_atoms": [
+        "CB",
+        "CG",
+        "CD",
+        "OE1",
+        "NE2"
+      ],
+      "effect": "diagnostic PQR/PDB is not an accepted docking receptor; no Vina run was launched",
+      "evidence": "provenance/7D2V-receptor-pdb2pqr-attempt.log"
+    }
+  ],
+  "next_scope_permitted": false
+}

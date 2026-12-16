@@ -1,0 +1,13 @@
+{
+  "schema": "reversible-iris-color-change/bace-verubecestat-command-provenance/1",
+  "scientific_driver": "python analysis/run_bace_verubecestat_redocking.py --tool-bin /tmp/kilo/bace-wave12/venv/bin --execute",
+  "receipt_regeneration": "python analysis/run_bace_verubecestat_redocking.py --finalize",
+  "standalone_verifier": "python analysis/verify_bace_verubecestat_redocking.py --json",
+  "raw_logs": "provenance/*.log; diagnostic commands and return codes are embedded at the start of generated preparation logs",
+  "vina_interface_probe": "provenance/vina-python-api.txt",
+  "meeko_interface_probes": [
+    "provenance/mk_prepare_receptor-help.txt",
+    "provenance/mk_prepare_ligand-help.txt",
+    "provenance/mk_export-help.txt"
+  ]
+}

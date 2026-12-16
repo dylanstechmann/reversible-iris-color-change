@@ -1,0 +1,88 @@
+{
+  "schema": "reversible-iris-color-change/bace-verubecestat-blockers/1",
+  "acceptance_passed": false,
+  "blockers": [
+    {
+      "code": "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "chain": "A",
+      "residue": "GLN A 73",
+      "role": "flap",
+      "missing_heavy_atoms": [
+        "CB",
+        "CD",
+        "CG",
+        "NE2",
+        "OE1"
+      ],
+      "effect": "target receptor is not docking eligible; paired acceptance fails closed",
+      "forbidden_workaround": "homology/modelled heavy-atom repair",
+      "evidence": "raw deposited mmCIF and receptor_preparation.json"
+    },
+    {
+      "code": "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue": "ARG A 28",
+      "role": "native_contact",
+      "missing_heavy_atoms": [
+        "CZ",
+        "NE",
+        "NH1",
+        "NH2"
+      ],
+      "effect": "target receptor is not docking eligible; paired acceptance fails closed",
+      "forbidden_workaround": "homology/modelled heavy-atom repair",
+      "evidence": "raw deposited mmCIF and receptor_preparation.json"
+    },
+    {
+      "code": "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue": "GLN A 89",
+      "role": "flap",
+      "missing_heavy_atoms": [
+        "CD",
+        "CG",
+        "NE2",
+        "OE1"
+      ],
+      "effect": "target receptor is not docking eligible; paired acceptance fails closed",
+      "forbidden_workaround": "homology/modelled heavy-atom repair",
+      "evidence": "raw deposited mmCIF and receptor_preparation.json"
+    },
+    {
+      "code": "UNRESOLVED_REQUIRED_DEPOSITED_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue": "LYS A 86",
+      "role": "flap",
+      "missing_heavy_atoms": [
+        "CE",
+        "NZ"
+      ],
+      "effect": "target receptor is not docking eligible; paired acceptance fails closed",
+      "forbidden_workaround": "homology/modelled heavy-atom repair",
+      "evidence": "raw deposited mmCIF and receptor_preparation.json"
+    },
+    {
+      "code": "DIAGNOSTIC_TOOL_REPAIRED_DEPOSITED_FRAME",
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "tool_added_heavy_atom_count": 53,
+      "flap_GLN73_rebuilt_atoms": [
+        "CB",
+        "CG",
+        "CD",
+        "OE1",
+        "NE2"
+      ],
+      "effect": "diagnostic PQR/PDB is not an accepted docking receptor; no Vina run was launched",
+      "evidence": "provenance/7D2V-receptor-pdb2pqr-attempt.log"
+    }
+  ]
+}

@@ -4,6 +4,8 @@ These are AI-run research calculations on hypothetical balances and existing pub
 
 ## Outputs
 
+- [Wave 12 verubecestat native-redocking blocker dossier (2026-12-15)](bace-verubecestat-redocking-run-2026-12-15/VERUBECESTAT_REDOCKING.md): Wave 12 uses Vina `1.2.7` and Meeko `0.8.0` installed and interface-probed in a disposable environment; `analysis/run_bace_verubecestat_redocking.py` prepares and coordinate-checks both exact native CCD `66F` PDBQT inputs, defines equivalent native-centroid boxes, native catalytic contacts, five exact protonation states and exact water-ID variants per target, then fails closed before docking. The `80` fully specified runs were not executed because unresolved deposited heavy atoms block both receptors: 7D2V GLN A73, plus 7D5B ARG A28, LYS A86 and GLN A89. PDB2PQR's heavy-atom repair is retained only as a non-accepted diagnostic. No docking modes, scores, RMSD values, candidate promotion, mechanism-pair docking or biological/clinical claims are made. The additive receipt is outside the unified `14/85/21` accounting.
+
 - [Wave 11 zero-docking BACE pair structural readiness (2026-12-15)](bace-pair-readiness-run-2026-12-15/BACE_PAIR_READINESS.md): `analysis/audit_bace_pair_structural_readiness.py` caches 11 public human mmCIF structures and CCD/metadata/templates, preserves 11 native deposited-frame reference SDF poses, independently verifies four exact BACE1/BACE2 ligand pairs and three singleton BACE1 controls, and packages a 14-ligand control panel plus all 31 Desk runs and 89 bounded artifacts. It is an additive receipt outside the unified `14/85/21` accounting. No docking, PDBQT conversion, conformer generation, affinity/selectivity scoring, candidate promotion, PMEL/pigment/iris/safety/oral-activity/dose/regimen or human-use claim occurred. The proposed next-wave contract uses Meeko `0.8.0`, four seeds, all-mode retention, equivalent boxes, catalytic-Asp and explicit-water variants, and native heavy-atom symmetry-aware RMSD `<=2.0 A` plus contact recovery on both targets; this criterion is not owner-approved and either-side failure stops interpretation.
 
 - [Systemic-candidate Research Desk scout (2026-12-15)](../research/systemic-candidate-scout-2026-12-15/SYSTEMIC_CANDIDATE_REPORT.md): additive AI-run literature/database dossier indexing all `91` runs (`75` searches: `64` complete/`11` partial; `13` compound: `7` complete/`6` failed; `3` complete neighbors) and `1,258` returned search records (not unique papers). Includes `20` candidate rows, `38` key source records, all `38` neighbor rows/`35` connectivity keys, `231` bounded raw artifacts, and a receipt outside the unified `14`-run numerical wave count. No wet lab, biological validation, dosing, regimen, design adoption, facility contact/spend, or clinical/anterior-iris efficacy/safety claim. No structural neighbor inherits activity, exposure, safety, reversibility, or iris selectivity.
@@ -56,6 +58,17 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -m unittest analysis.test_systemi
 ```
 
 The checks cover strict JSON/path confinement, exact `91`-run/`1,258`-record accounting and failures, receipt/output/source hashes and fixed paths, controlled candidate promotion vocabulary and receipt-pinned roles/blockers, complete candidate/source/run-reference resolution, `38` receipt-pinned neighbor identity/classification tuples, per-source claim/limitation digests, raw original/stored bytes and hashes, `231` selected raw artifacts, exact additive `14/85/21` accounting, and literature-only report decisions. Sixteen focused tests include mutations for every one of these boundaries, parallel raw/inventory neighbor drift, coordinated artifact renames, contradictory unified counts and report claims (including intervening campaign/clinical wording), plus the PMC9674870 Table 2 attribution regression: corneal haze belongs to Blue2's latanoprost+2% inhibitor eye, not inhibitor-only Green rabbits; hyperemia/systemic signs remain attributed to the Green group as supported. The optional receipt pin is checked before all other verification.
+
+## Verify the Wave 12 verubecestat native-redocking blocker dossier
+
+The independent verifier reads committed source coordinates and the dossier offline. It recomputes native identities, coordinate hashes, contact definitions, box centers, missing/altloc/water audits and the planned run matrix; it rejects missing/truncated evidence, reference substitution, altered settings, fabricated modes/scores/RMSD and any acceptance of the repaired diagnostic receptor.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/verify_bace_verubecestat_redocking.py --json
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -m unittest analysis.test_bace_verubecestat_redocking -v
+```
+
+The focused suite includes positive verification and negative controls for wrong identity, missing/truncated logs, contact truncation, RMSD-reference substitution, box/seed/exhaustiveness drift, fabricated success/scores, dropped protonation/water variants, altered PDBQT coordinates, duplicate JSON and unexpected files. The receipt is additive and has its own verifier; the unified `14` runs / `85` outputs / `21` tracked pins are unchanged.
 
 ## Verify the zero-docking BACE pair structural-readiness dossier
 

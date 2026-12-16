@@ -1,0 +1,46 @@
+{
+  "schema": "reversible-iris-color-change/bace-verubecestat-ligand-preparation/1",
+  "native_single_conformer": true,
+  "targets": {
+    "7D2V": {
+      "pdb_id": "7D2V",
+      "ligand_name": "verubecestat",
+      "ccd_id": "66F",
+      "isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+      "source_sdf": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D2V_66F.sdf",
+      "source_sdf_sha256": "ff026450faa07cba75e3541347a2061e70ca757ec009939c1e5ed33dee3dc946",
+      "native_coordinate_sha256": "ccb76b72647a403120a8f5ed3266d7599ad3588bdbeef8da36557e7848cdbd88",
+      "input_conformer_count": 1,
+      "heavy_atom_coordinates_preserved": true,
+      "coordinate_frame_preserved": true,
+      "hydrogenated_sdf": "prepared_ligand/7D2V_66F_native_with_H.sdf",
+      "hydrogenated_sdf_sha256": "c50f0ed88c440cb64c034359db50400c53f42943c67ebf8fef26cbad569153b6",
+      "pdbqt": "prepared_ligand/7D2V_66F_native.pdbqt",
+      "pdbqt_sha256": "156c6cbc6b67eebd49e66cbd4a3e4fb778c30ba951d2635e8fcd82e64f030314",
+      "pdbqt_native_heavy_coordinates_present": true,
+      "flexible_sampling": "delegated to Vina only; no conformer generation",
+      "log": "provenance/7D2V-ligand-preparation.log",
+      "status": "prepared_not_docked"
+    },
+    "7D5B": {
+      "pdb_id": "7D5B",
+      "ligand_name": "verubecestat",
+      "ccd_id": "66F",
+      "isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+      "source_sdf": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.sdf",
+      "source_sdf_sha256": "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037",
+      "native_coordinate_sha256": "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0",
+      "input_conformer_count": 1,
+      "heavy_atom_coordinates_preserved": true,
+      "coordinate_frame_preserved": true,
+      "hydrogenated_sdf": "prepared_ligand/7D5B_66F_native_with_H.sdf",
+      "hydrogenated_sdf_sha256": "9e9beb14cf72286388df5e453a6b388a10b72919197a9ffd7d2cf3677519bfe0",
+      "pdbqt": "prepared_ligand/7D5B_66F_native.pdbqt",
+      "pdbqt_sha256": "5eefe48709126e69eb5fb9ddcc49531e337a5f80ac582c9a0941b08d5ceb0560",
+      "pdbqt_native_heavy_coordinates_present": true,
+      "flexible_sampling": "delegated to Vina only; no conformer generation",
+      "log": "provenance/7D5B-ligand-preparation.log",
+      "status": "prepared_not_docked"
+    }
+  }
+}
