@@ -1,0 +1,242 @@
+{
+  "created_at_utc": "2026-12-17T01:58:00Z",
+  "execution_policy": {
+    "all_outputs_confidence_logs_retained": true,
+    "attempts_per_slot": 1,
+    "cherry_picking_allowed": false,
+    "failure_policy": "If any run fails/timeouts/exceeds memory, retain all files and record failure; continue to next slot unless total wall budget exhausted. If zero successful outputs, status must be COMPUTE_BLOCKED and no models eligible.",
+    "order": "fixed slot order above; sequential; one independent process per slot",
+    "retries_allowed": false,
+    "status_rules": {
+      "COMPUTED_ALL_HYPOTHESES": "6 successful coordinate outputs",
+      "COMPUTED_PARTIAL_HYPOTHESES": "1-5 successful coordinate outputs",
+      "COMPUTE_BLOCKED": "0 successful coordinate outputs"
+    },
+    "technical_failed_attempt": "any nonzero exit, kill, timeout, memory kill, or missing/invalid coordinate output; counted separately, never replaced by a retry",
+    "technical_failures_counted_separately": true
+  },
+  "fixed_inference_settings": {
+    "builder": "ESMFold2InputBuilder(ccd_cache=/tmp/bace-esmfold2-provision-2026-12-17/artifacts/ESMFold2-ccd)",
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "fold_call": "builder.fold(model, spi, num_loops=1, num_sampling_steps=20, num_diffusion_samples=1, seed=<slot_seed>, lm_dropout=0.0, complex_id=<slot_id>)",
+    "include_embeddings": false,
+    "lm_dropout": 0.0,
+    "loader": "transformers EsmFold2Model.from_pretrained(model_dir, device_map={\"\": \"cpu\"}, dtype=torch.bfloat16, low_cpu_mem_usage=True, local_files_only=True).eval() wrapped by official esm EsmFold2HFAdapter(hf_model).eval()",
+    "max_inference_sigma": null,
+    "msa_column_mask_rate": 0.1,
+    "msa_max_depth": 1024,
+    "noise_scale": null,
+    "num_diffusion_samples": 1,
+    "num_loops": 1,
+    "num_sampling_steps": 20,
+    "offline_env": {
+      "HF_HOME": "/tmp/bace-esmfold2-bace-run-2026-12-17/cache/hf-home",
+      "HF_HUB_OFFLINE": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "reduced_setting_note": "Reduced relative to model defaults (num_loops=20, num_sampling_steps=200, 32 diffusion samples) and model-card example (3 loops, 50 steps); fixed before BACE runs; preflight tiny non-BACE tests found 1/10 steps gave broken local geometry while 20/50 steps gave 3.7-3.8 A CA-CA distances; preflights are not BACE target hypotheses.",
+    "software": "provisioned /tmp/bace-esmfold2-provision-2026-12-17/env/esmfold2/bin/python (Python 3.12.16, torch 2.11.0+cu130 CPU, transformers 5.16.1, esm 3.5.1)",
+    "step_scale": null,
+    "threads": {
+      "MKL_NUM_THREADS": 16,
+      "OMP_NUM_THREADS": 16
+    }
+  },
+  "inputs": {
+    "files": {
+      "66F_ideal.sdf": "4614289193213b63d06d31ccc99dfb17162622f5c3b27ea00b2e7208801fcd89",
+      "66F_stereo_check.json": "94f6ca4f74a3701011b9f4b008c6522ac7ae2dfefb315728b3934be8606393ba",
+      "7D2V.cif": "2ae0b06b2f2f787eb5e6e1c1daea7b858e239c47c68c5179e345d6b17ae9735c",
+      "7D2V_66F_reference.json": "94bb2707673801b032aaed94fb67c883447cec22537771a822584f30ec0a0f55",
+      "7D2V_66F_reference.sdf": "ff026450faa07cba75e3541347a2061e70ca757ec009939c1e5ed33dee3dc946",
+      "7D5B.cif": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f",
+      "7D5B_66F_reference.json": "044c13e7b9824f8deb0217b3b2d683e4bf60b5e502a6d0bf7c04f2ca3d3f49bd",
+      "7D5B_66F_reference.sdf": "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037",
+      "targets.json": "3591b1f1e8651c7e6c0a46f5cc2f869eedfdd7ecfe05526bc14b6cafdec88090"
+    },
+    "ligand_66f": "CCD 66F as provided by provisioned ccd.pkl; all conformers and repo ideal/deposited references verified identical isomeric InChIKey YHYKUSGACIYRML-KRWDZBQOSA-N",
+    "sequence_source": "exact _entity_poly_seq entity 1 chain A of immutable raw 7D2V.cif / 7D5B.cif; no mutation, no missing-loop rebuild",
+    "stereo_check": "inputs/66F_stereo_check.json",
+    "stereo_check_sha256": "94f6ca4f74a3701011b9f4b008c6522ac7ae2dfefb315728b3934be8606393ba",
+    "targets_receipt": "inputs/targets.json",
+    "targets_receipt_sha256": "3591b1f1e8651c7e6c0a46f5cc2f869eedfdd7ecfe05526bc14b6cafdec88090"
+  },
+  "model_inputs": {
+    "conditioning": {
+      "covalent_bonds": false,
+      "distogram": false,
+      "pocket": false
+    },
+    "ligand": {
+      "ccd": [
+        "66F"
+      ],
+      "id": "L"
+    },
+    "msa": "none provided; ESMFold2 builder default single query-sequence MSA",
+    "omissions": {
+      "7D2V": {
+        "description": "receptor chain A entity 1 + one 66F only; all IOD/GOL ions/additives and all HOH waters omitted",
+        "omitted_nonpolymer_heavy_atoms": {
+          "GOL": 12,
+          "IOD": 3
+        },
+        "other_polymer_atoms": 0,
+        "retained_66F_heavy_atoms": 28,
+        "water_atoms": 231,
+        "xaperone": null
+      },
+      "7D5B": {
+        "description": "receptor chain A entity 1 + one 66F only; XAPERONE entity 2 chain B, CL/EDO/NA ions/additives and all HOH waters omitted",
+        "omitted_nonpolymer_heavy_atoms": {
+          "CL": 1,
+          "EDO": 12,
+          "NA": 2
+        },
+        "other_polymer_atoms": 883,
+        "retained_66F_heavy_atoms": 28,
+        "water_atoms": 535,
+        "xaperone": {
+          "chain": "B",
+          "entity_id": "2",
+          "length": 112,
+          "omitted": true,
+          "sequence_sha256": "d8420eacfef95ddb4a0d0bd128ccc1413e13b8f46fa78470d894b85bcb090265"
+        }
+      }
+    },
+    "protein": {
+      "id": "A",
+      "sequence_source": "inputs/targets.json exact deposited entity-1 sequence"
+    }
+  },
+  "model_slots": [
+    {
+      "pdb_id": "7D2V",
+      "seed": 20261219,
+      "slot_id": "7D2V_seed20261219",
+      "target": "BACE1"
+    },
+    {
+      "pdb_id": "7D2V",
+      "seed": 20261220,
+      "slot_id": "7D2V_seed20261220",
+      "target": "BACE1"
+    },
+    {
+      "pdb_id": "7D2V",
+      "seed": 20261221,
+      "slot_id": "7D2V_seed20261221",
+      "target": "BACE1"
+    },
+    {
+      "pdb_id": "7D5B",
+      "seed": 20261219,
+      "slot_id": "7D5B_seed20261219",
+      "target": "BACE2"
+    },
+    {
+      "pdb_id": "7D5B",
+      "seed": 20261220,
+      "slot_id": "7D5B_seed20261220",
+      "target": "BACE2"
+    },
+    {
+      "pdb_id": "7D5B",
+      "seed": 20261221,
+      "slot_id": "7D5B_seed20261221",
+      "target": "BACE2"
+    }
+  ],
+  "preflight_artifacts": {
+    "load_check": "preflight-load.json",
+    "load_check_sha256": "296a8ce67666f124d9004600f2644a36a3b3bfb10c86c3438dd63f4ab9653ed5",
+    "load_rss_check": "preflight-load-rss.json",
+    "load_rss_check_sha256": "c4835ed2bbe36832244135c96f72554a1b5f84dc2525464b58adaca2b709a8d7",
+    "load_trim_check": "preflight-load-trim.json",
+    "load_trim_check_sha256": "fb4ed435ebcfb619e3b640dd95a758dd65afe129d51d05b27d1f2fbc91ab74d8",
+    "tiny_step_checks": [
+      "preflight-tiny-10steps/result.json",
+      "preflight-tiny-steps/multi-result.json"
+    ]
+  },
+  "provision": {
+    "identity": "ESMFold2.1 Biohub/esm v3.5.1, model revision af73f4eb996c88c0ffdfab1e20a7e7488fc53ec2, CCD revision 8f063b19d1884c0d6ab5906426b0a4134892bafb",
+    "preserve_existing_receipts": true,
+    "receipt_md_sha256": "19226202620719c5d2ac7639308b1730983553b4545550318133deed3acd20b6",
+    "receipt_path": "/tmp/bace-esmfold2-provision-2026-12-17/receipts/esmfold2-provisioning-receipt.json",
+    "receipt_sha256": "b63bce8d704eead6cb7b96325e92eb111202c1d81b7073400db31d64e90da9ac",
+    "root": "/tmp/bace-esmfold2-provision-2026-12-17"
+  },
+  "repo_policy": {
+    "reference_commit": "ad691a1 (Wave 14 template feasibility)",
+    "repository": "/workspace/reversible-iris-color-change",
+    "this_evaluation": {
+      "global_cap_remaining_after_reserved_slots": 24,
+      "no_candidate_promotion": true,
+      "no_docking": true,
+      "no_repo_edits": true,
+      "planned_model_slots": 6,
+      "seeds": [
+        20261219,
+        20261220,
+        20261221
+      ],
+      "targets": [
+        "7D2V:BACE1",
+        "7D5B:BACE2"
+      ]
+    },
+    "wave14_conditional_future_contract": {
+      "absolute_model_cap": 30,
+      "all_failures_retained": true,
+      "docking_cartesian_expansion_allowed": false,
+      "maximum_template_lineages": 2,
+      "model_spread_retained": true,
+      "modeling_seeds": [
+        20261219,
+        20261220,
+        20261221
+      ],
+      "modeling_seeds_per_lineage": 3
+    }
+  },
+  "resource_limits": {
+    "hardware": "Linux x86_64, 16 logical CPUs, 31 GiB RAM, 8 GiB swap, no NVIDIA GPU",
+    "memory_termination": "watchdog polls /proc/<pid>/status every 0.25 s; SIGTERM on anon RSS >26 GiB or VmRSS >34 GiB, SIGKILL after 15 s grace; limit events retained as technical failures",
+    "per_run_memory_limit_rss_anon_bytes": 27917287424,
+    "per_run_memory_limit_total_rss_bytes": 36507222016,
+    "per_run_wall_limit_seconds": 1800,
+    "preflight_note": "Load-only RssAnon=12.2 GiB with ~16 GiB reclaimable file-backed mmap pages; preflights excluded from 6 BACE slots",
+    "rlimit_as_bytes": 68719476736,
+    "total_budget_policy": "before launching a slot, if elapsed since first BACE launch >=10800 s, unrun slots marked NOT_ATTEMPTED_TOTAL_BUDGET; no extrapolation",
+    "total_evaluation_wall_budget_seconds": 10800,
+    "wall_termination": "SIGTERM at limit, SIGKILL after 30 s grace"
+  },
+  "run_root": "/tmp/bace-esmfold2-bace-run-2026-12-17",
+  "schema": "bace-esmfold2-bounded-feasibility-contract/1",
+  "validation_contract": {
+    "alignment_method": "Kabsch superposition of predicted chain-A C-alpha atoms onto deposited chain-A C-alpha atoms for all residues observed in deposited coordinates (same residue index via deposited entity label_seq -> auth_seq mapping); transform applied to entire predicted complex before ligand/contact measurements; no reference substitution and no alignment per-model cherry-picking",
+    "claim_boundaries": {
+      "confidence_is_not_accuracy": true,
+      "never_blind_validation": true,
+      "no_affinity_claim": true,
+      "no_candidate_promotion": true,
+      "no_docking": true
+    },
+    "environment": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env (cctbx-base 2026.11, chem_data 2026.11; iotbx/mmtbx/Reduce2/Probe2/Clashscore2)",
+    "for_every_successful_output": [
+      "CCTBX/iotbx parse; finite coordinate check for all protein and ligand atoms",
+      "receptor sequence and atom inventory exact match against deposited entity sequence; all residues present; ligand 66F 28 heavy atoms with expected elements and atom names",
+      "model geometry: mmtbx.mp_geo bonds_and_angles, Ramalyze, Rotalyze, Cbetadev, Chiral validation, Omegalyze, CaBLAM, Rama-Z, Clashscore2 (Reduce2/Probe2, ignore_missing_restraints=False)",
+      "ligand topology/elements/bonds/chirality: CCTBX chem_data 66F restraints and RDKit isomeric SMILES/InChIKey from predicted 3D coordinates against YHYKUSGACIYRML-KRWDZBQOSA-N",
+      "gross fold: chain continuity/CA-CA distances, radius of gyration, C-alpha contact-map overlap; global Kabsch C-alpha alignment to deposited observed chain-A C-alpha atoms (all common observed residues; deterministic highest-occupancy/alphabetical altloc selection), then same-frame comparisons",
+      "same-frame deposited comparison: predicted receptor vs deposited 7D2V/7D5B (global C-alpha RMSD, catalytic dyad Asp32/Asp228 or Asp48/Asp241 geometry, native-contact atom-pair distances from Wave12/13 inventory, ligand 66F same-name heavy-atom RMSD and centroid distance, pocket contacts/clashes)",
+      "missing-loop conformations: reported per missing deposited range relative to modeled flanks (end-to-end span, radius of gyration, distance to deposited flanks and pocket) and cross-seed spread; no deposited loop coordinates exist so no loop RMSD claimed",
+      "confidence arrays retained and reported descriptively as model-derived scores, never interpreted as accuracy"
+    ],
+    "native_contact_reference": "Wave13 native_contact_inventory.json and Wave12 7D2V/7D5B native-contact reports; 4.5 A contact definition; 7D5B alternative states reported separately, no altloc averaging"
+  }
+}

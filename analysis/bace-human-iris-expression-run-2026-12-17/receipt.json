@@ -1,0 +1,580 @@
+{
+  "analysis_sources": {
+    "analysis/run_bace_human_iris_expression.py": "00073530392a4aeace1e09d8f39e3fa861acbfad272aeb09848afb8893df331f",
+    "analysis/test_bace_human_iris_expression.py": "dbcd270d4554712acda2160a1eb99533a8f69910ada9351f5d97cabb914c622a",
+    "analysis/verify_bace_human_iris_expression.py": "0c232d03b3c975da160b697f4de549b3e5dbd54cf926c035222d8dc21b091aca"
+  },
+  "base_commit": "ad691a189db3b41de5e232889cb6ba9983837065",
+  "branch": "wave15-expanded-donor-modeling-2026-12-16",
+  "claim_boundary": "Claim boundary: transcript detection summaries only; no protein, enzyme activity or function, clinical efficacy, clinical safety, reversibility, pharmacokinetics, dose/regimen, or clinical-readiness claim; nuclei and whole-cell values are not biological fold changes.",
+  "claim_flags": {
+    "clinical_efficacy": false,
+    "clinical_readiness": false,
+    "clinical_safety": false,
+    "dose_or_regimen": false,
+    "enzyme_function_measured": false,
+    "exact_metrics_and_donor_ranges_reported": true,
+    "human_iris_transcript_counts_reported": true,
+    "human_or_animal_use_recommendation": false,
+    "nuclei_vs_whole_cell_not_fold_change": true,
+    "pharmacokinetics": false,
+    "protein_measured": false,
+    "reversibility": false,
+    "single_cell_expression_audit": true
+  },
+  "dataset_identifiers": {
+    "article_doi": "10.1038/s41467-025-65653-8",
+    "article_pmcid": "PMC12660382",
+    "cellxgene_collection": "63d03351-06be-478e-a0db-f7a653b6b19b",
+    "cellxgene_iris_dataset": "9a281de7-cee5-4e80-8584-1929f46f152f",
+    "cellxgene_iris_dataset_version": "172f5704-8ec1-4f79-bf2c-88fdd19338eb",
+    "native_adult_bioproject": "PRJNA1265260",
+    "native_adult_geo": "GSE297613"
+  },
+  "date": "2026-12-17",
+  "denominators": {
+    "native_adult_annotated_cells": 4590,
+    "native_adult_assay": "10x Chromium Single Cell 3' v3",
+    "native_adult_deposited_filtered_barcodes": 6534,
+    "native_adult_donor_ages": [
+      "50",
+      "64",
+      "74"
+    ],
+    "native_adult_individual_donors": 3,
+    "native_adult_suspension_type": "single cell",
+    "normal_atlas_assay": "10x 3' v3",
+    "normal_atlas_individual_donors": 4,
+    "normal_atlas_nuclei": 57422,
+    "normal_atlas_pooled_mixtures": 2,
+    "normal_atlas_suspension_type": "nucleus"
+  },
+  "donor_label_cell_counts": {
+    "pooled [sanes2022_Hu0216,sanes2022_Hu0218]": 11917,
+    "pooled [sanes2022_Hu0220,sanes2022_Hu0235]": 13664,
+    "sanes2022_Hu0216": 7898,
+    "sanes2022_Hu0218": 2450,
+    "sanes2022_Hu0220": 6821,
+    "sanes2022_Hu0235": 14672
+  },
+  "donor_ranges": {
+    "native_adult_m_str": {
+      "BACE1": {
+        "detection_fraction_max": 0.19327731092436976,
+        "detection_fraction_min": 0.12674142031940197,
+        "detection_fraction_range": 0.06653589060496778,
+        "donor_cell_counts": {
+          "I91 (GSM8995753)": 2943,
+          "I92 (GSM8995754)": 741,
+          "I94 (GSM8995755)": 119
+        },
+        "donors_with_any_detection": 3,
+        "mean_log1p_cp10k_max": 0.10157670703541198,
+        "mean_log1p_cp10k_min": 0.07925942314216775,
+        "n_individual_donors": 3
+      },
+      "BACE2": {
+        "detection_fraction_max": 0.5425101214574899,
+        "detection_fraction_min": 0.3421678559293238,
+        "detection_fraction_range": 0.20034226552816609,
+        "donor_cell_counts": {
+          "I91 (GSM8995753)": 2943,
+          "I92 (GSM8995754)": 741,
+          "I94 (GSM8995755)": 119
+        },
+        "donors_with_any_detection": 3,
+        "mean_log1p_cp10k_max": 0.40008501385333495,
+        "mean_log1p_cp10k_min": 0.23937419767926615,
+        "n_individual_donors": 3
+      }
+    },
+    "normal_atlas_uveal_melanocyte": {
+      "BACE1": {
+        "detection_fraction_max": 0.1384180790960452,
+        "detection_fraction_min": 0.06528018486424032,
+        "detection_fraction_range": 0.07313789423180488,
+        "donor_cell_counts": {
+          "sanes2022_Hu0216": 2814,
+          "sanes2022_Hu0218": 354,
+          "sanes2022_Hu0220": 1731,
+          "sanes2022_Hu0235": 4140
+        },
+        "donors_with_any_detection": 4,
+        "mean_log1p_cp10k_max": 0.15033811251543072,
+        "mean_log1p_cp10k_min": 0.07177162912701401,
+        "n_individual_donors": 4
+      },
+      "BACE2": {
+        "detection_fraction_max": 0.7062146892655368,
+        "detection_fraction_min": 0.5931058990760484,
+        "detection_fraction_range": 0.11310879018948838,
+        "donor_cell_counts": {
+          "sanes2022_Hu0216": 2814,
+          "sanes2022_Hu0218": 354,
+          "sanes2022_Hu0220": 1731,
+          "sanes2022_Hu0235": 4140
+        },
+        "donors_with_any_detection": 4,
+        "mean_log1p_cp10k_max": 1.296004973923692,
+        "mean_log1p_cp10k_min": 1.021779148536516,
+        "n_individual_donors": 4
+      }
+    }
+  },
+  "download_hashes": {
+    "cellxgene_iris_h5ad": {
+      "bytes": 704151872,
+      "relative_path": "downloads/cellxgene_iris_172f5704-8ec1-4f79-bf2c-88fdd19338eb.h5ad",
+      "sha256": "dc50696b177eb47b5bc5160df69a3ab74aba60dc6a402ad6ebca0e5057c5ec4c",
+      "source_url": "https://datasets.cellxgene.cziscience.com/172f5704-8ec1-4f79-bf2c-88fdd19338eb.h5ad"
+    },
+    "gse297613_combined_iris_rds": {
+      "bytes": 697502367,
+      "relative_path": "downloads/GSE297613_CombinedIris.rds",
+      "sha256": "eb4fcbe742aa413250e2153e2ab2c6569b892dd6f9cb817c194d59f874d2c404",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE297nnn/GSE297613/suppl/GSE297613_CombinedIris.rds"
+    },
+    "gse297613_raw_tar": {
+      "bytes": 327731200,
+      "relative_path": "downloads/GSE297613_RAW.tar",
+      "sha256": "2bb6eee7da899bfadfbd0dcede80419f58a823a343252ed46a95fe8c6728c490",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE297nnn/GSE297613/suppl/GSE297613_RAW.tar"
+    }
+  },
+  "exact_metrics": {
+    "native_adult_m_str": {
+      "BACE1": {
+        "detection_fraction": 0.13910070996581647,
+        "mean_cp10k": 0.12041379569182128,
+        "mean_log1p_cp10k": 0.08377362653747657,
+        "n_detected": 529
+      },
+      "BACE2": {
+        "detection_fraction": 0.38522219300552196,
+        "mean_cp10k": 0.43518445755102025,
+        "mean_log1p_cp10k": 0.2744217910822581,
+        "n_detected": 1465
+      },
+      "DCT": {
+        "detection_fraction": 0.495661320010518,
+        "mean_cp10k": 2.4136997674882767,
+        "mean_log1p_cp10k": 0.5941417529312157,
+        "n_detected": 1885
+      },
+      "MITF": {
+        "detection_fraction": 0.811727583486721,
+        "mean_cp10k": 4.593767513865527,
+        "mean_log1p_cp10k": 1.2767880101875024,
+        "n_detected": 3087
+      },
+      "MLANA": {
+        "detection_fraction": 0.9944780436497502,
+        "mean_cp10k": 30.158294488610444,
+        "mean_log1p_cp10k": 3.34205876829797,
+        "n_detected": 3782
+      },
+      "OCA2": {
+        "detection_fraction": 0.04470155140678412,
+        "mean_cp10k": 0.03533853799361627,
+        "mean_log1p_cp10k": 0.02524231376794594,
+        "n_detected": 170
+      },
+      "PMEL": {
+        "detection_fraction": 0.9926373915330002,
+        "mean_cp10k": 49.42295596281547,
+        "mean_log1p_cp10k": 3.6572959856085663,
+        "n_detected": 3775
+      },
+      "RAB27A": {
+        "detection_fraction": 0.6968183013410465,
+        "mean_cp10k": 1.1922444438947388,
+        "mean_log1p_cp10k": 0.6514471246487628,
+        "n_detected": 2650
+      },
+      "SLC24A5": {
+        "detection_fraction": 0.3657638706284512,
+        "mean_cp10k": 0.3864650029712372,
+        "mean_log1p_cp10k": 0.25244079685354714,
+        "n_detected": 1391
+      },
+      "SLC45A2": {
+        "detection_fraction": 0.2395477254798843,
+        "mean_cp10k": 0.22381192668850808,
+        "mean_log1p_cp10k": 0.1518311043940554,
+        "n_detected": 911
+      },
+      "TYR": {
+        "detection_fraction": 0.7904286089929004,
+        "mean_cp10k": 1.8000000321098328,
+        "mean_log1p_cp10k": 0.8675203672495607,
+        "n_detected": 3006
+      },
+      "TYRP1": {
+        "detection_fraction": 0.9384696292400736,
+        "mean_cp10k": 9.834938262566371,
+        "mean_log1p_cp10k": 1.9815488246423572,
+        "n_detected": 3569
+      },
+      "n_cells": 3803
+    },
+    "normal_atlas_uveal_melanocyte": {
+      "BACE1": {
+        "detection_fraction": 0.09157262365953624,
+        "mean_cp10k": 0.23620517795533008,
+        "mean_log1p_cp10k": 0.11093378051614615,
+        "n_detected": 1631
+      },
+      "BACE2": {
+        "detection_fraction": 0.6511144798158441,
+        "mean_cp10k": 4.70994264705551,
+        "mean_log1p_cp10k": 1.2156625542691428,
+        "n_detected": 11597
+      },
+      "DCT": {
+        "detection_fraction": 0.6330919094941329,
+        "mean_cp10k": 5.522046209937151,
+        "mean_log1p_cp10k": 1.1602216371943062,
+        "n_detected": 11276
+      },
+      "MITF": {
+        "detection_fraction": 0.8717084947504351,
+        "mean_cp10k": 21.062954645892447,
+        "mean_log1p_cp10k": 2.332900019041756,
+        "n_detected": 15526
+      },
+      "MLANA": {
+        "detection_fraction": 0.7832238504295098,
+        "mean_cp10k": 6.891424571375799,
+        "mean_log1p_cp10k": 1.6287940460255694,
+        "n_detected": 13950
+      },
+      "OCA2": {
+        "detection_fraction": 0.5466284880130257,
+        "mean_cp10k": 8.058761385059029,
+        "mean_log1p_cp10k": 1.3256889037390418,
+        "n_detected": 9736
+      },
+      "PMEL": {
+        "detection_fraction": 0.8432990848352142,
+        "mean_cp10k": 19.581496013117626,
+        "mean_log1p_cp10k": 2.373872129080807,
+        "n_detected": 15020
+      },
+      "RAB27A": {
+        "detection_fraction": 0.6743023973948683,
+        "mean_cp10k": 3.8446964900068172,
+        "mean_log1p_cp10k": 1.1898261884109342,
+        "n_detected": 12010
+      },
+      "SLC24A5": {
+        "detection_fraction": 0.25736904160350343,
+        "mean_cp10k": 0.8067284421743931,
+        "mean_log1p_cp10k": 0.3414428884329699,
+        "n_detected": 4584
+      },
+      "SLC45A2": {
+        "detection_fraction": 0.19325136151816294,
+        "mean_cp10k": 0.5791321021809908,
+        "mean_log1p_cp10k": 0.2503773161057196,
+        "n_detected": 3442
+      },
+      "TYR": {
+        "detection_fraction": 0.9327381954971646,
+        "mean_cp10k": 22.64491466881149,
+        "mean_log1p_cp10k": 2.8066957496996037,
+        "n_detected": 16613
+      },
+      "TYRP1": {
+        "detection_fraction": 0.6521250912357532,
+        "mean_cp10k": 6.194232398550595,
+        "mean_log1p_cp10k": 1.3351198694612378,
+        "n_detected": 11615
+      },
+      "n_cells": 17811
+    }
+  },
+  "expected_file_inventory": [
+    "HUMAN_IRIS_EXPRESSION_AUDIT.md",
+    "source_provenance.json"
+  ],
+  "external_root": "/tmp/bace-iris-expression-2026-12-17",
+  "feature_mapping": {
+    "BACE1": "ENSG00000186318",
+    "BACE2": "ENSG00000182240",
+    "DCT": "ENSG00000080166",
+    "MITF": "ENSG00000187098",
+    "MLANA": "ENSG00000120215",
+    "OCA2": "ENSG00000104044",
+    "PMEL": "ENSG00000185664",
+    "RAB27A": "ENSG00000069974",
+    "SLC24A5": "ENSG00000188467",
+    "SLC45A2": "ENSG00000164175",
+    "TYR": "ENSG00000077498",
+    "TYRP1": "ENSG00000107165"
+  },
+  "gene_panel": [
+    "BACE2",
+    "BACE1",
+    "PMEL",
+    "MITF",
+    "TYR",
+    "TYRP1",
+    "DCT",
+    "MLANA",
+    "RAB27A",
+    "SLC24A5",
+    "SLC45A2",
+    "OCA2"
+  ],
+  "interpretation_limits": [
+    "Donor imbalance is large: atlas uveal melanocyte individual donors contribute 2814, 354, 1731, and 4140 cells; adult M-Str donors contribute 2943, 741, and 119 cells. Pooled atlas labels are mixtures and are excluded from individual-donor ranges.",
+    "Annotated-population transcript detection is not proof of cell-intrinsic expression: ambient RNA, doublets, pigment ingestion, and annotation error cannot be excluded; sequencing depth and donor composition also differ between tracks.",
+    "Clump/melanophage cells are not separately annotated; atlas Macrophage and native-adult Marco are reported only under their author labels and are not relabeled.",
+    "Fetal, SEAM organoid, and posterior/other states are not substitutes for adult anterior stroma; atlas Iris_APE and Iris_PPE are kept separate from uveal melanocytes, and the native-adult object has no separate iris pigment epithelium population.",
+    "Zero detection is non-detection only, reflecting raw count = 0 with sampling/dropout; it is not evidence of absent biology.",
+    "Nuclei versus whole-cell values are labelled by track and are not biological fold changes."
+  ],
+  "limitations": [
+    "Detection means raw UMI count > 0. Non-detection includes sampling/dropout and does not demonstrate absence of biology.",
+    "The atlas uses 10x 3' v3 single nuclei; GSE297613 uses 10x 3' v3 whole single cells. Donor composition, processing, depth, and feature universes differ, so cross-track values are not biological fold-changes.",
+    "Transcript detection in an annotated population is not proof of cell-intrinsic expression: ambient RNA, doublets, pigment ingestion, and annotation error cannot be excluded from these matrices alone.",
+    "No clump/melanophage-specific annotation is available. Atlas Macrophage and native-adult Marco are reported without relabeling.",
+    "The native-adult object has no separate iris pigment epithelium population. Anterior and posterior iris pigment epithelium are quantified only from the atlas, kept separate from uveal melanocytes.",
+    "Atlas pooled donor labels are mixtures, not independent biological donors. Individual-donor ranges exclude pooled labels.",
+    "Only 4590 author-annotated native-adult cells were assigned cell types from 6534 deposited filtered barcodes. SEAM organoid/fetal-model samples were excluded.",
+    "Raw-versus-Seurat library-total discrepancies are preserved in geo_adult_iris_audit_summary.json; deposited raw counts were used for normalization.",
+    "These transcriptomic summaries do not measure protein, enzyme activity, clinical efficacy, or clinical safety."
+  ],
+  "outputs": {
+    "HUMAN_IRIS_EXPRESSION_AUDIT.md": {
+      "bytes": 10931,
+      "sha256": "27bae65619b41ea07fceb7cf4e6a930f4be4369a2fbd1f2d530490ff61c12969"
+    },
+    "source_provenance.json": {
+      "bytes": 17297,
+      "sha256": "2f0719258a88b472ee4a05314dc15533f4e2e423d2c1d1b6a21f4e03e31c5d44"
+    }
+  },
+  "packet": "bace-human-iris-expression-2026-12-17",
+  "population_counts": {
+    "cellxgene": {
+      "Iris_APE": 9417,
+      "Iris_Fibro": 11909,
+      "Iris_PPE": 15583,
+      "Iris_Sphincter": 1286,
+      "Lymphocyte": 140,
+      "Macrophage": 600,
+      "Schwann": 619,
+      "Uveal_Melanocyte": 17811,
+      "Vasc_Endo": 57
+    },
+    "geo": {
+      "IrisMus": 125,
+      "M-Str": 3803,
+      "Marco": 81,
+      "NM-Str": 536,
+      "Vessel": 45
+    }
+  },
+  "raw_artifacts": {
+    "artifact_manifest.json": {
+      "bytes": 23158,
+      "sha256": "4b3ff1900f88e2daeceb9c73120bc91f2a07d4ef0e78869fdbef7b05a292a1dd"
+    },
+    "artifact_manifest.json.sha256": {
+      "bytes": 126,
+      "sha256": "b6212c76fb429dacf867fa87e5a56f247bffe4f2b43504a2368906f5457a6c26"
+    },
+    "metadata/GSE297613_IntegratedDonorIris_Analysis.Rmd.gz": {
+      "bytes": 606,
+      "sha256": "ca3464f6c55cf3ab055b4857a1ff3089b0e9ae0ba162ffc906168447c6a52f22"
+    },
+    "metadata/GSE297613_family.soft.gz": {
+      "bytes": 4314,
+      "sha256": "f577acec10dc1205454e89f30807f1ffd2e1fa17ff533a2006630e84b1068f36"
+    },
+    "metadata/GSE297613_filelist.txt": {
+      "bytes": 1350,
+      "sha256": "5274e05a591911ed188fddbd86c11f31cdfa98c99b87fd0a061451c99eef746f"
+    },
+    "metadata/PMC12660382_fulltext.xml": {
+      "bytes": 140481,
+      "sha256": "01a97fa873b3cbd8d71ad693d23d016926920ae84293f4c451926d3dd625460e"
+    },
+    "metadata/article_methods_evidence.json": {
+      "bytes": 9245,
+      "sha256": "669b1a561a62f7858f94f29164a9e5113f64af48b77c980a099b39b7c1e76060"
+    },
+    "metadata/cellxgene_collection.json": {
+      "bytes": 20760,
+      "sha256": "3726a63877566b0a726189584e626158904421a7c5872c6b06125300522ed222"
+    },
+    "metadata/cellxgene_iris_h5ad_inventory.json": {
+      "bytes": 30741,
+      "sha256": "af9c78f8ce7759dd1cfe738f2a832547b2c025862a332cc0791c4eebeff5a4df"
+    },
+    "metadata/cellxgene_iris_labels.json": {
+      "bytes": 6607,
+      "sha256": "d1f3c44ce77696e653e87ef32582d8dd5cc5dde50e165b9ea40bb2643a6adb0e"
+    },
+    "metadata/geo_combined_iris_slots.json": {
+      "bytes": 10189,
+      "sha256": "e5da1797e7478a5a6a92b0a2ef02d67ecba31984d6f22e7295a52d0176bc1d7e"
+    },
+    "results/REPORT.md": {
+      "bytes": 7986,
+      "sha256": "6e972cda98dfa8aa4e6b4dcd3033e1d00d37f8adebdd7737e5beeb4eccd0d693"
+    },
+    "results/bace_population_summary.csv": {
+      "bytes": 7405,
+      "sha256": "0bc7d6417b5f51da0b2c24561bfc63648355d4cff28bdb09ea71ecee9f62d464"
+    },
+    "results/cellxgene_donor_population_gene_stats.csv": {
+      "bytes": 217685,
+      "sha256": "3f1772c243bd9e59ae1dadb24b5677a556a33e5dcb6c587c7e697c60c53aff5f"
+    },
+    "results/cellxgene_iris_audit_summary.json": {
+      "bytes": 8544,
+      "sha256": "c2987c569c0916a383d9e4079525ebdfdbc83ba921f87f09e1c961cd2764a935"
+    },
+    "results/cellxgene_population_gene_stats.csv": {
+      "bytes": 42178,
+      "sha256": "af71fb0616c718ca327ffa8ec1673e26d29daf96db82265771f2d14cfe1ee4bc"
+    },
+    "results/combined_key_findings.json": {
+      "bytes": 105875,
+      "sha256": "0d6443f347f125c438c7ffc2495aab64d50486a114c86999924bc50c8dc0871c"
+    },
+    "results/geo_adult_iris_audit_summary.json": {
+      "bytes": 9711,
+      "sha256": "fd16a21415cda59f92c79dbbac36773dd21e587f08e74402b312ef2c66b5020d"
+    },
+    "results/geo_donor_population_gene_stats.csv": {
+      "bytes": 64862,
+      "sha256": "bfe421b11334cf727f7ba9667ce72fd1d7056cbe0fa5b8a81bbb87bb3bc671e8"
+    },
+    "results/geo_population_gene_stats.csv": {
+      "bytes": 22977,
+      "sha256": "21d5bd69236d9ba427167efa3ef68c48acdb5d4dc611f84a33358105a812f68a"
+    },
+    "results/validation.json": {
+      "bytes": 1639,
+      "sha256": "d453be0dc260e3503ed996f46a75eb5e9d5967a1020292e4fff3c0e9c9a3a5b0"
+    },
+    "scripts/audit_cellxgene_iris.py": {
+      "bytes": 9768,
+      "sha256": "5fc8f29973ed496abb9f5af5157d9020be5d222baa57bb4816f699818aa5adf1"
+    },
+    "scripts/audit_geo_adult_iris.py": {
+      "bytes": 15199,
+      "sha256": "2de8e6e2db3d5b41fdbcb8223c3e386aaa0249c488e64032344b569e2f928c53"
+    },
+    "scripts/build_manifest.py": {
+      "bytes": 4085,
+      "sha256": "aec9b2f4fa5e766be3758a1448854e253b77d3a0af8e30c555e6f136bf6eae2c"
+    },
+    "scripts/build_report.py": {
+      "bytes": 11464,
+      "sha256": "b3753385867fe1410de21aceab10b8cc2dcbdc921d4539d83a688df403ab4b9b"
+    },
+    "scripts/extract_article_evidence.py": {
+      "bytes": 1655,
+      "sha256": "822e13ffe95af5ea225de7da7690f0611166667a9adcf19c6af8911642ba80cf"
+    },
+    "scripts/inspect_cellxgene.py": {
+      "bytes": 1649,
+      "sha256": "6f8c7375ef533317940dddc9b218982882a26866b13a8d6c04b50ad9533cf8e0"
+    },
+    "scripts/inspect_h5ad.py": {
+      "bytes": 1397,
+      "sha256": "c979dce9244d6d0c9718700041807aaaca411f3b1410937ff35777eb7ed2043d"
+    },
+    "scripts/inspect_rds.py": {
+      "bytes": 2276,
+      "sha256": "a046176acf5728824c81ef6eac4a55b5057498694afebef503f7a36aec6fae71"
+    },
+    "scripts/inspect_rds_slots.py": {
+      "bytes": 2734,
+      "sha256": "5fd2df9a55ceaadce6d63da8edccb68e20cde184fd62768f549ad461f5b52145"
+    },
+    "scripts/reproduce.sh": {
+      "bytes": 5741,
+      "sha256": "8caf697396bbca3b1f8529201bc76b5849970a05d16780bbb1d4c30c5c9127d3"
+    },
+    "scripts/validate_outputs.py": {
+      "bytes": 5715,
+      "sha256": "06e28c9873f280118246c26b69152574d3ac84c6398bc8effe8481dbc2329475"
+    }
+  },
+  "raw_tree": {
+    "file_count": 32,
+    "tree_sha256": "2657c944ee2a0bdc6c23c085e48e49ffad9c89605d9aad7429aaef1e1e77afd1"
+  },
+  "schema": "reversible-iris-color-change/bace-human-iris-expression-receipt/1",
+  "source_urls": {
+    "cellxgene_collection": "https://cellxgene.cziscience.com/collections/63d03351-06be-478e-a0db-f7a653b6b19b",
+    "cellxgene_collection_api": "https://api.cellxgene.cziscience.com/curation/v1/collections/63d03351-06be-478e-a0db-f7a653b6b19b",
+    "europepmc_fulltext_xml": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12660382/fullTextXML",
+    "native_adult_article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660382/",
+    "native_adult_geo": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297613"
+  },
+  "status": "HUMAN_IRIS_EXPRESSION_AUDIT_COMPLETE_NO_CLINICAL_CLAIMS",
+  "unified_wave_accounting": {
+    "additive_human_iris_expression_receipt": true,
+    "existing_unified_counts_expected": {
+      "outputs": 85,
+      "runs": 14,
+      "tracked_input_pins": 21
+    },
+    "included_in_unified_numerical_wave_count": false,
+    "unified_wave_receipt_counts_modified": false,
+    "wave15_expanded_donor_files_modified": false
+  },
+  "validation_status": "PASS",
+  "wave15_preservation": {
+    "expanded_donor_receipt_sha256": "5f747f44c789636ffbd2c8b930d38d6f1bdc9918ff0844413e4a67d052eabfd5",
+    "expanded_donor_run": "analysis/bace-expanded-donor-run-2026-12-16",
+    "expanded_donor_tree": {
+      "file_count": 13,
+      "tree_sha256": "724ab8a5e669151f9722aa2261754f56e1a5bdc27d458e344d8519c17ae77ba3"
+    },
+    "unchanged": true
+  },
+  "zero_detection_rows": [
+    {
+      "gene": "OCA2",
+      "n_cells": 81,
+      "n_detected": 0,
+      "population": "Marco",
+      "track": "geo"
+    },
+    {
+      "gene": "OCA2",
+      "n_cells": 45,
+      "n_detected": 0,
+      "population": "Vessel",
+      "track": "geo"
+    },
+    {
+      "gene": "SLC24A5",
+      "n_cells": 45,
+      "n_detected": 0,
+      "population": "Vessel",
+      "track": "geo"
+    },
+    {
+      "gene": "SLC45A2",
+      "n_cells": 45,
+      "n_detected": 0,
+      "population": "Vessel",
+      "track": "geo"
+    },
+    {
+      "gene": "TYR",
+      "n_cells": 45,
+      "n_detected": 0,
+      "population": "Vessel",
+      "track": "geo"
+    }
+  ]
+}

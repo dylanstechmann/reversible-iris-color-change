@@ -1,0 +1,1885 @@
+{
+  "schema": "reversible-iris-color-change/bace-expanded-target-template-mappings/1",
+  "mapping_policy": "full entity-1 construct sequence alignment plus explicit target-label/donor-label/donor-author residue maps for every deposited receptor chain; never author number or short motif alone",
+  "targets": {
+    "7D2V": {
+      "entity_id": "1",
+      "chain": "A",
+      "entity_sequence_length": 416,
+      "entity_sequence_sha256": "ab81182afef5d3d7063960bd3921544de0bb8bdcd16532e58f733141ba26f228",
+      "raw_mmcif_sha256": "2ae0b06b2f2f787eb5e6e1c1daea7b858e239c47c68c5179e345d6b17ae9735c"
+    },
+    "7D5B": {
+      "entity_id": "1",
+      "chain": "A",
+      "entity_sequence_length": 386,
+      "entity_sequence_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+      "raw_mmcif_sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f"
+    }
+  },
+  "structures": {
+    "7MYI": {
+      "target": "BACE1",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "entity_id": "1",
+      "uniprot": "P56817",
+      "entity_sequence_length": 442,
+      "entity_sequence_sha256": "34275ab77d42707f57ad01d8735eb32ef38f209d46f7e7bd1897106a675cd434",
+      "raw_mmcif_sha256": "895988d9d0698a6465384011a40bdc3ded142f6a70b0b2a5a9239a60ad1530a3",
+      "polymer_chain_entities": {
+        "A": "1",
+        "B": "1"
+      }
+    },
+    "7MYR": {
+      "target": "BACE1",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "entity_id": "1",
+      "uniprot": "P56817",
+      "entity_sequence_length": 442,
+      "entity_sequence_sha256": "34275ab77d42707f57ad01d8735eb32ef38f209d46f7e7bd1897106a675cd434",
+      "raw_mmcif_sha256": "fbdf36109522637eff885a21e65d9128e96bf88b7284bdf5ad3c99c9e83d7c65",
+      "polymer_chain_entities": {
+        "A": "1",
+        "B": "1"
+      }
+    },
+    "1FKN": {
+      "target": "BACE1",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "entity_id": "1",
+      "uniprot": "P56817",
+      "entity_sequence_length": 391,
+      "entity_sequence_sha256": "01de44e516851bc2c925b35d36aaf9cf4c73e3e6bc3ae7e4b3f4dabf2587a31f",
+      "raw_mmcif_sha256": "1b80aa683a0bf2186996d2a8f571196edba5305015e7e57faed966b98da1f626",
+      "polymer_chain_entities": {
+        "A": "1",
+        "B": "1",
+        "C": "2",
+        "D": "2"
+      }
+    },
+    "3ZKM": {
+      "target": "BACE2",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "entity_id": "1",
+      "uniprot": "Q9Y5Z0",
+      "entity_sequence_length": 386,
+      "entity_sequence_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+      "raw_mmcif_sha256": "378f41516db31b995d8b9d89563e66bac2fa31978fea93215b5b0a10ee97cccf",
+      "polymer_chain_entities": {
+        "A": "1",
+        "B": "1",
+        "C": "2",
+        "D": "3",
+        "H": "2",
+        "L": "3"
+      }
+    },
+    "3ZKN": {
+      "target": "BACE2",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "entity_id": "1",
+      "uniprot": "Q9Y5Z0",
+      "entity_sequence_length": 386,
+      "entity_sequence_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+      "raw_mmcif_sha256": "10d1825da22428d61e4c42f7e167afdc62c80a7fd7722ff68d638636db57e24c",
+      "polymer_chain_entities": {
+        "A": "1",
+        "B": "1",
+        "C": "2",
+        "D": "3",
+        "H": "2",
+        "L": "3"
+      }
+    },
+    "4BFB": {
+      "target": "BACE2",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "entity_id": "1",
+      "uniprot": "Q9Y5Z0",
+      "entity_sequence_length": 386,
+      "entity_sequence_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+      "raw_mmcif_sha256": "435c6199c5e5a1c2fa402bc4a94d7cb14f317ef6686356793bcda543189bea54",
+      "polymer_chain_entities": {
+        "A": "1",
+        "B": "1",
+        "D": "2",
+        "E": "2"
+      }
+    },
+    "7N4N": {
+      "target": "BACE2",
+      "receptor_chains": [
+        "A"
+      ],
+      "entity_id": "1",
+      "uniprot": "Q9Y5Z0",
+      "entity_sequence_length": 386,
+      "entity_sequence_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+      "raw_mmcif_sha256": "3e2a93e4bb5c621a720aa403630547a46b5c2d27b96b2cd2bf55d42e18ea1be0",
+      "polymer_chain_entities": {
+        "A": "1",
+        "D": "2"
+      }
+    },
+    "5HU1": {
+      "target": "BACE1",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "entity_id": "1",
+      "uniprot": "P56817",
+      "entity_sequence_length": 412,
+      "entity_sequence_sha256": "f4e2298971632678ba3fd292d67efc4ae795822c7d08644621097398b0313860",
+      "raw_mmcif_sha256": "fc6d2c93f1ef3805ec4f079895f9e7cecce7efeab264614ab0d02033e1fdb066",
+      "polymer_chain_entities": {
+        "A": "1",
+        "B": "1"
+      }
+    }
+  },
+  "mappings": [
+    {
+      "target_pdb_id": "7D2V",
+      "donor_pdb_id": "7MYI",
+      "target": "BACE1",
+      "full_construct_alignment": "Needleman-Wunsch; match=2 mismatch=-1 gap=-2; deterministic diagonal/up/left tie order; label and author identifiers separately checked per chain",
+      "aligned_label_pair_count": 416,
+      "identical_label_pair_count": 414,
+      "full_label_map_sha256": "f39d0330e86ca9c350e7fb35b16c301af86c7e11d4e7d5d59ad5a3ae445771cc",
+      "explicit_chain_residue_mappings": {
+        "A": {
+          "156": {
+            "target_label_seq": 179,
+            "donor_label_seq": 205,
+            "donor_auth_seq": 156,
+            "resname": "GLY"
+          },
+          "157": {
+            "target_label_seq": 180,
+            "donor_label_seq": 206,
+            "donor_auth_seq": 157,
+            "resname": "ALA"
+          },
+          "158": {
+            "target_label_seq": 181,
+            "donor_label_seq": 207,
+            "donor_auth_seq": 158,
+            "resname": "GLY"
+          },
+          "159": {
+            "target_label_seq": 182,
+            "donor_label_seq": 208,
+            "donor_auth_seq": 159,
+            "resname": "PHE"
+          },
+          "160": {
+            "target_label_seq": 183,
+            "donor_label_seq": 209,
+            "donor_auth_seq": 160,
+            "resname": "PRO"
+          },
+          "161": {
+            "target_label_seq": 184,
+            "donor_label_seq": 210,
+            "donor_auth_seq": 161,
+            "resname": "LEU"
+          },
+          "162": {
+            "target_label_seq": 185,
+            "donor_label_seq": 211,
+            "donor_auth_seq": 162,
+            "resname": "ASN"
+          },
+          "163": {
+            "target_label_seq": 186,
+            "donor_label_seq": 212,
+            "donor_auth_seq": 163,
+            "resname": "GLN"
+          },
+          "164": {
+            "target_label_seq": 187,
+            "donor_label_seq": 213,
+            "donor_auth_seq": 164,
+            "resname": "SER"
+          },
+          "165": {
+            "target_label_seq": 188,
+            "donor_label_seq": 214,
+            "donor_auth_seq": 165,
+            "resname": "GLU"
+          },
+          "166": {
+            "target_label_seq": 189,
+            "donor_label_seq": 215,
+            "donor_auth_seq": 166,
+            "resname": "VAL"
+          },
+          "167": {
+            "target_label_seq": 190,
+            "donor_label_seq": 216,
+            "donor_auth_seq": 167,
+            "resname": "LEU"
+          },
+          "168": {
+            "target_label_seq": 191,
+            "donor_label_seq": 217,
+            "donor_auth_seq": 168,
+            "resname": "ALA"
+          },
+          "169": {
+            "target_label_seq": 192,
+            "donor_label_seq": 218,
+            "donor_auth_seq": 169,
+            "resname": "SER"
+          }
+        },
+        "B": {
+          "156": {
+            "target_label_seq": 179,
+            "donor_label_seq": 205,
+            "donor_auth_seq": 156,
+            "resname": "GLY"
+          },
+          "157": {
+            "target_label_seq": 180,
+            "donor_label_seq": 206,
+            "donor_auth_seq": 157,
+            "resname": "ALA"
+          },
+          "158": {
+            "target_label_seq": 181,
+            "donor_label_seq": 207,
+            "donor_auth_seq": 158,
+            "resname": "GLY"
+          },
+          "159": {
+            "target_label_seq": 182,
+            "donor_label_seq": 208,
+            "donor_auth_seq": 159,
+            "resname": "PHE"
+          },
+          "160": {
+            "target_label_seq": 183,
+            "donor_label_seq": 209,
+            "donor_auth_seq": 160,
+            "resname": "PRO"
+          },
+          "161": {
+            "target_label_seq": 184,
+            "donor_label_seq": 210,
+            "donor_auth_seq": 161,
+            "resname": "LEU"
+          },
+          "162": {
+            "target_label_seq": 185,
+            "donor_label_seq": 211,
+            "donor_auth_seq": 162,
+            "resname": "ASN"
+          },
+          "163": {
+            "target_label_seq": 186,
+            "donor_label_seq": 212,
+            "donor_auth_seq": 163,
+            "resname": "GLN"
+          },
+          "164": {
+            "target_label_seq": 187,
+            "donor_label_seq": 213,
+            "donor_auth_seq": 164,
+            "resname": "SER"
+          },
+          "165": {
+            "target_label_seq": 188,
+            "donor_label_seq": 214,
+            "donor_auth_seq": 165,
+            "resname": "GLU"
+          },
+          "166": {
+            "target_label_seq": 189,
+            "donor_label_seq": 215,
+            "donor_auth_seq": 166,
+            "resname": "VAL"
+          },
+          "167": {
+            "target_label_seq": 190,
+            "donor_label_seq": 216,
+            "donor_auth_seq": 167,
+            "resname": "LEU"
+          },
+          "168": {
+            "target_label_seq": 191,
+            "donor_label_seq": 217,
+            "donor_auth_seq": 168,
+            "resname": "ALA"
+          },
+          "169": {
+            "target_label_seq": 192,
+            "donor_label_seq": 218,
+            "donor_auth_seq": 169,
+            "resname": "SER"
+          }
+        }
+      },
+      "author_number_or_short_motif_alone_sufficient": false
+    },
+    {
+      "target_pdb_id": "7D2V",
+      "donor_pdb_id": "7MYR",
+      "target": "BACE1",
+      "full_construct_alignment": "Needleman-Wunsch; match=2 mismatch=-1 gap=-2; deterministic diagonal/up/left tie order; label and author identifiers separately checked per chain",
+      "aligned_label_pair_count": 416,
+      "identical_label_pair_count": 414,
+      "full_label_map_sha256": "f39d0330e86ca9c350e7fb35b16c301af86c7e11d4e7d5d59ad5a3ae445771cc",
+      "explicit_chain_residue_mappings": {
+        "A": {
+          "156": {
+            "target_label_seq": 179,
+            "donor_label_seq": 205,
+            "donor_auth_seq": 156,
+            "resname": "GLY"
+          },
+          "157": {
+            "target_label_seq": 180,
+            "donor_label_seq": 206,
+            "donor_auth_seq": 157,
+            "resname": "ALA"
+          },
+          "158": {
+            "target_label_seq": 181,
+            "donor_label_seq": 207,
+            "donor_auth_seq": 158,
+            "resname": "GLY"
+          },
+          "159": {
+            "target_label_seq": 182,
+            "donor_label_seq": 208,
+            "donor_auth_seq": 159,
+            "resname": "PHE"
+          },
+          "160": {
+            "target_label_seq": 183,
+            "donor_label_seq": 209,
+            "donor_auth_seq": 160,
+            "resname": "PRO"
+          },
+          "161": {
+            "target_label_seq": 184,
+            "donor_label_seq": 210,
+            "donor_auth_seq": 161,
+            "resname": "LEU"
+          },
+          "162": {
+            "target_label_seq": 185,
+            "donor_label_seq": 211,
+            "donor_auth_seq": 162,
+            "resname": "ASN"
+          },
+          "163": {
+            "target_label_seq": 186,
+            "donor_label_seq": 212,
+            "donor_auth_seq": 163,
+            "resname": "GLN"
+          },
+          "164": {
+            "target_label_seq": 187,
+            "donor_label_seq": 213,
+            "donor_auth_seq": 164,
+            "resname": "SER"
+          },
+          "165": {
+            "target_label_seq": 188,
+            "donor_label_seq": 214,
+            "donor_auth_seq": 165,
+            "resname": "GLU"
+          },
+          "166": {
+            "target_label_seq": 189,
+            "donor_label_seq": 215,
+            "donor_auth_seq": 166,
+            "resname": "VAL"
+          },
+          "167": {
+            "target_label_seq": 190,
+            "donor_label_seq": 216,
+            "donor_auth_seq": 167,
+            "resname": "LEU"
+          },
+          "168": {
+            "target_label_seq": 191,
+            "donor_label_seq": 217,
+            "donor_auth_seq": 168,
+            "resname": "ALA"
+          },
+          "169": {
+            "target_label_seq": 192,
+            "donor_label_seq": 218,
+            "donor_auth_seq": 169,
+            "resname": "SER"
+          }
+        },
+        "B": {
+          "156": {
+            "target_label_seq": 179,
+            "donor_label_seq": 205,
+            "donor_auth_seq": 156,
+            "resname": "GLY"
+          },
+          "157": {
+            "target_label_seq": 180,
+            "donor_label_seq": 206,
+            "donor_auth_seq": 157,
+            "resname": "ALA"
+          },
+          "158": {
+            "target_label_seq": 181,
+            "donor_label_seq": 207,
+            "donor_auth_seq": 158,
+            "resname": "GLY"
+          },
+          "159": {
+            "target_label_seq": 182,
+            "donor_label_seq": 208,
+            "donor_auth_seq": 159,
+            "resname": "PHE"
+          },
+          "160": {
+            "target_label_seq": 183,
+            "donor_label_seq": 209,
+            "donor_auth_seq": 160,
+            "resname": "PRO"
+          },
+          "161": {
+            "target_label_seq": 184,
+            "donor_label_seq": 210,
+            "donor_auth_seq": 161,
+            "resname": "LEU"
+          },
+          "162": {
+            "target_label_seq": 185,
+            "donor_label_seq": 211,
+            "donor_auth_seq": 162,
+            "resname": "ASN"
+          },
+          "163": {
+            "target_label_seq": 186,
+            "donor_label_seq": 212,
+            "donor_auth_seq": 163,
+            "resname": "GLN"
+          },
+          "164": {
+            "target_label_seq": 187,
+            "donor_label_seq": 213,
+            "donor_auth_seq": 164,
+            "resname": "SER"
+          },
+          "165": {
+            "target_label_seq": 188,
+            "donor_label_seq": 214,
+            "donor_auth_seq": 165,
+            "resname": "GLU"
+          },
+          "166": {
+            "target_label_seq": 189,
+            "donor_label_seq": 215,
+            "donor_auth_seq": 166,
+            "resname": "VAL"
+          },
+          "167": {
+            "target_label_seq": 190,
+            "donor_label_seq": 216,
+            "donor_auth_seq": 167,
+            "resname": "LEU"
+          },
+          "168": {
+            "target_label_seq": 191,
+            "donor_label_seq": 217,
+            "donor_auth_seq": 168,
+            "resname": "ALA"
+          },
+          "169": {
+            "target_label_seq": 192,
+            "donor_label_seq": 218,
+            "donor_auth_seq": 169,
+            "resname": "SER"
+          }
+        }
+      },
+      "author_number_or_short_motif_alone_sufficient": false
+    },
+    {
+      "target_pdb_id": "7D2V",
+      "donor_pdb_id": "1FKN",
+      "target": "BACE1",
+      "full_construct_alignment": "Needleman-Wunsch; match=2 mismatch=-1 gap=-2; deterministic diagonal/up/left tie order; label and author identifiers separately checked per chain",
+      "aligned_label_pair_count": 391,
+      "identical_label_pair_count": 391,
+      "full_label_map_sha256": "488722dc7bf98cd94ddf861362af7c90d0588fa9bc6c5622ecd1141d7d3b7a6e",
+      "explicit_chain_residue_mappings": {
+        "A": {
+          "156": {
+            "target_label_seq": 179,
+            "donor_label_seq": 162,
+            "donor_auth_seq": 156,
+            "resname": "GLY"
+          },
+          "157": {
+            "target_label_seq": 180,
+            "donor_label_seq": 163,
+            "donor_auth_seq": 157,
+            "resname": "ALA"
+          },
+          "158": {
+            "target_label_seq": 181,
+            "donor_label_seq": 164,
+            "donor_auth_seq": 158,
+            "resname": "GLY"
+          },
+          "159": {
+            "target_label_seq": 182,
+            "donor_label_seq": 165,
+            "donor_auth_seq": 159,
+            "resname": "PHE"
+          },
+          "160": {
+            "target_label_seq": 183,
+            "donor_label_seq": 166,
+            "donor_auth_seq": 160,
+            "resname": "PRO"
+          },
+          "161": {
+            "target_label_seq": 184,
+            "donor_label_seq": 167,
+            "donor_auth_seq": 161,
+            "resname": "LEU"
+          },
+          "162": {
+            "target_label_seq": 185,
+            "donor_label_seq": 168,
+            "donor_auth_seq": 162,
+            "resname": "ASN"
+          },
+          "163": {
+            "target_label_seq": 186,
+            "donor_label_seq": 169,
+            "donor_auth_seq": 163,
+            "resname": "GLN"
+          },
+          "164": {
+            "target_label_seq": 187,
+            "donor_label_seq": 170,
+            "donor_auth_seq": 164,
+            "resname": "SER"
+          },
+          "165": {
+            "target_label_seq": 188,
+            "donor_label_seq": 171,
+            "donor_auth_seq": 165,
+            "resname": "GLU"
+          },
+          "166": {
+            "target_label_seq": 189,
+            "donor_label_seq": 172,
+            "donor_auth_seq": 166,
+            "resname": "VAL"
+          },
+          "167": {
+            "target_label_seq": 190,
+            "donor_label_seq": 173,
+            "donor_auth_seq": 167,
+            "resname": "LEU"
+          },
+          "168": {
+            "target_label_seq": 191,
+            "donor_label_seq": 174,
+            "donor_auth_seq": 168,
+            "resname": "ALA"
+          },
+          "169": {
+            "target_label_seq": 192,
+            "donor_label_seq": 175,
+            "donor_auth_seq": 169,
+            "resname": "SER"
+          }
+        },
+        "B": {
+          "156": {
+            "target_label_seq": 179,
+            "donor_label_seq": 162,
+            "donor_auth_seq": 156,
+            "resname": "GLY"
+          },
+          "157": {
+            "target_label_seq": 180,
+            "donor_label_seq": 163,
+            "donor_auth_seq": 157,
+            "resname": "ALA"
+          },
+          "158": {
+            "target_label_seq": 181,
+            "donor_label_seq": 164,
+            "donor_auth_seq": 158,
+            "resname": "GLY"
+          },
+          "159": {
+            "target_label_seq": 182,
+            "donor_label_seq": 165,
+            "donor_auth_seq": 159,
+            "resname": "PHE"
+          },
+          "160": {
+            "target_label_seq": 183,
+            "donor_label_seq": 166,
+            "donor_auth_seq": 160,
+            "resname": "PRO"
+          },
+          "161": {
+            "target_label_seq": 184,
+            "donor_label_seq": 167,
+            "donor_auth_seq": 161,
+            "resname": "LEU"
+          },
+          "162": {
+            "target_label_seq": 185,
+            "donor_label_seq": 168,
+            "donor_auth_seq": 162,
+            "resname": "ASN"
+          },
+          "163": {
+            "target_label_seq": 186,
+            "donor_label_seq": 169,
+            "donor_auth_seq": 163,
+            "resname": "GLN"
+          },
+          "164": {
+            "target_label_seq": 187,
+            "donor_label_seq": 170,
+            "donor_auth_seq": 164,
+            "resname": "SER"
+          },
+          "165": {
+            "target_label_seq": 188,
+            "donor_label_seq": 171,
+            "donor_auth_seq": 165,
+            "resname": "GLU"
+          },
+          "166": {
+            "target_label_seq": 189,
+            "donor_label_seq": 172,
+            "donor_auth_seq": 166,
+            "resname": "VAL"
+          },
+          "167": {
+            "target_label_seq": 190,
+            "donor_label_seq": 173,
+            "donor_auth_seq": 167,
+            "resname": "LEU"
+          },
+          "168": {
+            "target_label_seq": 191,
+            "donor_label_seq": 174,
+            "donor_auth_seq": 168,
+            "resname": "ALA"
+          },
+          "169": {
+            "target_label_seq": 192,
+            "donor_label_seq": 175,
+            "donor_auth_seq": 169,
+            "resname": "SER"
+          }
+        }
+      },
+      "author_number_or_short_motif_alone_sufficient": false
+    },
+    {
+      "target_pdb_id": "7D2V",
+      "donor_pdb_id": "5HU1",
+      "target": "BACE1",
+      "full_construct_alignment": "Needleman-Wunsch; match=2 mismatch=-1 gap=-2; deterministic diagonal/up/left tie order; label and author identifiers separately checked per chain",
+      "aligned_label_pair_count": 412,
+      "identical_label_pair_count": 412,
+      "full_label_map_sha256": "2941c664e6f0f2a855066fc2c3b728067a3001139650646eb31ebc2cc52e2eb4",
+      "explicit_chain_residue_mappings": {
+        "A": {
+          "156": {
+            "target_label_seq": 179,
+            "donor_label_seq": 175,
+            "donor_auth_seq": 217,
+            "resname": "GLY"
+          },
+          "157": {
+            "target_label_seq": 180,
+            "donor_label_seq": 176,
+            "donor_auth_seq": 218,
+            "resname": "ALA"
+          },
+          "158": {
+            "target_label_seq": 181,
+            "donor_label_seq": 177,
+            "donor_auth_seq": 219,
+            "resname": "GLY"
+          },
+          "159": {
+            "target_label_seq": 182,
+            "donor_label_seq": 178,
+            "donor_auth_seq": 220,
+            "resname": "PHE"
+          },
+          "160": {
+            "target_label_seq": 183,
+            "donor_label_seq": 179,
+            "donor_auth_seq": 221,
+            "resname": "PRO"
+          },
+          "161": {
+            "target_label_seq": 184,
+            "donor_label_seq": 180,
+            "donor_auth_seq": 222,
+            "resname": "LEU"
+          },
+          "162": {
+            "target_label_seq": 185,
+            "donor_label_seq": 181,
+            "donor_auth_seq": 223,
+            "resname": "ASN"
+          },
+          "163": {
+            "target_label_seq": 186,
+            "donor_label_seq": 182,
+            "donor_auth_seq": 224,
+            "resname": "GLN"
+          },
+          "164": {
+            "target_label_seq": 187,
+            "donor_label_seq": 183,
+            "donor_auth_seq": 225,
+            "resname": "SER"
+          },
+          "165": {
+            "target_label_seq": 188,
+            "donor_label_seq": 184,
+            "donor_auth_seq": 226,
+            "resname": "GLU"
+          },
+          "166": {
+            "target_label_seq": 189,
+            "donor_label_seq": 185,
+            "donor_auth_seq": 227,
+            "resname": "VAL"
+          },
+          "167": {
+            "target_label_seq": 190,
+            "donor_label_seq": 186,
+            "donor_auth_seq": 228,
+            "resname": "LEU"
+          },
+          "168": {
+            "target_label_seq": 191,
+            "donor_label_seq": 187,
+            "donor_auth_seq": 229,
+            "resname": "ALA"
+          },
+          "169": {
+            "target_label_seq": 192,
+            "donor_label_seq": 188,
+            "donor_auth_seq": 230,
+            "resname": "SER"
+          }
+        },
+        "B": {
+          "156": {
+            "target_label_seq": 179,
+            "donor_label_seq": 175,
+            "donor_auth_seq": 217,
+            "resname": "GLY"
+          },
+          "157": {
+            "target_label_seq": 180,
+            "donor_label_seq": 176,
+            "donor_auth_seq": 218,
+            "resname": "ALA"
+          },
+          "158": {
+            "target_label_seq": 181,
+            "donor_label_seq": 177,
+            "donor_auth_seq": 219,
+            "resname": "GLY"
+          },
+          "159": {
+            "target_label_seq": 182,
+            "donor_label_seq": 178,
+            "donor_auth_seq": 220,
+            "resname": "PHE"
+          },
+          "160": {
+            "target_label_seq": 183,
+            "donor_label_seq": 179,
+            "donor_auth_seq": 221,
+            "resname": "PRO"
+          },
+          "161": {
+            "target_label_seq": 184,
+            "donor_label_seq": 180,
+            "donor_auth_seq": 222,
+            "resname": "LEU"
+          },
+          "162": {
+            "target_label_seq": 185,
+            "donor_label_seq": 181,
+            "donor_auth_seq": 223,
+            "resname": "ASN"
+          },
+          "163": {
+            "target_label_seq": 186,
+            "donor_label_seq": 182,
+            "donor_auth_seq": 224,
+            "resname": "GLN"
+          },
+          "164": {
+            "target_label_seq": 187,
+            "donor_label_seq": 183,
+            "donor_auth_seq": 225,
+            "resname": "SER"
+          },
+          "165": {
+            "target_label_seq": 188,
+            "donor_label_seq": 184,
+            "donor_auth_seq": 226,
+            "resname": "GLU"
+          },
+          "166": {
+            "target_label_seq": 189,
+            "donor_label_seq": 185,
+            "donor_auth_seq": 227,
+            "resname": "VAL"
+          },
+          "167": {
+            "target_label_seq": 190,
+            "donor_label_seq": 186,
+            "donor_auth_seq": 228,
+            "resname": "LEU"
+          },
+          "168": {
+            "target_label_seq": 191,
+            "donor_label_seq": 187,
+            "donor_auth_seq": 229,
+            "resname": "ALA"
+          },
+          "169": {
+            "target_label_seq": 192,
+            "donor_label_seq": 188,
+            "donor_auth_seq": 230,
+            "resname": "SER"
+          }
+        }
+      },
+      "author_number_or_short_motif_alone_sufficient": false
+    },
+    {
+      "target_pdb_id": "7D5B",
+      "donor_pdb_id": "3ZKM",
+      "target": "BACE2",
+      "full_construct_alignment": "Needleman-Wunsch; match=2 mismatch=-1 gap=-2; deterministic diagonal/up/left tie order; label and author identifiers separately checked per chain",
+      "aligned_label_pair_count": 386,
+      "identical_label_pair_count": 386,
+      "full_label_map_sha256": "8dae004ed5f9de7c8a93185ad53038befd9f95a7c964ebc1dbdd8d433a0aca07",
+      "explicit_chain_residue_mappings": {
+        "A": {
+          "175": {
+            "target_label_seq": 163,
+            "donor_label_seq": 163,
+            "donor_auth_seq": 175,
+            "resname": "LEU"
+          },
+          "176": {
+            "target_label_seq": 164,
+            "donor_label_seq": 164,
+            "donor_auth_seq": 176,
+            "resname": "PRO"
+          },
+          "177": {
+            "target_label_seq": 165,
+            "donor_label_seq": 165,
+            "donor_auth_seq": 177,
+            "resname": "VAL"
+          },
+          "178": {
+            "target_label_seq": 166,
+            "donor_label_seq": 166,
+            "donor_auth_seq": 178,
+            "resname": "ALA"
+          },
+          "179": {
+            "target_label_seq": 167,
+            "donor_label_seq": 167,
+            "donor_auth_seq": 179,
+            "resname": "GLY"
+          },
+          "180": {
+            "target_label_seq": 168,
+            "donor_label_seq": 168,
+            "donor_auth_seq": 180,
+            "resname": "SER"
+          },
+          "181": {
+            "target_label_seq": 169,
+            "donor_label_seq": 169,
+            "donor_auth_seq": 181,
+            "resname": "GLY"
+          },
+          "182": {
+            "target_label_seq": 170,
+            "donor_label_seq": 170,
+            "donor_auth_seq": 182,
+            "resname": "THR"
+          },
+          "183": {
+            "target_label_seq": 171,
+            "donor_label_seq": 171,
+            "donor_auth_seq": 183,
+            "resname": "ASN"
+          },
+          "285": {
+            "target_label_seq": 273,
+            "donor_label_seq": 273,
+            "donor_auth_seq": 285,
+            "resname": "ASN"
+          },
+          "286": {
+            "target_label_seq": 274,
+            "donor_label_seq": 274,
+            "donor_auth_seq": 286,
+            "resname": "SER"
+          },
+          "287": {
+            "target_label_seq": 275,
+            "donor_label_seq": 275,
+            "donor_auth_seq": 287,
+            "resname": "GLU"
+          },
+          "288": {
+            "target_label_seq": 276,
+            "donor_label_seq": 276,
+            "donor_auth_seq": 288,
+            "resname": "THR"
+          },
+          "322": {
+            "target_label_seq": 310,
+            "donor_label_seq": 310,
+            "donor_auth_seq": 322,
+            "resname": "MET"
+          },
+          "323": {
+            "target_label_seq": 311,
+            "donor_label_seq": 311,
+            "donor_auth_seq": 323,
+            "resname": "MET"
+          },
+          "324": {
+            "target_label_seq": 312,
+            "donor_label_seq": 312,
+            "donor_auth_seq": 324,
+            "resname": "GLY"
+          },
+          "325": {
+            "target_label_seq": 313,
+            "donor_label_seq": 313,
+            "donor_auth_seq": 325,
+            "resname": "ALA"
+          },
+          "326": {
+            "target_label_seq": 314,
+            "donor_label_seq": 314,
+            "donor_auth_seq": 326,
+            "resname": "GLY"
+          },
+          "327": {
+            "target_label_seq": 315,
+            "donor_label_seq": 315,
+            "donor_auth_seq": 327,
+            "resname": "LEU"
+          },
+          "328": {
+            "target_label_seq": 316,
+            "donor_label_seq": 316,
+            "donor_auth_seq": 328,
+            "resname": "ASN"
+          },
+          "329": {
+            "target_label_seq": 317,
+            "donor_label_seq": 317,
+            "donor_auth_seq": 329,
+            "resname": "TYR"
+          },
+          "330": {
+            "target_label_seq": 318,
+            "donor_label_seq": 318,
+            "donor_auth_seq": 330,
+            "resname": "GLU"
+          }
+        },
+        "B": {
+          "175": {
+            "target_label_seq": 163,
+            "donor_label_seq": 163,
+            "donor_auth_seq": 175,
+            "resname": "LEU"
+          },
+          "176": {
+            "target_label_seq": 164,
+            "donor_label_seq": 164,
+            "donor_auth_seq": 176,
+            "resname": "PRO"
+          },
+          "177": {
+            "target_label_seq": 165,
+            "donor_label_seq": 165,
+            "donor_auth_seq": 177,
+            "resname": "VAL"
+          },
+          "178": {
+            "target_label_seq": 166,
+            "donor_label_seq": 166,
+            "donor_auth_seq": 178,
+            "resname": "ALA"
+          },
+          "179": {
+            "target_label_seq": 167,
+            "donor_label_seq": 167,
+            "donor_auth_seq": 179,
+            "resname": "GLY"
+          },
+          "180": {
+            "target_label_seq": 168,
+            "donor_label_seq": 168,
+            "donor_auth_seq": 180,
+            "resname": "SER"
+          },
+          "181": {
+            "target_label_seq": 169,
+            "donor_label_seq": 169,
+            "donor_auth_seq": 181,
+            "resname": "GLY"
+          },
+          "182": {
+            "target_label_seq": 170,
+            "donor_label_seq": 170,
+            "donor_auth_seq": 182,
+            "resname": "THR"
+          },
+          "183": {
+            "target_label_seq": 171,
+            "donor_label_seq": 171,
+            "donor_auth_seq": 183,
+            "resname": "ASN"
+          },
+          "285": {
+            "target_label_seq": 273,
+            "donor_label_seq": 273,
+            "donor_auth_seq": 285,
+            "resname": "ASN"
+          },
+          "286": {
+            "target_label_seq": 274,
+            "donor_label_seq": 274,
+            "donor_auth_seq": 286,
+            "resname": "SER"
+          },
+          "287": {
+            "target_label_seq": 275,
+            "donor_label_seq": 275,
+            "donor_auth_seq": 287,
+            "resname": "GLU"
+          },
+          "288": {
+            "target_label_seq": 276,
+            "donor_label_seq": 276,
+            "donor_auth_seq": 288,
+            "resname": "THR"
+          },
+          "322": {
+            "target_label_seq": 310,
+            "donor_label_seq": 310,
+            "donor_auth_seq": 322,
+            "resname": "MET"
+          },
+          "323": {
+            "target_label_seq": 311,
+            "donor_label_seq": 311,
+            "donor_auth_seq": 323,
+            "resname": "MET"
+          },
+          "324": {
+            "target_label_seq": 312,
+            "donor_label_seq": 312,
+            "donor_auth_seq": 324,
+            "resname": "GLY"
+          },
+          "325": {
+            "target_label_seq": 313,
+            "donor_label_seq": 313,
+            "donor_auth_seq": 325,
+            "resname": "ALA"
+          },
+          "326": {
+            "target_label_seq": 314,
+            "donor_label_seq": 314,
+            "donor_auth_seq": 326,
+            "resname": "GLY"
+          },
+          "327": {
+            "target_label_seq": 315,
+            "donor_label_seq": 315,
+            "donor_auth_seq": 327,
+            "resname": "LEU"
+          },
+          "328": {
+            "target_label_seq": 316,
+            "donor_label_seq": 316,
+            "donor_auth_seq": 328,
+            "resname": "ASN"
+          },
+          "329": {
+            "target_label_seq": 317,
+            "donor_label_seq": 317,
+            "donor_auth_seq": 329,
+            "resname": "TYR"
+          },
+          "330": {
+            "target_label_seq": 318,
+            "donor_label_seq": 318,
+            "donor_auth_seq": 330,
+            "resname": "GLU"
+          }
+        }
+      },
+      "author_number_or_short_motif_alone_sufficient": false
+    },
+    {
+      "target_pdb_id": "7D5B",
+      "donor_pdb_id": "3ZKN",
+      "target": "BACE2",
+      "full_construct_alignment": "Needleman-Wunsch; match=2 mismatch=-1 gap=-2; deterministic diagonal/up/left tie order; label and author identifiers separately checked per chain",
+      "aligned_label_pair_count": 386,
+      "identical_label_pair_count": 386,
+      "full_label_map_sha256": "8dae004ed5f9de7c8a93185ad53038befd9f95a7c964ebc1dbdd8d433a0aca07",
+      "explicit_chain_residue_mappings": {
+        "A": {
+          "175": {
+            "target_label_seq": 163,
+            "donor_label_seq": 163,
+            "donor_auth_seq": 175,
+            "resname": "LEU"
+          },
+          "176": {
+            "target_label_seq": 164,
+            "donor_label_seq": 164,
+            "donor_auth_seq": 176,
+            "resname": "PRO"
+          },
+          "177": {
+            "target_label_seq": 165,
+            "donor_label_seq": 165,
+            "donor_auth_seq": 177,
+            "resname": "VAL"
+          },
+          "178": {
+            "target_label_seq": 166,
+            "donor_label_seq": 166,
+            "donor_auth_seq": 178,
+            "resname": "ALA"
+          },
+          "179": {
+            "target_label_seq": 167,
+            "donor_label_seq": 167,
+            "donor_auth_seq": 179,
+            "resname": "GLY"
+          },
+          "180": {
+            "target_label_seq": 168,
+            "donor_label_seq": 168,
+            "donor_auth_seq": 180,
+            "resname": "SER"
+          },
+          "181": {
+            "target_label_seq": 169,
+            "donor_label_seq": 169,
+            "donor_auth_seq": 181,
+            "resname": "GLY"
+          },
+          "182": {
+            "target_label_seq": 170,
+            "donor_label_seq": 170,
+            "donor_auth_seq": 182,
+            "resname": "THR"
+          },
+          "183": {
+            "target_label_seq": 171,
+            "donor_label_seq": 171,
+            "donor_auth_seq": 183,
+            "resname": "ASN"
+          },
+          "285": {
+            "target_label_seq": 273,
+            "donor_label_seq": 273,
+            "donor_auth_seq": 285,
+            "resname": "ASN"
+          },
+          "286": {
+            "target_label_seq": 274,
+            "donor_label_seq": 274,
+            "donor_auth_seq": 286,
+            "resname": "SER"
+          },
+          "287": {
+            "target_label_seq": 275,
+            "donor_label_seq": 275,
+            "donor_auth_seq": 287,
+            "resname": "GLU"
+          },
+          "288": {
+            "target_label_seq": 276,
+            "donor_label_seq": 276,
+            "donor_auth_seq": 288,
+            "resname": "THR"
+          },
+          "322": {
+            "target_label_seq": 310,
+            "donor_label_seq": 310,
+            "donor_auth_seq": 322,
+            "resname": "MET"
+          },
+          "323": {
+            "target_label_seq": 311,
+            "donor_label_seq": 311,
+            "donor_auth_seq": 323,
+            "resname": "MET"
+          },
+          "324": {
+            "target_label_seq": 312,
+            "donor_label_seq": 312,
+            "donor_auth_seq": 324,
+            "resname": "GLY"
+          },
+          "325": {
+            "target_label_seq": 313,
+            "donor_label_seq": 313,
+            "donor_auth_seq": 325,
+            "resname": "ALA"
+          },
+          "326": {
+            "target_label_seq": 314,
+            "donor_label_seq": 314,
+            "donor_auth_seq": 326,
+            "resname": "GLY"
+          },
+          "327": {
+            "target_label_seq": 315,
+            "donor_label_seq": 315,
+            "donor_auth_seq": 327,
+            "resname": "LEU"
+          },
+          "328": {
+            "target_label_seq": 316,
+            "donor_label_seq": 316,
+            "donor_auth_seq": 328,
+            "resname": "ASN"
+          },
+          "329": {
+            "target_label_seq": 317,
+            "donor_label_seq": 317,
+            "donor_auth_seq": 329,
+            "resname": "TYR"
+          },
+          "330": {
+            "target_label_seq": 318,
+            "donor_label_seq": 318,
+            "donor_auth_seq": 330,
+            "resname": "GLU"
+          }
+        },
+        "B": {
+          "175": {
+            "target_label_seq": 163,
+            "donor_label_seq": 163,
+            "donor_auth_seq": 175,
+            "resname": "LEU"
+          },
+          "176": {
+            "target_label_seq": 164,
+            "donor_label_seq": 164,
+            "donor_auth_seq": 176,
+            "resname": "PRO"
+          },
+          "177": {
+            "target_label_seq": 165,
+            "donor_label_seq": 165,
+            "donor_auth_seq": 177,
+            "resname": "VAL"
+          },
+          "178": {
+            "target_label_seq": 166,
+            "donor_label_seq": 166,
+            "donor_auth_seq": 178,
+            "resname": "ALA"
+          },
+          "179": {
+            "target_label_seq": 167,
+            "donor_label_seq": 167,
+            "donor_auth_seq": 179,
+            "resname": "GLY"
+          },
+          "180": {
+            "target_label_seq": 168,
+            "donor_label_seq": 168,
+            "donor_auth_seq": 180,
+            "resname": "SER"
+          },
+          "181": {
+            "target_label_seq": 169,
+            "donor_label_seq": 169,
+            "donor_auth_seq": 181,
+            "resname": "GLY"
+          },
+          "182": {
+            "target_label_seq": 170,
+            "donor_label_seq": 170,
+            "donor_auth_seq": 182,
+            "resname": "THR"
+          },
+          "183": {
+            "target_label_seq": 171,
+            "donor_label_seq": 171,
+            "donor_auth_seq": 183,
+            "resname": "ASN"
+          },
+          "285": {
+            "target_label_seq": 273,
+            "donor_label_seq": 273,
+            "donor_auth_seq": 285,
+            "resname": "ASN"
+          },
+          "286": {
+            "target_label_seq": 274,
+            "donor_label_seq": 274,
+            "donor_auth_seq": 286,
+            "resname": "SER"
+          },
+          "287": {
+            "target_label_seq": 275,
+            "donor_label_seq": 275,
+            "donor_auth_seq": 287,
+            "resname": "GLU"
+          },
+          "288": {
+            "target_label_seq": 276,
+            "donor_label_seq": 276,
+            "donor_auth_seq": 288,
+            "resname": "THR"
+          },
+          "322": {
+            "target_label_seq": 310,
+            "donor_label_seq": 310,
+            "donor_auth_seq": 322,
+            "resname": "MET"
+          },
+          "323": {
+            "target_label_seq": 311,
+            "donor_label_seq": 311,
+            "donor_auth_seq": 323,
+            "resname": "MET"
+          },
+          "324": {
+            "target_label_seq": 312,
+            "donor_label_seq": 312,
+            "donor_auth_seq": 324,
+            "resname": "GLY"
+          },
+          "325": {
+            "target_label_seq": 313,
+            "donor_label_seq": 313,
+            "donor_auth_seq": 325,
+            "resname": "ALA"
+          },
+          "326": {
+            "target_label_seq": 314,
+            "donor_label_seq": 314,
+            "donor_auth_seq": 326,
+            "resname": "GLY"
+          },
+          "327": {
+            "target_label_seq": 315,
+            "donor_label_seq": 315,
+            "donor_auth_seq": 327,
+            "resname": "LEU"
+          },
+          "328": {
+            "target_label_seq": 316,
+            "donor_label_seq": 316,
+            "donor_auth_seq": 328,
+            "resname": "ASN"
+          },
+          "329": {
+            "target_label_seq": 317,
+            "donor_label_seq": 317,
+            "donor_auth_seq": 329,
+            "resname": "TYR"
+          },
+          "330": {
+            "target_label_seq": 318,
+            "donor_label_seq": 318,
+            "donor_auth_seq": 330,
+            "resname": "GLU"
+          }
+        }
+      },
+      "author_number_or_short_motif_alone_sufficient": false
+    },
+    {
+      "target_pdb_id": "7D5B",
+      "donor_pdb_id": "4BFB",
+      "target": "BACE2",
+      "full_construct_alignment": "Needleman-Wunsch; match=2 mismatch=-1 gap=-2; deterministic diagonal/up/left tie order; label and author identifiers separately checked per chain",
+      "aligned_label_pair_count": 386,
+      "identical_label_pair_count": 386,
+      "full_label_map_sha256": "8dae004ed5f9de7c8a93185ad53038befd9f95a7c964ebc1dbdd8d433a0aca07",
+      "explicit_chain_residue_mappings": {
+        "A": {
+          "175": {
+            "target_label_seq": 163,
+            "donor_label_seq": 163,
+            "donor_auth_seq": 175,
+            "resname": "LEU"
+          },
+          "176": {
+            "target_label_seq": 164,
+            "donor_label_seq": 164,
+            "donor_auth_seq": 176,
+            "resname": "PRO"
+          },
+          "177": {
+            "target_label_seq": 165,
+            "donor_label_seq": 165,
+            "donor_auth_seq": 177,
+            "resname": "VAL"
+          },
+          "178": {
+            "target_label_seq": 166,
+            "donor_label_seq": 166,
+            "donor_auth_seq": 178,
+            "resname": "ALA"
+          },
+          "179": {
+            "target_label_seq": 167,
+            "donor_label_seq": 167,
+            "donor_auth_seq": 179,
+            "resname": "GLY"
+          },
+          "180": {
+            "target_label_seq": 168,
+            "donor_label_seq": 168,
+            "donor_auth_seq": 180,
+            "resname": "SER"
+          },
+          "181": {
+            "target_label_seq": 169,
+            "donor_label_seq": 169,
+            "donor_auth_seq": 181,
+            "resname": "GLY"
+          },
+          "182": {
+            "target_label_seq": 170,
+            "donor_label_seq": 170,
+            "donor_auth_seq": 182,
+            "resname": "THR"
+          },
+          "183": {
+            "target_label_seq": 171,
+            "donor_label_seq": 171,
+            "donor_auth_seq": 183,
+            "resname": "ASN"
+          },
+          "285": {
+            "target_label_seq": 273,
+            "donor_label_seq": 273,
+            "donor_auth_seq": 285,
+            "resname": "ASN"
+          },
+          "286": {
+            "target_label_seq": 274,
+            "donor_label_seq": 274,
+            "donor_auth_seq": 286,
+            "resname": "SER"
+          },
+          "287": {
+            "target_label_seq": 275,
+            "donor_label_seq": 275,
+            "donor_auth_seq": 287,
+            "resname": "GLU"
+          },
+          "288": {
+            "target_label_seq": 276,
+            "donor_label_seq": 276,
+            "donor_auth_seq": 288,
+            "resname": "THR"
+          },
+          "322": {
+            "target_label_seq": 310,
+            "donor_label_seq": 310,
+            "donor_auth_seq": 322,
+            "resname": "MET"
+          },
+          "323": {
+            "target_label_seq": 311,
+            "donor_label_seq": 311,
+            "donor_auth_seq": 323,
+            "resname": "MET"
+          },
+          "324": {
+            "target_label_seq": 312,
+            "donor_label_seq": 312,
+            "donor_auth_seq": 324,
+            "resname": "GLY"
+          },
+          "325": {
+            "target_label_seq": 313,
+            "donor_label_seq": 313,
+            "donor_auth_seq": 325,
+            "resname": "ALA"
+          },
+          "326": {
+            "target_label_seq": 314,
+            "donor_label_seq": 314,
+            "donor_auth_seq": 326,
+            "resname": "GLY"
+          },
+          "327": {
+            "target_label_seq": 315,
+            "donor_label_seq": 315,
+            "donor_auth_seq": 327,
+            "resname": "LEU"
+          },
+          "328": {
+            "target_label_seq": 316,
+            "donor_label_seq": 316,
+            "donor_auth_seq": 328,
+            "resname": "ASN"
+          },
+          "329": {
+            "target_label_seq": 317,
+            "donor_label_seq": 317,
+            "donor_auth_seq": 329,
+            "resname": "TYR"
+          },
+          "330": {
+            "target_label_seq": 318,
+            "donor_label_seq": 318,
+            "donor_auth_seq": 330,
+            "resname": "GLU"
+          }
+        },
+        "B": {
+          "175": {
+            "target_label_seq": 163,
+            "donor_label_seq": 163,
+            "donor_auth_seq": 175,
+            "resname": "LEU"
+          },
+          "176": {
+            "target_label_seq": 164,
+            "donor_label_seq": 164,
+            "donor_auth_seq": 176,
+            "resname": "PRO"
+          },
+          "177": {
+            "target_label_seq": 165,
+            "donor_label_seq": 165,
+            "donor_auth_seq": 177,
+            "resname": "VAL"
+          },
+          "178": {
+            "target_label_seq": 166,
+            "donor_label_seq": 166,
+            "donor_auth_seq": 178,
+            "resname": "ALA"
+          },
+          "179": {
+            "target_label_seq": 167,
+            "donor_label_seq": 167,
+            "donor_auth_seq": 179,
+            "resname": "GLY"
+          },
+          "180": {
+            "target_label_seq": 168,
+            "donor_label_seq": 168,
+            "donor_auth_seq": 180,
+            "resname": "SER"
+          },
+          "181": {
+            "target_label_seq": 169,
+            "donor_label_seq": 169,
+            "donor_auth_seq": 181,
+            "resname": "GLY"
+          },
+          "182": {
+            "target_label_seq": 170,
+            "donor_label_seq": 170,
+            "donor_auth_seq": 182,
+            "resname": "THR"
+          },
+          "183": {
+            "target_label_seq": 171,
+            "donor_label_seq": 171,
+            "donor_auth_seq": 183,
+            "resname": "ASN"
+          },
+          "285": {
+            "target_label_seq": 273,
+            "donor_label_seq": 273,
+            "donor_auth_seq": 285,
+            "resname": "ASN"
+          },
+          "286": {
+            "target_label_seq": 274,
+            "donor_label_seq": 274,
+            "donor_auth_seq": 286,
+            "resname": "SER"
+          },
+          "287": {
+            "target_label_seq": 275,
+            "donor_label_seq": 275,
+            "donor_auth_seq": 287,
+            "resname": "GLU"
+          },
+          "288": {
+            "target_label_seq": 276,
+            "donor_label_seq": 276,
+            "donor_auth_seq": 288,
+            "resname": "THR"
+          },
+          "322": {
+            "target_label_seq": 310,
+            "donor_label_seq": 310,
+            "donor_auth_seq": 322,
+            "resname": "MET"
+          },
+          "323": {
+            "target_label_seq": 311,
+            "donor_label_seq": 311,
+            "donor_auth_seq": 323,
+            "resname": "MET"
+          },
+          "324": {
+            "target_label_seq": 312,
+            "donor_label_seq": 312,
+            "donor_auth_seq": 324,
+            "resname": "GLY"
+          },
+          "325": {
+            "target_label_seq": 313,
+            "donor_label_seq": 313,
+            "donor_auth_seq": 325,
+            "resname": "ALA"
+          },
+          "326": {
+            "target_label_seq": 314,
+            "donor_label_seq": 314,
+            "donor_auth_seq": 326,
+            "resname": "GLY"
+          },
+          "327": {
+            "target_label_seq": 315,
+            "donor_label_seq": 315,
+            "donor_auth_seq": 327,
+            "resname": "LEU"
+          },
+          "328": {
+            "target_label_seq": 316,
+            "donor_label_seq": 316,
+            "donor_auth_seq": 328,
+            "resname": "ASN"
+          },
+          "329": {
+            "target_label_seq": 317,
+            "donor_label_seq": 317,
+            "donor_auth_seq": 329,
+            "resname": "TYR"
+          },
+          "330": {
+            "target_label_seq": 318,
+            "donor_label_seq": 318,
+            "donor_auth_seq": 330,
+            "resname": "GLU"
+          }
+        }
+      },
+      "author_number_or_short_motif_alone_sufficient": false
+    },
+    {
+      "target_pdb_id": "7D5B",
+      "donor_pdb_id": "7N4N",
+      "target": "BACE2",
+      "full_construct_alignment": "Needleman-Wunsch; match=2 mismatch=-1 gap=-2; deterministic diagonal/up/left tie order; label and author identifiers separately checked per chain",
+      "aligned_label_pair_count": 386,
+      "identical_label_pair_count": 386,
+      "full_label_map_sha256": "8dae004ed5f9de7c8a93185ad53038befd9f95a7c964ebc1dbdd8d433a0aca07",
+      "explicit_chain_residue_mappings": {
+        "A": {
+          "175": {
+            "target_label_seq": 163,
+            "donor_label_seq": 163,
+            "donor_auth_seq": 175,
+            "resname": "LEU"
+          },
+          "176": {
+            "target_label_seq": 164,
+            "donor_label_seq": 164,
+            "donor_auth_seq": 176,
+            "resname": "PRO"
+          },
+          "177": {
+            "target_label_seq": 165,
+            "donor_label_seq": 165,
+            "donor_auth_seq": 177,
+            "resname": "VAL"
+          },
+          "178": {
+            "target_label_seq": 166,
+            "donor_label_seq": 166,
+            "donor_auth_seq": 178,
+            "resname": "ALA"
+          },
+          "179": {
+            "target_label_seq": 167,
+            "donor_label_seq": 167,
+            "donor_auth_seq": 179,
+            "resname": "GLY"
+          },
+          "180": {
+            "target_label_seq": 168,
+            "donor_label_seq": 168,
+            "donor_auth_seq": 180,
+            "resname": "SER"
+          },
+          "181": {
+            "target_label_seq": 169,
+            "donor_label_seq": 169,
+            "donor_auth_seq": 181,
+            "resname": "GLY"
+          },
+          "182": {
+            "target_label_seq": 170,
+            "donor_label_seq": 170,
+            "donor_auth_seq": 182,
+            "resname": "THR"
+          },
+          "183": {
+            "target_label_seq": 171,
+            "donor_label_seq": 171,
+            "donor_auth_seq": 183,
+            "resname": "ASN"
+          },
+          "285": {
+            "target_label_seq": 273,
+            "donor_label_seq": 273,
+            "donor_auth_seq": 285,
+            "resname": "ASN"
+          },
+          "286": {
+            "target_label_seq": 274,
+            "donor_label_seq": 274,
+            "donor_auth_seq": 286,
+            "resname": "SER"
+          },
+          "287": {
+            "target_label_seq": 275,
+            "donor_label_seq": 275,
+            "donor_auth_seq": 287,
+            "resname": "GLU"
+          },
+          "288": {
+            "target_label_seq": 276,
+            "donor_label_seq": 276,
+            "donor_auth_seq": 288,
+            "resname": "THR"
+          },
+          "322": {
+            "target_label_seq": 310,
+            "donor_label_seq": 310,
+            "donor_auth_seq": 322,
+            "resname": "MET"
+          },
+          "323": {
+            "target_label_seq": 311,
+            "donor_label_seq": 311,
+            "donor_auth_seq": 323,
+            "resname": "MET"
+          },
+          "324": {
+            "target_label_seq": 312,
+            "donor_label_seq": 312,
+            "donor_auth_seq": 324,
+            "resname": "GLY"
+          },
+          "325": {
+            "target_label_seq": 313,
+            "donor_label_seq": 313,
+            "donor_auth_seq": 325,
+            "resname": "ALA"
+          },
+          "326": {
+            "target_label_seq": 314,
+            "donor_label_seq": 314,
+            "donor_auth_seq": 326,
+            "resname": "GLY"
+          },
+          "327": {
+            "target_label_seq": 315,
+            "donor_label_seq": 315,
+            "donor_auth_seq": 327,
+            "resname": "LEU"
+          },
+          "328": {
+            "target_label_seq": 316,
+            "donor_label_seq": 316,
+            "donor_auth_seq": 328,
+            "resname": "ASN"
+          },
+          "329": {
+            "target_label_seq": 317,
+            "donor_label_seq": 317,
+            "donor_auth_seq": 329,
+            "resname": "TYR"
+          },
+          "330": {
+            "target_label_seq": 318,
+            "donor_label_seq": 318,
+            "donor_auth_seq": 330,
+            "resname": "GLU"
+          }
+        }
+      },
+      "author_number_or_short_motif_alone_sufficient": false
+    }
+  ]
+}

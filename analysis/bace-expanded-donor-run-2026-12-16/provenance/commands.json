@@ -1,0 +1,13 @@
+{
+  "schema": "reversible-iris-color-change/bace-expanded-commands/1",
+  "raw_acquisition": "One-time 2026-12-16 HTTPS retrieval of eight files.rcsb.org mmCIFs; immutable bytes and retrieval metadata are pinned in source_provenance.json; generation never downloads",
+  "scientific_driver": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -S analysis/run_bace_expanded_donor.py --execute",
+  "receipt_regeneration": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -S analysis/run_bace_expanded_donor.py --finalize",
+  "standalone_verifier": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/verify_bace_expanded_donor.py --receipt-sha256 <release-receipt-sha256> --json",
+  "focused_tests": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -m unittest analysis.test_bace_expanded_donor -v",
+  "historical_wave14_verifier": "python -B -S analysis/verify_bace_template_feasibility.py --receipt-sha256 1dd55035fcc2039378de45c08c77f0bd65d803433b95e664e9b5a8240b2dc6c5 --json",
+  "historical_wave13_verifier": "python -B -S analysis/verify_bace_receptor_state_policy.py --receipt-sha256 c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe --json",
+  "unified_receipt_verifier": "python -B analysis/verify_wave_receipts.py --check-explorer --json",
+  "external_pin": ".github/workflows/bace-expanded-donor.yml contains the final literal receipt SHA-256",
+  "mutation_test_pin_policy": "in-process no-pin calls are temporary mutation tests only; production CLI always requires --receipt-sha256"
+}

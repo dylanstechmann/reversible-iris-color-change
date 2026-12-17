@@ -21,6 +21,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -29,6 +30,27 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_ANALYSIS_DIR = Path(__file__).resolve().parent
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+
+ADDITIVE_WAVE15_SPECS = (
+    {
+        "name": "expanded_donor",
+        "run": "bace-expanded-donor-run-2026-12-16",
+        "verifier": "verify_bace_expanded_donor.py",
+        "receipt_sha256": "5f747f44c789636ffbd2c8b930d38d6f1bdc9918ff0844413e4a67d052eabfd5",
+    },
+    {
+        "name": "human_iris_expression",
+        "run": "bace-human-iris-expression-run-2026-12-17",
+        "verifier": "verify_bace_human_iris_expression.py",
+        "receipt_sha256": "95b357d190561deee7625a24cd004072c393445e6472ac3aa9521e94290e6432",
+    },
+    {
+        "name": "esmfold2_hypotheses",
+        "run": "bace-esmfold2-hypotheses-run-2026-12-17",
+        "verifier": "verify_bace_esmfold2_hypotheses.py",
+        "receipt_sha256": "bedc4fec1162d00866fa0f0ffca5b37b3575d663e231af3e0b07f18a46609384",
+    },
+)
 
 TRACKED_INPUT_PINS: dict[str, dict[str, str]] = {
     "coupled-pk-optics-run-2026-12-06": {
@@ -307,6 +329,91 @@ def verify_explorer_determinism(repo_root: Path) -> tuple[dict[str, Any], list[s
     }, errors
 
 
+def verify_additive_wave15(
+    analysis_dir: Path,
+    repo_root: Path,
+    *,
+    timeout_seconds: int = 600,
+) -> dict[str, Any]:
+    errors: list[str] = []
+    dossiers: list[dict[str, Any]] = []
+    receipt_hashes: dict[str, str] = {}
+    for spec in ADDITIVE_WAVE15_SPECS:
+        name = spec["name"]
+        receipt_path = analysis_dir / spec["run"] / "receipt.json"
+        verifier_path = analysis_dir / spec["verifier"]
+        expected = spec["receipt_sha256"]
+        item: dict[str, Any] = {
+            "name": name,
+            "run": spec["run"],
+            "receipt": f"analysis/{spec['run']}/receipt.json",
+            "verifier": f"analysis/{spec['verifier']}",
+            "expected_receipt_sha256": expected,
+            "receipt_sha256": None,
+            "hash_matches": False,
+            "verifier_returncode": None,
+            "verifier_ok": False,
+            "verifier_status": None,
+            "ok": False,
+        }
+        if not receipt_path.is_file():
+            errors.append(f"additive Wave15 receipt missing: {name}: {receipt_path}")
+            dossiers.append(item)
+            continue
+        actual = sha256_file(receipt_path)
+        item["receipt_sha256"] = actual
+        receipt_hashes[name] = actual
+        item["hash_matches"] = actual == expected
+        if not item["hash_matches"]:
+            errors.append(
+                f"additive Wave15 receipt SHA-256 mismatch: {name} "
+                f"(expected {expected}, got {actual})"
+            )
+        if not verifier_path.is_file():
+            errors.append(f"additive Wave15 standalone verifier missing: {name}: {verifier_path}")
+            dossiers.append(item)
+            continue
+        try:
+            proc = subprocess.run(
+                [sys.executable, "-B", str(verifier_path),
+                 "--receipt-sha256", expected, "--json"],
+                cwd=repo_root,
+                capture_output=True,
+                text=True,
+                timeout=timeout_seconds,
+                check=False,
+            )
+        except subprocess.TimeoutExpired:
+            errors.append(f"additive Wave15 standalone verifier timed out: {name}")
+            dossiers.append(item)
+            continue
+        item["verifier_returncode"] = proc.returncode
+        payload: Any = None
+        try:
+            payload = json.loads(proc.stdout)
+        except (ValueError, json.JSONDecodeError) as exc:
+            errors.append(f"additive Wave15 standalone verifier JSON parse failure: {name}: {exc}")
+        if isinstance(payload, dict):
+            item["verifier_ok"] = payload.get("ok") is True
+            item["verifier_status"] = payload.get("status")
+            item["verifier_result"] = payload
+        if proc.returncode != 0 or not item["verifier_ok"]:
+            detail = proc.stderr.strip() or proc.stdout.strip()
+            errors.append(
+                f"additive Wave15 standalone verifier failed: {name} "
+                f"(returncode {proc.returncode}): {detail}"
+            )
+        item["ok"] = item["hash_matches"] and proc.returncode == 0 and item["verifier_ok"]
+        dossiers.append(item)
+    return {
+        "schema": "reversible-iris-color-change/wave-receipt-additive-verification/1",
+        "ok": len(errors) == 0,
+        "dossiers": dossiers,
+        "receipt_hashes": receipt_hashes,
+        "errors": errors,
+    }
+
+
 def verify_all_wave_receipts(
     analysis_dir: Path = DEFAULT_ANALYSIS_DIR,
     repo_root: Path = REPO_ROOT,
@@ -314,9 +421,13 @@ def verify_all_wave_receipts(
     glob_pattern: str = "*-2026-12-*/receipt.json",
     min_runs: int = 14,
     check_explorer: bool = False,
+    verify_additive: bool | None = None,
 ) -> dict[str, Any]:
-    # Explicitly separate additive dossiers with their own verifiers/accounting.
-    additive_receipts_outside_unified = {'bace-pair-readiness-run-2026-12-15', 'bace-verubecestat-redocking-run-2026-12-15', 'bace-receptor-state-policy-run-2026-12-16', 'bace-template-feasibility-run-2026-12-16'}
+    # Explicitly exclude additive dossiers from the historical Wave 1-9 counts
+    # (14 runs / 85 outputs / 21 tracked input pins). These dossiers have their
+    # own standalone verifiers and receipts and are verified separately in the
+    # additive Wave15 lane below.
+    additive_receipts_outside_unified = {'bace-pair-readiness-run-2026-12-15', 'bace-verubecestat-redocking-run-2026-12-15', 'bace-receptor-state-policy-run-2026-12-16', 'bace-template-feasibility-run-2026-12-16', 'bace-expanded-donor-run-2026-12-16', 'bace-human-iris-expression-run-2026-12-17', 'bace-esmfold2-hypotheses-run-2026-12-17'}
     receipt_paths = sorted(path for path in analysis_dir.glob(glob_pattern) if path.parent.name not in additive_receipts_outside_unified)
     errors: list[str] = []
     if len(receipt_paths) < min_runs:
@@ -340,13 +451,31 @@ def verify_all_wave_receipts(
         explorer_report, explorer_errors = verify_explorer_determinism(repo_root)
         errors.extend(explorer_errors)
 
+    if verify_additive is None:
+        verify_additive = (
+            analysis_dir.resolve() == DEFAULT_ANALYSIS_DIR.resolve()
+            or any((analysis_dir / spec["run"] / "receipt.json").is_file()
+                   for spec in ADDITIVE_WAVE15_SPECS)
+        )
+    additive_report: dict[str, Any] | None = None
+    if verify_additive:
+        additive_report = verify_additive_wave15(analysis_dir, repo_root)
+        errors.extend(additive_report["errors"])
+
     return {
         "schema": "reversible-iris-color-change/wave-receipt-verification/1",
         "ok": len(errors) == 0,
         "runs_verified": len(runs),
         "outputs_verified": total_outputs,
         "tracked_input_pins_verified": total_tracked_pins,
+        "historical_counts": {"runs": 14, "outputs": 85, "tracked_input_pins": 21},
+        "historical_count_exclusion": {
+            "excluded_from_historical_counts": sorted(additive_receipts_outside_unified),
+            "reason": "Additive dossiers have standalone verifiers and separate receipts; they are excluded from the historical Wave 1-9 14/85/21 counts and verified in the additive_wave15 lane.",
+            "additive_wave15_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE15_SPECS],
+        },
         "runs": runs,
+        "additive_wave15": additive_report,
         "explorer": explorer_report,
         "errors": errors,
     }
@@ -359,6 +488,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--glob", default="*-2026-12-*/receipt.json")
     parser.add_argument("--min-runs", type=int, default=14)
     parser.add_argument("--check-explorer", action="store_true")
+    parser.add_argument("--skip-additive-wave15", action="store_true")
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args(argv)
 
@@ -368,6 +498,7 @@ def main(argv: list[str] | None = None) -> int:
         glob_pattern=args.glob,
         min_runs=args.min_runs,
         check_explorer=args.check_explorer,
+        verify_additive=False if args.skip_additive_wave15 else None,
     )
 
     if args.as_json:
@@ -379,6 +510,12 @@ def main(argv: list[str] | None = None) -> int:
             f"{result['runs_verified']} runs, {result['outputs_verified']} outputs, "
             f"{result['tracked_input_pins_verified']} tracked input pins verified."
         )
+        if result["additive_wave15"] is not None:
+            add = result["additive_wave15"]
+            print(
+                f"Additive Wave15 standalone verifier lane {'OK' if add['ok'] else 'FAILED'}: "
+                f"{len(add['dossiers'])} dossiers"
+            )
         if result["explorer"] is not None:
             ex = result["explorer"]
             print(

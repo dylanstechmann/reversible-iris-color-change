@@ -1,0 +1,478 @@
+{
+  "cctbx_validators": {
+    "cablam": {
+      "flat_result_count": 382,
+      "log": "/tmp/bace-esmfold2-bace-run-2026-12-17/validation/7D5B_seed20261219/cctbx-cablam.log",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "ca_geom_outliers_percentage": 0.7853403141361256,
+          "cablam_disfavored_percentage": 6.806282722513089,
+          "cablam_outliers_percentage": 1.832460732984293,
+          "num_ca_geom_outliers": 3,
+          "num_cablam_disfavored": 26,
+          "num_cablam_outliers": 7,
+          "num_residues": 382
+        }
+      },
+      "validation_type": "cablam",
+      "wall_seconds": 0.8626351879793219
+    },
+    "cbetadev": {
+      "flat_result_count": 350,
+      "log": "/tmp/bace-esmfold2-bace-run-2026-12-17/validation/7D5B_seed20261219/cctbx-cbetadev.log",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "num_cbeta_residues": 350,
+          "num_outliers": 0,
+          "outlier_goal": 0,
+          "outlier_percentage": 0.0
+        }
+      },
+      "validation_type": "cbetadev",
+      "wall_seconds": 0.6389537390205078
+    },
+    "chiral_validation": {
+      "flat_result_count": 0,
+      "log": "/tmp/bace-esmfold2-bace-run-2026-12-17/validation/7D5B_seed20261219/cctbx-chiral_validation.log",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "num_chiral_centers": 404,
+          "num_handedness_outliers": 0,
+          "num_outliers": 0,
+          "num_pseudochiral_outliers": 0,
+          "num_tetrahedral_outliers": 0,
+          "num_total": 460
+        }
+      },
+      "validation_type": "chirality",
+      "wall_seconds": 1.5242323179845698
+    },
+    "clashscore2": {
+      "log": "/tmp/bace-esmfold2-bace-run-2026-12-17/validation/7D5B_seed20261219/cctbx-clashscore2.log",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "clashscore": 4.577046957111375,
+          "num_clashes": 27
+        }
+      },
+      "validation_type": "clashscore",
+      "wall_seconds": 6.770927268953528
+    },
+    "iotbx_parse": {
+      "all_coordinates_finite": true,
+      "atom_count": 2996,
+      "chain_ids": [
+        "A",
+        "L"
+      ],
+      "model_count": 1,
+      "status": "passed"
+    },
+    "ligand_66F": {
+      "json": "/tmp/bace-esmfold2-bace-run-2026-12-17/validation/7D5B_seed20261219/ligand-cctbx.json",
+      "log": "/tmp/bace-esmfold2-bace-run-2026-12-17/validation/7D5B_seed20261219/validate-ligand-cctbx.log",
+      "returncode": 0,
+      "wall_seconds": 0.3629307870287448
+    },
+    "mp_geo": {
+      "log": "/tmp/bace-esmfold2-bace-run-2026-12-17/validation/7D5B_seed20261219/cctbx-mp_geo.log",
+      "outlier_line_count": 92,
+      "outlier_lines": [
+        "prediction.cif: A:   1: : :ALA:N--CA:1.536:4.122:PROTEIN",
+        "prediction.cif: A:   8: : :ASP:C--N:1.392:4.486:PROTEIN",
+        "prediction.cif: A:  25: : :GLY:C--N:1.260:4.928:PROTEIN",
+        "prediction.cif: A:  27: : :PRO:N--CA:1.535:4.587:PROTEIN",
+        "prediction.cif: A:  28: : :PRO:C--N:1.442:6.294:PROTEIN",
+        "prediction.cif: A:  28: : :PRO:N--CD:1.406:4.802:PROTEIN",
+        "prediction.cif: A:  29: : :GLN:C--N:1.252:5.531:PROTEIN",
+        "prediction.cif: A:  29: : :GLN:CD--NE2:1.221:5.117:PROTEIN",
+        "prediction.cif: A:  31: : :LEU:C--N:1.405:5.434:PROTEIN",
+        "prediction.cif: A:  32: : :GLN:C--N:1.233:6.847:PROTEIN",
+        "prediction.cif: A:  35: : :VAL:C--N:1.268:4.367:PROTEIN",
+        "prediction.cif: A:  47: : :THR:N--CA:1.379:4.171:PROTEIN",
+        "prediction.cif: A:  55: : :TYR:CB--CG:1.602:4.076:PROTEIN",
+        "prediction.cif: A:  57: : :ASP:C--N:1.217:7.996:PROTEIN",
+        "prediction.cif: A:  60: : :ARG:CZ--NH2:1.393:4.859:PROTEIN",
+        "prediction.cif: A:  63: : :THR:C--N:1.409:5.689:PROTEIN",
+        "prediction.cif: A:  64: : :TYR:C--N:1.389:4.312:PROTEIN",
+        "prediction.cif: A:  65: : :ARG:CZ--NH1:1.400:5.485:PROTEIN",
+        "prediction.cif: A:  73: : :VAL:C--N:1.264:4.645:PROTEIN",
+        "prediction.cif: A:  83: : :PHE:C--N:1.270:4.191:PROTEIN",
+        "prediction.cif: A:  88: : :LEU:N--CA:1.380:4.097:PROTEIN",
+        "prediction.cif: A:  93: : :LYS:CA--CB:1.440:4.492:PROTEIN",
+        "prediction.cif: A: 106: : :ILE:C--N:1.394:4.624:PROTEIN",
+        "prediction.cif: A: 107: : :PHE:CG--CD2:1.283:4.820:PROTEIN",
+        "prediction.cif: A: 108: : :GLU:CA--C:1.428:4.638:PROTEIN",
+        "prediction.cif: A: 113: : :PHE:C--N:1.418:6.353:PROTEIN",
+        "prediction.cif: A: 121: : :GLY:C--N:1.398:4.897:PROTEIN",
+        "prediction.cif: A: 133: : :PRO:C--N:1.236:6.585:PROTEIN",
+        "prediction.cif: A: 133: : :PRO:CA--CB:1.630:4.996:PROTEIN",
+        "prediction.cif: A: 137: : :LEU:C--N:1.267:4.441:PROTEIN",
+        "prediction.cif: A: 144: : :LEU:C--N:1.218:7.934:PROTEIN",
+        "prediction.cif: A: 145: : :VAL:C--N:1.414:6.092:PROTEIN",
+        "prediction.cif: A: 149: : :ASN:C--N:1.410:5.784:PROTEIN",
+        "prediction.cif: A: 154: : :PHE:C--N:1.393:4.598:PROTEIN",
+        "prediction.cif: A: 185: : :TYR:C--N:1.256:5.188:PROTEIN",
+        "prediction.cif: A: 186: : :LYS:C--N:1.389:4.284:PROTEIN",
+        "prediction.cif: A: 203: : :GLU:C--N:1.399:5.036:PROTEIN",
+        "prediction.cif: A: 210: : :GLY:N--CA:1.524:4.573:PROTEIN",
+        "prediction.cif: A: 217: : :ASP:CA--C:1.624:4.731:PROTEIN",
+        "prediction.cif: A: 217: : :ASP:N--CA:1.366:4.860:PROTEIN",
+        "prediction.cif: A: 219: : :ARG:CZ--NH2:1.255:5.757:PROTEIN",
+        "prediction.cif: A: 219: : :ARG:NE--CZ:1.376:4.508:PROTEIN",
+        "prediction.cif: A: 224: : :ASP:C--N:1.392:4.481:PROTEIN",
+        "prediction.cif: A: 241: : :VAL:C--N:1.448:8.517:PROTEIN",
+        "prediction.cif: A: 245: : :VAL:C--N:1.390:4.374:PROTEIN",
+        "prediction.cif: A: 248: : :ALA:C--N:1.263:4.692:PROTEIN",
+        "prediction.cif: A: 248: : :ALA:N--CA:1.549:4.805:PROTEIN",
+        "prediction.cif: A: 250: : :ALA:CA--C:1.418:5.100:PROTEIN",
+        "prediction.cif: A: 250: : :ALA:N--CA:1.540:4.298:PROTEIN",
+        "prediction.cif: A: 251: : :ARG:CD--NE:1.401:4.046:PROTEIN",
+        "prediction.cif: A: 252: : :ALA:C--N:1.254:5.335:PROTEIN",
+        "prediction.cif: A: 258: : :PHE:C--N:1.258:5.086:PROTEIN",
+        "prediction.cif: A: 258: : :PHE:C--O:1.322:4.530:PROTEIN",
+        "prediction.cif: A: 263: : :TRP:C--N:1.259:4.980:PROTEIN",
+        "prediction.cif: A: 263: : :TRP:NE1--CE2:1.292:7.086:PROTEIN",
+        "prediction.cif: A: 278: : :TRP:CG--CD2:1.349:4.691:PROTEIN",
+        "prediction.cif: A: 281: : :PHE:C--N:1.259:4.981:PROTEIN",
+        "prediction.cif: A: 284: : :ILE:C--N:1.270:4.249:PROTEIN",
+        "prediction.cif: A: 295: : :ARG:C--N:1.255:5.308:PROTEIN",
+        "prediction.cif: A: 295: : :ARG:NE--CZ:1.260:6.019:PROTEIN",
+        "prediction.cif: A: 307: : :ILE:C--N:1.398:4.921:PROTEIN",
+        "prediction.cif: A: 311: : :MET:C--N:1.268:4.386:PROTEIN",
+        "prediction.cif: A: 316: : :ASN:N--CA:1.538:4.220:PROTEIN",
+        "prediction.cif: A: 318: : :GLU:C--N:1.223:7.537:PROTEIN",
+        "prediction.cif: A: 318: : :GLU:CD--OE1:1.172:4.066:PROTEIN",
+        "prediction.cif: A: 344: : :ILE:C--N:1.237:6.566:PROTEIN",
+        "prediction.cif: A: 347: : :ARG:CD--NE:1.367:6.470:PROTEIN",
+        "prediction.cif: A: 362: : :ILE:CA--C:1.632:5.075:PROTEIN",
+        "prediction.cif: A: 385: : :PRO:N--CD:1.545:5.158:PROTEIN",
+        "prediction.cif: A:  26: : :THR:CA-C-N:123.713:4.542:PROTEIN",
+        "prediction.cif: A:  27: : :PRO:O-C-N:115.717:4.552:PROTEIN",
+        "prediction.cif: A:  29: : :GLN:OE1-CD-NE2:127.004:4.404:PROTEIN",
+        "prediction.cif: A:  53: : :ASP:CA-CB-CG:116.632:4.032:PROTEIN",
+        "prediction.cif: A:  70: : :ASP:CA-CB-CG:118.943:6.343:PROTEIN",
+        "prediction.cif: A:  80: : :TRP:CB-CG-CD2:133.177:4.555:PROTEIN",
+        "prediction.cif: A:  80: : :TRP:CD2-CE2-CZ2:126.992:4.592:PROTEIN",
+        "prediction.cif: A:  80: : :TRP:CG-CD2-CE2:112.375:4.313:PROTEIN",
+        "prediction.cif: A: 116: : :GLY:O-C-N:129.613:4.133:PROTEIN",
+        "prediction.cif: A: 214: : :LEU:O-C-N:129.652:4.157:PROTEIN",
+        "prediction.cif: A: 257: : :GLU:C-CA-CB:102.210:4.153:PROTEIN",
+        "prediction.cif: A: 267: : :GLN:OE1-CD-NE2:117.096:5.504:PROTEIN",
+        "prediction.cif: A: 275: : :GLU:C-N-CA:113.108:4.773:PROTEIN",
+        "prediction.cif: A: 278: : :TRP:CE3-CZ3-CH2:127.127:4.636:PROTEIN",
+        "prediction.cif: A: 279: : :SER:O-C-N:129.594:4.121:PROTEIN",
+        "prediction.cif: A: 291: : :GLU:O-C-N:115.169:4.894:PROTEIN",
+        "prediction.cif: A: 295: : :ARG:O-C-N:130.061:4.413:PROTEIN",
+        "prediction.cif: A: 297: : :PHE:CA-CB-CG:118.872:5.072:PROTEIN",
+        "prediction.cif: A: 347: : :ARG:CD-NE-CZ:131.182:4.844:PROTEIN",
+        "prediction.cif: A: 347: : :ARG:NE-CZ-NH1:116.315:5.185:PROTEIN",
+        "prediction.cif: A: 347: : :ARG:NE-CZ-NH2:125.044:6.493:PROTEIN",
+        "prediction.cif: A: 362: : :ILE:O-C-N:129.625:4.141:PROTEIN",
+        "prediction.cif: A: 365: : :ALA:O-C-N:129.462:4.039:PROTEIN"
+      ],
+      "returncode": 0,
+      "wall_seconds": 1.632285938016139
+    },
+    "omegalyze": {
+      "flat_result_count": 4,
+      "log": "/tmp/bace-esmfold2-bace-run-2026-12-17/validation/7D5B_seed20261219/cctbx-omegalyze.log",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "num_cis_general": 1,
+          "num_cis_proline": 3,
+          "num_general": 365,
+          "num_proline": 20,
+          "num_twisted_general": 0,
+          "num_twisted_proline": 0
+        }
+      },
+      "validation_type": "omegalyze",
+      "wall_seconds": 0.6014149030088447
+    },
+    "rama_z": {
+      "log": "/tmp/bace-esmfold2-bace-run-2026-12-17/validation/7D5B_seed20261219/cctbx-rama_z.log",
+      "returncode": 0,
+      "stdout": "Starting /tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/mmtbx/command_line/rama_z.py\non Thu Dec 17 05:09:45 2026 by vscode\n===============================================================================\n\nProcessing files:\n-------------------------------------------------------------------------------\n\n  Found model, /tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219/prediction.cif\n\nProcessing PHIL parameters:\n-------------------------------------------------------------------------------\n\n  No PHIL parameters found\n\nFinal processed PHIL parameters:\n-------------------------------------------------------------------------------\n  data_manager {\n    model {\n      file = \"/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219/prediction.cif\"\n    }\n    default_model = \"/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219/prediction.cif\"\n  }\n\n\nStarting job\n===============================================================================\nValidating inputs\nInputs OK\n\nRama-Z values with (uncertainties):\nInterpretation: poor |Rama-Z| > 3; suspicious 2 < |Rama-Z| < 3; good |Rama-Z| < 2.\nScores below are scaled independently, so they are not related in a simple way.\n  whole:  0.30 (0.42), residues: 384\n  helix: -0.57 (0.81), residues: 31\n  sheet:  0.71 (0.52), residues: 99\n  loop :  0.17 (0.39), residues: 254\n\n===============================================================================\nJob complete\nusr+sys time: 2.12 seconds\nwall clock time: 2.12 seconds\n",
+      "wall_seconds": 1.0580776520073414
+    },
+    "ramalyze": {
+      "flat_result_count": 384,
+      "log": "/tmp/bace-esmfold2-bace-run-2026-12-17/validation/7D5B_seed20261219/cctbx-ramalyze.log",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "favored_goal": "> 98%",
+          "favored_percentage": 98.17708333333334,
+          "num_allowed": 6,
+          "num_favored": 377,
+          "num_outliers": 1,
+          "num_residues": 384,
+          "outlier_goal": "< 0.2%",
+          "outlier_percentage": 0.26041666666666663
+        }
+      },
+      "validation_type": "ramalyze",
+      "wall_seconds": 0.8574852849706076
+    },
+    "restraints_combined": {
+      "classes": {
+        "angles": {
+          "ligand_66F_outlier_count": 0,
+          "ligand_66F_outliers": [],
+          "outlier_count": 81,
+          "summary_results": {
+            "": {
+              "num_outliers": 81,
+              "num_total": 4195
+            }
+          }
+        },
+        "bonds": {
+          "ligand_66F_outlier_count": 0,
+          "ligand_66F_outliers": [],
+          "outlier_count": 168,
+          "summary_results": {
+            "": {
+              "num_outliers": 168,
+              "num_total": 3076
+            }
+          }
+        },
+        "chiralities": {
+          "ligand_66F_outlier_count": 0,
+          "ligand_66F_outliers": [],
+          "outlier_count": 0,
+          "summary_results": {
+            "": {
+              "num_chiral_centers": 404,
+              "num_handedness_outliers": 0,
+              "num_outliers": 0,
+              "num_pseudochiral_outliers": 0,
+              "num_tetrahedral_outliers": 0,
+              "num_total": 460
+            }
+          }
+        },
+        "dihedrals": {
+          "ligand_66F_outlier_count": 0,
+          "ligand_66F_outliers": [],
+          "outlier_count": 1,
+          "summary_results": {
+            "": {
+              "num_outliers": 1,
+              "num_total": 1808
+            }
+          }
+        },
+        "planarities": {
+          "ligand_66F_outlier_count": 1,
+          "ligand_66F_outliers": [
+            {
+              "atom_selection": null,
+              "atoms_info": [
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C10",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    5.924,
+                    2.109,
+                    -5.453
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C2 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    7.656999999999999,
+                    -1.695,
+                    -6.818999999999998
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C7 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    5.708,
+                    -0.233,
+                    -6.074999999999998
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "N",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " N6 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    6.426,
+                    0.878,
+                    -6.03
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "N",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " N8 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    6.213,
+                    -1.403,
+                    -6.495
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "N",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " N9 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    4.429,
+                    -0.203,
+                    -5.690999999999998
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "S",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " S5 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    7.969,
+                    0.9459999999999997,
+                    -6.692
+                  ]
+                }
+              ],
+              "delta_max": 0.14976380287106061,
+              "model_id": "",
+              "outlier": true,
+              "residual": 193.6828375906569,
+              "rms_deltas": 0.10520261745539465,
+              "score": 7.48819014355303,
+              "xyz": [
+                6.332285714285716,
+                0.05699999999999994,
+                -6.179285714285713
+              ]
+            }
+          ],
+          "outlier_count": 1,
+          "summary_results": {
+            "": {
+              "num_outliers": 1,
+              "num_total": 538
+            }
+          }
+        }
+      },
+      "log": "/tmp/bace-esmfold2-bace-run-2026-12-17/validation/7D5B_seed20261219/cctbx-restraints.log",
+      "returncode": 0,
+      "status": "passed",
+      "wall_seconds": 7.330982131999917
+    },
+    "rotalyze": {
+      "flat_result_count": 320,
+      "log": "/tmp/bace-esmfold2-bace-run-2026-12-17/validation/7D5B_seed20261219/cctbx-rotalyze.log",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "favored_goal": "> 98%",
+          "favored_percentage": 99.0625,
+          "num_allowed": 3,
+          "num_favored": 317,
+          "num_outliers": 0,
+          "num_residues": 320,
+          "outlier_goal": "< 0.3%",
+          "outlier_percentage": 0.0
+        }
+      },
+      "validation_type": "rotalyze",
+      "wall_seconds": 0.8703259180183522
+    }
+  },
+  "finished_at_utc": "2026-12-17T05:10:02Z",
+  "metrics_path": "/tmp/bace-esmfold2-bace-run-2026-12-17/validation/7D5B_seed20261219/metrics.json",
+  "metrics_sha256": "f4bbd3953543e9454db6b22225cc94ef3b82b633175a70442e7b94af99665b67",
+  "pdb_id": "7D5B",
+  "prediction": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219/prediction.cif",
+  "prediction_sha256": "29ce77edc0fd34ee870c89b088b43e7ba9665d0471453c390a70e1b8facfcfad",
+  "schema": "bace-esmfold2-cctbx-validation/1",
+  "slot_id": "7D5B_seed20261219",
+  "started_at_utc": "2026-12-17T05:09:39Z",
+  "status": "cctbx_validators_completed",
+  "validator_env": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env"
+}

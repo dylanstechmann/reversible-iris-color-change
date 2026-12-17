@@ -34,7 +34,7 @@ jobs:
           python-version: "3.12"
       - name: Install offline scientific dependencies
         run: |
-          python -m pip install --only-binary=:all: numpy scipy
+          python -m pip install --only-binary=:all: numpy scipy rdkit
       - name: Verify Wave receipts and explorer determinism
         run: python -B analysis/verify_wave_receipts.py --check-explorer
       - name: Stage static GitHub Pages bundle

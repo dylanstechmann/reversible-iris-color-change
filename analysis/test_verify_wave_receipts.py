@@ -1,6 +1,7 @@
 """Unit tests for the unified Wave 1-9 cryptographic receipt verifier."""
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import shutil
@@ -9,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ANALYSIS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -60,8 +62,25 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertEqual(result["runs_verified"], 14)
         self.assertEqual(result["outputs_verified"], 85)
         self.assertEqual(result["tracked_input_pins_verified"], 21)
+        self.assertEqual(result["historical_counts"], {"runs": 14, "outputs": 85, "tracked_input_pins": 21})
+        self.assertIn("excluded", result["historical_count_exclusion"]["reason"].lower())
         self.assertIsNotNone(result["explorer"])
         self.assertTrue(result["explorer"]["ok"])
+        additive = result["additive_wave15"]
+        self.assertIsNotNone(additive)
+        self.assertTrue(additive["ok"], msg=f"Additive lane errors: {additive['errors']}")
+        self.assertEqual(len(additive["dossiers"]), 3)
+        expected_hashes = {
+            "expanded_donor": "5f747f44c789636ffbd2c8b930d38d6f1bdc9918ff0844413e4a67d052eabfd5",
+            "human_iris_expression": "95b357d190561deee7625a24cd004072c393445e6472ac3aa9521e94290e6432",
+            "esmfold2_hypotheses": "bedc4fec1162d00866fa0f0ffca5b37b3575d663e231af3e0b07f18a46609384",
+        }
+        for item in additive["dossiers"]:
+            self.assertTrue(item["ok"], msg=item)
+            self.assertTrue(item["hash_matches"])
+            self.assertEqual(item["receipt_sha256"], expected_hashes[item["name"]])
+            self.assertEqual(item["verifier_returncode"], 0)
+            self.assertTrue(item["verifier_ok"])
 
     def test_wave14_additive_receipt_stays_outside_unified_counts(self) -> None:
         receipt_path = REPO_ROOT / "analysis" / "bace-template-feasibility-run-2026-12-16" / "receipt.json"
@@ -74,6 +93,106 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
         self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
         self.assertNotIn("bace-template-feasibility-run-2026-12-16", {row["run"] for row in result["runs"]})
+
+    def test_wave15_additive_receipt_stays_outside_unified_counts_and_prior_runs_are_unchanged(self) -> None:
+        receipt_path = REPO_ROOT / "analysis" / "bace-expanded-donor-run-2026-12-16" / "receipt.json"
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt["status"], "EXPANDED_DONOR_MODELING_BLOCKED")
+        self.assertEqual(receipt["unified_wave_accounting"]["existing_unified_counts_expected"], {"runs": 14, "outputs": 85, "tracked_input_pins": 21})
+        self.assertTrue(receipt["unified_wave_accounting"]["additive_expanded_donor_receipt"])
+        self.assertFalse(receipt["unified_wave_accounting"]["included_in_unified_numerical_wave_count"])
+        result = mod.verify_all_wave_receipts(check_explorer=True)
+        self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
+        self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
+        self.assertNotIn("bace-expanded-donor-run-2026-12-16", {row["run"] for row in result["runs"]})
+        self.assertNotIn("bace-template-feasibility-run-2026-12-16", {row["run"] for row in result["runs"]})
+        self.assertNotIn("bace-receptor-state-policy-run-2026-12-16", {row["run"] for row in result["runs"]})
+
+    def test_additive_human_iris_expression_receipt_stays_outside_unified_counts_and_wave15_is_unchanged(self) -> None:
+        receipt_path = REPO_ROOT / "analysis" / "bace-human-iris-expression-run-2026-12-17" / "receipt.json"
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt["status"], "HUMAN_IRIS_EXPRESSION_AUDIT_COMPLETE_NO_CLINICAL_CLAIMS")
+        self.assertEqual(receipt["unified_wave_accounting"]["existing_unified_counts_expected"], {"runs": 14, "outputs": 85, "tracked_input_pins": 21})
+        self.assertTrue(receipt["unified_wave_accounting"]["additive_human_iris_expression_receipt"])
+        self.assertFalse(receipt["unified_wave_accounting"]["included_in_unified_numerical_wave_count"])
+        self.assertFalse(receipt["unified_wave_accounting"]["unified_wave_receipt_counts_modified"])
+        self.assertFalse(receipt["unified_wave_accounting"]["wave15_expanded_donor_files_modified"])
+        wave15_path = REPO_ROOT / "analysis" / "bace-expanded-donor-run-2026-12-16" / "receipt.json"
+        self.assertEqual(hashlib.sha256(wave15_path.read_bytes()).hexdigest(), "5f747f44c789636ffbd2c8b930d38d6f1bdc9918ff0844413e4a67d052eabfd5")
+        preservation = receipt["wave15_preservation"]
+        self.assertTrue(preservation["unchanged"])
+        self.assertEqual(preservation["expanded_donor_receipt_sha256"],
+                         "5f747f44c789636ffbd2c8b930d38d6f1bdc9918ff0844413e4a67d052eabfd5")
+        self.assertEqual(preservation["expanded_donor_tree"],
+                         {"file_count": 13, "tree_sha256": "724ab8a5e669151f9722aa2261754f56e1a5bdc27d458e344d8519c17ae77ba3"})
+        wave15 = json.loads(wave15_path.read_text(encoding="utf-8"))
+        self.assertEqual(wave15["status"], "EXPANDED_DONOR_MODELING_BLOCKED")
+        self.assertEqual(wave15["unified_wave_accounting"]["existing_unified_counts_expected"], {"runs": 14, "outputs": 85, "tracked_input_pins": 21})
+        self.assertEqual([wave15[key] for key in ["generated_model_count", "eligible_state_count", "executable_planned_docking_run_count", "actual_docking_run_count", "donor_atoms_copied_to_target_count"]], [0, 0, 0, 0, 0])
+        self.assertFalse(wave15["candidate_promotion_allowed"])
+        self.assertFalse(wave15["native_contact_recovery_claimed"])
+        result = mod.verify_all_wave_receipts(check_explorer=True)
+        self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
+        self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
+        self.assertNotIn("bace-human-iris-expression-run-2026-12-17", {row["run"] for row in result["runs"]})
+        self.assertNotIn("bace-expanded-donor-run-2026-12-16", {row["run"] for row in result["runs"]})
+
+    def test_additive_esmfold2_hypotheses_receipt_stays_outside_unified_and_preserves_packets(self) -> None:
+        receipt_path = REPO_ROOT / "analysis" / "bace-esmfold2-hypotheses-run-2026-12-17" / "receipt.json"
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt["status"], "ESMFOLD2_PARTIAL_HYPOTHESES_NO_ELIGIBLE_STATES")
+        self.assertEqual(receipt["unified_wave_accounting"]["existing_unified_counts_expected"], {"runs": 14, "outputs": 85, "tracked_input_pins": 21})
+        self.assertTrue(receipt["unified_wave_accounting"]["additive_esmfold2_hypotheses_receipt"])
+        self.assertFalse(receipt["unified_wave_accounting"]["included_in_unified_numerical_wave_count"])
+        self.assertFalse(receipt["unified_wave_accounting"]["unified_wave_receipt_counts_modified"])
+        self.assertFalse(receipt["unified_wave_accounting"]["wave13_wave14_receipts_modified"])
+        self.assertFalse(receipt["unified_wave_accounting"]["expanded_donor_and_human_iris_packets_modified"])
+        self.assertEqual([receipt[key] for key in ["planned_model_slots", "successful_validated_models", "technical_failed_attempt_count", "eligible_receptor_state_count", "docking_run_count", "candidate_promotion_count", "remaining_global_cap", "coordinate_cif_count", "complete_but_unvalidated_coordinate_cif_count"]], [6, 4, 2, 0, 0, 0, 24, 5, 1])
+        self.assertFalse(receipt["claim_flags"]["docking_eligible"])
+        self.assertEqual(receipt["claim_flags"]["eligible_states"], 0)
+        self.assertTrue(receipt["claim_flags"]["all_19_wave13_blockers_unresolved"])
+        for path, digest in [
+            (REPO_ROOT / "analysis" / "bace-receptor-state-policy-run-2026-12-16" / "receipt.json", "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe"),
+            (REPO_ROOT / "analysis" / "bace-template-feasibility-run-2026-12-16" / "receipt.json", "1dd55035fcc2039378de45c08c77f0bd65d803433b95e664e9b5a8240b2dc6c5"),
+            (REPO_ROOT / "analysis" / "bace-expanded-donor-run-2026-12-16" / "receipt.json", "5f747f44c789636ffbd2c8b930d38d6f1bdc9918ff0844413e4a67d052eabfd5"),
+            (REPO_ROOT / "analysis" / "bace-human-iris-expression-run-2026-12-17" / "receipt.json", "95b357d190561deee7625a24cd004072c393445e6472ac3aa9521e94290e6432"),
+            (REPO_ROOT / "analysis" / "bace-esmfold2-hypotheses-run-2026-12-17" / "receipt.json", "bedc4fec1162d00866fa0f0ffca5b37b3575d663e231af3e0b07f18a46609384"),
+        ]:
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
+        result = mod.verify_all_wave_receipts(check_explorer=True)
+        self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
+        self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
+        self.assertNotIn("bace-esmfold2-hypotheses-run-2026-12-17", {row["run"] for row in result["runs"]})
+        self.assertNotIn("bace-human-iris-expression-run-2026-12-17", {row["run"] for row in result["runs"]})
+        self.assertNotIn("bace-expanded-donor-run-2026-12-16", {row["run"] for row in result["runs"]})
+
+    def test_additive_wave15_lane_pins_all_three_receipts_and_detects_mismatch(self) -> None:
+        result = mod.verify_all_wave_receipts(check_explorer=False)
+        additive = result["additive_wave15"]
+        self.assertTrue(additive["ok"], msg=additive["errors"])
+        pinned = {
+            item["name"]: item["expected_receipt_sha256"] for item in additive["dossiers"]
+        }
+        self.assertEqual(pinned, {
+            "expanded_donor": "5f747f44c789636ffbd2c8b930d38d6f1bdc9918ff0844413e4a67d052eabfd5",
+            "human_iris_expression": "95b357d190561deee7625a24cd004072c393445e6472ac3aa9521e94290e6432",
+            "esmfold2_hypotheses": "bedc4fec1162d00866fa0f0ffca5b37b3575d663e231af3e0b07f18a46609384",
+        })
+        self.assertEqual(result["historical_count_exclusion"]["additive_wave15_receipts"], [
+            "analysis/bace-expanded-donor-run-2026-12-16/receipt.json",
+            "analysis/bace-human-iris-expression-run-2026-12-17/receipt.json",
+            "analysis/bace-esmfold2-hypotheses-run-2026-12-17/receipt.json",
+        ])
+        for rel in ["README.md", "analysis/README.md"]:
+            text = (REPO_ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn("Wave15 lane", text)
+        bad_specs = copy.deepcopy(mod.ADDITIVE_WAVE15_SPECS)
+        bad_specs[2]["receipt_sha256"] = "0" * 64
+        with mock.patch.object(mod, "ADDITIVE_WAVE15_SPECS", tuple(bad_specs)):
+            bad = mod.verify_additive_wave15(ANALYSIS_DIR, REPO_ROOT)
+        self.assertFalse(bad["ok"])
+        self.assertFalse(bad["dossiers"][2]["hash_matches"])
+        self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
 
     def test_default_min_runs_requires_all_current_receipts(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

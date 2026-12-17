@@ -1,0 +1,482 @@
+{
+  "attempt_number": 1,
+  "child_failure": null,
+  "child_result": {
+    "contract_sha256": "b876d99883a7639dcc115a572433ed3b874e6f7cb5d47206376fd55789d599fc",
+    "elapsed_seconds": 1601.4637797559844,
+    "finished_at_utc": "2026-12-17T03:51:49.729780+00:00",
+    "inference": {
+      "elapsed_seconds": 1558.232286591956,
+      "proc_status": {
+        "RssAnon": "14782928 kB",
+        "VmHWM": "28078884 kB",
+        "VmPeak": "50836248 kB",
+        "VmRSS": "23021996 kB",
+        "VmSize": "48957492 kB"
+      },
+      "resource": {
+        "max_rss_kib": 28078884,
+        "system_cpu_seconds": 1187.380459,
+        "user_cpu_seconds": 9346.455909
+      },
+      "status": "passed"
+    },
+    "input_preparation": {
+      "chain_atom_counts": [
+        2968,
+        28
+      ],
+      "chain_token_counts": [
+        386,
+        28
+      ],
+      "elapsed_seconds": 13.851909382967278,
+      "features": {
+        "asym_id": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            414
+          ]
+        },
+        "atom_attention_mask": {
+          "device": "cpu",
+          "dtype": "torch.bool",
+          "shape": [
+            1,
+            3008
+          ]
+        },
+        "atom_to_token": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            3008
+          ]
+        },
+        "deletion_mean": {
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            414
+          ]
+        },
+        "deletion_value": {
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            1,
+            414
+          ]
+        },
+        "disto_cond": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            414,
+            414
+          ]
+        },
+        "disto_cond_mask": {
+          "device": "cpu",
+          "dtype": "torch.bool",
+          "shape": [
+            1,
+            414,
+            414
+          ]
+        },
+        "distogram_atom_idx": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            414
+          ]
+        },
+        "entity_id": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            414
+          ]
+        },
+        "frames_idx": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            414,
+            3
+          ]
+        },
+        "gt_coords": {
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            1,
+            3008,
+            3
+          ]
+        },
+        "has_deletion": {
+          "device": "cpu",
+          "dtype": "torch.bool",
+          "shape": [
+            1,
+            1,
+            414
+          ]
+        },
+        "input_ids": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            414
+          ]
+        },
+        "is_resolved": {
+          "device": "cpu",
+          "dtype": "torch.bool",
+          "shape": [
+            1,
+            3008
+          ]
+        },
+        "mol_type": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            414
+          ]
+        },
+        "msa": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            1,
+            414
+          ]
+        },
+        "msa_attention_mask": {
+          "device": "cpu",
+          "dtype": "torch.bool",
+          "shape": [
+            1,
+            1,
+            414
+          ]
+        },
+        "pocket_feature": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            414
+          ]
+        },
+        "ref_atom_name_chars": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            3008,
+            4
+          ]
+        },
+        "ref_charge": {
+          "device": "cpu",
+          "dtype": "torch.int8",
+          "shape": [
+            1,
+            3008
+          ]
+        },
+        "ref_element": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            3008
+          ]
+        },
+        "ref_pos": {
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            3008,
+            3
+          ]
+        },
+        "ref_space_uid": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            3008
+          ]
+        },
+        "res_type": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            414
+          ]
+        },
+        "residue_index": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            414
+          ]
+        },
+        "sym_id": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            414
+          ]
+        },
+        "token_attention_mask": {
+          "device": "cpu",
+          "dtype": "torch.bool",
+          "shape": [
+            1,
+            414
+          ]
+        },
+        "token_bonds": {
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            414,
+            414,
+            1
+          ]
+        },
+        "token_index": {
+          "device": "cpu",
+          "dtype": "torch.int64",
+          "shape": [
+            1,
+            414
+          ]
+        }
+      },
+      "ligand_atom_tokens": 28,
+      "ligand_residue_name": "66F",
+      "proc_status": {
+        "RssAnon": "3331648 kB",
+        "VmHWM": "3640748 kB",
+        "VmPeak": "8157156 kB",
+        "VmRSS": "3640748 kB",
+        "VmSize": "8093124 kB"
+      },
+      "protein_residues": 386,
+      "resource": {
+        "max_rss_kib": 3640748,
+        "system_cpu_seconds": 3.398733,
+        "user_cpu_seconds": 15.369492
+      },
+      "status": "passed"
+    },
+    "model_load": {
+      "elapsed_seconds": 22.36770568799693,
+      "model_class": "EsmFold2HFAdapter",
+      "model_device": "cpu",
+      "proc_status": {
+        "RssAnon": "14973252 kB",
+        "VmHWM": "28078884 kB",
+        "VmPeak": "49049412 kB",
+        "VmRSS": "27912428 kB",
+        "VmSize": "48786608 kB"
+      },
+      "resource": {
+        "max_rss_kib": 28078884,
+        "system_cpu_seconds": 69.560351,
+        "user_cpu_seconds": 33.329118
+      },
+      "status": "passed",
+      "upstream_model_class": "EsmFold2Model"
+    },
+    "out_dir": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219",
+    "output_hashes": {
+      "confidence-arrays.npz": "6a58aefee32d8ab493d6682d55a961ad08940b0e838b0a0de154a93edb817dc5",
+      "fixture.json": "a4a0c547fbc67e6e306b0f482d42352b3ac07e51aa63638dcf77823899c8504a",
+      "inference.json": "0e633c0074127e35325834449b5ee333d0f53e06cb26a4d92206a412482e006e",
+      "input-preparation.json": "40827dd329a67d062ba0599a3e536249707358783e2ccf7fdf2aeb4adca5f0bb",
+      "model-load.json": "717ed29d5bbfad9186a0dbfea0f9c8d30ee7829de29f4b03fb82385d0419c06b",
+      "output-inspection.json": "a33f885de873c32f12f8db6d1ba5921aeab5568d95e98ca02e0a2daa607fd932",
+      "prediction.cif": "29ce77edc0fd34ee870c89b088b43e7ba9665d0471453c390a70e1b8facfcfad",
+      "runtime-versions.json": "2a87c7bd8d89e01b1921486c7b94e2e2e708d1a3f1c0f2bed19a01dd5fbaeda4"
+    },
+    "output_inspection": {
+      "confidence_array_shapes": {
+        "complex_token_plddt": [
+          387
+        ],
+        "distogram": [
+          414,
+          414,
+          64
+        ],
+        "entity_id": [
+          414
+        ],
+        "iptm": [],
+        "pae": [
+          414,
+          414
+        ],
+        "pair_chains_iptm": [
+          2,
+          2
+        ],
+        "plddt": [
+          414
+        ],
+        "ptm": [],
+        "residue_index": [
+          414
+        ]
+      },
+      "confidence_output": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219/confidence-arrays.npz",
+      "coordinate_output": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219/prediction.cif",
+      "elapsed_seconds": 4.27311509498395,
+      "interpretation": "coordinates/confidence serialization inspection only; independent CCTBX validation required; confidence is not accuracy",
+      "iptm_raw": 0.9916998147964478,
+      "ligand_atom_count": 28,
+      "ligand_coordinate_finiteness": {
+        "all_finite": true,
+        "count": 84,
+        "max": 10.503007888793945,
+        "min": -7.740703582763672
+      },
+      "ligand_name": "66F",
+      "ligand_plddt_raw": 0.9512775540351868,
+      "mmcif_ligand_atom_records": 28,
+      "plddt_all_tokens_raw": {
+        "all_finite": true,
+        "count": 414,
+        "max": 0.9886487126350403,
+        "min": 0.45282936096191406
+      },
+      "proc_status": {
+        "RssAnon": "14828896 kB",
+        "VmHWM": "28078884 kB",
+        "VmPeak": "50836248 kB",
+        "VmRSS": "23068736 kB",
+        "VmSize": "49000344 kB"
+      },
+      "protein_atom_count": 2968,
+      "protein_coordinate_finiteness": {
+        "all_finite": true,
+        "count": 8904,
+        "max": 32.21605682373047,
+        "min": -31.9815616607666
+      },
+      "ptm_raw": 0.9550520777702332,
+      "resource": {
+        "max_rss_kib": 28078884,
+        "system_cpu_seconds": 1187.398095,
+        "user_cpu_seconds": 9350.7175
+      },
+      "serialization_count_matches": true,
+      "status": "passed"
+    },
+    "pdb_id": "7D5B",
+    "provision_receipt_sha256": "b63bce8d704eead6cb7b96325e92eb111202c1d81b7073400db31d64e90da9ac",
+    "resource": {
+      "max_rss_kib": 28078884,
+      "system_cpu_seconds": 1187.398095,
+      "user_cpu_seconds": 9350.718566
+    },
+    "schema": "bace-esmfold2-run/1",
+    "seed": 20261219,
+    "sequence_length": 386,
+    "sequence_sha256": "2a01be4427f54320a69b172ef64d60ad1e5c2e107d68dadd8308bccb9d272138",
+    "slot_id": "7D5B_seed20261219",
+    "stage": "complete",
+    "started_at_utc": "2026-12-17T03:25:08.263399+00:00",
+    "status": "passed",
+    "target": "BACE2",
+    "versions": {
+      "cuda_available": false,
+      "esm": "3.5.1",
+      "huggingface_hub": "1.33.0",
+      "python": "3.12.16",
+      "safetensors": "0.8.0",
+      "torch": "2.11.0+cu130",
+      "torch_num_interop_threads": 8,
+      "torch_num_threads": 8,
+      "transformers": "5.16.1"
+    }
+  },
+  "finished_at_utc": "2026-12-17T03:52:33.330046+00:00",
+  "pdb_id": "7D5B",
+  "prediction_cif": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219/prediction.cif",
+  "reason": null,
+  "seed": 20261219,
+  "slot_id": "7D5B_seed20261219",
+  "started_at_utc": "2026-12-17T03:25:04.817773+00:00",
+  "status": "success",
+  "target": "BACE2",
+  "technical_failure": false,
+  "wall_seconds": 1648.5116651920252,
+  "wrapper": {
+    "command": [
+      "/tmp/bace-esmfold2-provision-2026-12-17/env/esmfold2/bin/python",
+      "/tmp/bace-esmfold2-bace-run-2026-12-17/scripts/bace_runner.py",
+      "--target",
+      "7D5B",
+      "--seed",
+      "20261219",
+      "--slot-id",
+      "7D5B_seed20261219",
+      "--out-dir",
+      "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219"
+    ],
+    "elapsed_seconds": 1648.266911639017,
+    "finished_at_utc": "2026-12-17T03:52:33.143819+00:00",
+    "last_status": {
+      "RssAnon": 3535151104,
+      "VmHWM": 28752777216,
+      "VmPeak": 52056317952,
+      "VmRSS": 3896164352,
+      "VmSize": 10636017664
+    },
+    "limits": {
+      "poll_seconds": 0.25,
+      "rlimit_as_bytes": 68719476736,
+      "rss_anon_bytes": 27917287424,
+      "rss_total_bytes": 36507222016,
+      "wall_seconds": 1800.0
+    },
+    "log": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219/run.log",
+    "memory_limit_exceeded": false,
+    "peak_rss_anon_bytes": 17096634368,
+    "peak_vm_peak_bytes": 52056317952,
+    "peak_vm_rss_bytes": 28733710336,
+    "pid": 29892,
+    "returncode": 0,
+    "schema": "bounded-run/1",
+    "started_at_utc": "2026-12-17T03:25:04.877248+00:00",
+    "terminated_reason": null,
+    "timed_out": false
+  }
+}

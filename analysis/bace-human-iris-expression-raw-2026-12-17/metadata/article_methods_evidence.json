@@ -1,0 +1,47 @@
+{
+  "source_xml": "/tmp/bace-iris-expression-2026-12-17/metadata/PMC12660382_fulltext.xml",
+  "article_title": "Neuroectoderm-derived iris muscle characterization at the single-cell resolution in native human iris and a pluripotent stem cell eye model",
+  "identifiers": {
+    "pmcid": "PMC12660382",
+    "pmcaid": "12660382",
+    "pmcaiid": "12660382",
+    "pmid": "41309590",
+    "doi": "10.1038/s41467-025-65653-8"
+  },
+  "sections": [
+    {
+      "section": "Characterization of the native adult human iris",
+      "paragraphs": [
+        "Mouse iris has been characterized, having generally identified subtypes of both iris stroma and iris sphincter muscle cells25. To date, human transcriptional expression data of the iris remains incomplete. To better appreciate human iris complexity and cell-specific gene expression of the iris muscle, a single-cell approach was taken. Towards these efforts, we performed Single-cell RNA-seq of iris tissues isolated from three adult human donors (Fig. 2 and Supplementary Fig. 2). Single-cell suspension obtained by enzymatic digestion was processed for Single-cell RNA-seq analysis using unbiased clustering, which revealed five cellular identities: stromal melanocytes, non-melanocytic stroma, macrophages, vessel, and iris muscle, from the integrated analysis of three adult iris tissues (Fig. 2a, b). Gene ontology (GO) enrichment analysis on cluster-specific genes resulted in GO terms that were consistent with characteristic cell properties of iris cell types (Fig. 2c). The gene lists used to generate GO terms can be found in Supplementary Data 1. The cluster annotations were further supported by UMAP gene expression plots (Fig. 2d). Sub-clustering of the iris muscle population revealed a contaminating lens cell population (Supplementary Fig. 2).",
+        "The largest population exhibited gene expression resembling stromal melanocytes (M-Str) and included the melanin synthesis and pigmentation genes MLANA and DCT (Fig. 2b, d, e). M-Str also expressed NC genes, including SOX1026,27 and PAX328,29 (Fig. 2d). A non-melanocytic stromal lineage was identified (NM-Str), based on the expression of FOXC1 and PITX222–24 (Fig. 2d), in line with the stroma populations of recent mouse data25. The macrophage (Macro) and vessel cell types that were identified are thought to represent blood cells and vasculature that pass through the stroma (Fig. 2)20. Finally, consistent with protein expression in Fig. 1, the iris muscle cluster expressed elevated levels of PAX6, ACTA2, and TAGLN in addition to smooth muscle-related genes MYL9, MYH11, and MYLK (Fig. 2d-f). The pigmentation machinery-related genes found in the PAX6-expressing iris muscle cluster support the early observation studies of iris muscle derivation from the IPE4,5,30.",
+        "We sought to determine whether PAX3+/ αSMA+ cells are present in the adult human iris muscle, suggesting neural crest origin. We conducted co-staining using antibodies for PAX3, αSMA and PAX6. We found PAX3+ cells within the iris stroma and proximal to the iris muscle, consistent with the expression of PAX3 in the M-Str cluster (Fig. 2d) and previous studies25,31,32. PAX3+ cells adjacent to the iris muscle did not co-stain with muscle but were closely juxtaposed to PAX6+/αSMA+ cells within the iris muscle. We imaged using the AxioImager fitted with an ApoTome for optical sectioning, followed by 3D rendering using IMARIS in order to recognize double labeling. This software analysis aided in distinguishing PAX3+ cells from PAX6+/αSMA+ cells (Supplementary Fig. 3, Supplementary Movie 1).",
+        "LHX2 plays an important role in eye development as it is expressed in the anterior neural tube and continues to be expressed by the developing optic vesicle33. Its expression is necessary for patterning of the optic vesicle, and for mediating the transition into the optic cup34,35. Lineage tracing of LHX2-expressing optic pit cells committed to eye development shows that the iris sphincter and dilator muscles are progeny of optic pit cells, and thereby of the anterior neuroectoderm2,3. Sequencing data reveal a unique LHX2 expression by the adult human iris muscles, which is also supported by immunofluorescence imaging (Fig. 2e, f).",
+        "When evaluating the surface markers in the annotated iris muscle population, we identified GJA1, THY1, AQP1, and FZD7 in the iris muscle cluster (Fig. 2e). Many of the iris muscle cells distinctively express THY1 (CD90), a cell surface antigen typically associated with cells of the immune and nervous systems36,37. We also observe GJA1 and FZD7 expression by the iris muscles and by stromal cells. Canonical Wnt signaling is known to affect iris and ciliary body development and Wnt receptor FZD7 was shown to be expressed by cells of the DOC38,39."
+      ]
+    },
+    {
+      "section": "Native adult human iris dissection and dissociation",
+      "paragraphs": [
+        "Iris was separated from donor eye globes using forceps and used for whole-tissue staining and imaging or for dissociation and expression analysis. The whole iris was fixed using 4% paraformaldehyde (PFA, Fisher) for 1 h, rinsed 3 times with phosphate-buffered saline (PBS), and placed in 30% sucrose (Sigma) for 24 h at 4 °C. Following fixation, tissue was embedded in Tissue-Tek O.C.T. Compound (Sakura) and cut into 14 μm sections. Dissociation of iris tissue was achieved by mincing using sterile scalpels, and incubation in 0.25% Trypsin (Gibco), 3μg/ml DNase I Solution (STEMCELL Technologies), and 2 μΜ Thiazovivin, a Rho kinase Inhibitor, for 2 h in the incubator at 37 °C, 20% O2, 5% CO2. Cells were washed with Dulbecco’s Modified Eagle Medium: Nutrient Mix F-12 (DMEM/F12, Life Technologies), containing 10% Heat Inactivated Fetal Bovine Serum (FBS, Sigma), 3 μg/ml DNase I Solution (STEMCELL Technologies), and 2 μΜ Thiazovivin and then filtered using a 40 μm cell strainer (Corning). Cells were frozen down prior to single-cell RNA sequencing using CryoStor CS2 Freeze Media in Mr. Frosty containers. Data presented here were collected from 3 different donors, ages 50, 64, and 74."
+      ]
+    },
+    {
+      "section": "Single-cell RNA sequencing",
+      "paragraphs": [
+        "Frozen vials of freshly isolated adult human iris and SEAM ocular culture collected on week 7 of differentiation were used for Single-cell RNA-seq. Viability of single cells was assessed using Trypan Blue staining, and debris-free suspensions of >80% viability were deemed suitable for Single-cell RNA-seq. Cells were processed using the 10X Genomics Chromium controller v3.16 and the Chromium Single Cell 3’ Library and Gel Bead Kit v3.0 using an input of ~10,000 cells. Gel beads were prepared according to standard manufacturer’s protocols. Oil partitions of a single-cell and oligo-coated gel beads (GEMs) were captured, and reverse transcription was performed, resulting in cDNA tagged with a cell barcode and unique molecular index (UMI). Next, GEMs were broken, and cDNA was amplified and quantified using Agilent Bioanalyzer High Sensitivity chip (Agilent Technologies) and Qubit analysis (Thermofisher). The samples were sequenced on the Novaseq 6000 Illumina sequencer with S4 flow cell (100/paired end reads) targeting a depth of 50,000–100,000 reads per cell using v3 chemistry at the Genomics core facility at Mount Sinai. Fastq files were generated using Cell Ranger Single-Cell Software Suite (v3.1) and were aligned to the grch38 reference genome. Downstream analyses and graph visualizations were performed in the Seurat R package (v. 3.1.2). Briefly, cells with unique gene counts greater than 5500 (potential doublets) and less than 500 were removed. After removing the unwanted cells, 1523 cells from the adult human iris and 6039 cells from the SEAM cultures, on average, were normalized by a global-scaling normalization method (LogNormalize) with the default scale factor (10,000). Linear dimensional reduction was performed by PCA, after which clustering was performed. The results were visualized using Uniform Manifold Approximation and Projection (UMAP) plots for dimension reduction. Violin and individual gene UMAP plots were generated using the Seurat R package. Heatmaps were generated using differential expression analysis, displaying the top 20 differentially expressed genes per cluster, with some using a subset of 100 cells per cluster, as indicated in the figure legends. Cluster annotation was guided by manual gene expression notation, which was complemented by Enrichr gene set enrichment analysis, using the top 100 differentially expressed genes for each cluster. Gene ontologies were generated using the GO biological process 2018 terms."
+      ]
+    },
+    {
+      "section": "Data availability",
+      "paragraphs": [
+        "The sc-RNA sequencing data generated in this study have been deposited in the NCBI Gene Expression Omnibus database under accession code GSE297613."
+      ]
+    },
+    {
+      "section": "Data Availability Statement",
+      "paragraphs": [
+        "The sc-RNA sequencing data generated in this study have been deposited in the NCBI Gene Expression Omnibus database under accession code GSE297613."
+      ]
+    }
+  ]
+}

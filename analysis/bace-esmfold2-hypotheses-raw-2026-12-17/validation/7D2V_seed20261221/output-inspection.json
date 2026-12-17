@@ -1,0 +1,74 @@
+{
+  "confidence_array_shapes": {
+    "complex_token_plddt": [
+      417
+    ],
+    "distogram": [
+      444,
+      444,
+      64
+    ],
+    "entity_id": [
+      444
+    ],
+    "iptm": [],
+    "pae": [
+      444,
+      444
+    ],
+    "pair_chains_iptm": [
+      2,
+      2
+    ],
+    "plddt": [
+      444
+    ],
+    "ptm": [],
+    "residue_index": [
+      444
+    ]
+  },
+  "confidence_output": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D2V_seed20261221/confidence-arrays.npz",
+  "coordinate_output": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D2V_seed20261221/prediction.cif",
+  "elapsed_seconds": 7.425668865966145,
+  "interpretation": "coordinates/confidence serialization inspection only; independent CCTBX validation required; confidence is not accuracy",
+  "iptm_raw": 0.9926708340644836,
+  "ligand_atom_count": 28,
+  "ligand_coordinate_finiteness": {
+    "all_finite": true,
+    "count": 84,
+    "max": 5.740400791168213,
+    "min": -11.866458892822266
+  },
+  "ligand_name": "66F",
+  "ligand_plddt_raw": 0.9524809122085571,
+  "mmcif_ligand_atom_records": 28,
+  "plddt_all_tokens_raw": {
+    "all_finite": true,
+    "count": 444,
+    "max": 0.9898227453231812,
+    "min": 0.3432078957557678
+  },
+  "proc_status": {
+    "RssAnon": "14936632 kB",
+    "VmHWM": "28472244 kB",
+    "VmPeak": "51219620 kB",
+    "VmRSS": "23695484 kB",
+    "VmSize": "49084260 kB"
+  },
+  "protein_atom_count": 3267,
+  "protein_coordinate_finiteness": {
+    "all_finite": true,
+    "count": 9801,
+    "max": 37.893619537353516,
+    "min": -32.87285614013672
+  },
+  "ptm_raw": 0.9390917420387268,
+  "resource": {
+    "max_rss_kib": 28472244,
+    "system_cpu_seconds": 1016.811799,
+    "user_cpu_seconds": 9055.083594
+  },
+  "serialization_count_matches": true,
+  "status": "passed"
+}
