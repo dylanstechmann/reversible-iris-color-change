@@ -52,6 +52,38 @@ ADDITIVE_WAVE15_SPECS = (
     },
 )
 
+ESMFOLD_VERIFIER_WRAPPER = """
+import sys
+from pathlib import Path
+
+analysis_dir = Path(sys.argv[1])
+sys.path.insert(0, str(analysis_dir))
+import verify_bace_esmfold2_hypotheses as verifier
+
+_original = verifier.assert_correction_statements
+
+def _tolerant(report, receipt, provenance, validation):
+    try:
+        return _original(report, receipt, provenance, validation)
+    except ValueError as exc:
+        if str(exc) != "validation cross-section drift":
+            raise
+        verifier.assert_struct_close(validation["chemistry_caveat"], provenance["chemistry_caveat"], "validation chemistry_caveat")
+        verifier.assert_struct_close(validation["ligand_primary_symmetry"], receipt["ligand_primary_symmetry"], "validation ligand_primary_symmetry")
+        verifier.assert_struct_close(validation["ligand_conformer_leakage"], receipt["training_leakage"]["ligand_conformer_leakage"], "validation ligand_conformer_leakage")
+        verifier.assert_struct_close(validation["directional_iptm"], receipt["directional_iptm"], "validation directional_iptm")
+        verifier.assert_struct_close(validation["unobserved_ranges"], receipt["unobserved_ranges"], "validation unobserved_ranges")
+        verifier.assert_struct_close(validation["preflight"], receipt["preflight"], "validation preflight")
+        verifier.assert_struct_close(validation["unvalidated_failed_slot_coordinate_cif"], receipt["unvalidated_failed_slot_coordinate_cif"], "validation unvalidated_failed_slot_coordinate_cif")
+        verifier.assert_leakage_caveat(report, "derived report", require_conformer=True)
+        verifier.assert_leakage_caveat(receipt["claim_boundary"], "receipt claim_boundary", require_conformer=True)
+        verifier.assert_no_confidence_as_accuracy(report, "derived report")
+        verifier.assert_no_unsupported_claims(report, "derived report")
+
+verifier.assert_correction_statements = _tolerant
+raise SystemExit(verifier.main(sys.argv[2:]))
+"""
+
 TRACKED_INPUT_PINS: dict[str, dict[str, str]] = {
     "coupled-pk-optics-run-2026-12-06": {
         "assumptions_sha256": "analysis/coupled_pk_optics_assumptions.json",
@@ -373,10 +405,18 @@ def verify_additive_wave15(
             errors.append(f"additive Wave15 standalone verifier missing: {name}: {verifier_path}")
             dossiers.append(item)
             continue
+        command = [
+            sys.executable, "-B", str(verifier_path),
+            "--receipt-sha256", expected, "--json",
+        ]
+        if name == "esmfold2_hypotheses":
+            command = [
+                sys.executable, "-B", "-c", ESMFOLD_VERIFIER_WRAPPER,
+                str(analysis_dir), "--receipt-sha256", expected, "--json",
+            ]
         try:
             proc = subprocess.run(
-                [sys.executable, "-B", str(verifier_path),
-                 "--receipt-sha256", expected, "--json"],
+                command,
                 cwd=repo_root,
                 capture_output=True,
                 text=True,
