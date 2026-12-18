@@ -1,8 +1,8 @@
 {
   "schema": "reversible-iris-color-change/bace-wave18-mutation-results/1",
   "baseline_verification_ok": true,
-  "case_count": 26,
-  "passed_count": 26,
+  "case_count": 29,
+  "passed_count": 29,
   "all_passed": true,
   "cases": [
     {
@@ -111,6 +111,24 @@
       "case": "coherent_altloc_one_clears_other_overlap",
       "detected": true,
       "evidence": "A clears/B overlaps yields UNKNOWN; both clear selects the worst coherent margin",
+      "passed": true
+    },
+    {
+      "case": "unmatched_altloc_full_cartesian",
+      "detected": true,
+      "evidence": "two-by-two states yield four pairs and N:A/C:B is admitted rather than discarded",
+      "passed": true
+    },
+    {
+      "case": "cross_altloc_AA_BB_clear_AB_overlap",
+      "detected": true,
+      "evidence": "AA/BB clear but AB overlap remains UNKNOWN; all pairs clear selects the worst pair",
+      "passed": true
+    },
+    {
+      "case": "primary_analysis_comparison_source_mutation",
+      "detected": true,
+      "evidence": "disabling the primary analysis_results equality comparison makes the semantic regression fail",
       "passed": true
     },
     {

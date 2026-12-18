@@ -380,6 +380,16 @@ def anchor_candidates(atoms: list[dict[str, Any]], spec: tuple[int, str, str], d
     return records
 
 
+def build_anchor_combinations(anchors: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    combinations = []
+    for n_anchor in anchors["N"]:
+        for c_anchor in anchors["C"]:
+            pair_id = f"N:{n_anchor['altloc'] or 'blank'}|C:{c_anchor['altloc'] or 'blank'}"
+            combinations.append({"coherent_state_id": pair_id, "N": n_anchor, "C": c_anchor})
+    require(len({combo["coherent_state_id"] for combo in combinations}) == len(combinations), "duplicate N/C anchor-pair identity")
+    return combinations
+
+
 def aabb_measure(xyz: list[float], box: dict[str, Any]) -> dict[str, Any]:
     require(len(xyz) == 3 and all(math.isfinite(v) for v in xyz), "nonfinite point for AABB distance")
     lower, upper = box["bounds_angstrom"]["lower"], box["bounds_angstrom"]["upper"]
@@ -435,7 +445,8 @@ def compute_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
         gap_range, residues = spec["range"], spec["residues"]
         graph = build_graph(residues)
         anchors = {direction: anchor_candidates(atoms, EXPECTED_FLANKS[gap_range][direction], direction, gap_range) for direction in ("N", "C")}
-        combinations = [{"coherent_state_id": n["altloc"] or "blank", "N": n, "C": c} for n in anchors["N"] for c in anchors["C"] if n["altloc"] == c["altloc"]]
+        combinations = build_anchor_combinations(anchors)
+        pair_ids = {(direction, combo[direction]["hypothesis_id"]): combo["coherent_state_id"] for combo in combinations for direction in ("N", "C")}
         for anchor in anchors["N"] + anchors["C"]:
             anchor["box_measure"] = aabb_measure(anchor["xyz_angstrom"], box)
         bounds = []
@@ -461,7 +472,7 @@ def compute_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
                         bounds.append({
                             "gap_range": gap_range, "resseq": number, "resname": resname, "atom": atom_name, "node_id": node,
                             "direction": direction, "anchor_hypothesis_id": anchor["hypothesis_id"],
-                            "coherent_state_id": anchor["altloc"] or "blank" if any(combo["coherent_state_id"] == (anchor["altloc"] or "blank") for combo in combinations) else None,
+                            "coherent_state_id": pair_ids[(direction, anchor["hypothesis_id"])],
                             "anchor_identity": {k: anchor[k] for k in ("pdb_id", "model", "chain", "resseq", "resname", "atom", "inscode", "altloc", "occupancy")},
                             "anchor_xyz_angstrom": anchor["xyz_angstrom"], "anchor_box_closest_point_angstrom": anchor["box_measure"]["closest_point_angstrom"],
                             "anchor_box_distance_angstrom": anchor["box_measure"]["distance_angstrom"], "path": path["path"],
@@ -531,7 +542,7 @@ def compute_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
             "worst_atom": None if not disjoint or not worst else {"resseq": worst["resseq"], "resname": worst["resname"], "atom": worst["atom"], "direction": worst["best_direction"], "anchor_hypothesis_id": worst["best_anchor_hypothesis_id"]},
             "graph": public_graph, "anchors": anchors["N"] + anchors["C"], "atom_anchor_bounds": bounds,
             "coherent_state_combination_count": len(combinations), "coherent_state_classifications": state_results,
-            "coherent_altloc_rule": "only matching N/C altloc labels form admitted combinations; every admitted combination must clear every atom",
+            "coherent_altloc_rule": "full Cartesian product of admitted positive-occupancy N states × C states with unique pair identities; every pair must clear every atom",
             "atom_best_bounds": best, "hydrogen_coverage": h_coverage, "sensitivity_controls": sensitivity,
             "interpretation": "box exclusion under declared covalent-length and hydrogen-extension assumptions only; not native geometry, loop closure, steric validation, binding or biology",
             "overlap_or_unknown_is_not_a_real_clash_or_biological_negative": True,
@@ -542,7 +553,7 @@ def compute_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
         "chemical_template_audit": template_audit,
         "box": box, "gaps": gaps,
         "totals": {"gap_count": len(gaps), "residue_count": sum(len(spec["residues"]) for spec in GAPS), "heavy_atom_count": sum(gap["heavy_atom_count"] for gap in gaps), "attached_hydrogen_count": sum(gap["attached_hydrogen_count"] for gap in gaps), "atom_anchor_bound_count": sum(len(gap["atom_anchor_bounds"]) for gap in gaps)},
-        "method": "raw chemical-component-validated named heavy-atom graphs and per-parent hydrogen inventories; observed immediate-flank peptide anchors; weighted shortest paths; per-parent 1.3 A hydrogen extension; exact clamped-point AABB distances; 1.0 A sensitivity plus 1e-9 A tolerance; every coherent N/C altloc-state combination must clear every atom; all other outcomes UNKNOWN/INVALID",
+        "method": "raw chemical-component-validated named heavy-atom graphs and per-parent hydrogen inventories; observed immediate-flank peptide anchors; weighted shortest paths; per-parent 1.3 A hydrogen extension; exact clamped-point AABB distances; 1.0 A sensitivity plus 1e-9 A tolerance; every N-anchor-state × C-anchor-state pair must clear every atom; all other outcomes UNKNOWN/INVALID",
     }
 
 
@@ -621,7 +632,7 @@ def historical_document() -> dict[str, Any]:
         "initial_wave18_review_history": {
             "commit": INITIAL_WAVE18_COMMIT, "receipt_sha256": INITIAL_WAVE18_RECEIPT_SHA256,
             "path": "analysis/wave18-review-history-2026-12-18", "initial_A286_clearance_superseded": True,
-            "corrections": ["GLU OE2-HE2 restored from raw chemical template", "nonexistent TYR CZ-HZ removed", "coherent N/C altloc combinations required", "seven semantic mutations execute full offline verification"],
+            "corrections": ["GLU OE2-HE2 restored from raw chemical template", "nonexistent TYR CZ-HZ removed", "coherent N/C altloc combinations required", "seven semantic mutations execute full offline verification", "full Cartesian N×C altloc pairs and primary-comparison source mutation recorded in cross-altloc-and-primary-comparison-correction.json"],
         },
         "origin_main_modified": False, "other_repositories_modified": False,
     }
@@ -665,7 +676,7 @@ def report_text(analysis: dict[str, Any], blockers: dict[str, Any]) -> str:
         f"Independent-review correction: raw 7D5B chemical-component records prove GLU OE2–HE2 and TYR CZ–OH/OH–HH; GLU HE2 is now included and nonexistent TYR CZ–HZ is removed. Corrected GLU287 OE2 has C-side radius {oe2_c['inflated_radius_angstrom']:.9f} A, anchor-box distance {oe2_c['anchor_box_distance_angstrom']:.12f} A and 1 A sensitivity margin {oe2_c['inflated_clearance_angstrom']:.12f} A; N-side margin is also negative. Therefore A286–287 is UNKNOWN and its blocker remains. The initial positive-clearance result is superseded but preserved under analysis/wave18-review-history-2026-12-18.", "",
         "This additive AI-assisted geometry-only packet analyzes exactly 7D5B chain-A A176–182 (PVAGSGT), A286–287 (SE), and A323–329 (MGAGLNY). A176 and A323 are unresolved controls. No donor/template coordinates, alignments, coordinate transfer, conformer generation, PDB2PQR, MODELLER, ESMFold, refinement, receptor conversion, docking, network/model calls, or biological inference were used.", "",
         "Every standard heavy atom is represented in an exact named amino-acid covalent graph. Every internal residue heavy-atom graph and every per-parent named-H inventory is independently checked against raw chemical-component atom/bond records; terminal OXT/HXT and internal peptide N-terminal hydrogens are handled explicitly. Every internal peptide bond and both observed immediate-flank peptide connections use a documented uniform 2.0 A upper length, including chemistry margin. Weighted shortest paths start at the actual positive-occupancy model-1 N-side carbonyl C or C-side amide N. Each heavy-atom ball also covers all standard attached hydrogens by an explicit 1.3 A extension. Radii are analytically inflated by 1.0 A sensitivity plus 1e-9 A floating-point tolerance; neither radii nor box are shrunk.", "",
-        "Anchor altlocs are evaluated only as coherent matching N/C state combinations. Every admitted combination must provide at least one valid N- or C-side exclusion for every atom; one clearing altloc cannot hide another overlapping altloc. The present six anchors are blank/full-occupancy and are all explicitly evaluated.", "",
+        "Anchor altlocs are evaluated as the full Cartesian product of every admitted positive-occupancy N-anchor state × every admitted C-anchor state, with unique N:/C: pair identities. Every pair must provide at least one valid N- or C-side exclusion for every atom; one clearing pair cannot hide another overlapping pair. The present six anchors form the explicit N:blank|C:blank pair and no actual state is hidden.", "",
         "For every atom/direction/anchor state, the exact anchor-to-box distance uses the clamped closest point on the unchanged 26 A AABB. A strictly positive distance-minus-inflated-radius margin certifies that one ball is disjoint from the box. The best valid N/C result is selected within each coherent state, and the worst admitted state determines the atom outcome; pairwise ball overlap, averaged radii, tangency, missing atoms, nonfinite values, disconnected graphs and ineligible anchors never certify clearance.", "",
         "## Actual outcomes", "",
     ]
@@ -679,7 +690,7 @@ def report_text(analysis: dict[str, Any], blockers: dict[str, Any]) -> str:
         "## Claim boundary", "",
         "Clearance means only box exclusion under the declared graph-length, hydrogen and sensitivity assumptions. It does not establish observed/native segment geometry, loop closure, steric validity, binding, pose recovery, affinity, selectivity, iris efficacy, safety, reversibility, pharmacokinetics, clinical readiness, dose/regimen, or human/animal-use recommendations. `native_segment_geometry_established=false` and `missing_coordinates_assigned=false`.", "",
         "Model accounting remains 10/30 consumed and 20 remaining; Wave18 consumed zero slots. Eligible states, docking runs and candidate promotions remain zero. `coordinate_transfer_invoked=false`, `model_generation_invoked=false`, next modeling is `not_authorized`, and every redocking gate is unchanged.", "",
-                "The standalone standard-library verifier independently reparses raw mmCIF and native SDF, recomputes the box, raw-template-validated graphs and named-H inventories, coherent altloc combinations, paths, radii, exact AABB distances, per-atom margins, classifications and derivative blockers. Twenty-six focused synthetic/adversarial checks cover straight/branched graphs, both directions, peptide/off-by-one edges, raw acidic/polar templates, omitted sidechains/hydrogens/atoms, occupancy/coherent-altloc/partial anchors, face/edge/corner/tangent boxes, NaN/disconnected graphs, radius/box/center/tolerance tampering, swapped anchors, control-clearing and unrelated-blocker edits. Seven semantic mutations execute full offline dossier verification with consistently updated receipt/canonical pins; byte-hash rejection is separate. Deterministic clean regeneration, offline and no-network online-labelled verification, relocated exact archives, historical 14/85/21 unified accounting and additive Wave18 integration are required.",
+                "The standalone standard-library verifier independently reparses raw mmCIF and native SDF, recomputes the box, raw-template-validated graphs and named-H inventories, coherent altloc combinations, paths, radii, exact AABB distances, per-atom margins, classifications and derivative blockers. Twenty-nine focused synthetic/adversarial checks cover straight/branched graphs, both directions, peptide/off-by-one edges, raw acidic/polar templates, omitted sidechains/hydrogens/atoms, occupancy/full-Cartesian-altloc/partial anchors, face/edge/corner/tangent boxes, NaN/disconnected graphs, radius/box/center/tolerance tampering, swapped anchors, control-clearing and unrelated-blocker edits. Cross-altloc AA/BB-clear with AB-overlap and unmatched-altloc pairs are explicit regressions, and a verifier-source mutation disables the primary analysis comparison to ensure the semantic regression fails. Seven semantic mutations execute full offline dossier verification with consistently updated receipt/canonical pins; byte-hash rejection is separate. Deterministic clean regeneration, offline and no-network online-labelled verification, relocated exact archives, historical 14/85/21 unified accounting and additive Wave18 integration are required.",
  "",
     ]
     return "\n".join(lines)

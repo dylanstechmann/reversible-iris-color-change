@@ -22,6 +22,7 @@ import shlex
 import shutil
 import socket
 import tempfile
+import types
 from pathlib import Path
 from typing import Any
 
@@ -391,6 +392,16 @@ def anchor_candidates(atoms: list[dict[str, Any]], spec: tuple[int, str, str], d
     return records
 
 
+def build_anchor_combinations(anchors: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    combinations = []
+    for n_anchor in anchors["N"]:
+        for c_anchor in anchors["C"]:
+            pair_id = f"N:{n_anchor['altloc'] or 'blank'}|C:{c_anchor['altloc'] or 'blank'}"
+            combinations.append({"coherent_state_id": pair_id, "N": n_anchor, "C": c_anchor})
+    require(len({combo["coherent_state_id"] for combo in combinations}) == len(combinations), "duplicate N/C anchor-pair identity")
+    return combinations
+
+
 def aabb_measure(xyz: list[float], box: dict[str, Any]) -> dict[str, Any]:
     require(len(xyz) == 3 and all(math.isfinite(v) for v in xyz), "nonfinite point for AABB distance")
     lower, upper = box["bounds_angstrom"]["lower"], box["bounds_angstrom"]["upper"]
@@ -449,7 +460,8 @@ def derive_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
         gap_range, residues = spec["range"], spec["residues"]
         graph = build_graph(residues)
         anchors = {direction: anchor_candidates(atoms, EXPECTED_FLANKS[gap_range][direction], direction, gap_range) for direction in ("N", "C")}
-        combinations = [{"coherent_state_id": n["altloc"] or "blank", "N": n, "C": c} for n in anchors["N"] for c in anchors["C"] if n["altloc"] == c["altloc"]]
+        combinations = build_anchor_combinations(anchors)
+        pair_ids = {(direction, combo[direction]["hypothesis_id"]): combo["coherent_state_id"] for combo in combinations for direction in ("N", "C")}
         for anchor in anchors["N"] + anchors["C"]:
             anchor["box_measure"] = aabb_measure(anchor["xyz_angstrom"], box)
         bounds = []
@@ -475,7 +487,7 @@ def derive_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
                         bounds.append({
                             "gap_range": gap_range, "resseq": number, "resname": resname, "atom": atom_name, "node_id": node,
                             "direction": direction, "anchor_hypothesis_id": anchor["hypothesis_id"],
-                            "coherent_state_id": anchor["altloc"] or "blank" if any(combo["coherent_state_id"] == (anchor["altloc"] or "blank") for combo in combinations) else None,
+                            "coherent_state_id": pair_ids[(direction, anchor["hypothesis_id"])],
                             "anchor_identity": {k: anchor[k] for k in ("pdb_id", "model", "chain", "resseq", "resname", "atom", "inscode", "altloc", "occupancy")},
                             "anchor_xyz_angstrom": anchor["xyz_angstrom"], "anchor_box_closest_point_angstrom": anchor["box_measure"]["closest_point_angstrom"],
                             "anchor_box_distance_angstrom": anchor["box_measure"]["distance_angstrom"], "path": path["path"],
@@ -545,7 +557,7 @@ def derive_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
             "worst_atom": None if not disjoint or not worst else {"resseq": worst["resseq"], "resname": worst["resname"], "atom": worst["atom"], "direction": worst["best_direction"], "anchor_hypothesis_id": worst["best_anchor_hypothesis_id"]},
             "graph": public_graph, "anchors": anchors["N"] + anchors["C"], "atom_anchor_bounds": bounds,
             "coherent_state_combination_count": len(combinations), "coherent_state_classifications": state_results,
-            "coherent_altloc_rule": "only matching N/C altloc labels form admitted combinations; every admitted combination must clear every atom",
+            "coherent_altloc_rule": "full Cartesian product of admitted positive-occupancy N states × C states with unique pair identities; every pair must clear every atom",
             "atom_best_bounds": best, "hydrogen_coverage": h_coverage, "sensitivity_controls": sensitivity,
             "interpretation": "box exclusion under declared covalent-length and hydrogen-extension assumptions only; not native geometry, loop closure, steric validation, binding or biology",
             "overlap_or_unknown_is_not_a_real_clash_or_biological_negative": True,
@@ -556,7 +568,7 @@ def derive_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
         "chemical_template_audit": template_audit,
         "box": box, "gaps": gaps,
         "totals": {"gap_count": len(gaps), "residue_count": sum(len(spec["residues"]) for spec in GAPS), "heavy_atom_count": sum(gap["heavy_atom_count"] for gap in gaps), "attached_hydrogen_count": sum(gap["attached_hydrogen_count"] for gap in gaps), "atom_anchor_bound_count": sum(len(gap["atom_anchor_bounds"]) for gap in gaps)},
-        "method": "raw chemical-component-validated named heavy-atom graphs and per-parent hydrogen inventories; observed immediate-flank peptide anchors; weighted shortest paths; per-parent 1.3 A hydrogen extension; exact clamped-point AABB distances; 1.0 A sensitivity plus 1e-9 A tolerance; every coherent N/C altloc-state combination must clear every atom; all other outcomes UNKNOWN/INVALID",
+        "method": "raw chemical-component-validated named heavy-atom graphs and per-parent hydrogen inventories; observed immediate-flank peptide anchors; weighted shortest paths; per-parent 1.3 A hydrogen extension; exact clamped-point AABB distances; 1.0 A sensitivity plus 1e-9 A tolerance; every N-anchor-state × C-anchor-state pair must clear every atom; all other outcomes UNKNOWN/INVALID",
     }
 
 
@@ -597,7 +609,7 @@ def verification_summary(analysis: dict[str, Any], repo_root: Path = REPO_ROOT) 
         "native_sdf_sha256": NATIVE_SDF_SHA256, "realized_box_sha256": BOX_SHA256,
         "gap_outcomes": outcomes, **analysis["totals"], "derivative_blocker_count": 19,
         "certified_gap_count": 0, "chemical_template_residues_validated": 11,
-        "coherent_altloc_state_combinations_verified": True,
+        "full_cartesian_N_by_C_altloc_pairs_verified": True,
         "raw_mmCIF_and_native_ligand_reparsed": True, "graphs_and_H_coverage_recomputed": True,
         "box_radii_margins_classifications_recomputed": True, "all_208_atom_anchor_bounds_recomputed": True,
         "historical_wave13_blockers": 19, "historical_wave17_blockers": 19,
@@ -619,6 +631,24 @@ def expect_failure(function, fragment: str) -> str:
         require(fragment in str(exc), f"failure {fragment!r} was not detected: {exc}")
         return fragment
     raise ValueError(f"failure {fragment!r} was not detected")
+
+
+def primary_analysis_comparison_source_mutation(dossier: Path = OUT, repo_root: Path = REPO_ROOT) -> dict[str, Any]:
+    source_path = Path(__file__).resolve()
+    source = source_path.read_text(encoding="utf-8")
+    needle = "        " + 'require(load(dossier / "analysis_results.json") == fresh, "independently recomputed analysis_results drift")'
+    require(source.count(needle) == 1, "primary analysis comparison source needle drift")
+    mutated_source = source.replace(needle, '        require(True, "independently recomputed analysis_results drift")')
+    module = types.ModuleType("wave18_primary_comparison_disabled")
+    module.__file__ = str(source_path)
+    exec(compile(mutated_source, str(source_path), "exec"), module.__dict__)
+    try:
+        module.run_semantic_mutations(dossier, repo_root, only={"radius_tamper"})
+    except ValueError as exc:
+        require("targeted semantic error not detected" in str(exc) or "semantic mutation was not detected" in str(exc), f"primary comparison source mutation did not fail the regression: {exc}")
+    else:
+        raise ValueError("primary comparison source mutation unexpectedly passed")
+    return {"case": "primary_analysis_comparison_source_mutation", "detected": True, "evidence": "disabling the primary analysis_results equality comparison makes the semantic regression fail", "passed": True}
 
 
 SEMANTIC_MUTATION_ERRORS = {
@@ -784,6 +814,28 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = OUT) -> dict
     require(coherent_atom_best(altloc_bounds, combo_states, 286, "OG")["inflated_clearance_angstrom"] == 2.0)
     record("coherent_altloc_one_clears_other_overlap", "A clears/B overlaps yields UNKNOWN; both clear selects the worst coherent margin")
 
+    n_states = [{"hypothesis_id": f"N:{state}", "altloc": state} for state in ("A", "B")]
+    c_states = [{"hypothesis_id": f"C:{state}", "altloc": state} for state in ("A", "B")]
+    full_product = build_anchor_combinations({"N": n_states, "C": c_states})
+    require([combo["coherent_state_id"] for combo in full_product] == ["N:A|C:A", "N:A|C:B", "N:B|C:A", "N:B|C:B"])
+    unmatched = build_anchor_combinations({"N": [n_states[0]], "C": [c_states[1]]})
+    require(len(unmatched) == 1 and unmatched[0]["coherent_state_id"] == "N:A|C:B")
+    record("unmatched_altloc_full_cartesian", "two-by-two states yield four pairs and N:A/C:B is admitted rather than discarded")
+
+    pair_states = [combo for combo in full_product if combo["coherent_state_id"] in {"N:A|C:A", "N:B|C:B", "N:A|C:B"}]
+    cross_bounds = [
+        {"coherent_state_id": "N:A|C:A", "resseq": 286, "atom": "OG", "status": "CERTIFIED_SEPARATION", "inflated_clearance_angstrom": 2.0, "direction": "N", "anchor_hypothesis_id": "N:A"},
+        {"coherent_state_id": "N:B|C:B", "resseq": 286, "atom": "OG", "status": "CERTIFIED_SEPARATION", "inflated_clearance_angstrom": 3.0, "direction": "N", "anchor_hypothesis_id": "N:B"},
+        {"coherent_state_id": "N:A|C:B", "resseq": 286, "atom": "OG", "status": "OVERLAP_OR_TANGENT", "inflated_clearance_angstrom": -1.0, "direction": "C", "anchor_hypothesis_id": "C:B"},
+    ]
+    require(coherent_atom_best(cross_bounds, pair_states, 286, "OG") is None)
+    cross_bounds[2]["status"] = "CERTIFIED_SEPARATION"
+    cross_bounds[2]["inflated_clearance_angstrom"] = 4.0
+    require(coherent_atom_best(cross_bounds, pair_states, 286, "OG")["inflated_clearance_angstrom"] == 2.0)
+    record("cross_altloc_AA_BB_clear_AB_overlap", "AA/BB clear but AB overlap remains UNKNOWN; all pairs clear selects the worst pair")
+
+    cases.append(primary_analysis_comparison_source_mutation(dossier, repo_root))
+
     semantic_results = run_semantic_mutations(dossier, repo_root)
     cases.extend(semantic_results)
 
@@ -792,10 +844,10 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = OUT) -> dict
     expect_failure(lambda: derive_blockers(controls, repo_root), "control gap was improperly cleared")
     record("control_clearance_tamper", "A176-182 control cannot be promoted without independent proof")
 
-    require(len(cases) == 26 and all(row["passed"] for row in cases), "26-case mutation/coverage partition drift")
+    require(len(cases) == 29 and all(row["passed"] for row in cases), "29-case mutation/coverage partition drift")
     return {
         "schema": "reversible-iris-color-change/bace-wave18-mutation-results/1", "baseline_verification_ok": True,
-        "case_count": 26, "passed_count": 26, "all_passed": True, "cases": cases,
+        "case_count": 29, "passed_count": 29, "all_passed": True, "cases": cases,
         "semantic_mutations": semantic_results,
         "raw_sources_modified": False, "historical_artifacts_modified": False, "model_or_docking_action": False,
     }
@@ -812,33 +864,33 @@ GENERATED_FILES = {
 }
 SOURCE_SCRIPTS = {"analysis/run_bace_missing_segment_envelope.py", "analysis/verify_bace_missing_segment_envelope.py", "analysis/test_bace_missing_segment_envelope.py"}
 OUTPUT_SHA256: dict[str, str] = {
-    "BACE_MISSING_SEGMENT_ENVELOPE.md": "c9c3eaa932acd4613516cab62e5754df2a8fee171dbcfad15569360c8b620216",
-    "analysis_results.json": "a77c485f5b074f28aff9339595acaf58eade730b005865c5ca997e4198bccb74",
+    "BACE_MISSING_SEGMENT_ENVELOPE.md": "5748220e04790c084bf974af8190ee63c126eae5a49a649533efc5a65f56757a",
+    "analysis_results.json": "6964f7f60d4443f87d03611ce02bcc89c3d5ecb7c12c314de8d61b2d0dd575ae",
     "atom_margins.csv": "8c178e29a776989ae5fbbf8699bb851c9e99bf8fb9910c0b73c54470f4bc9c63",
     "blockers.json": "43ebe51732c46eb93bf842dd2d43619f3dd9248b612f3cd8df51f2986c18961b",
     "box_recomputed.json": "fe49eb01ae7f466a634aded80598f94e234ba03fe46fdc9e266408726e30039f",
     "chemical_template_audit.json": "75854c9e713aaba2ea920fea0af6078cef122c66cdf366c7051268c0dcfdd99a",
     "covalent_graphs.json": "7c22cf30247b4cf6d14720faeda760c675b08a22ce8265bdcf07bcf9864b12b8",
     "gap_evidence/A176-182.csv": "910a4b38dbc3d2297a72fd8f959ff518a16d91737591d75bc7de82df10a7ff4b",
-    "gap_evidence/A176-182.json": "0d3449590c09cc0985a8e182204e53dd09bb60a8d835ee0d1167316d656cb1b7",
+    "gap_evidence/A176-182.json": "40b400ca0009b739290e9d00898cefeedd2cd801fec1790b04a5fa2f18384183",
     "gap_evidence/A286-287.csv": "b73b16f19322037c4f5509fbbcf5fdf812785e6ecb4e1cc949fad209151b2c0a",
-    "gap_evidence/A286-287.json": "1e298ea3246a9fe6432432a8f7d4773e01b4fd0dfe05c3fc069ab017acde3024",
+    "gap_evidence/A286-287.json": "020ef4ab804a63915a6e48c208fb31b02595cdc81c6ef018bd8b6f02d15f7191",
     "gap_evidence/A323-329.csv": "2ef2434d127fa909d050b8313148677055d4c06f2eff28845c0ba28d01850f32",
-    "gap_evidence/A323-329.json": "e11b97d76ef7972418b4e6c2e999c963ac25edfbea51cafc826e56823d890b2d",
+    "gap_evidence/A323-329.json": "4e529eedf1f311c68e39cb44fcbfaa754d65c68581e27c0e12114165aa1d89f5",
     "gap_summary.csv": "03430b3daed69cce54093c35d8682ee87a6b5d9edb67c9e41950c3cc9933ea81",
-    "historical_preservation.json": "75e692b699d8dcb674ae4b15264a082dddd05113ac4d7c1b2df2f09832bb6aee",
+    "historical_preservation.json": "b6db7914eabd055f049104bb2fe352cc851cba66795a62db98653f594fb4a473",
     "hydrogen_coverage.json": "b858b99b83ec27ebae57e031c3312daa6325705fff8026c6cbb3e1688b765b98",
     "provenance/commands.json": "2333200055d0e40ded936e3feefb1f8e927e475b453b90353e13c218f5cede87",
     "provenance/environment.json": "f07438b707affa3d40a6dc4f796907b9d331ee5ae38eebf63ec584f5aaf5f618",
-    "provenance/scientific-driver-execution.log": "5f7b588965d541fa707b64aa0e4bf0875a58a8faaa56fc1039a97a577a7cd5f1",
+    "provenance/scientific-driver-execution.log": "d9a4937f81303c9e519d5adaa9da6b8ce2c32f47fc113aac8e67631d4ec9a2fe",
     "raw_outputs/no_models_or_docking.json": "dd64449d39c1d7bc46b3b74468d4e1602ff5dbd2734911e48dc3511470682a91",
     "residue_coverage.csv": "91beed4c3ec0ab3d380a93b0549a781c2e53f2a2f4056de3bf1c7ca9646c4456",
-    "run_manifest.json": "bf061b7fdbcb248c0634793575bd4f1dd12bdf4ff39f7585b5c253897e920efb",
+    "run_manifest.json": "006cdb14780f16b59e25459a55c37f6ef1ab21f8b1c19d08e1b77a51165cf662",
     "sensitivity_controls.json": "22ac37d71385a332d23456510fd3e8c4bfb40d0a051d0201df3413660faf575f",
     "source_provenance.json": "336f697162724e641b6b721e7ede840a0e7da6b61624e9f3a8e3e37f05ca142c",
     "summary.json": "288bc7e16bbfdb0ac0032428d4a010b06cfee87816211324b5aaa65da4961dc3",
-    "verification/independent_verification.json": "e00bb511f287730905d76f60b8970bef6b521b66d8e1330bf12b7e03d7c118a3",
-    "verification/mutation_results.json": "85e5bd34d0a18679483570affc83ee05ac5bfa3cfef02516525f4c30b89a7089",
+    "verification/independent_verification.json": "e96df46842b62fcb8e526a5ba0d085b8c5b2e3107e7422f96d4e1aa17530f561",
+    "verification/mutation_results.json": "aafbae744ca1eb4bd53307d0a5ceb492b15f07907ac1b637f498085ae735880b",
 }
 EXPECTED_REPORT_SHA256 = OUTPUT_SHA256["BACE_MISSING_SEGMENT_ENVELOPE.md"]
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
@@ -939,8 +991,8 @@ def verify_dossier(dossier: Path = OUT, repo_root: Path = REPO_ROOT, expected_re
     for gap in fresh["gaps"]:
         require(load(dossier / "gap_evidence" / f"{gap['gap_range']}.json") == gap, f"gap evidence drift: {gap['gap_range']}")
     mutations = load(dossier / "verification" / "mutation_results.json")
-    require(mutations["case_count"] == mutations["passed_count"] == 26 and mutations["all_passed"] and len(mutations["cases"]) == 26 and all(row["passed"] for row in mutations["cases"]), "canonical mutation output drift")
-    require(all(gap["coherent_state_combination_count"] == 1 and gap["coherent_state_classifications"][0]["coherent_state_id"] == "blank" for gap in fresh["gaps"]), "present blank/full-occupancy anchor state was hidden")
+    require(mutations["case_count"] == mutations["passed_count"] == 29 and mutations["all_passed"] and len(mutations["cases"]) == 29 and all(row["passed"] for row in mutations["cases"]), "canonical mutation output drift")
+    require(all(gap["coherent_state_combination_count"] == 1 and gap["coherent_state_classifications"][0]["coherent_state_id"] == "N:blank|C:blank" for gap in fresh["gaps"]), "present blank/full-occupancy anchor pair was hidden")
     semantic_results = []
     if network_mode == "offline" and execute_semantic:
         semantic_results = run_semantic_mutations(dossier, repo_root)
@@ -950,7 +1002,7 @@ def verify_dossier(dossier: Path = OUT, repo_root: Path = REPO_ROOT, expected_re
         "network_fetch_performed": False, "repo_root": str(repo_root), "dossier_root": str(dossier),
         "gap_count": 3, "residue_count": 16, "heavy_atom_count": 104, "attached_hydrogen_count": 97,
         "atom_anchor_bound_count": 208, "canonical_files_verified": len(actual) + 1,
-        "mutation_cases_documented": 26, "semantic_mutations_executed": len(semantic_results),
+        "mutation_cases_documented": 29, "semantic_mutations_executed": len(semantic_results),
         "gap_classifications": {gap["gap_range"]: gap["classification"] for gap in fresh["gaps"]},
         "gap_worst_inflated_clearance_angstrom": {gap["gap_range"]: gap["worst_inflated_clearance_angstrom"] for gap in fresh["gaps"]},
         "derivative_blocker_count": 19, "certified_gap_count": 0, "historical_wave13_blockers": 19, "historical_wave17_blockers": 19,

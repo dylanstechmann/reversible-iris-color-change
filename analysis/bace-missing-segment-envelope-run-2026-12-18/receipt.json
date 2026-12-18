@@ -101,7 +101,8 @@
         "GLU OE2-HE2 restored from raw chemical template",
         "nonexistent TYR CZ-HZ removed",
         "coherent N/C altloc combinations required",
-        "seven semantic mutations execute full offline verification"
+        "seven semantic mutations execute full offline verification",
+        "full Cartesian N\u00d7C altloc pairs and primary-comparison source mutation recorded in cross-altloc-and-primary-comparison-correction.json"
       ]
     },
     "origin_main_modified": false,
@@ -110,9 +111,9 @@
   "native_coordinate_sha256": "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0",
   "raw_mmcif_sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f",
   "analysis_sources": {
-    "analysis/run_bace_missing_segment_envelope.py": "fa459195f925d1f707015e4a4ed4856671901f476b93666e1aae61f8ada009f7",
-    "analysis/test_bace_missing_segment_envelope.py": "d2050c9549daa3423384957fef5cd31990bbebb5099204e4d61f717634845ab8",
-    "analysis/verify_bace_missing_segment_envelope.py": "4c8d2b9c8a55d0738680204849d5c31d028910e9c65ed8886edc94595d03d67c"
+    "analysis/run_bace_missing_segment_envelope.py": "460e948349c761179c74da535fa39296a398d942b39f9dc71a7dc06cbee018d1",
+    "analysis/test_bace_missing_segment_envelope.py": "444572409eb578afa82904b20e29bf6f3a3cff471fe0e06356fb058dcfd9e041",
+    "analysis/verify_bace_missing_segment_envelope.py": "d40989cb6289a43fb08890439b22fcb444ce0b9133e0837e2e7a7ad4d1f15e80"
   },
   "unified_wave_accounting": {
     "additive_wave18_envelope_receipt": true,
@@ -155,12 +156,12 @@
   ],
   "outputs": {
     "BACE_MISSING_SEGMENT_ENVELOPE.md": {
-      "bytes": 5266,
-      "sha256": "c9c3eaa932acd4613516cab62e5754df2a8fee171dbcfad15569360c8b620216"
+      "bytes": 5572,
+      "sha256": "5748220e04790c084bf974af8190ee63c126eae5a49a649533efc5a65f56757a"
     },
     "analysis_results.json": {
-      "bytes": 490466,
-      "sha256": "a77c485f5b074f28aff9339595acaf58eade730b005865c5ca997e4198bccb74"
+      "bytes": 492676,
+      "sha256": "6964f7f60d4443f87d03611ce02bcc89c3d5ecb7c12c314de8d61b2d0dd575ae"
     },
     "atom_margins.csv": {
       "bytes": 63883,
@@ -187,32 +188,32 @@
       "sha256": "910a4b38dbc3d2297a72fd8f959ff518a16d91737591d75bc7de82df10a7ff4b"
     },
     "gap_evidence/A176-182.json": {
-      "bytes": 160864,
-      "sha256": "0d3449590c09cc0985a8e182204e53dd09bb60a8d835ee0d1167316d656cb1b7"
+      "bytes": 161706,
+      "sha256": "40b400ca0009b739290e9d00898cefeedd2cd801fec1790b04a5fa2f18384183"
     },
     "gap_evidence/A286-287.csv": {
       "bytes": 7557,
       "sha256": "b73b16f19322037c4f5509fbbcf5fdf812785e6ecb4e1cc949fad209151b2c0a"
     },
     "gap_evidence/A286-287.json": {
-      "bytes": 57534,
-      "sha256": "1e298ea3246a9fe6432432a8f7d4773e01b4fd0dfe05c3fc069ab017acde3024"
+      "bytes": 57876,
+      "sha256": "020ef4ab804a63915a6e48c208fb31b02595cdc81c6ef018bd8b6f02d15f7191"
     },
     "gap_evidence/A323-329.csv": {
       "bytes": 32164,
       "sha256": "2ef2434d127fa909d050b8313148677055d4c06f2eff28845c0ba28d01850f32"
     },
     "gap_evidence/A323-329.json": {
-      "bytes": 196937,
-      "sha256": "e11b97d76ef7972418b4e6c2e999c963ac25edfbea51cafc826e56823d890b2d"
+      "bytes": 197959,
+      "sha256": "4e529eedf1f311c68e39cb44fcbfaa754d65c68581e27c0e12114165aa1d89f5"
     },
     "gap_summary.csv": {
       "bytes": 239,
       "sha256": "03430b3daed69cce54093c35d8682ee87a6b5d9edb67c9e41950c3cc9933ea81"
     },
     "historical_preservation.json": {
-      "bytes": 1447,
-      "sha256": "75e692b699d8dcb674ae4b15264a082dddd05113ac4d7c1b2df2f09832bb6aee"
+      "bytes": 1596,
+      "sha256": "b6db7914eabd055f049104bb2fe352cc851cba66795a62db98653f594fb4a473"
     },
     "hydrogen_coverage.json": {
       "bytes": 35480,
@@ -228,7 +229,7 @@
     },
     "provenance/scientific-driver-execution.log": {
       "bytes": 977,
-      "sha256": "5f7b588965d541fa707b64aa0e4bf0875a58a8faaa56fc1039a97a577a7cd5f1"
+      "sha256": "d9a4937f81303c9e519d5adaa9da6b8ce2c32f47fc113aac8e67631d4ec9a2fe"
     },
     "raw_outputs/no_models_or_docking.json": {
       "bytes": 1043,
@@ -240,7 +241,7 @@
     },
     "run_manifest.json": {
       "bytes": 2229,
-      "sha256": "bf061b7fdbcb248c0634793575bd4f1dd12bdf4ff39f7585b5c253897e920efb"
+      "sha256": "006cdb14780f16b59e25459a55c37f6ef1ab21f8b1c19d08e1b77a51165cf662"
     },
     "sensitivity_controls.json": {
       "bytes": 1662,
@@ -256,11 +257,11 @@
     },
     "verification/independent_verification.json": {
       "bytes": 2578,
-      "sha256": "e00bb511f287730905d76f60b8970bef6b521b66d8e1330bf12b7e03d7c118a3"
+      "sha256": "e96df46842b62fcb8e526a5ba0d085b8c5b2e3107e7422f96d4e1aa17530f561"
     },
     "verification/mutation_results.json": {
-      "bytes": 6184,
-      "sha256": "85e5bd34d0a18679483570affc83ee05ac5bfa3cfef02516525f4c30b89a7089"
+      "bytes": 6842,
+      "sha256": "aafbae744ca1eb4bd53307d0a5ceb492b15f07907ac1b637f498085ae735880b"
     }
   }
 }

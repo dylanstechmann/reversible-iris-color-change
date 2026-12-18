@@ -13,7 +13,6 @@ import sys
 import tarfile
 import tempfile
 import unittest
-from unittest import mock
 from pathlib import Path
 
 ANALYSIS = Path(__file__).resolve().parent
@@ -86,7 +85,7 @@ class MissingSegmentEnvelopeTests(unittest.TestCase):
         self.assertTrue(all(row["exact_raw_named_atom_bond_and_H_inventory_match"] for row in analysis["chemical_template_audit"]))
         for gap in analysis["gaps"]:
             self.assertEqual(gap["coherent_state_combination_count"], 1)
-            self.assertEqual(gap["coherent_state_classifications"][0]["coherent_state_id"], "blank")
+            self.assertEqual(gap["coherent_state_classifications"][0]["coherent_state_id"], "N:blank|C:blank")
         self.assertEqual(corrected["coherent_state_classifications"][0]["uncleared_atoms"], ["A287:OE2"])
         with (DOSSIER / "atom_margins.csv").open(newline="", encoding="utf-8") as handle:
             self.assertEqual(len(list(csv.DictReader(handle))), 208)
@@ -98,7 +97,7 @@ class MissingSegmentEnvelopeTests(unittest.TestCase):
                 result = verifier.verify_dossier(expected_receipt_sha256=expected, network_mode=mode)
                 self.assertTrue(result["ok"])
                 self.assertFalse(result["network_fetch_performed"])
-                self.assertEqual([result[key] for key in ["gap_count", "residue_count", "heavy_atom_count", "attached_hydrogen_count", "atom_anchor_bound_count", "canonical_files_verified", "mutation_cases_documented", "derivative_blocker_count"]], [3, 16, 104, 97, 208, 28, 26, 19])
+                self.assertEqual([result[key] for key in ["gap_count", "residue_count", "heavy_atom_count", "attached_hydrogen_count", "atom_anchor_bound_count", "canonical_files_verified", "mutation_cases_documented", "derivative_blocker_count"]], [3, 16, 104, 97, 208, 28, 29, 19])
                 self.assertEqual(result["certified_gap_count"], 0)
                 self.assertTrue(all(value is None for value in result["gap_worst_inflated_clearance_angstrom"].values()))
                 self.assertEqual(result["semantic_mutations_executed"], 7 if mode == "offline" else 0)
@@ -109,12 +108,12 @@ class MissingSegmentEnvelopeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "receipt SHA-256 mismatch"):
             verifier.verify_dossier(expected_receipt_sha256="0" * 64)
 
-    def test_twenty_six_mutations_and_semantic_rechecks_reproduce_committed_output(self) -> None:
+    def test_twenty_nine_mutations_and_semantic_rechecks_reproduce_committed_output(self) -> None:
         result = verifier.run_mutation_tests(REPO_ROOT)
         self.assertEqual(result, load(DOSSIER / "verification" / "mutation_results.json"))
-        self.assertEqual(result["case_count"], result["passed_count"], 26)
+        self.assertEqual(result["case_count"], result["passed_count"], 29)
         self.assertTrue(result["all_passed"])
-        required = {"straight_graph_and_internal_peptide", "terminal_peptide_connections", "branched_graph_and_proline_ring", "both_direction_shortest_paths", "off_by_one_residue_edge", "sidechain_and_attached_H_coverage", "zero_occupancy_anchor", "mixed_altloc_anchor", "partial_or_missing_anchor", "nonfinite_anchor", "face_box_distance", "edge_box_distance", "corner_box_distance", "tangent_NaN_and_positive_margins", "disconnected_graph_UNKNOWN", "nonstandard_residue_UNKNOWN", "raw_template_acidic_and_polar_H", "coherent_altloc_one_clears_other_overlap", "radius_tamper", "box_size_tamper", "box_center_tamper", "tolerance_tamper", "swapped_anchor_identity", "omitted_atom_UNKNOWN", "control_clearance_tamper", "other_blocker_tamper"}
+        required = {"straight_graph_and_internal_peptide", "terminal_peptide_connections", "branched_graph_and_proline_ring", "both_direction_shortest_paths", "off_by_one_residue_edge", "sidechain_and_attached_H_coverage", "zero_occupancy_anchor", "mixed_altloc_anchor", "partial_or_missing_anchor", "nonfinite_anchor", "face_box_distance", "edge_box_distance", "corner_box_distance", "tangent_NaN_and_positive_margins", "disconnected_graph_UNKNOWN", "nonstandard_residue_UNKNOWN", "raw_template_acidic_and_polar_H", "coherent_altloc_one_clears_other_overlap", "unmatched_altloc_full_cartesian", "cross_altloc_AA_BB_clear_AB_overlap", "primary_analysis_comparison_source_mutation", "radius_tamper", "box_size_tamper", "box_center_tamper", "tolerance_tamper", "swapped_anchor_identity", "omitted_atom_UNKNOWN", "control_clearance_tamper", "other_blocker_tamper"}
         self.assertEqual({row["case"] for row in result["cases"]}, required)
         self.assertEqual(len(result["semantic_mutations"]), 7)
         self.assertTrue(all(row["semantic_error"] for row in result["semantic_mutations"]))
@@ -178,25 +177,27 @@ class MissingSegmentEnvelopeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "receipt blocker accounting drift"):
                 verifier.verify_dossier(dossier, expected_receipt_sha256=pin)
 
-    def test_coherent_altloc_A_clear_B_overlap_remains_UNKNOWN(self) -> None:
-        combinations = [{"coherent_state_id": "A"}, {"coherent_state_id": "B"}]
+    def test_full_cartesian_cross_altloc_and_unmatched_states(self) -> None:
+        anchors = {"N": [{"hypothesis_id": "N:A", "altloc": "A"}, {"hypothesis_id": "N:B", "altloc": "B"}], "C": [{"hypothesis_id": "C:A", "altloc": "A"}, {"hypothesis_id": "C:B", "altloc": "B"}]}
+        combinations = verifier.build_anchor_combinations(anchors)
+        self.assertEqual([row["coherent_state_id"] for row in combinations], ["N:A|C:A", "N:A|C:B", "N:B|C:A", "N:B|C:B"])
+        unmatched = verifier.build_anchor_combinations({"N": [anchors["N"][0]], "C": [anchors["C"][1]]})
+        self.assertEqual([row["coherent_state_id"] for row in unmatched], ["N:A|C:B"])
+        pairs = [row for row in combinations if row["coherent_state_id"] in {"N:A|C:A", "N:B|C:B", "N:A|C:B"}]
         bounds = [
-            {"coherent_state_id": "A", "resseq": 286, "atom": "OG", "status": "CERTIFIED_SEPARATION", "inflated_clearance_angstrom": 2.0, "direction": "N", "anchor_hypothesis_id": "N:A"},
-            {"coherent_state_id": "B", "resseq": 286, "atom": "OG", "status": "OVERLAP_OR_TANGENT", "inflated_clearance_angstrom": -1.0, "direction": "N", "anchor_hypothesis_id": "N:B"},
+            {"coherent_state_id": "N:A|C:A", "resseq": 286, "atom": "OG", "status": "CERTIFIED_SEPARATION", "inflated_clearance_angstrom": 2.0, "direction": "N", "anchor_hypothesis_id": "N:A"},
+            {"coherent_state_id": "N:B|C:B", "resseq": 286, "atom": "OG", "status": "CERTIFIED_SEPARATION", "inflated_clearance_angstrom": 3.0, "direction": "N", "anchor_hypothesis_id": "N:B"},
+            {"coherent_state_id": "N:A|C:B", "resseq": 286, "atom": "OG", "status": "OVERLAP_OR_TANGENT", "inflated_clearance_angstrom": -1.0, "direction": "C", "anchor_hypothesis_id": "C:B"},
         ]
-        self.assertIsNone(verifier.coherent_atom_best(bounds, combinations, 286, "OG"))
-        bounds[1]["status"] = "CERTIFIED_SEPARATION"
-        bounds[1]["inflated_clearance_angstrom"] = 3.0
-        self.assertEqual(verifier.coherent_atom_best(bounds, combinations, 286, "OG")["inflated_clearance_angstrom"], 2.0)
+        self.assertIsNone(verifier.coherent_atom_best(bounds, pairs, 286, "OG"))
+        bounds[2]["status"] = "CERTIFIED_SEPARATION"
+        bounds[2]["inflated_clearance_angstrom"] = 4.0
+        self.assertEqual(verifier.coherent_atom_best(bounds, pairs, 286, "OG")["inflated_clearance_angstrom"], 2.0)
 
-    def test_semantic_mutation_fails_when_recomputation_is_broken(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            mutant = copy_dossier(Path(tmp))
-            verifier.apply_semantic_mutation(mutant, "radius_tamper")
-            broken_analysis = load(mutant / "analysis_results.json")
-            with mock.patch.object(verifier, "derive_analysis", return_value=broken_analysis):
-                with self.assertRaisesRegex(ValueError, "targeted semantic error not detected"):
-                    verifier.run_semantic_mutations(DOSSIER, REPO_ROOT, only={"radius_tamper"})
+    def test_primary_analysis_comparison_source_mutation_fails_regression(self) -> None:
+        result = verifier.primary_analysis_comparison_source_mutation(DOSSIER, REPO_ROOT)
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["case"], "primary_analysis_comparison_source_mutation")
 
     def test_deterministic_clean_regeneration_and_historical_immutability(self) -> None:
         protected = [driver.RAW.parent.parent.parent, driver.REALIZED_BOX.parent, driver.WAVE13, driver.WAVE17]
@@ -228,7 +229,7 @@ class MissingSegmentEnvelopeTests(unittest.TestCase):
             self.assertNotIn(str(REPO_ROOT), completed.stdout)
             result = json.loads(completed.stdout)
             self.assertEqual((result["repo_root"], result["dossier_root"]), (str(moved), str(moved_dossier)))
-            self.assertEqual([result[key] for key in ["gap_count", "residue_count", "heavy_atom_count", "attached_hydrogen_count", "atom_anchor_bound_count", "canonical_files_verified", "mutation_cases_documented", "derivative_blocker_count"]], [3, 16, 104, 97, 208, 28, 26, 19])
+            self.assertEqual([result[key] for key in ["gap_count", "residue_count", "heavy_atom_count", "attached_hydrogen_count", "atom_anchor_bound_count", "canonical_files_verified", "mutation_cases_documented", "derivative_blocker_count"]], [3, 16, 104, 97, 208, 28, 29, 19])
             protected = [DOSSIER.relative_to(REPO_ROOT), driver.RAW.parent.parent.parent.relative_to(REPO_ROOT), driver.REALIZED_BOX.parent.relative_to(REPO_ROOT), driver.WAVE13.relative_to(REPO_ROOT), driver.WAVE17.relative_to(REPO_ROOT), Path("analysis/run_bace_missing_segment_envelope.py"), Path("analysis/verify_bace_missing_segment_envelope.py"), Path("analysis/test_bace_missing_segment_envelope.py"), Path("analysis/verify_wave_receipts.py"), Path("analysis/test_verify_wave_receipts.py"), Path("README.md"), Path("analysis/README.md"), Path(".github/workflows/bace-missing-segment-envelope.yml")]
             for relative in protected:
                 for name in committed:

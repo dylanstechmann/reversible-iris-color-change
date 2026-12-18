@@ -8,3 +8,5 @@ This additive directory preserves the initial Wave18 implementation and dossier 
 - `review-corrections.json` records the independent findings and required corrections.
 
 The corrected canonical dossier remains at `analysis/bace-missing-segment-envelope-run-2026-12-18`. Raw chemical-component atom/bond validation restores GLU OE2–HE2, removes nonexistent TYR CZ–HZ, requires coherent N/C altloc-state clearance, and executes seven full semantic verification mutations. After correction all three gaps are `UNKNOWN`, all 19 blockers remain, and no gap is certified. No model, coordinate assignment, refinement, docking or biological claim was added.
+
+`pre-cross-altloc-review/` preserves the subsequent corrected implementation and receipt before the final independent review. `cross-altloc-and-primary-comparison-correction.json` records the full-Cartesian N×C altloc-pair correction and the verifier-source mutation that disables the primary analysis comparison. The current implementation evaluates every admitted N-state × C-state pair and retains the same all-UNKNOWN, 19-blocker scientific outcome.
