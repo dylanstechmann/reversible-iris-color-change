@@ -611,10 +611,27 @@ class RefinementDossierTests(unittest.TestCase):
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(REPO_ROOT / "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions" / slot / "prediction.cif", dst)
             inputs_doc = copy.deepcopy(raw_inputs)
+            def copy_repo_pins(obj):
+                if isinstance(obj, dict):
+                    rel = obj.get("repo_relative_path")
+                    if isinstance(rel, str):
+                        src = REPO_ROOT / rel
+                        dst = repo / rel
+                        if src.is_file():
+                            dst.parent.mkdir(parents=True, exist_ok=True)
+                            if not dst.exists():
+                                shutil.copyfile(src, dst)
+                    for v in obj.values():
+                        copy_repo_pins(v)
+                elif isinstance(obj, list):
+                    for v in obj:
+                        copy_repo_pins(v)
+            copy_repo_pins(inputs_doc)
             trial_index = copy.deepcopy(raw_trial)
             validation_index = copy.deepcopy(raw_val)
             env_doc = copy.deepcopy(raw_env)
             base_source = copy.deepcopy(source_doc); base_source["external_root"] = str(ext)
+            base_source.pop("inputs", None)
             # confidence slots exact four synthetic files
             conf_files = {}
             for slot in [s[0] for s in verifier.SLOTS]:
@@ -658,10 +675,12 @@ class RefinementDossierTests(unittest.TestCase):
                         st["artifacts"][art] = {"bytes": p.stat().st_size, "sha256": sha(p)}
                     if state == "unrefined":
                         model_path = (repo / "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions" / slot / "prediction.cif").resolve()
-                        st["model"] = str(model_path)
+                        st["model"] = f"analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/{slot}/prediction.cif"
+                        st["model_path_kind"] = "repo_relative"
                     else:
                         model_path = trial_files[slot]["refined.cif"]
                         st["model"] = str(model_path.resolve())
+                        st["model_path_kind"] = "external_absolute"
                     st["model_bytes"] = model_path.stat().st_size
                     st["model_sha256"] = sha(model_path)
                     st["summary_path"] = f"validation/{slot}/{state}/cctbx-summary.json"
@@ -684,6 +703,13 @@ class RefinementDossierTests(unittest.TestCase):
                             inputs_doc, trial_index, validation_index, base_source, env_doc,
                             repo_root=repo, external_root=ext)
                 target.write_bytes(good)
+            # Present root + missing required artifact must fail closed.
+            f_val.unlink()
+            with self.assertRaises(ValueError):
+                verifier.verify_live_external_evidence(
+                    inputs_doc, trial_index, validation_index, base_source, env_doc,
+                    repo_root=repo, external_root=ext)
+            f_val.write_bytes(f"7D5B_seed20261220-refined-cctbx-cablam.log".encode())
             # repo_relative_path pin check
             f_repo = repo / "inputs/pred.cif"; f_repo.write_bytes(b"input-live")
             inputs_doc["inputs"] = [{"slot_id": "7D2V_seed20261221", "repo_relative_path": "inputs/pred.cif",
@@ -879,6 +905,53 @@ class RefinementDossierTests(unittest.TestCase):
                 d = copy_dossier(Path(td)); mutate_receipt(d, fn)
                 with self.assertRaises(ValueError):
                     verify_structural(d)
+
+    def test_offline_absent_root_and_relocated_checkout_verification(self) -> None:
+        raw_inputs = load(RAW / "provenance/inputs.json")
+        raw_trial = load(RAW / "provenance/trial_index.json")
+        raw_val = load(RAW / "provenance/validation_index.json")
+        raw_env = load(RAW / "provenance/external_environment.json")
+        source_doc = load(DOSSIER / "source_provenance.json")
+        # Actual validation_index path normalization: unrefined repo-relative, refined exact external absolute.
+        for entry in raw_val["entries"]:
+            slot = entry["slot_id"]
+            u = entry["states"]["unrefined"]; r = entry["states"]["refined"]
+            self.assertEqual(u["model_path_kind"], "repo_relative")
+            self.assertEqual(u["model"], f"analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/{slot}/prediction.cif")
+            self.assertEqual(r["model_path_kind"], "external_absolute")
+            self.assertTrue(r["model"].startswith("/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/"))
+        with tempfile.TemporaryDirectory() as td:
+            absent = Path(td) / "absent-external-root"
+            res = verifier.verify_live_external_evidence(
+                raw_inputs, raw_trial, raw_val, source_doc, raw_env,
+                repo_root=REPO_ROOT, external_root=absent)
+            self.assertFalse(res["external_root_present"])
+            self.assertFalse(res["live_enabled"])
+            self.assertGreater(res["skipped_optional_count"], 0)
+            self.assertGreaterEqual(res["checked_count"], 4)  # four committed unrefined repo model pins checked offline
+            res_offline = verifier.verify_live_external_evidence(
+                raw_inputs, raw_trial, raw_val, source_doc, raw_env,
+                repo_root=REPO_ROOT, external_root=Path("/tmp/bace-esmfold2-refinement-run-2026-12-17"), offline=True)
+            self.assertTrue(res_offline["offline"] and not res_offline["live_enabled"])
+            self.assertGreater(res_offline["skipped_optional_count"], 0)
+            self.assertGreaterEqual(res_offline["checked_count"], 4)
+        # Actual relocated checkout verification via copied analysis + workflow tree, offline mode.
+        receipt_sha = sha(DOSSIER / "receipt.json")
+        with tempfile.TemporaryDirectory() as td:
+            relocated = Path(td) / "relocated-checkout"
+            shutil.copytree(REPO_ROOT / "analysis", relocated / "analysis")
+            shutil.copytree(REPO_ROOT / ".github", relocated / ".github")
+            cp = subprocess.run(
+                [sys.executable, "-B", str(relocated / "analysis/verify_bace_esmfold2_refinement.py"),
+                 "--receipt-sha256", receipt_sha, "--offline", "--json"],
+                cwd=str(relocated), capture_output=True, text=True, timeout=300)
+            self.assertEqual(cp.returncode, 0, msg=cp.stderr[-3000:] or cp.stdout[-3000:])
+            result = json.loads(cp.stdout)
+            self.assertTrue(result["ok"])
+            self.assertTrue(result["offline"])
+            self.assertFalse(result["live_external_check"]["live_enabled"])
+            self.assertGreater(result["live_external_check"]["skipped_optional_count"], 0)
+            self.assertEqual(result["receipt_sha256"], receipt_sha)
 
     def test_preflight_failure_history_and_all_attempts_logged(self):
         pre = load(RAW / "provenance/preflight.json")

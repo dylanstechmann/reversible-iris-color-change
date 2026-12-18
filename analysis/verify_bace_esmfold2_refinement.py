@@ -34,7 +34,7 @@ PACKET = "bace-esmfold2-refinement-2026-12-17"
 DATE = "2026-12-17"
 STATUS = "BOUNDED_REFINEMENT_GEOMETRY_ONLY_NO_ELIGIBLE_STATES"
 EXPECTED_ISOMERIC_INCHIKEY = "YHYKUSGACIYRML-KRWDZBQOSA-N"
-EXPECTED_RAW_TREE = {'file_count': 288, 'tree_sha256': '223f48869c3e640071ec923c72601b336cbd680fa270c12499404cd813082288'}
+EXPECTED_RAW_TREE = {'file_count': 288, 'tree_sha256': '31ef6e291131708ec19d598d7a958c5af00935fc9fa08f17dc1f4e35529d9dc2'}
 EXPECTED_CONTRACT_PIN = {'bytes': 21021, 'sha256': 'd6714fd7932d1d5e88570cceae6964c1c669ee93d192df16820169c8cd7135bc'}
 EXPECTED_CONTRACT_MD_PIN = {'bytes': 10612, 'sha256': 'bfe7298d8b895e68b2af5b2526f232bf73b29e6ca1875e7c867c4a11a2e5a805'}
 EXPECTED_PARAMS_PIN = {"bytes": 5634, "sha256": "6ab19b6fa46cb7128c549eb831ecb462440ec1c847f538d24eacfbe47d734446"}
@@ -151,7 +151,7 @@ EXPECTED_VALIDATION_ARTIFACTS = {
     "validate-ligand-cctbx.log", "validate-ligand-rdkit.log",
 }
 EXPECTED_VALIDATION_STATE_KEYS = {
-    "state", "model", "model_bytes", "model_sha256", "summary_path", "summary_sha256",
+    "state", "model", "model_path_kind", "model_bytes", "model_sha256", "summary_path", "summary_sha256",
     "driver_log", "driver_log_sha256", "artifacts", "command", "returncode", "status",
     "started_at_utc", "finished_at_utc", "wall_seconds",
 }
@@ -835,13 +835,31 @@ def _check_live_optional(path: Path, pin: dict[str, Any], label: str, require: b
 def verify_live_external_evidence(inputs_doc: dict[str, Any], trial_index: dict[str, Any],
                                   validation_index: dict[str, Any], source_prov: dict[str, Any],
                                   env_doc: dict[str, Any], repo_root: Path = REPO_ROOT,
-                                  external_root: Path | None = None) -> dict[str, Any]:
+                                  external_root: Path | None = None,
+                                  offline: bool = False) -> dict[str, Any]:
     checked = 0
-    if external_root is None:
-        external_root = Path(source_prov.get("external_root", "/tmp/bace-esmfold2-refinement-run-2026-12-17"))
-    ext = Path(external_root).resolve()
+    skipped: list[str] = []
+    canonical_ext = Path(source_prov.get("external_root", "/tmp/bace-esmfold2-refinement-run-2026-12-17")).resolve()
+    live_ext = Path(external_root).resolve() if external_root is not None else canonical_ext
+    external_root_present = live_ext.is_dir()
+    live_enabled = (not offline) and external_root_present
     repo = Path(repo_root).resolve()
-    root_present = ext.is_dir()
+
+    def live_or_skip(path: Path, pin: dict[str, Any], label: str) -> None:
+        nonlocal checked
+        if not live_enabled:
+            skipped.append(label)
+            return
+        if not _check_live_optional(path, pin, label, require=True):
+            raise ValueError(f"required live external file skipped/missing: {label}")
+        checked += 1
+
+    def committed_check(path: Path, pin: dict[str, Any], label: str) -> None:
+        nonlocal checked
+        if not path.is_file():
+            raise ValueError(f"missing committed repo file pin: {label} ({path})")
+        _check_live_pin(path, pin, label)
+        checked += 1
 
     def walk(obj):
         nonlocal checked
@@ -849,12 +867,18 @@ def verify_live_external_evidence(inputs_doc: dict[str, Any], trial_index: dict[
             for key in ("path", "external_path"):
                 if key in obj and "bytes" in obj and "sha256" in obj and isinstance(obj[key], str):
                     p = Path(obj[key])
-                    if p.is_absolute() and _check_live_optional(p, obj, key):
-                        checked += 1
+                    if p.is_absolute():
+                        if not live_enabled:
+                            skipped.append(key)
+                        elif p.is_file():
+                            _check_live_pin(p, obj, key)
+                            checked += 1
+                        elif p.parent.exists():
+                            raise ValueError(f"missing live external file: {key} ({p})")
+                        else:
+                            skipped.append(key)
             if "repo_relative_path" in obj and "bytes" in obj and "sha256" in obj:
-                p = resolve_safe(repo, obj["repo_relative_path"])
-                if _check_live_optional(p, obj, "repo_relative_path"):
-                    checked += 1
+                committed_check(resolve_safe(repo, obj["repo_relative_path"]), obj, "repo_relative_path")
             for v in obj.values():
                 walk(v)
         elif isinstance(obj, list):
@@ -873,9 +897,7 @@ def verify_live_external_evidence(inputs_doc: dict[str, Any], trial_index: dict[
         pin = conf_slots[slot]
         require({"external_path", "bytes", "sha256"} <= set(pin), f"confidence pin missing keys: {slot}")
         require(isinstance(pin["external_path"], str) and pin["external_path"], f"confidence external_path missing: {slot}")
-        cp = Path(pin["external_path"])
-        if _check_live_optional(cp, pin, f"confidence_arrays:{slot}"):
-            checked += 1
+        live_or_skip(Path(pin["external_path"]), pin, f"confidence_arrays:{slot}")
     # Exact trial_index inventories and artifact keys.
     entries = trial_index.get("entries")
     require(isinstance(entries, list) and len(entries) == 4
@@ -883,8 +905,7 @@ def verify_live_external_evidence(inputs_doc: dict[str, Any], trial_index: dict[
     require(isinstance(trial_index.get("params"), dict)
             and {"path", "bytes", "sha256"} <= set(trial_index["params"]),
             "trial_index params pin missing")
-    if _check_live_optional(Path(trial_index["params"]["path"]), trial_index["params"], "trial_index:params"):
-        checked += 1
+    live_or_skip(Path(trial_index["params"]["path"]), trial_index["params"], "trial_index:params")
     for entry in entries:
         slot = entry["slot_id"]
         require({"input_cif", "bridge", "retained_artifacts", "retained_artifact_count"} <= set(entry),
@@ -902,21 +923,19 @@ def verify_live_external_evidence(inputs_doc: dict[str, Any], trial_index: dict[
                 f"trial_index retained_artifacts inventory drift: {slot}: {sorted(arts) if isinstance(arts, dict) else arts}")
         require(entry["retained_artifact_count"] == len(EXPECTED_TRIAL_RETAINED_ARTIFACTS),
                 f"trial_index retained_artifact_count drift: {slot}")
-        for art, pin in arts.items():
+        for art in sorted(EXPECTED_TRIAL_RETAINED_ARTIFACTS):
+            pin = arts[art]
             require({"bytes", "sha256"} <= set(pin), f"trial artifact pin missing keys: {slot}:{art}")
-            path = resolve_safe(ext / "runs" / slot, art)
-            if _check_live_optional(path, pin, f"trial_index:{slot}:{art}", require=root_present):
-                checked += 1
+            path = resolve_safe(live_ext / "runs" / slot, art)
+            live_or_skip(path, pin, f"trial_index:{slot}:{art}")
         for label, obj in [("input_cif", ic), ("input_pdb", bridge["input_pdb"])]:
-            path = resolve_safe(ext, obj["path"])
-            if _check_live_optional(path, obj, f"trial_index:{slot}:{label}", require=root_present):
-                checked += 1
+            path = resolve_safe(live_ext, obj["path"])
+            live_or_skip(path, obj, f"trial_index:{slot}:{label}")
     # Exact validation_index inventories: model, summary/driver log and all 25 artifacts per state.
     ventries = validation_index.get("entries")
     require(isinstance(ventries, list) and len(ventries) == 4
             and [e.get("slot_id") for e in ventries] == SLOT_IDS,
             "validation_index entries not exact four slots in order")
-    canonical_input_root = repo / "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions"
     for entry in ventries:
         slot = entry["slot_id"]
         states = entry.get("states")
@@ -927,15 +946,21 @@ def verify_live_external_evidence(inputs_doc: dict[str, Any], trial_index: dict[
             require(isinstance(st, dict) and EXPECTED_VALIDATION_STATE_KEYS <= set(st),
                     f"validation state missing required keys: {slot}:{state}")
             require(st["state"] == state, f"validation state label drift: {slot}:{state}")
-            canon_model = (canonical_input_root / slot / "prediction.cif").resolve() if state == "unrefined" \
-                else (ext / "runs" / slot / "refined.cif").resolve()
-            require(Path(st["model"]).resolve() == canon_model,
-                    f"validation model canonical path drift: {slot}:{state}: {st['model']} != {canon_model}")
-            model_required = state == "unrefined" or root_present
-            require(_check_live_optional(Path(st["model"]), {"bytes": st["model_bytes"], "sha256": st["model_sha256"]},
-                                         f"validation:{slot}:{state}:model", require=model_required),
-                    f"validation model pin not checked: {slot}:{state}")
-            checked += 1
+            if state == "unrefined":
+                canonical_rel = f"analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/{slot}/prediction.cif"
+                require(st.get("model_path_kind") == "repo_relative" and st["model"] == canonical_rel,
+                        f"unrefined validation model canonical repo-relative identity drift: {slot}: {st.get('model')}")
+                committed_check(resolve_safe(repo, st["model"]),
+                                {"bytes": st["model_bytes"], "sha256": st["model_sha256"]},
+                                f"validation:{slot}:unrefined:model")
+            else:
+                require(st.get("model_path_kind") == "external_absolute" and Path(st["model"]).is_absolute(),
+                        f"refined validation model path kind drift: {slot}")
+                expected_abs = (canonical_ext / "runs" / slot / "refined.cif").resolve()
+                require(Path(st["model"]).resolve() == expected_abs,
+                        f"refined validation model absolute path drift: {slot}: {st['model']} != {expected_abs}")
+                live_or_skip(Path(st["model"]), {"bytes": st["model_bytes"], "sha256": st["model_sha256"]},
+                             f"validation:{slot}:refined:model")
             expected_summary = f"validation/{slot}/{state}/cctbx-summary.json"
             expected_driver = f"validation/{slot}/{state}/driver.log"
             require(st["summary_path"] == expected_summary and st["driver_log"] == expected_driver,
@@ -943,27 +968,25 @@ def verify_live_external_evidence(inputs_doc: dict[str, Any], trial_index: dict[
             require(isinstance(st["summary_sha256"], str) and len(st["summary_sha256"]) == 64
                     and isinstance(st["driver_log_sha256"], str) and len(st["driver_log_sha256"]) == 64,
                     f"validation summary/driver sha pin shape drift: {slot}:{state}")
-            sp = resolve_safe(ext, expected_summary)
-            dp = resolve_safe(ext, expected_driver)
-            if _check_live_optional(sp, {"bytes": sp.stat().st_size if sp.is_file() else -1, "sha256": st["summary_sha256"]},
-                                    f"validation:{slot}:{state}:summary_path", require=root_present) if not sp.is_file() else True:
-                if sp.is_file():
-                    require(_cached_live_sha(sp) == st["summary_sha256"], f"validation summary sha drift: {slot}:{state}")
-                    checked += 1
-            if _check_live_optional(dp, {"bytes": dp.stat().st_size if dp.is_file() else -1, "sha256": st["driver_log_sha256"]},
-                                    f"validation:{slot}:{state}:driver_log", require=root_present) if not dp.is_file() else True:
-                if dp.is_file():
-                    require(_cached_live_sha(dp) == st["driver_log_sha256"], f"validation driver_log sha drift: {slot}:{state}")
-                    checked += 1
+            summary_live = resolve_safe(live_ext, expected_summary)
+            driver_live = resolve_safe(live_ext, expected_driver)
+            if live_enabled:
+                require(summary_live.is_file() and _cached_live_sha(summary_live) == st["summary_sha256"],
+                        f"validation summary sha/live drift: {slot}:{state}")
+                require(driver_live.is_file() and _cached_live_sha(driver_live) == st["driver_log_sha256"],
+                        f"validation driver_log sha/live drift: {slot}:{state}")
+                checked += 2
+            else:
+                skipped.extend([f"validation:{slot}:{state}:summary_path", f"validation:{slot}:{state}:driver_log"])
             arts = st["artifacts"]
             require(isinstance(arts, dict) and set(arts) == EXPECTED_VALIDATION_ARTIFACTS,
                     f"validation artifact inventory drift: {slot}:{state}")
-            base = ext / "validation" / slot / state
-            for art, pin in arts.items():
+            base = live_ext / "validation" / slot / state
+            for art in sorted(EXPECTED_VALIDATION_ARTIFACTS):
+                pin = arts[art]
                 require({"bytes", "sha256"} <= set(pin), f"validation artifact pin missing keys: {slot}:{state}:{art}")
                 path = resolve_safe(base, art)
-                if _check_live_optional(path, pin, f"validation:{slot}:{state}:{art}", require=root_present):
-                    checked += 1
+                live_or_skip(path, pin, f"validation:{slot}:{state}:{art}")
     # Environment/license/provisioning pin literals.
     py = env_doc["pyrosetta"]
     require(py["version"] == EXPECTED_PYROSETTA_VERSION, "PyRosetta version pin drift")
@@ -987,7 +1010,14 @@ def verify_live_external_evidence(inputs_doc: dict[str, Any], trial_index: dict[
     require(env_doc["prior_external_roots_untouched"] == [
         "/tmp/bace-esmfold2-bace-run-2026-12-17", "/tmp/bace-esmfold2-provision-2026-12-17",
         "/tmp/bace-provisioning-smoke-20261216T2140Z"], "prior external root list drift")
-    return {"checked_count": checked, "external_root_present": root_present}
+    return {
+        "checked_count": checked,
+        "skipped_optional_count": len(skipped),
+        "skipped_optional_examples": skipped[:10],
+        "external_root_present": external_root_present,
+        "offline": bool(offline),
+        "live_enabled": live_enabled,
+    }
 
 
 def verify_preflight(raw_dir: Path, preflight: dict[str, Any]) -> None:
@@ -1145,6 +1175,7 @@ def verify_coordinate_analysis(raw_dir: Path, receipt: dict[str, Any], slot_inv:
     require(sha(REPO_ROOT / "analysis/bace-verubecestat-redocking-run-2026-12-15/native-contact-reports/7D5B-native-contact-report.json") == EXPECTED_WAVE12_7D5B_SHA, "7D5B native report pin drift")
     inputs_doc = load_strict(raw_dir / "provenance/inputs.json")
     validation_index = load_strict(raw_dir / "provenance/validation_index.json")
+    val_states = {e["slot_id"]: e["states"] for e in validation_index["entries"]}
     raw_artifacts = receipt["raw_artifacts"]
     raw_val_files = {p.relative_to(raw_dir).as_posix() for p in (raw_dir / "validation").rglob("*") if p.is_file()}
     indexed_raw_val_files = set()
@@ -1402,6 +1433,17 @@ def verify_coordinate_analysis(raw_dir: Path, receipt: dict[str, Any], slot_inv:
             summary = load_strict(sdir / "cctbx-summary.json")
             require(summary["slot_id"] == slot and summary["pdb_id"] == pdb_id and summary["state"] == state, f"validation identity drift: {slot} {state}")
             require(summary["model_sha256"] == model_sha, f"validation model hash drift: {slot} {state}")
+            st_raw = val_states[slot][state]
+            expected_model_bytes = ibytes if state == "unrefined" else refined_path.stat().st_size
+            require(st_raw["model_bytes"] == expected_model_bytes and st_raw["model_sha256"] == model_sha,
+                    f"validation committed model bytes/sha drift: {slot} {state}")
+            if state == "unrefined":
+                require(st_raw["model"] == f"analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/{slot}/prediction.cif"
+                        and st_raw.get("model_path_kind") == "repo_relative",
+                        f"validation unrefined repo-relative model path drift: {slot}")
+            else:
+                require(st_raw.get("model_path_kind") == "external_absolute" and Path(st_raw["model"]).is_absolute(),
+                        f"validation refined external absolute model path drift: {slot}")
             require(summary["status"] == "cctbx_validators_completed", f"validation status drift: {slot} {state}")
             require(summary["reduce2_preflight"]["returncode"] == 0 and summary["reduce2_preflight"]["status"] == "passed", f"Reduce2 drift: {slot} {state}")
             require(summary["reduce2_ignore_missing_restraints"] is False and summary["legacy_holton_gate_used"] is False, f"validation flags drift: {slot} {state}")
@@ -2103,7 +2145,8 @@ def verify_workflow_receipt_pin(expected_receipt_sha256: str) -> None:
 
 
 def verify_dossier(dossier: Path = DEFAULT_DOSSIER, raw_dir: Path = DEFAULT_RAW, repo_root: Path = REPO_ROOT,
-                   expected_receipt_sha256: str | None = None, validate_docs: bool = False) -> dict[str, Any]:
+                   expected_receipt_sha256: str | None = None, validate_docs: bool = False,
+                   offline: bool = False) -> dict[str, Any]:
     dossier = Path(dossier).resolve()
     raw_dir = Path(raw_dir).resolve()
     require(expected_receipt_sha256 is not None and len(expected_receipt_sha256) == 64, "literal --receipt-sha256 is required")
@@ -2171,8 +2214,11 @@ def verify_dossier(dossier: Path = DEFAULT_DOSSIER, raw_dir: Path = DEFAULT_RAW,
               "loop_rebuilding_used", "ligand_sampling_or_translation_used", "protonation_or_tautomer_change_used",
               "deposited_coordinate_restraints_used"):
         require(contract["protocol"]["prohibited_operations"][k] is False, f"prohibited operation drift: {k}")
-    verify_live_external_evidence(inputs_doc, trial_index, validation_index, source_doc, env_doc,
-                                  repo_root=repo_root, external_root=Path(contract.get("external_root", receipt["external_root"])))
+    live_result = verify_live_external_evidence(
+        inputs_doc, trial_index, validation_index, source_doc, env_doc,
+        repo_root=repo_root, external_root=Path(contract.get("external_root", receipt["external_root"])),
+        offline=offline,
+    )
     verify_preflight(raw_dir, preflight)
     verify_trials_and_caps(raw_dir, trial_index, contract, receipt)
     require(paired["schema"] == "reversible-iris-color-change/bace-esmfold2-refinement-paired-validation/1", "paired schema drift")
@@ -2213,6 +2259,8 @@ def verify_dossier(dossier: Path = DEFAULT_DOSSIER, raw_dir: Path = DEFAULT_RAW,
         "raw_file_count": len(actual_raw),
         "dossier_files": actual_dossier_files,
         "rdkit_used": True,
+        "offline": bool(offline),
+        "live_external_check": live_result,
     }
 
 
@@ -2222,8 +2270,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dossier", type=Path, default=DEFAULT_DOSSIER)
     ap.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--offline", action="store_true")
     args = ap.parse_args()
-    result = verify_dossier(dossier=args.dossier, raw_dir=args.raw_dir, expected_receipt_sha256=args.receipt_sha256)
+    result = verify_dossier(dossier=args.dossier, raw_dir=args.raw_dir, expected_receipt_sha256=args.receipt_sha256,
+                            offline=args.offline)
     if args.json:
         print(json.dumps(result, sort_keys=True))
     else:
