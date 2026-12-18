@@ -1,8 +1,8 @@
 {
   "schema": "reversible-iris-color-change/bace-wave18-mutation-results/1",
   "baseline_verification_ok": true,
-  "case_count": 29,
-  "passed_count": 29,
+  "case_count": 30,
+  "passed_count": 30,
   "all_passed": true,
   "cases": [
     {
@@ -108,21 +108,27 @@
       "passed": true
     },
     {
-      "case": "coherent_altloc_one_clears_other_overlap",
+      "case": "derive_all_four_pairs_clear",
       "detected": true,
-      "evidence": "A clears/B overlaps yields UNKNOWN; both clear selects the worst coherent margin",
+      "evidence": "directional N:A membership covers AA and AB; all four pairs and overall clear",
       "passed": true
     },
     {
-      "case": "unmatched_altloc_full_cartesian",
+      "case": "derive_AA_BB_clear_AB_overlap",
       "detected": true,
-      "evidence": "two-by-two states yield four pairs and N:A/C:B is admitted rather than discarded",
+      "evidence": "AA and BB clear but AB has both N:A and C:B overlap, so overall UNKNOWN",
       "passed": true
     },
     {
-      "case": "cross_altloc_AA_BB_clear_AB_overlap",
+      "case": "derive_unmatched_altloc_evaluated",
       "detected": true,
-      "evidence": "AA/BB clear but AB overlap remains UNKNOWN; all pairs clear selects the worst pair",
+      "evidence": "N:A/C:B is directly evaluated and clears only through the valid C:B side",
+      "passed": true
+    },
+    {
+      "case": "derive_blank_one_pair_unchanged",
+      "detected": true,
+      "evidence": "N:blank|C:blank remains one pair with unchanged blank behavior",
       "passed": true
     },
     {

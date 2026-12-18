@@ -75,7 +75,7 @@ ADDITIVE_WAVE18_ENVELOPE_SPECS = (
         "name": "missing_segment_envelope",
         "run": "bace-missing-segment-envelope-run-2026-12-18",
         "verifier": "verify_bace_missing_segment_envelope.py",
-        "receipt_sha256": "9340ef9e221aa9d487b111127d9628a0aa3364318e80a4a4a558a2c80c654e33",
+        "receipt_sha256": "cd4c3df0816cb6b029c77ae77a3a92e5bc82e318317c8feb3ee5e376f36afeec",
     },
 )
 

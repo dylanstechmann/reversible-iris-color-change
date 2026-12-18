@@ -1,0 +1,23 @@
+{
+  "schema": "reversible-iris-color-change/wave18-altloc-pair-membership-correction/1",
+  "date": "2026-12-18",
+  "superseded_commit": "5b7b67e5ed55e6aed6075619367423468315c20e",
+  "superseded_receipt_sha256": "9340ef9e221aa9d487b111127d9628a0aa3364318e80a4a4a558a2c80c654e33",
+  "preserved_implementation": "analysis/wave18-review-history-2026-12-18/pre-pair-membership-review",
+  "finding": "A directional pair_ids dictionary was overwritten by later Cartesian combinations, leaving each directional bound assigned only to the last pair",
+  "correction": "Evaluate directional bounds by exact N/C anchor-hypothesis membership in each combination and publish all pair memberships for each bound; no last-pair map remains",
+  "derive_level_regressions": [
+    "all four 2x2 pairs clear and overall clear",
+    "AA/BB clear but AB overlap yields overall UNKNOWN",
+    "unmatched N:A/C:B is evaluated",
+    "N:blank|C:blank remains one pair with unchanged actual behavior"
+  ],
+  "scientific_outcomes_unchanged": {
+    "A176-182": "UNKNOWN",
+    "A286-287": "UNKNOWN",
+    "A323-329": "UNKNOWN",
+    "derivative_blocker_count": 19,
+    "certified_gap_count": 0
+  },
+  "model_or_docking_action": false
+}
