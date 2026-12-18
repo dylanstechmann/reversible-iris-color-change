@@ -683,11 +683,13 @@
       "resseq": 287,
       "resname": "GLU",
       "parent_atom": "OE2",
-      "hydrogen_names": [],
-      "hydrogen_count": 0,
-      "extension_per_hydrogen_angstrom": 0.0,
+      "hydrogen_names": [
+        "HE2"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
       "covered_by_parent_ball": true,
-      "parent_best_clearance_including_hydrogen_angstrom": 1.2761667829126857
+      "parent_best_clearance_including_hydrogen_angstrom": null
     },
     {
       "gap_range": "A323-329",
@@ -1285,11 +1287,9 @@
       "resseq": 329,
       "resname": "TYR",
       "parent_atom": "CZ",
-      "hydrogen_names": [
-        "HZ"
-      ],
-      "hydrogen_count": 1,
-      "extension_per_hydrogen_angstrom": 1.3,
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
       "covered_by_parent_ball": true,
       "parent_best_clearance_including_hydrogen_angstrom": null
     },

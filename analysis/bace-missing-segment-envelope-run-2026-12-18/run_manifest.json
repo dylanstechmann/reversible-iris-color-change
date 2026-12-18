@@ -36,13 +36,16 @@
   "heavy_atom_count": 104,
   "attached_hydrogen_count": 97,
   "atom_anchor_bound_count": 208,
-  "mutation_case_count": 24,
+  "mutation_case_count": 26,
+  "semantic_mutation_count": 7,
+  "chemical_template_residue_count": 11,
+  "certified_gap_count": 0,
   "gap_classifications": {
     "A176-182": "UNKNOWN",
-    "A286-287": "DISJOINT_UNDER_ASSUMPTIONS",
+    "A286-287": "UNKNOWN",
     "A323-329": "UNKNOWN"
   },
-  "derivative_blocker_count": 18,
+  "derivative_blocker_count": 19,
   "acceptance": {
     "same_frame_symmetry_aware_exact_mapped_native_heavy_atom_RMSD_max_angstrom": 2.0,
     "alignment_allowed": false,

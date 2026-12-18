@@ -12,6 +12,372 @@
     "box_shrinking_allowed": false,
     "strict_positive_margin_required": true
   },
+  "chemical_template_audit": [
+    {
+      "resname": "PRO",
+      "raw_chemical_component_atom_record_count": 17,
+      "raw_chemical_component_bond_record_count": 17,
+      "standard_heavy_atom_count": 7,
+      "heavy_heavy_bond_count": 7,
+      "attached_hydrogen_count": 7,
+      "attached_hydrogen_by_parent": {
+        "C": [],
+        "CA": [
+          "HA"
+        ],
+        "CB": [
+          "HB2",
+          "HB3"
+        ],
+        "CD": [
+          "HD2",
+          "HD3"
+        ],
+        "CG": [
+          "HG2",
+          "HG3"
+        ],
+        "N": [],
+        "O": []
+      },
+      "terminal_OXT_and_HXT_excluded_from_internal_scope": true,
+      "internal_peptide_terminal_N_H2_H3_excluded": true,
+      "internal_proline_N_H_replaced_by_peptide_bond": true,
+      "exact_raw_named_atom_bond_and_H_inventory_match": true
+    },
+    {
+      "resname": "VAL",
+      "raw_chemical_component_atom_record_count": 19,
+      "raw_chemical_component_bond_record_count": 18,
+      "standard_heavy_atom_count": 7,
+      "heavy_heavy_bond_count": 6,
+      "attached_hydrogen_count": 9,
+      "attached_hydrogen_by_parent": {
+        "C": [],
+        "CA": [
+          "HA"
+        ],
+        "CB": [
+          "HB"
+        ],
+        "CG1": [
+          "HG11",
+          "HG12",
+          "HG13"
+        ],
+        "CG2": [
+          "HG21",
+          "HG22",
+          "HG23"
+        ],
+        "N": [
+          "H"
+        ],
+        "O": []
+      },
+      "terminal_OXT_and_HXT_excluded_from_internal_scope": true,
+      "internal_peptide_terminal_N_H2_H3_excluded": true,
+      "internal_proline_N_H_replaced_by_peptide_bond": false,
+      "exact_raw_named_atom_bond_and_H_inventory_match": true
+    },
+    {
+      "resname": "ALA",
+      "raw_chemical_component_atom_record_count": 13,
+      "raw_chemical_component_bond_record_count": 12,
+      "standard_heavy_atom_count": 5,
+      "heavy_heavy_bond_count": 4,
+      "attached_hydrogen_count": 5,
+      "attached_hydrogen_by_parent": {
+        "C": [],
+        "CA": [
+          "HA"
+        ],
+        "CB": [
+          "HB1",
+          "HB2",
+          "HB3"
+        ],
+        "N": [
+          "H"
+        ],
+        "O": []
+      },
+      "terminal_OXT_and_HXT_excluded_from_internal_scope": true,
+      "internal_peptide_terminal_N_H2_H3_excluded": true,
+      "internal_proline_N_H_replaced_by_peptide_bond": false,
+      "exact_raw_named_atom_bond_and_H_inventory_match": true
+    },
+    {
+      "resname": "GLY",
+      "raw_chemical_component_atom_record_count": 10,
+      "raw_chemical_component_bond_record_count": 9,
+      "standard_heavy_atom_count": 4,
+      "heavy_heavy_bond_count": 3,
+      "attached_hydrogen_count": 3,
+      "attached_hydrogen_by_parent": {
+        "C": [],
+        "CA": [
+          "HA2",
+          "HA3"
+        ],
+        "N": [
+          "H"
+        ],
+        "O": []
+      },
+      "terminal_OXT_and_HXT_excluded_from_internal_scope": true,
+      "internal_peptide_terminal_N_H2_H3_excluded": true,
+      "internal_proline_N_H_replaced_by_peptide_bond": false,
+      "exact_raw_named_atom_bond_and_H_inventory_match": true
+    },
+    {
+      "resname": "SER",
+      "raw_chemical_component_atom_record_count": 14,
+      "raw_chemical_component_bond_record_count": 13,
+      "standard_heavy_atom_count": 6,
+      "heavy_heavy_bond_count": 5,
+      "attached_hydrogen_count": 5,
+      "attached_hydrogen_by_parent": {
+        "C": [],
+        "CA": [
+          "HA"
+        ],
+        "CB": [
+          "HB2",
+          "HB3"
+        ],
+        "N": [
+          "H"
+        ],
+        "O": [],
+        "OG": [
+          "HG"
+        ]
+      },
+      "terminal_OXT_and_HXT_excluded_from_internal_scope": true,
+      "internal_peptide_terminal_N_H2_H3_excluded": true,
+      "internal_proline_N_H_replaced_by_peptide_bond": false,
+      "exact_raw_named_atom_bond_and_H_inventory_match": true
+    },
+    {
+      "resname": "THR",
+      "raw_chemical_component_atom_record_count": 17,
+      "raw_chemical_component_bond_record_count": 16,
+      "standard_heavy_atom_count": 7,
+      "heavy_heavy_bond_count": 6,
+      "attached_hydrogen_count": 7,
+      "attached_hydrogen_by_parent": {
+        "C": [],
+        "CA": [
+          "HA"
+        ],
+        "CB": [
+          "HB"
+        ],
+        "CG2": [
+          "HG21",
+          "HG22",
+          "HG23"
+        ],
+        "N": [
+          "H"
+        ],
+        "O": [],
+        "OG1": [
+          "HG1"
+        ]
+      },
+      "terminal_OXT_and_HXT_excluded_from_internal_scope": true,
+      "internal_peptide_terminal_N_H2_H3_excluded": true,
+      "internal_proline_N_H_replaced_by_peptide_bond": false,
+      "exact_raw_named_atom_bond_and_H_inventory_match": true
+    },
+    {
+      "resname": "GLU",
+      "raw_chemical_component_atom_record_count": 19,
+      "raw_chemical_component_bond_record_count": 18,
+      "standard_heavy_atom_count": 9,
+      "heavy_heavy_bond_count": 8,
+      "attached_hydrogen_count": 7,
+      "attached_hydrogen_by_parent": {
+        "C": [],
+        "CA": [
+          "HA"
+        ],
+        "CB": [
+          "HB2",
+          "HB3"
+        ],
+        "CD": [],
+        "CG": [
+          "HG2",
+          "HG3"
+        ],
+        "N": [
+          "H"
+        ],
+        "O": [],
+        "OE1": [],
+        "OE2": [
+          "HE2"
+        ]
+      },
+      "terminal_OXT_and_HXT_excluded_from_internal_scope": true,
+      "internal_peptide_terminal_N_H2_H3_excluded": true,
+      "internal_proline_N_H_replaced_by_peptide_bond": false,
+      "exact_raw_named_atom_bond_and_H_inventory_match": true
+    },
+    {
+      "resname": "MET",
+      "raw_chemical_component_atom_record_count": 20,
+      "raw_chemical_component_bond_record_count": 19,
+      "standard_heavy_atom_count": 8,
+      "heavy_heavy_bond_count": 7,
+      "attached_hydrogen_count": 9,
+      "attached_hydrogen_by_parent": {
+        "C": [],
+        "CA": [
+          "HA"
+        ],
+        "CB": [
+          "HB2",
+          "HB3"
+        ],
+        "CE": [
+          "HE1",
+          "HE2",
+          "HE3"
+        ],
+        "CG": [
+          "HG2",
+          "HG3"
+        ],
+        "N": [
+          "H"
+        ],
+        "O": [],
+        "SD": []
+      },
+      "terminal_OXT_and_HXT_excluded_from_internal_scope": true,
+      "internal_peptide_terminal_N_H2_H3_excluded": true,
+      "internal_proline_N_H_replaced_by_peptide_bond": false,
+      "exact_raw_named_atom_bond_and_H_inventory_match": true
+    },
+    {
+      "resname": "LEU",
+      "raw_chemical_component_atom_record_count": 22,
+      "raw_chemical_component_bond_record_count": 21,
+      "standard_heavy_atom_count": 8,
+      "heavy_heavy_bond_count": 7,
+      "attached_hydrogen_count": 11,
+      "attached_hydrogen_by_parent": {
+        "C": [],
+        "CA": [
+          "HA"
+        ],
+        "CB": [
+          "HB2",
+          "HB3"
+        ],
+        "CD1": [
+          "HD11",
+          "HD12",
+          "HD13"
+        ],
+        "CD2": [
+          "HD21",
+          "HD22",
+          "HD23"
+        ],
+        "CG": [
+          "HG"
+        ],
+        "N": [
+          "H"
+        ],
+        "O": []
+      },
+      "terminal_OXT_and_HXT_excluded_from_internal_scope": true,
+      "internal_peptide_terminal_N_H2_H3_excluded": true,
+      "internal_proline_N_H_replaced_by_peptide_bond": false,
+      "exact_raw_named_atom_bond_and_H_inventory_match": true
+    },
+    {
+      "resname": "ASN",
+      "raw_chemical_component_atom_record_count": 17,
+      "raw_chemical_component_bond_record_count": 16,
+      "standard_heavy_atom_count": 8,
+      "heavy_heavy_bond_count": 7,
+      "attached_hydrogen_count": 6,
+      "attached_hydrogen_by_parent": {
+        "C": [],
+        "CA": [
+          "HA"
+        ],
+        "CB": [
+          "HB2",
+          "HB3"
+        ],
+        "CG": [],
+        "N": [
+          "H"
+        ],
+        "ND2": [
+          "HD21",
+          "HD22"
+        ],
+        "O": [],
+        "OD1": []
+      },
+      "terminal_OXT_and_HXT_excluded_from_internal_scope": true,
+      "internal_peptide_terminal_N_H2_H3_excluded": true,
+      "internal_proline_N_H_replaced_by_peptide_bond": false,
+      "exact_raw_named_atom_bond_and_H_inventory_match": true
+    },
+    {
+      "resname": "TYR",
+      "raw_chemical_component_atom_record_count": 24,
+      "raw_chemical_component_bond_record_count": 24,
+      "standard_heavy_atom_count": 12,
+      "heavy_heavy_bond_count": 12,
+      "attached_hydrogen_count": 9,
+      "attached_hydrogen_by_parent": {
+        "C": [],
+        "CA": [
+          "HA"
+        ],
+        "CB": [
+          "HB2",
+          "HB3"
+        ],
+        "CD1": [
+          "HD1"
+        ],
+        "CD2": [
+          "HD2"
+        ],
+        "CE1": [
+          "HE1"
+        ],
+        "CE2": [
+          "HE2"
+        ],
+        "CG": [],
+        "CZ": [],
+        "N": [
+          "H"
+        ],
+        "O": [],
+        "OH": [
+          "HH"
+        ]
+      },
+      "terminal_OXT_and_HXT_excluded_from_internal_scope": true,
+      "internal_peptide_terminal_N_H2_H3_excluded": true,
+      "internal_proline_N_H_replaced_by_peptide_bond": false,
+      "exact_raw_named_atom_bond_and_H_inventory_match": true
+    }
+  ],
   "box": {
     "schema": "reversible-iris-color-change/bace-wave18-native-box/1",
     "pdb_id": "7D5B",
@@ -418,6 +784,7 @@
           "node_id": "A176:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -464,6 +831,7 @@
           "node_id": "A176:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -513,6 +881,7 @@
           "node_id": "A176:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -561,6 +930,7 @@
           "node_id": "A176:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -610,6 +980,7 @@
           "node_id": "A176:CB",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -661,6 +1032,7 @@
           "node_id": "A176:CG",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -712,6 +1084,7 @@
           "node_id": "A176:CD",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -762,6 +1135,7 @@
           "node_id": "A177:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -813,6 +1187,7 @@
           "node_id": "A177:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -865,6 +1240,7 @@
           "node_id": "A177:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -916,6 +1292,7 @@
           "node_id": "A177:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -968,6 +1345,7 @@
           "node_id": "A177:CB",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1021,6 +1399,7 @@
           "node_id": "A177:CG1",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1077,6 +1456,7 @@
           "node_id": "A177:CG2",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1133,6 +1513,7 @@
           "node_id": "A178:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1187,6 +1568,7 @@
           "node_id": "A178:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1242,6 +1624,7 @@
           "node_id": "A178:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1296,6 +1679,7 @@
           "node_id": "A178:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1351,6 +1735,7 @@
           "node_id": "A178:CB",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1409,6 +1794,7 @@
           "node_id": "A179:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1466,6 +1852,7 @@
           "node_id": "A179:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1525,6 +1912,7 @@
           "node_id": "A179:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1582,6 +1970,7 @@
           "node_id": "A179:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1640,6 +2029,7 @@
           "node_id": "A180:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1700,6 +2090,7 @@
           "node_id": "A180:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1761,6 +2152,7 @@
           "node_id": "A180:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1821,6 +2213,7 @@
           "node_id": "A180:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1882,6 +2275,7 @@
           "node_id": "A180:CB",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -1945,6 +2339,7 @@
           "node_id": "A180:OG",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2008,6 +2403,7 @@
           "node_id": "A181:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2071,6 +2467,7 @@
           "node_id": "A181:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2136,6 +2533,7 @@
           "node_id": "A181:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2199,6 +2597,7 @@
           "node_id": "A181:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2263,6 +2662,7 @@
           "node_id": "A182:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2329,6 +2729,7 @@
           "node_id": "A182:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2396,6 +2797,7 @@
           "node_id": "A182:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2462,6 +2864,7 @@
           "node_id": "A182:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2529,6 +2932,7 @@
           "node_id": "A182:CB",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2597,6 +3001,7 @@
           "node_id": "A182:OG1",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2666,6 +3071,7 @@
           "node_id": "A182:CG2",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2737,6 +3143,7 @@
           "node_id": "A176:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2803,6 +3210,7 @@
           "node_id": "A176:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2870,6 +3278,7 @@
           "node_id": "A176:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2934,6 +3343,7 @@
           "node_id": "A176:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -2999,6 +3409,7 @@
           "node_id": "A176:CB",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3068,6 +3479,7 @@
           "node_id": "A176:CG",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3138,6 +3550,7 @@
           "node_id": "A176:CD",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3208,6 +3621,7 @@
           "node_id": "A177:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3273,6 +3687,7 @@
           "node_id": "A177:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3337,6 +3752,7 @@
           "node_id": "A177:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3398,6 +3814,7 @@
           "node_id": "A177:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3460,6 +3877,7 @@
           "node_id": "A177:CB",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3525,6 +3943,7 @@
           "node_id": "A177:CG1",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3593,6 +4012,7 @@
           "node_id": "A177:CG2",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3661,6 +4081,7 @@
           "node_id": "A178:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3723,6 +4144,7 @@
           "node_id": "A178:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3784,6 +4206,7 @@
           "node_id": "A178:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3842,6 +4265,7 @@
           "node_id": "A178:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3901,6 +4325,7 @@
           "node_id": "A178:CB",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -3965,6 +4390,7 @@
           "node_id": "A179:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4024,6 +4450,7 @@
           "node_id": "A179:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4083,6 +4510,7 @@
           "node_id": "A179:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4138,6 +4566,7 @@
           "node_id": "A179:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4194,6 +4623,7 @@
           "node_id": "A180:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4250,6 +4680,7 @@
           "node_id": "A180:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4305,6 +4736,7 @@
           "node_id": "A180:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4357,6 +4789,7 @@
           "node_id": "A180:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4410,6 +4843,7 @@
           "node_id": "A180:CB",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4467,6 +4901,7 @@
           "node_id": "A180:OG",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4524,6 +4959,7 @@
           "node_id": "A181:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4577,6 +5013,7 @@
           "node_id": "A181:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4630,6 +5067,7 @@
           "node_id": "A181:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4679,6 +5117,7 @@
           "node_id": "A181:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4729,6 +5168,7 @@
           "node_id": "A182:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4779,6 +5219,7 @@
           "node_id": "A182:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4828,6 +5269,7 @@
           "node_id": "A182:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4874,6 +5316,7 @@
           "node_id": "A182:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4921,6 +5364,7 @@
           "node_id": "A182:CB",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -4971,6 +5415,7 @@
           "node_id": "A182:OG1",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -5022,6 +5467,7 @@
           "node_id": "A182:CG2",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -5068,6 +5514,61 @@
           "true_position_contained_in_ball_when_valid": true
         }
       ],
+      "coherent_state_combination_count": 1,
+      "coherent_state_classifications": [
+        {
+          "coherent_state_id": "blank",
+          "N_anchor_hypothesis_id": "N:blank",
+          "C_anchor_hypothesis_id": "C:blank",
+          "classification": "UNKNOWN",
+          "cleared_atom_count": 0,
+          "uncleared_atom_count": 40,
+          "uncleared_atoms": [
+            "A176:N",
+            "A176:CA",
+            "A176:C",
+            "A176:O",
+            "A176:CB",
+            "A176:CG",
+            "A176:CD",
+            "A177:N",
+            "A177:CA",
+            "A177:C",
+            "A177:O",
+            "A177:CB",
+            "A177:CG1",
+            "A177:CG2",
+            "A178:N",
+            "A178:CA",
+            "A178:C",
+            "A178:O",
+            "A178:CB",
+            "A179:N",
+            "A179:CA",
+            "A179:C",
+            "A179:O",
+            "A180:N",
+            "A180:CA",
+            "A180:C",
+            "A180:O",
+            "A180:CB",
+            "A180:OG",
+            "A181:N",
+            "A181:CA",
+            "A181:C",
+            "A181:O",
+            "A182:N",
+            "A182:CA",
+            "A182:C",
+            "A182:O",
+            "A182:CB",
+            "A182:OG1",
+            "A182:CG2"
+          ],
+          "worst_inflated_clearance_angstrom": null
+        }
+      ],
+      "coherent_altloc_rule": "only matching N/C altloc labels form admitted combinations; every admitted combination must clear every atom",
       "atom_best_bounds": [
         {
           "gap_range": "A176-182",
@@ -5078,8 +5579,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5090,8 +5592,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5102,8 +5605,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5114,8 +5618,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5126,8 +5631,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5138,8 +5644,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5150,8 +5657,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5162,8 +5670,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5174,8 +5683,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5186,8 +5696,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5198,8 +5709,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5210,8 +5722,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5222,8 +5735,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5234,8 +5748,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5246,8 +5761,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5258,8 +5774,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5270,8 +5787,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5282,8 +5800,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5294,8 +5813,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5306,8 +5826,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5318,8 +5839,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5330,8 +5852,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5342,8 +5865,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5354,8 +5878,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5366,8 +5891,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5378,8 +5904,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5390,8 +5917,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5402,8 +5930,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5414,8 +5943,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5426,8 +5956,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5438,8 +5969,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5450,8 +5982,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5462,8 +5995,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5474,8 +6008,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5486,8 +6021,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5498,8 +6034,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5510,8 +6047,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5522,8 +6060,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5534,8 +6073,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A176-182",
@@ -5546,8 +6086,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         }
       ],
       "hydrogen_coverage": [
@@ -6093,20 +6634,14 @@
           "resseq": 287,
           "resname": "GLU",
           "standard_heavy_atom_count": 9,
-          "standard_attached_hydrogen_count": 6
+          "standard_attached_hydrogen_count": 7
         }
       ],
       "heavy_atom_count": 15,
-      "attached_hydrogen_count": 11,
-      "classification": "DISJOINT_UNDER_ASSUMPTIONS",
-      "worst_inflated_clearance_angstrom": 1.2761667829126857,
-      "worst_atom": {
-        "resseq": 287,
-        "resname": "GLU",
-        "atom": "OE1",
-        "direction": "C",
-        "anchor_hypothesis_id": "C:blank"
-      },
+      "attached_hydrogen_count": 12,
+      "classification": "UNKNOWN",
+      "worst_inflated_clearance_angstrom": null,
+      "worst_atom": null,
       "graph": {
         "nodes": [
           "A286:N",
@@ -6272,6 +6807,7 @@
           "node_id": "A286:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -6320,6 +6856,7 @@
           "node_id": "A286:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -6369,6 +6906,7 @@
           "node_id": "A286:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -6417,6 +6955,7 @@
           "node_id": "A286:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -6466,6 +7005,7 @@
           "node_id": "A286:CB",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -6517,6 +7057,7 @@
           "node_id": "A286:OG",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -6568,6 +7109,7 @@
           "node_id": "A287:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -6619,6 +7161,7 @@
           "node_id": "A287:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -6671,6 +7214,7 @@
           "node_id": "A287:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -6722,6 +7266,7 @@
           "node_id": "A287:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -6774,6 +7319,7 @@
           "node_id": "A287:CB",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -6828,6 +7374,7 @@
           "node_id": "A287:CG",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -6883,6 +7430,7 @@
           "node_id": "A287:CD",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -6936,6 +7484,7 @@
           "node_id": "A287:OE1",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -6990,6 +7539,7 @@
           "node_id": "A287:OE2",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7026,13 +7576,15 @@
           ],
           "graph_distance_angstrom": 18.0,
           "uniform_bond_upper_angstrom": 2.0,
-          "attached_hydrogen_names": [],
-          "attached_hydrogen_count": 0,
-          "hydrogen_extension_angstrom": 0.0,
+          "attached_hydrogen_names": [
+            "HE2"
+          ],
+          "attached_hydrogen_count": 1,
+          "hydrogen_extension_angstrom": 1.3,
           "sensitivity_angstrom": 1.0,
           "floating_point_tolerance_angstrom": 1e-09,
-          "inflated_radius_angstrom": 19.000000001,
-          "inflated_clearance_angstrom": -2.134428572428572,
+          "inflated_radius_angstrom": 20.300000001,
+          "inflated_clearance_angstrom": -3.4344285724285726,
           "status": "OVERLAP_OR_TANGENT",
           "true_position_contained_in_ball_when_valid": true
         },
@@ -7044,6 +7596,7 @@
           "node_id": "A286:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7097,6 +7650,7 @@
           "node_id": "A286:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7149,6 +7703,7 @@
           "node_id": "A286:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7198,6 +7753,7 @@
           "node_id": "A286:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7248,6 +7804,7 @@
           "node_id": "A286:CB",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7302,6 +7859,7 @@
           "node_id": "A286:OG",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7356,6 +7914,7 @@
           "node_id": "A287:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7406,6 +7965,7 @@
           "node_id": "A287:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7455,6 +8015,7 @@
           "node_id": "A287:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7501,6 +8062,7 @@
           "node_id": "A287:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7548,6 +8110,7 @@
           "node_id": "A287:CB",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7599,6 +8162,7 @@
           "node_id": "A287:CG",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7651,6 +8215,7 @@
           "node_id": "A287:CD",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7701,6 +8266,7 @@
           "node_id": "A287:OE1",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7752,6 +8318,7 @@
           "node_id": "A287:OE2",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -7785,17 +8352,35 @@
           ],
           "graph_distance_angstrom": 12.0,
           "uniform_bond_upper_angstrom": 2.0,
-          "attached_hydrogen_names": [],
-          "attached_hydrogen_count": 0,
-          "hydrogen_extension_angstrom": 0.0,
+          "attached_hydrogen_names": [
+            "HE2"
+          ],
+          "attached_hydrogen_count": 1,
+          "hydrogen_extension_angstrom": 1.3,
           "sensitivity_angstrom": 1.0,
           "floating_point_tolerance_angstrom": 1e-09,
-          "inflated_radius_angstrom": 13.000000001,
-          "inflated_clearance_angstrom": 1.2761667829126857,
-          "status": "CERTIFIED_SEPARATION",
+          "inflated_radius_angstrom": 14.300000001,
+          "inflated_clearance_angstrom": -0.023833217087315006,
+          "status": "OVERLAP_OR_TANGENT",
           "true_position_contained_in_ball_when_valid": true
         }
       ],
+      "coherent_state_combination_count": 1,
+      "coherent_state_classifications": [
+        {
+          "coherent_state_id": "blank",
+          "N_anchor_hypothesis_id": "N:blank",
+          "C_anchor_hypothesis_id": "C:blank",
+          "classification": "UNKNOWN",
+          "cleared_atom_count": 14,
+          "uncleared_atom_count": 1,
+          "uncleared_atoms": [
+            "A287:OE2"
+          ],
+          "worst_inflated_clearance_angstrom": null
+        }
+      ],
+      "coherent_altloc_rule": "only matching N/C altloc labels form admitted combinations; every admitted combination must clear every atom",
       "atom_best_bounds": [
         {
           "gap_range": "A286-287",
@@ -7806,6 +8391,7 @@
           "best_anchor_hypothesis_id": "N:blank",
           "best_direction": "N",
           "best_inflated_clearance_angstrom": 12.565571427571427,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -7818,6 +8404,7 @@
           "best_anchor_hypothesis_id": "N:blank",
           "best_direction": "N",
           "best_inflated_clearance_angstrom": 10.565571427571427,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -7830,6 +8417,7 @@
           "best_anchor_hypothesis_id": "N:blank",
           "best_direction": "N",
           "best_inflated_clearance_angstrom": 9.865571427571428,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -7842,6 +8430,7 @@
           "best_anchor_hypothesis_id": "N:blank",
           "best_direction": "N",
           "best_inflated_clearance_angstrom": 7.865571427571428,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -7854,6 +8443,7 @@
           "best_anchor_hypothesis_id": "N:blank",
           "best_direction": "N",
           "best_inflated_clearance_angstrom": 8.565571427571427,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -7866,6 +8456,7 @@
           "best_anchor_hypothesis_id": "N:blank",
           "best_direction": "N",
           "best_inflated_clearance_angstrom": 6.565571427571427,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -7878,6 +8469,7 @@
           "best_anchor_hypothesis_id": "N:blank",
           "best_direction": "N",
           "best_inflated_clearance_angstrom": 6.565571427571427,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -7890,6 +8482,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 7.976166782912686,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -7902,6 +8495,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 11.276166782912686,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -7914,6 +8508,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 9.276166782912686,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -7926,6 +8521,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 5.976166782912685,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -7938,6 +8534,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 3.976166782912685,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -7950,6 +8547,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 3.2761667829126857,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -7962,6 +8560,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 1.2761667829126857,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -7970,12 +8569,13 @@
           "resseq": 287,
           "resname": "GLU",
           "atom": "OE2",
-          "classification": "CERTIFIED_SEPARATION",
-          "best_anchor_hypothesis_id": "C:blank",
-          "best_direction": "C",
-          "best_inflated_clearance_angstrom": 1.2761667829126857,
+          "classification": "UNKNOWN",
+          "best_anchor_hypothesis_id": null,
+          "best_direction": null,
+          "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": null
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         }
       ],
       "hydrogen_coverage": [
@@ -8157,28 +8757,30 @@
           "resseq": 287,
           "resname": "GLU",
           "parent_atom": "OE2",
-          "hydrogen_names": [],
-          "hydrogen_count": 0,
-          "extension_per_hydrogen_angstrom": 0.0,
+          "hydrogen_names": [
+            "HE2"
+          ],
+          "hydrogen_count": 1,
+          "extension_per_hydrogen_angstrom": 1.3,
           "covered_by_parent_ball": true,
-          "parent_best_clearance_including_hydrogen_angstrom": 1.2761667829126857
+          "parent_best_clearance_including_hydrogen_angstrom": null
         }
       ],
       "sensitivity_controls": [
         {
           "sensitivity_angstrom": 0.0,
-          "classification": "DISJOINT_UNDER_ASSUMPTIONS",
-          "worst_inflated_clearance_angstrom": 2.2761667829126857
+          "classification": "UNKNOWN",
+          "worst_inflated_clearance_angstrom": null
         },
         {
           "sensitivity_angstrom": 1.0,
-          "classification": "DISJOINT_UNDER_ASSUMPTIONS",
-          "worst_inflated_clearance_angstrom": 1.2761667829126857
+          "classification": "UNKNOWN",
+          "worst_inflated_clearance_angstrom": null
         },
         {
           "sensitivity_angstrom": 2.0,
-          "classification": "DISJOINT_UNDER_ASSUMPTIONS",
-          "worst_inflated_clearance_angstrom": 0.2761667829126857
+          "classification": "UNKNOWN",
+          "worst_inflated_clearance_angstrom": null
         }
       ],
       "interpretation": "box exclusion under declared covalent-length and hydrogen-extension assumptions only; not native geometry, loop closure, steric validation, binding or biology",
@@ -8231,11 +8833,11 @@
           "resseq": 329,
           "resname": "TYR",
           "standard_heavy_atom_count": 12,
-          "standard_attached_hydrogen_count": 10
+          "standard_attached_hydrogen_count": 9
         }
       ],
       "heavy_atom_count": 49,
-      "attached_hydrogen_count": 47,
+      "attached_hydrogen_count": 46,
       "classification": "UNKNOWN",
       "worst_inflated_clearance_angstrom": null,
       "worst_atom": null,
@@ -8598,6 +9200,7 @@
           "node_id": "A323:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -8646,6 +9249,7 @@
           "node_id": "A323:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -8695,6 +9299,7 @@
           "node_id": "A323:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -8743,6 +9348,7 @@
           "node_id": "A323:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -8792,6 +9398,7 @@
           "node_id": "A323:CB",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -8843,6 +9450,7 @@
           "node_id": "A323:CG",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -8895,6 +9503,7 @@
           "node_id": "A323:SD",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -8945,6 +9554,7 @@
           "node_id": "A323:CE",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9000,6 +9610,7 @@
           "node_id": "A324:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9051,6 +9662,7 @@
           "node_id": "A324:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9104,6 +9716,7 @@
           "node_id": "A324:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9155,6 +9768,7 @@
           "node_id": "A324:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9207,6 +9821,7 @@
           "node_id": "A325:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9261,6 +9876,7 @@
           "node_id": "A325:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9316,6 +9932,7 @@
           "node_id": "A325:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9370,6 +9987,7 @@
           "node_id": "A325:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9425,6 +10043,7 @@
           "node_id": "A325:CB",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9483,6 +10102,7 @@
           "node_id": "A326:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9540,6 +10160,7 @@
           "node_id": "A326:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9599,6 +10220,7 @@
           "node_id": "A326:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9656,6 +10278,7 @@
           "node_id": "A326:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9714,6 +10337,7 @@
           "node_id": "A327:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9774,6 +10398,7 @@
           "node_id": "A327:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9835,6 +10460,7 @@
           "node_id": "A327:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9895,6 +10521,7 @@
           "node_id": "A327:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -9956,6 +10583,7 @@
           "node_id": "A327:CB",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10019,6 +10647,7 @@
           "node_id": "A327:CG",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10082,6 +10711,7 @@
           "node_id": "A327:CD1",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10148,6 +10778,7 @@
           "node_id": "A327:CD2",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10214,6 +10845,7 @@
           "node_id": "A328:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10277,6 +10909,7 @@
           "node_id": "A328:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10341,6 +10974,7 @@
           "node_id": "A328:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10404,6 +11038,7 @@
           "node_id": "A328:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10468,6 +11103,7 @@
           "node_id": "A328:CB",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10534,6 +11170,7 @@
           "node_id": "A328:CG",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10598,6 +11235,7 @@
           "node_id": "A328:OD1",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10663,6 +11301,7 @@
           "node_id": "A328:ND2",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10731,6 +11370,7 @@
           "node_id": "A329:N",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10797,6 +11437,7 @@
           "node_id": "A329:CA",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10864,6 +11505,7 @@
           "node_id": "A329:C",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10930,6 +11572,7 @@
           "node_id": "A329:O",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -10997,6 +11640,7 @@
           "node_id": "A329:CB",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -11066,6 +11710,7 @@
           "node_id": "A329:CG",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -11133,6 +11778,7 @@
           "node_id": "A329:CD1",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -11203,6 +11849,7 @@
           "node_id": "A329:CD2",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -11273,6 +11920,7 @@
           "node_id": "A329:CE1",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -11344,6 +11992,7 @@
           "node_id": "A329:CE2",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -11415,6 +12064,7 @@
           "node_id": "A329:CZ",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -11467,15 +12117,13 @@
           ],
           "graph_distance_angstrom": 50.0,
           "uniform_bond_upper_angstrom": 2.0,
-          "attached_hydrogen_names": [
-            "HZ"
-          ],
-          "attached_hydrogen_count": 1,
-          "hydrogen_extension_angstrom": 1.3,
+          "attached_hydrogen_names": [],
+          "attached_hydrogen_count": 0,
+          "hydrogen_extension_angstrom": 0.0,
           "sensitivity_angstrom": 1.0,
           "floating_point_tolerance_angstrom": 1e-09,
-          "inflated_radius_angstrom": 52.300000000999994,
-          "inflated_clearance_angstrom": -44.65042857242857,
+          "inflated_radius_angstrom": 51.000000001,
+          "inflated_clearance_angstrom": -43.35042857242857,
           "status": "OVERLAP_OR_TANGENT",
           "true_position_contained_in_ball_when_valid": true
         },
@@ -11487,6 +12135,7 @@
           "node_id": "A329:OH",
           "direction": "N",
           "anchor_hypothesis_id": "N:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -11560,6 +12209,7 @@
           "node_id": "A323:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -11628,6 +12278,7 @@
           "node_id": "A323:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -11695,6 +12346,7 @@
           "node_id": "A323:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -11759,6 +12411,7 @@
           "node_id": "A323:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -11824,6 +12477,7 @@
           "node_id": "A323:CB",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -11893,6 +12547,7 @@
           "node_id": "A323:CG",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -11963,6 +12618,7 @@
           "node_id": "A323:SD",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12031,6 +12687,7 @@
           "node_id": "A323:CE",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12104,6 +12761,7 @@
           "node_id": "A324:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12169,6 +12827,7 @@
           "node_id": "A324:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12234,6 +12893,7 @@
           "node_id": "A324:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12295,6 +12955,7 @@
           "node_id": "A324:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12357,6 +13018,7 @@
           "node_id": "A325:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12419,6 +13081,7 @@
           "node_id": "A325:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12480,6 +13143,7 @@
           "node_id": "A325:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12538,6 +13202,7 @@
           "node_id": "A325:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12597,6 +13262,7 @@
           "node_id": "A325:CB",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12661,6 +13327,7 @@
           "node_id": "A326:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12720,6 +13387,7 @@
           "node_id": "A326:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12779,6 +13447,7 @@
           "node_id": "A326:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12834,6 +13503,7 @@
           "node_id": "A326:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12890,6 +13560,7 @@
           "node_id": "A327:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -12946,6 +13617,7 @@
           "node_id": "A327:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13001,6 +13673,7 @@
           "node_id": "A327:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13053,6 +13726,7 @@
           "node_id": "A327:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13106,6 +13780,7 @@
           "node_id": "A327:CB",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13163,6 +13838,7 @@
           "node_id": "A327:CG",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13220,6 +13896,7 @@
           "node_id": "A327:CD1",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13280,6 +13957,7 @@
           "node_id": "A327:CD2",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13340,6 +14018,7 @@
           "node_id": "A328:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13393,6 +14072,7 @@
           "node_id": "A328:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13445,6 +14125,7 @@
           "node_id": "A328:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13494,6 +14175,7 @@
           "node_id": "A328:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13544,6 +14226,7 @@
           "node_id": "A328:CB",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13598,6 +14281,7 @@
           "node_id": "A328:CG",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13650,6 +14334,7 @@
           "node_id": "A328:OD1",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13703,6 +14388,7 @@
           "node_id": "A328:ND2",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13759,6 +14445,7 @@
           "node_id": "A329:N",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13809,6 +14496,7 @@
           "node_id": "A329:CA",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13858,6 +14546,7 @@
           "node_id": "A329:C",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13904,6 +14593,7 @@
           "node_id": "A329:O",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -13951,6 +14641,7 @@
           "node_id": "A329:CB",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -14002,6 +14693,7 @@
           "node_id": "A329:CG",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -14051,6 +14743,7 @@
           "node_id": "A329:CD1",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -14103,6 +14796,7 @@
           "node_id": "A329:CD2",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -14155,6 +14849,7 @@
           "node_id": "A329:CE1",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -14208,6 +14903,7 @@
           "node_id": "A329:CE2",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -14261,6 +14957,7 @@
           "node_id": "A329:CZ",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -14295,15 +14992,13 @@
           ],
           "graph_distance_angstrom": 14.0,
           "uniform_bond_upper_angstrom": 2.0,
-          "attached_hydrogen_names": [
-            "HZ"
-          ],
-          "attached_hydrogen_count": 1,
-          "hydrogen_extension_angstrom": 1.3,
+          "attached_hydrogen_names": [],
+          "attached_hydrogen_count": 0,
+          "hydrogen_extension_angstrom": 0.0,
           "sensitivity_angstrom": 1.0,
           "floating_point_tolerance_angstrom": 1e-09,
-          "inflated_radius_angstrom": 16.300000001,
-          "inflated_clearance_angstrom": -1.7184285724285715,
+          "inflated_radius_angstrom": 15.000000001,
+          "inflated_clearance_angstrom": -0.4184285724285708,
           "status": "OVERLAP_OR_TANGENT",
           "true_position_contained_in_ball_when_valid": true
         },
@@ -14315,6 +15010,7 @@
           "node_id": "A329:OH",
           "direction": "C",
           "anchor_hypothesis_id": "C:blank",
+          "coherent_state_id": "blank",
           "anchor_identity": {
             "pdb_id": "7D5B",
             "model": 1,
@@ -14363,6 +15059,52 @@
           "true_position_contained_in_ball_when_valid": true
         }
       ],
+      "coherent_state_combination_count": 1,
+      "coherent_state_classifications": [
+        {
+          "coherent_state_id": "blank",
+          "N_anchor_hypothesis_id": "N:blank",
+          "C_anchor_hypothesis_id": "C:blank",
+          "classification": "UNKNOWN",
+          "cleared_atom_count": 18,
+          "uncleared_atom_count": 31,
+          "uncleared_atoms": [
+            "A323:O",
+            "A323:CB",
+            "A323:CG",
+            "A323:SD",
+            "A323:CE",
+            "A324:N",
+            "A324:CA",
+            "A324:C",
+            "A324:O",
+            "A325:N",
+            "A325:CA",
+            "A325:C",
+            "A325:O",
+            "A325:CB",
+            "A326:N",
+            "A326:CA",
+            "A326:C",
+            "A326:O",
+            "A327:N",
+            "A327:CA",
+            "A327:C",
+            "A327:O",
+            "A327:CB",
+            "A327:CG",
+            "A327:CD1",
+            "A327:CD2",
+            "A328:CG",
+            "A328:OD1",
+            "A328:ND2",
+            "A329:CZ",
+            "A329:OH"
+          ],
+          "worst_inflated_clearance_angstrom": null
+        }
+      ],
+      "coherent_altloc_rule": "only matching N/C altloc labels form admitted combinations; every admitted combination must clear every atom",
       "atom_best_bounds": [
         {
           "gap_range": "A323-329",
@@ -14373,6 +15115,7 @@
           "best_anchor_hypothesis_id": "N:blank",
           "best_direction": "N",
           "best_inflated_clearance_angstrom": 3.349571427571431,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14385,6 +15128,7 @@
           "best_anchor_hypothesis_id": "N:blank",
           "best_direction": "N",
           "best_inflated_clearance_angstrom": 1.3495714275714308,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14397,6 +15141,7 @@
           "best_anchor_hypothesis_id": "N:blank",
           "best_direction": "N",
           "best_inflated_clearance_angstrom": 0.6495714275714306,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14409,8 +15154,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14421,8 +15167,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14433,8 +15180,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14445,8 +15193,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14457,8 +15206,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14469,8 +15219,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14481,8 +15232,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14493,8 +15245,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14505,8 +15258,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14517,8 +15271,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14529,8 +15284,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14541,8 +15297,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14553,8 +15310,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14565,8 +15323,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14577,8 +15336,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14589,8 +15349,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14601,8 +15362,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14613,8 +15375,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14625,8 +15388,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14637,8 +15401,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14649,8 +15414,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14661,8 +15427,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14673,8 +15440,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14685,8 +15453,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14697,8 +15466,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14709,8 +15479,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14721,6 +15492,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 0.2815714275714285,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14733,6 +15505,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 2.2815714275714285,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14745,6 +15518,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 5.581571427571429,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14757,6 +15531,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 3.581571427571429,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14769,6 +15544,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 0.2815714275714285,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14781,8 +15557,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14793,8 +15570,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14805,8 +15583,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14817,6 +15596,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 6.2815714275714285,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14829,6 +15609,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 8.281571427571429,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14841,6 +15622,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 11.58157142757143,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14853,6 +15635,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 9.58157142757143,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14865,6 +15648,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 6.2815714275714285,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14877,6 +15661,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 5.581571427571429,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14889,6 +15674,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 2.2815714275714285,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14901,6 +15687,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 2.2815714275714285,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14913,6 +15700,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 0.2815714275714285,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14925,6 +15713,7 @@
           "best_anchor_hypothesis_id": "C:blank",
           "best_direction": "C",
           "best_inflated_clearance_angstrom": 0.2815714275714285,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
           "reason": null
         },
@@ -14937,8 +15726,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         },
         {
           "gap_range": "A323-329",
@@ -14949,8 +15739,9 @@
           "best_anchor_hypothesis_id": null,
           "best_direction": null,
           "best_inflated_clearance_angstrom": null,
+          "coherent_state_combination_count": 1,
           "all_anchor_hypotheses_evaluated": true,
-          "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+          "reason": "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance"
         }
       ],
       "hydrogen_coverage": [
@@ -15550,11 +16341,9 @@
           "resseq": 329,
           "resname": "TYR",
           "parent_atom": "CZ",
-          "hydrogen_names": [
-            "HZ"
-          ],
-          "hydrogen_count": 1,
-          "extension_per_hydrogen_angstrom": 1.3,
+          "hydrogen_names": [],
+          "hydrogen_count": 0,
+          "extension_per_hydrogen_angstrom": 0.0,
           "covered_by_parent_ball": true,
           "parent_best_clearance_including_hydrogen_angstrom": null
         },
@@ -15600,5 +16389,5 @@
     "attached_hydrogen_count": 97,
     "atom_anchor_bound_count": 208
   },
-  "method": "exact named standard-amino-acid heavy-atom covalent graphs; observed immediate-flank peptide anchors; weighted shortest paths; per-parent 1.3 A hydrogen extension; exact clamped-point AABB distances; 1.0 A sensitivity plus 1e-9 A tolerance; best valid N/C separation; all other outcomes UNKNOWN/INVALID"
+  "method": "raw chemical-component-validated named heavy-atom graphs and per-parent hydrogen inventories; observed immediate-flank peptide anchors; weighted shortest paths; per-parent 1.3 A hydrogen extension; exact clamped-point AABB distances; 1.0 A sensitivity plus 1e-9 A tolerance; every coherent N/C altloc-state combination must clear every atom; all other outcomes UNKNOWN/INVALID"
 }

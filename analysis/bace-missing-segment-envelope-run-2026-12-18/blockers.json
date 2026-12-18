@@ -2,7 +2,7 @@
   "schema": "reversible-iris-color-change/bace-wave18-derivative-blockers/1",
   "status": "PREPARATION_BLOCKED",
   "historical_wave13_blocker_count": 19,
-  "derivative_blocker_count": 18,
+  "derivative_blocker_count": 19,
   "blockers": [
     {
       "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
@@ -100,6 +100,19 @@
         "A:SER:180",
         "A:GLY:181",
         "A:THR:182"
+      ],
+      "reason": "internal gap lacks deposited segment coordinates, conservative segment-envelope/box analysis and sensitivity control",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "range": "A286-287",
+      "residues": [
+        "A:SER:286",
+        "A:GLU:287"
       ],
       "reason": "internal gap lacks deposited segment coordinates, conservative segment-envelope/box analysis and sensitivity control",
       "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
@@ -341,21 +354,7 @@
       "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
     }
   ],
-  "cleared_gap_blockers": [
-    {
-      "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
-      "pdb_id": "7D5B",
-      "target": "BACE2",
-      "chain": "A",
-      "range": "A286-287",
-      "residues": [
-        "A:SER:286",
-        "A:GLU:287"
-      ],
-      "reason": "internal gap lacks deposited segment coordinates, conservative segment-envelope/box analysis and sensitivity control",
-      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
-    }
-  ],
+  "cleared_gap_blockers": [],
   "all_other_blockers_byte_and_meaning_equivalent": true,
   "clearance_scope": "only the exact 7D5B A286-287 INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE record when independently certified; no preparation, geometry-assignment, docking or biological clearance",
   "historical_wave13_and_wave17_expected_count_remains": 19

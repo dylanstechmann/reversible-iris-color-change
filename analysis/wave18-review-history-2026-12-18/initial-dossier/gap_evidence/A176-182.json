@@ -1,0 +1,6027 @@
+{
+  "gap_range": "A176-182",
+  "pdb_id": "7D5B",
+  "chain": "A",
+  "sequence": "PVAGSGT",
+  "unresolved_control": true,
+  "residues": [
+    {
+      "resseq": 176,
+      "resname": "PRO",
+      "standard_heavy_atom_count": 7,
+      "standard_attached_hydrogen_count": 7
+    },
+    {
+      "resseq": 177,
+      "resname": "VAL",
+      "standard_heavy_atom_count": 7,
+      "standard_attached_hydrogen_count": 9
+    },
+    {
+      "resseq": 178,
+      "resname": "ALA",
+      "standard_heavy_atom_count": 5,
+      "standard_attached_hydrogen_count": 5
+    },
+    {
+      "resseq": 179,
+      "resname": "GLY",
+      "standard_heavy_atom_count": 4,
+      "standard_attached_hydrogen_count": 3
+    },
+    {
+      "resseq": 180,
+      "resname": "SER",
+      "standard_heavy_atom_count": 6,
+      "standard_attached_hydrogen_count": 5
+    },
+    {
+      "resseq": 181,
+      "resname": "GLY",
+      "standard_heavy_atom_count": 4,
+      "standard_attached_hydrogen_count": 3
+    },
+    {
+      "resseq": 182,
+      "resname": "THR",
+      "standard_heavy_atom_count": 7,
+      "standard_attached_hydrogen_count": 7
+    }
+  ],
+  "heavy_atom_count": 40,
+  "attached_hydrogen_count": 39,
+  "classification": "UNKNOWN",
+  "worst_inflated_clearance_angstrom": null,
+  "worst_atom": null,
+  "graph": {
+    "nodes": [
+      "A176:N",
+      "A176:CA",
+      "A176:C",
+      "A176:O",
+      "A176:CB",
+      "A176:CG",
+      "A176:CD",
+      "A177:N",
+      "A177:CA",
+      "A177:C",
+      "A177:O",
+      "A177:CB",
+      "A177:CG1",
+      "A177:CG2",
+      "A178:N",
+      "A178:CA",
+      "A178:C",
+      "A178:O",
+      "A178:CB",
+      "A179:N",
+      "A179:CA",
+      "A179:C",
+      "A179:O",
+      "A180:N",
+      "A180:CA",
+      "A180:C",
+      "A180:O",
+      "A180:CB",
+      "A180:OG",
+      "A181:N",
+      "A181:CA",
+      "A181:C",
+      "A181:O",
+      "A182:N",
+      "A182:CA",
+      "A182:C",
+      "A182:O",
+      "A182:CB",
+      "A182:OG1",
+      "A182:CG2"
+    ],
+    "edges": [
+      [
+        "A176:C",
+        "A176:CA"
+      ],
+      [
+        "A176:C",
+        "A176:O"
+      ],
+      [
+        "A176:C",
+        "A177:N"
+      ],
+      [
+        "A176:CA",
+        "A176:CB"
+      ],
+      [
+        "A176:CA",
+        "A176:N"
+      ],
+      [
+        "A176:CB",
+        "A176:CG"
+      ],
+      [
+        "A176:CD",
+        "A176:CG"
+      ],
+      [
+        "A176:CD",
+        "A176:N"
+      ],
+      [
+        "A177:C",
+        "A177:CA"
+      ],
+      [
+        "A177:C",
+        "A177:O"
+      ],
+      [
+        "A177:C",
+        "A178:N"
+      ],
+      [
+        "A177:CA",
+        "A177:CB"
+      ],
+      [
+        "A177:CA",
+        "A177:N"
+      ],
+      [
+        "A177:CB",
+        "A177:CG1"
+      ],
+      [
+        "A177:CB",
+        "A177:CG2"
+      ],
+      [
+        "A178:C",
+        "A178:CA"
+      ],
+      [
+        "A178:C",
+        "A178:O"
+      ],
+      [
+        "A178:C",
+        "A179:N"
+      ],
+      [
+        "A178:CA",
+        "A178:CB"
+      ],
+      [
+        "A178:CA",
+        "A178:N"
+      ],
+      [
+        "A179:C",
+        "A179:CA"
+      ],
+      [
+        "A179:C",
+        "A179:O"
+      ],
+      [
+        "A179:C",
+        "A180:N"
+      ],
+      [
+        "A179:CA",
+        "A179:N"
+      ],
+      [
+        "A180:C",
+        "A180:CA"
+      ],
+      [
+        "A180:C",
+        "A180:O"
+      ],
+      [
+        "A180:C",
+        "A181:N"
+      ],
+      [
+        "A180:CA",
+        "A180:CB"
+      ],
+      [
+        "A180:CA",
+        "A180:N"
+      ],
+      [
+        "A180:CB",
+        "A180:OG"
+      ],
+      [
+        "A181:C",
+        "A181:CA"
+      ],
+      [
+        "A181:C",
+        "A181:O"
+      ],
+      [
+        "A181:C",
+        "A182:N"
+      ],
+      [
+        "A181:CA",
+        "A181:N"
+      ],
+      [
+        "A182:C",
+        "A182:CA"
+      ],
+      [
+        "A182:C",
+        "A182:O"
+      ],
+      [
+        "A182:CA",
+        "A182:CB"
+      ],
+      [
+        "A182:CA",
+        "A182:N"
+      ],
+      [
+        "A182:CB",
+        "A182:CG2"
+      ],
+      [
+        "A182:CB",
+        "A182:OG1"
+      ]
+    ],
+    "internal_peptide_edges": [
+      [
+        "A176:C",
+        "A177:N"
+      ],
+      [
+        "A177:C",
+        "A178:N"
+      ],
+      [
+        "A178:C",
+        "A179:N"
+      ],
+      [
+        "A179:C",
+        "A180:N"
+      ],
+      [
+        "A180:C",
+        "A181:N"
+      ],
+      [
+        "A181:C",
+        "A182:N"
+      ]
+    ],
+    "heavy_atom_count": 40,
+    "complete": true,
+    "uniform_bond_upper_angstrom": 2.0,
+    "terminal_connections": {
+      "N": [
+        "OBSERVED:175:C",
+        "A176:N"
+      ],
+      "C": [
+        "A182:C",
+        "OBSERVED:183:N"
+      ]
+    },
+    "all_standard_heavy_atoms_present": true,
+    "disconnected_or_nonfinite_atoms_are_unknown": true
+  },
+  "anchors": [
+    {
+      "hypothesis_id": "N:blank",
+      "direction": "N",
+      "pdb_id": "7D5B",
+      "model": 1,
+      "chain": "A",
+      "resseq": 175,
+      "resname": "LEU",
+      "atom": "C",
+      "inscode": "",
+      "altloc": "",
+      "occupancy": 1.0,
+      "xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "coordinate_averaged": false,
+      "eligible": true,
+      "box_measure": {
+        "closest_point_angstrom": [
+          26.924,
+          -21.62042857142857,
+          -11.742
+        ],
+        "distance_angstrom": 1.6985714285714302
+      }
+    },
+    {
+      "hypothesis_id": "C:blank",
+      "direction": "C",
+      "pdb_id": "7D5B",
+      "model": 1,
+      "chain": "A",
+      "resseq": 183,
+      "resname": "ASN",
+      "atom": "N",
+      "inscode": "",
+      "altloc": "",
+      "occupancy": 1.0,
+      "xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "coordinate_averaged": false,
+      "eligible": true,
+      "box_measure": {
+        "closest_point_angstrom": [
+          26.199,
+          -21.197,
+          -4.744
+        ],
+        "distance_angstrom": 0.0
+      }
+    }
+  ],
+  "atom_anchor_bounds": [
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "N",
+      "node_id": "A176:N",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N"
+      ],
+      "graph_distance_angstrom": 2.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 3.000000001,
+      "inflated_clearance_angstrom": -1.30142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "CA",
+      "node_id": "A176:CA",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA"
+      ],
+      "graph_distance_angstrom": 4.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HA"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 6.300000001,
+      "inflated_clearance_angstrom": -4.60142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "C",
+      "node_id": "A176:C",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C"
+      ],
+      "graph_distance_angstrom": 6.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 7.000000001,
+      "inflated_clearance_angstrom": -5.30142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "O",
+      "node_id": "A176:O",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A176:O"
+      ],
+      "graph_distance_angstrom": 8.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 9.000000001,
+      "inflated_clearance_angstrom": -7.30142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "CB",
+      "node_id": "A176:CB",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:CB"
+      ],
+      "graph_distance_angstrom": 6.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HB2",
+        "HB3"
+      ],
+      "attached_hydrogen_count": 2,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 8.300000001,
+      "inflated_clearance_angstrom": -6.601428572428571,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "CG",
+      "node_id": "A176:CG",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CD",
+        "A176:CG"
+      ],
+      "graph_distance_angstrom": 6.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HG2",
+        "HG3"
+      ],
+      "attached_hydrogen_count": 2,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 8.300000001,
+      "inflated_clearance_angstrom": -6.601428572428571,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "CD",
+      "node_id": "A176:CD",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CD"
+      ],
+      "graph_distance_angstrom": 4.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HD2",
+        "HD3"
+      ],
+      "attached_hydrogen_count": 2,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 6.300000001,
+      "inflated_clearance_angstrom": -4.60142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "N",
+      "node_id": "A177:N",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N"
+      ],
+      "graph_distance_angstrom": 8.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "H"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 10.300000001,
+      "inflated_clearance_angstrom": -8.60142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "CA",
+      "node_id": "A177:CA",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA"
+      ],
+      "graph_distance_angstrom": 10.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HA"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 12.300000001,
+      "inflated_clearance_angstrom": -10.60142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "C",
+      "node_id": "A177:C",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C"
+      ],
+      "graph_distance_angstrom": 12.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 13.000000001,
+      "inflated_clearance_angstrom": -11.30142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "O",
+      "node_id": "A177:O",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A177:O"
+      ],
+      "graph_distance_angstrom": 14.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 15.000000001,
+      "inflated_clearance_angstrom": -13.30142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "CB",
+      "node_id": "A177:CB",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:CB"
+      ],
+      "graph_distance_angstrom": 12.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HB"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 14.300000001,
+      "inflated_clearance_angstrom": -12.60142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "CG1",
+      "node_id": "A177:CG1",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:CB",
+        "A177:CG1"
+      ],
+      "graph_distance_angstrom": 14.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HG11",
+        "HG12",
+        "HG13"
+      ],
+      "attached_hydrogen_count": 3,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 16.300000001,
+      "inflated_clearance_angstrom": -14.60142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "CG2",
+      "node_id": "A177:CG2",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:CB",
+        "A177:CG2"
+      ],
+      "graph_distance_angstrom": 14.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HG21",
+        "HG22",
+        "HG23"
+      ],
+      "attached_hydrogen_count": 3,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 16.300000001,
+      "inflated_clearance_angstrom": -14.60142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "N",
+      "node_id": "A178:N",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N"
+      ],
+      "graph_distance_angstrom": 14.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "H"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 16.300000001,
+      "inflated_clearance_angstrom": -14.60142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "CA",
+      "node_id": "A178:CA",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA"
+      ],
+      "graph_distance_angstrom": 16.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HA"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 18.300000001,
+      "inflated_clearance_angstrom": -16.60142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "C",
+      "node_id": "A178:C",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C"
+      ],
+      "graph_distance_angstrom": 18.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 19.000000001,
+      "inflated_clearance_angstrom": -17.30142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "O",
+      "node_id": "A178:O",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A178:O"
+      ],
+      "graph_distance_angstrom": 20.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 21.000000001,
+      "inflated_clearance_angstrom": -19.30142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "CB",
+      "node_id": "A178:CB",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:CB"
+      ],
+      "graph_distance_angstrom": 18.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HB1",
+        "HB2",
+        "HB3"
+      ],
+      "attached_hydrogen_count": 3,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 20.300000001,
+      "inflated_clearance_angstrom": -18.60142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "atom": "N",
+      "node_id": "A179:N",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N"
+      ],
+      "graph_distance_angstrom": 20.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "H"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 22.300000001,
+      "inflated_clearance_angstrom": -20.60142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "atom": "CA",
+      "node_id": "A179:CA",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA"
+      ],
+      "graph_distance_angstrom": 22.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HA2",
+        "HA3"
+      ],
+      "attached_hydrogen_count": 2,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 24.300000001,
+      "inflated_clearance_angstrom": -22.60142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "atom": "C",
+      "node_id": "A179:C",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C"
+      ],
+      "graph_distance_angstrom": 24.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 25.000000001,
+      "inflated_clearance_angstrom": -23.30142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "atom": "O",
+      "node_id": "A179:O",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A179:O"
+      ],
+      "graph_distance_angstrom": 26.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 27.000000001,
+      "inflated_clearance_angstrom": -25.30142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "N",
+      "node_id": "A180:N",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N"
+      ],
+      "graph_distance_angstrom": 26.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "H"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 28.300000001,
+      "inflated_clearance_angstrom": -26.60142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "CA",
+      "node_id": "A180:CA",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA"
+      ],
+      "graph_distance_angstrom": 28.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HA"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 30.300000001,
+      "inflated_clearance_angstrom": -28.60142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "C",
+      "node_id": "A180:C",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:C"
+      ],
+      "graph_distance_angstrom": 30.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 31.000000001,
+      "inflated_clearance_angstrom": -29.30142857242857,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "O",
+      "node_id": "A180:O",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:C",
+        "A180:O"
+      ],
+      "graph_distance_angstrom": 32.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 33.000000001,
+      "inflated_clearance_angstrom": -31.301428572428566,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "CB",
+      "node_id": "A180:CB",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:CB"
+      ],
+      "graph_distance_angstrom": 30.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HB2",
+        "HB3"
+      ],
+      "attached_hydrogen_count": 2,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 32.300000000999994,
+      "inflated_clearance_angstrom": -30.601428572428564,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "OG",
+      "node_id": "A180:OG",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:CB",
+        "A180:OG"
+      ],
+      "graph_distance_angstrom": 32.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HG"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 34.300000000999994,
+      "inflated_clearance_angstrom": -32.60142857242856,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "atom": "N",
+      "node_id": "A181:N",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:C",
+        "A181:N"
+      ],
+      "graph_distance_angstrom": 32.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "H"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 34.300000000999994,
+      "inflated_clearance_angstrom": -32.60142857242856,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "atom": "CA",
+      "node_id": "A181:CA",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:C",
+        "A181:N",
+        "A181:CA"
+      ],
+      "graph_distance_angstrom": 34.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HA2",
+        "HA3"
+      ],
+      "attached_hydrogen_count": 2,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 36.300000000999994,
+      "inflated_clearance_angstrom": -34.60142857242856,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "atom": "C",
+      "node_id": "A181:C",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:C",
+        "A181:N",
+        "A181:CA",
+        "A181:C"
+      ],
+      "graph_distance_angstrom": 36.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 37.000000001,
+      "inflated_clearance_angstrom": -35.30142857242856,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "atom": "O",
+      "node_id": "A181:O",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:C",
+        "A181:N",
+        "A181:CA",
+        "A181:C",
+        "A181:O"
+      ],
+      "graph_distance_angstrom": 38.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 39.000000001,
+      "inflated_clearance_angstrom": -37.30142857242856,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "N",
+      "node_id": "A182:N",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:C",
+        "A181:N",
+        "A181:CA",
+        "A181:C",
+        "A182:N"
+      ],
+      "graph_distance_angstrom": 38.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "H"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 40.300000000999994,
+      "inflated_clearance_angstrom": -38.60142857242856,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "CA",
+      "node_id": "A182:CA",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:C",
+        "A181:N",
+        "A181:CA",
+        "A181:C",
+        "A182:N",
+        "A182:CA"
+      ],
+      "graph_distance_angstrom": 40.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HA"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 42.300000000999994,
+      "inflated_clearance_angstrom": -40.60142857242856,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "C",
+      "node_id": "A182:C",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:C",
+        "A181:N",
+        "A181:CA",
+        "A181:C",
+        "A182:N",
+        "A182:CA",
+        "A182:C"
+      ],
+      "graph_distance_angstrom": 42.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 43.000000001,
+      "inflated_clearance_angstrom": -41.30142857242856,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "O",
+      "node_id": "A182:O",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:C",
+        "A181:N",
+        "A181:CA",
+        "A181:C",
+        "A182:N",
+        "A182:CA",
+        "A182:C",
+        "A182:O"
+      ],
+      "graph_distance_angstrom": 44.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 45.000000001,
+      "inflated_clearance_angstrom": -43.30142857242856,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "CB",
+      "node_id": "A182:CB",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:C",
+        "A181:N",
+        "A181:CA",
+        "A181:C",
+        "A182:N",
+        "A182:CA",
+        "A182:CB"
+      ],
+      "graph_distance_angstrom": 42.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HB"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 44.300000000999994,
+      "inflated_clearance_angstrom": -42.60142857242856,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "OG1",
+      "node_id": "A182:OG1",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:C",
+        "A181:N",
+        "A181:CA",
+        "A181:C",
+        "A182:N",
+        "A182:CA",
+        "A182:CB",
+        "A182:OG1"
+      ],
+      "graph_distance_angstrom": 44.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HG1"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 46.300000000999994,
+      "inflated_clearance_angstrom": -44.60142857242856,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "CG2",
+      "node_id": "A182:CG2",
+      "direction": "N",
+      "anchor_hypothesis_id": "N:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 175,
+        "resname": "LEU",
+        "atom": "C",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.924,
+        -23.319,
+        -11.742
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.924,
+        -21.62042857142857,
+        -11.742
+      ],
+      "anchor_box_distance_angstrom": 1.6985714285714302,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A176:N",
+        "A176:CA",
+        "A176:C",
+        "A177:N",
+        "A177:CA",
+        "A177:C",
+        "A178:N",
+        "A178:CA",
+        "A178:C",
+        "A179:N",
+        "A179:CA",
+        "A179:C",
+        "A180:N",
+        "A180:CA",
+        "A180:C",
+        "A181:N",
+        "A181:CA",
+        "A181:C",
+        "A182:N",
+        "A182:CA",
+        "A182:CB",
+        "A182:CG2"
+      ],
+      "graph_distance_angstrom": 44.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HG21",
+        "HG22",
+        "HG23"
+      ],
+      "attached_hydrogen_count": 3,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 46.300000000999994,
+      "inflated_clearance_angstrom": -44.60142857242856,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "N",
+      "node_id": "A176:N",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N",
+        "A177:C",
+        "A177:CA",
+        "A177:N",
+        "A176:C",
+        "A176:CA",
+        "A176:N"
+      ],
+      "graph_distance_angstrom": 42.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 43.000000001,
+      "inflated_clearance_angstrom": -43.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "CA",
+      "node_id": "A176:CA",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N",
+        "A177:C",
+        "A177:CA",
+        "A177:N",
+        "A176:C",
+        "A176:CA"
+      ],
+      "graph_distance_angstrom": 40.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HA"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 42.300000000999994,
+      "inflated_clearance_angstrom": -42.300000000999994,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "C",
+      "node_id": "A176:C",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N",
+        "A177:C",
+        "A177:CA",
+        "A177:N",
+        "A176:C"
+      ],
+      "graph_distance_angstrom": 38.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 39.000000001,
+      "inflated_clearance_angstrom": -39.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "O",
+      "node_id": "A176:O",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N",
+        "A177:C",
+        "A177:CA",
+        "A177:N",
+        "A176:C",
+        "A176:O"
+      ],
+      "graph_distance_angstrom": 40.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 41.000000001,
+      "inflated_clearance_angstrom": -41.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "CB",
+      "node_id": "A176:CB",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N",
+        "A177:C",
+        "A177:CA",
+        "A177:N",
+        "A176:C",
+        "A176:CA",
+        "A176:CB"
+      ],
+      "graph_distance_angstrom": 42.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HB2",
+        "HB3"
+      ],
+      "attached_hydrogen_count": 2,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 44.300000000999994,
+      "inflated_clearance_angstrom": -44.300000000999994,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "CG",
+      "node_id": "A176:CG",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N",
+        "A177:C",
+        "A177:CA",
+        "A177:N",
+        "A176:C",
+        "A176:CA",
+        "A176:CB",
+        "A176:CG"
+      ],
+      "graph_distance_angstrom": 44.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HG2",
+        "HG3"
+      ],
+      "attached_hydrogen_count": 2,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 46.300000000999994,
+      "inflated_clearance_angstrom": -46.300000000999994,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "CD",
+      "node_id": "A176:CD",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N",
+        "A177:C",
+        "A177:CA",
+        "A177:N",
+        "A176:C",
+        "A176:CA",
+        "A176:N",
+        "A176:CD"
+      ],
+      "graph_distance_angstrom": 44.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HD2",
+        "HD3"
+      ],
+      "attached_hydrogen_count": 2,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 46.300000000999994,
+      "inflated_clearance_angstrom": -46.300000000999994,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "N",
+      "node_id": "A177:N",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N",
+        "A177:C",
+        "A177:CA",
+        "A177:N"
+      ],
+      "graph_distance_angstrom": 36.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "H"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 38.300000000999994,
+      "inflated_clearance_angstrom": -38.300000000999994,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "CA",
+      "node_id": "A177:CA",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N",
+        "A177:C",
+        "A177:CA"
+      ],
+      "graph_distance_angstrom": 34.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HA"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 36.300000000999994,
+      "inflated_clearance_angstrom": -36.300000000999994,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "C",
+      "node_id": "A177:C",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N",
+        "A177:C"
+      ],
+      "graph_distance_angstrom": 32.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 33.000000001,
+      "inflated_clearance_angstrom": -33.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "O",
+      "node_id": "A177:O",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N",
+        "A177:C",
+        "A177:O"
+      ],
+      "graph_distance_angstrom": 34.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 35.000000001,
+      "inflated_clearance_angstrom": -35.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "CB",
+      "node_id": "A177:CB",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N",
+        "A177:C",
+        "A177:CA",
+        "A177:CB"
+      ],
+      "graph_distance_angstrom": 36.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HB"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 38.300000000999994,
+      "inflated_clearance_angstrom": -38.300000000999994,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "CG1",
+      "node_id": "A177:CG1",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N",
+        "A177:C",
+        "A177:CA",
+        "A177:CB",
+        "A177:CG1"
+      ],
+      "graph_distance_angstrom": 38.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HG11",
+        "HG12",
+        "HG13"
+      ],
+      "attached_hydrogen_count": 3,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 40.300000000999994,
+      "inflated_clearance_angstrom": -40.300000000999994,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "CG2",
+      "node_id": "A177:CG2",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N",
+        "A177:C",
+        "A177:CA",
+        "A177:CB",
+        "A177:CG2"
+      ],
+      "graph_distance_angstrom": 38.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HG21",
+        "HG22",
+        "HG23"
+      ],
+      "attached_hydrogen_count": 3,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 40.300000000999994,
+      "inflated_clearance_angstrom": -40.300000000999994,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "N",
+      "node_id": "A178:N",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:N"
+      ],
+      "graph_distance_angstrom": 30.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "H"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 32.300000000999994,
+      "inflated_clearance_angstrom": -32.300000000999994,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "CA",
+      "node_id": "A178:CA",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA"
+      ],
+      "graph_distance_angstrom": 28.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HA"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 30.300000001,
+      "inflated_clearance_angstrom": -30.300000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "C",
+      "node_id": "A178:C",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C"
+      ],
+      "graph_distance_angstrom": 26.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 27.000000001,
+      "inflated_clearance_angstrom": -27.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "O",
+      "node_id": "A178:O",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:O"
+      ],
+      "graph_distance_angstrom": 28.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 29.000000001,
+      "inflated_clearance_angstrom": -29.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "CB",
+      "node_id": "A178:CB",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N",
+        "A178:C",
+        "A178:CA",
+        "A178:CB"
+      ],
+      "graph_distance_angstrom": 30.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HB1",
+        "HB2",
+        "HB3"
+      ],
+      "attached_hydrogen_count": 3,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 32.300000000999994,
+      "inflated_clearance_angstrom": -32.300000000999994,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "atom": "N",
+      "node_id": "A179:N",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA",
+        "A179:N"
+      ],
+      "graph_distance_angstrom": 24.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "H"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 26.300000001,
+      "inflated_clearance_angstrom": -26.300000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "atom": "CA",
+      "node_id": "A179:CA",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:CA"
+      ],
+      "graph_distance_angstrom": 22.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HA2",
+        "HA3"
+      ],
+      "attached_hydrogen_count": 2,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 24.300000001,
+      "inflated_clearance_angstrom": -24.300000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "atom": "C",
+      "node_id": "A179:C",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C"
+      ],
+      "graph_distance_angstrom": 20.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 21.000000001,
+      "inflated_clearance_angstrom": -21.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "atom": "O",
+      "node_id": "A179:O",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N",
+        "A179:C",
+        "A179:O"
+      ],
+      "graph_distance_angstrom": 22.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 23.000000001,
+      "inflated_clearance_angstrom": -23.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "N",
+      "node_id": "A180:N",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:N"
+      ],
+      "graph_distance_angstrom": 18.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "H"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 20.300000001,
+      "inflated_clearance_angstrom": -20.300000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "CA",
+      "node_id": "A180:CA",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA"
+      ],
+      "graph_distance_angstrom": 16.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HA"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 18.300000001,
+      "inflated_clearance_angstrom": -18.300000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "C",
+      "node_id": "A180:C",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C"
+      ],
+      "graph_distance_angstrom": 14.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 15.000000001,
+      "inflated_clearance_angstrom": -15.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "O",
+      "node_id": "A180:O",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:O"
+      ],
+      "graph_distance_angstrom": 16.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 17.000000001,
+      "inflated_clearance_angstrom": -17.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "CB",
+      "node_id": "A180:CB",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:CB"
+      ],
+      "graph_distance_angstrom": 18.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HB2",
+        "HB3"
+      ],
+      "attached_hydrogen_count": 2,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 20.300000001,
+      "inflated_clearance_angstrom": -20.300000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "OG",
+      "node_id": "A180:OG",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N",
+        "A180:C",
+        "A180:CA",
+        "A180:CB",
+        "A180:OG"
+      ],
+      "graph_distance_angstrom": 20.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HG"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 22.300000001,
+      "inflated_clearance_angstrom": -22.300000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "atom": "N",
+      "node_id": "A181:N",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA",
+        "A181:N"
+      ],
+      "graph_distance_angstrom": 12.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "H"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 14.300000001,
+      "inflated_clearance_angstrom": -14.300000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "atom": "CA",
+      "node_id": "A181:CA",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:CA"
+      ],
+      "graph_distance_angstrom": 10.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HA2",
+        "HA3"
+      ],
+      "attached_hydrogen_count": 2,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 12.300000001,
+      "inflated_clearance_angstrom": -12.300000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "atom": "C",
+      "node_id": "A181:C",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C"
+      ],
+      "graph_distance_angstrom": 8.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 9.000000001,
+      "inflated_clearance_angstrom": -9.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "atom": "O",
+      "node_id": "A181:O",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N",
+        "A181:C",
+        "A181:O"
+      ],
+      "graph_distance_angstrom": 10.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 11.000000001,
+      "inflated_clearance_angstrom": -11.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "N",
+      "node_id": "A182:N",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:N"
+      ],
+      "graph_distance_angstrom": 6.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "H"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 8.300000001,
+      "inflated_clearance_angstrom": -8.300000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "CA",
+      "node_id": "A182:CA",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA"
+      ],
+      "graph_distance_angstrom": 4.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HA"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 6.300000001,
+      "inflated_clearance_angstrom": -6.300000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "C",
+      "node_id": "A182:C",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C"
+      ],
+      "graph_distance_angstrom": 2.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 3.000000001,
+      "inflated_clearance_angstrom": -3.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "O",
+      "node_id": "A182:O",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:O"
+      ],
+      "graph_distance_angstrom": 4.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [],
+      "attached_hydrogen_count": 0,
+      "hydrogen_extension_angstrom": 0.0,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 5.000000001,
+      "inflated_clearance_angstrom": -5.000000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "CB",
+      "node_id": "A182:CB",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:CB"
+      ],
+      "graph_distance_angstrom": 6.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HB"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 8.300000001,
+      "inflated_clearance_angstrom": -8.300000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "OG1",
+      "node_id": "A182:OG1",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:CB",
+        "A182:OG1"
+      ],
+      "graph_distance_angstrom": 8.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HG1"
+      ],
+      "attached_hydrogen_count": 1,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 10.300000001,
+      "inflated_clearance_angstrom": -10.300000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "CG2",
+      "node_id": "A182:CG2",
+      "direction": "C",
+      "anchor_hypothesis_id": "C:blank",
+      "anchor_identity": {
+        "pdb_id": "7D5B",
+        "model": 1,
+        "chain": "A",
+        "resseq": 183,
+        "resname": "ASN",
+        "atom": "N",
+        "inscode": "",
+        "altloc": "",
+        "occupancy": 1.0
+      },
+      "anchor_xyz_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_closest_point_angstrom": [
+        26.199,
+        -21.197,
+        -4.744
+      ],
+      "anchor_box_distance_angstrom": 0.0,
+      "path": [
+        "OBSERVED_ANCHOR",
+        "A182:C",
+        "A182:CA",
+        "A182:CB",
+        "A182:CG2"
+      ],
+      "graph_distance_angstrom": 8.0,
+      "uniform_bond_upper_angstrom": 2.0,
+      "attached_hydrogen_names": [
+        "HG21",
+        "HG22",
+        "HG23"
+      ],
+      "attached_hydrogen_count": 3,
+      "hydrogen_extension_angstrom": 1.3,
+      "sensitivity_angstrom": 1.0,
+      "floating_point_tolerance_angstrom": 1e-09,
+      "inflated_radius_angstrom": 10.300000001,
+      "inflated_clearance_angstrom": -10.300000001,
+      "status": "OVERLAP_OR_TANGENT",
+      "true_position_contained_in_ball_when_valid": true
+    }
+  ],
+  "atom_best_bounds": [
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "N",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "CA",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "C",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "O",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "CB",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "CG",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "atom": "CD",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "N",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "CA",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "C",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "O",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "CB",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "CG1",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "atom": "CG2",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "N",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "CA",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "C",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "O",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "atom": "CB",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "atom": "N",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "atom": "CA",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "atom": "C",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "atom": "O",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "N",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "CA",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "C",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "O",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "CB",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "atom": "OG",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "atom": "N",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "atom": "CA",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "atom": "C",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "atom": "O",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "N",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "CA",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "C",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "O",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "CB",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "OG1",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "atom": "CG2",
+      "classification": "UNKNOWN",
+      "best_anchor_hypothesis_id": null,
+      "best_direction": null,
+      "best_inflated_clearance_angstrom": null,
+      "all_anchor_hypotheses_evaluated": true,
+      "reason": "no valid N/C anchor-state ball has strictly positive inflated box clearance"
+    }
+  ],
+  "hydrogen_coverage": [
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "parent_atom": "N",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "parent_atom": "CA",
+      "hydrogen_names": [
+        "HA"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "parent_atom": "C",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "parent_atom": "O",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "parent_atom": "CB",
+      "hydrogen_names": [
+        "HB2",
+        "HB3"
+      ],
+      "hydrogen_count": 2,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "parent_atom": "CG",
+      "hydrogen_names": [
+        "HG2",
+        "HG3"
+      ],
+      "hydrogen_count": 2,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 176,
+      "resname": "PRO",
+      "parent_atom": "CD",
+      "hydrogen_names": [
+        "HD2",
+        "HD3"
+      ],
+      "hydrogen_count": 2,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "parent_atom": "N",
+      "hydrogen_names": [
+        "H"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "parent_atom": "CA",
+      "hydrogen_names": [
+        "HA"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "parent_atom": "C",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "parent_atom": "O",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "parent_atom": "CB",
+      "hydrogen_names": [
+        "HB"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "parent_atom": "CG1",
+      "hydrogen_names": [
+        "HG11",
+        "HG12",
+        "HG13"
+      ],
+      "hydrogen_count": 3,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 177,
+      "resname": "VAL",
+      "parent_atom": "CG2",
+      "hydrogen_names": [
+        "HG21",
+        "HG22",
+        "HG23"
+      ],
+      "hydrogen_count": 3,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "parent_atom": "N",
+      "hydrogen_names": [
+        "H"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "parent_atom": "CA",
+      "hydrogen_names": [
+        "HA"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "parent_atom": "C",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "parent_atom": "O",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 178,
+      "resname": "ALA",
+      "parent_atom": "CB",
+      "hydrogen_names": [
+        "HB1",
+        "HB2",
+        "HB3"
+      ],
+      "hydrogen_count": 3,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "parent_atom": "N",
+      "hydrogen_names": [
+        "H"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "parent_atom": "CA",
+      "hydrogen_names": [
+        "HA2",
+        "HA3"
+      ],
+      "hydrogen_count": 2,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "parent_atom": "C",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 179,
+      "resname": "GLY",
+      "parent_atom": "O",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "parent_atom": "N",
+      "hydrogen_names": [
+        "H"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "parent_atom": "CA",
+      "hydrogen_names": [
+        "HA"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "parent_atom": "C",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "parent_atom": "O",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "parent_atom": "CB",
+      "hydrogen_names": [
+        "HB2",
+        "HB3"
+      ],
+      "hydrogen_count": 2,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 180,
+      "resname": "SER",
+      "parent_atom": "OG",
+      "hydrogen_names": [
+        "HG"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "parent_atom": "N",
+      "hydrogen_names": [
+        "H"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "parent_atom": "CA",
+      "hydrogen_names": [
+        "HA2",
+        "HA3"
+      ],
+      "hydrogen_count": 2,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "parent_atom": "C",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 181,
+      "resname": "GLY",
+      "parent_atom": "O",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "parent_atom": "N",
+      "hydrogen_names": [
+        "H"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "parent_atom": "CA",
+      "hydrogen_names": [
+        "HA"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "parent_atom": "C",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "parent_atom": "O",
+      "hydrogen_names": [],
+      "hydrogen_count": 0,
+      "extension_per_hydrogen_angstrom": 0.0,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "parent_atom": "CB",
+      "hydrogen_names": [
+        "HB"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "parent_atom": "OG1",
+      "hydrogen_names": [
+        "HG1"
+      ],
+      "hydrogen_count": 1,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    },
+    {
+      "gap_range": "A176-182",
+      "resseq": 182,
+      "resname": "THR",
+      "parent_atom": "CG2",
+      "hydrogen_names": [
+        "HG21",
+        "HG22",
+        "HG23"
+      ],
+      "hydrogen_count": 3,
+      "extension_per_hydrogen_angstrom": 1.3,
+      "covered_by_parent_ball": true,
+      "parent_best_clearance_including_hydrogen_angstrom": null
+    }
+  ],
+  "sensitivity_controls": [
+    {
+      "sensitivity_angstrom": 0.0,
+      "classification": "UNKNOWN",
+      "worst_inflated_clearance_angstrom": null
+    },
+    {
+      "sensitivity_angstrom": 1.0,
+      "classification": "UNKNOWN",
+      "worst_inflated_clearance_angstrom": null
+    },
+    {
+      "sensitivity_angstrom": 2.0,
+      "classification": "UNKNOWN",
+      "worst_inflated_clearance_angstrom": null
+    }
+  ],
+  "interpretation": "box exclusion under declared covalent-length and hydrogen-extension assumptions only; not native geometry, loop closure, steric validation, binding or biology",
+  "overlap_or_unknown_is_not_a_real_clash_or_biological_negative": true
+}

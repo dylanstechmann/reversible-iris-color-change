@@ -13,6 +13,7 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ANALYSIS = Path(__file__).resolve().parent
@@ -57,27 +58,36 @@ def rehash(dossier: Path, relative: str) -> str:
 
 
 class MissingSegmentEnvelopeTests(unittest.TestCase):
-    def test_exact_math_coverage_outcomes_and_worst_margin(self) -> None:
+    def test_corrected_raw_templates_outcomes_and_exact_GLU_OE2_margin(self) -> None:
         analysis = load(DOSSIER / "analysis_results.json")
         self.assertEqual(analysis["totals"], {"gap_count": 3, "residue_count": 16, "heavy_atom_count": 104, "attached_hydrogen_count": 97, "atom_anchor_bound_count": 208})
         outcomes = {gap["gap_range"]: gap for gap in analysis["gaps"]}
-        self.assertEqual(outcomes["A176-182"]["classification"], "UNKNOWN")
-        self.assertEqual(outcomes["A323-329"]["classification"], "UNKNOWN")
-        certified = outcomes["A286-287"]
-        self.assertEqual(certified["classification"], "DISJOINT_UNDER_ASSUMPTIONS")
-        self.assertAlmostEqual(certified["worst_inflated_clearance_angstrom"], 1.2761667829126857, places=15)
-        self.assertEqual(certified["worst_atom"], {"resseq": 287, "resname": "GLU", "atom": "OE1", "direction": "C", "anchor_hypothesis_id": "C:blank"})
+        self.assertTrue(all(gap["classification"] == "UNKNOWN" for gap in analysis["gaps"]))
         self.assertEqual([row["heavy_atom_count"] for row in analysis["gaps"]], [40, 15, 49])
-        self.assertEqual([row["attached_hydrogen_count"] for row in analysis["gaps"]], [39, 11, 47])
-        self.assertEqual(len(certified["atom_best_bounds"]), 15)
-        self.assertTrue(all(row["classification"] == "CERTIFIED_SEPARATION" and row["best_inflated_clearance_angstrom"] > 0 for row in certified["atom_best_bounds"]))
-        self.assertEqual(len(certified["atom_anchor_bounds"]), 30)
-        self.assertEqual(sum(row["status"] == "CERTIFIED_SEPARATION" for row in certified["atom_anchor_bounds"]), 24)
-        self.assertTrue(all(row["inflated_clearance_angstrom"] is not None for row in certified["atom_anchor_bounds"]))
-        self.assertEqual([row["worst_inflated_clearance_angstrom"] for row in certified["sensitivity_controls"]], [2.2761667829126857, 1.2761667829126857, 0.2761667829126857])
-        self.assertTrue(all(row["classification"] == "DISJOINT_UNDER_ASSUMPTIONS" for row in certified["sensitivity_controls"]))
-        self.assertEqual(len(certified["hydrogen_coverage"]), 15)
-        self.assertEqual(sum(row["hydrogen_count"] for row in certified["hydrogen_coverage"]), 11)
+        self.assertEqual([row["attached_hydrogen_count"] for row in analysis["gaps"]], [39, 12, 46])
+        corrected = outcomes["A286-287"]
+        self.assertEqual(sum(row["classification"] == "CERTIFIED_SEPARATION" for row in corrected["atom_best_bounds"]), 14)
+        self.assertEqual(sum(row["status"] == "CERTIFIED_SEPARATION" for row in corrected["atom_anchor_bounds"]), 23)
+        oe2_c = next(row for row in corrected["atom_anchor_bounds"] if row["resseq"] == 287 and row["atom"] == "OE2" and row["direction"] == "C")
+        oe2_n = next(row for row in corrected["atom_anchor_bounds"] if row["resseq"] == 287 and row["atom"] == "OE2" and row["direction"] == "N")
+        self.assertEqual(oe2_c["attached_hydrogen_names"], ["HE2"])
+        self.assertEqual(oe2_c["inflated_radius_angstrom"], 14.300000001)
+        self.assertAlmostEqual(oe2_c["anchor_box_distance_angstrom"], 14.276166783912684, places=14)
+        self.assertAlmostEqual(oe2_c["inflated_clearance_angstrom"], -0.023833217087316, places=14)
+        self.assertLess(oe2_n["inflated_clearance_angstrom"], 0)
+        self.assertTrue(all(row["classification"] == "UNKNOWN" and row["worst_inflated_clearance_angstrom"] is None for row in corrected["sensitivity_controls"]))
+        self.assertEqual(next(row for row in outcomes["A323-329"]["residues"] if row["resseq"] == 329)["standard_attached_hydrogen_count"], 9)
+        self.assertEqual(len(analysis["chemical_template_audit"]), 11)
+        glu = next(row for row in analysis["chemical_template_audit"] if row["resname"] == "GLU")
+        tyr = next(row for row in analysis["chemical_template_audit"] if row["resname"] == "TYR")
+        self.assertEqual(glu["attached_hydrogen_by_parent"]["OE2"], ["HE2"])
+        self.assertEqual(tyr["attached_hydrogen_by_parent"]["CZ"], [])
+        self.assertEqual(tyr["attached_hydrogen_by_parent"]["OH"], ["HH"])
+        self.assertTrue(all(row["exact_raw_named_atom_bond_and_H_inventory_match"] for row in analysis["chemical_template_audit"]))
+        for gap in analysis["gaps"]:
+            self.assertEqual(gap["coherent_state_combination_count"], 1)
+            self.assertEqual(gap["coherent_state_classifications"][0]["coherent_state_id"], "blank")
+        self.assertEqual(corrected["coherent_state_classifications"][0]["uncleared_atoms"], ["A287:OE2"])
         with (DOSSIER / "atom_margins.csv").open(newline="", encoding="utf-8") as handle:
             self.assertEqual(len(list(csv.DictReader(handle))), 208)
 
@@ -88,8 +98,10 @@ class MissingSegmentEnvelopeTests(unittest.TestCase):
                 result = verifier.verify_dossier(expected_receipt_sha256=expected, network_mode=mode)
                 self.assertTrue(result["ok"])
                 self.assertFalse(result["network_fetch_performed"])
-                self.assertEqual([result[key] for key in ["gap_count", "residue_count", "heavy_atom_count", "attached_hydrogen_count", "atom_anchor_bound_count", "canonical_files_verified", "mutation_cases_documented", "derivative_blocker_count"]], [3, 16, 104, 97, 208, 27, 24, 18])
-                self.assertEqual(result["gap_worst_inflated_clearance_angstrom"]["A286-287"], 1.2761667829126857)
+                self.assertEqual([result[key] for key in ["gap_count", "residue_count", "heavy_atom_count", "attached_hydrogen_count", "atom_anchor_bound_count", "canonical_files_verified", "mutation_cases_documented", "derivative_blocker_count"]], [3, 16, 104, 97, 208, 28, 26, 19])
+                self.assertEqual(result["certified_gap_count"], 0)
+                self.assertTrue(all(value is None for value in result["gap_worst_inflated_clearance_angstrom"].values()))
+                self.assertEqual(result["semantic_mutations_executed"], 7 if mode == "offline" else 0)
         command = [sys.executable, "-B", str(ANALYSIS / "verify_bace_missing_segment_envelope.py"), "--offline", "--receipt-sha256", expected, "--json"]
         completed = subprocess.run(command, capture_output=True, text=True, check=False)
         self.assertEqual(completed.returncode, 0, completed.stderr)
@@ -97,24 +109,24 @@ class MissingSegmentEnvelopeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "receipt SHA-256 mismatch"):
             verifier.verify_dossier(expected_receipt_sha256="0" * 64)
 
-    def test_twenty_four_mutations_reproduce_committed_output(self) -> None:
+    def test_twenty_six_mutations_and_semantic_rechecks_reproduce_committed_output(self) -> None:
         result = verifier.run_mutation_tests(REPO_ROOT)
         self.assertEqual(result, load(DOSSIER / "verification" / "mutation_results.json"))
-        self.assertEqual(result["case_count"], result["passed_count"], 24)
+        self.assertEqual(result["case_count"], result["passed_count"], 26)
         self.assertTrue(result["all_passed"])
-        required = {"straight_graph_and_internal_peptide", "terminal_peptide_connections", "branched_graph_and_proline_ring", "both_direction_shortest_paths", "off_by_one_residue_edge", "sidechain_and_attached_H_coverage", "zero_occupancy_anchor", "mixed_altloc_anchor", "partial_or_missing_anchor", "nonfinite_anchor", "face_box_distance", "edge_box_distance", "corner_box_distance", "tangent_NaN_and_positive_margins", "disconnected_graph_UNKNOWN", "nonstandard_residue_UNKNOWN", "radius_tamper", "box_size_tamper", "box_center_tamper", "tolerance_and_sensitivity_tamper", "swapped_anchor_identity", "omitted_atom_UNKNOWN", "control_clearance_tamper", "other_blocker_tamper"}
+        required = {"straight_graph_and_internal_peptide", "terminal_peptide_connections", "branched_graph_and_proline_ring", "both_direction_shortest_paths", "off_by_one_residue_edge", "sidechain_and_attached_H_coverage", "zero_occupancy_anchor", "mixed_altloc_anchor", "partial_or_missing_anchor", "nonfinite_anchor", "face_box_distance", "edge_box_distance", "corner_box_distance", "tangent_NaN_and_positive_margins", "disconnected_graph_UNKNOWN", "nonstandard_residue_UNKNOWN", "raw_template_acidic_and_polar_H", "coherent_altloc_one_clears_other_overlap", "radius_tamper", "box_size_tamper", "box_center_tamper", "tolerance_tamper", "swapped_anchor_identity", "omitted_atom_UNKNOWN", "control_clearance_tamper", "other_blocker_tamper"}
         self.assertEqual({row["case"] for row in result["cases"]}, required)
+        self.assertEqual(len(result["semantic_mutations"]), 7)
+        self.assertTrue(all(row["semantic_error"] for row in result["semantic_mutations"]))
 
     def test_no_action_historical_and_derivative_blockers(self) -> None:
         manifest = load(DOSSIER / "run_manifest.json")
         receipt = load(DOSSIER / "receipt.json")
         blockers = load(DOSSIER / "blockers.json")
-        self.assertEqual(blockers["derivative_blocker_count"], 18)
-        self.assertEqual(len(blockers["blockers"]), 18)
-        self.assertEqual(len(blockers["cleared_gap_blockers"]), 1)
-        self.assertEqual(blockers["cleared_gap_blockers"][0]["range"], "A286-287")
-        self.assertNotIn("A176-182", {row.get("range") for row in blockers["cleared_gap_blockers"]})
-        self.assertNotIn("A323-329", {row.get("range") for row in blockers["cleared_gap_blockers"]})
+        self.assertEqual(blockers["derivative_blocker_count"], 19)
+        self.assertEqual(len(blockers["blockers"]), 19)
+        self.assertEqual(blockers["cleared_gap_blockers"], [])
+        self.assertEqual(next(row for row in blockers["blockers"] if row.get("range") == "A286-287")["code"], "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE")
         for document in [manifest, receipt]:
             self.assertEqual(document["model_accounting"], {"consumed_total": 10, "global_model_cap": 30, "remaining_global_cap": 20, "new_wave18_models": 0})
             self.assertEqual(document["eligible_state_count"], 0)
@@ -160,11 +172,31 @@ class MissingSegmentEnvelopeTests(unittest.TestCase):
             dossier = copy_dossier(Path(tmp))
             path = dossier / "receipt.json"
             value = load(path)
-            value["derivative_blocker_count"] = 19
+            value["derivative_blocker_count"] = 18
             write(path, value)
             pin = hashlib.sha256(path.read_bytes()).hexdigest()
             with self.assertRaisesRegex(ValueError, "receipt blocker accounting drift"):
                 verifier.verify_dossier(dossier, expected_receipt_sha256=pin)
+
+    def test_coherent_altloc_A_clear_B_overlap_remains_UNKNOWN(self) -> None:
+        combinations = [{"coherent_state_id": "A"}, {"coherent_state_id": "B"}]
+        bounds = [
+            {"coherent_state_id": "A", "resseq": 286, "atom": "OG", "status": "CERTIFIED_SEPARATION", "inflated_clearance_angstrom": 2.0, "direction": "N", "anchor_hypothesis_id": "N:A"},
+            {"coherent_state_id": "B", "resseq": 286, "atom": "OG", "status": "OVERLAP_OR_TANGENT", "inflated_clearance_angstrom": -1.0, "direction": "N", "anchor_hypothesis_id": "N:B"},
+        ]
+        self.assertIsNone(verifier.coherent_atom_best(bounds, combinations, 286, "OG"))
+        bounds[1]["status"] = "CERTIFIED_SEPARATION"
+        bounds[1]["inflated_clearance_angstrom"] = 3.0
+        self.assertEqual(verifier.coherent_atom_best(bounds, combinations, 286, "OG")["inflated_clearance_angstrom"], 2.0)
+
+    def test_semantic_mutation_fails_when_recomputation_is_broken(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            mutant = copy_dossier(Path(tmp))
+            verifier.apply_semantic_mutation(mutant, "radius_tamper")
+            broken_analysis = load(mutant / "analysis_results.json")
+            with mock.patch.object(verifier, "derive_analysis", return_value=broken_analysis):
+                with self.assertRaisesRegex(ValueError, "targeted semantic error not detected"):
+                    verifier.run_semantic_mutations(DOSSIER, REPO_ROOT, only={"radius_tamper"})
 
     def test_deterministic_clean_regeneration_and_historical_immutability(self) -> None:
         protected = [driver.RAW.parent.parent.parent, driver.REALIZED_BOX.parent, driver.WAVE13, driver.WAVE17]
@@ -196,7 +228,7 @@ class MissingSegmentEnvelopeTests(unittest.TestCase):
             self.assertNotIn(str(REPO_ROOT), completed.stdout)
             result = json.loads(completed.stdout)
             self.assertEqual((result["repo_root"], result["dossier_root"]), (str(moved), str(moved_dossier)))
-            self.assertEqual([result[key] for key in ["gap_count", "residue_count", "heavy_atom_count", "attached_hydrogen_count", "atom_anchor_bound_count", "canonical_files_verified", "mutation_cases_documented", "derivative_blocker_count"]], [3, 16, 104, 97, 208, 27, 24, 18])
+            self.assertEqual([result[key] for key in ["gap_count", "residue_count", "heavy_atom_count", "attached_hydrogen_count", "atom_anchor_bound_count", "canonical_files_verified", "mutation_cases_documented", "derivative_blocker_count"]], [3, 16, 104, 97, 208, 28, 26, 19])
             protected = [DOSSIER.relative_to(REPO_ROOT), driver.RAW.parent.parent.parent.relative_to(REPO_ROOT), driver.REALIZED_BOX.parent.relative_to(REPO_ROOT), driver.WAVE13.relative_to(REPO_ROOT), driver.WAVE17.relative_to(REPO_ROOT), Path("analysis/run_bace_missing_segment_envelope.py"), Path("analysis/verify_bace_missing_segment_envelope.py"), Path("analysis/test_bace_missing_segment_envelope.py"), Path("analysis/verify_wave_receipts.py"), Path("analysis/test_verify_wave_receipts.py"), Path("README.md"), Path("analysis/README.md"), Path(".github/workflows/bace-missing-segment-envelope.yml")]
             for relative in protected:
                 for name in committed:

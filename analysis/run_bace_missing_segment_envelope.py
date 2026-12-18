@@ -32,6 +32,9 @@ WAVE13 = REPO_ROOT / "analysis/bace-receptor-state-policy-run-2026-12-16"
 WAVE17 = REPO_ROOT / "analysis/bace2-donor-census-run-2026-12-18"
 OUT = REPO_ROOT / "analysis/bace-missing-segment-envelope-run-2026-12-18"
 OUT_REL = "analysis/bace-missing-segment-envelope-run-2026-12-18"
+REVIEW_HISTORY = REPO_ROOT / "analysis" / "wave18-review-history-2026-12-18"
+INITIAL_WAVE18_COMMIT = "43db68d71bfcae3a779526df8d67915231ba6b8d"
+INITIAL_WAVE18_RECEIPT_SHA256 = "719d77c1086e3f37e63d7d72f1b5d3d209c432eb1ef9f302738dd6f256c0c1e9"
 BASE_COMMIT = "842ef6e48273e168f605ee9b108e8fc38fd2d2f7"
 BRANCH = "wave18-bace-gap-envelope-2026-12-18"  # SECRETS-GUARD-IGNORE: public wave branch label
 STATUS = "PREPARATION_BLOCKED"
@@ -122,7 +125,7 @@ HYDROGEN_SIDE = {
     "ASP": {"CB": pair("HB")},
     "CYS": {"CB": pair("HB"), "SG": ["HG"]},
     "GLN": {"CB": pair("HB"), "CG": pair("HG"), "NE2": ["HE21", "HE22"]},
-    "GLU": {"CB": pair("HB"), "CG": pair("HG")},
+    "GLU": {"CB": pair("HB"), "CG": pair("HG"), "OE2": ["HE2"]},
     "GLY": {},
     "HIS": {"CB": pair("HB"), "ND1": ["HD1"], "CD2": ["HD2"], "CE1": ["HE1"], "NE2": ["HE2"]},
     "ILE": {"CB": ["HB"], "CG1": ["HG12", "HG13"], "CG2": methyl("HG2"), "CD1": methyl("HD1")},
@@ -134,7 +137,7 @@ HYDROGEN_SIDE = {
     "SER": {"CB": pair("HB"), "OG": ["HG"]},
     "THR": {"CB": ["HB"], "OG1": ["HG1"], "CG2": methyl("HG2")},
     "TRP": {"CB": pair("HB"), "CD1": ["HD1"], "NE1": ["HE1"], "CE3": ["HE3"], "CZ2": ["HZ2"], "CZ3": ["HZ3"], "CH2": ["HH2"]},
-    "TYR": {"CB": pair("HB"), "CD1": ["HD1"], "CD2": ["HD2"], "CE1": ["HE1"], "CE2": ["HE2"], "CZ": ["HZ"], "OH": ["HH"]},
+    "TYR": {"CB": pair("HB"), "CD1": ["HD1"], "CD2": ["HD2"], "CE1": ["HE1"], "CE2": ["HE2"], "OH": ["HH"]},
     "VAL": {"CB": ["HB"], "CG1": methyl("HG1"), "CG2": methyl("HG2")},
 }
 
@@ -225,6 +228,50 @@ def atom_record(row: dict[str, str]) -> dict[str, Any]:
 def coordinate_digest(atoms: list[dict[str, Any]]) -> str:
     canonical = [{"atom": a["atom"], "element": a["element"], "xyz": a["xyz"]} for a in atoms]
     return sha_bytes(json.dumps(sorted(canonical, key=lambda item: item["atom"]), separators=(",", ":")).encode())
+
+
+def validate_chemical_templates(text: str, residue_names: list[str]) -> list[dict[str, Any]]:
+    atom_rows = cif_rows(text, "chem_comp_atom")
+    bond_rows = cif_rows(text, "chem_comp_bond")
+    audit = []
+    for resname in residue_names:
+        component_atoms = [row for row in atom_rows if clean(row.get("comp_id")) == resname]
+        component_bonds = [row for row in bond_rows if clean(row.get("comp_id")) == resname]
+        heavy = sorted(clean(row.get("atom_id")) for row in component_atoms if clean(row.get("type_symbol")).upper() not in {"H", "D"} and clean(row.get("atom_id")) != "OXT")
+        require(heavy and set(heavy) == set(ATOMS[resname]), f"{resname}: raw chemical-component heavy-atom inventory mismatch")
+        raw_heavy_bonds = set()
+        for row in component_bonds:
+            left, right = clean(row.get("atom_id_1")), clean(row.get("atom_id_2"))
+            if left in heavy and right in heavy:
+                raw_heavy_bonds.add(tuple(sorted((left, right))))
+        expected_heavy_bonds = {tuple(sorted((left, right))) for left, right in BACKBONE + SIDECHAIN[resname]}
+        require(raw_heavy_bonds == expected_heavy_bonds, f"{resname}: raw chemical-component heavy-atom bond graph mismatch")
+        raw_hydrogens = {atom: [] for atom in heavy}
+        for row in component_bonds:
+            left, right = clean(row.get("atom_id_1")), clean(row.get("atom_id_2"))
+            if "OXT" in {left, right} or "HXT" in {left, right}:
+                continue
+            if left in heavy and right not in heavy:
+                raw_hydrogens[left].append(right)
+            elif right in heavy and left not in heavy:
+                raw_hydrogens[right].append(left)
+        raw_hydrogens["N"] = [name for name in raw_hydrogens["N"] if name not in {"H2", "H3"}]
+        if resname == "PRO":
+            raw_hydrogens["N"] = [name for name in raw_hydrogens["N"] if name != "H"]
+        for atom in heavy:
+            require(tuple(sorted(raw_hydrogens[atom])) == tuple(sorted(hydrogens(resname, atom))), f"{resname} {atom}: raw chemical-component attached-H inventory mismatch")
+        audit.append({
+            "resname": resname, "raw_chemical_component_atom_record_count": len(component_atoms),
+            "raw_chemical_component_bond_record_count": len(component_bonds),
+            "standard_heavy_atom_count": len(heavy), "heavy_heavy_bond_count": len(raw_heavy_bonds),
+            "attached_hydrogen_count": sum(len(values) for values in raw_hydrogens.values()),
+            "attached_hydrogen_by_parent": {atom: sorted(raw_hydrogens[atom]) for atom in heavy},
+            "terminal_OXT_and_HXT_excluded_from_internal_scope": True,
+            "internal_peptide_terminal_N_H2_H3_excluded": True,
+            "internal_proline_N_H_replaced_by_peptide_bond": resname == "PRO",
+            "exact_raw_named_atom_bond_and_H_inventory_match": True,
+        })
+    return audit
 
 
 def source_atoms() -> list[dict[str, Any]]:
@@ -343,6 +390,14 @@ def aabb_measure(xyz: list[float], box: dict[str, Any]) -> dict[str, Any]:
     return {"closest_point_angstrom": closest, "distance_angstrom": distance}
 
 
+def coherent_atom_best(bounds: list[dict[str, Any]], combinations: list[dict[str, Any]], number: int, atom_name: str) -> dict[str, Any] | None:
+    per_state = []
+    for combo in combinations:
+        candidates = [row for row in bounds if row["coherent_state_id"] == combo["coherent_state_id"] and row["resseq"] == number and row["atom"] == atom_name and row["status"] == "CERTIFIED_SEPARATION"]
+        per_state.append(max(candidates, key=lambda row: (row["inflated_clearance_angstrom"], row["direction"], row["anchor_hypothesis_id"])) if candidates else None)
+    return min(per_state, key=lambda row: row["inflated_clearance_angstrom"]) if per_state and all(row is not None for row in per_state) else None
+
+
 def no_action_fields() -> dict[str, Any]:
     return {
         "status": STATUS, "native_segment_geometry_established": False, "missing_coordinates_assigned": False,
@@ -372,12 +427,15 @@ def compute_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
         require(sha(WAVE13 / name) == digest, f"Wave13 {name} hash drift")
     require(sha(WAVE17 / "receipt.json") == WAVE17_RECEIPT_SHA256, "Wave17 receipt hash drift")
     atoms = source_atoms()
+    template_names = list(dict.fromkeys(resname for spec in GAPS for _, resname in spec["residues"]))
+    template_audit = validate_chemical_templates(RAW.read_text(encoding="utf-8"), template_names)
     box = native_box(atoms)
     gaps = []
     for spec in GAPS:
         gap_range, residues = spec["range"], spec["residues"]
         graph = build_graph(residues)
         anchors = {direction: anchor_candidates(atoms, EXPECTED_FLANKS[gap_range][direction], direction, gap_range) for direction in ("N", "C")}
+        combinations = [{"coherent_state_id": n["altloc"] or "blank", "N": n, "C": c} for n in anchors["N"] for c in anchors["C"] if n["altloc"] == c["altloc"]]
         for anchor in anchors["N"] + anchors["C"]:
             anchor["box_measure"] = aabb_measure(anchor["xyz_angstrom"], box)
         bounds = []
@@ -402,7 +460,9 @@ def compute_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
                             status = "CERTIFIED_SEPARATION" if math.isfinite(margin) and margin > 0 else "OVERLAP_OR_TANGENT" if math.isfinite(margin) else "UNKNOWN_INVALID"
                         bounds.append({
                             "gap_range": gap_range, "resseq": number, "resname": resname, "atom": atom_name, "node_id": node,
-                            "direction": direction, "anchor_hypothesis_id": anchor["hypothesis_id"], "anchor_identity": {k: anchor[k] for k in ("pdb_id", "model", "chain", "resseq", "resname", "atom", "inscode", "altloc", "occupancy")},
+                            "direction": direction, "anchor_hypothesis_id": anchor["hypothesis_id"],
+                            "coherent_state_id": anchor["altloc"] or "blank" if any(combo["coherent_state_id"] == (anchor["altloc"] or "blank") for combo in combinations) else None,
+                            "anchor_identity": {k: anchor[k] for k in ("pdb_id", "model", "chain", "resseq", "resname", "atom", "inscode", "altloc", "occupancy")},
                             "anchor_xyz_angstrom": anchor["xyz_angstrom"], "anchor_box_closest_point_angstrom": anchor["box_measure"]["closest_point_angstrom"],
                             "anchor_box_distance_angstrom": anchor["box_measure"]["distance_angstrom"], "path": path["path"],
                             "graph_distance_angstrom": distance, "uniform_bond_upper_angstrom": BOND_UPPER_ANGSTROM,
@@ -411,19 +471,38 @@ def compute_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
                             "floating_point_tolerance_angstrom": FLOAT_TOLERANCE_ANGSTROM, "inflated_radius_angstrom": inflated,
                             "inflated_clearance_angstrom": margin, "status": status, "true_position_contained_in_ball_when_valid": status != "UNKNOWN_INVALID",
                         })
+        state_results = []
+        for combo in combinations:
+            state_id = combo["coherent_state_id"]
+            per_atom = {}
+            uncleared = []
+            for number, resname in residues:
+                for atom_name in ATOMS[resname]:
+                    candidates = [row for row in bounds if row["coherent_state_id"] == state_id and row["resseq"] == number and row["atom"] == atom_name and row["status"] == "CERTIFIED_SEPARATION"]
+                    selected = max(candidates, key=lambda row: (row["inflated_clearance_angstrom"], row["direction"], row["anchor_hypothesis_id"])) if candidates else None
+                    per_atom[(number, atom_name)] = selected
+                    if selected is None:
+                        uncleared.append(node_id(number, atom_name))
+            state_worst = min((row["inflated_clearance_angstrom"] for row in per_atom.values() if row is not None), default=None)
+            state_results.append({
+                "coherent_state_id": state_id, "N_anchor_hypothesis_id": combo["N"]["hypothesis_id"], "C_anchor_hypothesis_id": combo["C"]["hypothesis_id"],
+                "classification": "DISJOINT_UNDER_ASSUMPTIONS" if not uncleared else "UNKNOWN",
+                "cleared_atom_count": len(per_atom) - len(uncleared), "uncleared_atom_count": len(uncleared), "uncleared_atoms": uncleared,
+                "worst_inflated_clearance_angstrom": state_worst if not uncleared else None,
+            })
         best = []
         for number, resname in residues:
             for atom_name in ATOMS[resname]:
-                candidates = [row for row in bounds if row["resseq"] == number and row["atom"] == atom_name and row["status"] == "CERTIFIED_SEPARATION"]
-                selected = max(candidates, key=lambda row: (row["inflated_clearance_angstrom"], row["direction"], row["anchor_hypothesis_id"])) if candidates else None
+                selected = coherent_atom_best(bounds, combinations, number, atom_name)
                 best.append({
                     "gap_range": gap_range, "resseq": number, "resname": resname, "atom": atom_name,
                     "classification": "CERTIFIED_SEPARATION" if selected else "UNKNOWN",
                     "best_anchor_hypothesis_id": selected["anchor_hypothesis_id"] if selected else None,
                     "best_direction": selected["direction"] if selected else None,
                     "best_inflated_clearance_angstrom": selected["inflated_clearance_angstrom"] if selected else None,
+                    "coherent_state_combination_count": len(combinations),
                     "all_anchor_hypotheses_evaluated": True,
-                    "reason": None if selected else "no valid N/C anchor-state ball has strictly positive inflated box clearance",
+                    "reason": None if selected else "not every coherent N/C altloc-state combination has a valid N- or C-side exclusion with strictly positive inflated box clearance",
                 })
         heavy_count = sum(len(ATOMS[resname]) for _, resname in residues)
         hydrogen_count = sum(len(hydrogens(resname, atom)) for _, resname in residues for atom in ATOMS[resname])
@@ -451,6 +530,8 @@ def compute_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
             "worst_inflated_clearance_angstrom": worst["best_inflated_clearance_angstrom"] if disjoint and worst else None,
             "worst_atom": None if not disjoint or not worst else {"resseq": worst["resseq"], "resname": worst["resname"], "atom": worst["atom"], "direction": worst["best_direction"], "anchor_hypothesis_id": worst["best_anchor_hypothesis_id"]},
             "graph": public_graph, "anchors": anchors["N"] + anchors["C"], "atom_anchor_bounds": bounds,
+            "coherent_state_combination_count": len(combinations), "coherent_state_classifications": state_results,
+            "coherent_altloc_rule": "only matching N/C altloc labels form admitted combinations; every admitted combination must clear every atom",
             "atom_best_bounds": best, "hydrogen_coverage": h_coverage, "sensitivity_controls": sensitivity,
             "interpretation": "box exclusion under declared covalent-length and hydrogen-extension assumptions only; not native geometry, loop closure, steric validation, binding or biology",
             "overlap_or_unknown_is_not_a_real_clash_or_biological_negative": True,
@@ -458,9 +539,10 @@ def compute_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
     return {
         "schema": "reversible-iris-color-change/bace-wave18-analysis-results/1", "wave": 18, "date": "2026-12-18",
         "parameters": {"uniform_per_covalent_bond_upper_angstrom": BOND_UPPER_ANGSTROM, "hydrogen_extension_angstrom": HYDROGEN_EXTENSION_ANGSTROM, "sensitivity_angstrom": SENSITIVITY_ANGSTROM, "floating_point_tolerance_angstrom": FLOAT_TOLERANCE_ANGSTROM, "box_edge_angstrom": 26.0, "radius_shrinking_allowed": False, "box_shrinking_allowed": False, "strict_positive_margin_required": True},
+        "chemical_template_audit": template_audit,
         "box": box, "gaps": gaps,
         "totals": {"gap_count": len(gaps), "residue_count": sum(len(spec["residues"]) for spec in GAPS), "heavy_atom_count": sum(gap["heavy_atom_count"] for gap in gaps), "attached_hydrogen_count": sum(gap["attached_hydrogen_count"] for gap in gaps), "atom_anchor_bound_count": sum(len(gap["atom_anchor_bounds"]) for gap in gaps)},
-        "method": "exact named standard-amino-acid heavy-atom covalent graphs; observed immediate-flank peptide anchors; weighted shortest paths; per-parent 1.3 A hydrogen extension; exact clamped-point AABB distances; 1.0 A sensitivity plus 1e-9 A tolerance; best valid N/C separation; all other outcomes UNKNOWN/INVALID",
+        "method": "raw chemical-component-validated named heavy-atom graphs and per-parent hydrogen inventories; observed immediate-flank peptide anchors; weighted shortest paths; per-parent 1.3 A hydrogen extension; exact clamped-point AABB distances; 1.0 A sensitivity plus 1e-9 A tolerance; every coherent N/C altloc-state combination must clear every atom; all other outcomes UNKNOWN/INVALID",
     }
 
 
@@ -520,6 +602,8 @@ def source_document() -> dict[str, Any]:
             "wave17_receipt": {"path": "analysis/bace2-donor-census-run-2026-12-18/receipt.json", "sha256": WAVE17_RECEIPT_SHA256},
         },
         "raw_mmcif_sha256": RAW_SHA256, "native_coordinate_sha256": NATIVE_COORDINATE_SHA256,
+        "chemical_component_atom_and_bond_records_revalidated_for_every_residue": True,
+        "initial_review_history": "analysis/wave18-review-history-2026-12-18",
         "other_repositories_modified": False, "credentials_or_research_desk_used": False,
         **no_action_fields(),
     }
@@ -534,6 +618,11 @@ def historical_document() -> dict[str, Any]:
         "wave13_tree": tree_record(WAVE13), "wave17_tree": tree_record(WAVE17),
         "unified_historical_counts": {"runs": 14, "outputs": 85, "tracked_input_pins": 21},
         "additive_wave18_receipt": True, "included_in_unified_numerical_wave_count": False,
+        "initial_wave18_review_history": {
+            "commit": INITIAL_WAVE18_COMMIT, "receipt_sha256": INITIAL_WAVE18_RECEIPT_SHA256,
+            "path": "analysis/wave18-review-history-2026-12-18", "initial_A286_clearance_superseded": True,
+            "corrections": ["GLU OE2-HE2 restored from raw chemical template", "nonexistent TYR CZ-HZ removed", "coherent N/C altloc combinations required", "seven semantic mutations execute full offline verification"],
+        },
         "origin_main_modified": False, "other_repositories_modified": False,
     }
 
@@ -543,6 +632,9 @@ def summary_document(analysis: dict[str, Any], blockers: dict[str, Any]) -> dict
     return {
         "schema": "reversible-iris-color-change/bace-wave18-summary/1", "wave": 18, "date": "2026-12-18",
         "gap_outcomes": outcomes, "derivative_blocker_count": blockers["derivative_blocker_count"],
+        "certified_gap_count": sum(gap["classification"] == "DISJOINT_UNDER_ASSUMPTIONS" for gap in analysis["gaps"]),
+        "initial_positive_clearance_superseded": True,
+        "initial_review_history": "analysis/wave18-review-history-2026-12-18",
         "box_exclusion_only": True, "clearance_is_not_native_geometry_or_biology": True,
         **analysis["totals"], **no_action_fields(),
     }
@@ -552,7 +644,9 @@ def manifest_document(analysis: dict[str, Any], blockers: dict[str, Any], mutati
     return {
         "schema": "reversible-iris-color-change/bace-wave18-run-manifest/1", "wave": 18, "date": "2026-12-18",
         "base_commit": BASE_COMMIT, "branch": BRANCH, **no_action_fields(),
-        **analysis["totals"], "mutation_case_count": mutation_count,
+        **analysis["totals"], "mutation_case_count": mutation_count, "semantic_mutation_count": 7,
+        "chemical_template_residue_count": len(analysis["chemical_template_audit"]),
+        "certified_gap_count": sum(gap["classification"] == "DISJOINT_UNDER_ASSUMPTIONS" for gap in analysis["gaps"]),
         "gap_classifications": {gap["gap_range"]: gap["classification"] for gap in analysis["gaps"]},
         "derivative_blocker_count": blockers["derivative_blocker_count"], "acceptance": redocking_gates(),
         "model_accounting": {"consumed_total": 10, "global_model_cap": 30, "remaining_global_cap": 20, "new_wave18_models": 0},
@@ -563,23 +657,30 @@ def manifest_document(analysis: dict[str, Any], blockers: dict[str, Any], mutati
 
 
 def report_text(analysis: dict[str, Any], blockers: dict[str, Any]) -> str:
+    oe2_c = next(row for gap in analysis["gaps"] if gap["gap_range"] == "A286-287" for row in gap["atom_anchor_bounds"] if row["resseq"] == 287 and row["atom"] == "OE2" and row["direction"] == "C")
+    oe2_n = next(row for gap in analysis["gaps"] if gap["gap_range"] == "A286-287" for row in gap["atom_anchor_bounds"] if row["resseq"] == 287 and row["atom"] == "OE2" and row["direction"] == "N")
+    require(oe2_c["inflated_clearance_angstrom"] < 0 and oe2_n["inflated_clearance_angstrom"] < 0, "corrected GLU OE2 must fail both directions")
     lines = [
         "# Wave 18 — 7D5B missing-segment covalent-envelope box analysis", "", "## Status: PREPARATION_BLOCKED", "",
+        f"Independent-review correction: raw 7D5B chemical-component records prove GLU OE2–HE2 and TYR CZ–OH/OH–HH; GLU HE2 is now included and nonexistent TYR CZ–HZ is removed. Corrected GLU287 OE2 has C-side radius {oe2_c['inflated_radius_angstrom']:.9f} A, anchor-box distance {oe2_c['anchor_box_distance_angstrom']:.12f} A and 1 A sensitivity margin {oe2_c['inflated_clearance_angstrom']:.12f} A; N-side margin is also negative. Therefore A286–287 is UNKNOWN and its blocker remains. The initial positive-clearance result is superseded but preserved under analysis/wave18-review-history-2026-12-18.", "",
         "This additive AI-assisted geometry-only packet analyzes exactly 7D5B chain-A A176–182 (PVAGSGT), A286–287 (SE), and A323–329 (MGAGLNY). A176 and A323 are unresolved controls. No donor/template coordinates, alignments, coordinate transfer, conformer generation, PDB2PQR, MODELLER, ESMFold, refinement, receptor conversion, docking, network/model calls, or biological inference were used.", "",
-        "Every standard heavy atom is represented in an exact named amino-acid covalent graph. Every internal peptide bond and both observed immediate-flank peptide connections use a documented uniform 2.0 A upper length, including chemistry margin. Weighted shortest paths start at the actual positive-occupancy model-1 N-side carbonyl C or C-side amide N. Each heavy-atom ball also covers all standard attached hydrogens by an explicit 1.3 A extension. Radii are analytically inflated by 1.0 A sensitivity plus 1e-9 A floating-point tolerance; neither radii nor box are shrunk.", "",
-        "For every atom/direction/anchor state, the exact anchor-to-box distance uses the clamped closest point on the unchanged 26 A AABB. A strictly positive distance-minus-inflated-radius margin certifies that one ball is disjoint from the box. The best valid N/C result is selected per atom; pairwise ball overlap, averaged radii, tangency, missing atoms, nonfinite values, disconnected graphs and ineligible anchors never certify clearance.", "",
+        "Every standard heavy atom is represented in an exact named amino-acid covalent graph. Every internal residue heavy-atom graph and every per-parent named-H inventory is independently checked against raw chemical-component atom/bond records; terminal OXT/HXT and internal peptide N-terminal hydrogens are handled explicitly. Every internal peptide bond and both observed immediate-flank peptide connections use a documented uniform 2.0 A upper length, including chemistry margin. Weighted shortest paths start at the actual positive-occupancy model-1 N-side carbonyl C or C-side amide N. Each heavy-atom ball also covers all standard attached hydrogens by an explicit 1.3 A extension. Radii are analytically inflated by 1.0 A sensitivity plus 1e-9 A floating-point tolerance; neither radii nor box are shrunk.", "",
+        "Anchor altlocs are evaluated only as coherent matching N/C state combinations. Every admitted combination must provide at least one valid N- or C-side exclusion for every atom; one clearing altloc cannot hide another overlapping altloc. The present six anchors are blank/full-occupancy and are all explicitly evaluated.", "",
+        "For every atom/direction/anchor state, the exact anchor-to-box distance uses the clamped closest point on the unchanged 26 A AABB. A strictly positive distance-minus-inflated-radius margin certifies that one ball is disjoint from the box. The best valid N/C result is selected within each coherent state, and the worst admitted state determines the atom outcome; pairwise ball overlap, averaged radii, tangency, missing atoms, nonfinite values, disconnected graphs and ineligible anchors never certify clearance.", "",
         "## Actual outcomes", "",
     ]
     for gap in analysis["gaps"]:
         margin = gap["worst_inflated_clearance_angstrom"]
         rendered = "not applicable (UNKNOWN)" if margin is None else f"{margin:.12f} A"
         lines.append(f"- **{gap['gap_range']} / {gap['sequence']}:** `{gap['classification']}`; {gap['heavy_atom_count']} standard heavy atoms and {gap['attached_hydrogen_count']} named standard attached hydrogens covered; worst required-margin: {rendered}.")
+    blocker_summary = "The derivative blocker list contains all **19** historical records; **zero gap blockers are cleared**." if not blockers["cleared_gap_blockers"] else f"The derivative blocker list contains **{blockers['derivative_blocker_count']}** records after removing only independently certified gap records."
     lines += ["",
-        f"The derivative blocker list contains **{blockers['derivative_blocker_count']}** records: the historical 19 records minus only independently cleared gap records. Historical Wave13 and Wave17 packets and their expected 19-blocker receipts are unchanged. Any overlap/tangent/UNKNOWN is a failure to certify exclusion, not evidence of a real clash or a biological negative.", "",
+        blocker_summary + " Historical Wave13 and Wave17 packets and their expected 19-blocker receipts are unchanged. Any overlap/tangent/UNKNOWN is a failure to certify exclusion, not evidence of a real clash or a biological negative.", "",
         "## Claim boundary", "",
         "Clearance means only box exclusion under the declared graph-length, hydrogen and sensitivity assumptions. It does not establish observed/native segment geometry, loop closure, steric validity, binding, pose recovery, affinity, selectivity, iris efficacy, safety, reversibility, pharmacokinetics, clinical readiness, dose/regimen, or human/animal-use recommendations. `native_segment_geometry_established=false` and `missing_coordinates_assigned=false`.", "",
         "Model accounting remains 10/30 consumed and 20 remaining; Wave18 consumed zero slots. Eligible states, docking runs and candidate promotions remain zero. `coordinate_transfer_invoked=false`, `model_generation_invoked=false`, next modeling is `not_authorized`, and every redocking gate is unchanged.", "",
-        "The standalone standard-library verifier independently reparses raw mmCIF and native SDF, recomputes the box, graphs, coverage, paths, radii, exact AABB distances, per-atom margins, classifications and derivative blockers. Focused synthetic/adversarial mutations cover straight/branched graphs, both directions, peptide/off-by-one edges, omitted sidechains/hydrogens/atoms, occupancy/altloc/partial anchors, face/edge/corner/tangent boxes, NaN/disconnected graphs, radius/box/center/tolerance tampering, swapped anchors, control-clearing and unrelated-blocker edits. Deterministic clean regeneration, offline and no-network online-labelled verification, relocated exact archives, historical 14/85/21 unified accounting and additive Wave18 integration are required.", "",
+                "The standalone standard-library verifier independently reparses raw mmCIF and native SDF, recomputes the box, raw-template-validated graphs and named-H inventories, coherent altloc combinations, paths, radii, exact AABB distances, per-atom margins, classifications and derivative blockers. Twenty-six focused synthetic/adversarial checks cover straight/branched graphs, both directions, peptide/off-by-one edges, raw acidic/polar templates, omitted sidechains/hydrogens/atoms, occupancy/coherent-altloc/partial anchors, face/edge/corner/tangent boxes, NaN/disconnected graphs, radius/box/center/tolerance tampering, swapped anchors, control-clearing and unrelated-blocker edits. Seven semantic mutations execute full offline dossier verification with consistently updated receipt/canonical pins; byte-hash rejection is separate. Deterministic clean regeneration, offline and no-network online-labelled verification, relocated exact archives, historical 14/85/21 unified accounting and additive Wave18 integration are required.",
+ "",
     ]
     return "\n".join(lines)
 
@@ -592,6 +693,7 @@ def build_documents(analysis: dict[str, Any], verification: dict[str, Any], muta
     documents = {
         "analysis_results.json": analysis,
         "covalent_graphs.json": {"schema": "reversible-iris-color-change/bace-wave18-covalent-graphs/1", "graphs": [{"gap_range": gap["gap_range"], **gap["graph"]} for gap in analysis["gaps"]]},
+        "chemical_template_audit.json": {"schema": "reversible-iris-color-change/bace-wave18-chemical-template-audit/1", "residues": analysis["chemical_template_audit"]},
         "hydrogen_coverage.json": {"schema": "reversible-iris-color-change/bace-wave18-hydrogen-coverage/1", "coverage": [row for gap in analysis["gaps"] for row in gap["hydrogen_coverage"]]},
         "box_recomputed.json": analysis["box"],
         "sensitivity_controls.json": {"schema": "reversible-iris-color-change/bace-wave18-sensitivity/1", "controls": [{"gap_range": gap["gap_range"], "results": gap["sensitivity_controls"]} for gap in analysis["gaps"]]},
@@ -630,7 +732,7 @@ def build_documents(analysis: dict[str, Any], verification: dict[str, Any], muta
 
 GENERATED_FILES = {
     "BACE_MISSING_SEGMENT_ENVELOPE.md", "analysis_results.json", "atom_margins.csv", "blockers.json", "box_recomputed.json",
-    "covalent_graphs.json", "gap_summary.csv", "historical_preservation.json", "hydrogen_coverage.json", "residue_coverage.csv",
+    "covalent_graphs.json", "chemical_template_audit.json", "gap_summary.csv", "historical_preservation.json", "hydrogen_coverage.json", "residue_coverage.csv",
     "sensitivity_controls.json", "source_provenance.json", "summary.json", "run_manifest.json",
     "gap_evidence/A176-182.json", "gap_evidence/A176-182.csv", "gap_evidence/A286-287.json", "gap_evidence/A286-287.csv",
     "gap_evidence/A323-329.json", "gap_evidence/A323-329.csv", "raw_outputs/no_models_or_docking.json",
@@ -666,11 +768,6 @@ def scientific_run(out: Path = OUT) -> None:
     out = validate_output_path(out)
     validate_existing_output(out)
     existed = out.exists()
-    if existed:
-        for name in ("receipt.json", "BACE_MISSING_SEGMENT_ENVELOPE.md"):
-            path = out / name
-            if path.exists():
-                path.unlink()
     out.parent.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix=f".{out.name}.stage-", dir=out.parent))
     backup = None

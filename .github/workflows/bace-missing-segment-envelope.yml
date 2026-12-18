@@ -24,7 +24,7 @@ jobs:
       - name: Assert mandatory RDKit availability
         run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; print(rdkit.__version__)"
       - name: Verify pinned additive Wave 18 envelope offline
-        run: python -B analysis/verify_bace_missing_segment_envelope.py --offline --receipt-sha256 719d77c1086e3f37e63d7d72f1b5d3d209c432eb1ef9f302738dd6f256c0c1e9 --json
+        run: python -B analysis/verify_bace_missing_segment_envelope.py --offline --receipt-sha256 284829dbbc92fb165869cfcc90c5147fdac4363e3e535f247d18c7fa9d8a0ff3 --json
       - name: Run Wave 18 focused mathematical and mutation tests
         run: python -B -m unittest discover -s analysis -p 'test_bace_missing_segment_envelope.py' -v
       - name: Verify historical receipts and every additive lane including Wave 18

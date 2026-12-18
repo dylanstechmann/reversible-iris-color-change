@@ -1,0 +1,10 @@
+# Wave18 initial implementation and independent-review history
+
+This additive directory preserves the initial Wave18 implementation and dossier exactly as committed in `43db68d71bfcae3a779526df8d67915231ba6b8d` with receipt SHA-256 `719d77c1086e3f37e63d7d72f1b5d3d209c432eb1ef9f302738dd6f256c0c1e9`.
+
+- `run_bace_missing_segment_envelope.initial.py`, `verify_bace_missing_segment_envelope.initial.py`, and `test_bace_missing_segment_envelope.initial.py` preserve the original implementation and focused tests.
+- `bace-missing-segment-envelope.initial.yml` preserves the initial CI definition.
+- `initial-dossier/` preserves every original canonical artifact, including the superseded A286–287 positive-clearance report, analysis, sensitivity outputs, blockers, manifest and receipt. These files are historical evidence, not current canonical outputs.
+- `review-corrections.json` records the independent findings and required corrections.
+
+The corrected canonical dossier remains at `analysis/bace-missing-segment-envelope-run-2026-12-18`. Raw chemical-component atom/bond validation restores GLU OE2–HE2, removes nonexistent TYR CZ–HZ, requires coherent N/C altloc-state clearance, and executes seven full semantic verification mutations. After correction all three gaps are `UNKNOWN`, all 19 blockers remain, and no gap is certified. No model, coordinate assignment, refinement, docking or biological claim was added.

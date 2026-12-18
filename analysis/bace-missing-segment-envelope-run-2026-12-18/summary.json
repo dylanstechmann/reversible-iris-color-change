@@ -14,17 +14,11 @@
     },
     "A286-287": {
       "sequence": "SE",
-      "classification": "DISJOINT_UNDER_ASSUMPTIONS",
-      "worst_inflated_clearance_angstrom": 1.2761667829126857,
-      "worst_atom": {
-        "resseq": 287,
-        "resname": "GLU",
-        "atom": "OE1",
-        "direction": "C",
-        "anchor_hypothesis_id": "C:blank"
-      },
+      "classification": "UNKNOWN",
+      "worst_inflated_clearance_angstrom": null,
+      "worst_atom": null,
       "heavy_atom_count": 15,
-      "attached_hydrogen_count": 11,
+      "attached_hydrogen_count": 12,
       "unresolved_control": false
     },
     "A323-329": {
@@ -33,11 +27,14 @@
       "worst_inflated_clearance_angstrom": null,
       "worst_atom": null,
       "heavy_atom_count": 49,
-      "attached_hydrogen_count": 47,
+      "attached_hydrogen_count": 46,
       "unresolved_control": true
     }
   },
-  "derivative_blocker_count": 18,
+  "derivative_blocker_count": 19,
+  "certified_gap_count": 0,
+  "initial_positive_clearance_superseded": true,
+  "initial_review_history": "analysis/wave18-review-history-2026-12-18",
   "box_exclusion_only": true,
   "clearance_is_not_native_geometry_or_biology": true,
   "gap_count": 3,

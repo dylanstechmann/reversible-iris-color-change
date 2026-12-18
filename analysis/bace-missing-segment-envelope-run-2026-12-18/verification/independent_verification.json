@@ -13,15 +13,9 @@
       "worst_atom": null
     },
     "A286-287": {
-      "classification": "DISJOINT_UNDER_ASSUMPTIONS",
-      "worst_inflated_clearance_angstrom": 1.2761667829126857,
-      "worst_atom": {
-        "resseq": 287,
-        "resname": "GLU",
-        "atom": "OE1",
-        "direction": "C",
-        "anchor_hypothesis_id": "C:blank"
-      }
+      "classification": "UNKNOWN",
+      "worst_inflated_clearance_angstrom": null,
+      "worst_atom": null
     },
     "A323-329": {
       "classification": "UNKNOWN",
@@ -34,7 +28,10 @@
   "heavy_atom_count": 104,
   "attached_hydrogen_count": 97,
   "atom_anchor_bound_count": 208,
-  "derivative_blocker_count": 18,
+  "derivative_blocker_count": 19,
+  "certified_gap_count": 0,
+  "chemical_template_residues_validated": 11,
+  "coherent_altloc_state_combinations_verified": true,
   "raw_mmCIF_and_native_ligand_reparsed": true,
   "graphs_and_H_coverage_recomputed": true,
   "box_radii_margins_classifications_recomputed": true,
