@@ -129,7 +129,8 @@
             "ligand_66F_outlier_count": 0.0,
             "max_outlier_score": 0.151746059,
             "min_outlier_score": -0.008074086,
-            "mp_geo_outlier_line_count": -92.0,
+            "mp_geo_angle_outlier_line_count": -9.0,
+            "mp_geo_combined_outlier_line_count": -92.0,
             "num_outliers": -36.0,
             "num_total": 0.0,
             "outlier_percent": -0.781419579,
@@ -145,7 +146,8 @@
             "ligand_66F_outlier_count": 0,
             "max_outlier_score": 6.966955377,
             "min_outlier_score": 4.005191712,
-            "mp_geo_outlier_line_count": 7,
+            "mp_geo_angle_outlier_line_count": 6,
+            "mp_geo_combined_outlier_line_count": 7,
             "num_outliers": 27,
             "num_total": 4607,
             "outlier_percent": 0.586064684,
@@ -184,7 +186,8 @@
             "ligand_66F_outlier_count": 0,
             "max_outlier_score": 6.815209318,
             "min_outlier_score": 4.013265798,
-            "mp_geo_outlier_line_count": 99,
+            "mp_geo_angle_outlier_line_count": 15,
+            "mp_geo_combined_outlier_line_count": 99,
             "num_outliers": 63,
             "num_total": 4607,
             "outlier_percent": 1.367484263,
@@ -223,7 +226,8 @@
             "ligand_66F_outlier_count": -1.0,
             "max_outlier_score": -7.392746127,
             "min_outlier_score": 0.25871753,
-            "mp_geo_outlier_line_count": -92.0,
+            "mp_geo_bond_outlier_line_count": -83.0,
+            "mp_geo_combined_outlier_line_count": -92.0,
             "num_outliers": -158.0,
             "num_total": 0.0,
             "outlier_percent": -4.670410878,
@@ -239,7 +243,8 @@
             "ligand_66F_outlier_count": 0,
             "max_outlier_score": 4.936401082,
             "min_outlier_score": 4.259782153,
-            "mp_geo_outlier_line_count": 7,
+            "mp_geo_bond_outlier_line_count": 1,
+            "mp_geo_combined_outlier_line_count": 7,
             "num_outliers": 2,
             "num_total": 3383,
             "outlier_percent": 0.059119125,
@@ -272,7 +277,8 @@
             "ligand_66F_outlier_count": 1,
             "max_outlier_score": 12.329147209,
             "min_outlier_score": 4.001064623,
-            "mp_geo_outlier_line_count": 99,
+            "mp_geo_bond_outlier_line_count": 84,
+            "mp_geo_combined_outlier_line_count": 99,
             "num_outliers": 160,
             "num_total": 3383,
             "outlier_percent": 4.729530003,
@@ -624,11 +630,16 @@
             "bond_length_mean_abs_deviation_angstrom": -0.014733839,
             "bonds_over_0.10A": -1.0,
             "bonds_over_4esd": -1.0,
+            "cctbx_ligand_angle_outlier_count": 0.0,
+            "cctbx_ligand_bond_outlier_count": -1.0,
+            "cctbx_ligand_chirality_outlier_count": 0.0,
+            "cctbx_ligand_dihedral_outlier_count": 0.0,
             "cctbx_ligand_outlier_counts|angles": 0.0,
             "cctbx_ligand_outlier_counts|bonds": -1.0,
             "cctbx_ligand_outlier_counts|chiralities": 0.0,
             "cctbx_ligand_outlier_counts|dihedrals": 0.0,
             "cctbx_ligand_outlier_counts|planarities": 0.0,
+            "cctbx_ligand_planarity_outlier_count": 0.0,
             "evaluated_heavy_angle_count": 0.0,
             "expected_heavy_angle_count": 0.0,
             "rdkit|chirality_center_count": 0.0,
@@ -648,6 +659,10 @@
             "bond_length_mean_abs_deviation_angstrom": 0.018194652,
             "bonds_over_0.10A": 0,
             "bonds_over_4esd": 0,
+            "cctbx_ligand_angle_outlier_count": 0,
+            "cctbx_ligand_bond_outlier_count": 0,
+            "cctbx_ligand_chirality_outlier_count": 0,
+            "cctbx_ligand_dihedral_outlier_count": 5,
             "cctbx_ligand_outlier_counts": {
               "angles": 0,
               "bonds": 0,
@@ -655,11 +670,14 @@
               "dihedrals": 5,
               "planarities": 0
             },
+            "cctbx_ligand_planarity_outlier_count": 0,
             "chirality_all_centers_match_deposited": true,
             "chirality_all_centers_match_geostd": true,
             "elements_match_expected": true,
             "evaluated_heavy_angle_count": 46,
             "expected_heavy_angle_count": 46,
+            "geometry_cleanliness": "not_clean",
+            "ligand_geometry_clean": false,
             "rdkit": {
               "chiral_centers": [
                 {
@@ -675,8 +693,10 @@
               "isomeric_inchikey_matches_expected": true,
               "smiles": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O"
             },
+            "topology_and_chirality_identity_checks_passed": true,
             "topology_bond_count_evaluated": 30,
-            "topology_bond_count_expected_heavy": 30
+            "topology_bond_count_expected_heavy": 30,
+            "validator_execution_completed": true
           },
           "status": "checked",
           "unrefined": {
@@ -692,6 +712,10 @@
             "bond_length_mean_abs_deviation_angstrom": 0.032928491,
             "bonds_over_0.10A": 1,
             "bonds_over_4esd": 1,
+            "cctbx_ligand_angle_outlier_count": 0,
+            "cctbx_ligand_bond_outlier_count": 1,
+            "cctbx_ligand_chirality_outlier_count": 0,
+            "cctbx_ligand_dihedral_outlier_count": 5,
             "cctbx_ligand_outlier_counts": {
               "angles": 0,
               "bonds": 1,
@@ -699,11 +723,14 @@
               "dihedrals": 5,
               "planarities": 0
             },
+            "cctbx_ligand_planarity_outlier_count": 0,
             "chirality_all_centers_match_deposited": true,
             "chirality_all_centers_match_geostd": true,
             "elements_match_expected": true,
             "evaluated_heavy_angle_count": 46,
             "expected_heavy_angle_count": 46,
+            "geometry_cleanliness": "not_clean",
+            "ligand_geometry_clean": false,
             "rdkit": {
               "chiral_centers": [
                 {
@@ -719,8 +746,10 @@
               "isomeric_inchikey_matches_expected": true,
               "smiles": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O"
             },
+            "topology_and_chirality_identity_checks_passed": true,
             "topology_bond_count_evaluated": 30,
-            "topology_bond_count_expected_heavy": 30
+            "topology_bond_count_expected_heavy": 30,
+            "validator_execution_completed": true
           }
         },
         "observed_predicted_displacement": {
@@ -745,6 +774,8 @@
             "deposited_alignment|ligand_same_name_auxiliary_rmsd_angstrom": -0.000745032,
             "deposited_alignment|receptor_ca_kabsch_rmsd_angstrom": 0.002838086,
             "deposited_ca_rmsd_refined_minus_unrefined": 0.002838086,
+            "input_vs_refined|loop_drift|max_all_atom_angstrom": 0.021283797,
+            "input_vs_refined|loop_drift|max_backbone_angstrom": 0.021283797,
             "input_vs_refined|per_residue_max_drift_angstrom|1": 0.136733317,
             "input_vs_refined|per_residue_max_drift_angstrom|10": 1.115717706,
             "input_vs_refined|per_residue_max_drift_angstrom|100": 0.551205044,
@@ -1161,6 +1192,8 @@
             "input_vs_refined|per_residue_max_drift_angstrom|97": 0.137091211,
             "input_vs_refined|per_residue_max_drift_angstrom|98": 0.954041928,
             "input_vs_refined|per_residue_max_drift_angstrom|99": 0.373006702,
+            "input_vs_refined|terminal_tail_drift|max_all_atom_angstrom": 2.082689847,
+            "input_vs_refined|terminal_tail_drift|max_backbone_angstrom": 0.366941412,
             "ligand_centroid_distance_refined_minus_unrefined": 0.000675576,
             "ligand_primary_max_deviation_refined_minus_unrefined": 0.005978114,
             "ligand_primary_rmsd_refined_minus_unrefined": 0.000202427,
@@ -1231,6 +1264,33 @@
               "ligand_centroid_shift_angstrom": 0.000602927,
               "ligand_heavy_max_displacement_angstrom": 0.059949979,
               "ligand_heavy_rmsd_angstrom": 0.027333261,
+              "loop_drift": {
+                "max_all_atom_angstrom": 0.021283797,
+                "max_backbone_angstrom": 0.021283797,
+                "ranges": [
+                  {
+                    "all_atom_max_angstrom": 0.021283797,
+                    "all_atom_mean_angstrom": 0.007947192,
+                    "atom_count": 87,
+                    "auth_range": [
+                      157,
+                      168
+                    ],
+                    "backbone_max_angstrom": 0.021283797,
+                    "backbone_mean_angstrom": 0.008787217,
+                    "label_range": [
+                      180,
+                      191
+                    ],
+                    "max_angstrom": 0.021283797,
+                    "mean_angstrom": 0.007947192,
+                    "sequence": "AGFPLNQSEVLA",
+                    "sidechain_max_angstrom": 0.018138357,
+                    "sidechain_mean_angstrom": 0.006913315
+                  }
+                ],
+                "tighter_unresolved_restraint_scope": "declared unresolved loop/terminal-ALA398 ranges only"
+              },
               "moved_atom_count": 3295,
               "per_residue_max_drift_angstrom": {
                 "1": 0.136733317,
@@ -1657,21 +1717,79 @@
               "resolved_region_max_angstrom": 2.64096365,
               "resolved_region_mean_angstrom": 0.182586734,
               "terminal_oxt_in_full_atom_pose": true,
+              "terminal_tail_drift": {
+                "executed_tighter_unresolved_restraint_included": false,
+                "max_all_atom_angstrom": 2.082689847,
+                "max_backbone_angstrom": 0.366941412,
+                "note": "BACE1 unobserved terminal tails label 1-17 and 409-416 were omitted from the executed tighter unresolved-region restraint set; only global backbone N/CA/C/O sd=0.5 A applied and sidechains were unrestrained.",
+                "ranges": [
+                  {
+                    "all_atom_max_angstrom": 2.082689847,
+                    "all_atom_mean_angstrom": 0.310808648,
+                    "atom_count": 132,
+                    "auth_range": [
+                      -22,
+                      -6
+                    ],
+                    "backbone_max_angstrom": 0.242855924,
+                    "backbone_mean_angstrom": 0.094639676,
+                    "label_range": [
+                      1,
+                      17
+                    ],
+                    "max_angstrom": 2.082689847,
+                    "mean_angstrom": 0.310808648,
+                    "only_global_backbone_restraint_applied": true,
+                    "sequence": "GSHMLPRETDEEPEEPG",
+                    "sidechain_max_angstrom": 2.082689847,
+                    "sidechain_mean_angstrom": 0.54048818,
+                    "tighter_unresolved_restraint_applied": false
+                  },
+                  {
+                    "all_atom_max_angstrom": 1.609372859,
+                    "all_atom_mean_angstrom": 0.257012959,
+                    "atom_count": 61,
+                    "auth_range": [
+                      386,
+                      393
+                    ],
+                    "backbone_max_angstrom": 0.366941412,
+                    "backbone_mean_angstrom": 0.099840145,
+                    "label_range": [
+                      409,
+                      416
+                    ],
+                    "max_angstrom": 1.609372859,
+                    "mean_angstrom": 0.257012959,
+                    "only_global_backbone_restraint_applied": true,
+                    "sequence": "IPQTDEST",
+                    "sidechain_max_angstrom": 1.609372859,
+                    "sidechain_mean_angstrom": 0.430445029,
+                    "tighter_unresolved_restraint_applied": false
+                  }
+                ]
+              },
               "unmoved_atom_count": 0,
               "unresolved_region_drift": [
                 {
+                  "all_atom_max_angstrom": 0.021283797,
+                  "all_atom_mean_angstrom": 0.007947192,
                   "atom_count": 87,
                   "auth_range": [
                     157,
                     168
                   ],
+                  "backbone_max_angstrom": 0.021283797,
+                  "backbone_mean_angstrom": 0.008787217,
                   "label_range": [
                     180,
                     191
                   ],
                   "max_angstrom": 0.021283797,
                   "mean_angstrom": 0.007947192,
-                  "sequence": "AGFPLNQSEVLA"
+                  "sequence": "AGFPLNQSEVLA",
+                  "sidechain_max_angstrom": 0.018138357,
+                  "sidechain_mean_angstrom": 0.006913315
                 }
               ],
               "unresolved_region_max_angstrom": 0.021283797,
@@ -1795,6 +1913,33 @@
               "receptor_ca_kabsch_rmsd_angstrom": 1.251322397
             },
             "input_vs_refined": {
+              "loop_drift": {
+                "max_all_atom_angstrom": 0.0,
+                "max_backbone_angstrom": 0.0,
+                "ranges": [
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 87,
+                    "auth_range": [
+                      157,
+                      168
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      180,
+                      191
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "sequence": "AGFPLNQSEVLA",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0
+                  }
+                ],
+                "tighter_unresolved_restraint_scope": "declared unresolved loop/terminal-ALA398 ranges only"
+              },
               "not_applicable_unrefined": true,
               "per_residue_max_drift_angstrom": {
                 "1": 0.0,
@@ -2215,20 +2360,78 @@
                 "99": 0.0
               },
               "self_displacement_rmsd_angstrom": 0.0,
+              "terminal_tail_drift": {
+                "executed_tighter_unresolved_restraint_included": false,
+                "max_all_atom_angstrom": 0.0,
+                "max_backbone_angstrom": 0.0,
+                "note": "BACE1 unobserved terminal tails label 1-17 and 409-416 were not in the executed tight unresolved-region restraint set; only global backbone restraint applied.",
+                "ranges": [
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 132,
+                    "auth_range": [
+                      -22,
+                      -6
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      1,
+                      17
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "only_global_backbone_restraint_applied": true,
+                    "sequence": "GSHMLPRETDEEPEEPG",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0,
+                    "tighter_unresolved_restraint_applied": false
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 61,
+                    "auth_range": [
+                      386,
+                      393
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      409,
+                      416
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "only_global_backbone_restraint_applied": true,
+                    "sequence": "IPQTDEST",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0,
+                    "tighter_unresolved_restraint_applied": false
+                  }
+                ]
+              },
               "unresolved_region_drift": [
                 {
+                  "all_atom_max_angstrom": 0.0,
+                  "all_atom_mean_angstrom": 0.0,
                   "atom_count": 87,
                   "auth_range": [
                     157,
                     168
                   ],
+                  "backbone_max_angstrom": 0.0,
+                  "backbone_mean_angstrom": 0.0,
                   "label_range": [
                     180,
                     191
                   ],
                   "max_angstrom": 0.0,
                   "mean_angstrom": 0.0,
-                  "sequence": "AGFPLNQSEVLA"
+                  "sequence": "AGFPLNQSEVLA",
+                  "sidechain_max_angstrom": 0.0,
+                  "sidechain_mean_angstrom": 0.0
                 }
               ]
             },
@@ -2728,7 +2931,8 @@
             "ligand_66F_outlier_count": 0.0,
             "max_outlier_score": 0.107787034,
             "min_outlier_score": 0.003569446,
-            "mp_geo_outlier_line_count": -86.0,
+            "mp_geo_angle_outlier_line_count": -17.0,
+            "mp_geo_combined_outlier_line_count": -86.0,
             "num_outliers": -61.0,
             "num_total": 0.0,
             "outlier_percent": -1.454112038,
@@ -2744,7 +2948,8 @@
             "ligand_66F_outlier_count": 0,
             "max_outlier_score": 6.723013087,
             "min_outlier_score": 4.005668549,
-            "mp_geo_outlier_line_count": 6,
+            "mp_geo_angle_outlier_line_count": 6,
+            "mp_geo_combined_outlier_line_count": 6,
             "num_outliers": 20,
             "num_total": 4195,
             "outlier_percent": 0.476758045,
@@ -2783,7 +2988,8 @@
             "ligand_66F_outlier_count": 0,
             "max_outlier_score": 6.615226053,
             "min_outlier_score": 4.002099103,
-            "mp_geo_outlier_line_count": 92,
+            "mp_geo_angle_outlier_line_count": 23,
+            "mp_geo_combined_outlier_line_count": 92,
             "num_outliers": 81,
             "num_total": 4195,
             "outlier_percent": 1.930870083,
@@ -2822,7 +3028,8 @@
             "ligand_66F_outlier_count": 0.0,
             "max_outlier_score": -5.145268078,
             "min_outlier_score": 0.061169462,
-            "mp_geo_outlier_line_count": -86.0,
+            "mp_geo_bond_outlier_line_count": -69.0,
+            "mp_geo_combined_outlier_line_count": -86.0,
             "num_outliers": -167.0,
             "num_total": 0.0,
             "outlier_percent": -5.429128739,
@@ -2838,7 +3045,8 @@
             "ligand_66F_outlier_count": 0,
             "max_outlier_score": 4.063126237,
             "min_outlier_score": 4.063126237,
-            "mp_geo_outlier_line_count": 6,
+            "mp_geo_bond_outlier_line_count": 0,
+            "mp_geo_combined_outlier_line_count": 6,
             "num_outliers": 1,
             "num_total": 3076,
             "outlier_percent": 0.032509753,
@@ -2871,7 +3079,8 @@
             "ligand_66F_outlier_count": 0,
             "max_outlier_score": 9.208394315,
             "min_outlier_score": 4.001956775,
-            "mp_geo_outlier_line_count": 92,
+            "mp_geo_bond_outlier_line_count": 69,
+            "mp_geo_combined_outlier_line_count": 92,
             "num_outliers": 168,
             "num_total": 3076,
             "outlier_percent": 5.461638492,
@@ -3327,11 +3536,16 @@
             "bond_length_mean_abs_deviation_angstrom": -0.019178315,
             "bonds_over_0.10A": 0.0,
             "bonds_over_4esd": 0.0,
+            "cctbx_ligand_angle_outlier_count": 0.0,
+            "cctbx_ligand_bond_outlier_count": 0.0,
+            "cctbx_ligand_chirality_outlier_count": 0.0,
+            "cctbx_ligand_dihedral_outlier_count": 0.0,
             "cctbx_ligand_outlier_counts|angles": 0.0,
             "cctbx_ligand_outlier_counts|bonds": 0.0,
             "cctbx_ligand_outlier_counts|chiralities": 0.0,
             "cctbx_ligand_outlier_counts|dihedrals": 0.0,
             "cctbx_ligand_outlier_counts|planarities": 0.0,
+            "cctbx_ligand_planarity_outlier_count": 0.0,
             "evaluated_heavy_angle_count": 0.0,
             "expected_heavy_angle_count": 0.0,
             "rdkit|chirality_center_count": 0.0,
@@ -3351,6 +3565,10 @@
             "bond_length_mean_abs_deviation_angstrom": 0.017055285,
             "bonds_over_0.10A": 0,
             "bonds_over_4esd": 0,
+            "cctbx_ligand_angle_outlier_count": 0,
+            "cctbx_ligand_bond_outlier_count": 0,
+            "cctbx_ligand_chirality_outlier_count": 0,
+            "cctbx_ligand_dihedral_outlier_count": 0,
             "cctbx_ligand_outlier_counts": {
               "angles": 0,
               "bonds": 0,
@@ -3358,11 +3576,14 @@
               "dihedrals": 0,
               "planarities": 1
             },
+            "cctbx_ligand_planarity_outlier_count": 1,
             "chirality_all_centers_match_deposited": true,
             "chirality_all_centers_match_geostd": true,
             "elements_match_expected": true,
             "evaluated_heavy_angle_count": 46,
             "expected_heavy_angle_count": 46,
+            "geometry_cleanliness": "not_clean",
+            "ligand_geometry_clean": false,
             "rdkit": {
               "chiral_centers": [
                 {
@@ -3378,8 +3599,10 @@
               "isomeric_inchikey_matches_expected": true,
               "smiles": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O"
             },
+            "topology_and_chirality_identity_checks_passed": true,
             "topology_bond_count_evaluated": 30,
-            "topology_bond_count_expected_heavy": 30
+            "topology_bond_count_expected_heavy": 30,
+            "validator_execution_completed": true
           },
           "status": "checked",
           "unrefined": {
@@ -3395,6 +3618,10 @@
             "bond_length_mean_abs_deviation_angstrom": 0.036233599,
             "bonds_over_0.10A": 0,
             "bonds_over_4esd": 0,
+            "cctbx_ligand_angle_outlier_count": 0,
+            "cctbx_ligand_bond_outlier_count": 0,
+            "cctbx_ligand_chirality_outlier_count": 0,
+            "cctbx_ligand_dihedral_outlier_count": 0,
             "cctbx_ligand_outlier_counts": {
               "angles": 0,
               "bonds": 0,
@@ -3402,11 +3629,14 @@
               "dihedrals": 0,
               "planarities": 1
             },
+            "cctbx_ligand_planarity_outlier_count": 1,
             "chirality_all_centers_match_deposited": true,
             "chirality_all_centers_match_geostd": true,
             "elements_match_expected": true,
             "evaluated_heavy_angle_count": 46,
             "expected_heavy_angle_count": 46,
+            "geometry_cleanliness": "not_clean",
+            "ligand_geometry_clean": false,
             "rdkit": {
               "chiral_centers": [
                 {
@@ -3422,8 +3652,10 @@
               "isomeric_inchikey_matches_expected": true,
               "smiles": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O"
             },
+            "topology_and_chirality_identity_checks_passed": true,
             "topology_bond_count_evaluated": 30,
-            "topology_bond_count_expected_heavy": 30
+            "topology_bond_count_expected_heavy": 30,
+            "validator_execution_completed": true
           }
         },
         "observed_predicted_displacement": {
@@ -3448,6 +3680,8 @@
             "deposited_alignment|ligand_same_name_auxiliary_rmsd_angstrom": -0.003803805,
             "deposited_alignment|receptor_ca_kabsch_rmsd_angstrom": -0.00178044,
             "deposited_ca_rmsd_refined_minus_unrefined": -0.00178044,
+            "input_vs_refined|loop_drift|max_all_atom_angstrom": 0.02787472,
+            "input_vs_refined|loop_drift|max_backbone_angstrom": 0.026795522,
             "input_vs_refined|per_residue_max_drift_angstrom|1": 0.124181319,
             "input_vs_refined|per_residue_max_drift_angstrom|10": 0.159937488,
             "input_vs_refined|per_residue_max_drift_angstrom|100": 0.234010684,
@@ -3912,6 +4146,93 @@
               "ligand_centroid_shift_angstrom": 0.00104552,
               "ligand_heavy_max_displacement_angstrom": 0.053795911,
               "ligand_heavy_rmsd_angstrom": 0.027523367,
+              "loop_drift": {
+                "max_all_atom_angstrom": 0.02787472,
+                "max_backbone_angstrom": 0.026795522,
+                "ranges": [
+                  {
+                    "all_atom_max_angstrom": 0.026795522,
+                    "all_atom_mean_angstrom": 0.009396476,
+                    "atom_count": 40,
+                    "auth_range": [
+                      176,
+                      182
+                    ],
+                    "backbone_max_angstrom": 0.026795522,
+                    "backbone_mean_angstrom": 0.011074046,
+                    "label_range": [
+                      164,
+                      170
+                    ],
+                    "max_angstrom": 0.026795522,
+                    "mean_angstrom": 0.009396476,
+                    "sequence": "PVAGSGT",
+                    "sidechain_max_angstrom": 0.010049876,
+                    "sidechain_mean_angstrom": 0.005482146
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.023958297,
+                    "all_atom_mean_angstrom": 0.011125855,
+                    "atom_count": 15,
+                    "auth_range": [
+                      286,
+                      287
+                    ],
+                    "backbone_max_angstrom": 0.023958297,
+                    "backbone_mean_angstrom": 0.01532443,
+                    "label_range": [
+                      274,
+                      275
+                    ],
+                    "max_angstrom": 0.023958297,
+                    "mean_angstrom": 0.011125855,
+                    "sequence": "SE",
+                    "sidechain_max_angstrom": 0.011575837,
+                    "sidechain_mean_angstrom": 0.006327485
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.02787472,
+                    "all_atom_mean_angstrom": 0.011252916,
+                    "atom_count": 49,
+                    "auth_range": [
+                      323,
+                      329
+                    ],
+                    "backbone_max_angstrom": 0.025475478,
+                    "backbone_mean_angstrom": 0.012382966,
+                    "label_range": [
+                      311,
+                      317
+                    ],
+                    "max_angstrom": 0.02787472,
+                    "mean_angstrom": 0.011252916,
+                    "sequence": "MGAGLNY",
+                    "sidechain_max_angstrom": 0.02787472,
+                    "sidechain_mean_angstrom": 0.009746183
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.016062378,
+                    "all_atom_mean_angstrom": 0.010468881,
+                    "atom_count": 5,
+                    "auth_range": [
+                      398,
+                      398
+                    ],
+                    "backbone_max_angstrom": 0.016062378,
+                    "backbone_mean_angstrom": 0.011039763,
+                    "label_range": [
+                      386,
+                      386
+                    ],
+                    "max_angstrom": 0.016062378,
+                    "mean_angstrom": 0.010468881,
+                    "sequence": "A",
+                    "sidechain_max_angstrom": 0.008185353,
+                    "sidechain_mean_angstrom": 0.008185353
+                  }
+                ],
+                "tighter_unresolved_restraint_scope": "declared unresolved loop/terminal-ALA398 ranges only"
+              },
               "moved_atom_count": 2996,
               "per_residue_max_drift_angstrom": {
                 "1": 0.124181319,
@@ -4308,63 +4629,94 @@
               "resolved_region_max_angstrom": 2.993128464,
               "resolved_region_mean_angstrom": 0.167911563,
               "terminal_oxt_in_full_atom_pose": true,
+              "terminal_tail_drift": {
+                "executed_tighter_unresolved_restraint_included": false,
+                "max_all_atom_angstrom": null,
+                "max_backbone_angstrom": null,
+                "note": "BACE1 unobserved terminal tails label 1-17 and 409-416 were omitted from the executed tighter unresolved-region restraint set; only global backbone N/CA/C/O sd=0.5 A applied and sidechains were unrestrained.",
+                "ranges": []
+              },
               "unmoved_atom_count": 0,
               "unresolved_region_drift": [
                 {
+                  "all_atom_max_angstrom": 0.026795522,
+                  "all_atom_mean_angstrom": 0.009396476,
                   "atom_count": 40,
                   "auth_range": [
                     176,
                     182
                   ],
+                  "backbone_max_angstrom": 0.026795522,
+                  "backbone_mean_angstrom": 0.011074046,
                   "label_range": [
                     164,
                     170
                   ],
                   "max_angstrom": 0.026795522,
                   "mean_angstrom": 0.009396476,
-                  "sequence": "PVAGSGT"
+                  "sequence": "PVAGSGT",
+                  "sidechain_max_angstrom": 0.010049876,
+                  "sidechain_mean_angstrom": 0.005482146
                 },
                 {
+                  "all_atom_max_angstrom": 0.023958297,
+                  "all_atom_mean_angstrom": 0.011125855,
                   "atom_count": 15,
                   "auth_range": [
                     286,
                     287
                   ],
+                  "backbone_max_angstrom": 0.023958297,
+                  "backbone_mean_angstrom": 0.01532443,
                   "label_range": [
                     274,
                     275
                   ],
                   "max_angstrom": 0.023958297,
                   "mean_angstrom": 0.011125855,
-                  "sequence": "SE"
+                  "sequence": "SE",
+                  "sidechain_max_angstrom": 0.011575837,
+                  "sidechain_mean_angstrom": 0.006327485
                 },
                 {
+                  "all_atom_max_angstrom": 0.02787472,
+                  "all_atom_mean_angstrom": 0.011252916,
                   "atom_count": 49,
                   "auth_range": [
                     323,
                     329
                   ],
+                  "backbone_max_angstrom": 0.025475478,
+                  "backbone_mean_angstrom": 0.012382966,
                   "label_range": [
                     311,
                     317
                   ],
                   "max_angstrom": 0.02787472,
                   "mean_angstrom": 0.011252916,
-                  "sequence": "MGAGLNY"
+                  "sequence": "MGAGLNY",
+                  "sidechain_max_angstrom": 0.02787472,
+                  "sidechain_mean_angstrom": 0.009746183
                 },
                 {
+                  "all_atom_max_angstrom": 0.016062378,
+                  "all_atom_mean_angstrom": 0.010468881,
                   "atom_count": 5,
                   "auth_range": [
                     398,
                     398
                   ],
+                  "backbone_max_angstrom": 0.016062378,
+                  "backbone_mean_angstrom": 0.011039763,
                   "label_range": [
                     386,
                     386
                   ],
                   "max_angstrom": 0.016062378,
                   "mean_angstrom": 0.010468881,
-                  "sequence": "A"
+                  "sequence": "A",
+                  "sidechain_max_angstrom": 0.008185353,
+                  "sidechain_mean_angstrom": 0.008185353
                 }
               ],
               "unresolved_region_max_angstrom": 0.02787472,
@@ -4498,6 +4850,93 @@
               "receptor_ca_kabsch_rmsd_angstrom": 0.735393018
             },
             "input_vs_refined": {
+              "loop_drift": {
+                "max_all_atom_angstrom": 0.0,
+                "max_backbone_angstrom": 0.0,
+                "ranges": [
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 40,
+                    "auth_range": [
+                      176,
+                      182
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      164,
+                      170
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "sequence": "PVAGSGT",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 15,
+                    "auth_range": [
+                      286,
+                      287
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      274,
+                      275
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "sequence": "SE",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 49,
+                    "auth_range": [
+                      323,
+                      329
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      311,
+                      317
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "sequence": "MGAGLNY",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 5,
+                    "auth_range": [
+                      398,
+                      398
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      386,
+                      386
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "sequence": "A",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0
+                  }
+                ],
+                "tighter_unresolved_restraint_scope": "declared unresolved loop/terminal-ALA398 ranges only"
+              },
               "not_applicable_unrefined": true,
               "per_residue_max_drift_angstrom": {
                 "1": 0.0,
@@ -4888,62 +5327,93 @@
                 "99": 0.0
               },
               "self_displacement_rmsd_angstrom": 0.0,
+              "terminal_tail_drift": {
+                "executed_tighter_unresolved_restraint_included": false,
+                "max_all_atom_angstrom": 0.0,
+                "max_backbone_angstrom": 0.0,
+                "note": "BACE1 unobserved terminal tails label 1-17 and 409-416 were not in the executed tight unresolved-region restraint set; only global backbone restraint applied.",
+                "ranges": []
+              },
               "unresolved_region_drift": [
                 {
+                  "all_atom_max_angstrom": 0.0,
+                  "all_atom_mean_angstrom": 0.0,
                   "atom_count": 40,
                   "auth_range": [
                     176,
                     182
                   ],
+                  "backbone_max_angstrom": 0.0,
+                  "backbone_mean_angstrom": 0.0,
                   "label_range": [
                     164,
                     170
                   ],
                   "max_angstrom": 0.0,
                   "mean_angstrom": 0.0,
-                  "sequence": "PVAGSGT"
+                  "sequence": "PVAGSGT",
+                  "sidechain_max_angstrom": 0.0,
+                  "sidechain_mean_angstrom": 0.0
                 },
                 {
+                  "all_atom_max_angstrom": 0.0,
+                  "all_atom_mean_angstrom": 0.0,
                   "atom_count": 15,
                   "auth_range": [
                     286,
                     287
                   ],
+                  "backbone_max_angstrom": 0.0,
+                  "backbone_mean_angstrom": 0.0,
                   "label_range": [
                     274,
                     275
                   ],
                   "max_angstrom": 0.0,
                   "mean_angstrom": 0.0,
-                  "sequence": "SE"
+                  "sequence": "SE",
+                  "sidechain_max_angstrom": 0.0,
+                  "sidechain_mean_angstrom": 0.0
                 },
                 {
+                  "all_atom_max_angstrom": 0.0,
+                  "all_atom_mean_angstrom": 0.0,
                   "atom_count": 49,
                   "auth_range": [
                     323,
                     329
                   ],
+                  "backbone_max_angstrom": 0.0,
+                  "backbone_mean_angstrom": 0.0,
                   "label_range": [
                     311,
                     317
                   ],
                   "max_angstrom": 0.0,
                   "mean_angstrom": 0.0,
-                  "sequence": "MGAGLNY"
+                  "sequence": "MGAGLNY",
+                  "sidechain_max_angstrom": 0.0,
+                  "sidechain_mean_angstrom": 0.0
                 },
                 {
+                  "all_atom_max_angstrom": 0.0,
+                  "all_atom_mean_angstrom": 0.0,
                   "atom_count": 5,
                   "auth_range": [
                     398,
                     398
                   ],
+                  "backbone_max_angstrom": 0.0,
+                  "backbone_mean_angstrom": 0.0,
                   "label_range": [
                     386,
                     386
                   ],
                   "max_angstrom": 0.0,
                   "mean_angstrom": 0.0,
-                  "sequence": "A"
+                  "sequence": "A",
+                  "sidechain_max_angstrom": 0.0,
+                  "sidechain_mean_angstrom": 0.0
                 }
               ]
             },
@@ -5453,7 +5923,8 @@
             "ligand_66F_outlier_count": 0.0,
             "max_outlier_score": -0.472859879,
             "min_outlier_score": 0.028211427,
-            "mp_geo_outlier_line_count": -83.0,
+            "mp_geo_angle_outlier_line_count": -6.0,
+            "mp_geo_combined_outlier_line_count": -83.0,
             "num_outliers": -35.0,
             "num_total": 0.0,
             "outlier_percent": -0.834326579,
@@ -5469,7 +5940,8 @@
             "ligand_66F_outlier_count": 0,
             "max_outlier_score": 6.610393716,
             "min_outlier_score": 4.033030052,
-            "mp_geo_outlier_line_count": 3,
+            "mp_geo_angle_outlier_line_count": 3,
+            "mp_geo_combined_outlier_line_count": 3,
             "num_outliers": 16,
             "num_total": 4195,
             "outlier_percent": 0.381406436,
@@ -5508,7 +5980,8 @@
             "ligand_66F_outlier_count": 0,
             "max_outlier_score": 7.083253595,
             "min_outlier_score": 4.004818626,
-            "mp_geo_outlier_line_count": 86,
+            "mp_geo_angle_outlier_line_count": 9,
+            "mp_geo_combined_outlier_line_count": 86,
             "num_outliers": 51,
             "num_total": 4195,
             "outlier_percent": 1.215733015,
@@ -5547,7 +6020,8 @@
             "ligand_66F_outlier_count": -2.0,
             "max_outlier_score": -4.956587451,
             "min_outlier_score": 0.025795455,
-            "mp_geo_outlier_line_count": -83.0,
+            "mp_geo_bond_outlier_line_count": -77.0,
+            "mp_geo_combined_outlier_line_count": -83.0,
             "num_outliers": -174.0,
             "num_total": 0.0,
             "outlier_percent": -5.656697009,
@@ -5563,7 +6037,8 @@
             "ligand_66F_outlier_count": 0,
             "max_outlier_score": 4.934593203,
             "min_outlier_score": 4.031518,
-            "mp_geo_outlier_line_count": 3,
+            "mp_geo_bond_outlier_line_count": 0,
+            "mp_geo_combined_outlier_line_count": 3,
             "num_outliers": 2,
             "num_total": 3076,
             "outlier_percent": 0.065019506,
@@ -5596,7 +6071,8 @@
             "ligand_66F_outlier_count": 2,
             "max_outlier_score": 9.891180654,
             "min_outlier_score": 4.005722545,
-            "mp_geo_outlier_line_count": 86,
+            "mp_geo_bond_outlier_line_count": 77,
+            "mp_geo_combined_outlier_line_count": 86,
             "num_outliers": 176,
             "num_total": 3076,
             "outlier_percent": 5.721716515,
@@ -6091,11 +6567,16 @@
             "bond_length_mean_abs_deviation_angstrom": -0.017962045,
             "bonds_over_0.10A": -1.0,
             "bonds_over_4esd": -2.0,
+            "cctbx_ligand_angle_outlier_count": 0.0,
+            "cctbx_ligand_bond_outlier_count": -2.0,
+            "cctbx_ligand_chirality_outlier_count": 0.0,
+            "cctbx_ligand_dihedral_outlier_count": 0.0,
             "cctbx_ligand_outlier_counts|angles": 0.0,
             "cctbx_ligand_outlier_counts|bonds": -2.0,
             "cctbx_ligand_outlier_counts|chiralities": 0.0,
             "cctbx_ligand_outlier_counts|dihedrals": 0.0,
             "cctbx_ligand_outlier_counts|planarities": 0.0,
+            "cctbx_ligand_planarity_outlier_count": 0.0,
             "evaluated_heavy_angle_count": 0.0,
             "expected_heavy_angle_count": 0.0,
             "rdkit|chirality_center_count": 0.0,
@@ -6115,6 +6596,10 @@
             "bond_length_mean_abs_deviation_angstrom": 0.016140154,
             "bonds_over_0.10A": 0,
             "bonds_over_4esd": 0,
+            "cctbx_ligand_angle_outlier_count": 0,
+            "cctbx_ligand_bond_outlier_count": 0,
+            "cctbx_ligand_chirality_outlier_count": 0,
+            "cctbx_ligand_dihedral_outlier_count": 6,
             "cctbx_ligand_outlier_counts": {
               "angles": 0,
               "bonds": 0,
@@ -6122,11 +6607,14 @@
               "dihedrals": 6,
               "planarities": 1
             },
+            "cctbx_ligand_planarity_outlier_count": 1,
             "chirality_all_centers_match_deposited": true,
             "chirality_all_centers_match_geostd": true,
             "elements_match_expected": true,
             "evaluated_heavy_angle_count": 46,
             "expected_heavy_angle_count": 46,
+            "geometry_cleanliness": "not_clean",
+            "ligand_geometry_clean": false,
             "rdkit": {
               "chiral_centers": [
                 {
@@ -6142,8 +6630,10 @@
               "isomeric_inchikey_matches_expected": true,
               "smiles": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O"
             },
+            "topology_and_chirality_identity_checks_passed": true,
             "topology_bond_count_evaluated": 30,
-            "topology_bond_count_expected_heavy": 30
+            "topology_bond_count_expected_heavy": 30,
+            "validator_execution_completed": true
           },
           "status": "checked",
           "unrefined": {
@@ -6159,6 +6649,10 @@
             "bond_length_mean_abs_deviation_angstrom": 0.0341022,
             "bonds_over_0.10A": 1,
             "bonds_over_4esd": 2,
+            "cctbx_ligand_angle_outlier_count": 0,
+            "cctbx_ligand_bond_outlier_count": 2,
+            "cctbx_ligand_chirality_outlier_count": 0,
+            "cctbx_ligand_dihedral_outlier_count": 6,
             "cctbx_ligand_outlier_counts": {
               "angles": 0,
               "bonds": 2,
@@ -6166,11 +6660,14 @@
               "dihedrals": 6,
               "planarities": 1
             },
+            "cctbx_ligand_planarity_outlier_count": 1,
             "chirality_all_centers_match_deposited": true,
             "chirality_all_centers_match_geostd": true,
             "elements_match_expected": true,
             "evaluated_heavy_angle_count": 46,
             "expected_heavy_angle_count": 46,
+            "geometry_cleanliness": "not_clean",
+            "ligand_geometry_clean": false,
             "rdkit": {
               "chiral_centers": [
                 {
@@ -6186,8 +6683,10 @@
               "isomeric_inchikey_matches_expected": true,
               "smiles": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O"
             },
+            "topology_and_chirality_identity_checks_passed": true,
             "topology_bond_count_evaluated": 30,
-            "topology_bond_count_expected_heavy": 30
+            "topology_bond_count_expected_heavy": 30,
+            "validator_execution_completed": true
           }
         },
         "observed_predicted_displacement": {
@@ -6212,6 +6711,8 @@
             "deposited_alignment|ligand_same_name_auxiliary_rmsd_angstrom": -0.004937101,
             "deposited_alignment|receptor_ca_kabsch_rmsd_angstrom": -0.001674402,
             "deposited_ca_rmsd_refined_minus_unrefined": -0.001674402,
+            "input_vs_refined|loop_drift|max_all_atom_angstrom": 0.027730849,
+            "input_vs_refined|loop_drift|max_backbone_angstrom": 0.027730849,
             "input_vs_refined|per_residue_max_drift_angstrom|1": 0.190570197,
             "input_vs_refined|per_residue_max_drift_angstrom|10": 0.183493869,
             "input_vs_refined|per_residue_max_drift_angstrom|100": 0.278001799,
@@ -6676,6 +7177,93 @@
               "ligand_centroid_shift_angstrom": 0.000843644,
               "ligand_heavy_max_displacement_angstrom": 0.049558047,
               "ligand_heavy_rmsd_angstrom": 0.025971138,
+              "loop_drift": {
+                "max_all_atom_angstrom": 0.027730849,
+                "max_backbone_angstrom": 0.027730849,
+                "ranges": [
+                  {
+                    "all_atom_max_angstrom": 0.022405357,
+                    "all_atom_mean_angstrom": 0.008193173,
+                    "atom_count": 40,
+                    "auth_range": [
+                      176,
+                      182
+                    ],
+                    "backbone_max_angstrom": 0.022405357,
+                    "backbone_mean_angstrom": 0.009668006,
+                    "label_range": [
+                      164,
+                      170
+                    ],
+                    "max_angstrom": 0.022405357,
+                    "mean_angstrom": 0.008193173,
+                    "sequence": "PVAGSGT",
+                    "sidechain_max_angstrom": 0.009433981,
+                    "sidechain_mean_angstrom": 0.004751897
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.027730849,
+                    "all_atom_mean_angstrom": 0.011823657,
+                    "atom_count": 15,
+                    "auth_range": [
+                      286,
+                      287
+                    ],
+                    "backbone_max_angstrom": 0.027730849,
+                    "backbone_mean_angstrom": 0.013143712,
+                    "label_range": [
+                      274,
+                      275
+                    ],
+                    "max_angstrom": 0.027730849,
+                    "mean_angstrom": 0.011823657,
+                    "sequence": "SE",
+                    "sidechain_max_angstrom": 0.015,
+                    "sidechain_mean_angstrom": 0.010315023
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.027221315,
+                    "all_atom_mean_angstrom": 0.008758874,
+                    "atom_count": 49,
+                    "auth_range": [
+                      323,
+                      329
+                    ],
+                    "backbone_max_angstrom": 0.027221315,
+                    "backbone_mean_angstrom": 0.011076728,
+                    "label_range": [
+                      311,
+                      317
+                    ],
+                    "max_angstrom": 0.027221315,
+                    "mean_angstrom": 0.008758874,
+                    "sequence": "MGAGLNY",
+                    "sidechain_max_angstrom": 0.014142136,
+                    "sidechain_mean_angstrom": 0.005668403
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.014798649,
+                    "all_atom_mean_angstrom": 0.00781302,
+                    "atom_count": 5,
+                    "auth_range": [
+                      398,
+                      398
+                    ],
+                    "backbone_max_angstrom": 0.014798649,
+                    "backbone_mean_angstrom": 0.008735499,
+                    "label_range": [
+                      386,
+                      386
+                    ],
+                    "max_angstrom": 0.014798649,
+                    "mean_angstrom": 0.00781302,
+                    "sequence": "A",
+                    "sidechain_max_angstrom": 0.004123106,
+                    "sidechain_mean_angstrom": 0.004123106
+                  }
+                ],
+                "tighter_unresolved_restraint_scope": "declared unresolved loop/terminal-ALA398 ranges only"
+              },
               "moved_atom_count": 2996,
               "per_residue_max_drift_angstrom": {
                 "1": 0.190570197,
@@ -7072,63 +7660,94 @@
               "resolved_region_max_angstrom": 2.223027215,
               "resolved_region_mean_angstrom": 0.161159893,
               "terminal_oxt_in_full_atom_pose": true,
+              "terminal_tail_drift": {
+                "executed_tighter_unresolved_restraint_included": false,
+                "max_all_atom_angstrom": null,
+                "max_backbone_angstrom": null,
+                "note": "BACE1 unobserved terminal tails label 1-17 and 409-416 were omitted from the executed tighter unresolved-region restraint set; only global backbone N/CA/C/O sd=0.5 A applied and sidechains were unrestrained.",
+                "ranges": []
+              },
               "unmoved_atom_count": 0,
               "unresolved_region_drift": [
                 {
+                  "all_atom_max_angstrom": 0.022405357,
+                  "all_atom_mean_angstrom": 0.008193173,
                   "atom_count": 40,
                   "auth_range": [
                     176,
                     182
                   ],
+                  "backbone_max_angstrom": 0.022405357,
+                  "backbone_mean_angstrom": 0.009668006,
                   "label_range": [
                     164,
                     170
                   ],
                   "max_angstrom": 0.022405357,
                   "mean_angstrom": 0.008193173,
-                  "sequence": "PVAGSGT"
+                  "sequence": "PVAGSGT",
+                  "sidechain_max_angstrom": 0.009433981,
+                  "sidechain_mean_angstrom": 0.004751897
                 },
                 {
+                  "all_atom_max_angstrom": 0.027730849,
+                  "all_atom_mean_angstrom": 0.011823657,
                   "atom_count": 15,
                   "auth_range": [
                     286,
                     287
                   ],
+                  "backbone_max_angstrom": 0.027730849,
+                  "backbone_mean_angstrom": 0.013143712,
                   "label_range": [
                     274,
                     275
                   ],
                   "max_angstrom": 0.027730849,
                   "mean_angstrom": 0.011823657,
-                  "sequence": "SE"
+                  "sequence": "SE",
+                  "sidechain_max_angstrom": 0.015,
+                  "sidechain_mean_angstrom": 0.010315023
                 },
                 {
+                  "all_atom_max_angstrom": 0.027221315,
+                  "all_atom_mean_angstrom": 0.008758874,
                   "atom_count": 49,
                   "auth_range": [
                     323,
                     329
                   ],
+                  "backbone_max_angstrom": 0.027221315,
+                  "backbone_mean_angstrom": 0.011076728,
                   "label_range": [
                     311,
                     317
                   ],
                   "max_angstrom": 0.027221315,
                   "mean_angstrom": 0.008758874,
-                  "sequence": "MGAGLNY"
+                  "sequence": "MGAGLNY",
+                  "sidechain_max_angstrom": 0.014142136,
+                  "sidechain_mean_angstrom": 0.005668403
                 },
                 {
+                  "all_atom_max_angstrom": 0.014798649,
+                  "all_atom_mean_angstrom": 0.00781302,
                   "atom_count": 5,
                   "auth_range": [
                     398,
                     398
                   ],
+                  "backbone_max_angstrom": 0.014798649,
+                  "backbone_mean_angstrom": 0.008735499,
                   "label_range": [
                     386,
                     386
                   ],
                   "max_angstrom": 0.014798649,
                   "mean_angstrom": 0.00781302,
-                  "sequence": "A"
+                  "sequence": "A",
+                  "sidechain_max_angstrom": 0.004123106,
+                  "sidechain_mean_angstrom": 0.004123106
                 }
               ],
               "unresolved_region_max_angstrom": 0.027730849,
@@ -7262,6 +7881,93 @@
               "receptor_ca_kabsch_rmsd_angstrom": 0.754953856
             },
             "input_vs_refined": {
+              "loop_drift": {
+                "max_all_atom_angstrom": 0.0,
+                "max_backbone_angstrom": 0.0,
+                "ranges": [
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 40,
+                    "auth_range": [
+                      176,
+                      182
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      164,
+                      170
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "sequence": "PVAGSGT",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 15,
+                    "auth_range": [
+                      286,
+                      287
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      274,
+                      275
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "sequence": "SE",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 49,
+                    "auth_range": [
+                      323,
+                      329
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      311,
+                      317
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "sequence": "MGAGLNY",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 5,
+                    "auth_range": [
+                      398,
+                      398
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      386,
+                      386
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "sequence": "A",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0
+                  }
+                ],
+                "tighter_unresolved_restraint_scope": "declared unresolved loop/terminal-ALA398 ranges only"
+              },
               "not_applicable_unrefined": true,
               "per_residue_max_drift_angstrom": {
                 "1": 0.0,
@@ -7652,62 +8358,93 @@
                 "99": 0.0
               },
               "self_displacement_rmsd_angstrom": 0.0,
+              "terminal_tail_drift": {
+                "executed_tighter_unresolved_restraint_included": false,
+                "max_all_atom_angstrom": 0.0,
+                "max_backbone_angstrom": 0.0,
+                "note": "BACE1 unobserved terminal tails label 1-17 and 409-416 were not in the executed tight unresolved-region restraint set; only global backbone restraint applied.",
+                "ranges": []
+              },
               "unresolved_region_drift": [
                 {
+                  "all_atom_max_angstrom": 0.0,
+                  "all_atom_mean_angstrom": 0.0,
                   "atom_count": 40,
                   "auth_range": [
                     176,
                     182
                   ],
+                  "backbone_max_angstrom": 0.0,
+                  "backbone_mean_angstrom": 0.0,
                   "label_range": [
                     164,
                     170
                   ],
                   "max_angstrom": 0.0,
                   "mean_angstrom": 0.0,
-                  "sequence": "PVAGSGT"
+                  "sequence": "PVAGSGT",
+                  "sidechain_max_angstrom": 0.0,
+                  "sidechain_mean_angstrom": 0.0
                 },
                 {
+                  "all_atom_max_angstrom": 0.0,
+                  "all_atom_mean_angstrom": 0.0,
                   "atom_count": 15,
                   "auth_range": [
                     286,
                     287
                   ],
+                  "backbone_max_angstrom": 0.0,
+                  "backbone_mean_angstrom": 0.0,
                   "label_range": [
                     274,
                     275
                   ],
                   "max_angstrom": 0.0,
                   "mean_angstrom": 0.0,
-                  "sequence": "SE"
+                  "sequence": "SE",
+                  "sidechain_max_angstrom": 0.0,
+                  "sidechain_mean_angstrom": 0.0
                 },
                 {
+                  "all_atom_max_angstrom": 0.0,
+                  "all_atom_mean_angstrom": 0.0,
                   "atom_count": 49,
                   "auth_range": [
                     323,
                     329
                   ],
+                  "backbone_max_angstrom": 0.0,
+                  "backbone_mean_angstrom": 0.0,
                   "label_range": [
                     311,
                     317
                   ],
                   "max_angstrom": 0.0,
                   "mean_angstrom": 0.0,
-                  "sequence": "MGAGLNY"
+                  "sequence": "MGAGLNY",
+                  "sidechain_max_angstrom": 0.0,
+                  "sidechain_mean_angstrom": 0.0
                 },
                 {
+                  "all_atom_max_angstrom": 0.0,
+                  "all_atom_mean_angstrom": 0.0,
                   "atom_count": 5,
                   "auth_range": [
                     398,
                     398
                   ],
+                  "backbone_max_angstrom": 0.0,
+                  "backbone_mean_angstrom": 0.0,
                   "label_range": [
                     386,
                     386
                   ],
                   "max_angstrom": 0.0,
                   "mean_angstrom": 0.0,
-                  "sequence": "A"
+                  "sequence": "A",
+                  "sidechain_max_angstrom": 0.0,
+                  "sidechain_mean_angstrom": 0.0
                 }
               ]
             },
@@ -8217,7 +8954,8 @@
             "ligand_66F_outlier_count": 0.0,
             "max_outlier_score": -11.014560231,
             "min_outlier_score": 0.035069406,
-            "mp_geo_outlier_line_count": -102.0,
+            "mp_geo_angle_outlier_line_count": -22.0,
+            "mp_geo_combined_outlier_line_count": -102.0,
             "num_outliers": -39.0,
             "num_total": 0.0,
             "outlier_percent": -0.929678188,
@@ -8233,7 +8971,8 @@
             "ligand_66F_outlier_count": 0,
             "max_outlier_score": 28.544804196,
             "min_outlier_score": 4.046920296,
-            "mp_geo_outlier_line_count": 9,
+            "mp_geo_angle_outlier_line_count": 7,
+            "mp_geo_combined_outlier_line_count": 9,
             "num_outliers": 24,
             "num_total": 4195,
             "outlier_percent": 0.572109654,
@@ -8272,7 +9011,8 @@
             "ligand_66F_outlier_count": 0,
             "max_outlier_score": 39.559364428,
             "min_outlier_score": 4.01185089,
-            "mp_geo_outlier_line_count": 111,
+            "mp_geo_angle_outlier_line_count": 29,
+            "mp_geo_combined_outlier_line_count": 111,
             "num_outliers": 63,
             "num_total": 4195,
             "outlier_percent": 1.501787843,
@@ -8311,7 +9051,8 @@
             "ligand_66F_outlier_count": -1.0,
             "max_outlier_score": -12.654900803,
             "min_outlier_score": 0.13600496,
-            "mp_geo_outlier_line_count": -102.0,
+            "mp_geo_bond_outlier_line_count": -80.0,
+            "mp_geo_combined_outlier_line_count": -102.0,
             "num_outliers": -135.0,
             "num_total": 0.0,
             "outlier_percent": -4.388816645,
@@ -8327,7 +9068,8 @@
             "ligand_66F_outlier_count": 0,
             "max_outlier_score": 28.318650599,
             "min_outlier_score": 4.137861062,
-            "mp_geo_outlier_line_count": 9,
+            "mp_geo_bond_outlier_line_count": 2,
+            "mp_geo_combined_outlier_line_count": 9,
             "num_outliers": 4,
             "num_total": 3076,
             "outlier_percent": 0.130039012,
@@ -8360,7 +9102,8 @@
             "ligand_66F_outlier_count": 1,
             "max_outlier_score": 40.973551402,
             "min_outlier_score": 4.001856103,
-            "mp_geo_outlier_line_count": 111,
+            "mp_geo_bond_outlier_line_count": 82,
+            "mp_geo_combined_outlier_line_count": 111,
             "num_outliers": 139,
             "num_total": 3076,
             "outlier_percent": 4.518855657,
@@ -8855,11 +9598,16 @@
             "bond_length_mean_abs_deviation_angstrom": -0.013800428,
             "bonds_over_0.10A": -1.0,
             "bonds_over_4esd": -1.0,
+            "cctbx_ligand_angle_outlier_count": 0.0,
+            "cctbx_ligand_bond_outlier_count": -1.0,
+            "cctbx_ligand_chirality_outlier_count": 0.0,
+            "cctbx_ligand_dihedral_outlier_count": 0.0,
             "cctbx_ligand_outlier_counts|angles": 0.0,
             "cctbx_ligand_outlier_counts|bonds": -1.0,
             "cctbx_ligand_outlier_counts|chiralities": 0.0,
             "cctbx_ligand_outlier_counts|dihedrals": 0.0,
             "cctbx_ligand_outlier_counts|planarities": 0.0,
+            "cctbx_ligand_planarity_outlier_count": 0.0,
             "evaluated_heavy_angle_count": 0.0,
             "expected_heavy_angle_count": 0.0,
             "rdkit|chirality_center_count": 0.0,
@@ -8879,6 +9627,10 @@
             "bond_length_mean_abs_deviation_angstrom": 0.015619542,
             "bonds_over_0.10A": 0,
             "bonds_over_4esd": 0,
+            "cctbx_ligand_angle_outlier_count": 0,
+            "cctbx_ligand_bond_outlier_count": 0,
+            "cctbx_ligand_chirality_outlier_count": 0,
+            "cctbx_ligand_dihedral_outlier_count": 6,
             "cctbx_ligand_outlier_counts": {
               "angles": 0,
               "bonds": 0,
@@ -8886,11 +9638,14 @@
               "dihedrals": 6,
               "planarities": 1
             },
+            "cctbx_ligand_planarity_outlier_count": 1,
             "chirality_all_centers_match_deposited": true,
             "chirality_all_centers_match_geostd": true,
             "elements_match_expected": true,
             "evaluated_heavy_angle_count": 46,
             "expected_heavy_angle_count": 46,
+            "geometry_cleanliness": "not_clean",
+            "ligand_geometry_clean": false,
             "rdkit": {
               "chiral_centers": [
                 {
@@ -8906,8 +9661,10 @@
               "isomeric_inchikey_matches_expected": true,
               "smiles": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O"
             },
+            "topology_and_chirality_identity_checks_passed": true,
             "topology_bond_count_evaluated": 30,
-            "topology_bond_count_expected_heavy": 30
+            "topology_bond_count_expected_heavy": 30,
+            "validator_execution_completed": true
           },
           "status": "checked",
           "unrefined": {
@@ -8923,6 +9680,10 @@
             "bond_length_mean_abs_deviation_angstrom": 0.02941997,
             "bonds_over_0.10A": 1,
             "bonds_over_4esd": 1,
+            "cctbx_ligand_angle_outlier_count": 0,
+            "cctbx_ligand_bond_outlier_count": 1,
+            "cctbx_ligand_chirality_outlier_count": 0,
+            "cctbx_ligand_dihedral_outlier_count": 6,
             "cctbx_ligand_outlier_counts": {
               "angles": 0,
               "bonds": 1,
@@ -8930,11 +9691,14 @@
               "dihedrals": 6,
               "planarities": 1
             },
+            "cctbx_ligand_planarity_outlier_count": 1,
             "chirality_all_centers_match_deposited": true,
             "chirality_all_centers_match_geostd": true,
             "elements_match_expected": true,
             "evaluated_heavy_angle_count": 46,
             "expected_heavy_angle_count": 46,
+            "geometry_cleanliness": "not_clean",
+            "ligand_geometry_clean": false,
             "rdkit": {
               "chiral_centers": [
                 {
@@ -8950,8 +9714,10 @@
               "isomeric_inchikey_matches_expected": true,
               "smiles": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O"
             },
+            "topology_and_chirality_identity_checks_passed": true,
             "topology_bond_count_evaluated": 30,
-            "topology_bond_count_expected_heavy": 30
+            "topology_bond_count_expected_heavy": 30,
+            "validator_execution_completed": true
           }
         },
         "observed_predicted_displacement": {
@@ -8976,6 +9742,8 @@
             "deposited_alignment|ligand_same_name_auxiliary_rmsd_angstrom": -0.001634435,
             "deposited_alignment|receptor_ca_kabsch_rmsd_angstrom": 0.002350597,
             "deposited_ca_rmsd_refined_minus_unrefined": 0.002350597,
+            "input_vs_refined|loop_drift|max_all_atom_angstrom": 0.171665372,
+            "input_vs_refined|loop_drift|max_backbone_angstrom": 0.171665372,
             "input_vs_refined|per_residue_max_drift_angstrom|1": 0.123397731,
             "input_vs_refined|per_residue_max_drift_angstrom|10": 0.157661029,
             "input_vs_refined|per_residue_max_drift_angstrom|100": 0.298775836,
@@ -9440,6 +10208,93 @@
               "ligand_centroid_shift_angstrom": 0.000501274,
               "ligand_heavy_max_displacement_angstrom": 0.065306967,
               "ligand_heavy_rmsd_angstrom": 0.025915384,
+              "loop_drift": {
+                "max_all_atom_angstrom": 0.171665372,
+                "max_backbone_angstrom": 0.171665372,
+                "ranges": [
+                  {
+                    "all_atom_max_angstrom": 0.016763055,
+                    "all_atom_mean_angstrom": 0.008190494,
+                    "atom_count": 40,
+                    "auth_range": [
+                      176,
+                      182
+                    ],
+                    "backbone_max_angstrom": 0.016763055,
+                    "backbone_mean_angstrom": 0.008784466,
+                    "label_range": [
+                      164,
+                      170
+                    ],
+                    "max_angstrom": 0.016763055,
+                    "mean_angstrom": 0.008190494,
+                    "sequence": "PVAGSGT",
+                    "sidechain_max_angstrom": 0.013152946,
+                    "sidechain_mean_angstrom": 0.00680456
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.033301652,
+                    "all_atom_mean_angstrom": 0.011540593,
+                    "atom_count": 15,
+                    "auth_range": [
+                      286,
+                      287
+                    ],
+                    "backbone_max_angstrom": 0.033301652,
+                    "backbone_mean_angstrom": 0.015215026,
+                    "label_range": [
+                      274,
+                      275
+                    ],
+                    "max_angstrom": 0.033301652,
+                    "mean_angstrom": 0.011540593,
+                    "sequence": "SE",
+                    "sidechain_max_angstrom": 0.009949874,
+                    "sidechain_mean_angstrom": 0.00734124
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.171665372,
+                    "all_atom_mean_angstrom": 0.016164307,
+                    "atom_count": 49,
+                    "auth_range": [
+                      323,
+                      329
+                    ],
+                    "backbone_max_angstrom": 0.171665372,
+                    "backbone_mean_angstrom": 0.022442245,
+                    "label_range": [
+                      311,
+                      317
+                    ],
+                    "max_angstrom": 0.171665372,
+                    "mean_angstrom": 0.016164307,
+                    "sequence": "MGAGLNY",
+                    "sidechain_max_angstrom": 0.018867962,
+                    "sidechain_mean_angstrom": 0.007793724
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.027892651,
+                    "all_atom_mean_angstrom": 0.018588362,
+                    "atom_count": 5,
+                    "auth_range": [
+                      398,
+                      398
+                    ],
+                    "backbone_max_angstrom": 0.027892651,
+                    "backbone_mean_angstrom": 0.020053473,
+                    "label_range": [
+                      386,
+                      386
+                    ],
+                    "max_angstrom": 0.027892651,
+                    "mean_angstrom": 0.018588362,
+                    "sequence": "A",
+                    "sidechain_max_angstrom": 0.012727922,
+                    "sidechain_mean_angstrom": 0.012727922
+                  }
+                ],
+                "tighter_unresolved_restraint_scope": "declared unresolved loop/terminal-ALA398 ranges only"
+              },
               "moved_atom_count": 2996,
               "per_residue_max_drift_angstrom": {
                 "1": 0.123397731,
@@ -9836,63 +10691,94 @@
               "resolved_region_max_angstrom": 2.572170095,
               "resolved_region_mean_angstrom": 0.165625148,
               "terminal_oxt_in_full_atom_pose": true,
+              "terminal_tail_drift": {
+                "executed_tighter_unresolved_restraint_included": false,
+                "max_all_atom_angstrom": null,
+                "max_backbone_angstrom": null,
+                "note": "BACE1 unobserved terminal tails label 1-17 and 409-416 were omitted from the executed tighter unresolved-region restraint set; only global backbone N/CA/C/O sd=0.5 A applied and sidechains were unrestrained.",
+                "ranges": []
+              },
               "unmoved_atom_count": 0,
               "unresolved_region_drift": [
                 {
+                  "all_atom_max_angstrom": 0.016763055,
+                  "all_atom_mean_angstrom": 0.008190494,
                   "atom_count": 40,
                   "auth_range": [
                     176,
                     182
                   ],
+                  "backbone_max_angstrom": 0.016763055,
+                  "backbone_mean_angstrom": 0.008784466,
                   "label_range": [
                     164,
                     170
                   ],
                   "max_angstrom": 0.016763055,
                   "mean_angstrom": 0.008190494,
-                  "sequence": "PVAGSGT"
+                  "sequence": "PVAGSGT",
+                  "sidechain_max_angstrom": 0.013152946,
+                  "sidechain_mean_angstrom": 0.00680456
                 },
                 {
+                  "all_atom_max_angstrom": 0.033301652,
+                  "all_atom_mean_angstrom": 0.011540593,
                   "atom_count": 15,
                   "auth_range": [
                     286,
                     287
                   ],
+                  "backbone_max_angstrom": 0.033301652,
+                  "backbone_mean_angstrom": 0.015215026,
                   "label_range": [
                     274,
                     275
                   ],
                   "max_angstrom": 0.033301652,
                   "mean_angstrom": 0.011540593,
-                  "sequence": "SE"
+                  "sequence": "SE",
+                  "sidechain_max_angstrom": 0.009949874,
+                  "sidechain_mean_angstrom": 0.00734124
                 },
                 {
+                  "all_atom_max_angstrom": 0.171665372,
+                  "all_atom_mean_angstrom": 0.016164307,
                   "atom_count": 49,
                   "auth_range": [
                     323,
                     329
                   ],
+                  "backbone_max_angstrom": 0.171665372,
+                  "backbone_mean_angstrom": 0.022442245,
                   "label_range": [
                     311,
                     317
                   ],
                   "max_angstrom": 0.171665372,
                   "mean_angstrom": 0.016164307,
-                  "sequence": "MGAGLNY"
+                  "sequence": "MGAGLNY",
+                  "sidechain_max_angstrom": 0.018867962,
+                  "sidechain_mean_angstrom": 0.007793724
                 },
                 {
+                  "all_atom_max_angstrom": 0.027892651,
+                  "all_atom_mean_angstrom": 0.018588362,
                   "atom_count": 5,
                   "auth_range": [
                     398,
                     398
                   ],
+                  "backbone_max_angstrom": 0.027892651,
+                  "backbone_mean_angstrom": 0.020053473,
                   "label_range": [
                     386,
                     386
                   ],
                   "max_angstrom": 0.027892651,
                   "mean_angstrom": 0.018588362,
-                  "sequence": "A"
+                  "sequence": "A",
+                  "sidechain_max_angstrom": 0.012727922,
+                  "sidechain_mean_angstrom": 0.012727922
                 }
               ],
               "unresolved_region_max_angstrom": 0.171665372,
@@ -10026,6 +10912,93 @@
               "receptor_ca_kabsch_rmsd_angstrom": 0.81854123
             },
             "input_vs_refined": {
+              "loop_drift": {
+                "max_all_atom_angstrom": 0.0,
+                "max_backbone_angstrom": 0.0,
+                "ranges": [
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 40,
+                    "auth_range": [
+                      176,
+                      182
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      164,
+                      170
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "sequence": "PVAGSGT",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 15,
+                    "auth_range": [
+                      286,
+                      287
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      274,
+                      275
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "sequence": "SE",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 49,
+                    "auth_range": [
+                      323,
+                      329
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      311,
+                      317
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "sequence": "MGAGLNY",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0
+                  },
+                  {
+                    "all_atom_max_angstrom": 0.0,
+                    "all_atom_mean_angstrom": 0.0,
+                    "atom_count": 5,
+                    "auth_range": [
+                      398,
+                      398
+                    ],
+                    "backbone_max_angstrom": 0.0,
+                    "backbone_mean_angstrom": 0.0,
+                    "label_range": [
+                      386,
+                      386
+                    ],
+                    "max_angstrom": 0.0,
+                    "mean_angstrom": 0.0,
+                    "sequence": "A",
+                    "sidechain_max_angstrom": 0.0,
+                    "sidechain_mean_angstrom": 0.0
+                  }
+                ],
+                "tighter_unresolved_restraint_scope": "declared unresolved loop/terminal-ALA398 ranges only"
+              },
               "not_applicable_unrefined": true,
               "per_residue_max_drift_angstrom": {
                 "1": 0.0,
@@ -10416,62 +11389,93 @@
                 "99": 0.0
               },
               "self_displacement_rmsd_angstrom": 0.0,
+              "terminal_tail_drift": {
+                "executed_tighter_unresolved_restraint_included": false,
+                "max_all_atom_angstrom": 0.0,
+                "max_backbone_angstrom": 0.0,
+                "note": "BACE1 unobserved terminal tails label 1-17 and 409-416 were not in the executed tight unresolved-region restraint set; only global backbone restraint applied.",
+                "ranges": []
+              },
               "unresolved_region_drift": [
                 {
+                  "all_atom_max_angstrom": 0.0,
+                  "all_atom_mean_angstrom": 0.0,
                   "atom_count": 40,
                   "auth_range": [
                     176,
                     182
                   ],
+                  "backbone_max_angstrom": 0.0,
+                  "backbone_mean_angstrom": 0.0,
                   "label_range": [
                     164,
                     170
                   ],
                   "max_angstrom": 0.0,
                   "mean_angstrom": 0.0,
-                  "sequence": "PVAGSGT"
+                  "sequence": "PVAGSGT",
+                  "sidechain_max_angstrom": 0.0,
+                  "sidechain_mean_angstrom": 0.0
                 },
                 {
+                  "all_atom_max_angstrom": 0.0,
+                  "all_atom_mean_angstrom": 0.0,
                   "atom_count": 15,
                   "auth_range": [
                     286,
                     287
                   ],
+                  "backbone_max_angstrom": 0.0,
+                  "backbone_mean_angstrom": 0.0,
                   "label_range": [
                     274,
                     275
                   ],
                   "max_angstrom": 0.0,
                   "mean_angstrom": 0.0,
-                  "sequence": "SE"
+                  "sequence": "SE",
+                  "sidechain_max_angstrom": 0.0,
+                  "sidechain_mean_angstrom": 0.0
                 },
                 {
+                  "all_atom_max_angstrom": 0.0,
+                  "all_atom_mean_angstrom": 0.0,
                   "atom_count": 49,
                   "auth_range": [
                     323,
                     329
                   ],
+                  "backbone_max_angstrom": 0.0,
+                  "backbone_mean_angstrom": 0.0,
                   "label_range": [
                     311,
                     317
                   ],
                   "max_angstrom": 0.0,
                   "mean_angstrom": 0.0,
-                  "sequence": "MGAGLNY"
+                  "sequence": "MGAGLNY",
+                  "sidechain_max_angstrom": 0.0,
+                  "sidechain_mean_angstrom": 0.0
                 },
                 {
+                  "all_atom_max_angstrom": 0.0,
+                  "all_atom_mean_angstrom": 0.0,
                   "atom_count": 5,
                   "auth_range": [
                     398,
                     398
                   ],
+                  "backbone_max_angstrom": 0.0,
+                  "backbone_mean_angstrom": 0.0,
                   "label_range": [
                     386,
                     386
                   ],
                   "max_angstrom": 0.0,
                   "mean_angstrom": 0.0,
-                  "sequence": "A"
+                  "sequence": "A",
+                  "sidechain_max_angstrom": 0.0,
+                  "sidechain_mean_angstrom": 0.0
                 }
               ]
             },

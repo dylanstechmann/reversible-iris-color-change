@@ -34,17 +34,37 @@
   ],
   "nonselected_outputs_retained": true,
   "not_attempted_total_budget_count": 0,
-  "note": "All four refinement attempts succeeded; all trial logs/status/scores/full-atom traces and refined outputs retained. No retries and no selection by native RMSD/contacts/confidence/Rosetta score.",
+  "note": "The earlier wording that only the tiny preflight failed is superseded; exact counts are 11 passed / 3 failed in attempt 1, all same AtomID serialization defect, with only tiny post-minimization/output.",
   "partial_outputs_retained": true,
   "preflight_failed_attempt_history": {
-    "note": "First preflight attempt failed only on AtomID JSON serialization after tiny minimization/output; retained as raw evidence, fixed by popping _root before serialization, final preflight then passed 14/14.",
+    "attempt_count": 14,
+    "bace_read_score_coordinate_output_written": false,
+    "bace_read_score_minimized": false,
+    "cause": "All three failed checks failed from the same preflight_check.py bug: the private `_root` AtomID remained in the result payload and could not be JSON-serialized after checks had passed. Only tiny_preflight was post-minimization and post-output; bace_7D2V_read_score and bace_7D5B_read_score failed at final JSON serialization in read/score-only mode (no minimization, no coordinate output).",
+    "failed_attempt_ids": [
+      "tiny_preflight",
+      "bace_7D2V_read_score",
+      "bace_7D5B_read_score"
+    ],
+    "failed_count": 3,
+    "note": "The earlier wording that only the tiny preflight failed is superseded; exact counts are 11 passed / 3 failed in attempt 1, all same AtomID serialization defect, with only tiny post-minimization/output.",
+    "passed_count": 11,
     "path": "preflight/attempt1-failed/attempts.json",
-    "sha256": "945baea9edf9197b6e25e627bba62a6c560fdf3de90fe7e5c9e683e2eb021e1f"
+    "retained_correction": "pop `_root` from the payload before JSON writing; final preflight then passed 14/14; first-run artifacts retained under preflight/attempt1-failed/",
+    "sha256": "945baea9edf9197b6e25e627bba62a6c560fdf3de90fe7e5c9e683e2eb021e1f",
+    "tiny_preflight_post_minimization_output": true
   },
+  "preflight_failed_cause": "All three failed checks failed from the same preflight_check.py bug: the private `_root` AtomID remained in the result payload and could not be JSON-serialized after checks had passed. Only tiny_preflight was post-minimization and post-output; bace_7D2V_read_score and bace_7D5B_read_score failed at final JSON serialization in read/score-only mode (no minimization, no coordinate output).",
+  "preflight_failed_check_ids": [
+    "tiny_preflight",
+    "bace_7D2V_read_score",
+    "bace_7D5B_read_score"
+  ],
+  "preflight_failed_checks_count": 3,
   "raw_failure_retention": {
-    "bytes": 2926,
+    "bytes": 3855,
     "path": "provenance/failure_retention.json",
-    "sha256": "8e1247ec56ea4fc4b355a0088a7dfff11ec047f843f0353870915e1684b2fa41"
+    "sha256": "091edc589dadb81324cd59a104e66f1f178fda2ceea123ec6bb71284a6b1fe47"
   },
   "refinement_attempt_statuses": {
     "7D2V_seed20261221": {

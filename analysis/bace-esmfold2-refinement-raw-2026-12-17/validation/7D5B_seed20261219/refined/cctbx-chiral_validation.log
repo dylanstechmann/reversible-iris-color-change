@@ -1,0 +1,53 @@
+{
+  "model_name": "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/refined.cif",
+  "time_analyzed": "2026-12-18 00:11:23.426083",
+  "validation_type": "chirality",
+  "flat_results": [],
+  "hierarchical_results": {},
+  "summary_results": {
+    "": {
+      "num_outliers": 0,
+      "num_total": 460,
+      "num_handedness_outliers": 0,
+      "num_chiral_centers": 404,
+      "num_tetrahedral_outliers": 0,
+      "num_pseudochiral_outliers": 0
+    }
+  }
+}
+
+--- STDERR ---
+Starting /tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/mmtbx/command_line/chiral_validation.py
+on Fri Dec 18 00:11:22 2026 by vscode
+===============================================================================
+
+Processing files:
+-------------------------------------------------------------------------------
+
+  Found model, /tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/refined.cif
+
+Processing PHIL parameters:
+-------------------------------------------------------------------------------
+
+  Adding command-line PHIL:
+  -------------------------
+    json=True
+
+Final processed PHIL parameters:
+-------------------------------------------------------------------------------
+  data_manager {
+    model {
+      file = "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/refined.cif"
+    }
+    default_model = "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/refined.cif"
+  }
+  json = True
+
+
+Starting job
+===============================================================================
+
+===============================================================================
+Job complete
+usr+sys time: 2.95 seconds
+wall clock time: 2.95 seconds

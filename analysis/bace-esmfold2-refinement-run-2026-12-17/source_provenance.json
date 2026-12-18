@@ -3,13 +3,15 @@
   "atom_origin_extension": {
     "extension_mapping": {
       "H": "hydrogen atom added by PyRosetta full-atom residue types; recorded in complete atom-origin ledger against the full-atom trace",
+      "non_input_terminal_atom": "Rosetta terminal OXT atom present only in ros_minimized_full.pdb, not an input ESMFold2 heavy atom and excluded from authoritative refined.cif; recorded explicitly with full-atom-trace coordinates and origin label non_input_terminal_atom.",
       "predicted_hypothesis": "ESMFold2 prediction heavy atom serving as source coordinate; never observed_deposited",
       "relaxed": "refined/moved heavy atom in the refined coordinate output whose written coordinate differs from the ESMFold2 starting coordinate"
     },
-    "extension_version": "wave16-refinement-origin-extension/1",
+    "extension_revision": 2,
+    "extension_version": "wave16-refinement-origin-extension/2",
     "moved_rule": "A heavy atom present in both input prediction and refined output is moved (output origin relaxed) iff its 3-decimal coordinates differ; otherwise its output origin is predicted_hypothesis. Every input heavy atom has source_origin predicted_hypothesis.",
     "never_relabel_observed_deposited": true,
-    "non_input_terminal_oxt_rule": "Rosetta terminal OXT is present only in ros_minimized_full.pdb and excluded from the authoritative refined.cif heavy-atom inventory; it is recorded separately and not labeled predicted_hypothesis or relaxed.",
+    "non_input_terminal_oxt_rule": "Explicit terminal OXT atom record (chain, label_seq/auth_seq, resname, atom OXT, element O, full-atom-trace coordinate, origin non_input_terminal_atom, excluded_from_refined_cif=true, in_full_atom_trace=true) in each slot ledger; never included in output_atoms or refined.cif.",
     "observed_deposited_used_for_prediction_atoms": false,
     "predecessor_wave14_vocabulary": [
       "observed_deposited",
@@ -40,11 +42,11 @@
   "chemistry_caveat": "The 66F ligand uses the neutral CCD protomer (28 heavy + 17 H) and inherited CCD/geostd connectivity; no protonation or tautomer change was sampled; RDKit recomputation proves isomeric identity from coordinates only.",
   "claim_boundary": "Four static bounded restrained-minimization coordinate outputs from four ESMFold2 BACE hypotheses plus paired CCTBX validity evidence only. Not experimental accuracy, not docking-ready, no docking, no eligible receptor state, no candidate promotion, no clinical/affinity/selectivity/PK/safety/reversibility/dosing/human-use claim; all 19 Wave13 blockers retained; native redocking gates not relaxed.",
   "contract": {
-    "bytes": 17372,
+    "bytes": 21021,
     "markdown_raw_path": "provenance/CONTRACT.md",
-    "markdown_sha256": "ad039d38cedaaee85e93ffbcc4da5b4e245e2adcdd0d923a04a7a026e86adb3d",
+    "markdown_sha256": "bfe7298d8b895e68b2af5b2526f232bf73b29e6ca1875e7c867c4a11a2e5a805",
     "raw_path": "provenance/contract.json",
-    "sha256": "004b1a5d2d743cb6a47ed35450f13ea5980f3d67f40fc1e709beba2dbce080c8"
+    "sha256": "d6714fd7932d1d5e88570cceae6964c1c669ee93d192df16820169c8cd7135bc"
   },
   "date": "2026-12-17",
   "environment": {
@@ -604,15 +606,54 @@
   "plddt_pae_note": "Original ESMFold2 pLDDT B-factors are copied to refined.cif and original pLDDT/PAE arrays remain linked via provenance/inputs.json; confidence is not accuracy evidence.",
   "preflight": {
     "attempt_count": 14,
+    "attempt_ids": [
+      "env_probe",
+      "params_generation",
+      "tiny_fixture_build",
+      "tiny_preflight",
+      "tiny_cctbx_readback",
+      "tiny_rdkit_readback",
+      "bace_7D2V_bridge",
+      "bace_7D2V_read_score",
+      "bace_7D2V_rdkit_input",
+      "bace_7D2V_ligand_cctbx_input",
+      "bace_7D5B_bridge",
+      "bace_7D5B_read_score",
+      "bace_7D5B_rdkit_input",
+      "bace_7D5B_ligand_cctbx_input"
+    ],
+    "bace_7D2V_read_score_passed": true,
+    "bace_7D5B_read_score_passed": true,
+    "failed_attempt_history": {
+      "attempt_count": 14,
+      "bace_read_score_coordinate_output_written": false,
+      "bace_read_score_minimized": false,
+      "cause": "All three failed checks failed from the same preflight_check.py bug: the private `_root` AtomID remained in the result payload and could not be JSON-serialized after checks had passed. Only tiny_preflight was post-minimization and post-output; bace_7D2V_read_score and bace_7D5B_read_score failed at final JSON serialization in read/score-only mode (no minimization, no coordinate output).",
+      "failed_attempt_ids": [
+        "tiny_preflight",
+        "bace_7D2V_read_score",
+        "bace_7D5B_read_score"
+      ],
+      "failed_count": 3,
+      "note": "The earlier wording that only the tiny preflight failed is superseded; exact counts are 11 passed / 3 failed in attempt 1, all same AtomID serialization defect, with only tiny post-minimization/output.",
+      "passed_count": 11,
+      "path": "preflight/attempt1-failed/attempts.json",
+      "retained_correction": "pop `_root` from the payload before JSON writing; final preflight then passed 14/14; first-run artifacts retained under preflight/attempt1-failed/",
+      "sha256": "945baea9edf9197b6e25e627bba62a6c560fdf3de90fe7e5c9e683e2eb021e1f",
+      "tiny_preflight_post_minimization_output": true
+    },
     "failed_attempt_history_retained": "preflight/attempt1-failed/attempts.json",
     "failed_count": 0,
     "passed_count": 14,
-    "status": "PREFLIGHT_PASSED"
+    "status": "PREFLIGHT_PASSED",
+    "tiny_fixture_passed": true
   },
   "protocol": {
     "atom_origin_extension": {
+      "extension_revision": 2,
       "mapping": {
         "H": "hydrogen atom added by Rosetta full-atom residue types; recorded in full-atom trace origin ledger",
+        "non_input_terminal_atom": "Rosetta terminal OXT atom present only in ros_minimized_full.pdb, not an input ESMFold2 heavy atom and excluded from authoritative refined.cif; recorded explicitly with full-atom-trace coordinates and origin label non_input_terminal_atom.",
         "predicted_hypothesis": "ESMFold2 prediction atom (input heavy atom) used as source; never relabel observed_deposited",
         "relaxed": "refined/moved heavy atom in refined output (coordinate differs from starting input at 3-decimal precision)"
       },
@@ -629,7 +670,7 @@
         "synthetic",
         "H"
       ],
-      "version": "wave16-refinement-origin-extension/1"
+      "version": "wave16-refinement-origin-extension/2"
     },
     "disulfide_pairs_label": {
       "7D2V": [
@@ -662,6 +703,7 @@
       ]
     },
     "disulfide_setup": "For each declared pair, add DISULFIDE variant to both CYS residues then Conformation.add_disulfide_bond(a,b); verify is_disulfide_bond and partner mapping; no coordinate shift allowed on setup; no other CYS present.",
+    "ligand_geometry_cleanliness_statement": "CCTBX/geostd and RDKit validator execution plus topology/chirality identity checks do not imply ligand geometry is clean. Residual 66F dihedral and planarity outliers remain in refined outputs, are reported as paired bond/angle/dihedral/planarity counts, and remain an explicit geometry-not-clean limitation/blocker.",
     "minimizer": {
       "apply_count": 1,
       "cartesian": true,
@@ -723,6 +765,39 @@
     },
     "seed": 20261222,
     "seed_options": "-mute all -constant_seed -jran 20261222 -detect_disulf false",
+    "unobserved_terminal_tails": {
+      "7D2V": [
+        {
+          "auth_range": [
+            -22,
+            -6
+          ],
+          "label_range": [
+            1,
+            17
+          ],
+          "note": "unobserved deposited terminal tail present in ESMFold2 prediction; not in the executed tight unresolved-region set",
+          "only_global_backbone_restraint_applied": true,
+          "sequence": "GSHMLPRETDEEPEEPG",
+          "tighter_unresolved_restraint_applied": false
+        },
+        {
+          "auth_range": [
+            386,
+            393
+          ],
+          "label_range": [
+            409,
+            416
+          ],
+          "note": "unobserved deposited terminal tail present in ESMFold2 prediction; not in the executed tight unresolved-region set",
+          "only_global_backbone_restraint_applied": true,
+          "sequence": "IPQTDEST",
+          "tighter_unresolved_restraint_applied": false
+        }
+      ],
+      "7D5B": []
+    },
     "unresolved_regions": {
       "7D2V": [
         {
@@ -785,11 +860,30 @@
           "terminal": true
         }
       ]
-    }
+    },
+    "unresolved_restraint_execution_truth": "Executed extra tight unresolved-region harmonic constraints (sd=0.05 A) applied only to protocol.unresolved_regions label ranges: 7D2V label 180-191 (auth 157-168); 7D5B label 164-170 (auth 176-182, including auth 179-182 GSGT), label 274-275 (auth 286-287), label 311-317 (auth 323-329), and terminal label 386 (auth 398 ALA398). BACE1 unobserved terminal tails label 1-17 and 409-416 were NOT included in that tighter unresolved set; they received only the global protein backbone N/CA/C/O harmonic restraint (sd=0.5 A), with sidechains unrestrained. This raw execution truth is not retroactively changed; terminal-tail drift is reported separately from loop drift."
   },
   "reporting_corrections": {
     "ligand_REMAP_fix": "The PyRosetta-emitted REMAP_PDB_ATOM_NAMES directive was removed before freezing because preflight coordinate preservation showed it swapped O11/O12 on load; with the pinned params all 28 ligand heavy atoms preserve input coordinates exactly.",
-    "preflight_attempt1_failure": "First preflight attempt failed only on AtomID JSON serialization after tiny minimization/output; retained as raw evidence, fixed by popping _root before serialization, final preflight then passed 14/14."
+    "ligand_geometry_cleanliness": "CCTBX/geostd geometry/chirality and RDKit identity validator execution completed for all states; residual 66F dihedral/planarity outliers remain in refined outputs and geometry is explicitly not clean.",
+    "mp_geo_split": "mp_geo outlier lines are split into bond and angle restraint-class counts plus a named combined total.",
+    "oxt_records": "Explicit terminal OXT atom records with full-atom-trace coordinates and origin non_input_terminal_atom are in the atom-origin ledger; OXT is excluded from refined.cif.",
+    "preflight_attempt1_counts": {
+      "attempt_count": 14,
+      "bace_read_score_minimized": false,
+      "cause": "All three failed checks failed from the same preflight_check.py bug: the private `_root` AtomID remained in the result payload and could not be JSON-serialized after checks had passed. Only tiny_preflight was post-minimization and post-output; bace_7D2V_read_score and bace_7D5B_read_score failed at final JSON serialization in read/score-only mode (no minimization, no coordinate output).",
+      "failed_attempt_ids": [
+        "tiny_preflight",
+        "bace_7D2V_read_score",
+        "bace_7D5B_read_score"
+      ],
+      "failed_count": 3,
+      "passed_count": 11,
+      "tiny_post_minimization_output": true
+    },
+    "preflight_attempt1_failure": "The earlier wording that only the tiny preflight failed is superseded; exact counts are 11 passed / 3 failed in attempt 1, all same AtomID serialization defect, with only tiny post-minimization/output.",
+    "terminal_tail_restraint_truth": "BACE1 unobserved terminal tails label 1-17 and 409-416 were omitted from the executed tighter unresolved-region restraint set; only global backbone N/CA/C/O sd=0.5 A applied; drift is reported separately from loop/declared-unresolved drift.",
+    "validation_artifact_retention": "All 200 validation-indexed artifacts are committed under raw validation/ with matching bytes/SHA256."
   },
   "runtime": {
     "limits": {
@@ -820,6 +914,12 @@
     "native_rmsd_used": false,
     "rosetta_score_used": false,
     "selection_performed": false
+  },
+  "validation_artifacts": {
+    "complete": true,
+    "indexed_artifact_count": 200,
+    "raw_validation_artifact_count": 200,
+    "raw_validation_directories_exact": true
   },
   "validation_profile": "Identical paired CCTBX/MMTBX validation on each unrefined ESMFold2 input and every refined output; modern ramalyze/rotalyze/cbetadev/chiral_validation/omegalyze/cablam/rama_z/mp_geo/five-class combined restraints/Clashscore2 with ignore_missing_restraints=False and explicit fail-closed Reduce2 preflight; legacy holton aggregate not used as a gate."
 }

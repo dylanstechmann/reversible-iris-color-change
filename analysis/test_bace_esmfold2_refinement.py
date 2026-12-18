@@ -79,6 +79,15 @@ def mutate_doc(dossier: Path, relative: str, mutator) -> str:
     return sha(dossier / "receipt.json")
 
 
+def mutate_text(dossier: Path, relative: str, old: str, new: str) -> str:
+    path = dossier / relative
+    text = path.read_text(encoding="utf-8")
+    assert old in text, f"mutation anchor missing in {relative}: {old}"
+    path.write_text(text.replace(old, new, 1), encoding="utf-8")
+    rehash_output(dossier, relative)
+    return sha(dossier / "receipt.json")
+
+
 def mutate_receipt(dossier: Path, mutator) -> str:
     path = dossier / "receipt.json"
     receipt = load(path)
@@ -99,7 +108,7 @@ class RefinementDossierTests(unittest.TestCase):
         receipt_sha = sha(DOSSIER / "receipt.json")
         result = verifier.verify_dossier(dossier=DOSSIER, raw_dir=RAW, expected_receipt_sha256=receipt_sha)
         self.assertEqual(result["receipt_sha256"], receipt_sha)
-        self.assertEqual(result["raw_file_count"], 176)
+        self.assertEqual(result["raw_file_count"], 288)
         self.assertEqual(result["categories"], verifier.CATEGORIES)
         self.assertEqual(len(result["categories"]), 15)
         self.assertTrue(result["rdkit_used"])
@@ -116,7 +125,10 @@ class RefinementDossierTests(unittest.TestCase):
     def test_workflow_has_literal_receipt_hash_and_rdkit(self):
         receipt_sha = sha(DOSSIER / "receipt.json")
         text = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn(f"--receipt-sha256 {receipt_sha}", text)
+        self.assertIn("python -B analysis/verify_bace_esmfold2_refinement.py --receipt-sha256 " + receipt_sha + " --json", text)
+        self.assertIn("python -B -m unittest discover -s analysis -p 'test_bace_esmfold2_refinement.py' -v", text)
+        self.assertIn("python -B analysis/verify_wave_receipts.py --check-explorer --json", text)
+        self.assertIn("python -B -m unittest discover -s analysis -p 'test_verify_wave_receipts.py' -v", text)
         self.assertIn("verify_bace_esmfold2_refinement.py", text)
         self.assertIn("test_bace_esmfold2_refinement", text)
         self.assertIn("verify_wave_receipts.py", text)
@@ -343,6 +355,347 @@ class RefinementDossierTests(unittest.TestCase):
         cp_missing = subprocess.run([sys.executable, "-B", str(ANALYSIS / "verify_bace_esmfold2_refinement.py")],
                                     capture_output=True, text=True)
         self.assertNotEqual(cp_missing.returncode, 0)
+
+    def test_review_terminal_tail_separation_truth_and_mutations(self) -> None:
+        paired = load(DOSSIER / "paired_validation.json")
+        ledger = load(DOSSIER / "atom_origin_ledger.json")
+        receipt = load(DOSSIER / "receipt.json")
+        contract = load(RAW / "provenance/contract.json")
+        report = (DOSSIER / "BACE_ESMFOLD2_REFINEMENT.md").read_text(encoding="utf-8")
+        slot = "7D2V_seed20261221"
+        tails = paired["slots"][slot]["categories"]["observed_predicted_displacement"]["refined"]["input_vs_refined"]["terminal_tail_drift"]
+        self.assertEqual([r["label_range"] for r in tails["ranges"]], [[1, 17], [409, 416]])
+        self.assertAlmostEqual(tails["ranges"][0]["all_atom_max_angstrom"], 2.082689847, places=6)
+        self.assertAlmostEqual(tails["ranges"][0]["backbone_max_angstrom"], 0.242855924, places=6)
+        self.assertAlmostEqual(tails["ranges"][1]["all_atom_max_angstrom"], 1.609372859, places=6)
+        self.assertAlmostEqual(tails["ranges"][1]["backbone_max_angstrom"], 0.366941412, places=6)
+        self.assertFalse(tails["executed_tighter_unresolved_restraint_included"])
+        self.assertFalse(tails["ranges"][0]["tighter_unresolved_restraint_applied"])
+        loop = paired["slots"][slot]["categories"]["observed_predicted_displacement"]["refined"]["input_vs_refined"]["loop_drift"]
+        self.assertEqual([r["label_range"] for r in loop["ranges"]], [[180, 191]])
+        self.assertAlmostEqual(loop["ranges"][0]["all_atom_max_angstrom"], 0.0213, places=3)
+        self.assertFalse(contract["protocol"]["unobserved_terminal_tails"]["7D2V"][0]["tighter_unresolved_restraint_applied"])
+        self.assertIn("were NOT included", contract["protocol"]["unresolved_restraint_execution_truth"])
+        self.assertIn("terminal-tail max all-atom drift 2.0827 A (backbone max 0.3669 A; executed tighter unresolved restraint included=false)", report)
+        self.assertIn("terminal-unobserved-tail label 409-416", report)
+        self.assertIn("tighter-unresolved-restraint-executed=false", report)
+        self.assertFalse(receipt["refinement_results"]["geometry_cleanliness"]["terminal_tail_tight_restraints_executed"])
+        self.assertEqual(ledger["slots"][slot]["terminal_tail_drift"], tails)
+        def mut_pair(p):
+            p["slots"][slot]["categories"]["observed_predicted_displacement"]["refined"]["input_vs_refined"]["terminal_tail_drift"]["ranges"][0]["backbone_max_angstrom"] += 0.01
+        def mut_ledger(l):
+            for e in l["slots"][slot]["output_atoms"]:
+                if e["label_seq"] == 1 and e["atom"] == "N":
+                    e["drift_region"] = "resolved_region"
+                    break
+        with tempfile.TemporaryDirectory() as td:
+            d = copy_dossier(Path(td)); mutate_doc(d, "paired_validation.json", mut_pair)
+            with self.assertRaises(ValueError):
+                verify_structural(d)
+        with tempfile.TemporaryDirectory() as td:
+            d = copy_dossier(Path(td)); mutate_doc(d, "atom_origin_ledger.json", mut_ledger)
+            with self.assertRaises(ValueError):
+                verify_structural(d)
+        with tempfile.TemporaryDirectory() as td:
+            d = copy_dossier(Path(td)); mutate_text(d, "BACE_ESMFOLD2_REFINEMENT.md", "max 2.0827 A", "max 0.0213 A")
+            with self.assertRaises(ValueError):
+                verify_structural(d)
+
+    def test_review_ligand_outlier_reporting_and_not_clean_blocker(self) -> None:
+        paired = load(DOSSIER / "paired_validation.json")
+        receipt = load(DOSSIER / "receipt.json")
+        report = (DOSSIER / "BACE_ESMFOLD2_REFINEMENT.md").read_text(encoding="utf-8")
+        slots = ["7D2V_seed20261221", "7D5B_seed20261219", "7D5B_seed20261220", "7D5B_seed20261221"]
+        dihedrals, planarities = [], []
+        for slot in slots:
+            cat = paired["slots"][slot]["categories"]["ligand"]
+            counts = cat["refined"]["cctbx_ligand_outlier_counts"]
+            dihedrals.append(counts["dihedrals"])
+            planarities.append(counts["planarities"])
+            self.assertFalse(cat["refined"]["ligand_geometry_clean"])
+            self.assertIn(f"dihedrals {cat['unrefined']['cctbx_ligand_outlier_counts']['dihedrals']}->{counts['dihedrals']}", report)
+        self.assertEqual(dihedrals, [5, 0, 6, 6])
+        self.assertEqual(planarities, [0, 1, 1, 1])
+        self.assertIn("Geometry is NOT clean: residual refined 66F CCTBX dihedral outliers are 5,0,6,6 and planarity outliers are 0,1,1,1", report)
+        self.assertFalse(receipt["refined_ligand_geometry_clean"])
+        self.assertTrue(receipt["ligand_geometry_outliers_remain"])
+        self.assertTrue(receipt["geometry_cleanliness_blocker"])
+        self.assertFalse(receipt["claim_flags"]["refined_ligand_geometry_clean"])
+        self.assertTrue(receipt["claim_flags"]["ligand_geometry_outliers_remain"])
+        self.assertTrue(receipt["claim_flags"]["geometry_cleanliness_blocker"])
+        def mut_receipt(r):
+            r["refinement_results"]["geometry_cleanliness"]["residual_refined_66F_outlier_counts"]["7D5B_seed20261221"]["planarities"] = 0
+        with tempfile.TemporaryDirectory() as td:
+            d = copy_dossier(Path(td)); mutate_receipt(d, mut_receipt)
+            with self.assertRaises(ValueError):
+                verify_structural(d)
+        with tempfile.TemporaryDirectory() as td:
+            d = copy_dossier(Path(td)); mutate_text(d, "BACE_ESMFOLD2_REFINEMENT.md", "dihedrals 5->5", "dihedrals 5->4")
+            with self.assertRaises(ValueError):
+                verify_structural(d)
+
+    def test_review_failed_preflight_exact_wording_and_history(self) -> None:
+        raw_fr = load(RAW / "provenance/failure_retention.json")
+        doc = load(DOSSIER / "failure_retention.json")
+        source = load(DOSSIER / "source_provenance.json")
+        report = (DOSSIER / "BACE_ESMFOLD2_REFINEMENT.md").read_text(encoding="utf-8")
+        fh = raw_fr["preflight_failed_attempt_history"]
+        self.assertEqual((fh["attempt_count"], fh["passed_count"], fh["failed_count"]), (14, 11, 3))
+        self.assertEqual(sorted(fh["failed_attempt_ids"]), ["bace_7D2V_read_score", "bace_7D5B_read_score", "tiny_preflight"])
+        self.assertTrue(fh["tiny_preflight_post_minimization_output"])
+        self.assertFalse(fh["bace_read_score_minimized"])
+        self.assertFalse(fh["bace_read_score_coordinate_output_written"])
+        self.assertIn("11 passed / 3 failed checks (tiny_preflight, bace_7D2V_read_score, bace_7D5B_read_score)", report)
+        self.assertIn("only tiny_preflight was post-minimization/output", report)
+        self.assertEqual(doc["preflight_failed_checks_count"], 3)
+        self.assertEqual(source["reporting_corrections"]["preflight_attempt1_counts"]["failed_count"], 3)
+        def mut_failure(f):
+            f["preflight_failed_attempt_history"]["failed_count"] = 1
+        def mut_source(src):
+            src["reporting_corrections"]["preflight_attempt1_counts"]["passed_count"] = 14
+        for rel, fn in [("failure_retention.json", mut_failure), ("source_provenance.json", mut_source)]:
+            with self.subTest(rel=rel), tempfile.TemporaryDirectory() as td:
+                d = copy_dossier(Path(td)); mutate_doc(d, rel, fn)
+                with self.assertRaises(ValueError):
+                    verify_structural(d)
+
+    def test_review_mp_geo_bond_angle_split(self) -> None:
+        paired = load(DOSSIER / "paired_validation.json")
+        slot = "7D2V_seed20261221"
+        b = paired["slots"][slot]["categories"]["bonds"]["refined"]
+        a = paired["slots"][slot]["categories"]["angles"]["refined"]
+        self.assertEqual(b["mp_geo_bond_outlier_line_count"], 1)
+        self.assertEqual(a["mp_geo_angle_outlier_line_count"], 6)
+        self.assertEqual(b["mp_geo_combined_outlier_line_count"], 7)
+        self.assertEqual(a["mp_geo_combined_outlier_line_count"], 7)
+        self.assertNotIn("mp_geo_outlier_line_count", b)
+        self.assertNotIn("mp_geo_outlier_line_count", a)
+        self.assertIn("mp_geo outlier lines (bond/angle) 84/15 -> 1/6", (DOSSIER / "BACE_ESMFOLD2_REFINEMENT.md").read_text())
+        def mut_bonds(p):
+            p["slots"][slot]["categories"]["bonds"]["refined"]["mp_geo_bond_outlier_line_count"] = 0
+        def mut_angles(p):
+            p["slots"][slot]["categories"]["angles"]["refined"]["mp_geo_angle_outlier_line_count"] = 5
+        for fn in (mut_bonds, mut_angles):
+            with tempfile.TemporaryDirectory() as td:
+                d = copy_dossier(Path(td)); mutate_doc(d, "paired_validation.json", fn)
+                with self.assertRaises(ValueError):
+                    verify_structural(d)
+
+    def test_review_complete_validation_artifacts_committed(self) -> None:
+        vi = load(RAW / "provenance/validation_index.json")
+        expected = set(); count = 0
+        for entry in vi["entries"]:
+            for state, st in entry["states"].items():
+                if "artifacts" not in st:
+                    continue
+                for rel, pin in st["artifacts"].items():
+                    expected.add(f"validation/{entry['slot_id']}/{state}/{rel}")
+                    path = RAW / "validation" / entry["slot_id"] / state / rel
+                    self.assertTrue(path.is_file(), rel)
+                    self.assertEqual(meta(path), pin)
+                    count += 1
+        actual = {p.relative_to(RAW).as_posix() for p in (RAW / "validation").rglob("*") if p.is_file()}
+        self.assertEqual(count, 200)
+        self.assertEqual(actual, expected)
+        with tempfile.TemporaryDirectory() as td:
+            raw = copy_raw(Path(td))
+            (raw / "validation/7D2V_seed20261221/refined/cctbx-cablam.log").unlink()
+            with self.assertRaises(ValueError):
+                verify_structural(DOSSIER, raw)
+
+    def test_review_explicit_oxt_ledger_records(self) -> None:
+        ledger = load(DOSSIER / "atom_origin_ledger.json")
+        for slot in ["7D2V_seed20261221", "7D5B_seed20261219", "7D5B_seed20261220", "7D5B_seed20261221"]:
+            oxt = ledger["slots"][slot]["terminal_oxt_atoms"]
+            self.assertEqual(len(oxt), 1)
+            rec = oxt[0]
+            self.assertEqual(rec["atom"], "OXT")
+            self.assertEqual(rec["origin"], "non_input_terminal_atom")
+            self.assertTrue(rec["non_input"] and rec["in_full_atom_trace"] and rec["excluded_from_refined_cif"])
+            self.assertEqual(len(rec["xyz"]), 3)
+            self.assertTrue(ledger["slots"][slot]["terminal_oxt_excluded_from_refined_cif"])
+        def mut(l):
+            l["slots"]["7D2V_seed20261221"]["terminal_oxt_atoms"][0]["origin"] = "relaxed"
+        def mut_xyz(l):
+            l["slots"]["7D5B_seed20261219"]["terminal_oxt_atoms"][0]["xyz"][0] += 0.01
+        for fn in (mut, mut_xyz):
+            with tempfile.TemporaryDirectory() as td:
+                d = copy_dossier(Path(td)); mutate_doc(d, "atom_origin_ledger.json", fn)
+                with self.assertRaises(ValueError):
+                    verify_structural(d)
+
+    def test_review_duplicated_receipt_blocks_and_slot_inventory_and_report(self) -> None:
+        receipt_mutations = [
+            lambda r: r["settings"].__setitem__("seed", 20261223),
+            lambda r: r["refinement_results"]["geometry_findings"]["7D2V_seed20261221"].__setitem__("clashscore_refined", 1.0),
+            lambda r: r["paired_validation"].__setitem__("category_count", 14),
+            lambda r: r["historical_preservation"]["unified_wave_accounting"].__setitem__("historical_runs", 15),
+            lambda r: r["failure_retention"].__setitem__("selection_performed", True),
+            lambda r: r["preflight"].__setitem__("passed_count", 13),
+            lambda r: r["atom_origin_ledger"]["per_slot_counts"]["7D2V_seed20261221"].__setitem__("terminal_oxt_entries", 0),
+        ]
+        for i, fn in enumerate(receipt_mutations):
+            with self.subTest(receipt_block=i), tempfile.TemporaryDirectory() as td:
+                d = copy_dossier(Path(td)); mutate_receipt(d, fn)
+                with self.assertRaises(ValueError):
+                    verify_structural(d)
+        def mut_geo(si):
+            si["slots"]["7D2V_seed20261221"]["geometry_summary"]["clashscore_refined"] += 0.1
+        def mut_score(si):
+            si["slots"]["7D5B_seed20261219"]["score_after_minimization"] += 0.1
+        for fn in (mut_geo, mut_score):
+            with tempfile.TemporaryDirectory() as td:
+                d = copy_dossier(Path(td)); mutate_doc(d, "slot_inventory.json", fn)
+                with self.assertRaises(ValueError):
+                    verify_structural(d)
+        def mut_source_preflight(src):
+            src["preflight"]["passed_count"] = 13
+        with tempfile.TemporaryDirectory() as td:
+            d = copy_dossier(Path(td)); mutate_doc(d, "source_provenance.json", mut_source_preflight)
+            with self.assertRaises(ValueError):
+                verify_structural(d)
+        def mut_anchor_count(p):
+            p["slots"]["7D2V_seed20261221"]["categories"]["anchors"]["refined"]["anchor_count"] = 99
+        def mut_anchor_list(p):
+            p["slots"]["7D2V_seed20261221"]["categories"]["anchors"]["refined"]["anchors"][0]["model_resname"] = "SER"
+        for fn in (mut_anchor_count, mut_anchor_list):
+            with tempfile.TemporaryDirectory() as td:
+                d = copy_dossier(Path(td)); mutate_doc(d, "paired_validation.json", fn)
+                with self.assertRaises(ValueError):
+                    verify_structural(d)
+        with tempfile.TemporaryDirectory() as td:
+            d = copy_dossier(Path(td)); mutate_text(d, "BACE_ESMFOLD2_REFINEMENT.md", "Score 236.468 -> -1049.749", "Score 236.468 -> -1000.000")
+            with self.assertRaises(ValueError):
+                verify_structural(d)
+
+    def test_review_live_external_pin_resolution_and_drift(self) -> None:
+        base_docs = [load(RAW / "provenance" / name) for name in
+                     ["inputs.json", "trial_index.json", "validation_index.json", "external_environment.json"]]
+        inputs_doc, trial_index, validation_index, env_doc = copy.deepcopy(base_docs)
+        source_doc = load(DOSSIER / "source_provenance.json")
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            ext = td / "external"; repo = td / "repo"
+            (ext / "runs/7D2V_seed20261221").mkdir(parents=True)
+            (ext / "validation/7D2V_seed20261221/refined").mkdir(parents=True)
+            (repo / "inputs").mkdir(parents=True)
+            f_conf = td / "conf.npz"; f_conf.write_bytes(b"confidence-live")
+            f_trial = ext / "runs/7D2V_seed20261221/status.json"; f_trial.write_bytes(b"trial-live")
+            f_val = ext / "validation/7D2V_seed20261221/refined/cctbx-summary.json"; f_val.write_bytes(b"val-live")
+            f_repo = repo / "inputs/pred.cif"; f_repo.write_bytes(b"input-live")
+            def pin(p): return {"bytes": p.stat().st_size, "sha256": sha(p)}
+            inputs_doc["confidence_arrays_link"]["slots"] = {"7D2V_seed20261221": {**pin(f_conf), "external_path": str(f_conf)}}
+            trial_index = {"entries": [{"slot_id": "7D2V_seed20261221",
+                                        "retained_artifacts": {"status.json": pin(f_trial)}}]}
+            validation_index = {"entries": [{"slot_id": "7D2V_seed20261221",
+                                             "states": {"refined": {
+                                                 "model": str(f_repo), "model_bytes": f_repo.stat().st_size,
+                                                 "model_sha256": sha(f_repo),
+                                                 "artifacts": {"cctbx-summary.json": pin(f_val)},
+                                             }}}]}
+            base_source = copy.deepcopy(source_doc); base_source["external_root"] = str(ext)
+            result = verifier.verify_live_external_evidence(
+                inputs_doc, trial_index, validation_index, base_source, env_doc,
+                repo_root=repo, external_root=ext)
+            self.assertGreaterEqual(result["checked_count"], 1)
+            originals = {"confidence": f_conf, "trial": f_trial, "validation": f_val, "repo": f_repo}
+            for label, target in originals.items():
+                good = target.read_bytes(); target.write_bytes(good + b"-drift")
+                with self.subTest(label=label):
+                    with self.assertRaises(ValueError):
+                        verifier.verify_live_external_evidence(
+                            inputs_doc, trial_index, validation_index, base_source, env_doc,
+                            repo_root=repo, external_root=ext)
+                target.write_bytes(good)
+            inputs_doc["inputs"] = [{"slot_id": "7D2V_seed20261221", "repo_relative_path": "inputs/pred.cif", **pin(f_repo)}]
+            verifier.verify_live_external_evidence(inputs_doc, trial_index, validation_index, base_source, env_doc,
+                                                   repo_root=repo, external_root=ext)
+            f_repo.write_bytes(b"input-drift")
+            with self.assertRaises(ValueError):
+                verifier.verify_live_external_evidence(inputs_doc, trial_index, validation_index, base_source, env_doc,
+                                                       repo_root=repo, external_root=ext)
+            with self.assertRaises(ValueError):
+                verifier.resolve_safe(repo, "../outside")
+
+    def test_review_safe_force_output_protection_and_atomic_stage(self) -> None:
+        raw_tree_before = verifier.tree_record(RAW)
+        protected = [RAW, REPO_ROOT, REPO_ROOT / "analysis/bace-esmfold2-hypotheses-raw-2026-12-17",
+                     REPO_ROOT / "analysis/bace-esmfold2-hypotheses-run-2026-12-17", REPO_ROOT / ".github",
+                     REPO_ROOT.parent]
+        for target in protected:
+            with self.subTest(target=str(target)):
+                with self.assertRaises(ValueError):
+                    driver.main(["--out-dir", str(target), "--force"])
+        self.assertEqual(verifier.tree_record(RAW), raw_tree_before)
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            sibling = td / "unrelated"; sibling.mkdir(); (sibling / "keep.txt").write_text("keep", encoding="utf-8")
+            out = td / "out"; out.mkdir(); (out / "old.txt").write_text("old", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                driver.main(["--out-dir", str(out), "--force", "--json"])
+            self.assertTrue((sibling / "keep.txt").is_file())
+            self.assertEqual((sibling / "keep.txt").read_text(), "keep")
+            self.assertEqual(sorted(p.name for p in out.iterdir()), sorted(["receipt.json"] + driver.RUN_FILES))
+            self.assertFalse(list(td.glob(".out.stage-*")) or list(td.glob(".out.backup-*")))
+            (out / "old.txt").write_text("old", encoding="utf-8")
+            old_sha = sha(out / "old.txt")
+            with mock.patch.object(driver, "validate_stage", side_effect=ValueError("stage failure")):
+                with self.assertRaises(ValueError):
+                    driver.main(["--out-dir", str(out), "--force"])
+            self.assertEqual(sha(out / "old.txt"), old_sha)
+            self.assertFalse(list(td.glob(".out.stage-*")) or list(td.glob(".out.backup-*")))
+
+    def test_review_strict_restraints_jsonl_duplicate_and_nonfinite(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            good_lines = (RAW / "validation/7D2V_seed20261221/refined/restraints-five-class.jsonl").read_text().splitlines()
+            dup = td / "dup.jsonl"; dup.write_text(good_lines[0][:-1] + ', "restraint_class": "bonds"}\n')
+            nan = td / "nan.jsonl"; nan.write_text(good_lines[0][:-1] + ', "bad": NaN}\n', encoding="utf-8")
+            for path in (dup, nan):
+                with self.assertRaises(ValueError):
+                    verifier.raw_restraint_classes(path)
+                with self.assertRaises(ValueError):
+                    driver.load_jsonl_strict(path)
+
+    def test_review_failed_slot_admission_exact_directories(self) -> None:
+        excluded = {"7D2V_seed20261219", "7D2V_seed20261220"}
+        slots = {s[0] for s in verifier.SLOTS}
+        for rel in ("refined", "trials", "validation"):
+            dirs = {p.name for p in (RAW / rel).iterdir() if p.is_dir()}
+            self.assertEqual(dirs, slots)
+            self.assertFalse(dirs & excluded)
+        with tempfile.TemporaryDirectory() as td:
+            raw = copy_raw(Path(td))
+            extra = raw / "refined/7D2V_seed20261220/refined.cif"
+            extra.parent.mkdir(); extra.write_bytes((raw / "refined/7D2V_seed20261221/refined.cif").read_bytes())
+            d = copy_dossier(Path(td))
+            receipt = load(d / "receipt.json")
+            receipt["raw_artifacts"] = {p.relative_to(raw).as_posix(): meta(p) for p in sorted(raw.rglob("*")) if p.is_file()}
+            receipt["raw_tree"] = verifier.tree_record(raw)
+            write(d / "receipt.json", receipt)
+            new_tree = verifier.tree_record(raw)
+            with mock.patch.object(verifier, "EXPECTED_RAW_TREE", new_tree), \
+                 mock.patch.object(verifier, "verify_workflow_receipt_pin", lambda expected: None):
+                with self.assertRaises(ValueError):
+                    verifier.verify_dossier(dossier=d, raw_dir=raw, expected_receipt_sha256=sha(d / "receipt.json"))
+
+    def test_review_workflow_required_lines_and_deletion_command_drift(self) -> None:
+        receipt_sha = sha(DOSSIER / "receipt.json")
+        self.assertTrue(WORKFLOW.is_file())
+        verifier.verify_workflow_receipt_pin(receipt_sha)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / ".github/workflows").mkdir(parents=True)
+            with mock.patch.object(verifier, "REPO_ROOT", root):
+                with self.assertRaises(ValueError):
+                    verifier.verify_workflow_receipt_pin(receipt_sha)
+                wf = root / ".github/workflows/bace-esmfold2-refinement.yml"
+                wf.write_text(WORKFLOW.read_text().replace("--receipt-sha256 " + receipt_sha, "--receipt-sha256 " + "0" * 64), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    verifier.verify_workflow_receipt_pin(receipt_sha)
+                wf.write_text(WORKFLOW.read_text().replace("verify_wave_receipts.py --check-explorer --json", "verify_wave_receipts.py --json"), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    verifier.verify_workflow_receipt_pin(receipt_sha)
 
     def test_preflight_failure_history_and_all_attempts_logged(self):
         pre = load(RAW / "provenance/preflight.json")

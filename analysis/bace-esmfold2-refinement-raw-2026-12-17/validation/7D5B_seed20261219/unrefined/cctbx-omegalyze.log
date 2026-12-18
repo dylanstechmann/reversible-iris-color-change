@@ -1,0 +1,283 @@
+{
+  "model_name": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261219/prediction.cif",
+  "time_analyzed": "2026-12-18 00:10:44.129847",
+  "validation_type": "omegalyze",
+  "flat_results": [
+    {
+      "atom_selection": null,
+      "xyz": [
+        9.301,
+        -30.383,
+        -7.079
+      ],
+      "outlier": true,
+      "score": null,
+      "chain_id": "A",
+      "resseq": "  27",
+      "icode": " ",
+      "resname": "PRO",
+      "altloc": "",
+      "segid": null,
+      "occupancy": null,
+      "res_type": 1,
+      "omega_type": "Cis",
+      "omega": -8.959337726763868,
+      "is_nontrans": true,
+      "highest_mc_b": 98.23,
+      "prev_resseq": "  26",
+      "prev_icode": " ",
+      "prev_resname": "THR",
+      "prev_altloc": "",
+      "model_id": ""
+    },
+    {
+      "atom_selection": null,
+      "xyz": [
+        6.651,
+        -7.627,
+        -20.527
+      ],
+      "outlier": true,
+      "score": null,
+      "chain_id": "A",
+      "resseq": " 133",
+      "icode": " ",
+      "resname": "PRO",
+      "altloc": "",
+      "segid": null,
+      "occupancy": null,
+      "res_type": 1,
+      "omega_type": "Cis",
+      "omega": 5.318349182322052,
+      "is_nontrans": true,
+      "highest_mc_b": 97.15,
+      "prev_resseq": " 132",
+      "prev_icode": " ",
+      "prev_resname": "LYS",
+      "prev_altloc": "",
+      "model_id": ""
+    },
+    {
+      "atom_selection": null,
+      "xyz": [
+        -0.327,
+        13.801,
+        -11.218
+      ],
+      "outlier": true,
+      "score": null,
+      "chain_id": "A",
+      "resseq": " 224",
+      "icode": " ",
+      "resname": "ASP",
+      "altloc": "",
+      "segid": null,
+      "occupancy": null,
+      "res_type": 0,
+      "omega_type": "Cis",
+      "omega": 8.287573832064217,
+      "is_nontrans": true,
+      "highest_mc_b": 88.43,
+      "prev_resseq": " 223",
+      "prev_icode": " ",
+      "prev_resname": "ALA",
+      "prev_altloc": "",
+      "model_id": ""
+    },
+    {
+      "atom_selection": null,
+      "xyz": [
+        -22.817,
+        9.977,
+        3.737
+      ],
+      "outlier": true,
+      "score": null,
+      "chain_id": "A",
+      "resseq": " 373",
+      "icode": " ",
+      "resname": "PRO",
+      "altloc": "",
+      "segid": null,
+      "occupancy": null,
+      "res_type": 1,
+      "omega_type": "Cis",
+      "omega": -5.398540441775551,
+      "is_nontrans": true,
+      "highest_mc_b": 95.75,
+      "prev_resseq": " 372",
+      "prev_icode": " ",
+      "prev_resname": "GLY",
+      "prev_altloc": "",
+      "model_id": ""
+    }
+  ],
+  "hierarchical_results": {
+    "": {
+      "A": {
+        "  27 ": {
+          "": {
+            "atom_selection": null,
+            "xyz": [
+              9.301,
+              -30.383,
+              -7.079
+            ],
+            "outlier": true,
+            "score": null,
+            "chain_id": "A",
+            "resseq": "  27",
+            "icode": " ",
+            "resname": "PRO",
+            "altloc": "",
+            "segid": null,
+            "occupancy": null,
+            "res_type": 1,
+            "omega_type": "Cis",
+            "omega": -8.959337726763868,
+            "is_nontrans": true,
+            "highest_mc_b": 98.23,
+            "prev_resseq": "  26",
+            "prev_icode": " ",
+            "prev_resname": "THR",
+            "prev_altloc": "",
+            "model_id": ""
+          }
+        },
+        " 133 ": {
+          "": {
+            "atom_selection": null,
+            "xyz": [
+              6.651,
+              -7.627,
+              -20.527
+            ],
+            "outlier": true,
+            "score": null,
+            "chain_id": "A",
+            "resseq": " 133",
+            "icode": " ",
+            "resname": "PRO",
+            "altloc": "",
+            "segid": null,
+            "occupancy": null,
+            "res_type": 1,
+            "omega_type": "Cis",
+            "omega": 5.318349182322052,
+            "is_nontrans": true,
+            "highest_mc_b": 97.15,
+            "prev_resseq": " 132",
+            "prev_icode": " ",
+            "prev_resname": "LYS",
+            "prev_altloc": "",
+            "model_id": ""
+          }
+        },
+        " 224 ": {
+          "": {
+            "atom_selection": null,
+            "xyz": [
+              -0.327,
+              13.801,
+              -11.218
+            ],
+            "outlier": true,
+            "score": null,
+            "chain_id": "A",
+            "resseq": " 224",
+            "icode": " ",
+            "resname": "ASP",
+            "altloc": "",
+            "segid": null,
+            "occupancy": null,
+            "res_type": 0,
+            "omega_type": "Cis",
+            "omega": 8.287573832064217,
+            "is_nontrans": true,
+            "highest_mc_b": 88.43,
+            "prev_resseq": " 223",
+            "prev_icode": " ",
+            "prev_resname": "ALA",
+            "prev_altloc": "",
+            "model_id": ""
+          }
+        },
+        " 373 ": {
+          "": {
+            "atom_selection": null,
+            "xyz": [
+              -22.817,
+              9.977,
+              3.737
+            ],
+            "outlier": true,
+            "score": null,
+            "chain_id": "A",
+            "resseq": " 373",
+            "icode": " ",
+            "resname": "PRO",
+            "altloc": "",
+            "segid": null,
+            "occupancy": null,
+            "res_type": 1,
+            "omega_type": "Cis",
+            "omega": -5.398540441775551,
+            "is_nontrans": true,
+            "highest_mc_b": 95.75,
+            "prev_resseq": " 372",
+            "prev_icode": " ",
+            "prev_resname": "GLY",
+            "prev_altloc": "",
+            "model_id": ""
+          }
+        }
+      }
+    }
+  },
+  "summary_results": {
+    "": {
+      "num_cis_proline": 3,
+      "num_twisted_proline": 0,
+      "num_proline": 20,
+      "num_cis_general": 1,
+      "num_twisted_general": 0,
+      "num_general": 365
+    }
+  }
+}
+
+--- STDERR ---
+Starting /tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/mmtbx/command_line/omegalyze.py
+on Fri Dec 18 00:10:44 2026 by vscode
+===============================================================================
+
+Processing files:
+-------------------------------------------------------------------------------
+
+  Found model, /workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261219/prediction.cif
+
+Processing PHIL parameters:
+-------------------------------------------------------------------------------
+
+  Adding command-line PHIL:
+  -------------------------
+    json=True
+
+Final processed PHIL parameters:
+-------------------------------------------------------------------------------
+  data_manager {
+    model {
+      file = "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261219/prediction.cif"
+    }
+    default_model = "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261219/prediction.cif"
+  }
+  json = True
+
+
+Starting job
+===============================================================================
+
+===============================================================================
+Job complete
+usr+sys time: 1.70 seconds
+wall clock time: 1.73 seconds

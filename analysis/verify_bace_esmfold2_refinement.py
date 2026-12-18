@@ -34,9 +34,9 @@ PACKET = "bace-esmfold2-refinement-2026-12-17"
 DATE = "2026-12-17"
 STATUS = "BOUNDED_REFINEMENT_GEOMETRY_ONLY_NO_ELIGIBLE_STATES"
 EXPECTED_ISOMERIC_INCHIKEY = "YHYKUSGACIYRML-KRWDZBQOSA-N"
-EXPECTED_RAW_TREE = {"file_count": 176, "tree_sha256": "23b883f7d880aa511e8bdfe71488415679d51a68816f5fb664660d012e9c5a09"}
-EXPECTED_CONTRACT_PIN = {"bytes": 17372, "sha256": "004b1a5d2d743cb6a47ed35450f13ea5980f3d67f40fc1e709beba2dbce080c8"}
-EXPECTED_CONTRACT_MD_PIN = {"bytes": 8659, "sha256": "ad039d38cedaaee85e93ffbcc4da5b4e245e2adcdd0d923a04a7a026e86adb3d"}
+EXPECTED_RAW_TREE = {'file_count': 288, 'tree_sha256': '223f48869c3e640071ec923c72601b336cbd680fa270c12499404cd813082288'}
+EXPECTED_CONTRACT_PIN = {'bytes': 21021, 'sha256': 'd6714fd7932d1d5e88570cceae6964c1c669ee93d192df16820169c8cd7135bc'}
+EXPECTED_CONTRACT_MD_PIN = {'bytes': 10612, 'sha256': 'bfe7298d8b895e68b2af5b2526f232bf73b29e6ca1875e7c867c4a11a2e5a805'}
 EXPECTED_PARAMS_PIN = {"bytes": 5634, "sha256": "6ab19b6fa46cb7128c549eb831ecb462440ec1c847f538d24eacfbe47d734446"}
 EXPECTED_PYROSETTA_VERSION = "2026.29+releasequarterly.80a0635615"
 EXPECTED_PYROSETTA_WHEEL_SHA = "bf5a3efc48386e644b18ec0a02ed172fde6fa62da0a0c933c6ab61ad34b46aa0"
@@ -96,6 +96,8 @@ EXPECTED_FLAGS = {
     "no_repacking_or_fastrelax": True, "no_cartesian_ensemble_expansion": True,
     "no_loop_rebuilding": True, "no_deposited_coordinate_restraints": True,
     "neutral_ccd_protomer_only": True, "original_plddt_pae_linked": True,
+    "refined_ligand_geometry_clean": False, "ligand_geometry_outliers_remain": True,
+    "geometry_cleanliness_blocker": True,
 }
 SLOTS = [
     ("7D2V_seed20261221", "7D2V", "BACE1", 20261221, "b8bdf68abac70379d2b905fc4b5df0ca0718478c246c16126bc071a7c10644a3", 282103),
@@ -127,6 +129,15 @@ EXPECTED_UNRESOLVED = {
         {"auth_range": [398, 398], "label_range": [386, 386], "sequence": "A", "terminal": True},
     ],
 }
+EXPECTED_TERMINAL_TAILS = {
+    "7D2V": [
+        {"auth_range": [-22, -6], "label_range": [1, 17], "sequence": "GSHMLPRETDEEPEEPG"},
+        {"auth_range": [386, 393], "label_range": [409, 416], "sequence": "IPQTDEST"},
+    ],
+    "7D5B": [],
+}
+EXPECTED_VALIDATION_ARTIFACT_COUNT = 200
+EXPECTED_EXTENSION_VERSION = "wave16-refinement-origin-extension/2"
 EXPECTED_LIGAND_HEAVY = [
     "C1", "C2", "C3", "C4", "S5", "N6", "C7", "N8", "N9", "C10", "O11", "O12",
     "C13", "C14", "C15", "C16", "C17", "F18", "N19", "C20", "C21", "C22", "N23",
@@ -230,8 +241,102 @@ def load_strict(path: Path) -> Any:
     return json.loads(read_bytes_retry(path).decode("utf-8"), object_pairs_hook=pairs_no_duplicates, parse_constant=no_constant)
 
 
+def load_jsonl_strict(path: Path) -> list[Any]:
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        out.append(json.loads(line, object_pairs_hook=pairs_no_duplicates, parse_constant=no_constant))
+    return out
+
+
+def parse_mp_geo_counts(path: Path, summary_total: int) -> dict[str, int]:
+    lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    bonds = angles = other = 0
+    for line in lines:
+        parts = line.split(":")
+        atom_part = parts[6] if len(parts) > 6 else ""
+        if "--" in atom_part:
+            bonds += 1
+        elif "-" in atom_part:
+            angles += 1
+        else:
+            other += 1
+    require(len(lines) == summary_total, f"mp_geo line count drift: {path}")
+    require(other == 0, f"mp_geo line class could not be split: {path}")
+    return {"bond": bonds, "angle": angles, "other": other, "combined": len(lines)}
+
+
+def range_drift_stats(atoms_in: list[dict[str, Any]], atoms_out: list[dict[str, Any]],
+                      label_range: list[int], auth_range: list[int], sequence: str) -> dict[str, Any]:
+    lo, hi = label_range
+    pairs = [(a0, a1) for a0, a1 in zip(atoms_in, atoms_out)
+             if a0["group"] == "ATOM" and a0["chain"] == "A" and lo <= int(a0["label_seq"]) <= hi]
+    all_d = [float(np.linalg.norm(a1["xyz"] - a0["xyz"])) for a0, a1 in pairs]
+    bb = [float(np.linalg.norm(a1["xyz"] - a0["xyz"])) for a0, a1 in pairs if a0["atom"] in ("N", "CA", "C", "O")]
+    sc = [float(np.linalg.norm(a1["xyz"] - a0["xyz"])) for a0, a1 in pairs if a0["atom"] not in ("N", "CA", "C", "O")]
+    return {
+        "auth_range": auth_range, "label_range": label_range, "sequence": sequence,
+        "atom_count": len(pairs),
+        "mean_angstrom": float(np.mean(all_d)) if all_d else None,
+        "max_angstrom": float(np.max(all_d)) if all_d else None,
+        "all_atom_mean_angstrom": float(np.mean(all_d)) if all_d else None,
+        "all_atom_max_angstrom": float(np.max(all_d)) if all_d else None,
+        "backbone_mean_angstrom": float(np.mean(bb)) if bb else None,
+        "backbone_max_angstrom": float(np.max(bb)) if bb else None,
+        "sidechain_mean_angstrom": float(np.mean(sc)) if sc else None,
+        "sidechain_max_angstrom": float(np.max(sc)) if sc else None,
+    }
+
+
+def expected_anchors(by_res: dict[int, dict[str, dict[str, Any]]], pdb_id: str,
+                     target_sequence: str, offset: int) -> list[dict[str, Any]]:
+    nres = 416 if pdb_id == "7D2V" else 386
+    anchors = []
+    for entry in EXPECTED_UNRESOLVED[pdb_id]:
+        a, b = entry["label_range"]
+        if a - 1 >= 1 and a - 1 in by_res:
+            rn = by_res[a - 1][next(iter(by_res[a - 1]))]["comp"]
+            expected = ONE[target_sequence[a - 2]]
+            anchors.append({"range": f"{a}-{b}", "role": "before", "label_seq": a - 1,
+                            "auth_seq": (a - 1) + offset, "expected_resname": expected,
+                            "model_resname": rn, "present": True, "matches_expected": rn == expected})
+        if b + 1 <= nres and b + 1 in by_res:
+            rn = by_res[b + 1][next(iter(by_res[b + 1]))]["comp"]
+            expected = ONE[target_sequence[b]]
+            anchors.append({"range": f"{a}-{b}", "role": "after", "label_seq": b + 1,
+                            "auth_seq": (b + 1) + offset, "expected_resname": expected,
+                            "model_resname": rn, "present": True, "matches_expected": rn == expected})
+    return anchors
+
+
+def resolve_safe(base: Path, rel: str) -> Path:
+    require(isinstance(rel, str) and rel and not Path(rel).is_absolute(), f"unsafe relative path: {rel}")
+    base_res = base.resolve()
+    candidate = (base_res / rel).resolve()
+    require(candidate == base_res or base_res in candidate.parents, f"path escapes base: {rel}")
+    return candidate
+
+
 def close(a: float, b: float, tol: float = 1e-9) -> bool:
     return abs(float(a) - float(b)) <= tol
+
+
+def assert_close_struct(a: Any, b: Any, tol: float = 1e-7, label: str = "structure") -> None:
+    if isinstance(a, bool) or isinstance(b, bool):
+        require(a is b, f"{label} bool drift: {a} != {b}")
+    elif isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        require(close(a, b, tol), f"{label} numeric drift: {a} != {b}")
+    elif isinstance(a, dict) and isinstance(b, dict):
+        require(set(a) == set(b), f"{label} key set drift: {sorted(set(a) ^ set(b))}")
+        for k in sorted(a):
+            assert_close_struct(a[k], b[k], tol, f"{label}.{k}")
+    elif isinstance(a, list) and isinstance(b, list):
+        require(len(a) == len(b), f"{label} length drift: {len(a)} != {len(b)}")
+        for i, (x, y) in enumerate(zip(a, b)):
+            assert_close_struct(x, y, tol, f"{label}[{i}]")
+    else:
+        require(a == b, f"{label} drift: {a!r} != {b!r}")
 
 
 def read_loops(path: Path) -> list[tuple[str, list[dict[str, str]]]]:
@@ -627,15 +732,27 @@ def verify_ligand_raw_and_coords(raw_state: Path, model_sha: str, pdb_id: str, l
     require(rd_re["smiles"] == rd["smiles_from_coordinates_3d"] == expected_cat["rdkit"]["smiles"], "RDKit smiles drift")
     require(rd_re["chiral_centers"] == rd["chiral_centers"] == expected_cat["rdkit"]["chiral_centers"], "RDKit chiral centers drift")
     require(rd_re["observed_atom_count"] == 28 == expected_cat["atom_count"], "RDKit atom count drift")
+    require(expected_cat["validator_execution_completed"] is True
+            and expected_cat["topology_and_chirality_identity_checks_passed"] is True
+            and expected_cat["ligand_geometry_clean"] is all(b == 0 for b in expected_cat["cctbx_ligand_outlier_counts"].values())
+            and expected_cat["geometry_cleanliness"] == ("clean" if expected_cat["ligand_geometry_clean"] else "not_clean"),
+            "ligand validator-execution vs geometry-cleanliness drift")
+    for cname in ("bonds", "angles", "dihedrals", "chiralities", "planarities"):
+        require(expected_cat["cctbx_ligand_outlier_counts"][cname] == {
+            "bonds": expected_cat["cctbx_ligand_bond_outlier_count"],
+            "angles": expected_cat["cctbx_ligand_angle_outlier_count"],
+            "dihedrals": expected_cat["cctbx_ligand_dihedral_outlier_count"],
+            "chiralities": expected_cat["cctbx_ligand_chirality_outlier_count"],
+            "planarities": expected_cat["cctbx_ligand_planarity_outlier_count"],
+        }[cname], f"ligand outlier count field drift: {cname}")
     return rd_re
 
 
 def raw_restraint_classes(path: Path) -> dict[str, Any]:
     classes = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.strip().startswith("{"):
+    for obj in load_jsonl_strict(path):
+        if not isinstance(obj, dict) or "restraint_class" not in obj:
             continue
-        obj = json.loads(line)
         name = obj["restraint_class"]
         summary = obj["summary_results"][""]
         flats = obj.get("flat_results") or []
@@ -665,17 +782,35 @@ def _cached_live_sha(path: Path) -> str:
     return _LIVE_HASH_CACHE[key]
 
 
-def verify_live_external_files_if_present(source_prov: dict[str, Any], env_doc: dict[str, Any]) -> None:
-    checked = []
+def _check_live_pin(path: Path, pin: dict[str, Any], label: str) -> None:
+    st = path.stat()
+    require(st.st_size == pin["bytes"] and _cached_live_sha(path) == pin["sha256"], f"live external drift: {label} ({path})")
+
+
+def verify_live_external_evidence(inputs_doc: dict[str, Any], trial_index: dict[str, Any],
+                                  validation_index: dict[str, Any], source_prov: dict[str, Any],
+                                  env_doc: dict[str, Any], repo_root: Path = REPO_ROOT,
+                                  external_root: Path | None = None) -> dict[str, int]:
+    checked = 0
+    if external_root is None:
+        external_root = Path(source_prov.get("external_root", "/tmp/bace-esmfold2-refinement-run-2026-12-17"))
+    ext = Path(external_root).resolve()
+    repo = Path(repo_root).resolve()
 
     def walk(obj):
+        nonlocal checked
         if isinstance(obj, dict):
-            if "path" in obj and "bytes" in obj and "sha256" in obj and isinstance(obj["path"], str) and obj["path"].startswith("/"):
-                p = Path(obj["path"])
+            for key in ("path", "external_path"):
+                if key in obj and "bytes" in obj and "sha256" in obj and isinstance(obj[key], str):
+                    p = Path(obj[key])
+                    if p.is_file():
+                        _check_live_pin(p, obj, key)
+                        checked += 1
+            if "repo_relative_path" in obj and "bytes" in obj and "sha256" in obj:
+                p = resolve_safe(repo, obj["repo_relative_path"])
                 if p.is_file():
-                    st = p.stat()
-                    require(st.st_size == obj["bytes"] and _cached_live_sha(p) == obj["sha256"], f"live external drift: {obj['path']}")
-                    checked.append(str(p))
+                    _check_live_pin(p, obj, "repo_relative_path")
+                    checked += 1
             for v in obj.values():
                 walk(v)
         elif isinstance(obj, list):
@@ -684,6 +819,59 @@ def verify_live_external_files_if_present(source_prov: dict[str, Any], env_doc: 
 
     walk(env_doc)
     walk(source_prov)
+    walk(inputs_doc)
+    walk(trial_index)
+    # Explicit confidence-array external_path pins.
+    for slot, pin in inputs_doc["confidence_arrays_link"]["slots"].items():
+        require("external_path" in pin and "bytes" in pin and "sha256" in pin, f"confidence pin shape drift: {slot}")
+        cp = Path(pin["external_path"])
+        if cp.is_file():
+            _check_live_pin(cp, pin, f"confidence_arrays:{slot}")
+            checked += 1
+    # Every trial_index retained artifact and relative path pin.
+    for entry in trial_index["entries"]:
+        slot = entry["slot_id"]
+        for obj in (entry.get("input_cif"), entry.get("bridge", {}).get("input_pdb")):
+            if isinstance(obj, dict) and "path" in obj:
+                p = resolve_safe(ext, obj["path"])
+                if p.is_file():
+                    _check_live_pin(p, obj, f"trial_index:{slot}:{obj['path']}")
+                    checked += 1
+        slot_base = ext / "runs" / slot
+        for rel, pin in entry.get("retained_artifacts", {}).items():
+            p = resolve_safe(slot_base, rel)
+            if p.is_file():
+                _check_live_pin(p, pin, f"trial_index:{slot}:{rel}")
+                checked += 1
+        for relkey in ("input_cif",):
+            pass
+    # Every validation_index artifact, summary, driver log and model pin.
+    for entry in validation_index["entries"]:
+        slot = entry["slot_id"]
+        for state, st in entry["states"].items():
+            if "artifacts" not in st:
+                continue
+            mp = Path(st["model"])
+            if mp.is_file():
+                mp_res = mp.resolve()
+                require(mp_res == repo or repo in mp_res.parents or mp_res == ext or ext in mp_res.parents,
+                        f"validation model path outside allowed roots: {mp}")
+                _check_live_pin(mp, {"bytes": st["model_bytes"], "sha256": st["model_sha256"]}, f"validation:{slot}:{state}:model")
+                checked += 1
+            for relkey, shakey in (("summary_path", "summary_sha256"), ("driver_log", "driver_log_sha256")):
+                rel = st.get(relkey)
+                if rel:
+                    p = resolve_safe(ext, rel)
+                    if p.is_file():
+                        _check_live_pin(p, {"bytes": p.stat().st_size, "sha256": st[shakey]}, f"validation:{slot}:{state}:{relkey}")
+                        checked += 1
+            base = ext / "validation" / slot / state
+            for rel, pin in st["artifacts"].items():
+                p = resolve_safe(base, rel)
+                if p.is_file():
+                    _check_live_pin(p, pin, f"validation:{slot}:{state}:{rel}")
+                    checked += 1
+    # Environment/license/provisioning pins.
     py = env_doc["pyrosetta"]
     require(py["version"] == EXPECTED_PYROSETTA_VERSION, "PyRosetta version pin drift")
     require(py["wheel"]["sha256"] == EXPECTED_PYROSETTA_WHEEL_SHA, "PyRosetta wheel pin drift")
@@ -706,6 +894,7 @@ def verify_live_external_files_if_present(source_prov: dict[str, Any], env_doc: 
     require(env_doc["prior_external_roots_untouched"] == [
         "/tmp/bace-esmfold2-bace-run-2026-12-17", "/tmp/bace-esmfold2-provision-2026-12-17",
         "/tmp/bace-provisioning-smoke-20261216T2140Z"], "prior external root list drift")
+    return {"checked_count": checked}
 
 
 def verify_preflight(raw_dir: Path, preflight: dict[str, Any]) -> None:
@@ -742,7 +931,22 @@ def verify_preflight(raw_dir: Path, preflight: dict[str, Any]) -> None:
     require({tuple(x["label_pair"]) for x in tiny["disulfides"]} == {(3, 40), (4, 32), (16, 26)}, "tiny disulfides drift")
     require((raw_dir / "preflight/attempt1-failed/attempts.json").is_file(), "failed preflight attempt history not retained")
     failed_hist = load_strict(raw_dir / "preflight/attempt1-failed/attempts.json")
-    require(failed_hist["failed_count"] == 3, "failed preflight history count drift")
+    require(failed_hist["attempt_count"] == 14 and failed_hist["passed_count"] == 11 and failed_hist["failed_count"] == 3,
+            "failed preflight history count drift")
+    failed_ids = sorted(a["attempt_id"] for a in failed_hist["attempts"] if a["status"] == "failed")
+    require(failed_ids == ["bace_7D2V_read_score", "bace_7D5B_read_score", "tiny_preflight"],
+            "failed preflight history ids drift")
+    fr = load_strict(raw_dir / "provenance/failure_retention.json")
+    fh = fr["preflight_failed_attempt_history"]
+    require(fh["attempt_count"] == 14 and fh["passed_count"] == 11 and fh["failed_count"] == 3
+            and sorted(fh["failed_attempt_ids"]) == failed_ids
+            and fh["tiny_preflight_post_minimization_output"] is True
+            and fh["bace_read_score_minimized"] is False
+            and fh["bace_read_score_coordinate_output_written"] is False
+            and "AtomID" in fh["cause"] and "JSON" in fh["cause"]
+            and "Only tiny_preflight was post-minimization" in fh["cause"]
+            and "read/score-only mode (no minimization, no coordinate output)" in fh["cause"],
+            "failed preflight wording/counts drift")
     for pdb in ("7D2V", "7D5B"):
         rs = load_strict(raw_dir / "preflight/bace" / pdb / "read_score/preflight_result.json")
         require(rs["status"] == "passed" and rs["minimized"] is False and rs["coordinate_output_written"] is False,
@@ -809,6 +1013,9 @@ def verify_trials_and_caps(raw_dir: Path, trial_index: dict[str, Any], contract:
                 and proto["ligand_sampling_or_translation_used"] is False
                 and proto["deposited_coordinate_restraints_used"] is False
                 and proto["protonation_or_tautomer_change_used"] is False, f"prohibited operation flag drift: {slot}")
+        require(load_strict(raw_dir / "trials" / slot / "scores.json") == entry["scores"], f"raw trial scores drift: {slot}")
+        require(load_strict(raw_dir / "trials" / slot / "status.json") == entry["child_status"], f"raw trial status drift: {slot}")
+        require(load_strict(raw_dir / "trials" / slot / "bounded-run.json") == entry["wrapper"], f"raw bounded-run drift: {slot}")
     # cap arithmetic
     attempted = sum(1 for e in entries if e["status"] != "NOT_ATTEMPTED_TOTAL_BUDGET")
     consumed = contract["prior_consumed_model_slots"] + attempted
@@ -826,8 +1033,7 @@ def verify_trials_and_caps(raw_dir: Path, trial_index: dict[str, Any], contract:
     require(receipt["settings"]["attempts_per_slot"] == 1 and receipt["settings"]["retries_allowed"] is False
             and receipt["settings"]["retry_count"] == 0, "receipt attempt/retry settings drift")
     require(receipt["settings"]["resource_limits"] == contract["resource_limits"], "receipt resource limits drift")
-    require(receipt["refinement_results"]["slots"] == receipt["refinement_results"]["slots"]
-            and set(receipt["refinement_results"]["slots"]) == set(SLOT_IDS)
+    require(set(receipt["refinement_results"]["slots"]) == set(SLOT_IDS)
             and len(receipt["refinement_results"]["slots"]) == 4, "receipt refinement slots drift")
 
 
@@ -845,6 +1051,24 @@ def verify_coordinate_analysis(raw_dir: Path, receipt: dict[str, Any], slot_inv:
     require(sha(REPO_ROOT / "analysis/bace-verubecestat-redocking-run-2026-12-15/native-contact-reports/7D2V-native-contact-report.json") == EXPECTED_WAVE12_7D2V_SHA, "7D2V native report pin drift")
     require(sha(REPO_ROOT / "analysis/bace-verubecestat-redocking-run-2026-12-15/native-contact-reports/7D5B-native-contact-report.json") == EXPECTED_WAVE12_7D5B_SHA, "7D5B native report pin drift")
     inputs_doc = load_strict(raw_dir / "provenance/inputs.json")
+    validation_index = load_strict(raw_dir / "provenance/validation_index.json")
+    raw_artifacts = receipt["raw_artifacts"]
+    raw_val_files = {p.relative_to(raw_dir).as_posix() for p in (raw_dir / "validation").rglob("*") if p.is_file()}
+    indexed_raw_val_files = set()
+    indexed_count = 0
+    for ve in validation_index["entries"]:
+        for state, st in ve["states"].items():
+            if "artifacts" not in st:
+                continue
+            for rel, pin in st["artifacts"].items():
+                rrel = f"validation/{ve['slot_id']}/{state}/{rel}"
+                require(rrel in raw_artifacts and raw_artifacts[rrel] == pin and meta(raw_dir / rrel) == pin,
+                        f"raw validation artifact incomplete/drift: {rrel}")
+                indexed_raw_val_files.add(rrel)
+                indexed_count += 1
+    require(indexed_count == EXPECTED_VALIDATION_ARTIFACT_COUNT == len(indexed_raw_val_files),
+            "validation artifact count drift")
+    require(raw_val_files == indexed_raw_val_files, "raw validation artifact inventory mismatch")
     ref_metrics = {}
     for slot, pdb_id, target_name, seed, isha, ibytes in SLOTS:
         inp = next(x for x in inputs_doc["inputs"] if x["slot_id"] == slot)
@@ -898,6 +1122,17 @@ def verify_coordinate_analysis(raw_dir: Path, receipt: dict[str, Any], slot_inv:
         require(all(e["origin"] == "H" for e in lslot["hydrogen_groups"]), f"hydrogen origin drift: {slot}")
         require(lslot["terminal_oxt_in_full_atom_trace"] == (416 if pdb_id == "7D2V" else 386)
                 and lslot["terminal_oxt_excluded_from_refined_cif"] is True, f"OXT ledger drift: {slot}")
+        target_offset_oxt = int(targets["targets"][pdb_id]["auth_offset_from_label"])
+        expected_oxt = [{
+            "chain": oxt[0]["chain"], "label_seq": 416 if pdb_id == "7D2V" else 386,
+            "auth_seq": (416 if pdb_id == "7D2V" else 386) + target_offset_oxt,
+            "resname": oxt[0]["comp"], "atom": "OXT", "element": "O",
+            "xyz": [float(round(float(x), 3)) for x in oxt[0]["xyz"]],
+            "origin": "non_input_terminal_atom", "non_input": True,
+            "in_full_atom_trace": True, "excluded_from_refined_cif": True,
+        }]
+        require(lslot.get("terminal_oxt_atoms") == expected_oxt, f"explicit terminal OXT records drift: {slot}")
+        require(all(a["atom"] != "OXT" for a in out_atoms), "OXT leaked into refined CIF")
         ledger_atoms = {}
         for e in lslot["output_atoms"]:
             key = (e["group"], e["chain"], int(e["label_seq"]), e["resname"], e["atom"], e["element"])
@@ -907,6 +1142,8 @@ def verify_coordinate_analysis(raw_dir: Path, receipt: dict[str, Any], slot_inv:
         require(set(e["output_origin"] for e in lslot["output_atoms"]) <= {"relaxed", "predicted_hypothesis", "H"}, "origin vocabulary drift")
         require(all(e["source_origin"] == "predicted_hypothesis" and e["never_observed_deposited"] is True for e in lslot["output_atoms"]), "origin source/never-observed drift")
         # recompute heavy displacement / drift
+        unresolved_labels = {f"{x['label_range'][0]}-{x['label_range'][1]}": x for x in EXPECTED_UNRESOLVED[pdb_id]}
+        tail_labels = {f"{x['label_range'][0]}-{x['label_range'][1]}": x for x in EXPECTED_TERMINAL_TAILS[pdb_id]}
         per_res_max = {}
         drift_all, drift_bb, drift_sc, drift_lig = [], [], [], []
         unres_labels = {k: e for k, e in {f"{x['label_range'][0]}-{x['label_range'][1]}": x for x in EXPECTED_UNRESOLVED[pdb_id]}.items()}
@@ -921,6 +1158,16 @@ def verify_coordinate_analysis(raw_dir: Path, receipt: dict[str, Any], slot_inv:
             require(close(e["displacement_angstrom"], d, 1e-8), f"ledger displacement drift: {slot} {key}")
             require(e["moved"] is moved, f"ledger moved flag drift: {slot} {key}")
             require(e["output_origin"] == ("relaxed" if moved else "predicted_hypothesis"), f"ledger output origin drift: {slot} {key}")
+            label_i = int(a1["label_seq"])
+            if a1["group"] != "ATOM":
+                exp_region = "ligand_66F"
+            elif any(u["label_range"][0] <= label_i <= u["label_range"][1] for u in unresolved_labels.values()):
+                exp_region = "unresolved_loop_or_declared_unresolved"
+            elif any(t["label_range"][0] <= label_i <= t["label_range"][1] for t in tail_labels.values()):
+                exp_region = "terminal_unobserved_tail"
+            else:
+                exp_region = "resolved_region"
+            require(e.get("drift_region") == exp_region, f"ledger drift_region drift: {slot} {key}")
             if moved:
                 moved_count += 1
             drift_all.append(d)
@@ -945,6 +1192,11 @@ def verify_coordinate_analysis(raw_dir: Path, receipt: dict[str, Any], slot_inv:
         require(moved_count == sum(1 for e in lslot["output_atoms"] if e["output_origin"] == "relaxed")
                 == lslot["output_origin_counts"]["relaxed"], f"moved count drift: {slot}")
         require(lslot["output_origin_counts"]["predicted_hypothesis"] == sum(1 for e in lslot["output_atoms"] if e["output_origin"] == "predicted_hypothesis"), f"unmoved count drift: {slot}")
+        exp_drift_region_counts = {
+            region: sum(1 for e in lslot["output_atoms"] if e["drift_region"] == region)
+            for region in ("resolved_region", "unresolved_loop_or_declared_unresolved", "terminal_unobserved_tail", "ligand_66F")
+        }
+        require(lslot.get("drift_region_counts") == exp_drift_region_counts, f"ledger drift region counts drift: {slot}")
         require(paired["slots"][slot]["slot_id"] == slot and paired["slots"][slot]["pdb_id"] == pdb_id
                 and paired["slots"][slot]["target"] == target_name and paired["slots"][slot]["input_seed"] == seed
                 and paired["slots"][slot]["input_prediction_sha256"] == isha
@@ -969,12 +1221,38 @@ def verify_coordinate_analysis(raw_dir: Path, receipt: dict[str, Any], slot_inv:
                 and all(close(disp_ref["per_residue_max_drift_angstrom"][k], per_res_max[k], 1e-9) for k in per_res_max),
                 f"per-residue drift drift: {slot}")
         require(all(close(v, 0.0, 1e-9) for v in disp_unref["per_residue_max_drift_angstrom"].values()), f"unrefined self drift drift: {slot}")
-        for urange, uentry in unres_labels.items():
-            vals = unres_vals[urange]
-            matches = [x for x in disp_ref["unresolved_region_drift"] if x["label_range"] == uentry["label_range"]]
-            require(len(matches) == 1, f"missing unresolved drift range: {slot} {urange}")
-            require(close(matches[0]["mean_angstrom"], float(np.mean(vals)), 1e-9)
-                    and close(matches[0]["max_angstrom"], float(np.max(vals)), 1e-9), f"unresolved drift drift: {slot} {urange}")
+        loop_expected_ranges = [
+            range_drift_stats(in_atoms, out_atoms, u["label_range"], u["auth_range"], u["sequence"])
+            for u in EXPECTED_UNRESOLVED[pdb_id]
+        ]
+        tail_expected_ranges = []
+        for t in EXPECTED_TERMINAL_TAILS[pdb_id]:
+            rr = range_drift_stats(in_atoms, out_atoms, t["label_range"], t["auth_range"], t["sequence"])
+            rr["tighter_unresolved_restraint_applied"] = False
+            rr["only_global_backbone_restraint_applied"] = True
+            tail_expected_ranges.append(rr)
+        assert_close_struct(disp_ref["loop_drift"]["ranges"], loop_expected_ranges, 1e-7, f"loop drift ranges:{slot}")
+        assert_close_struct(disp_ref["terminal_tail_drift"]["ranges"], tail_expected_ranges, 1e-7, f"terminal tail drift ranges:{slot}")
+        loop_max_all = max((r["all_atom_max_angstrom"] for r in loop_expected_ranges), default=None)
+        loop_max_bb = max((r["backbone_max_angstrom"] for r in loop_expected_ranges), default=None)
+        tail_max_all = max((r["all_atom_max_angstrom"] for r in tail_expected_ranges), default=None)
+        tail_max_bb = max((r["backbone_max_angstrom"] for r in tail_expected_ranges), default=None)
+        assert_close_struct(disp_ref["loop_drift"]["max_all_atom_angstrom"], loop_max_all, 1e-7, f"loop max all:{slot}")
+        assert_close_struct(disp_ref["loop_drift"]["max_backbone_angstrom"], loop_max_bb, 1e-7, f"loop max bb:{slot}")
+        assert_close_struct(disp_ref["terminal_tail_drift"]["max_all_atom_angstrom"], tail_max_all, 1e-7, f"tail max all:{slot}")
+        assert_close_struct(disp_ref["terminal_tail_drift"]["max_backbone_angstrom"], tail_max_bb, 1e-7, f"tail max bb:{slot}")
+        require(disp_ref["terminal_tail_drift"]["executed_tighter_unresolved_restraint_included"] is False,
+                f"terminal tail restraint truth drift: {slot}")
+        require(disp_ref["unresolved_region_drift"] == disp_ref["loop_drift"]["ranges"], "loop alias drift")
+        assert_close_struct(lslot.get("loop_drift"), disp_ref["loop_drift"], 1e-7, f"ledger loop drift:{slot}")
+        assert_close_struct(lslot.get("terminal_tail_drift"), disp_ref["terminal_tail_drift"], 1e-7, f"ledger tail drift:{slot}")
+        # unrefined zero drift ranges / maxima
+        for zr in disp_unref["loop_drift"]["ranges"] + disp_unref["terminal_tail_drift"]["ranges"]:
+            require((zr["all_atom_max_angstrom"] == 0.0 and zr["backbone_max_angstrom"] == 0.0
+                     and zr["all_atom_mean_angstrom"] == 0.0 and zr["backbone_mean_angstrom"] == 0.0),
+                    f"unrefined zero drift range drift: {slot}")
+        require(disp_unref["loop_drift"]["max_all_atom_angstrom"] == 0.0
+                and disp_unref["terminal_tail_drift"]["max_all_atom_angstrom"] == 0.0, f"unrefined drift maxima drift: {slot}")
         # recompute deposited reference metrics independently
         target = targets["targets"][pdb_id]
         dep_atoms = parse_cif_atoms(REPO_ROOT / "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs" / f"{pdb_id}.cif")
@@ -1030,7 +1308,33 @@ def verify_coordinate_analysis(raw_dir: Path, receipt: dict[str, Any], slot_inv:
                     and st_cat["topology"]["ligand_rdkit_isomeric_inchikey"] == EXPECTED_ISOMERIC_INCHIKEY, f"topology category drift: {slot} {state}")
             require(st_cat["continuity"]["peptide_bonds_complete"] is True and st_cat["continuity"]["peptide_bond_count"] == (415 if pdb_id == "7D2V" else 385), f"continuity category drift: {slot} {state}")
             require(st_cat["closure"]["all_unresolved_ranges_closed"] is True, f"closure category drift: {slot} {state}")
-            require(st_cat["anchors"]["all_anchor_residues_present"] is True and st_cat["anchors"]["anchor_count"] == len(st_cat["anchors"]["anchors"]), f"anchors category drift: {slot} {state}")
+            exp_anchors = expected_anchors(m["by_res"], pdb_id, target["input_sequence"], offset)
+            assert_close_struct(st_cat["anchors"]["anchors"], exp_anchors, 0.0, f"anchors list:{slot}:{state}")
+            require(st_cat["anchors"]["anchor_count"] == len(exp_anchors)
+                    == st_cat["anchors"]["expected_anchor_count"]
+                    and st_cat["anchors"]["all_anchor_residues_present"] is True,
+                    f"anchors category drift: {slot} {state}")
+            exp_loop_keys = {f"{e['label_range'][0]}-{e['label_range'][1]}" for e in EXPECTED_UNRESOLVED[pdb_id]}
+            require(set(st_cat["closure"]["unresolved_ranges"]) == exp_loop_keys, f"closure range set drift: {slot} {state}")
+            for e in EXPECTED_UNRESOLVED[pdb_id]:
+                keyrange = f"{e['label_range'][0]}-{e['label_range'][1]}"
+                cr = st_cat["closure"]["unresolved_ranges"][keyrange]
+                lo, hi = e["label_range"]
+                model_seq = "".join(THREE[next(iter({x["comp"] for x in m["by_res"][i].values()}))] for i in range(lo, hi + 1))
+                require(cr["expected_sequence"] == e["sequence"] and cr["model_sequence"] == model_seq
+                        and cr["sequence_exact"] is True and cr["closed_to_flanks"] is True,
+                        f"closure content drift: {slot} {state} {keyrange}")
+            mp_counts = parse_mp_geo_counts(sdir / "cctbx-mp_geo.log", int(v["mp_geo"]["outlier_line_count"]))
+            require(st_cat["bonds"]["mp_geo_bond_outlier_line_count"] == mp_counts["bond"]
+                    and st_cat["bonds"]["mp_geo_combined_outlier_line_count"] == mp_counts["combined"]
+                    and st_cat["angles"]["mp_geo_angle_outlier_line_count"] == mp_counts["angle"]
+                    and st_cat["angles"]["mp_geo_combined_outlier_line_count"] == mp_counts["combined"],
+                    f"mp_geo split counts drift: {slot} {state}")
+            require("mp_geo_outlier_line_count" not in st_cat["bonds"]
+                    and "mp_geo_outlier_line_count" not in st_cat["angles"], f"ambiguous mp_geo field remains: {slot} {state}")
+            if slot == "7D2V_seed20261221" and state == "refined":
+                require(mp_counts["bond"] == 1 and mp_counts["angle"] == 6,
+                        "7D2V refined mp_geo split must be 1 bond + 6 angle lines")
             for cname in ("bonds", "angles"):
                 require(st_cat[cname]["num_outliers"] == rc[cname]["num_outliers"]
                         and st_cat[cname]["num_total"] == rc[cname]["num_total"]
@@ -1105,6 +1409,92 @@ def verify_coordinate_analysis(raw_dir: Path, receipt: dict[str, Any], slot_inv:
         }
         dd = s["categories"]["observed_predicted_displacement"]["delta"]
         require(req_alias <= set(dd), f"missing displacement paired delta: {slot}")
+        # Full slot_inventory geometry/score validation against paired/raw/trial data.
+        cat = paired["slots"][slot]["categories"]
+        disp_ref = cat["observed_predicted_displacement"]["refined"]["input_vs_refined"]
+        gu, gr = cat["ligand"]["unrefined"], cat["ligand"]["refined"]
+        expected_geo = {
+            "input_vs_refined_heavy_atom_rmsd_angstrom": disp_ref["heavy_atom_rmsd_angstrom"],
+            "input_vs_refined_heavy_atom_max_displacement_angstrom": disp_ref["heavy_atom_max_displacement_angstrom"],
+            "protein_backbone_max_drift_angstrom": disp_ref["protein_backbone_max_angstrom"],
+            "ligand_heavy_rmsd_angstrom": disp_ref["ligand_heavy_rmsd_angstrom"],
+            "ligand_centroid_shift_angstrom": disp_ref["ligand_centroid_shift_angstrom"],
+            "unresolved_region_max_drift_angstrom": disp_ref["loop_drift"]["max_all_atom_angstrom"],
+            "loop_unresolved_max_all_atom_drift_angstrom": disp_ref["loop_drift"]["max_all_atom_angstrom"],
+            "loop_unresolved_max_backbone_drift_angstrom": disp_ref["loop_drift"]["max_backbone_angstrom"],
+            "terminal_tail_max_all_atom_drift_angstrom": disp_ref["terminal_tail_drift"]["max_all_atom_angstrom"],
+            "terminal_tail_max_backbone_drift_angstrom": disp_ref["terminal_tail_drift"]["max_backbone_angstrom"],
+            "terminal_tail_tight_restraints_executed": False,
+            "loop_drift": disp_ref["loop_drift"],
+            "terminal_tail_drift": disp_ref["terminal_tail_drift"],
+            "unresolved_region_drift": disp_ref["unresolved_region_drift"],
+            "clashscore_unrefined": cat["all_atom_clashes"]["unrefined"]["clashscore2"]["clashscore"],
+            "clashscore_refined": cat["all_atom_clashes"]["refined"]["clashscore2"]["clashscore"],
+            "clashscore_delta": cat["all_atom_clashes"]["refined"]["clashscore2"]["clashscore"] - cat["all_atom_clashes"]["unrefined"]["clashscore2"]["clashscore"],
+            "combined_restraints_bonds_outliers_unrefined": cat["bonds"]["unrefined"]["num_outliers"],
+            "combined_restraints_bonds_outliers_refined": cat["bonds"]["refined"]["num_outliers"],
+            "combined_restraints_angles_outliers_unrefined": cat["angles"]["unrefined"]["num_outliers"],
+            "combined_restraints_angles_outliers_refined": cat["angles"]["refined"]["num_outliers"],
+            "ramachandran_outliers_unrefined": cat["ramachandran"]["unrefined"]["ramalyze"]["num_outliers"],
+            "ramachandran_outliers_refined": cat["ramachandran"]["refined"]["ramalyze"]["num_outliers"],
+            "mp_geo_bond_outlier_lines_unrefined": cat["bonds"]["unrefined"]["mp_geo_bond_outlier_line_count"],
+            "mp_geo_bond_outlier_lines_refined": cat["bonds"]["refined"]["mp_geo_bond_outlier_line_count"],
+            "mp_geo_angle_outlier_lines_unrefined": cat["angles"]["unrefined"]["mp_geo_angle_outlier_line_count"],
+            "mp_geo_angle_outlier_lines_refined": cat["angles"]["refined"]["mp_geo_angle_outlier_line_count"],
+            "mp_geo_combined_outlier_lines_unrefined": cat["bonds"]["unrefined"]["mp_geo_combined_outlier_line_count"],
+            "mp_geo_combined_outlier_lines_refined": cat["bonds"]["refined"]["mp_geo_combined_outlier_line_count"],
+            "ligand_cctbx_bonds_over_4esd_unrefined": gu["bonds_over_4esd"],
+            "ligand_cctbx_bonds_over_4esd_refined": gr["bonds_over_4esd"],
+            "ligand_cctbx_outlier_counts_unrefined": gu["cctbx_ligand_outlier_counts"],
+            "ligand_cctbx_outlier_counts_refined": gr["cctbx_ligand_outlier_counts"],
+            "ligand_cctbx_angles_over_4esd_unrefined": gu["angles_over_4esd"],
+            "ligand_cctbx_angles_over_4esd_refined": gr["angles_over_4esd"],
+            "refined_ligand_geometry_clean": gr["ligand_geometry_clean"],
+            "refined_ligand_geometry_cleanliness": gr["geometry_cleanliness"],
+            "residual_refined_ligand_geometry_blocker": not bool(gr["ligand_geometry_clean"]),
+            "deposited_receptor_ca_rmsd_unrefined": cat["observed_predicted_displacement"]["unrefined"]["deposited_alignment"]["receptor_ca_kabsch_rmsd_angstrom"],
+            "deposited_receptor_ca_rmsd_refined": cat["observed_predicted_displacement"]["refined"]["deposited_alignment"]["receptor_ca_kabsch_rmsd_angstrom"],
+            "deposited_ligand_primary_rmsd_unrefined": cat["observed_predicted_displacement"]["unrefined"]["deposited_alignment"]["ligand_primary_optimal_o11_o12_rmsd_angstrom"],
+            "deposited_ligand_primary_rmsd_refined": cat["observed_predicted_displacement"]["refined"]["deposited_alignment"]["ligand_primary_optimal_o11_o12_rmsd_angstrom"],
+            "catalytic_dyad_max_abs_difference_unrefined": cat["observed_predicted_displacement"]["unrefined"]["catalytic_dyad"]["max_abs_difference_angstrom"],
+            "catalytic_dyad_max_abs_difference_refined": cat["observed_predicted_displacement"]["refined"]["catalytic_dyad"]["max_abs_difference_angstrom"],
+            "required_catalytic_contacts_recovered_unrefined": cat["observed_predicted_displacement"]["unrefined"]["required_catalytic_contacts"]["recovered"],
+            "required_catalytic_contacts_recovered_refined": cat["observed_predicted_displacement"]["refined"]["required_catalytic_contacts"]["recovered"],
+            "required_catalytic_contacts_total": cat["observed_predicted_displacement"]["refined"]["required_catalytic_contacts"]["total"],
+            "pocket_clash_pairs_unrefined": cat["observed_predicted_displacement"]["unrefined"]["pocket_plausibility"]["receptor_ligand_clash_pairs_lt_2_2A"],
+            "pocket_clash_pairs_refined": cat["observed_predicted_displacement"]["refined"]["pocket_plausibility"]["receptor_ligand_clash_pairs_lt_2_2A"],
+        }
+        assert_close_struct(inv["geometry_summary"], expected_geo, 1e-7, f"slot geometry summary:{slot}")
+        raw_scores = load_strict(raw_dir / "trials" / slot / "scores.json")
+        raw_status = load_strict(raw_dir / "trials" / slot / "status.json")
+        raw_bounded = load_strict(raw_dir / "trials" / slot / "bounded-run.json")
+        assert_close_struct(inv["score_before_minimization"], raw_scores["score_before_minimization"], 1e-8, f"score before:{slot}")
+        assert_close_struct(inv["score_after_minimization"], raw_scores["score_after_minimization"], 1e-8, f"score after:{slot}")
+        assert_close_struct(inv["score_delta"], raw_scores["score_delta"], 1e-8, f"score delta:{slot}")
+        require(inv["scorefunction"] == raw_scores["scorefunction"] == "ref2015_cart.wts"
+                and inv["scorefunction_sha256"] == raw_scores["scorefunction_sha256"] == EXPECTED_SCOREFUNCTION_SHA
+                and inv["constraint_counts"] == raw_scores["constraint_counts"]
+                and inv["restraint_sd_angstrom"] == raw_scores["restraint_sd_angstrom"]
+                and inv["disulfides"] == raw_scores["disulfides"]
+                and inv["ligand_heavy_atom_count"] == raw_scores["ligand_heavy_atom_count"] == 28
+                and inv["ligand_hydrogen_count"] == raw_scores["ligand_hydrogen_count"] == 17
+                and inv["plddt_b_factor_copied_from_input"] is True
+                and inv["pLDDT_PAE_linked_not_accuracy_evidence"] is True
+                and inv["attempt_number"] == 1
+                and inv["technical_failure"] is False
+                and inv["trial_status"] == raw_status["status"] == "success",
+                f"slot score/provenance fields drift: {slot}")
+        ru = inv["resource_usage"]
+        require(close(ru["wall_seconds"], raw_bounded["elapsed_seconds"], 1e-6)
+                and ru["limits"] == raw_bounded["limits"]
+                and ru["peak_rss_anon_bytes"] == raw_bounded["peak_rss_anon_bytes"]
+                and ru["peak_vm_rss_bytes"] == raw_bounded["peak_vm_rss_bytes"]
+                and ru["peak_vm_peak_bytes"] == raw_bounded["peak_vm_peak_bytes"]
+                and ru["returncode"] == raw_bounded["returncode"]
+                and ru["terminated_reason"] == raw_bounded["terminated_reason"]
+                and ru["timed_out"] == raw_bounded["timed_out"]
+                and ru["memory_limit_exceeded"] == raw_bounded["memory_limit_exceeded"],
+                f"slot resource fields drift: {slot}")
         ref_metrics[slot] = {"moved_count": moved_count, "lig_rmsd": lig_rmsd, "lig_centroid": lig_centroid}
     return ref_metrics
 
@@ -1116,7 +1506,8 @@ def verify_claims_and_historical(receipt: dict[str, Any], hist: dict[str, Any], 
     for key in ("docking_eligible", "eligible_states", "docking_executed", "candidate_promotion_allowed",
                 "all_19_wave13_blockers_unresolved", "wave13_blockers_resolved_count",
                 "synthetic_criterion_owner_approved", "owner_approved_rmsd_threshold",
-                "native_redocking_gates_relaxed"):
+                "native_redocking_gates_relaxed", "refined_ligand_geometry_clean",
+                "ligand_geometry_outliers_remain", "geometry_cleanliness_blocker"):
         require(receipt[key] == EXPECTED_FLAGS[key], f"top-level claim flag drift: {key}")
     require(receipt["unchanged_redocking_gates"] == EXPECTED_UNCHANGED_GATES, "unchanged redocking gates drift")
     require(contract["unchanged_redocking_gates"] == EXPECTED_UNCHANGED_GATES, "contract redocking gates drift")
@@ -1175,9 +1566,233 @@ def verify_claims_and_historical(receipt: dict[str, Any], hist: dict[str, Any], 
             "historical preservation content drift")
 
 
+def verify_receipt_crosschecks(receipt: dict[str, Any], contract: dict[str, Any], env_doc: dict[str, Any],
+                               inputs_doc: dict[str, Any], preflight: dict[str, Any], trial_index: dict[str, Any],
+                               slot_inv: dict[str, Any], paired: dict[str, Any], ledger: dict[str, Any],
+                               hist: dict[str, Any], failure_doc: dict[str, Any], source_doc: dict[str, Any],
+                               raw_dir: Path) -> None:
+    require(receipt["authorization"] == contract["authorization"] and receipt["scope"] == contract["scope"],
+            "receipt authorization/scope drift")
+    require(receipt["contract_sha256"] == meta(raw_dir / "provenance/contract.json")["sha256"], "receipt contract sha drift")
+    settings = receipt["settings"]
+    require(settings["protocol_id"] == contract["protocol"]["protocol_id"]
+            and settings["seed"] == contract["protocol"]["seed"] == 20261222
+            and settings["seed_options"] == contract["protocol"]["seed_options"]
+            and settings["scorefunction"] == env_doc["scorefunction"]
+            and settings["coordinate_constraint_weight"] == 1.0
+            and settings["restraint_sd_angstrom"] == contract["protocol"]["restraints"]
+            and settings["minimizer"] == contract["protocol"]["minimizer"]
+            and settings["prohibited_operations"] == contract["protocol"]["prohibited_operations"]
+            and settings["attempts_per_slot"] == contract["attempts_per_slot"] == 1
+            and settings["retries_allowed"] is contract["retries_allowed"] is False
+            and settings["retry_count"] == contract["retry_count"] == 0
+            and settings["disulfide_pairs_label"] == contract["protocol"]["disulfide_pairs_label"]
+            and settings["unresolved_regions"] == contract["protocol"]["unresolved_regions"]
+            and settings["resource_limits"] == contract["resource_limits"], "receipt settings vs contract/env drift")
+    rr = receipt["refinement_results"]
+    assert_close_struct(rr["slots"], slot_inv["slots"], 1e-7, "receipt slots vs slot_inventory")
+    expected_geom = {slot: slot_inv["slots"][slot]["geometry_summary"] for slot in SLOT_IDS}
+    assert_close_struct(rr["geometry_findings"], expected_geom, 1e-7, "receipt geometry_findings vs slot_inventory")
+    require(rr["successful_refined_output_count"] == 4 == trial_index["successful_slot_count"]
+            and rr["maximum_refined_outputs"] == 4
+            and rr["technical_failed_trial_count"] == trial_index["technical_failed_attempt_count"] == 0
+            and rr["not_attempted_total_budget_count"] == trial_index["not_attempted_total_budget_count"] == 0
+            and close(rr["total_trial_wall_seconds"], trial_index["total_trial_wall_seconds"], 1e-6)
+            and rr["no_selection_by_native_rmsd_contacts_confidence_or_rosetta_score"] is True
+            and rr["geometry_improvement_is_not_experimental_accuracy"] is True,
+            "receipt refinement_results counts drift")
+    gc = rr["geometry_cleanliness"]
+    expected_pair_counts = {
+        slot: {"unrefined": slot_inv["slots"][slot]["geometry_summary"]["ligand_cctbx_outlier_counts_unrefined"],
+               "refined": slot_inv["slots"][slot]["geometry_summary"]["ligand_cctbx_outlier_counts_refined"]}
+        for slot in SLOT_IDS
+    }
+    require(gc["refined_ligand_geometry_clean"] is False and gc["geometry_cleanliness_blocker"] is True
+            and gc["validator_execution_is_not_geometry_cleanliness"] is True
+            and gc["terminal_tail_tight_restraints_executed"] is False, "receipt geometry cleanliness flags drift")
+    assert_close_struct(gc["paired_66F_outlier_counts"], expected_pair_counts, 0.0, "receipt paired 66F counts")
+    assert_close_struct(gc["residual_refined_66F_outlier_counts"],
+                        {slot: expected_pair_counts[slot]["refined"] for slot in SLOT_IDS}, 0.0,
+                        "receipt residual 66F counts")
+    require(gc["terminal_tail_drift_summary"] == {
+        slot: {"max_all_atom_angstrom": slot_inv["slots"][slot]["geometry_summary"]["terminal_tail_max_all_atom_drift_angstrom"],
+               "max_backbone_angstrom": slot_inv["slots"][slot]["geometry_summary"]["terminal_tail_max_backbone_drift_angstrom"],
+               "executed_tighter_unresolved_restraint_included": False} for slot in SLOT_IDS},
+        "receipt terminal tail summary drift")
+    require(gc["loop_drift_summary"] == {
+        slot: {"max_all_atom_angstrom": slot_inv["slots"][slot]["geometry_summary"]["loop_unresolved_max_all_atom_drift_angstrom"],
+               "max_backbone_angstrom": slot_inv["slots"][slot]["geometry_summary"]["loop_unresolved_max_backbone_drift_angstrom"]}
+        for slot in SLOT_IDS}, "receipt loop drift summary drift")
+    # cap block vs contract/trial index
+    cap = receipt["cap_accounting"]
+    attempted = sum(1 for e in trial_index["entries"] if e["status"] != "NOT_ATTEMPTED_TOTAL_BUDGET")
+    consumed = contract["prior_consumed_model_slots"] + attempted
+    require(cap["global_model_cap"] == contract["global_model_cap"] == 30
+            and cap["prior_consumed_model_slots"] == contract["prior_consumed_model_slots"] == 6
+            and cap["planned_refinement_slots"] == contract["planned_refinement_slots"] == 4
+            and cap["attempted_refinement_slots"] == attempted == 4
+            and cap["successful_refinement_slots"] == trial_index["successful_slot_count"] == 4
+            and cap["consumed_total"] == consumed == 10
+            and cap["remaining_global_cap"] == contract["global_model_cap"] - consumed == 20
+            and cap["max_refined_outputs"] == 4 and cap["attempts_per_slot"] == 1
+            and cap["retries_allowed"] is False and cap["retry_count"] == 0
+            and cap["total_budget_exhaustion_status"] == "NOT_ATTEMPTED_TOTAL_BUDGET", "receipt cap cross-check drift")
+    # paired receipt block vs paired doc
+    pv = receipt["paired_validation"]
+    require(pv["file"] == "paired_validation.json" and pv["category_count"] == paired["category_count"] == 15
+            and pv["categories"] == paired["categories"] == CATEGORIES
+            and pv["all_slots_paired_validation_complete"] is True
+            and pv["reduce2_ignore_missing_restraints"] == paired["reduce2_ignore_missing_restraints"] is False
+            and pv["legacy_holton_aggregate_gate_used"] == paired["legacy_holton_aggregate_gate_used"] is False
+            and pv["rdkit_isomeric_identity_recomputed"] is True
+            and pv["ligand_isomeric_inchikey"] == paired["rdkit_isomeric_inchikey_expected"] == EXPECTED_ISOMERIC_INCHIKEY
+            and pv["original_plddt_pae_linked_not_accuracy_evidence"] == paired["original_plddt_pae_linked_not_accuracy_evidence"] is True,
+            "receipt paired_validation block drift")
+    # ledger receipt block vs ledger doc
+    aol = receipt["atom_origin_ledger"]
+    require(aol["file"] == "atom_origin_ledger.json" and aol["extension_version"] == ledger["extension_version"]
+            and aol["vocabulary"] == ledger["vocabulary"] == ["predicted_hypothesis", "relaxed", "H"]
+            and aol["never_relabel_observed_deposited"] == ledger["never_relabel_observed_deposited"] is True
+            and aol["observed_deposited_used_for_prediction_atoms"] == ledger["observed_deposited_used_for_prediction_atoms"] is False,
+            "receipt atom_origin_ledger block drift")
+    expected_aol_counts = {
+        slot: {
+            "input_heavy_atom_count": ledger["slots"][slot]["input_heavy_atom_count"],
+            "output_heavy_atom_count": ledger["slots"][slot]["output_heavy_atom_count"],
+            "output_origin_counts": ledger["slots"][slot]["output_origin_counts"],
+            "hydrogen_count_full_atom_pose": ledger["slots"][slot]["hydrogen_count_full_atom_pose"],
+            "terminal_oxt_excluded_from_refined_cif": ledger["slots"][slot]["terminal_oxt_excluded_from_refined_cif"],
+            "terminal_oxt_entries": len(ledger["slots"][slot]["terminal_oxt_atoms"]),
+            "drift_region_counts": ledger["slots"][slot]["drift_region_counts"],
+        } for slot in SLOT_IDS
+    }
+    require(aol["per_slot_counts"] == expected_aol_counts, "receipt atom-origin summary counts drift")
+    # historical, failure, preflight blocks vs loaded source docs/raw
+    hp = receipt["historical_preservation"]
+    require(hp["file"] == "historical_preservation.json"
+            and hp["historical_artifacts_modified"] == hist["historical_artifacts_modified"] is False
+            and hp["prior_wave15_additive_lanes_unchanged"] == hist["prior_wave15_refinement_lanes_unchanged"] is True
+            and hp["unified_wave_accounting"] == hist["unified_wave_accounting"],
+            "receipt historical_preservation block drift")
+    fb = receipt["failure_retention"]
+    require(fb["file"] == "failure_retention.json"
+            and fb["successful_slot_count"] == failure_doc["successful_slot_count"] == 4
+            and fb["technical_failed_attempt_count"] == failure_doc["technical_failed_attempt_count"] == 0
+            and fb["not_attempted_total_budget_count"] == failure_doc["not_attempted_total_budget_count"] == 0
+            and fb["all_attempts_retained"] == failure_doc["all_attempts_retained"] is True
+            and fb["selection_performed"] == failure_doc["selection_performed"] is False,
+            "receipt failure_retention block drift")
+    rp = receipt["preflight"]
+    require(rp["status"] == preflight["status"] == "PREFLIGHT_PASSED"
+            and rp["attempt_count"] == preflight["attempt_count"] == 14
+            and rp["passed_count"] == preflight["passed_count"] == 14
+            and rp["failed_count"] == preflight["failed_count"] == 0
+            and rp["attempt_ids"] == [a["attempt_id"] for a in preflight["attempts"]]
+            and rp["tiny_fixture_passed"] is True and rp["bace_7D2V_read_score_passed"] is True
+            and rp["bace_7D5B_read_score_passed"] is True
+            and rp["failed_attempt_history_retained"] is True
+            and rp["failed_attempt_history"] == failure_doc["preflight_failed_attempt_history"],
+            "receipt preflight block drift")
+    # source_provenance unconditionally cross-checked
+    sp = source_doc["preflight"]
+    require(sp["status"] == preflight["status"] and sp["attempt_count"] == preflight["attempt_count"] == 14
+            and sp["passed_count"] == preflight["passed_count"] == 14 and sp["failed_count"] == 0
+            and sp["attempt_ids"] == rp["attempt_ids"]
+            and sp["tiny_fixture_passed"] is True and sp["bace_7D2V_read_score_passed"] is True
+            and sp["bace_7D5B_read_score_passed"] is True
+            and sp["failed_attempt_history_retained"] == "preflight/attempt1-failed/attempts.json"
+            and sp["failed_attempt_history"] == failure_doc["preflight_failed_attempt_history"],
+            "source provenance preflight fields drift")
+    require(source_doc["validation_artifacts"] == {
+        "indexed_artifact_count": EXPECTED_VALIDATION_ARTIFACT_COUNT,
+        "raw_validation_artifact_count": EXPECTED_VALIDATION_ARTIFACT_COUNT,
+        "complete": True,
+        "raw_validation_directories_exact": True,
+    }, "source provenance validation artifact summary drift")
+    require(source_doc["contract"]["sha256"] == receipt["contract_sha256"]
+            and source_doc["contract"]["bytes"] == meta(raw_dir / "provenance/contract.json")["bytes"]
+            and source_doc["contract"]["markdown_sha256"] == meta(raw_dir / "provenance/CONTRACT.md")["sha256"],
+            "source provenance contract drift")
+    require(close(source_doc["runtime"]["total_trial_wall_seconds"], trial_index["total_trial_wall_seconds"], 1e-6)
+            and source_doc["runtime"]["limits"] == contract["resource_limits"]
+            and source_doc["runtime"]["per_trial_wall_seconds"] == {e["slot_id"]: e["wall_seconds"] for e in trial_index["entries"]},
+            "source provenance runtime drift")
+    require(source_doc["selection"]["selection_performed"] is False
+            and source_doc["selection"]["native_rmsd_used"] is False
+            and source_doc["selection"]["native_contacts_used"] is False
+            and source_doc["selection"]["confidence_used"] is False
+            and source_doc["selection"]["rosetta_score_used"] is False,
+            "source provenance selection drift")
+    require(source_doc["reporting_corrections"]["preflight_attempt1_counts"] == {
+        "attempt_count": 14, "passed_count": 11, "failed_count": 3,
+        "failed_attempt_ids": failure_doc["preflight_failed_attempt_history"]["failed_attempt_ids"],
+        "cause": failure_doc["preflight_failed_attempt_history"]["cause"],
+        "tiny_post_minimization_output": True,
+        "bace_read_score_minimized": False,
+    }, "source provenance reporting corrections drift")
+
+
+def verify_report_numerics(dossier: Path, slot_inv: dict[str, Any], paired: dict[str, Any],
+                           trial_index: dict[str, Any], failure_doc: dict[str, Any],
+                           receipt: dict[str, Any]) -> None:
+    report = (dossier / "BACE_ESMFOLD2_REFINEMENT.md").read_text(encoding="utf-8")
+    fh = failure_doc["preflight_failed_attempt_history"]
+    for phrase in (
+        "Final preflight status: `PREFLIGHT_PASSED` (14/14 attempts passed)",
+        "11 passed / 3 failed checks (tiny_preflight, bace_7D2V_read_score, bace_7D5B_read_score)",
+        "only tiny_preflight was post-minimization/output",
+        "bace_7D2V_read_score and bace_7D5B_read_score failed in read/score-only mode without minimization or coordinate output",
+        "consumed total 10; remaining global cap 20",
+        "Geometry is NOT clean: residual refined 66F CCTBX dihedral outliers are 5,0,6,6 and planarity outliers are 0,1,1,1",
+        "`refined_ligand_geometry_clean=false`, `ligand_geometry_outliers_remain=true`, `geometry_cleanliness_blocker=true`",
+        fh["cause"],
+    ):
+        require(phrase in report, f"report canonical preflight/geometry text drift: {phrase}")
+    for slot, pdb_id, target_name, seed, isha, ibytes in SLOTS:
+        inv = slot_inv["slots"][slot]
+        geo = inv["geometry_summary"]
+        def fo(v, nd):
+            return "n/a" if v is None else f"{v:.{nd}f}"
+        lig_u = geo["ligand_cctbx_outlier_counts_unrefined"]
+        lig_r = geo["ligand_cctbx_outlier_counts_refined"]
+        required = [
+            f"- `{slot}` ({target_name} {pdb_id}): success, wall {inv['resource_usage']['wall_seconds']:.2f} s",
+            f"RssAnon peak {inv['resource_usage']['peak_rss_anon_bytes']} B, VmRSS peak {inv['resource_usage']['peak_vm_rss_bytes']} B",
+            f"Score {inv['score_before_minimization']:.3f} -> {inv['score_after_minimization']:.3f}",
+            f"Input-vs-refined heavy-atom RMSD {geo['input_vs_refined_heavy_atom_rmsd_angstrom']:.4f} A",
+            f"ligand heavy RMSD {geo['ligand_heavy_rmsd_angstrom']:.4f} A, centroid shift {geo['ligand_centroid_shift_angstrom']:.4f} A",
+            f"backbone max drift {geo['protein_backbone_max_drift_angstrom']:.4f} A",
+            f"loop/declared-unresolved max all-atom drift {geo['loop_unresolved_max_all_atom_drift_angstrom']:.4f} A (backbone max {geo['loop_unresolved_max_backbone_drift_angstrom']:.4f} A)",
+            f"terminal-tail max all-atom drift {fo(geo['terminal_tail_max_all_atom_drift_angstrom'], 4)} A (backbone max {fo(geo['terminal_tail_max_backbone_drift_angstrom'], 4)} A; executed tighter unresolved restraint included=false)",
+            f"Clashscore2 {geo['clashscore_unrefined']:.3f} -> {geo['clashscore_refined']:.3f}",
+            f"combined-restraint bonds outliers {geo['combined_restraints_bonds_outliers_unrefined']} -> {geo['combined_restraints_bonds_outliers_refined']}, angles outliers {geo['combined_restraints_angles_outliers_unrefined']} -> {geo['combined_restraints_angles_outliers_refined']}",
+            f"mp_geo outlier lines (bond/angle) {geo['mp_geo_bond_outlier_lines_unrefined']}/{geo['mp_geo_angle_outlier_lines_unrefined']} -> {geo['mp_geo_bond_outlier_lines_refined']}/{geo['mp_geo_angle_outlier_lines_refined']}",
+            f"bonds {lig_u['bonds']}->{lig_r['bonds']}, angles {lig_u['angles']}->{lig_r['angles']}, dihedrals {lig_u['dihedrals']}->{lig_r['dihedrals']}, chiralities {lig_u['chiralities']}->{lig_r['chiralities']}, planarities {lig_u['planarities']}->{lig_r['planarities']}",
+            f"refined ligand geometry clean={geo['refined_ligand_geometry_clean']}",
+            f"RDKit InChIKey `{inv['ligand_rdkit_isomeric_inchikey']}`",
+            f"Deposited-frame receptor CA RMSD {geo['deposited_receptor_ca_rmsd_unrefined']:.3f} -> {geo['deposited_receptor_ca_rmsd_refined']:.3f} A",
+            f"deposited ligand primary RMSD {geo['deposited_ligand_primary_rmsd_unrefined']:.3f} -> {geo['deposited_ligand_primary_rmsd_refined']:.3f} A",
+            f"catalytic dyad max |delta| {geo['catalytic_dyad_max_abs_difference_unrefined']:.3f} -> {geo['catalytic_dyad_max_abs_difference_refined']:.3f} A",
+            f"required catalytic contacts {geo['required_catalytic_contacts_recovered_unrefined']}/{geo['required_catalytic_contacts_total']} -> {geo['required_catalytic_contacts_recovered_refined']}/{geo['required_catalytic_contacts_total']}",
+            f"pocket heavy-atom clash pairs (<2.2 A) {geo['pocket_clash_pairs_unrefined']} -> {geo['pocket_clash_pairs_refined']}",
+        ]
+        for text in required:
+            require(text in report, f"report canonical numeric drift [{slot}]: {text}")
+        for region_name, region_block in [("loop/declared-unresolved", geo["loop_drift"]), ("terminal-unobserved-tail", geo["terminal_tail_drift"])]:
+            for rr in region_block["ranges"]:
+                tight_txt = "true" if region_name.startswith("loop") else "false"
+                text = (f"drift `{slot}` {region_name} label {rr['label_range'][0]}-{rr['label_range'][1]} "
+                        f"(auth {rr['auth_range'][0]}..{rr['auth_range'][1]}, sequence {rr['sequence']}, atoms {rr['atom_count']}): "
+                        f"all-atom mean {rr['all_atom_mean_angstrom']:.4f} / max {rr['all_atom_max_angstrom']:.4f} A; "
+                        f"backbone mean {rr['backbone_mean_angstrom']:.4f} / max {rr['backbone_max_angstrom']:.4f} A; "
+                        f"tighter-unresolved-restraint-executed={tight_txt}")
+                require(text in report, f"report per-range drift line drift [{slot}]: {text}")
+
+
 def verify_docs_and_preflight_boundaries(receipt: dict[str, Any], raw_dir: Path, dossier: Path,
                                          contract: dict[str, Any], preflight: dict[str, Any], sources_doc: dict[str, Any],
-                                         failure_doc: dict[str, Any], slot_inv: dict[str, Any]) -> None:
+                                         failure_doc: dict[str, Any], slot_inv: dict[str, Any],
+                                         paired: dict[str, Any], ledger: dict[str, Any]) -> None:
     require(receipt["preflight"]["status"] == "PREFLIGHT_PASSED" and receipt["preflight"]["passed_count"] == 14
             and receipt["preflight"]["failed_count"] == 0 and receipt["preflight"]["failed_attempt_history_retained"] is True, "receipt preflight drift")
     require(receipt["preflight"]["tiny_fixture_passed"] is True
@@ -1197,8 +1812,37 @@ def verify_docs_and_preflight_boundaries(receipt: dict[str, Any], raw_dir: Path,
             and sources_doc["protocol"] == contract["protocol"], "source provenance embedded pin drift")
     require(set(inputs_doc["excluded_esmfold_failures"]) == {"7D2V_seed20261219", "7D2V_seed20261220"}, "excluded failure slots drift")
     require(inputs_doc["excluded_esmfold_failures"]["7D2V_seed20261220"]["sha256"] == "5e2a73414f0c6bceba5be030b2091e8e2affff55640ac9458c63a8169b971e6c", "excluded failure CIF pin drift")
+    excluded = {"7D2V_seed20261219", "7D2V_seed20261220"}
+    slot_collections = {
+        "contract inputs": {x["slot_id"] for x in contract["inputs"]},
+        "contract slots_order": set(contract["slots_order"]),
+        "inputs_doc inputs": {x["slot_id"] for x in inputs_doc["inputs"]},
+        "trial_index entries": {e["slot_id"] for e in load_strict(raw_dir / "provenance/trial_index.json")["entries"]},
+        "paired slots": set(paired["slots"]),
+        "ledger slots": set(ledger["slots"]),
+        "slot_inventory slots": set(slot_inv["slots"]),
+        "receipt input list": {x["slot_id"] for x in receipt["inputs"]},
+        "receipt refinement slots": set(receipt["refinement_results"]["slots"]),
+    }
+    for name, values in slot_collections.items():
+        require(values == set(SLOT_IDS), f"slot collection not exact four-slot set: {name}: {sorted(values)}")
+        require(not (values & excluded), f"excluded failed slot admitted in {name}: {sorted(values & excluded)}")
+    require(set(receipt["excluded_esmfold_failure_slots"]) == excluded
+            and set(failure_doc["excluded_esmfold_failure_slots"]) == excluded, "failed slot exclusion map drift")
+    for relroot in ("refined", "trials", "validation"):
+        children = sorted(p.name for p in (raw_dir / relroot).iterdir() if p.is_dir())
+        require(children == sorted(SLOT_IDS), f"raw {relroot} directory slot set drift: {children}")
+        require(not (set(children) & excluded), f"excluded failed slot directory admitted under {relroot}")
+        require(len(children) == 4, f"raw {relroot} directory count drift")
     for slot in SLOT_IDS:
-        require(not (raw_dir / "refined" / slot / "prediction.cif").exists(), "failed slot admission?")
+        refined_slot_files = sorted(p.relative_to(raw_dir / "refined" / slot).as_posix()
+                                    for p in (raw_dir / "refined" / slot).rglob("*") if p.is_file())
+        require(refined_slot_files == ["refined.cif"], f"refined directory file set drift: {slot}")
+        states = sorted(p.name for p in (raw_dir / "validation" / slot).iterdir() if p.is_dir())
+        require(states == ["refined", "unrefined"], f"validation state directories drift: {slot} {states}")
+    for slot in excluded:
+        require(not (raw_dir / "refined" / slot).exists() and not (raw_dir / "trials" / slot).exists()
+                and not (raw_dir / "validation" / slot).exists(), f"excluded failed slot directory exists: {slot}")
     require(inputs_doc["confidence_arrays_link"]["note"].find("not accuracy evidence") >= 0, "confidence link caveat drift")
     require(sources_doc["protocol"]["prohibited_operations"] == contract["protocol"]["prohibited_operations"], "prohibited operations drift")
     require(sources_doc["selection"]["selection_performed"] is False
@@ -1213,7 +1857,14 @@ def verify_docs_and_preflight_boundaries(receipt: dict[str, Any], raw_dir: Path,
             and failure_doc["selection_performed"] is False, "failure retention drift")
     require(set(failure_doc["excluded_esmfold_failure_slots"]) == {"7D2V_seed20261219", "7D2V_seed20261220"}, "failure retention excluded slots drift")
     require(slot_inv["slots_order"] == SLOT_IDS and set(slot_inv["slots"]) == set(SLOT_IDS), "slot inventory order drift")
-    # external workflow pin and commands
+    # explicit limitations / terminology
+    lim = " ".join(receipt["limitations"])
+    for phrase in ("Ligand geometry is not clean", "dihedral outliers (5,0,6,6) and planarity outliers (0,1,1,1)",
+                   "BACE1 unobserved terminal tails label 1-17", "409-416", "not retroactively changed" if False else "omitted from the executed tighter unresolved-region restraint set",
+                   "non_input_terminal_atom"):
+        require(phrase in lim, f"receipt limitations missing explicit correction: {phrase}")
+    require(sources_doc["atom_origin_extension"] == load_strict(raw_dir / "provenance/atom_origin_extension.json"),
+            "source atom origin extension drift")
     # report caveats
     report = (dossier / "BACE_ESMFOLD2_REFINEMENT.md").read_text(encoding="utf-8")
     for phrase in ("docking_eligible=false", "eligible_states=0", "docking_executed=false",
@@ -1226,12 +1877,18 @@ def verify_docs_and_preflight_boundaries(receipt: dict[str, Any], raw_dir: Path,
 
 def verify_workflow_receipt_pin(expected_receipt_sha256: str) -> None:
     wf = REPO_ROOT / WORKFLOW
-    if not wf.is_file():
-        return
+    require(wf.is_file(), f"workflow missing: {WORKFLOW}")
     text = wf.read_text(encoding="utf-8")
-    require(f"--receipt-sha256 {expected_receipt_sha256}" in text, "workflow literal receipt hash drift")
-    require("verify_bace_esmfold2_refinement.py" in text and "test_bace_esmfold2_refinement" in text
-            and "verify_wave_receipts.py" in text and "test_verify_wave_receipts" in text, "workflow command wiring drift")
+    required_lines = [
+        "python -m pip install numpy rdkit",
+        "python -B -c \"import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; print(rdkit.__version__)\"",
+        f"python -B analysis/verify_bace_esmfold2_refinement.py --receipt-sha256 {expected_receipt_sha256} --json",
+        "python -B -m unittest discover -s analysis -p 'test_bace_esmfold2_refinement.py' -v",
+        "python -B analysis/verify_wave_receipts.py --check-explorer --json",
+        "python -B -m unittest discover -s analysis -p 'test_verify_wave_receipts.py' -v",
+    ]
+    for line in required_lines:
+        require(text.count(line) == 1, f"workflow required command line missing/duplicated: {line}")
 
 
 def verify_dossier(dossier: Path = DEFAULT_DOSSIER, raw_dir: Path = DEFAULT_RAW, repo_root: Path = REPO_ROOT,
@@ -1263,7 +1920,9 @@ def verify_dossier(dossier: Path = DEFAULT_DOSSIER, raw_dir: Path = DEFAULT_RAW,
     contract = load_strict(raw_dir / "provenance/contract.json")
     preflight = load_strict(raw_dir / "provenance/preflight.json")
     trial_index = load_strict(raw_dir / "provenance/trial_index.json")
+    validation_index = load_strict(raw_dir / "provenance/validation_index.json")
     env_doc = load_strict(raw_dir / "provenance/external_environment.json")
+    inputs_doc = load_strict(raw_dir / "provenance/inputs.json")
     source_doc = load_strict(dossier / "source_provenance.json")
     slot_inv = load_strict(dossier / "slot_inventory.json")
     paired = load_strict(dossier / "paired_validation.json")
@@ -1285,11 +1944,24 @@ def verify_dossier(dossier: Path = DEFAULT_DOSSIER, raw_dir: Path = DEFAULT_RAW,
     require(contract["protocol"]["unresolved_regions"]["7D2V"][0]["label_range"] == [180, 191]
             and any(x["label_range"] == [164, 170] for x in contract["protocol"]["unresolved_regions"]["7D5B"])
             and any(x["label_range"] == [386, 386] for x in contract["protocol"]["unresolved_regions"]["7D5B"]), "unresolved contract drift")
+    require(contract["protocol"]["unobserved_terminal_tails"] == {
+        "7D2V": [
+            {"auth_range": [-22, -6], "label_range": [1, 17], "sequence": "GSHMLPRETDEEPEEPG",
+             "tighter_unresolved_restraint_applied": False, "only_global_backbone_restraint_applied": True,
+             "note": "unobserved deposited terminal tail present in ESMFold2 prediction; not in the executed tight unresolved-region set"},
+            {"auth_range": [386, 393], "label_range": [409, 416], "sequence": "IPQTDEST",
+             "tighter_unresolved_restraint_applied": False, "only_global_backbone_restraint_applied": True,
+             "note": "unobserved deposited terminal tail present in ESMFold2 prediction; not in the executed tight unresolved-region set"},
+        ], "7D5B": []}, "contract terminal tail truth drift")
+    require("terminal tails label 1-17 and 409-416 were NOT included" in contract["protocol"]["unresolved_restraint_execution_truth"]
+            and "not retroactively changed" in contract["protocol"]["unresolved_restraint_execution_truth"],
+            "contract execution truth wording drift")
     for k in ("fastrelax_used", "repacking_used", "docking_used", "cartesian_ensemble_expansion_used",
               "loop_rebuilding_used", "ligand_sampling_or_translation_used", "protonation_or_tautomer_change_used",
               "deposited_coordinate_restraints_used"):
         require(contract["protocol"]["prohibited_operations"][k] is False, f"prohibited operation drift: {k}")
-    verify_live_external_files_if_present(source_doc, env_doc)
+    verify_live_external_evidence(inputs_doc, trial_index, validation_index, source_doc, env_doc,
+                                  repo_root=repo_root, external_root=Path(contract.get("external_root", receipt["external_root"])))
     verify_preflight(raw_dir, preflight)
     verify_trials_and_caps(raw_dir, trial_index, contract, receipt)
     require(paired["schema"] == "reversible-iris-color-change/bace-esmfold2-refinement-paired-validation/1", "paired schema drift")
@@ -1298,14 +1970,18 @@ def verify_dossier(dossier: Path = DEFAULT_DOSSIER, raw_dir: Path = DEFAULT_RAW,
     require(paired["rdkit_isomeric_inchikey_expected"] == EXPECTED_ISOMERIC_INCHIKEY, "paired RDKit expected drift")
     require(set(paired["slots"]) == set(SLOT_IDS), "paired slot set drift")
     require(ledger["schema"] == "reversible-iris-color-change/bace-esmfold2-refinement-atom-origin-ledger/1"
-            and ledger["extension_version"] == "wave16-refinement-origin-extension/1"
+            and ledger["extension_version"] == EXPECTED_EXTENSION_VERSION
             and ledger["vocabulary"] == ["predicted_hypothesis", "relaxed", "H"]
             and ledger["never_relabel_observed_deposited"] is True
             and ledger["observed_deposited_used_for_prediction_atoms"] is False, "ledger header drift")
     require(set(ledger["slots"]) == set(SLOT_IDS), "ledger slot set drift")
     verify_coordinate_analysis(raw_dir, receipt, slot_inv, paired, ledger)
     verify_claims_and_historical(receipt, hist, raw_dir, contract)
-    verify_docs_and_preflight_boundaries(receipt, raw_dir, dossier, contract, preflight, source_doc, failure_doc, slot_inv)
+    verify_receipt_crosschecks(receipt, contract, env_doc, inputs_doc, preflight, trial_index,
+                               slot_inv, paired, ledger, hist, failure_doc, source_doc, raw_dir)
+    verify_docs_and_preflight_boundaries(receipt, raw_dir, dossier, contract, preflight, source_doc,
+                                         failure_doc, slot_inv, paired, ledger)
+    verify_report_numerics(dossier, slot_inv, paired, trial_index, failure_doc, receipt)
     # analysis sources pin live scripts
     require(set(receipt["analysis_sources"]) == {
         "analysis/run_bace_esmfold2_refinement.py",
@@ -1316,8 +1992,7 @@ def verify_dossier(dossier: Path = DEFAULT_DOSSIER, raw_dir: Path = DEFAULT_RAW,
         require((repo_root / rel).is_file() and meta(repo_root / rel) == pin, f"analysis source pin drift: {rel}")
     if expected_receipt_sha256:
         verify_workflow_receipt_pin(expected_receipt_sha256)
-    if validate_docs:
-        require(source_doc["preflight"]["status"] == "PREFLIGHT_PASSED", "source preflight drift")
+    require(source_doc["preflight"]["status"] == "PREFLIGHT_PASSED", "source preflight drift")
     return {
         "ok": True,
         "receipt_sha256": actual_sha,

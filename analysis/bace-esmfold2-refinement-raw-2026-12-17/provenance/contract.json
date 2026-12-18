@@ -178,8 +178,10 @@
   "prior_consumed_model_slots": 6,
   "protocol": {
     "atom_origin_extension": {
+      "extension_revision": 2,
       "mapping": {
         "H": "hydrogen atom added by Rosetta full-atom residue types; recorded in full-atom trace origin ledger",
+        "non_input_terminal_atom": "Rosetta terminal OXT atom present only in ros_minimized_full.pdb, not an input ESMFold2 heavy atom and excluded from authoritative refined.cif; recorded explicitly with full-atom-trace coordinates and origin label non_input_terminal_atom.",
         "predicted_hypothesis": "ESMFold2 prediction atom (input heavy atom) used as source; never relabel observed_deposited",
         "relaxed": "refined/moved heavy atom in refined output (coordinate differs from starting input at 3-decimal precision)"
       },
@@ -196,7 +198,7 @@
         "synthetic",
         "H"
       ],
-      "version": "wave16-refinement-origin-extension/1"
+      "version": "wave16-refinement-origin-extension/2"
     },
     "disulfide_pairs_label": {
       "7D2V": [
@@ -229,6 +231,7 @@
       ]
     },
     "disulfide_setup": "For each declared pair, add DISULFIDE variant to both CYS residues then Conformation.add_disulfide_bond(a,b); verify is_disulfide_bond and partner mapping; no coordinate shift allowed on setup; no other CYS present.",
+    "ligand_geometry_cleanliness_statement": "CCTBX/geostd and RDKit validator execution plus topology/chirality identity checks do not imply ligand geometry is clean. Residual 66F dihedral and planarity outliers remain in refined outputs, are reported as paired bond/angle/dihedral/planarity counts, and remain an explicit geometry-not-clean limitation/blocker.",
     "minimizer": {
       "apply_count": 1,
       "cartesian": true,
@@ -290,6 +293,39 @@
     },
     "seed": 20261222,
     "seed_options": "-mute all -constant_seed -jran 20261222 -detect_disulf false",
+    "unobserved_terminal_tails": {
+      "7D2V": [
+        {
+          "auth_range": [
+            -22,
+            -6
+          ],
+          "label_range": [
+            1,
+            17
+          ],
+          "note": "unobserved deposited terminal tail present in ESMFold2 prediction; not in the executed tight unresolved-region set",
+          "only_global_backbone_restraint_applied": true,
+          "sequence": "GSHMLPRETDEEPEEPG",
+          "tighter_unresolved_restraint_applied": false
+        },
+        {
+          "auth_range": [
+            386,
+            393
+          ],
+          "label_range": [
+            409,
+            416
+          ],
+          "note": "unobserved deposited terminal tail present in ESMFold2 prediction; not in the executed tight unresolved-region set",
+          "only_global_backbone_restraint_applied": true,
+          "sequence": "IPQTDEST",
+          "tighter_unresolved_restraint_applied": false
+        }
+      ],
+      "7D5B": []
+    },
     "unresolved_regions": {
       "7D2V": [
         {
@@ -352,7 +388,8 @@
           "terminal": true
         }
       ]
-    }
+    },
+    "unresolved_restraint_execution_truth": "Executed extra tight unresolved-region harmonic constraints (sd=0.05 A) applied only to protocol.unresolved_regions label ranges: 7D2V label 180-191 (auth 157-168); 7D5B label 164-170 (auth 176-182, including auth 179-182 GSGT), label 274-275 (auth 286-287), label 311-317 (auth 323-329), and terminal label 386 (auth 398 ALA398). BACE1 unobserved terminal tails label 1-17 and 409-416 were NOT included in that tighter unresolved set; they received only the global protein backbone N/CA/C/O harmonic restraint (sd=0.5 A), with sidechains unrestrained. This raw execution truth is not retroactively changed; terminal-tail drift is reported separately from loop drift."
   },
   "raw_packet_root": "analysis/bace-esmfold2-refinement-raw-2026-12-17",
   "resource_limits": {
@@ -368,6 +405,13 @@
   },
   "retries_allowed": false,
   "retry_count": 0,
+  "review_revision": {
+    "date": "2026-12-18",
+    "executed_trial_history_preserved": true,
+    "reason": "Independent structural/receipt review corrections: explicit BACE1 unobserved terminal-tail drift separation and executed-restraint truth; explicit residual 66F dihedral/planarity outlier reporting; exact failed-preflight history wording; split mp_geo bond/angle counts; complete validation artifact retention; explicit terminal OXT records; stricter verifier cross-checks; safe staged generator output; strict JSONL parsing; explicit excluded-slot admission checks; required workflow lines.",
+    "refinement_rerun": false,
+    "revision": 2
+  },
   "schema": "reversible-iris-color-change/bace-esmfold2-refinement-contract/1",
   "scope": "Four and only four ESMFold2 input models, each with one restrained PyRosetta MinMover/Cartesian-minimization protocol, producing at most four refined coordinate outputs; retain all failures and nonselected outputs.",
   "slots_order": [
@@ -432,12 +476,15 @@
     "legacy_holton_aggregate_gate": false,
     "legacy_holton_note": "Do not use legacy holton aggregate (known missing legacy Probe) as a gate.",
     "ligand_checks": "CCTBX geostd heavy geometry/chirality + RDKit isomeric InChIKey YHYKUSGACIYRML-KRWDZBQOSA-N recomputed from coordinates for every state; mandatory RDKit.",
+    "ligand_geometry_cleanliness": "Report paired 66F CCTBX ligand bond, angle, dihedral, chirality and planarity outlier counts for unrefined and refined states; distinguish validator execution from geometry cleanliness; residual outliers must remain explicit (no hiding).",
     "models": [
       "unrefined ESMFold2 input prediction.cif",
       "refined output refined.cif"
     ],
+    "mp_geo": "Split mp_geo outlier lines by bond vs angle restraint class and report combined total separately.",
     "paired_identical_validation": true,
     "reduce2_preflight": "explicit Reduce2 approach=add ignore_missing_restraints=False fail-closed before accepting each state; nonzero exit fails validation",
-    "selection_policy": "Do not select by native RMSD, native contacts, confidence, or Rosetta score; all four outputs retained; geometry improvement is not experimental accuracy and cannot clear blockers."
+    "selection_policy": "Do not select by native RMSD, native contacts, confidence, or Rosetta score; all four outputs retained; geometry improvement is not experimental accuracy and cannot clear blockers.",
+    "unresolved_and_terminal_tail_drift": "Report loop unresolved-region drift separately from BACE1 unobserved terminal-tail drift, with per-range all-atom and backbone maxima; document executed restraint inclusion truth."
   }
 }

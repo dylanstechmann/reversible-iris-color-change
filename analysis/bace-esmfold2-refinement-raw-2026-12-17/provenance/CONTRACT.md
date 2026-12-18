@@ -45,3 +45,13 @@ Identical paired CCTBX/MMTBX validation on every unrefined input and every refin
 
 ## Required final flags
 `docking_eligible=false`, `eligible_states=0`, `docking_executed=false`, `candidate_promotion_allowed=false`, all 19 Wave13 blockers retained (`resolved_count=0`), `synthetic_criterion_owner_approved=false`, unchanged redocking gates: seeds 20261215-20261218, <=2.0 A same-frame symmetry-aware exact-mapped native heavy-atom RMSD plus all required contacts on both targets; no model called docking-ready based only on minimization or confidence.
+
+
+## Review revision 2 (2026-12-18; executed trial history preserved, no rerun)
+
+- **BACE1 terminal tails:** deposited-unobserved label ranges 1-17 (auth -22..-6, sequence `GSHMLPRETDEEPEEPG`) and 409-416 (auth 386..393, sequence `IPQTDEST`) were omitted from the executed tighter unresolved-region restraint list. The executed tight unresolved set was only 7D2V label 180-191 and 7D5B label 164-170/274-275/311-317/386-386. BACE1 terminal tails received only the global backbone N/CA/C/O sd=0.5 A restraint (sidechains unrestrained). This is preserved as execution truth; terminal-tail drift is reported separately from loop drift with per-range all-atom and backbone maxima.
+- **Ligand geometry is not clean:** residual 66F refined dihedral outliers (5,0,6,6) and planarity outliers (0,1,1,1) remain. Validator execution and topology/chirality identity checks are distinct from geometry cleanliness; paired bond/angle/dihedral/chirality/planarity counts are reported and residual histogram/planarity outliers remain an explicit blocker/limitation.
+- **Preflight failure history:** attempt 1 had 3 failed checks (`tiny_preflight`, `bace_7D2V_read_score`, `bace_7D5B_read_score`) from one AtomID JSON serialization defect (private `_root` AtomID left in payload). Only `tiny_preflight` was post-minimization/output; both BACE read/score failures occurred at final serialization without minimization or coordinate output. Retained correction: pop `_root` before serialization; final preflight 14/14 passed.
+- **mp_geo** outlier lines are split into bond and angle restraint class counts plus a named combined total (7D2V refined: 1 bond + 6 angle lines).
+- **Complete raw validation evidence:** all 200 validation-indexed artifacts are committed under raw `validation/`.
+- **OXT:** explicit terminal OXT atom records (full atom trace coordinates, origin label `non_input_terminal_atom`, excluded from refined.cif) are included in the atom-origin ledger.

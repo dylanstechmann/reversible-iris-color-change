@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import shlex
 import shutil
 from pathlib import Path
@@ -62,6 +63,15 @@ EXPECTED_UNRESOLVED = {
         {"auth_range": [323, 329], "label_range": [311, 317], "sequence": "MGAGLNY"},
         {"auth_range": [398, 398], "label_range": [386, 386], "sequence": "A", "terminal": True},
     ],
+}
+EXPECTED_TERMINAL_TAILS = {
+    "7D2V": [
+        {"auth_range": [-22, -6], "label_range": [1, 17], "sequence": "GSHMLPRETDEEPEEPG",
+         "tighter_unresolved_restraint_applied": False, "only_global_backbone_restraint_applied": True},
+        {"auth_range": [386, 393], "label_range": [409, 416], "sequence": "IPQTDEST",
+         "tighter_unresolved_restraint_applied": False, "only_global_backbone_restraint_applied": True},
+    ],
+    "7D5B": [],
 }
 EXPECTED_DISULFIDES = {
     "7D2V": [[178, 382], [240, 405], [292, 342]],
@@ -177,6 +187,53 @@ def no_constant(token):
 
 def load_strict(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=pairs_no_duplicates, parse_constant=no_constant)
+
+
+def load_jsonl_strict(path: Path) -> list[Any]:
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        out.append(json.loads(line, object_pairs_hook=pairs_no_duplicates, parse_constant=no_constant))
+    return out
+
+
+def parse_mp_geo_counts(path: Path, summary_total: int) -> dict[str, int]:
+    lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    bonds = angles = other = 0
+    for line in lines:
+        parts = line.split(":")
+        atom_part = parts[6] if len(parts) > 6 else ""
+        if "--" in atom_part:
+            bonds += 1
+        elif "-" in atom_part:
+            angles += 1
+        else:
+            other += 1
+    require(len(lines) == summary_total, f"mp_geo line count drift: {path}")
+    require(other == 0, f"mp_geo line class could not be split: {path}")
+    return {"bond": bonds, "angle": angles, "other": other, "combined": len(lines)}
+
+
+def range_drift_stats(entries: list[dict[str, Any]], label_range: list[int], auth_range: list[int],
+                      sequence: str) -> dict[str, Any]:
+    lo, hi = label_range
+    atoms = [e for e in entries if e["group"] == "ATOM" and e["chain"] == "A" and lo <= int(e["label_seq"]) <= hi]
+    all_d = [float(e["displacement_angstrom"]) for e in atoms]
+    bb_d = [float(e["displacement_angstrom"]) for e in atoms if e["atom"] in ("N", "CA", "C", "O")]
+    sc_d = [float(e["displacement_angstrom"]) for e in atoms if e["atom"] not in ("N", "CA", "C", "O")]
+    return {
+        "auth_range": auth_range, "label_range": label_range, "sequence": sequence,
+        "atom_count": len(atoms),
+        "mean_angstrom": float(np.mean(all_d)) if all_d else None,
+        "max_angstrom": float(np.max(all_d)) if all_d else None,
+        "all_atom_mean_angstrom": float(np.mean(all_d)) if all_d else None,
+        "all_atom_max_angstrom": float(np.max(all_d)) if all_d else None,
+        "backbone_mean_angstrom": float(np.mean(bb_d)) if bb_d else None,
+        "backbone_max_angstrom": float(np.max(bb_d)) if bb_d else None,
+        "sidechain_mean_angstrom": float(np.mean(sc_d)) if sc_d else None,
+        "sidechain_max_angstrom": float(np.max(sc_d)) if sc_d else None,
+    }
 
 
 def write_json(path: Path, payload: Any) -> None:
@@ -632,10 +689,9 @@ def compute_descriptor(atoms, pdb_id, target, dep_atoms, dep_ca, ref_coords,
 
 def restraint_data_from_raw(path: Path) -> dict[str, Any]:
     classes = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.strip().startswith("{"):
+    for obj in load_jsonl_strict(path):
+        if not isinstance(obj, dict) or "restraint_class" not in obj:
             continue
-        obj = json.loads(line)
         name = obj["restraint_class"]
         summary = obj["summary_results"][""]
         flats = obj.get("flat_results") or []
@@ -696,7 +752,9 @@ def load_validation_state(raw_dir: Path, slot: str, state: str, pdb_id: str, mod
             and lig["all_expected_heavy_bonds_present_unique_pairs"] and lig["chirality_all_centers_match_geostd"]
             and lig["chirality_all_centers_match_deposited"], "ligand CCTBX chemistry failure")
     restraints = restraint_data_from_raw(sdir / "restraints-five-class.jsonl")
-    return {"summary": summary, "ligand_cctbx": lig, "ligand_rdkit": rd, "restraints": restraints, "dir": sdir}
+    mp_geo_counts = parse_mp_geo_counts(sdir / "cctbx-mp_geo.log", int(v["mp_geo"]["outlier_line_count"]))
+    return {"summary": summary, "ligand_cctbx": lig, "ligand_rdkit": rd, "restraints": restraints,
+            "mp_geo_counts": mp_geo_counts, "dir": sdir}
 
 
 def build_category_block(slot: str, pdb_id: str, state: str, desc: dict[str, Any], val: dict[str, Any],
@@ -751,9 +809,11 @@ def build_category_block(slot: str, pdb_id: str, state: str, desc: dict[str, Any
             "criterion": "CCTBX combined-restraints outliers (score > 4 sigma; reported min score > 4.0)",
         }
     bonds = class_block("bonds")
-    bonds["mp_geo_outlier_line_count"] = v["mp_geo"]["outlier_line_count"]
+    bonds["mp_geo_bond_outlier_line_count"] = val["mp_geo_counts"]["bond"]
+    bonds["mp_geo_combined_outlier_line_count"] = val["mp_geo_counts"]["combined"]
     angles = class_block("angles")
-    angles["mp_geo_outlier_line_count"] = v["mp_geo"]["outlier_line_count"]
+    angles["mp_geo_angle_outlier_line_count"] = val["mp_geo_counts"]["angle"]
+    angles["mp_geo_combined_outlier_line_count"] = val["mp_geo_counts"]["combined"]
     chirality = {
         "chiral_validation": {
             "num_chiral_centers": ch["num_chiral_centers"],
@@ -844,6 +904,15 @@ def build_category_block(slot: str, pdb_id: str, state: str, desc: dict[str, Any
             "chiral_centers": rd["chiral_centers"],
         },
         "cctbx_ligand_outlier_counts": lig_floor,
+        "cctbx_ligand_bond_outlier_count": lig_floor["bonds"],
+        "cctbx_ligand_angle_outlier_count": lig_floor["angles"],
+        "cctbx_ligand_dihedral_outlier_count": lig_floor["dihedrals"],
+        "cctbx_ligand_chirality_outlier_count": lig_floor["chiralities"],
+        "cctbx_ligand_planarity_outlier_count": lig_floor["planarities"],
+        "validator_execution_completed": True,
+        "topology_and_chirality_identity_checks_passed": True,
+        "ligand_geometry_clean": bool(all(v == 0 for v in lig_floor.values())),
+        "geometry_cleanliness": "clean" if all(v == 0 for v in lig_floor.values()) else "not_clean",
     }
     water = {
         "water_atom_count": desc["water_atom_count"],
@@ -862,16 +931,40 @@ def build_category_block(slot: str, pdb_id: str, state: str, desc: dict[str, Any
         "status": "checked",
     }
     if state == "unrefined":
+        def zero_range(e: dict[str, Any]) -> dict[str, Any]:
+            atoms = [nm for r in range(e["label_range"][0], e["label_range"][1] + 1)
+                     for nm in desc["coords"]["by_res"].get(r, {})]
+            bb = [nm for r in range(e["label_range"][0], e["label_range"][1] + 1)
+                  for nm in desc["coords"]["by_res"].get(r, {}) if nm in ("N", "CA", "C", "O")]
+            return {
+                "auth_range": e["auth_range"], "label_range": e["label_range"], "sequence": e["sequence"],
+                "atom_count": len(atoms), "mean_angstrom": 0.0, "max_angstrom": 0.0,
+                "all_atom_mean_angstrom": 0.0, "all_atom_max_angstrom": 0.0,
+                "backbone_mean_angstrom": 0.0, "backbone_max_angstrom": 0.0,
+                "sidechain_mean_angstrom": 0.0, "sidechain_max_angstrom": 0.0,
+            }
+        loop_ranges = [zero_range(e) for e in EXPECTED_UNRESOLVED[pdb_id]]
+        tail_ranges = []
+        for e in EXPECTED_TERMINAL_TAILS[pdb_id]:
+            rr = zero_range(e)
+            rr["tighter_unresolved_restraint_applied"] = False
+            rr["only_global_backbone_restraint_applied"] = True
+            tail_ranges.append(rr)
         disp["input_vs_refined"] = {
             "not_applicable_unrefined": True,
             "self_displacement_rmsd_angstrom": 0.0,
-            "unresolved_region_drift": [
-                {"auth_range": e["auth_range"], "label_range": e["label_range"], "sequence": e["sequence"],
-                 "atom_count": len([nm for r in range(e["label_range"][0], e["label_range"][1] + 1)
-                                    for nm in desc["coords"]["by_res"].get(r, {})]),
-                 "mean_angstrom": 0.0, "max_angstrom": 0.0}
-                for e in EXPECTED_UNRESOLVED[pdb_id]
-            ],
+            "loop_drift": {
+                "ranges": loop_ranges,
+                "max_all_atom_angstrom": 0.0, "max_backbone_angstrom": 0.0,
+                "tighter_unresolved_restraint_scope": "declared unresolved loop/terminal-ALA398 ranges only",
+            },
+            "terminal_tail_drift": {
+                "ranges": tail_ranges,
+                "max_all_atom_angstrom": 0.0, "max_backbone_angstrom": 0.0,
+                "executed_tighter_unresolved_restraint_included": False,
+                "note": "BACE1 unobserved terminal tails label 1-17 and 409-416 were not in the executed tight unresolved-region restraint set; only global backbone restraint applied.",
+            },
+            "unresolved_region_drift": loop_ranges,
             "per_residue_max_drift_angstrom": {str(i): 0.0 for i in range(1, EXPECTED_PROTEIN_RESIDUES[pdb_id] + 1)},
         }
     else:
@@ -920,7 +1013,7 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
     trial_index = load_strict(raw_dir / "provenance/trial_index.json")
     failure_raw = load_strict(raw_dir / "provenance/failure_retention.json")
     validation_index = load_strict(raw_dir / "provenance/validation_index.json")
-    require(origin_doc["extension_version"] == "wave16-refinement-origin-extension/1", "origin extension version drift")
+    require(origin_doc["extension_version"] == "wave16-refinement-origin-extension/2", "origin extension version drift")
     require(origin_doc["never_relabel_observed_deposited"] is True and origin_doc["observed_deposited_used_for_prediction_atoms"] is False, "origin boundary drift")
     require(preflight["status"] == "PREFLIGHT_PASSED" and preflight["failed_count"] == 0, "preflight not passed")
     require(all(a["status"] == "passed" for a in preflight["attempts"]), "preflight attempt not passed")
@@ -943,6 +1036,21 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
     require(trial_index["successful_slot_count"] == 4 and trial_index["technical_failed_attempt_count"] == 0
             and trial_index["not_attempted_total_budget_count"] == 0 and trial_index["attempted_slots"] == 4, "trial outcome drift")
     require(trial_index["total_trial_wall_seconds"] <= 3600.0, "total trial budget exceeded")
+    indexed_validation_artifacts = 0
+    raw_validation_files = {p.relative_to(raw_dir).as_posix() for p in (raw_dir / "validation").rglob("*") if p.is_file()}
+    indexed_raw_validation_files = set()
+    for ve in validation_index["entries"]:
+        for state, st in ve["states"].items():
+            if "artifacts" not in st:
+                continue
+            for rel, pin in st["artifacts"].items():
+                rrel = f"validation/{ve['slot_id']}/{state}/{rel}"
+                require(rrel in raw_artifacts and raw_artifacts[rrel] == pin, f"raw validation artifact pin drift: {rrel}")
+                indexed_raw_validation_files.add(rrel)
+                indexed_validation_artifacts += 1
+    require(len(indexed_raw_validation_files) == indexed_validation_artifacts == 200,
+            "indexed validation artifact count drift")
+    require(raw_validation_files == indexed_raw_validation_files, "raw validation artifact inventory drift")
 
     paired_slots = {}
     ledger_slots = {}
@@ -1005,6 +1113,8 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
         out_entries = []
         per_res_max: dict[str, float] = {}
         unresolved_labels = {f"{e['label_range'][0]}-{e['label_range'][1]}": e for e in EXPECTED_UNRESOLVED[pdb_id]}
+        tail_labels = {f"{e['label_range'][0]}-{e['label_range'][1]}": e for e in EXPECTED_TERMINAL_TAILS[pdb_id]}
+        target_offset = int(targets["targets"][pdb_id]["auth_offset_from_label"])
         unresolved_drift_acc: dict[str, list[float]] = {k: [] for k in unresolved_labels}
         resolved_drift_acc: list[float] = []
         drift_all, drift_bb, drift_sc, drift_lig, drift_unres = [], [], [], [], []
@@ -1014,11 +1124,20 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
             disp = float(np.linalg.norm(a1["xyz"] - a0["xyz"]))
             moved = bool(a1["xyz"].tolist() != a0["xyz"].tolist())
             origin = "relaxed" if moved else "predicted_hypothesis"
+            if group != "ATOM":
+                drift_region = "ligand_66F"
+            elif any(u["label_range"][0] <= label_seq <= u["label_range"][1] for u in unresolved_labels.values()):
+                drift_region = "unresolved_loop_or_declared_unresolved"
+            elif any(t["label_range"][0] <= label_seq <= t["label_range"][1] for t in tail_labels.values()):
+                drift_region = "terminal_unobserved_tail"
+            else:
+                drift_region = "resolved_region"
             entry = {
                 "group": group, "chain": chain, "label_seq": label_seq, "auth_seq": a0["auth_seq"],
                 "resname": comp, "atom": atom_name, "element": element,
                 "source_origin": "predicted_hypothesis", "output_origin": origin,
                 "moved": moved, "displacement_angstrom": disp,
+                "drift_region": drift_region,
                 "never_observed_deposited": True,
             }
             out_entries.append(entry)
@@ -1064,15 +1183,20 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
         ligand_rmsd = float(np.sqrt(np.mean(np.sum((lig_out_arr - lig_in_arr) ** 2, axis=1))))
         ligand_max = float(np.max(lig_ds))
         ligand_centroid_shift = dist(lig_out_arr.mean(0), lig_in_arr.mean(0))
-        unresolved_drift_list = []
-        for urange, uentry in unresolved_labels.items():
-            vals = unresolved_drift_acc[urange]
-            unresolved_drift_list.append({
-                "auth_range": uentry["auth_range"], "label_range": uentry["label_range"],
-                "sequence": uentry["sequence"], "atom_count": len(vals),
-                "mean_angstrom": float(np.mean(vals)) if vals else None,
-                "max_angstrom": float(np.max(vals)) if vals else None,
-            })
+        loop_drift_ranges = [
+            range_drift_stats(out_entries, u["label_range"], u["auth_range"], u["sequence"])
+            for u in EXPECTED_UNRESOLVED[pdb_id]
+        ]
+        tail_drift_ranges = []
+        for t in EXPECTED_TERMINAL_TAILS[pdb_id]:
+            rr = range_drift_stats(out_entries, t["label_range"], t["auth_range"], t["sequence"])
+            rr["tighter_unresolved_restraint_applied"] = False
+            rr["only_global_backbone_restraint_applied"] = True
+            tail_drift_ranges.append(rr)
+        loop_max_all = max((r["all_atom_max_angstrom"] for r in loop_drift_ranges), default=None)
+        loop_max_bb = max((r["backbone_max_angstrom"] for r in loop_drift_ranges), default=None)
+        tail_max_all = max((r["all_atom_max_angstrom"] for r in tail_drift_ranges), default=None)
+        tail_max_bb = max((r["backbone_max_angstrom"] for r in tail_drift_ranges), default=None)
         refined_drift = {
             "heavy_atom_rmsd_angstrom": float(np.sqrt(np.mean(np.square(drift_all)))),
             "heavy_atom_mean_displacement_angstrom": float(np.mean(drift_all)),
@@ -1088,7 +1212,20 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
             "resolved_region_max_angstrom": float(np.max(resolved_drift_acc)),
             "unresolved_region_mean_angstrom": float(np.mean(drift_unres)) if drift_unres else None,
             "unresolved_region_max_angstrom": float(np.max(drift_unres)) if drift_unres else None,
-            "unresolved_region_drift": unresolved_drift_list,
+            "unresolved_region_drift": loop_drift_ranges,
+            "loop_drift": {
+                "ranges": loop_drift_ranges,
+                "max_all_atom_angstrom": loop_max_all,
+                "max_backbone_angstrom": loop_max_bb,
+                "tighter_unresolved_restraint_scope": "declared unresolved loop/terminal-ALA398 ranges only",
+            },
+            "terminal_tail_drift": {
+                "ranges": tail_drift_ranges,
+                "max_all_atom_angstrom": tail_max_all,
+                "max_backbone_angstrom": tail_max_bb,
+                "executed_tighter_unresolved_restraint_included": False,
+                "note": "BACE1 unobserved terminal tails label 1-17 and 409-416 were omitted from the executed tighter unresolved-region restraint set; only global backbone N/CA/C/O sd=0.5 A applied and sidechains were unrestrained.",
+            },
             "per_residue_max_drift_angstrom": per_res_max,
             "moved_atom_count": sum(1 for e in out_entries if e["moved"]),
             "unmoved_atom_count": sum(1 for e in out_entries if not e["moved"]),
@@ -1132,6 +1269,14 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
             "unrefined": {"model_sha256": input_sha, "summary_sha256": sha(raw_dir / "validation" / slot / "unrefined/cctbx-summary.json")},
             "refined": {"model_sha256": refined_sha, "summary_sha256": sha(raw_dir / "validation" / slot / "refined/cctbx-summary.json")},
         }
+        oxt_records = [{
+            "chain": oxt[0]["chain"], "label_seq": EXPECTED_PROTEIN_RESIDUES[pdb_id],
+            "auth_seq": EXPECTED_PROTEIN_RESIDUES[pdb_id] + target_offset,
+            "resname": oxt[0]["comp"], "atom": "OXT", "element": "O",
+            "xyz": [float(round(float(v), 3)) for v in oxt[0]["xyz"]],
+            "origin": "non_input_terminal_atom", "non_input": True,
+            "in_full_atom_trace": True, "excluded_from_refined_cif": True,
+        }]
         ledger_slots[slot] = {
             "pdb_id": pdb_id, "target": target_name,
             "input_prediction_sha256": input_sha, "refined_output_sha256": refined_sha,
@@ -1142,10 +1287,17 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
                 "predicted_hypothesis": sum(1 for e in out_entries if e["output_origin"] == "predicted_hypothesis"),
                 "relaxed": sum(1 for e in out_entries if e["output_origin"] == "relaxed"),
             },
+            "drift_region_counts": {
+                region: sum(1 for e in out_entries if e["drift_region"] == region)
+                for region in ("resolved_region", "unresolved_loop_or_declared_unresolved", "terminal_unobserved_tail", "ligand_66F")
+            },
+            "loop_drift": refined_drift["loop_drift"],
+            "terminal_tail_drift": refined_drift["terminal_tail_drift"],
             "hydrogen_count_full_atom_pose": hydrogen_count,
             "hydrogen_groups": hydrogen_entries,
             "terminal_oxt_in_full_atom_trace": oxt[0]["resseq"],
             "terminal_oxt_excluded_from_refined_cif": True,
+            "terminal_oxt_atoms": oxt_records,
             "never_observed_deposited": True,
             "output_atoms": out_entries,
         }
@@ -1191,7 +1343,14 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
                 "protein_backbone_max_drift_angstrom": refined_drift["protein_backbone_max_angstrom"],
                 "ligand_heavy_rmsd_angstrom": refined_drift["ligand_heavy_rmsd_angstrom"],
                 "ligand_centroid_shift_angstrom": refined_drift["ligand_centroid_shift_angstrom"],
-                "unresolved_region_max_drift_angstrom": refined_drift["unresolved_region_max_angstrom"],
+                "unresolved_region_max_drift_angstrom": refined_drift["loop_drift"]["max_all_atom_angstrom"],
+                "loop_unresolved_max_all_atom_drift_angstrom": refined_drift["loop_drift"]["max_all_atom_angstrom"],
+                "loop_unresolved_max_backbone_drift_angstrom": refined_drift["loop_drift"]["max_backbone_angstrom"],
+                "terminal_tail_max_all_atom_drift_angstrom": refined_drift["terminal_tail_drift"]["max_all_atom_angstrom"],
+                "terminal_tail_max_backbone_drift_angstrom": refined_drift["terminal_tail_drift"]["max_backbone_angstrom"],
+                "terminal_tail_tight_restraints_executed": False,
+                "loop_drift": refined_drift["loop_drift"],
+                "terminal_tail_drift": refined_drift["terminal_tail_drift"],
                 "unresolved_region_drift": refined_drift["unresolved_region_drift"],
                 "clashscore_unrefined": cat_unref["all_atom_clashes"]["clashscore2"]["clashscore"],
                 "clashscore_refined": cat_ref["all_atom_clashes"]["clashscore2"]["clashscore"],
@@ -1202,8 +1361,21 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
                 "combined_restraints_angles_outliers_refined": cat_ref["angles"]["num_outliers"],
                 "ramachandran_outliers_unrefined": cat_unref["ramachandran"]["ramalyze"]["num_outliers"],
                 "ramachandran_outliers_refined": cat_ref["ramachandran"]["ramalyze"]["num_outliers"],
+                "mp_geo_bond_outlier_lines_unrefined": cat_unref["bonds"]["mp_geo_bond_outlier_line_count"],
+                "mp_geo_bond_outlier_lines_refined": cat_ref["bonds"]["mp_geo_bond_outlier_line_count"],
+                "mp_geo_angle_outlier_lines_unrefined": cat_unref["angles"]["mp_geo_angle_outlier_line_count"],
+                "mp_geo_angle_outlier_lines_refined": cat_ref["angles"]["mp_geo_angle_outlier_line_count"],
+                "mp_geo_combined_outlier_lines_unrefined": cat_unref["bonds"]["mp_geo_combined_outlier_line_count"],
+                "mp_geo_combined_outlier_lines_refined": cat_ref["bonds"]["mp_geo_combined_outlier_line_count"],
                 "ligand_cctbx_bonds_over_4esd_unrefined": cat_unref["ligand"]["bonds_over_4esd"],
                 "ligand_cctbx_bonds_over_4esd_refined": cat_ref["ligand"]["bonds_over_4esd"],
+                "ligand_cctbx_outlier_counts_unrefined": cat_unref["ligand"]["cctbx_ligand_outlier_counts"],
+                "ligand_cctbx_outlier_counts_refined": cat_ref["ligand"]["cctbx_ligand_outlier_counts"],
+                "ligand_cctbx_angles_over_4esd_unrefined": cat_unref["ligand"]["angles_over_4esd"],
+                "ligand_cctbx_angles_over_4esd_refined": cat_ref["ligand"]["angles_over_4esd"],
+                "refined_ligand_geometry_clean": cat_ref["ligand"]["ligand_geometry_clean"],
+                "refined_ligand_geometry_cleanliness": cat_ref["ligand"]["geometry_cleanliness"],
+                "residual_refined_ligand_geometry_blocker": not bool(cat_ref["ligand"]["ligand_geometry_clean"]),
                 "deposited_receptor_ca_rmsd_unrefined": cat_unref["observed_predicted_displacement"]["deposited_alignment"]["receptor_ca_kabsch_rmsd_angstrom"],
                 "deposited_receptor_ca_rmsd_refined": cat_ref["observed_predicted_displacement"]["deposited_alignment"]["receptor_ca_kabsch_rmsd_angstrom"],
                 "deposited_ligand_primary_rmsd_unrefined": cat_unref["observed_predicted_displacement"]["deposited_alignment"]["ligand_primary_optimal_o11_o12_rmsd_angstrom"],
@@ -1222,7 +1394,7 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
     # ledgers + paired validation + inventory docs
     atom_origin_ledger = {
         "schema": "reversible-iris-color-change/bace-esmfold2-refinement-atom-origin-ledger/1",
-        "extension_version": "wave16-refinement-origin-extension/1",
+        "extension_version": "wave16-refinement-origin-extension/2",
         "vocabulary": ["predicted_hypothesis", "relaxed", "H"],
         "never_relabel_observed_deposited": True,
         "observed_deposited_used_for_prediction_atoms": False,
@@ -1295,6 +1467,9 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
         "attempts_per_slot": 1, "retries_allowed": False, "retry_count": 0,
         "excluded_esmfold_failure_slots": contract["excluded_esmfold_failures"],
         "preflight_failed_attempt_history": failure_raw["preflight_failed_attempt_history"],
+        "preflight_failed_checks_count": failure_raw["preflight_failed_attempt_history"]["failed_count"],
+        "preflight_failed_check_ids": failure_raw["preflight_failed_attempt_history"]["failed_attempt_ids"],
+        "preflight_failed_cause": failure_raw["preflight_failed_attempt_history"]["cause"],
         "refinement_attempt_statuses": failure_raw["refinement_attempt_statuses"],
         "successful_slot_count": 4,
         "technical_failed_attempt_count": 0,
@@ -1304,7 +1479,7 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
         "nonselected_outputs_retained": True,
         "selection_performed": False,
         "failed_or_partial_artifacts": failure_raw["failed_or_partial_artifacts"],
-        "note": failure_raw["note"],
+        "note": failure_raw["preflight_failed_attempt_history"]["note"],
     }
     slot_inventory_doc = {
         "schema": "reversible-iris-color-change/bace-esmfold2-refinement-slot-inventory/1",
@@ -1336,7 +1511,18 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
             "attempt_count": preflight["attempt_count"],
             "passed_count": preflight["passed_count"],
             "failed_count": preflight["failed_count"],
+            "attempt_ids": [a["attempt_id"] for a in preflight["attempts"]],
+            "tiny_fixture_passed": preflight["checks"]["tiny_fixture"]["status"] == "passed",
+            "bace_7D2V_read_score_passed": preflight["checks"]["bace_7D2V_read_score"]["status"] == "passed",
+            "bace_7D5B_read_score_passed": preflight["checks"]["bace_7D5B_read_score"]["status"] == "passed",
             "failed_attempt_history_retained": "preflight/attempt1-failed/attempts.json",
+            "failed_attempt_history": failure_raw["preflight_failed_attempt_history"],
+        },
+        "validation_artifacts": {
+            "indexed_artifact_count": indexed_validation_artifacts,
+            "raw_validation_artifact_count": len(raw_validation_files),
+            "complete": True,
+            "raw_validation_directories_exact": True,
         },
         "protocol": contract["protocol"],
         "claim_boundary": "Four static bounded restrained-minimization coordinate outputs from four ESMFold2 BACE hypotheses plus paired CCTBX validity evidence only. Not experimental accuracy, not docking-ready, no docking, no eligible receptor state, no candidate promotion, no clinical/affinity/selectivity/PK/safety/reversibility/dosing/human-use claim; all 19 Wave13 blockers retained; native redocking gates not relaxed.",
@@ -1359,7 +1545,17 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
         },
         "reporting_corrections": {
             "preflight_attempt1_failure": failure_raw["preflight_failed_attempt_history"]["note"],
+            "preflight_attempt1_counts": {"attempt_count": 14, "passed_count": 11, "failed_count": 3,
+                                           "failed_attempt_ids": failure_raw["preflight_failed_attempt_history"]["failed_attempt_ids"],
+                                           "cause": failure_raw["preflight_failed_attempt_history"]["cause"],
+                                           "tiny_post_minimization_output": True,
+                                           "bace_read_score_minimized": False},
             "ligand_REMAP_fix": "The PyRosetta-emitted REMAP_PDB_ATOM_NAMES directive was removed before freezing because preflight coordinate preservation showed it swapped O11/O12 on load; with the pinned params all 28 ligand heavy atoms preserve input coordinates exactly.",
+            "terminal_tail_restraint_truth": "BACE1 unobserved terminal tails label 1-17 and 409-416 were omitted from the executed tighter unresolved-region restraint set; only global backbone N/CA/C/O sd=0.5 A applied; drift is reported separately from loop/declared-unresolved drift.",
+            "ligand_geometry_cleanliness": "CCTBX/geostd geometry/chirality and RDKit identity validator execution completed for all states; residual 66F dihedral/planarity outliers remain in refined outputs and geometry is explicitly not clean.",
+            "validation_artifact_retention": "All 200 validation-indexed artifacts are committed under raw validation/ with matching bytes/SHA256.",
+            "mp_geo_split": "mp_geo outlier lines are split into bond and angle restraint-class counts plus a named combined total.",
+            "oxt_records": "Explicit terminal OXT atom records with full-atom-trace coordinates and origin non_input_terminal_atom are in the atom-origin ledger; OXT is excluded from refined.cif.",
         },
         "historical_preservation_file": "historical_preservation.json",
         "failure_retention_file": "failure_retention.json",
@@ -1385,7 +1581,16 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
         "no_cartesian_ensemble_expansion": True, "no_loop_rebuilding": True,
         "no_deposited_coordinate_restraints": True, "neutral_ccd_protomer_only": True,
         "original_plddt_pae_linked": True,
+        "refined_ligand_geometry_clean": False, "ligand_geometry_outliers_remain": True,
+        "geometry_cleanliness_blocker": True,
     }
+    all_refined_ligand_geometry_clean = all(
+        slot_inventory[slot]["geometry_summary"]["refined_ligand_geometry_clean"] for slot in slot_inventory
+    )
+    if all_refined_ligand_geometry_clean:
+        flags["refined_ligand_geometry_clean"] = True
+        flags["ligand_geometry_outliers_remain"] = False
+        flags["geometry_cleanliness_blocker"] = False
     blockers_retained = []
     for b in blockers_doc["blockers"]:
         row = dict(b)
@@ -1418,6 +1623,7 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
             "bace_7D2V_read_score_passed": preflight["checks"]["bace_7D2V_read_score"]["status"] == "passed",
             "bace_7D5B_read_score_passed": preflight["checks"]["bace_7D5B_read_score"]["status"] == "passed",
             "failed_attempt_history_retained": True,
+            "failed_attempt_history": failure_raw["preflight_failed_attempt_history"],
         },
         "settings": {
             "protocol_id": contract["protocol"]["protocol_id"],
@@ -1443,6 +1649,35 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
             "geometry_findings": geometry_summary,
             "no_selection_by_native_rmsd_contacts_confidence_or_rosetta_score": True,
             "geometry_improvement_is_not_experimental_accuracy": True,
+            "geometry_cleanliness": {
+                "refined_ligand_geometry_clean": False,
+                "geometry_cleanliness_blocker": True,
+                "validator_execution_is_not_geometry_cleanliness": True,
+                "residual_refined_66F_outlier_counts": {
+                    slot: slot_inventory[slot]["geometry_summary"]["ligand_cctbx_outlier_counts_refined"]
+                    for slot, *_ in SLOTS
+                },
+                "paired_66F_outlier_counts": {
+                    slot: {
+                        "unrefined": slot_inventory[slot]["geometry_summary"]["ligand_cctbx_outlier_counts_unrefined"],
+                        "refined": slot_inventory[slot]["geometry_summary"]["ligand_cctbx_outlier_counts_refined"],
+                    } for slot, *_ in SLOTS
+                },
+                "terminal_tail_tight_restraints_executed": False,
+                "terminal_tail_drift_summary": {
+                    slot: {
+                        "max_all_atom_angstrom": slot_inventory[slot]["geometry_summary"]["terminal_tail_max_all_atom_drift_angstrom"],
+                        "max_backbone_angstrom": slot_inventory[slot]["geometry_summary"]["terminal_tail_max_backbone_drift_angstrom"],
+                        "executed_tighter_unresolved_restraint_included": False,
+                    } for slot, *_ in SLOTS
+                },
+                "loop_drift_summary": {
+                    slot: {
+                        "max_all_atom_angstrom": slot_inventory[slot]["geometry_summary"]["loop_unresolved_max_all_atom_drift_angstrom"],
+                        "max_backbone_angstrom": slot_inventory[slot]["geometry_summary"]["loop_unresolved_max_backbone_drift_angstrom"],
+                    } for slot, *_ in SLOTS
+                },
+            },
         },
         "cap_accounting": {
             "global_model_cap": 30,
@@ -1474,7 +1709,7 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
         },
         "atom_origin_ledger": {
             "file": "atom_origin_ledger.json",
-            "extension_version": "wave16-refinement-origin-extension/1",
+            "extension_version": "wave16-refinement-origin-extension/2",
             "vocabulary": ["predicted_hypothesis", "relaxed", "H"],
             "never_relabel_observed_deposited": True,
             "observed_deposited_used_for_prediction_atoms": False,
@@ -1485,6 +1720,8 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
                     "output_origin_counts": ledger_slots[slot]["output_origin_counts"],
                     "hydrogen_count_full_atom_pose": ledger_slots[slot]["hydrogen_count_full_atom_pose"],
                     "terminal_oxt_excluded_from_refined_cif": True,
+                    "terminal_oxt_entries": len(ledger_slots[slot]["terminal_oxt_atoms"]),
+                    "drift_region_counts": ledger_slots[slot]["drift_region_counts"],
                 } for slot, *_ in SLOTS
             },
         },
@@ -1498,6 +1735,9 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
         "synthetic_criterion_owner_approved": False,
         "owner_approved_rmsd_threshold": False,
         "native_redocking_gates_relaxed": False,
+        "refined_ligand_geometry_clean": False,
+        "ligand_geometry_outliers_remain": True,
+        "geometry_cleanliness_blocker": True,
         "unchanged_redocking_gates": UNCHANGED_GATES,
         "wave13_independent_structural_blocker_count": 19,
         "wave13_blockers_retained": blockers_retained,
@@ -1517,7 +1757,9 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
             "No docking, PDBQT conversion, conformer generation, candidate promotion, affinity/selectivity/PK/safety/reversibility/dosing/clinical/human-use claim was made.",
             "All 19 Wave13 blockers remain unresolved; redocking gates and seeds are unchanged; no model is called docking-ready.",
             "No water atoms exist in the ESMFold2 inputs or refined outputs; water category is a no-waters-modeled check only.",
-            "Terminal OXT and Rosetta-added hydrogens are present only in ros_minimized_full.pdb; refined.cif retains the exact input heavy-atom inventory.",
+            "Terminal OXT and Rosetta-added hydrogens are present only in ros_minimized_full.pdb; refined.cif retains the exact input heavy-atom inventory, with explicit OXT records in the ledger labeled non_input_terminal_atom and excluded from refined.cif.",
+            "Ligand geometry is not clean: refined 66F outputs retain residual CCTBX dihedral outliers (5,0,6,6) and planarity outliers (0,1,1,1) across the four slots; validator execution and identity/chirality checks are separate from geometry cleanliness and this remains an explicit blocker/limitation.",
+            "BACE1 unobserved terminal tails label 1-17 (auth -22..-6) and 409-416 (auth 386..393) were omitted from the executed tighter unresolved-region restraint set; they received only global backbone N/CA/C/O sd=0.5 A restraint (sidechains unrestrained), and their drift is reported separately from loop drift (all-atom maxima 2.0827 and 1.6094 A; backbone maxima 0.2429 and 0.3669 A).",
         ],
         "analysis_sources": {rel: {"bytes": (repo_root / rel).stat().st_size, "sha256": sha(repo_root / rel)}
                              for rel in SOURCE_SCRIPTS if (repo_root / rel).is_file()},
@@ -1531,6 +1773,8 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
         "failure_retention.json": clean_float(failure_doc),
     }
     # report generated from receipt/docs
+    def fmt_or_na(value, nd):
+        return "n/a" if value is None else f"{value:.{nd}f}"
     lines = [
         "# Wave 16 bounded ESMFold2-to-PyRosetta 66F refinement report",
         "",
@@ -1540,34 +1784,50 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
         contract["authorization"]["statement"] + " Docking is not authorized or executed; no candidate promotion. No clinical, affinity, selectivity, PK, safety, reversibility, dosing, or human-use claim is made. The 19 Wave13 blockers and all redocking gates remain unchanged.",
         "",
         "## Preflight (mandatory, before four BACE trials)",
-        f"Preflight status: `{preflight['status']}` ({preflight['passed_count']}/{preflight['attempt_count']} attempts passed). The first preflight run failed only on AtomID JSON serialization after the tiny minimization/output; it is retained under `preflight/attempt1-failed/`; the fixed preflight then passed. All preflight attempts and logs are pinned in raw provenance. Tiny non-BACE 1CRN + 66F fixture passed sequence/heavy-atom inventory, explicit disulfides 3-40/4-32/16-26, 66F 28 heavy + 17 H, scoring, one MinMover/Cartesian minimization, PyRosetta output/readback, CCTBX parse readback and RDKit InChIKey `YHYKUSGACIYRML-KRWDZBQOSA-N`; 7D2V and 7D5B read/score-only inputs passed CCTBX `iotbx.cif_as_pdb` bridge, inventory, explicit disulfides, 66F CCTBX/geostd and RDKit chemistry, and scoring without output.",
+        f"Final preflight status: `{preflight['status']}` ({preflight['passed_count']}/{preflight['attempt_count']} attempts passed). Retained attempt 1 history under `preflight/attempt1-failed/`: 11 passed / 3 failed checks (tiny_preflight, bace_7D2V_read_score, bace_7D5B_read_score), all three from the same AtomID JSON serialization defect (private `_root` AtomID not serialized); only tiny_preflight was post-minimization/output, while bace_7D2V_read_score and bace_7D5B_read_score failed in read/score-only mode without minimization or coordinate output. Exact cause: {failure_raw['preflight_failed_attempt_history']['cause']} Correction: pop `_root` before JSON serialization; final preflight passed 14/14. Tiny non-BACE 1CRN + 66F fixture passed sequence/heavy-atom inventory, explicit disulfides 3-40/4-32/16-26, 66F 28 heavy + 17 H, scoring, one MinMover/Cartesian minimization, PyRosetta output/readback, CCTBX parse readback and RDKit InChIKey `YHYKUSGACIYRML-KRWDZBQOSA-N`; 7D2V and 7D5B read/score-only inputs passed CCTBX `iotbx.cif_as_pdb` bridge, inventory, explicit disulfides, 66F CCTBX/geostd and RDKit chemistry, and scoring without output.",
         "",
         "## Four bounded trials",
-        "Exactly four inputs, one attempt each, `attempts_per_slot=1`, `retries_allowed=false`, `retry_count=0`, fixed seed `20261222`, scorefunction `ref2015_cart.wts` (sha256 `b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097`), coordinate_constraint weight 1.0. Protein backbone N/CA/C/O restrained with harmonic sd 0.5 A; all 28 66F heavy atoms sd 0.1 A; declared unresolved-region heavy atoms sd 0.05 A. One MinMover (`cartesian=true`, `lbfgs_armijo_nonmonotone`, tolerance 0.01, max_iter 500). No FastRelax, repacking, docking, ensemble expansion, loop rebuilding, deposited-coordinate restraints, ligand sampling/translation, or protonation/tautomer change.",
+        "Exactly four inputs, one attempt each, `attempts_per_slot=1`, `retries_allowed=false`, `retry_count=0`, fixed seed `20261222`, scorefunction `ref2015_cart.wts` (sha256 `b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097`), coordinate_constraint weight 1.0. Protein backbone N/CA/C/O restrained with harmonic sd 0.5 A; all 28 66F heavy atoms sd 0.1 A; declared unresolved-region heavy atoms sd 0.05 A. One MinMover (`cartesian=true`, `lbfgs_armijo_nonmonotone`, tolerance 0.01, max_iter 500). No FastRelax, repacking, docking, ensemble expansion, loop rebuilding, deposited-coordinate restraints, ligand sampling/translation, or protonation/tautomer change. Executed tighter unresolved-region restraint truth: only 7D2V label 180-191 and 7D5B label 164-170/274-275/311-317/386-386; BACE1 unobserved terminal tails label 1-17 and 409-416 were NOT in that tighter set and received only the global backbone N/CA/C/O sd=0.5 A restraint (sidechains unrestrained). Terminals tails drift is reported separately from loop drift; no retroactive restraint claim is made.",
     ]
     for slot, pdb_id, target_name, seed, isha, ibytes in SLOTS:
         inv = slot_inventory[slot]
         geo = inv["geometry_summary"]
+        lig_u = geo["ligand_cctbx_outlier_counts_unrefined"]
+        lig_r = geo["ligand_cctbx_outlier_counts_refined"]
+        tail_all = fmt_or_na(geo["terminal_tail_max_all_atom_drift_angstrom"], 4)
+        tail_bb = fmt_or_na(geo["terminal_tail_max_backbone_drift_angstrom"], 4)
         lines.append(
             f"- `{slot}` ({target_name} {pdb_id}): success, wall {inv['resource_usage']['wall_seconds']:.2f} s, "
             f"RssAnon peak {inv['resource_usage']['peak_rss_anon_bytes']} B, VmRSS peak {inv['resource_usage']['peak_vm_rss_bytes']} B; "
             f"input sha256 `{isha}`; refined sha256 `{inv['refined_output_sha256']}`. Score {inv['score_before_minimization']:.3f} -> {inv['score_after_minimization']:.3f}. "
             f"Input-vs-refined heavy-atom RMSD {geo['input_vs_refined_heavy_atom_rmsd_angstrom']:.4f} A; ligand heavy RMSD {geo['ligand_heavy_rmsd_angstrom']:.4f} A, centroid shift {geo['ligand_centroid_shift_angstrom']:.4f} A; "
-            f"backbone max drift {geo['protein_backbone_max_drift_angstrom']:.4f} A; unresolved-region max drift {geo['unresolved_region_max_drift_angstrom']:.4f} A; "
-            f"Clashscore2 {geo['clashscore_unrefined']:.3f} -> {geo['clashscore_refined']:.3f}; combined-restraint bonds outliers {geo['combined_restraints_bonds_outliers_unrefined']} -> {geo['combined_restraints_bonds_outliers_refined']}, angles outliers {geo['combined_restraints_angles_outliers_unrefined']} -> {geo['combined_restraints_angles_outliers_refined']}. "
-            f"Ligand CCTBX bonds >4esd {geo['ligand_cctbx_bonds_over_4esd_unrefined']} -> {geo['ligand_cctbx_bonds_over_4esd_refined']}; RDKit InChIKey `{inv['ligand_rdkit_isomeric_inchikey']}`. Deposited-frame receptor CA RMSD {geo['deposited_receptor_ca_rmsd_unrefined']:.3f} -> {geo['deposited_receptor_ca_rmsd_refined']:.3f} A; deposited ligand primary RMSD {geo['deposited_ligand_primary_rmsd_unrefined']:.3f} -> {geo['deposited_ligand_primary_rmsd_refined']:.3f} A; catalytic dyad max |delta| {geo['catalytic_dyad_max_abs_difference_unrefined']:.3f} -> {geo['catalytic_dyad_max_abs_difference_refined']:.3f} A; required catalytic contacts {geo['required_catalytic_contacts_recovered_unrefined']}/{geo['required_catalytic_contacts_total']} -> {geo['required_catalytic_contacts_recovered_refined']}/{geo['required_catalytic_contacts_total']}; pocket heavy-atom clash pairs (<2.2 A) {geo['pocket_clash_pairs_unrefined']} -> {geo['pocket_clash_pairs_refined']}."
+            f"backbone max drift {geo['protein_backbone_max_drift_angstrom']:.4f} A; loop/declared-unresolved max all-atom drift {geo['loop_unresolved_max_all_atom_drift_angstrom']:.4f} A (backbone max {geo['loop_unresolved_max_backbone_drift_angstrom']:.4f} A); "
+            f"terminal-tail max all-atom drift {tail_all} A (backbone max {tail_bb} A; executed tighter unresolved restraint included=false); "
+            f"Clashscore2 {geo['clashscore_unrefined']:.3f} -> {geo['clashscore_refined']:.3f}; combined-restraint bonds outliers {geo['combined_restraints_bonds_outliers_unrefined']} -> {geo['combined_restraints_bonds_outliers_refined']}, angles outliers {geo['combined_restraints_angles_outliers_unrefined']} -> {geo['combined_restraints_angles_outliers_refined']}; "
+            f"mp_geo outlier lines (bond/angle) {geo['mp_geo_bond_outlier_lines_unrefined']}/{geo['mp_geo_angle_outlier_lines_unrefined']} -> {geo['mp_geo_bond_outlier_lines_refined']}/{geo['mp_geo_angle_outlier_lines_refined']}. "
+            f"Ligand CCTBX 66F paired outlier counts (unrefined->refined): bonds {lig_u['bonds']}->{lig_r['bonds']}, angles {lig_u['angles']}->{lig_r['angles']}, dihedrals {lig_u['dihedrals']}->{lig_r['dihedrals']}, chiralities {lig_u['chiralities']}->{lig_r['chiralities']}, planarities {lig_u['planarities']}->{lig_r['planarities']}; refined ligand geometry clean={geo['refined_ligand_geometry_clean']} (geometry cleanliness is distinct from validator execution). "
+            f"RDKit InChIKey `{inv['ligand_rdkit_isomeric_inchikey']}`. Deposited-frame receptor CA RMSD {geo['deposited_receptor_ca_rmsd_unrefined']:.3f} -> {geo['deposited_receptor_ca_rmsd_refined']:.3f} A; deposited ligand primary RMSD {geo['deposited_ligand_primary_rmsd_unrefined']:.3f} -> {geo['deposited_ligand_primary_rmsd_refined']:.3f} A; catalytic dyad max |delta| {geo['catalytic_dyad_max_abs_difference_unrefined']:.3f} -> {geo['catalytic_dyad_max_abs_difference_refined']:.3f} A; required catalytic contacts {geo['required_catalytic_contacts_recovered_unrefined']}/{geo['required_catalytic_contacts_total']} -> {geo['required_catalytic_contacts_recovered_refined']}/{geo['required_catalytic_contacts_total']}; pocket heavy-atom clash pairs (<2.2 A) {geo['pocket_clash_pairs_unrefined']} -> {geo['pocket_clash_pairs_refined']}."
         )
+        for region_name, region_block in [("loop/declared-unresolved", geo["loop_drift"]), ("terminal-unobserved-tail", geo["terminal_tail_drift"])]:
+            for rr in region_block["ranges"]:
+                tight_txt = "true" if region_name.startswith("loop") else "false"
+                lines.append(
+                    f"  - drift `{slot}` {region_name} label {rr['label_range'][0]}-{rr['label_range'][1]} "
+                    f"(auth {rr['auth_range'][0]}..{rr['auth_range'][1]}, sequence {rr['sequence']}, atoms {rr['atom_count']}): "
+                    f"all-atom mean {rr['all_atom_mean_angstrom']:.4f} / max {rr['all_atom_max_angstrom']:.4f} A; "
+                    f"backbone mean {rr['backbone_mean_angstrom']:.4f} / max {rr['backbone_max_angstrom']:.4f} A; tighter-unresolved-restraint-executed={tight_txt}"
+                )
     lines += [
         "",
         "## Cap accounting",
         "Global model cap 30; prior consumed 6; four attempted refinement slots consume four more; consumed total 10; remaining global cap 20; at most four refined outputs. Per-trial limits were 900 s wall, RssAnon <=8 GiB, VmRSS <=12 GiB, RLIMIT_AS 32 GiB, 0.25 s polling, 30 s wall grace; total trial wall "
         f"{trial_index['total_trial_wall_seconds']:.2f} s <= 3600 s. All four attempts succeeded; 0 technical failures; 0 NOT_ATTEMPTED_TOTAL_BUDGET.",
         "",
-        "## Paired independent validation",
-        "Identical paired CCTBX/MMTBX validation was run on each unrefined input and refined output across all 15 categories: topology, continuity, closure, anchors, bonds, angles, chirality, cis-trans/omega, Ramachandran/rama_z, rotamer, Cbeta, all-atom clashes, ligand, water and observed/predicted displacement. Modern ramalyze/rotalyze/cbetadev/chiral_validation/omegalyze/cablam/rama_z/mp_geo/five-class combined restraints and Clashscore2 with `ignore_missing_restraints=False` were used with explicit fail-closed Reduce2 preflight; legacy holton aggregate was not used as a gate. Independent CCTBX geostd 66F geometry/chirality and mandatory RDKit isomeric identity recomputation passed for all eight states. Per-slot 15-category details, per-residue/loop drift, ligand RMSD/centroid shift, catalytic dyad/contact descriptors and pocket clashes are in `paired_validation.json`; complete atom-origin ledger with `predicted_hypothesis`/`relaxed`/`H` origins is in `atom_origin_ledger.json`; inputs are never relabeled `observed_deposited`. All geometry changes are descriptive only: no selection by native RMSD, native contacts, confidence or Rosetta score was made, and geometry improvement is not experimental accuracy and cannot clear blockers.",
+        "## Paired independent validation and geometry cleanliness",
+        "Identical paired CCTBX/MMTBX validation was run on each unrefined input and refined output across all 15 categories: topology, continuity, closure, anchors, bonds, angles, chirality, cis-trans/omega, Ramachandran/rama_z, rotamer, Cbeta, all-atom clashes, ligand, water and observed/predicted displacement. Modern ramalyze/rotalyze/cbetadev/chiral_validation/omegalyze/cablam/rama_z/mp_geo/five-class combined restraints and Clashscore2 with `ignore_missing_restraints=False` were used with explicit fail-closed Reduce2 preflight; legacy holton aggregate was not used as a gate. All 15 paired categories completed for all eight states. Independent CCTBX geostd 66F geometry/chirality and mandatory RDKit isomeric identity validators executed for all eight states; topology/chirality identity checks and RDKit InChIKey `YHYKUSGACIYRML-KRWDZBQOSA-N` passed. Geometry is NOT clean: residual refined 66F CCTBX dihedral outliers are 5,0,6,6 and planarity outliers are 0,1,1,1 across the four slots (paired counts above); geometry cleanliness is an explicit blocker/limitation and validator execution is distinct from geometry cleanliness. Per-slot 15-category details, per-residue/loop and terminal-tail drift, ligand RMSD/centroid shift, catalytic dyad/contact descriptors and pocket clashes are in `paired_validation.json`; complete atom-origin ledger with `predicted_hypothesis`/`relaxed`/`H` origins plus explicit non-input terminal OXT records (`non_input_terminal_atom`, excluded from refined.cif) is in `atom_origin_ledger.json`; inputs are never relabeled `observed_deposited`. All geometry changes are descriptive only: no selection by native RMSD, native contacts, confidence or Rosetta score was made, and geometry improvement is not experimental accuracy and cannot clear blockers.",
         "",
         "## Required final flags",
-        "`docking_eligible=false`, `eligible_states=0`, `docking_executed=false`, `candidate_promotion_allowed=false`, all 19 Wave13 blockers retained with `wave13_blockers_resolved_count=0`, `synthetic_criterion_owner_approved=false`; unchanged redocking gates: seeds 20261215-20261218, <=2.0 A same-frame symmetry-aware exact-mapped native heavy-atom RMSD plus all required native catalytic contacts on both targets. No model is called docking-ready based only on minimization or confidence. Original pLDDT/PAE remain linked and are not accuracy evidence.",
+        "`docking_eligible=false`, `eligible_states=0`, `docking_executed=false`, `candidate_promotion_allowed=false`, all 19 Wave13 blockers retained with `wave13_blockers_resolved_count=0`, `synthetic_criterion_owner_approved=false`; unchanged redocking gates: seeds 20261215-20261218, <=2.0 A same-frame symmetry-aware exact-mapped native heavy-atom RMSD plus all required native catalytic contacts on both targets. No model is called docking-ready based only on minimization or confidence. Original pLDDT/PAE remain linked and are not accuracy evidence. `refined_ligand_geometry_clean=false`, `ligand_geometry_outliers_remain=true`, `geometry_cleanliness_blocker=true`.",
         "",
         "## Limitations",
     ]
@@ -1596,6 +1856,43 @@ def derive(raw_dir: Path = RAW_DIR, repo_root: Path = REPO_ROOT) -> dict[str, An
     return {"receipt": clean_float(receipt), "docs": docs}
 
 
+PROTECTED_SOURCE_ROOTS = [
+    WAVE11, WAVE12, WAVE13, WAVE14, EXPANDED_RAW, EXPANDED_RUN, HUMAN_RAW, HUMAN_RUN,
+    WAVE15_RAW, WAVE15_RUN,
+]
+
+
+def _overlaps(a: Path, b: Path) -> bool:
+    return a == b or a in b.parents or b in a.parents
+
+
+def validate_out_dir_target(out_dir: Path, raw_dir: Path, repo_root: Path) -> Path:
+    out = Path(out_dir).resolve()
+    repo = Path(repo_root).resolve()
+    raw = Path(raw_dir).resolve()
+    require(not (out == repo or out in repo.parents), f"output overlaps repository root: {out}")
+    require(not _overlaps(out, raw), f"output overlaps raw packet: {out}")
+    for protected in PROTECTED_SOURCE_ROOTS:
+        pr = Path(protected).resolve()
+        require(not _overlaps(out, pr), f"output overlaps protected historical/source root: {pr}")
+    for protected_path in [repo / ".git", repo / ".github"]:
+        pr = protected_path.resolve()
+        require(not _overlaps(out, pr), f"output overlaps protected metadata path: {pr}")
+    return out
+
+
+def validate_stage(stage: Path, expected_outputs: list[str]) -> None:
+    actual = sorted(p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file())
+    require(actual == sorted(["receipt.json"] + expected_outputs), f"stage file set drift: {actual}")
+    receipt = load_strict(stage / "receipt.json")
+    require(set(receipt["outputs"]) == set(expected_outputs), "stage output pin set drift")
+    for rel, pin in receipt["outputs"].items():
+        require(meta(stage / rel) == pin, f"stage output pin mismatch: {rel}")
+    for name in expected_outputs:
+        if name.endswith(".json"):
+            load_strict(stage / name)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw-dir", type=Path, default=RAW_DIR)
@@ -1603,27 +1900,50 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
-    out_dir = args.out_dir
+    out_dir = Path(args.out_dir).resolve()
+    validate_out_dir_target(out_dir, args.raw_dir, REPO_ROOT)
+    if out_dir.exists() and not out_dir.is_dir():
+        raise SystemExit(f"output path exists and is not a directory: {out_dir}")
     if out_dir.exists():
         entries = list(out_dir.iterdir())
         if entries and not args.force:
             raise SystemExit(f"output directory already exists and is non-empty (use --force): {out_dir}")
     data = derive(args.raw_dir, REPO_ROOT)
-    if out_dir.exists() and args.force:
-        for child in out_dir.iterdir():
-            if child.is_dir():
-                shutil.rmtree(child)
-            else:
-                child.unlink()
-    out_dir.mkdir(parents=True, exist_ok=True)
     docs = data["docs"]
-    for name, payload in docs.items():
-        path = out_dir / name
-        if name.endswith(".json"):
-            write_json(path, payload)
-        else:
-            path.write_text(str(payload), encoding="utf-8")
-    write_json(out_dir / "receipt.json", data["receipt"])
+    out_dir.parent.mkdir(parents=True, exist_ok=True)
+    stage = out_dir.parent / f".{out_dir.name}.stage-{os.getpid()}"
+    if stage.exists():
+        shutil.rmtree(stage)
+    stage.mkdir(parents=True)
+    try:
+        for name, payload in docs.items():
+            path = stage / name
+            if name.endswith(".json"):
+                write_json(path, payload)
+            else:
+                path.write_text(str(payload), encoding="utf-8")
+        write_json(stage / "receipt.json", data["receipt"])
+        validate_stage(stage, sorted(docs))
+        backup = None
+        if out_dir.exists():
+            backup = out_dir.parent / f".{out_dir.name}.backup-{os.getpid()}"
+            if backup.exists():
+                shutil.rmtree(backup)
+            os.replace(out_dir, backup)
+        try:
+            os.replace(stage, out_dir)
+        except BaseException:
+            if backup is not None and backup.exists() and not out_dir.exists():
+                os.replace(backup, out_dir)
+            raise
+        if backup is not None and backup.exists():
+            if backup.is_dir():
+                shutil.rmtree(backup)
+            else:
+                backup.unlink()
+    finally:
+        if stage.exists():
+            shutil.rmtree(stage)
     if args.json:
         print(json.dumps({"receipt_sha256": sha(out_dir / "receipt.json"),
                           "output_count": len(docs), "status": data["receipt"]["status"]}, sort_keys=True))

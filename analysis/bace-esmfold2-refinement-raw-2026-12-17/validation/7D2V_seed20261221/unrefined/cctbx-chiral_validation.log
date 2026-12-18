@@ -1,0 +1,53 @@
+{
+  "model_name": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D2V_seed20261221/prediction.cif",
+  "time_analyzed": "2026-12-18 00:09:35.964650",
+  "validation_type": "chirality",
+  "flat_results": [],
+  "hierarchical_results": {},
+  "summary_results": {
+    "": {
+      "num_outliers": 0,
+      "num_total": 495,
+      "num_handedness_outliers": 0,
+      "num_chiral_centers": 431,
+      "num_tetrahedral_outliers": 0,
+      "num_pseudochiral_outliers": 0
+    }
+  }
+}
+
+--- STDERR ---
+Starting /tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/mmtbx/command_line/chiral_validation.py
+on Fri Dec 18 00:09:35 2026 by vscode
+===============================================================================
+
+Processing files:
+-------------------------------------------------------------------------------
+
+  Found model, /workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D2V_seed20261221/prediction.cif
+
+Processing PHIL parameters:
+-------------------------------------------------------------------------------
+
+  Adding command-line PHIL:
+  -------------------------
+    json=True
+
+Final processed PHIL parameters:
+-------------------------------------------------------------------------------
+  data_manager {
+    model {
+      file = "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D2V_seed20261221/prediction.cif"
+    }
+    default_model = "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D2V_seed20261221/prediction.cif"
+  }
+  json = True
+
+
+Starting job
+===============================================================================
+
+===============================================================================
+Job complete
+usr+sys time: 2.47 seconds
+wall clock time: 2.50 seconds
