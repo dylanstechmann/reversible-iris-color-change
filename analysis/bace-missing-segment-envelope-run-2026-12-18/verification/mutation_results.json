@@ -1,8 +1,8 @@
 {
   "schema": "reversible-iris-color-change/bace-wave18-mutation-results/1",
   "baseline_verification_ok": true,
-  "case_count": 30,
-  "passed_count": 30,
+  "case_count": 31,
+  "passed_count": 31,
   "all_passed": true,
   "cases": [
     {
@@ -110,25 +110,31 @@
     {
       "case": "derive_all_four_pairs_clear",
       "detected": true,
-      "evidence": "directional N:A membership covers AA and AB; all four pairs and overall clear",
+      "evidence": "actual derive_analysis bound construction: all four pairs and overall clear with 15/15 atoms per pair",
+      "passed": true
+    },
+    {
+      "case": "derive_last_pair_overwrite_detected",
+      "detected": true,
+      "evidence": "former last-pair map would drop N:A|C:A; actual derive memberships retain both N:A pairs",
       "passed": true
     },
     {
       "case": "derive_AA_BB_clear_AB_overlap",
       "detected": true,
-      "evidence": "AA and BB clear but AB has both N:A and C:B overlap, so overall UNKNOWN",
+      "evidence": "actual derive_analysis: AA/BB clear 15/15, AB clears 0/15 and overall UNKNOWN",
       "passed": true
     },
     {
       "case": "derive_unmatched_altloc_evaluated",
       "detected": true,
-      "evidence": "N:A/C:B is directly evaluated and clears only through the valid C:B side",
+      "evidence": "actual derive_analysis evaluates N:A/C:B and clears through the valid C:B side",
       "passed": true
     },
     {
       "case": "derive_blank_one_pair_unchanged",
       "detected": true,
-      "evidence": "N:blank|C:blank remains one pair with unchanged blank behavior",
+      "evidence": "actual blank anchors remain one pair and all actual gaps remain UNKNOWN",
       "passed": true
     },
     {

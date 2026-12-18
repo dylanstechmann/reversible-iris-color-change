@@ -442,12 +442,13 @@ def redocking_gates() -> dict[str, Any]:
     }
 
 
-def compute_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
+def compute_analysis(repo_root: Path = REPO_ROOT, atoms_override: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     require(repo_root.resolve() == REPO_ROOT.resolve(), "analysis root mismatch")
     for name, digest in WAVE13_SHA256.items():
         require(sha(WAVE13 / name) == digest, f"Wave13 {name} hash drift")
     require(sha(WAVE17 / "receipt.json") == WAVE17_RECEIPT_SHA256, "Wave17 receipt hash drift")
-    atoms = source_atoms()
+    require(sha(RAW) == RAW_SHA256, "7D5B raw mmCIF hash drift")
+    atoms = source_atoms() if atoms_override is None else atoms_override
     template_names = list(dict.fromkeys(resname for spec in GAPS for _, resname in spec["residues"]))
     template_audit = validate_chemical_templates(RAW.read_text(encoding="utf-8"), template_names)
     box = native_box(atoms)
@@ -641,7 +642,7 @@ def historical_document() -> dict[str, Any]:
         "initial_wave18_review_history": {
             "commit": INITIAL_WAVE18_COMMIT, "receipt_sha256": INITIAL_WAVE18_RECEIPT_SHA256,
             "path": "analysis/wave18-review-history-2026-12-18", "initial_A286_clearance_superseded": True,
-            "corrections": ["GLU OE2-HE2 restored from raw chemical template", "nonexistent TYR CZ-HZ removed", "coherent N/C altloc combinations required", "seven semantic mutations execute full offline verification", "full Cartesian N×C altloc pairs and primary-comparison source mutation recorded in cross-altloc-and-primary-comparison-correction.json", "directional pair membership correction recorded in altloc-pair-membership-correction.json"],
+            "corrections": ["GLU OE2-HE2 restored from raw chemical template", "nonexistent TYR CZ-HZ removed", "coherent N/C altloc combinations required", "seven semantic mutations execute full offline verification", "full Cartesian N×C altloc pairs and primary-comparison source mutation recorded in cross-altloc-and-primary-comparison-correction.json", "directional pair membership correction recorded in altloc-pair-membership-correction.json", "actual derive_analysis synthetic-anchor regressions recorded in altloc-derive-level-coverage-correction.json"],
         },
         "origin_main_modified": False, "other_repositories_modified": False,
     }
@@ -699,7 +700,7 @@ def report_text(analysis: dict[str, Any], blockers: dict[str, Any]) -> str:
         "## Claim boundary", "",
         "Clearance means only box exclusion under the declared graph-length, hydrogen and sensitivity assumptions. It does not establish observed/native segment geometry, loop closure, steric validity, binding, pose recovery, affinity, selectivity, iris efficacy, safety, reversibility, pharmacokinetics, clinical readiness, dose/regimen, or human/animal-use recommendations. `native_segment_geometry_established=false` and `missing_coordinates_assigned=false`.", "",
         "Model accounting remains 10/30 consumed and 20 remaining; Wave18 consumed zero slots. Eligible states, docking runs and candidate promotions remain zero. `coordinate_transfer_invoked=false`, `model_generation_invoked=false`, next modeling is `not_authorized`, and every redocking gate is unchanged.", "",
-                "The standalone standard-library verifier independently reparses raw mmCIF and native SDF, recomputes the box, raw-template-validated graphs and named-H inventories, coherent altloc combinations, paths, radii, exact AABB distances, per-atom margins, classifications and derivative blockers. Thirty focused synthetic/adversarial checks cover straight/branched graphs, both directions, peptide/off-by-one edges, raw acidic/polar templates, omitted sidechains/hydrogens/atoms, occupancy/full-Cartesian-altloc/partial anchors, face/edge/corner/tangent boxes, NaN/disconnected graphs, radius/box/center/tolerance tampering, swapped anchors, control-clearing and unrelated-blocker edits. Derive-level regressions cover all-four-pair clearance, AA/BB-clear with AB-overlap, unmatched N:A/C:B and unchanged blank-pair membership; a verifier-source mutation disables the primary analysis comparison to ensure the semantic regression fails. Seven semantic mutations execute full offline dossier verification with consistently updated receipt/canonical pins; byte-hash rejection is separate. Deterministic clean regeneration, offline and no-network online-labelled verification, relocated exact archives, historical 14/85/21 unified accounting and additive Wave18 integration are required.",
+                "The standalone standard-library verifier independently reparses raw mmCIF and native SDF, recomputes the box, raw-template-validated graphs and named-H inventories, coherent altloc combinations, paths, radii, exact AABB distances, per-atom margins, classifications and derivative blockers. Thirty-one focused synthetic/adversarial checks cover straight/branched graphs, both directions, peptide/off-by-one edges, raw acidic/polar templates, omitted sidechains/hydrogens/atoms, occupancy/full-Cartesian-altloc/partial anchors, face/edge/corner/tangent boxes, NaN/disconnected graphs, radius/box/center/tolerance tampering, swapped anchors, control-clearing and unrelated-blocker edits. Synthetic anchor records are driven through the actual derive_analysis bound constructor to assert pair memberships, per-pair classifications/cleared counts and overall outcomes for all-four-pair clearance, AA/BB-clear with AB-overlap, unmatched N:A/C:B and unchanged blank-pair membership. A former last-pair-overwrite regression loses required memberships, and a verifier-source mutation disables the primary analysis comparison to ensure the semantic regression fails. Seven semantic mutations execute full offline dossier verification with consistently updated receipt/canonical pins; byte-hash rejection is separate. Deterministic clean regeneration, offline and no-network online-labelled verification, relocated exact archives, historical 14/85/21 unified accounting and additive Wave18 integration are required.",
  "",
     ]
     return "\n".join(lines)

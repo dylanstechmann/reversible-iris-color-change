@@ -103,7 +103,8 @@
         "coherent N/C altloc combinations required",
         "seven semantic mutations execute full offline verification",
         "full Cartesian N\u00d7C altloc pairs and primary-comparison source mutation recorded in cross-altloc-and-primary-comparison-correction.json",
-        "directional pair membership correction recorded in altloc-pair-membership-correction.json"
+        "directional pair membership correction recorded in altloc-pair-membership-correction.json",
+        "actual derive_analysis synthetic-anchor regressions recorded in altloc-derive-level-coverage-correction.json"
       ]
     },
     "origin_main_modified": false,
@@ -112,9 +113,9 @@
   "native_coordinate_sha256": "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0",
   "raw_mmcif_sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f",
   "analysis_sources": {
-    "analysis/run_bace_missing_segment_envelope.py": "2b6314c6a6060ce79f1d498f5d8a3dbb293c01491eeea850ddc9238b7ce99461",
-    "analysis/test_bace_missing_segment_envelope.py": "64912d3b1c3d0eb068a6bbc6847a8f872377bfcaace42a930985a542c6f92e4f",
-    "analysis/verify_bace_missing_segment_envelope.py": "c6d0ac0f92c7c685d24550bb7d1b3d6702840905e0072d5e2b39f2de26f105dd"
+    "analysis/run_bace_missing_segment_envelope.py": "6a3904ee56fdd6e928ad5077d1ebcd3817b57cfd5fe81f1a2c029c1eec3ac28e",
+    "analysis/test_bace_missing_segment_envelope.py": "9fc83371512fbe4d74c431913e2ea8fdbed6291cd1589ab950c5cf2ade6f892f",
+    "analysis/verify_bace_missing_segment_envelope.py": "43d36ee78b3d55776ff10ee65cac99aa6af8f6e4463f5cb124c55135f1484974"
   },
   "unified_wave_accounting": {
     "additive_wave18_envelope_receipt": true,
@@ -157,8 +158,8 @@
   ],
   "outputs": {
     "BACE_MISSING_SEGMENT_ENVELOPE.md": {
-      "bytes": 5728,
-      "sha256": "d4bb1ebd53cd07640130529a93c99ecfc2bff77fda0be3ac2fa3249a354fb4c1"
+      "bytes": 5955,
+      "sha256": "801c19fbdc1515024f94d6cf1d262231be43e6f6e1c476c92970312a75c5b063"
     },
     "analysis_results.json": {
       "bytes": 498366,
@@ -213,8 +214,8 @@
       "sha256": "03430b3daed69cce54093c35d8682ee87a6b5d9edb67c9e41950c3cc9933ea81"
     },
     "historical_preservation.json": {
-      "bytes": 1695,
-      "sha256": "e7d14c05fccda7417535236c30f3d94eb79634885582caf97cba0a322d645cae"
+      "bytes": 1813,
+      "sha256": "5dfb58aef39e2f8fba6af55267f037d0727eb23efebab45873425eb056d2a5d1"
     },
     "hydrogen_coverage.json": {
       "bytes": 35480,
@@ -230,7 +231,7 @@
     },
     "provenance/scientific-driver-execution.log": {
       "bytes": 977,
-      "sha256": "6a1b04542edc866a79239b9f0cd9037f0b479f8e5a7b1ef3daabc47b2c253743"
+      "sha256": "5e9aeded7f8706146146202f57ef3425917077705851a6657e045ef2371b735f"
     },
     "raw_outputs/no_models_or_docking.json": {
       "bytes": 1043,
@@ -242,7 +243,7 @@
     },
     "run_manifest.json": {
       "bytes": 2229,
-      "sha256": "e44cd00a63a294083336f94d7c1508309ebd03ccf466562c607f5a70e24c346e"
+      "sha256": "7db1232c13dc51917604a566e3564afff47d048add50a02248ba7913a38719d9"
     },
     "sensitivity_controls.json": {
       "bytes": 1662,
@@ -257,12 +258,12 @@
       "sha256": "288bc7e16bbfdb0ac0032428d4a010b06cfee87816211324b5aaa65da4961dc3"
     },
     "verification/independent_verification.json": {
-      "bytes": 2635,
-      "sha256": "eb13f5908215244b94dcf270ac77deea0a8098dbbe2d05ab4be844bd064b0f54"
+      "bytes": 2701,
+      "sha256": "8f41dbd54482dfff058339355e26fbf7a21c9496011229daaa29b723d19c74cb"
     },
     "verification/mutation_results.json": {
-      "bytes": 6994,
-      "sha256": "2a446f7c37974913d992ae93dd80ee48b4b0ab81daf030dc60af276312ee2936"
+      "bytes": 7260,
+      "sha256": "a68d6cddd7414bda28fbf0a62f8fca0b5a34a59dd2f77bba0529d99fd8a0ae47"
     }
   }
 }
