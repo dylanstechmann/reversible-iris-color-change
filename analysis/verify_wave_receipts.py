@@ -66,7 +66,7 @@ ADDITIVE_WAVE17_DONOR_CENSUS_SPECS = (
         "name": "bace2_donor_census",
         "run": "bace2-donor-census-run-2026-12-18",
         "verifier": "verify_bace2_donor_census.py",
-        "receipt_sha256": "f26b117e55fbfec1f6eb84107d313b06b7778cb3764c6bd47d2ee9917ffe09e7",
+        "receipt_sha256": "7b1bc4d384cdf96b5b98ba007cb1e68e02966e841e24dd5114432777943882dc",
     },
 )
 

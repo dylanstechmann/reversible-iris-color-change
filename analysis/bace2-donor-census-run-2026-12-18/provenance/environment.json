@@ -2,6 +2,11 @@
   "schema": "reversible-iris-color-change/bace2-donor-census-environment/1",
   "runtime_contract": "Python standard library only; canonical generation and independent verification are offline and relocation-safe",
   "third_party_packages_required_for_generation_or_verification": false,
+  "unified_and_explorer_ci_dependencies": [
+    "numpy",
+    "rdkit"
+  ],
+  "rdkit_and_inchi_import_assertion_required_in_ci": true,
   "raw_acquisition_network_access": true,
   "generation_network_access": false,
   "software_installed": false,

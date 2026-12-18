@@ -86,23 +86,23 @@ SOURCE_SCRIPTS = {"analysis/run_bace2_donor_census.py", "analysis/verify_bace2_d
 # deliberately independent of receipt.json so re-hashing a tampered output and
 # receipt cannot make tampering pass.
 OUTPUT_SHA256: dict[str, str] = {
-    "BACE2_DONOR_CENSUS.md": "d73c580fd4a67052c3f90ec3abde33a899c47be287f51de8dd1be8fd0886a784",
+    "BACE2_DONOR_CENSUS.md": "bbdbffca4e649aa2d13fb8fbb29d51b4a1728e3fa1af618804d2832fe27cc390",
     "blockers.json": "8599aa5513d69ea36a66d7fec2b3457c35fc84ce7714765af06f09e4f65c6f35",
-    "census_summary.json": "07854e16483ec5a376c64ef5a48dace0d8fa5e7a7ed16c2b890b853c1aa2b3bb",
+    "census_summary.json": "26b830bb857906a7c3ca55df2b5ac3c2c38bac30ecdf948343bee6702f4d1b84",
     "chain_census.csv": "b180ef5ff8890f6ddfa9093142c3d1a8a95991e0313da91fc115d69734e77167",
     "experimental_entity_census.json": "29b4185894f1dd2f4225284b635cac34535f225c2ed084f57c35274a6c838f85",
-    "historical_preservation.json": "1325e788e28d56893312ade1478a80ddb51f9585e1243e934561726c91048c44",
+    "historical_preservation.json": "b1d5f0e753b0906d11d256e1a6aef4245ab8d6ea6747cd52c67943c9ae473b1c",
     "model_uncertainty_policy.json": "d3c065adddb48f03c07bb7e91dff182de9a09746c890692fb9b3f16125176ae4",
-    "provenance/commands.json": "f450a39001d48821f3b762ea5a8b472d36e7abb0477a51cb78bf86b8e65a6b29",
-    "provenance/environment.json": "6595ab8510c52acafec40499657d92d0a9c9461af472ede479369db3f7190a42",
+    "provenance/commands.json": "8b3aff5e66f85a5aabbefbe6f62bac7dfc5211b32c913ca19659d86e0ebdbca5",
+    "provenance/environment.json": "b82f10cfc483fb5e0f6d77267cde72ea2a03936d8de49b582cf31c15cd9a35ee",
     "provenance/scientific-driver-execution.log": "6328510043fe43ef63f345de15add83cb43739f0f0814092ae38239b5f403b12",
     "raw_outputs/no_models_or_docking.json": "ee7b221639ad8c677b3f42e688e0c521e2d98d2132f2abdc9d8fc7a32212b1bd",
     "residue_census.csv": "098770e20d085bb345c218758af6e9171c55fcff9c5dc47b89c3acacff650d8d",
-    "run_manifest.json": "aa2cd9a79f1897dd6723e8b8efcf1ff6e523d80a2ea1f1b8e0fc69a1211d0764",
+    "run_manifest.json": "9c9c2365d692c1ef3fc87bb7d3ef794458bfbb09e601ea005b7f15d54e1d1e71",
     "source_provenance.json": "67589171851236946e5f5b9c726e70fc8887fc692315b2e94feebb3eb18c6373",
     "state_context_inventory.json": "0e874d91592f76b9dabd12e208ff36bcee067d125a277a44ab1450fad4cd38b9",
-    "verification/independent_verification.json": "3cbe0fc0af4f0c13142a4e57ceb681805820277c3d9a68bf536b1fc6c45c51ba",
-    "verification/mutation_results.json": "0a23067ef4273b1da9a80101d5a37203b0d90df33e3e88119ca4ddd7dd56e6a1",
+    "verification/independent_verification.json": "bdc300d62da2d0368dfc997d7bb3b3ceba86e3d95c39d15a5d7bfa77cca627e4",
+    "verification/mutation_results.json": "3b7401378987165fc0b92e851a1ec8fe8df2e9cfe7a61b7727f6d7b6268baf31",
 }
 EXPECTED_REPORT_SHA256 = OUTPUT_SHA256["BACE2_DONOR_CENSUS.md"]
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
@@ -163,8 +163,12 @@ def import_script(path: Path, name: str) -> Any:
 def manifest_records(raw: Path) -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, Any]]]:
     primary_path = raw / "results" / "evidence_manifest.json"
     additive_path = raw / "results" / "other_bace2_gaps" / "evidence_manifest.json"
+    correction_path = raw / "corrections" / "b-extrema-rereview-2026-12-18.json"
+    current_path = raw / "corrections" / "b-extrema-rereview-manifest.json"
     primary = load(primary_path)
     additive = load(additive_path)
+    correction = load(correction_path)
+    current = load(current_path)
     require(primary["file_count_excluding_venv_and_manifest"] == len(primary["files"]) == 60, "A175-A183 manifest count drift")
     require(additive["previous_file_count"] == len(additive["previous_files"]) == 60, "additive previous-file count drift")
     require(additive["additive_file_count"] == len(additive["additive_files"]) == 39, "two-region additive count drift")
@@ -172,15 +176,36 @@ def manifest_records(raw: Path) -> tuple[dict[str, Any], dict[str, Any], dict[st
     repeated = {row["path"]: {"bytes": row["bytes"], "sha256": row["sha256"]} for row in additive["previous_files"]}
     added = {row["path"]: {"bytes": row["bytes"], "sha256": row["sha256"]} for row in additive["additive_files"]}
     require(previous == repeated and len(previous) == 60 and len(added) == 39 and not set(previous) & set(added), "raw manifest overlap/preservation drift")
-    expected = dict(previous, **added)
-    expected["results/evidence_manifest.json"] = meta(primary_path)
-    expected["results/other_bace2_gaps/evidence_manifest.json"] = meta(additive_path)
-    require(len(expected) == 101, "101-file raw evidence inventory drift")
+    original = dict(previous, **added)
+    original["results/evidence_manifest.json"] = meta(primary_path)
+    original["results/other_bace2_gaps/evidence_manifest.json"] = meta(additive_path)
+    require(len(original) == correction["original_raw_file_count_including_manifests"] == 101, "original 101-file raw evidence inventory drift")
+    require(correction["additive_correction_file_count"] == 4 and correction["current_raw_file_count"] == 105 and correction["current_manifest_path"] == "corrections/b-extrema-rereview-manifest.json", "additive correction accounting drift")
+    for relative, pin in correction["original_manifests"].items():
+        require(original[relative] == {"bytes": pin["bytes"], "sha256": pin["sha256"]}, f"original manifest supersession pin drift: {relative}")
+    superseded = correction["superseded_verifiers"]
+    require(set(superseded) == {"scripts/verify_bace2_donor_survey.py", "scripts/other_bace2_gaps/verify_other_bace2_gaps.py"}, "corrected verifier scope drift")
+    for relative, record in superseded.items():
+        original_pin = original[relative]
+        require(original_pin == {"bytes": record["original_bytes"], "sha256": record["original_sha256"]}, f"superseded verifier original pin drift: {relative}")
+        preserved = raw / record["superseded_path"]
+        require(meta(preserved) == original_pin, f"superseded verifier byte preservation drift: {relative}")
+        require(meta(raw / relative) == {"bytes": record["current_bytes"], "sha256": record["current_sha256"]}, f"corrected verifier pin drift: {relative}")
+    for relative, pin in correction["preserved_scientific_ledgers"].items():
+        require(meta(raw / relative) == {"bytes": pin["bytes"], "sha256": pin["sha256"]}, f"original scientific ledger byte drift: {relative}")
+    current_rows = {row["path"]: {"bytes": row["bytes"], "sha256": row["sha256"]} for row in current["files"]}
+    require(current["file_count_excluding_current_manifest"] == len(current_rows) == 104 and current["original_raw_file_count_including_manifests"] == 101 and current["additive_correction_file_count"] == 4 and current["current_raw_file_count"] == 105, "current correction manifest counts drift")
+    current_relative = "corrections/b-extrema-rereview-manifest.json"
     actual = {path.relative_to(raw).as_posix() for path in raw.rglob("*") if path.is_file()}
-    require(actual == set(expected), "raw evidence exact 101-file inventory drift")
-    for relative, pin in expected.items():
-        path = raw / relative
-        require(path.is_file() and path.stat().st_size == pin["bytes"] and sha(path) == pin["sha256"], f"raw artifact hash/byte drift: {relative}")
+    require(actual == set(current_rows) | {current_relative}, "raw evidence exact 105-file inventory drift")
+    for relative, pin in current_rows.items():
+        require(meta(raw / relative) == pin, f"raw artifact hash/byte drift: {relative}")
+    for relative, pin in original.items():
+        if relative not in superseded:
+            require(current_rows[relative] == pin, f"original/current manifest preservation drift: {relative}")
+    expected = dict(current_rows)
+    expected[current_relative] = meta(current_path)
+    require(len(expected) == 105, "105-file corrected raw evidence inventory drift")
     return primary, additive, expected
 
 
@@ -188,7 +213,11 @@ def verify_raw_manifests(raw: Path) -> dict[str, Any]:
     primary, additive, expected = manifest_records(raw)
     return {
         "previous_A175_A183_files_verified": 60, "two_region_additive_files_verified": 39,
+        "original_raw_evidence_files_verified_including_manifests": 101,
+        "additive_rereview_correction_files": 4,
         "raw_evidence_files_verified_including_manifests": len(expected),
+        "current_manifest_sha256": sha(raw / "corrections" / "b-extrema-rereview-manifest.json"),
+        "correction_record_sha256": sha(raw / "corrections" / "b-extrema-rereview-2026-12-18.json"),
         "previous_manifest_sha256": sha(raw / "results" / "evidence_manifest.json"),
         "additive_manifest_sha256": sha(raw / "results" / "other_bace2_gaps" / "evidence_manifest.json"),
         "raw_tree": tree_record(raw),
@@ -224,6 +253,82 @@ def verify_other_regions(raw: Path) -> dict[str, Any]:
     return result
 
 
+def fresh_residue_extrema(raw: Path = DEFAULT_RAW) -> dict[tuple[str, str, str, int], dict[str, Any]]:
+    """Freshly parse model-1 raw atoms and derive every canonical B aggregate."""
+    raw = raw.resolve()
+    primary = import_script(raw / "scripts" / "verify_bace2_donor_survey.py", "wave17_fresh_b_primary")
+    other = import_script(raw / "scripts" / "other_bace2_gaps" / "verify_other_bace2_gaps.py", "wave17_fresh_b_other")
+    configs = {"A175_A183_GSGT": {"full_auth": tuple(range(175, 184)), "start_label": 163}, **other.REGIONS}
+    records: dict[tuple[str, str, str, int], dict[str, Any]] = {}
+    for pdb in PDBS:
+        path = raw / "sources" / f"{pdb}.cif"
+        text = path.read_text(encoding="utf-8")
+        seq_rows = [row for row in primary.cif_rows(text, "entity_poly_seq") if primary.blank(row.get("entity_id")) == "1"]
+        seq_rows.sort(key=lambda row: int(row["num"]))
+        sequence = [primary.blank(row["mon_id"]) for row in seq_rows]
+        expected_map = primary.nw(primary.TARGET_SEQ3, sequence)
+        scheme_rows = [row for row in primary.cif_rows(text, "pdbx_poly_seq_scheme") if primary.blank(row.get("entity_id")) == "1"]
+        atoms = [primary.atom(row) for row in primary.cif_rows(text, "atom_site") if (primary.blank(row.get("pdbx_PDB_model_num")) or "1") == "1"]
+        for region_id, region in configs.items():
+            for chain in CHAINS[pdb]:
+                scheme = {int(row["seq_id"]): row for row in scheme_rows if primary.blank(row.get("pdb_strand_id")) == chain}
+                receptor = [a for a in atoms if a["group"] == "ATOM" and a["chain"] == chain and a["entity"] == "1"]
+                for index, auth in enumerate(region["full_auth"]):
+                    target_label = region["start_label"] + index
+                    donor_label = expected_map[target_label]
+                    require(donor_label is not None, f"{pdb} {chain} {auth}: fresh B map gap")
+                    scheme_row = scheme[donor_label]
+                    donor_auth = primary.blank(scheme_row.get("auth_seq_num")) or primary.blank(scheme_row.get("pdb_seq_num"))
+                    ins = primary.blank(scheme_row.get("pdb_ins_code"))
+                    resname = sequence[donor_label - 1]
+                    group = other.selected(receptor, donor_auth, ins)
+                    all_b = [a["b"] for a in group]
+                    state_stats = {}
+                    for state in sorted({a["alt"] for a in group}):
+                        expected = primary.expected_state(group, resname, state, True)
+                        positive_b = [a["b"] for a in expected["atoms"] if a["occ"] > 0]
+                        state_stats[state or "blank"] = {
+                            "B_factors_exact_all_records": expected["b"],
+                            "B_factor_min_all_records": min(expected["b"], default=None),
+                            "B_factor_max_all_records": max(expected["b"], default=None),
+                            "B_factor_mean_positive_occupancy": sum(positive_b) / len(positive_b) if positive_b else None,
+                        }
+                    records[(region_id, pdb, chain, auth)] = {
+                        "B_factors_exact_all_records": all_b,
+                        "B_factor_min_all_records": min(all_b, default=None),
+                        "B_factor_max_all_records": max(all_b, default=None),
+                        "atoms_B_ge_80_all_records": sum(value >= 80 for value in all_b),
+                        "per_separate_state_completeness": state_stats,
+                    }
+    require(len(records) == 440, f"fresh B-extrema record count drift: {len(records)}")
+    return records
+
+
+def csv_number(value: float | None) -> str:
+    return "" if value is None else str(value)
+
+
+def verify_canonical_csv_extrema(dossier: Path, fresh: dict[tuple[str, str, str, int], dict[str, Any]]) -> None:
+    with (dossier / "residue_census.csv").open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    require(len(rows) == 440, "canonical B-extrema CSV row count drift")
+    for row in rows:
+        key = (row["region_id"], row["pdb_id"], row["chain"], int(row["target_auth_seq"]))
+        expected = fresh[key]
+        require(row["B_factor_min_all"] == csv_number(expected["B_factor_min_all_records"]), f"{key}: canonical fresh B minimum mismatch")
+        require(row["B_factor_max_all"] == csv_number(expected["B_factor_max_all_records"]), f"{key}: canonical fresh B maximum mismatch")
+        require(row["atoms_B_ge_80"] == str(expected["atoms_B_ge_80_all_records"]), f"{key}: canonical fresh B80 mismatch")
+        expected_states = {state: stats["B_factors_exact_all_records"] for state, stats in expected["per_separate_state_completeness"].items()}
+        require(json.loads(row["B_factors_by_state"]) == expected_states, f"{key}: canonical fresh per-state B values mismatch")
+    with (dossier / "chain_census.csv").open(newline="", encoding="utf-8") as handle:
+        chain_rows = list(csv.DictReader(handle))
+    require(len(chain_rows) == 60, "canonical chain B-extrema row count drift")
+    for row in chain_rows:
+        core_b = [value for auth in REGIONS[row["region_id"]]["core_auth"] for value in fresh[(row["region_id"], row["pdb_id"], row["chain"], auth)]["B_factors_exact_all_records"]]
+        require(row["core_B_factor_max"] == csv_number(max(core_b, default=None)), f"canonical fresh chain B maximum mismatch: {row['pdb_id']} {row['chain']} {row['region_id']}")
+        require(row["core_atoms_B_ge_80"] == str(sum(value >= 80 for value in core_b)), f"canonical fresh chain B80 mismatch: {row['pdb_id']} {row['chain']} {row['region_id']}")
+
+
 def verify_raw_evidence(raw: Path = DEFAULT_RAW) -> dict[str, Any]:
     raw = raw.resolve()
     manifests = verify_raw_manifests(raw)
@@ -244,6 +349,9 @@ def verify_raw_evidence(raw: Path = DEFAULT_RAW) -> dict[str, Any]:
         "raw_mmcif_sha256": raw_hashes, **manifests,
         "entries_reparsed": 11, "receptor_chains_recomputed": 20,
         "chain_region_records_verified": 60, "target_chain_residues_recomputed": 440,
+        "raw_residue_B_extrema_records_verified": 440,
+        "raw_per_state_B_extrema_and_positive_occupancy_means_verified": True,
+        "superseded_raw_verifier_versions_preserved": 2,
         "region_residue_counts": {"A175_A183_GSGT": 180, "A285_A288_NSET": 80, "A322_A330_MMGAGLNYE": 180},
         "classification_counts": EXPECTED_CLASSIFICATIONS,
         "primary_verification_sha256": sha(raw / "results" / "verification.json"),
@@ -286,7 +394,7 @@ def validate_receipt_accounting(receipt: dict[str, Any]) -> None:
     expected = valid_accounting()
     for key, value in expected.items():
         require(receipt.get(key) == value, f"receipt count/cap/claim accounting drift: {key}")
-    require(receipt.get("previous_A175_A183_files_verified") == 60 and receipt.get("two_region_additive_files_verified") == 39 and receipt.get("raw_manifest_count_including_two_manifests") == 101, "receipt raw preservation accounting drift")
+    require(receipt.get("previous_A175_A183_files_verified") == 60 and receipt.get("two_region_additive_files_verified") == 39 and receipt.get("original_raw_evidence_files_verified_including_manifests") == 101 and receipt.get("additive_rereview_correction_files") == 4 and receipt.get("raw_manifest_count_including_manifests") == 105, "receipt raw preservation accounting drift")
     require(receipt.get("redocking_gates") == {"same_frame_symmetry_aware_exact_mapped_native_heavy_atom_RMSD_max_angstrom": 2.0, "alignment_allowed": False, "reference_substitution_allowed": False, "seed_relaxation_allowed": False, "all_required_native_catalytic_contacts_both_targets": True, "every_seed": [20261215, 20261216, 20261217, 20261218], "affinity_score_is_pose_validation": False, "passed": False}, "receipt redocking gates drift")
     require(receipt.get("unified_wave_accounting") == {"additive_wave17_donor_census_receipt": True, "included_in_unified_numerical_wave_count": False, "existing_unified_counts_expected": {"runs": 14, "outputs": 85, "tracked_input_pins": 21}, "unified_wave_receipt_counts_modified": False}, "receipt unified accounting drift")
 
@@ -311,6 +419,65 @@ def run_mutation_tests(raw: Path = DEFAULT_RAW, repo_root: Path = REPO_ROOT) -> 
         cases = list(preserved["cases"])
         extra: list[dict[str, Any]] = []
 
+        b_raw = Path(temporary) / "b-extrema-rehashed-raw"
+        shutil.copytree(raw, b_raw)
+        ledger_path = b_raw / "results" / "review_ledger.json"
+        ledger = load(ledger_path)
+        row = next(row for row in ledger["chain_coverage"] if row["pdb_id"] == "2EWY" and row["chain"] == "A")
+        residue = row["target_residues"]["175"]
+        residue["B_factor_min_all_records"] = -1.0
+        residue["B_factor_max_all_records"] = -2.0
+        ledger_path.write_text(json.dumps(ledger, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        primary_manifest_path = b_raw / "results" / "evidence_manifest.json"
+        primary_manifest = load(primary_manifest_path)
+        for item in primary_manifest["files"]:
+            if item["path"] == "results/review_ledger.json":
+                item.update(meta(ledger_path))
+        primary_manifest_path.write_text(json.dumps(primary_manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        additive_manifest_path = b_raw / "results" / "other_bace2_gaps" / "evidence_manifest.json"
+        additive_manifest = load(additive_manifest_path)
+        for item in additive_manifest["previous_files"]:
+            if item["path"] == "results/review_ledger.json":
+                item.update(meta(ledger_path))
+        additive_manifest_path.write_text(json.dumps(additive_manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        integrity_path = b_raw / "results" / "other_bace2_gaps" / "source_integrity.json"
+        integrity = load(integrity_path)
+        integrity["previous_manifest_sha256"] = sha(primary_manifest_path)
+        integrity["previous_file_hashes"]["results/review_ledger.json"] = meta(ledger_path)
+        integrity_path.write_text(json.dumps(integrity, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        for item in additive_manifest["additive_files"]:
+            if item["path"] == "results/other_bace2_gaps/source_integrity.json":
+                item.update(meta(integrity_path))
+        additive_manifest_path.write_text(json.dumps(additive_manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        correction_path = b_raw / "corrections" / "b-extrema-rereview-2026-12-18.json"
+        correction = load(correction_path)
+        correction["original_manifests"]["results/evidence_manifest.json"] = meta(primary_manifest_path)
+        correction["original_manifests"]["results/other_bace2_gaps/evidence_manifest.json"] = meta(additive_manifest_path)
+        correction["preserved_scientific_ledgers"]["results/review_ledger.json"] = meta(ledger_path)
+        correction_path.write_text(json.dumps(correction, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        current_manifest_path = b_raw / "corrections" / "b-extrema-rereview-manifest.json"
+        current_manifest = load(current_manifest_path)
+        changed = {
+            "results/review_ledger.json": ledger_path,
+            "results/evidence_manifest.json": primary_manifest_path,
+            "results/other_bace2_gaps/evidence_manifest.json": additive_manifest_path,
+            "results/other_bace2_gaps/source_integrity.json": integrity_path,
+            "corrections/b-extrema-rereview-2026-12-18.json": correction_path,
+        }
+        for item in current_manifest["files"]:
+            if item["path"] in changed:
+                item.update(meta(changed[item["path"]]))
+        current_manifest_path.write_text(json.dumps(current_manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        try:
+            verify_raw_evidence(b_raw)
+            detected = False
+            error = "internally rehashed B-extrema mutation was not detected"
+        except ValueError as exc:
+            detected = "B_factor_min_all_records recomputed from raw atoms" in str(exc)
+            error = str(exc) if detected else "unexpected error: " + str(exc)
+        require(detected, error)
+        extra.append({"case": "B_extrema_only_with_internal_rehash", "detected": True, "verifier_error": "B_factor_min_all_records recomputed from raw atoms", "passed": True})
+
         source = copied / "sources" / "2EWY.cif"
         source.write_bytes(source.read_bytes() + b"\n# actual source-byte mutation\n")
         try:
@@ -328,8 +495,8 @@ def run_mutation_tests(raw: Path = DEFAULT_RAW, repo_root: Path = REPO_ROOT) -> 
             verify_raw_manifests(copied)
             detected = False
             error = "raw deletion was not detected"
-        except ValueError as exc:
-            detected = "inventory drift" in str(exc) or "hash/byte drift" in str(exc)
+        except (ValueError, FileNotFoundError) as exc:
+            detected = isinstance(exc, FileNotFoundError) or "inventory drift" in str(exc) or "hash/byte drift" in str(exc)
             error = str(exc) if detected else "unexpected error: " + str(exc)
         require(detected, error)
         extra.append({"case": "raw_artifact_deletion", "detected": True, "verifier_error": "raw evidence exact inventory drift", "passed": True})
@@ -365,13 +532,13 @@ def run_mutation_tests(raw: Path = DEFAULT_RAW, repo_root: Path = REPO_ROOT) -> 
     require(detected, "report tampering was not detected")
     extra.append({"case": "report_tampering", "detected": True, "verifier_error": "canonical report SHA-256 mismatch", "passed": True})
     cases.extend(extra)
-    require(len(cases) == 12 and all(row["passed"] for row in cases), "12-case mutation partition drift")
+    require(len(cases) == 13 and all(row["passed"] for row in cases), "13-case mutation partition drift")
     return {
         "schema": "reversible-iris-color-change/bace2-donor-census-mutation-tests/1",
-        "baseline_verification_ok": True, "case_count": 12, "passed_count": 12, "all_passed": True,
+        "baseline_verification_ok": True, "case_count": 13, "passed_count": 13, "all_passed": True,
         "cases": cases, "temporary_mutated_dossiers_retained": False,
         "raw_sources_modified": False, "historical_artifacts_modified": False,
-        "required_mutation_coverage": ["swapped_residues", "missing_atoms", "zero_occupancy", "altloc_union", "wrong_mapping", "source_hash_change", "raw_source_byte_change", "omitted_chain", "stale_receipt", "contradictory_receipt", "report_tampering", "raw_artifact_deletion"],
+        "required_mutation_coverage": ["swapped_residues", "missing_atoms", "zero_occupancy", "altloc_union", "wrong_mapping", "source_hash_change", "raw_source_byte_change", "omitted_chain", "stale_receipt", "contradictory_receipt", "report_tampering", "raw_artifact_deletion", "B_extrema_only_with_internal_rehash"],
     }
 
 
@@ -382,8 +549,10 @@ def validate_public_integration(repo_root: Path, expected_receipt_sha256: str) -
     unified = (repo_root / "analysis" / "verify_wave_receipts.py").read_text(encoding="utf-8")
     require("(analysis/bace2-donor-census-run-2026-12-18/BACE2_DONOR_CENSUS.md)" in root_readme and "Wave17 donor-census lane" in root_readme, "root README Wave17 integration drift")
     require("(bace2-donor-census-run-2026-12-18/BACE2_DONOR_CENSUS.md)" in analysis_readme and "Wave17 donor-census lane" in analysis_readme and "analysis.test_bace2_donor_census" in analysis_readme and expected_receipt_sha256 in analysis_readme, "analysis README Wave17 integration/pin drift")
+    require(workflow.count("run: python -m pip install numpy rdkit") == 1 and workflow.count('run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; print(rdkit.__version__)"') == 1, "CI NumPy/RDKit dependency declarations drift")
     require(workflow.count(f"run: python -B analysis/verify_bace2_donor_census.py --offline --receipt-sha256 {expected_receipt_sha256} --json") == 1, "CI offline verifier/receipt pin drift")
     require(workflow.count("run: python -B -m unittest discover -s analysis -p 'test_bace2_donor_census.py' -v") == 1, "CI focused-test lane drift")
+    require(workflow.index("run: python -m pip install numpy rdkit") < workflow.index("run: python -B -m unittest discover -s analysis -p 'test_bace2_donor_census.py' -v"), "CI dependencies must precede focused tests")
     require(workflow.count("run: python -B analysis/verify_wave_receipts.py --check-explorer --json") == 1 and workflow.count("run: python -B -m unittest discover -s analysis -p 'test_verify_wave_receipts.py' -v") == 1, "CI unified lanes drift")
     require(f"branches: [main, {BRANCH}]" in workflow and "PENDING" not in workflow, "CI branch/pending drift")
     require('"run": "bace2-donor-census-run-2026-12-18"' in unified and '"verifier": "verify_bace2_donor_census.py"' in unified and expected_receipt_sha256 in unified, "unified Wave17 integration/pin drift")
@@ -451,9 +620,11 @@ def verify_dossier(dossier: Path = DEFAULT_DOSSIER, repo_root: Path = REPO_ROOT,
     with offline_network_guard() if network_mode == "offline" else contextlib.nullcontext():
         raw_verification = verify_raw_evidence(raw)
         require(load(dossier / "verification" / "independent_verification.json") == raw_verification, "independent verification output drift")
+        fresh = fresh_residue_extrema(raw)
+        verify_canonical_csv_extrema(dossier, fresh)
         historical = load(dossier / "historical_preservation.json")
         require(receipt["historical_preservation"] == historical and receipt["raw_tree"] == historical["new_raw_tree"] == tree_record(raw), "historical/raw tree receipt drift")
-        require(historical["previous_A175_A183_file_count"] == 60 and historical["two_region_additive_source_file_count"] == 39 and historical["raw_manifest_count_including_two_manifests"] == 101, "historical raw count drift")
+        require(historical["previous_A175_A183_file_count"] == 60 and historical["two_region_additive_source_file_count"] == 39 and historical["original_raw_file_count_including_manifests"] == 101 and historical["additive_rereview_correction_file_count"] == 4 and historical["raw_manifest_count_including_manifests"] == 105, "historical raw count drift")
         require(historical["prior_trees"] == {name: tree_record(path) for name, path in historical_paths(repo_root).items()}, "prior evidence tree preservation drift")
         for name, relative in PRIOR_RECEIPTS.items():
             require(historical["prior_receipt_sha256"][name] == PINS[name] and sha(repo_root / relative) == PINS[name], f"prior receipt pin drift: {name}")
@@ -482,14 +653,19 @@ def verify_dossier(dossier: Path = DEFAULT_DOSSIER, repo_root: Path = REPO_ROOT,
     expected_residues = {(pdb, chain, region, str(number)) for pdb in PDBS for chain in CHAINS[pdb] for region, spec in REGIONS.items() for number in spec["full_auth"]}
     require(len(residue_rows) == 440 and {(row["pdb_id"], row["chain"], row["region_id"], row["target_auth_seq"]) for row in residue_rows} == expected_residues, "canonical residue CSV scope drift")
     mutations = load(dossier / "verification" / "mutation_results.json")
-    require(mutations["case_count"] == mutations["passed_count"] == 12 and mutations["all_passed"] and len(mutations["cases"]) == 12 and all(row["passed"] for row in mutations["cases"]), "canonical mutation output drift")
+    require(mutations["case_count"] == mutations["passed_count"] == 13 and mutations["all_passed"] and len(mutations["cases"]) == 13 and all(row["passed"] for row in mutations["cases"]), "canonical mutation output drift")
     result = {
         "ok": True, "receipt_sha256": receipt_sha, "status": STATUS, "network_mode": network_mode,
+        "repo_root": str(repo_root), "dossier_root": str(dossier), "raw_root": str(raw),
         "entries_reparsed": 11, "receptor_chains_recomputed": 20, "chain_region_records_verified": 60,
         "target_chain_residues_recomputed": 440, "combined_experimental_Q9Y5Z0_entities": 19,
         "previous_A175_A183_files_verified": 60, "two_region_additive_files_verified": 39,
-        "raw_evidence_files_verified_including_manifests": 101, "canonical_files_verified": len(actual) + 1,
-        "mutation_cases_documented": 12, "wave13_blockers_remaining": 19,
+        "original_raw_evidence_files_verified_including_manifests": 101,
+        "additive_rereview_correction_files": 4,
+        "raw_evidence_files_verified_including_manifests": 105, "canonical_files_verified": len(actual) + 1,
+        "canonical_residue_B_extrema_records_verified": 440,
+        "canonical_chain_B_extrema_records_verified": 60,
+        "mutation_cases_documented": 13, "wave13_blockers_remaining": 19,
         "models_consumed_total": 10, "model_cap": 30, "models_remaining": 20,
         "generated_models": 0, "eligible_states": 0, "docking_runs": 0, "candidate_promotions": 0,
         "next_modeling_scope": "not_authorized",

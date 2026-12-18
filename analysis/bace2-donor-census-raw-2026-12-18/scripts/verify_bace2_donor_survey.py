@@ -179,6 +179,11 @@ def compare_state(actual: dict[str, Any], expected: dict[str, Any], context: str
     require(actual["complete_positive_occupancy_standard_heavy_state"] == expected["complete"], context + " complete")
     require(actual["occupancies_exact_all_records"] == expected["occ"], context + " occupancies")
     require(actual["B_factors_exact_all_records"] == expected["b"], context + " B factors")
+    require(actual["B_factor_min_all_records"] == min(expected["b"], default=None), context + " B_factor_min_all_records recomputed from raw atoms")
+    require(actual["B_factor_max_all_records"] == max(expected["b"], default=None), context + " B_factor_max_all_records recomputed from raw atoms")
+    positive_b = [a["b"] for a in expected["atoms"] if a["occ"] > 0]
+    expected_mean = sum(positive_b) / len(positive_b) if positive_b else None
+    require(actual["B_factor_mean_positive_occupancy"] == expected_mean, context + " B_factor_mean_positive_occupancy recomputed from raw atoms")
     require(actual["atoms_B_ge_80_all_records"] == expected["b80"], context + " B80")
     require(actual["atoms_B_ge_80_positive_occupancy"] == expected["b80_positive"], context + " positive B80")
     actual_atoms = [(a["atom_site_id"], a["atom"], a["altloc"], a["occupancy"], a["b_factor"]) for a in actual["atoms"]]
@@ -326,6 +331,8 @@ def main() -> int:
                 require(documented["complete_positive_occupancy_states"] == complete_states, f"{pdb} {chain} {number} complete states")
                 require(documented["complete_strict_altloc_states"] == strict_complete, f"{pdb} {chain} {number} strict complete")
                 all_b = [a["b"] for a in group]
+                require(documented["B_factor_min_all_records"] == min(all_b, default=None), f"{pdb} {chain} {number} B_factor_min_all_records recomputed from raw atoms")
+                require(documented["B_factor_max_all_records"] == max(all_b, default=None), f"{pdb} {chain} {number} B_factor_max_all_records recomputed from raw atoms")
                 require(documented["atoms_B_ge_80_all_records"] == sum(value >= 80 for value in all_b), f"{pdb} {chain} {number} B80 total")
                 if number in SEGMENT_NUMBERS:
                     segment_atoms.extend(group)

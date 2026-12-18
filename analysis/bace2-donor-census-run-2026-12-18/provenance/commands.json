@@ -7,6 +7,8 @@
   "focused_tests": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -m unittest analysis.test_bace2_donor_census -v",
   "mutation_tests": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/verify_bace2_donor_census.py --offline --receipt-sha256 <release-receipt-sha256> --mutation-tests --json",
   "unified_receipt_verifier": "python -B analysis/verify_wave_receipts.py --check-explorer --json",
+  "ci_dependency_install": "python -m pip install numpy rdkit",
+  "ci_dependency_assertion": "python -B -c \"import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; print(rdkit.__version__)\"",
   "external_pin": ".github/workflows/bace2-donor-census.yml contains the final literal receipt SHA-256",
   "online_policy": "online mode re-fetches each exact RCSB URL without redirects, bounds every response, compares bytes and SHA-256, and writes nothing; offline mode forbids verifier network access"
 }

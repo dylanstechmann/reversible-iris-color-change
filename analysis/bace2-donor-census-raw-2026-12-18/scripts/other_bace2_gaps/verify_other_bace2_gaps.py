@@ -53,9 +53,18 @@ def selected(atoms: list[dict[str, Any]], auth: str, ins: str) -> list[dict[str,
 def check_previous_integrity(integrity: dict[str, Any]) -> None:
     previous_manifest = ROOT / "results" / "evidence_manifest.json"
     bv.require(bv.sha(previous_manifest) == integrity["previous_manifest_sha256"], "previous manifest hash")
+    correction = load(ROOT / "corrections" / "b-extrema-rereview-2026-12-18.json")
+    superseded = correction["superseded_verifiers"]
     for relative, expected in integrity["previous_file_hashes"].items():
         path = ROOT / relative
-        bv.require(path.is_file() and path.stat().st_size == expected["bytes"] and bv.sha(path) == expected["sha256"], f"previous artifact changed: {relative}")
+        if relative in superseded:
+            record = superseded[relative]
+            preserved = ROOT / record["superseded_path"]
+            bv.require(expected["sha256"] == record["original_sha256"] and expected["bytes"] == record["original_bytes"], f"superseded verifier original pin: {relative}")
+            bv.require(preserved.is_file() and preserved.stat().st_size == record["original_bytes"] and bv.sha(preserved) == record["original_sha256"], f"superseded verifier bytes: {relative}")
+            bv.require(path.is_file() and path.stat().st_size == record["current_bytes"] and bv.sha(path) == record["current_sha256"], f"corrected verifier bytes: {relative}")
+        else:
+            bv.require(path.is_file() and path.stat().st_size == expected["bytes"] and bv.sha(path) == expected["sha256"], f"previous artifact changed: {relative}")
 
 
 def verify(out: Path = OUT, write_receipt: bool = True) -> dict[str, Any]:
@@ -142,6 +151,9 @@ def verify(out: Path = OUT, write_receipt: bool = True) -> dict[str, Any]:
                             strict_complete.append(state or "blank")
                     bv.require(documented["complete_positive_occupancy_states"] == complete_states, context + " complete states")
                     bv.require(documented["complete_strict_altloc_states"] == strict_complete, context + " strict complete")
+                    residue_b = [a["b"] for a in group]
+                    bv.require(documented["B_factor_min_all_records"] == min(residue_b, default=None), context + " B_factor_min_all_records recomputed from raw atoms")
+                    bv.require(documented["B_factor_max_all_records"] == max(residue_b, default=None), context + " B_factor_max_all_records recomputed from raw atoms")
                     bv.require(documented["atoms_B_ge_80_all_records"] == sum(a["b"] >= 80 for a in group), context + " B80")
                     if complete_states:
                         full_complete.append(auth)

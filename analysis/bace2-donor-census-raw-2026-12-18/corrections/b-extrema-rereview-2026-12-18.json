@@ -1,0 +1,95 @@
+{
+  "schema": "reversible-iris-color-change/bace2-donor-census-additive-verifier-correction/1",
+  "date": "2026-12-18",
+  "reason": "Independent Wave17 re-review required raw per-state and whole-residue B-factor extrema/mean recomputation. Only verifier implementation and integrity indices changed; no raw coordinates or scientific ledger values changed.",
+  "original_raw_file_count_including_manifests": 101,
+  "additive_correction_file_count": 4,
+  "current_raw_file_count": 105,
+  "current_manifest_path": "corrections/b-extrema-rereview-manifest.json",
+  "original_manifests": {
+    "results/evidence_manifest.json": {
+      "bytes": 10086,
+      "sha256": "e56896304e90a52852bbb39b5dbc605a3b78d1ce6316df2447365ecdbe32c7e9"
+    },
+    "results/other_bace2_gaps/evidence_manifest.json": {
+      "bytes": 20549,
+      "sha256": "f250f38a5edcb898d322ff4076f894a6cd4a8cd813596a36f8ee7de574ae3a44"
+    }
+  },
+  "superseded_verifiers": {
+    "scripts/verify_bace2_donor_survey.py": {
+      "superseded_path": "scripts/superseded/verify_bace2_donor_survey.2026-12-18-original.py",
+      "original_bytes": 27013,
+      "original_sha256": "52d659694571e6dea735719ffc50a22b2fac802d66407bd77b8d784436587c9e",
+      "current_bytes": 27944,
+      "current_sha256": "7e3428a9db8baf21d2b363d4621bb1382aeeeb01586ca5ceedb1a1cb30f70b17"
+    },
+    "scripts/other_bace2_gaps/verify_other_bace2_gaps.py": {
+      "superseded_path": "scripts/superseded/verify_other_bace2_gaps.2026-12-18-original.py",
+      "original_bytes": 18010,
+      "original_sha256": "277327bd11cfec6eb4bbcfcb0874b4d1dccc6537bbbadc7d0a3a7b4e7b1ccedc",
+      "current_bytes": 19230,
+      "current_sha256": "ab1badb59c41c5a2482a89bd9ed5ea49acedbfb57750af0cd963ad4eb260142b"
+    }
+  },
+  "preserved_scientific_ledgers": {
+    "results/review_ledger.json": {
+      "bytes": 2818891,
+      "sha256": "11fa05fbf417b2b9ab1f020c940fb9775d17d853555d6bdcd5466904ff786cbd"
+    },
+    "results/chain_coverage.csv": {
+      "bytes": 3402,
+      "sha256": "97afe1d91bcb47848fc31dab4b28f2383c22b340e2ea44927effd5805b051d69"
+    },
+    "results/target_residue_coverage.csv": {
+      "bytes": 13567,
+      "sha256": "3c7513b90fe261f0b23f117988c0a109dd35b0c44c2ffe03caaa15badca5413a"
+    },
+    "results/other_bace2_gaps/other_bace2_gaps_ledger.json": {
+      "bytes": 4416776,
+      "sha256": "e667995a2b2a1b484f2126458fdf2cf8d4581d33d855ca480875d20f73255222"
+    },
+    "results/other_bace2_gaps/coverage_A285_A288_NSET.json": {
+      "bytes": 1406965,
+      "sha256": "656094959bbb109c760dc52f9ac771acbe8578b66cd23e56cd1a0002b02782b4"
+    },
+    "results/other_bace2_gaps/coverage_A285_A288_NSET.csv": {
+      "bytes": 9055,
+      "sha256": "d0026cb5f2f8a4e2803c18f7fc09a88523a6cfb79f2a8d66e7a48736e20252f0"
+    },
+    "results/other_bace2_gaps/coverage_A322_A330_MMGAGLNYE.json": {
+      "bytes": 2537481,
+      "sha256": "1fbe934dc3e99ff28893c19352f9832d9656994012d7d8f0b5ce82a762e839d5"
+    },
+    "results/other_bace2_gaps/coverage_A322_A330_MMGAGLNYE.csv": {
+      "bytes": 9372,
+      "sha256": "a91f23d68212b8b199db194758eb1a36bc89caae3f6c2e879e9d7b5ba77e9e2c"
+    },
+    "results/other_bace2_gaps/target_residues_A285_A288_NSET.csv": {
+      "bytes": 15683,
+      "sha256": "4a6f64105752b866bb06dff5a93ff8a1872624bcab49de6bcc563f8dab40d0c2"
+    },
+    "results/other_bace2_gaps/target_residues_A322_A330_MMGAGLNYE.csv": {
+      "bytes": 32083,
+      "sha256": "8c0f6596fd179b24642422ac7578e48aafeb5364e5b787a78cadf061a5c44727"
+    }
+  },
+  "raw_mmcif_paths": [
+    "sources/2EWY.cif",
+    "sources/3ZKG.cif",
+    "sources/3ZKI.cif",
+    "sources/3ZKQ.cif",
+    "sources/3ZKS.cif",
+    "sources/3ZKX.cif",
+    "sources/3ZL7.cif",
+    "sources/3ZLQ.cif",
+    "sources/4BEL.cif",
+    "sources/6UJ0.cif",
+    "sources/6UJ1.cif"
+  ],
+  "raw_mmcif_changed": false,
+  "scientific_ledger_values_changed": false,
+  "original_manifest_files_replaced": false,
+  "original_verifier_bytes_retained": true,
+  "correction_scope": "B-factor verification and explicit additive supersession only"
+}

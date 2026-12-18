@@ -119,10 +119,10 @@ def core_numbers(region_id: str) -> tuple[int, ...]:
     return REGIONS[region_id]["core_auth"]
 
 
-def chain_compact(row: dict[str, Any]) -> dict[str, Any]:
+def chain_compact(row: dict[str, Any], fresh: dict[tuple[str, str, str, int], dict[str, Any]]) -> dict[str, Any]:
     region_id = row["region_id"]
+    core_b = [value for number in core_numbers(region_id) for value in fresh[(region_id, row["pdb_id"], row["chain"], number)]["B_factors_exact_all_records"]]
     if region_id == "A175_A183_GSGT":
-        atoms = [atom for number in core_numbers(region_id) for atom in row["target_residues"][str(number)]["atoms"]]
         core_complete = row["full_P176_T182_complete"]
         full_complete = all(row["target_residues"][str(number)]["complete_positive_occupancy_states"] for number in range(175, 184))
         return {
@@ -134,8 +134,8 @@ def chain_compact(row: dict[str, Any]) -> dict[str, Any]:
             "core_required_standard_heavy_total": sum(row["target_residues"][str(number)]["required_standard_heavy_atom_count"] for number in core_numbers(region_id)),
             "core_positive_standard_heavy_record_count_all_altlocs": sum(row["target_residues"][str(number)]["positive_occupancy_standard_heavy_record_count"] for number in core_numbers(region_id)),
             "core_zero_occupancy_standard_heavy_record_count": sum(row["target_residues"][str(number)]["zero_occupancy_standard_heavy_record_count"] for number in core_numbers(region_id)),
-            "core_B_factor_max": max((atom["b_factor"] for atom in atoms), default=None),
-            "core_atoms_B_ge_80": sum(atom["b_factor"] >= 80 for atom in atoms),
+            "core_B_factor_max": max(core_b, default=None),
+            "core_atoms_B_ge_80": sum(value >= 80 for value in core_b),
             "raw_mmcif_sha256": row["raw_mmcif_sha256"],
         }
     return {
@@ -147,7 +147,7 @@ def chain_compact(row: dict[str, Any]) -> dict[str, Any]:
         "core_required_standard_heavy_total": row["core_required_standard_heavy_total"],
         "core_positive_standard_heavy_record_count_all_altlocs": row["core_positive_standard_heavy_record_count_all_altlocs"],
         "core_zero_occupancy_standard_heavy_record_count": row["core_zero_occupancy_standard_heavy_record_count"],
-        "core_B_factor_max": row["core_B_factor_max"], "core_atoms_B_ge_80": row["core_atoms_B_ge_80"],
+        "core_B_factor_max": max(core_b, default=None), "core_atoms_B_ge_80": sum(value >= 80 for value in core_b),
         "raw_mmcif_sha256": row["raw_mmcif_sha256"],
     }
 
@@ -156,11 +156,18 @@ CHAIN_FIELDS = ["region_id", "pdb_id", "chain", "classification", "core_complete
 RESIDUE_FIELDS = ["region_id", "pdb_id", "chain", "role", "target_auth_seq", "target_label_seq", "target_identity", "donor_label_seq", "donor_auth_seq", "donor_identity", "required_heavy_count", "deposited_heavy_record_count", "positive_heavy_record_count", "zero_occupancy_heavy_record_count", "complete_states", "strict_complete_altlocs", "occupancies_by_state", "B_factors_by_state", "B_factor_min_all", "B_factor_max_all", "atoms_B_ge_80", "raw_mmcif_sha256"]
 
 
-def residue_compact(row: dict[str, Any], number: int) -> dict[str, Any]:
+def residue_compact(row: dict[str, Any], number: int, fresh: dict[tuple[str, str, str, int], dict[str, Any]]) -> dict[str, Any]:
     region_id = row["region_id"]
     residue = row["target_residues"][str(number)]
     mapping = row["target_residue_mapping"][str(number)]
+    fresh_record = fresh[(region_id, row["pdb_id"], row["chain"], number)]
+    require(residue["B_factor_min_all_records"] == fresh_record["B_factor_min_all_records"] and residue["B_factor_max_all_records"] == fresh_record["B_factor_max_all_records"] and residue["atoms_B_ge_80_all_records"] == fresh_record["atoms_B_ge_80_all_records"], f"{region_id} {row['pdb_id']} {row['chain']} {number}: preserved/fresh B extrema mismatch")
+    require(residue["per_separate_state_completeness"].keys() == fresh_record["per_separate_state_completeness"].keys(), f"{region_id} {row['pdb_id']} {row['chain']} {number}: fresh B state scope mismatch")
+    for state, fresh_state in fresh_record["per_separate_state_completeness"].items():
+        preserved_state = residue["per_separate_state_completeness"][state]
+        require(all(preserved_state[key] == fresh_state[key] for key in ["B_factors_exact_all_records", "B_factor_min_all_records", "B_factor_max_all_records", "B_factor_mean_positive_occupancy"]), f"{region_id} {row['pdb_id']} {row['chain']} {number} {state}: fresh per-state B mismatch")
     states = residue["per_separate_state_completeness"]
+    fresh_states = fresh_record["per_separate_state_completeness"]
     role = "core" if number in core_numbers(region_id) else "immediate_flank"
     return {
         "region_id": region_id, "pdb_id": row["pdb_id"], "chain": row["chain"], "role": role,
@@ -174,18 +181,18 @@ def residue_compact(row: dict[str, Any], number: int) -> dict[str, Any]:
         "complete_states": json.dumps(residue["complete_positive_occupancy_states"], separators=(",", ":")),
         "strict_complete_altlocs": json.dumps(residue["complete_strict_altloc_states"], separators=(",", ":")),
         "occupancies_by_state": json.dumps({state: stats["occupancies_exact_all_records"] for state, stats in states.items()}, separators=(",", ":")),
-        "B_factors_by_state": json.dumps({state: stats["B_factors_exact_all_records"] for state, stats in states.items()}, separators=(",", ":")),
-        "B_factor_min_all": residue["B_factor_min_all_records"], "B_factor_max_all": residue["B_factor_max_all_records"],
-        "atoms_B_ge_80": residue["atoms_B_ge_80_all_records"], "raw_mmcif_sha256": row["raw_mmcif_sha256"],
+        "B_factors_by_state": json.dumps({state: stats["B_factors_exact_all_records"] for state, stats in fresh_states.items()}, separators=(",", ":")),
+        "B_factor_min_all": fresh_record["B_factor_min_all_records"], "B_factor_max_all": fresh_record["B_factor_max_all_records"],
+        "atoms_B_ge_80": fresh_record["atoms_B_ge_80_all_records"], "raw_mmcif_sha256": row["raw_mmcif_sha256"],
     }
 
 
-def chain_csv() -> bytes:
-    return csv_bytes(CHAIN_FIELDS, [chain_compact(row) for row in regional_chain_rows()])
+def chain_csv(fresh: dict[tuple[str, str, str, int], dict[str, Any]]) -> bytes:
+    return csv_bytes(CHAIN_FIELDS, [chain_compact(row, fresh) for row in regional_chain_rows()])
 
 
-def residue_csv() -> bytes:
-    rows = [residue_compact(row, number) for row in regional_chain_rows() for number in REGIONS[row["region_id"]]["full_auth"]]
+def residue_csv(fresh: dict[tuple[str, str, str, int], dict[str, Any]]) -> bytes:
+    rows = [residue_compact(row, number, fresh) for row in regional_chain_rows() for number in REGIONS[row["region_id"]]["full_auth"]]
     require(len(rows) == 440, "combined residue CSV count drift")
     return csv_bytes(RESIDUE_FIELDS, rows)
 
@@ -214,6 +221,9 @@ def summary_document() -> dict[str, Any]:
         "schema": "reversible-iris-color-change/bace2-donor-census-summary/1", "status": STATUS,
         "new_experimental_entry_count": 11, "new_receptor_chain_count": 20,
         "chain_region_record_count": 60, "target_chain_residue_record_count": 440,
+        "original_raw_evidence_file_count": 101, "additive_rereview_correction_file_count": 4,
+        "current_raw_evidence_file_count": 105, "raw_and_canonical_B_extrema_records_verified": 440,
+        "mutation_case_count": 13,
         "region_residue_counts": {"A175_A183_GSGT": 180, "A285_A288_NSET": 80, "A322_A330_MMGAGLNYE": 180},
         "classification_counts": actual, "atom_complete_local_candidates": candidates,
         "G179_S180_unobserved_in_all_20_new_chains": True,
@@ -347,9 +357,15 @@ def historical_document() -> dict[str, Any]:
         "schema": "reversible-iris-color-change/bace2-donor-census-historical-preservation/1",
         "historical_artifacts_modified": False,
         "previous_A175_A183_file_count": 60, "two_region_additive_source_file_count": 39,
-        "raw_manifest_count_including_two_manifests": 101,
+        "original_raw_file_count_including_manifests": 101,
+        "additive_rereview_correction_file_count": 4,
+        "raw_manifest_count_including_manifests": 105,
         "previous_A175_A183_manifest_sha256": sha(raw_file("results/evidence_manifest.json")),
         "two_region_additive_manifest_sha256": sha(raw_file("results/other_bace2_gaps/evidence_manifest.json")),
+        "current_manifest_sha256": sha(raw_file("corrections/b-extrema-rereview-manifest.json")),
+        "correction_record_sha256": sha(raw_file("corrections/b-extrema-rereview-2026-12-18.json")),
+        "superseded_raw_verifier_versions_preserved": 2,
+        "raw_mmcif_byte_preserved": True, "original_scientific_ledgers_byte_preserved": True,
         "new_raw_tree": tree_record(RAW_ROOT),
         "prior_trees": {name: tree_record(root) for name, root in roots.items()},
         "prior_receipt_sha256": PINS,
@@ -384,6 +400,9 @@ def manifest_document() -> dict[str, Any]:
         "new_experimental_entry_count": 11, "new_receptor_chain_count": 20,
         "chain_region_record_count": 60, "target_chain_residue_record_count": 440,
         "combined_experimental_Q9Y5Z0_entity_count": 19,
+        "original_raw_evidence_file_count": 101, "additive_rereview_correction_file_count": 4,
+        "current_raw_evidence_file_count": 105,
+        "raw_and_canonical_residue_B_extrema_records_verified": 440, "mutation_case_count": 13,
         "generated_model_count": 0, "generated_models": [], "new_prediction_count": 0,
         "model_accounting": {"consumed_total": 10, "global_model_cap": 30, "remaining_global_cap": 20, "new_wave17_models": 0},
         "eligible_state_count": 0, "executable_planned_docking_run_count": 0, "planned_docking_runs": [],
@@ -429,6 +448,8 @@ def environment_document() -> dict[str, Any]:
         "schema": "reversible-iris-color-change/bace2-donor-census-environment/1",
         "runtime_contract": "Python standard library only; canonical generation and independent verification are offline and relocation-safe",
         "third_party_packages_required_for_generation_or_verification": False,
+        "unified_and_explorer_ci_dependencies": ["numpy", "rdkit"],
+        "rdkit_and_inchi_import_assertion_required_in_ci": True,
         "raw_acquisition_network_access": True, "generation_network_access": False,
         "software_installed": False, "coordinate_modeling_invoked": False,
         "new_prediction_invoked": False, "donor_coordinate_transfer_invoked": False,
@@ -447,6 +468,8 @@ def commands_document() -> dict[str, Any]:
         "focused_tests": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -m unittest analysis.test_bace2_donor_census -v",
         "mutation_tests": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/verify_bace2_donor_census.py --offline --receipt-sha256 <release-receipt-sha256> --mutation-tests --json",
         "unified_receipt_verifier": "python -B analysis/verify_wave_receipts.py --check-explorer --json",
+        "ci_dependency_install": "python -m pip install numpy rdkit",
+        "ci_dependency_assertion": "python -B -c \"import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; print(rdkit.__version__)\"",
         "external_pin": ".github/workflows/bace2-donor-census.yml contains the final literal receipt SHA-256",
         "online_policy": "online mode re-fetches each exact RCSB URL without redirects, bounds every response, compares bytes and SHA-256, and writes nothing; offline mode forbids verifier network access",
     }
@@ -457,7 +480,7 @@ def report_text() -> str:
 
 ## Status: {STATUS}
 
-This additive AI-assisted hobby-research dossier canonicalizes exactly **11 new experimental BACE2 entries, 20 receptor chains, 60 chain-region records and 440 target chain-residue records**. It preserves the complete dated raw packet under `{RAW_REL}`: exact current RCSB mmCIF bytes, response headers, UTC retrieval and failure dispositions, full sequences and revisions, full Needleman–Wunsch alignments, per-chain author/label maps, per-residue/per-altloc/per-atom ledgers, compact regional CSVs, water/ligand/helper/mutation/asymmetry inventories, and the earlier independent verification and mutation receipts. The raw manifests retain **60 A175–A183 files plus 39 additive two-region files**; both manifests are also retained, giving 101 raw files.
+This additive AI-assisted hobby-research dossier canonicalizes exactly **11 new experimental BACE2 entries, 20 receptor chains, 60 chain-region records and 440 target chain-residue records**. It preserves the complete dated raw packet under `{RAW_REL}`: exact current RCSB mmCIF bytes, response headers, UTC retrieval and failure dispositions, full sequences and revisions, full Needleman–Wunsch alignments, per-chain author/label maps, per-residue/per-altloc/per-atom ledgers, compact regional CSVs, water/ligand/helper/mutation/asymmetry inventories, and the earlier independent verification and mutation receipts. The original manifests retain **60 A175–A183 files plus 39 additive two-region files**; both original manifests are also retained, giving an original 101-file packet. Independent re-review added two byte-exact superseded verifier copies, an explicit correction record and a current additive manifest, giving **105 current raw files** without changing raw mmCIFs or scientific ledger values.
 
 **No new predictions, modeling, coordinate transfer, refinement, docking, or biological claims occurred.** Generated models in this wave: 0; eligible states: 0; docking runs: 0; candidate promotions: 0. Overall model accounting remains **10/30 consumed and 20 remaining**. All **19 Wave 13 blockers remain unresolved**, all redocking gates are unchanged, and any next modeling scope is **not_authorized**.
 
@@ -487,13 +510,13 @@ Together with the eight prior pinned experimental Q9Y5Z0 entities (7D5B, 6JSZ, 7
 
 Local donor coordinates—even atom-complete coordinates with complete flanks—do **not** clear `INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE`, establish native 7D5B geometry, establish transferability or water/state coherence, or establish modeling/docking readiness. Deposited donor coordinates are not observed target coordinates and are not validated native-like templates. Donor waters, ligands, helpers, alternate states and chain asymmetry remain state-specific context, not target-native evidence.
 
-The standalone standard-library verifier independently reparses all 11 raw mmCIFs, recomputes full mappings, 60 chain classifications, 440 residue ledgers, occupancies, altlocs, B factors, flanks, CSVs, source hashes and all claim/cap boundaries. It verifies the 60+39 preserved raw artifacts and the two manifests, binds every canonical output and analysis source to `receipt.json`, and includes mutation checks for swapped residues, missing atoms, zero occupancy, altloc union, wrong mapping, source-hash change, omitted chains, stale/contradictory receipts, report tampering and raw-artifact deletion. Online mode re-fetches the exact URLs without redirects and compares bounded bytes/hashes; offline mode forbids network access. Relocated verification uses only repository-relative evidence.
+The standalone standard-library verifier independently reparses all 11 raw mmCIFs, recomputes full mappings, 60 chain classifications, 440 residue ledgers, occupancies, altlocs, B factors, flanks, CSVs, source hashes and all claim/cap boundaries. It verifies the 60+39 preserved raw artifacts, both original manifests and the additive correction/supersession inventory, binds every canonical output and analysis source to `receipt.json`, freshly derives all 440 residue and 60 chain B-extrema records from raw atoms, and includes **13 mutation checks** for swapped residues, missing atoms, zero occupancy, altloc union, wrong mapping, source-hash change, omitted chains, stale/contradictory receipts, report tampering, raw-artifact deletion and a B-extrema-only mutation with internally rehashed manifests/source integrity. Online mode re-fetches the exact URLs without redirects and compares bounded bytes/hashes; offline mode forbids network access. Relocated verification uses only repository-relative evidence.
 
 **No model or docking action was authorized or performed in Wave 17. No pose recovery, affinity, selectivity, iris efficacy, safety, reversibility, PK, clinical readiness, dose/regimen or human/animal-use recommendation is established.**
 """
 
 
-def build_documents(raw_verification: dict[str, Any], mutations: dict[str, Any]) -> dict[str, bytes]:
+def build_documents(raw_verification: dict[str, Any], mutations: dict[str, Any], fresh: dict[tuple[str, str, str, int], dict[str, Any]]) -> dict[str, bytes]:
     documents: dict[str, Any] = {
         "census_summary.json": summary_document(), "source_provenance.json": source_document(),
         "experimental_entity_census.json": entity_document(), "state_context_inventory.json": state_document(),
@@ -505,8 +528,8 @@ def build_documents(raw_verification: dict[str, Any], mutations: dict[str, Any])
         "verification/mutation_results.json": mutations,
     }
     outputs = {name: (json.dumps(value, indent=2, allow_nan=False) + "\n").encode() for name, value in documents.items()}
-    outputs["chain_census.csv"] = chain_csv()
-    outputs["residue_census.csv"] = residue_csv()
+    outputs["chain_census.csv"] = chain_csv(fresh)
+    outputs["residue_census.csv"] = residue_csv(fresh)
     outputs["BACE2_DONOR_CENSUS.md"] = report_text().encode()
     outputs["provenance/scientific-driver-execution.log"] = (json.dumps({"status": STATUS, "new_models": 0, "new_predictions": 0, "coordinate_transfers": 0, "refinements": 0, "eligible_states": 0, "docking_runs": 0, "candidate_promotions": 0, "generation_network_access": False, "models_consumed_total": 10, "models_remaining": 20, "next_modeling_scope": "not_authorized"}, sort_keys=True) + "\n").encode()
     return outputs
@@ -551,8 +574,9 @@ def validate_existing_output(out: Path) -> None:
 
 def _generate_dossier(out: Path) -> None:
     raw_verification = independent.verify_raw_evidence(RAW_ROOT)
+    fresh = independent.fresh_residue_extrema(RAW_ROOT)
     mutations = independent.run_mutation_tests(RAW_ROOT, REPO_ROOT)
-    for relative, data in build_documents(raw_verification, mutations).items():
+    for relative, data in build_documents(raw_verification, mutations, fresh).items():
         write_bytes(out / relative, data)
 
 
@@ -607,7 +631,12 @@ def finalize(out: Path = OUT) -> None:
         "chain_region_record_count": 60, "target_chain_residue_record_count": 440,
         "combined_experimental_Q9Y5Z0_entity_count": 19,
         "previous_A175_A183_files_verified": 60, "two_region_additive_files_verified": 39,
-        "raw_manifest_count_including_two_manifests": 101,
+        "original_raw_evidence_files_verified_including_manifests": 101,
+        "additive_rereview_correction_files": 4,
+        "raw_manifest_count_including_manifests": 105,
+        "raw_residue_B_extrema_records_verified": 440,
+        "canonical_residue_B_extrema_records_verified": 440,
+        "mutation_case_count": 13,
         "generated_model_count": 0, "new_prediction_count": 0, "coordinate_transfer_count": 0, "refinement_count": 0,
         "model_accounting": {"consumed_total": 10, "global_model_cap": 30, "remaining_global_cap": 20, "new_wave17_models": 0},
         "eligible_state_count": 0, "executable_planned_docking_run_count": 0, "actual_docking_run_count": 0,

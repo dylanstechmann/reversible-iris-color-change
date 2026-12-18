@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import json
 import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -34,6 +36,8 @@ def write(path: Path, value) -> None:
 
 
 def tree_hashes(root: Path) -> dict[str, str]:
+    if root.is_file():
+        return {root.name: hashlib.sha256(root.read_bytes()).hexdigest()}
     return {path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest() for path in root.rglob("*") if path.is_file()}
 
 
@@ -63,7 +67,7 @@ class Bace2DonorCensusTests(unittest.TestCase):
         result = verifier.verify_dossier(expected_receipt_sha256=expected, network_mode="offline")
         self.assertTrue(result["ok"])
         self.assertEqual([result[key] for key in ["entries_reparsed", "receptor_chains_recomputed", "chain_region_records_verified", "target_chain_residues_recomputed", "combined_experimental_Q9Y5Z0_entities"]], [11, 20, 60, 440, 19])
-        self.assertEqual([result[key] for key in ["previous_A175_A183_files_verified", "two_region_additive_files_verified", "raw_evidence_files_verified_including_manifests", "canonical_files_verified", "mutation_cases_documented"]], [60, 39, 101, 18, 12])
+        self.assertEqual([result[key] for key in ["previous_A175_A183_files_verified", "two_region_additive_files_verified", "original_raw_evidence_files_verified_including_manifests", "additive_rereview_correction_files", "raw_evidence_files_verified_including_manifests", "canonical_files_verified", "canonical_residue_B_extrema_records_verified", "mutation_cases_documented"]], [60, 39, 101, 4, 105, 18, 440, 13])
         self.assertEqual([result[key] for key in ["models_consumed_total", "model_cap", "models_remaining", "generated_models", "eligible_states", "docking_runs", "candidate_promotions"]], [10, 30, 20, 0, 0, 0, 0])
         command = [sys.executable, "-B", str(ANALYSIS / "verify_bace2_donor_census.py"), "--offline", "--receipt-sha256", expected, "--json"]
         completed = subprocess.run(command, capture_output=True, text=True, check=False)
@@ -120,7 +124,11 @@ class Bace2DonorCensusTests(unittest.TestCase):
         raw_verification = load(DOSSIER / "verification" / "independent_verification.json")
         self.assertEqual(raw_verification["previous_A175_A183_files_verified"], 60)
         self.assertEqual(raw_verification["two_region_additive_files_verified"], 39)
-        self.assertEqual(raw_verification["raw_evidence_files_verified_including_manifests"], 101)
+        self.assertEqual(raw_verification["original_raw_evidence_files_verified_including_manifests"], 101)
+        self.assertEqual(raw_verification["additive_rereview_correction_files"], 4)
+        self.assertEqual(raw_verification["raw_evidence_files_verified_including_manifests"], 105)
+        self.assertEqual(raw_verification["raw_residue_B_extrema_records_verified"], 440)
+        self.assertTrue(raw_verification["raw_per_state_B_extrema_and_positive_occupancy_means_verified"])
 
     def test_no_actions_cap_blockers_and_redocking_gates(self) -> None:
         manifest = load(DOSSIER / "run_manifest.json")
@@ -140,12 +148,13 @@ class Bace2DonorCensusTests(unittest.TestCase):
         self.assertIn("INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE", blockers["local_donor_coordinates_do_not_clear"])
         self.assertFalse(manifest["INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE_cleared"])
 
-    def test_twelve_mutation_cases_reproduce_committed_output(self) -> None:
+    def test_thirteen_mutation_cases_reproduce_committed_output(self) -> None:
         result = verifier.run_mutation_tests(RAW, REPO_ROOT)
         self.assertEqual(result, load(DOSSIER / "verification" / "mutation_results.json"))
-        self.assertEqual(result["case_count"], result["passed_count"], 12)
+        self.assertEqual(result["case_count"], result["passed_count"], 13)
         self.assertTrue(result["all_passed"])
-        self.assertEqual(set(result["required_mutation_coverage"]), {"swapped_residues", "missing_atoms", "zero_occupancy", "altloc_union", "wrong_mapping", "source_hash_change", "raw_source_byte_change", "omitted_chain", "stale_receipt", "contradictory_receipt", "report_tampering", "raw_artifact_deletion"})
+        self.assertEqual(set(result["required_mutation_coverage"]), {"swapped_residues", "missing_atoms", "zero_occupancy", "altloc_union", "wrong_mapping", "source_hash_change", "raw_source_byte_change", "omitted_chain", "stale_receipt", "contradictory_receipt", "report_tampering", "raw_artifact_deletion", "B_extrema_only_with_internal_rehash"})
+        self.assertTrue(next(row for row in result["cases"] if row["case"] == "B_extrema_only_with_internal_rehash")["detected"])
 
     def test_report_manifest_receipt_and_output_tampering_fail_closed(self) -> None:
         with self.subTest("report"), tempfile.TemporaryDirectory() as tmp:
@@ -174,6 +183,20 @@ class Bace2DonorCensusTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "receipt count/cap/claim accounting drift"):
                 verifier.verify_dossier(dossier, expected_receipt_sha256=pin)
 
+    def test_all_canonical_B_extrema_match_fresh_raw_atoms_and_supersession(self) -> None:
+        fresh = verifier.fresh_residue_extrema(RAW)
+        self.assertEqual(len(fresh), 440)
+        verifier.verify_canonical_csv_extrema(DOSSIER, fresh)
+        correction = load(RAW / "corrections" / "b-extrema-rereview-2026-12-18.json")
+        self.assertFalse(correction["raw_mmcif_changed"] or correction["scientific_ledger_values_changed"])
+        for relative, record in correction["superseded_verifiers"].items():
+            original = RAW / record["superseded_path"]
+            self.assertEqual(hashlib.sha256(original.read_bytes()).hexdigest(), record["original_sha256"])
+            self.assertEqual(hashlib.sha256((RAW / relative).read_bytes()).hexdigest(), record["current_sha256"])
+        for relative, record in correction["preserved_scientific_ledgers"].items():
+            path = RAW / relative
+            self.assertEqual((path.stat().st_size, hashlib.sha256(path.read_bytes()).hexdigest()), (record["bytes"], record["sha256"]))
+
     def test_deterministic_clean_regeneration_and_history_immutability(self) -> None:
         protected = [driver.WAVE11, driver.WAVE12, driver.WAVE13, driver.WAVE14, driver.WAVE15, driver.WAVE15_RAW, driver.WAVE16, driver.WAVE16_RAW, RAW]
         before = {str(path): tree_hashes(path) for path in protected}
@@ -186,19 +209,38 @@ class Bace2DonorCensusTests(unittest.TestCase):
             self.assertEqual(tree_hashes(out), tree_hashes(DOSSIER))
         self.assertEqual(before, {str(path): tree_hashes(path) for path in protected})
 
-    def test_relocated_raw_verification_is_byte_identical(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="wave17-relocated-raw-") as tmp:
-            moved = Path(tmp) / "moved-raw"
-            shutil.copytree(RAW, moved)
-            result = verifier.verify_raw_evidence(moved)
-            self.assertTrue(result["ok"])
-            self.assertEqual(result["raw_tree"], verifier.tree_record(RAW))
-            self.assertEqual(result["target_chain_residues_recomputed"], 440)
+    def test_exact_committed_archive_relocated_cli_is_byte_identical(self) -> None:
+        expected = hashlib.sha256((DOSSIER / "receipt.json").read_bytes()).hexdigest()
+        archive = subprocess.run(["git", "archive", "--format=tar", "HEAD"], cwd=REPO_ROOT, stdout=subprocess.PIPE, check=True).stdout
+        with tempfile.TemporaryDirectory(prefix="wave17-relocated-archive-") as tmp:
+            moved = Path(tmp) / "checkout"
+            moved.mkdir()
+            with tarfile.open(fileobj=io.BytesIO(archive), mode="r:") as handle:
+                handle.extractall(moved, filter="data")
+            moved_raw = moved / RAW.relative_to(REPO_ROOT)
+            moved_dossier = moved / DOSSIER.relative_to(REPO_ROOT)
+            command = [sys.executable, "-B", str(moved / "analysis" / "verify_bace2_donor_census.py"), "--repo-root", str(moved), "--dossier", str(moved_dossier), "--raw", str(moved_raw), "--offline", "--receipt-sha256", expected, "--json"]
+            before = tree_hashes(moved)
+            completed = subprocess.run(command, cwd=tmp, env=dict(os.environ, PYTHONPATH="", PYTHONNOUSERSITE="1"), capture_output=True, text=True, check=False)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            self.assertEqual(completed.stderr, "")
+            self.assertNotIn(str(REPO_ROOT), completed.stdout)
+            result = json.loads(completed.stdout)
+            self.assertEqual((result["repo_root"], result["dossier_root"], result["raw_root"]), (str(moved), str(moved_dossier), str(moved_raw)))
+            self.assertEqual([result[key] for key in ["entries_reparsed", "receptor_chains_recomputed", "chain_region_records_verified", "target_chain_residues_recomputed", "combined_experimental_Q9Y5Z0_entities", "raw_evidence_files_verified_including_manifests", "canonical_files_verified", "canonical_residue_B_extrema_records_verified", "mutation_cases_documented"]], [11, 20, 60, 440, 19, 105, 18, 440, 13])
+            protected = [DOSSIER.relative_to(REPO_ROOT), RAW.relative_to(REPO_ROOT), Path("analysis/run_bace2_donor_census.py"), Path("analysis/verify_bace2_donor_census.py"), Path("analysis/test_bace2_donor_census.py"), Path("analysis/verify_wave_receipts.py"), Path("analysis/test_verify_wave_receipts.py"), Path("README.md"), Path("analysis/README.md"), Path(".github/workflows/bace2-donor-census.yml")]
+            protected.extend(Path(path) for path in verifier.PRIOR_TREES.values())
+            for relative in protected:
+                self.assertEqual(tree_hashes(REPO_ROOT / relative), tree_hashes(moved / relative), relative.as_posix())
+            self.assertEqual(before, tree_hashes(moved))
 
     def test_ci_and_additive_unified_lane_preserve_14_85_21(self) -> None:
         expected = hashlib.sha256((DOSSIER / "receipt.json").read_bytes()).hexdigest()
         text = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn(f"branches: [main, {verifier.BRANCH}]", text)
+        self.assertEqual(text.count("run: python -m pip install numpy rdkit"), 1)
+        self.assertEqual(text.count('run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; print(rdkit.__version__)"'), 1)
+        self.assertLess(text.index("run: python -m pip install numpy rdkit"), text.index("test_bace2_donor_census.py"))
         self.assertEqual(text.count(f"verify_bace2_donor_census.py --offline --receipt-sha256 {expected} --json"), 1)
         self.assertIn("test_bace2_donor_census.py", text)
         result = unified.verify_all_wave_receipts(check_explorer=True)

@@ -1,8 +1,8 @@
 {
   "schema": "reversible-iris-color-change/bace2-donor-census-mutation-tests/1",
   "baseline_verification_ok": true,
-  "case_count": 12,
-  "passed_count": 12,
+  "case_count": 13,
+  "passed_count": 13,
   "all_passed": true,
   "cases": [
     {
@@ -55,6 +55,12 @@
       "passed": true
     },
     {
+      "case": "B_extrema_only_with_internal_rehash",
+      "detected": true,
+      "verifier_error": "B_factor_min_all_records recomputed from raw atoms",
+      "passed": true
+    },
+    {
       "case": "raw_source_byte_change",
       "detected": true,
       "verifier_error": "raw artifact hash/byte drift",
@@ -100,6 +106,7 @@
     "stale_receipt",
     "contradictory_receipt",
     "report_tampering",
-    "raw_artifact_deletion"
+    "raw_artifact_deletion",
+    "B_extrema_only_with_internal_rehash"
   ]
 }

@@ -19,8 +19,12 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
+      - name: Install verification dependencies
+        run: python -m pip install numpy rdkit
+      - name: Assert mandatory RDKit availability
+        run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; print(rdkit.__version__)"
       - name: Verify pinned additive Wave 17 donor census offline
-        run: python -B analysis/verify_bace2_donor_census.py --offline --receipt-sha256 f26b117e55fbfec1f6eb84107d313b06b7778cb3764c6bd47d2ee9917ffe09e7 --json
+        run: python -B analysis/verify_bace2_donor_census.py --offline --receipt-sha256 7b1bc4d384cdf96b5b98ba007cb1e68e02966e841e24dd5114432777943882dc --json
       - name: Run Wave 17 focused scientific and mutation tests
         run: python -B -m unittest discover -s analysis -p 'test_bace2_donor_census.py' -v
       - name: Verify historical receipts and every additive lane including Wave 17
