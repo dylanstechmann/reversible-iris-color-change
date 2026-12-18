@@ -1,0 +1,1603 @@
+{
+  "cctbx_validators": {
+    "cablam": {
+      "flat_result_count": 382,
+      "log": "cctbx-cablam.log",
+      "parsed_json": "cctbx-cablam-parsed.json",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "ca_geom_outliers_percentage": 0.5235602094240838,
+          "cablam_disfavored_percentage": 7.853403141361256,
+          "cablam_outliers_percentage": 1.832460732984293,
+          "num_ca_geom_outliers": 2,
+          "num_cablam_disfavored": 30,
+          "num_cablam_outliers": 7,
+          "num_residues": 382
+        }
+      },
+      "validation_type": "cablam",
+      "wall_seconds": 1.5843902150008944
+    },
+    "cbetadev": {
+      "flat_result_count": 350,
+      "log": "cctbx-cbetadev.log",
+      "parsed_json": "cctbx-cbetadev-parsed.json",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "num_cbeta_residues": 350,
+          "num_outliers": 1,
+          "outlier_goal": 0,
+          "outlier_percentage": 0.2857142857142857
+        }
+      },
+      "validation_type": "cbetadev",
+      "wall_seconds": 0.9597605859999021
+    },
+    "chiral_validation": {
+      "flat_result_count": 0,
+      "log": "cctbx-chiral_validation.log",
+      "parsed_json": "cctbx-chiral_validation-parsed.json",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "num_chiral_centers": 404,
+          "num_handedness_outliers": 0,
+          "num_outliers": 0,
+          "num_pseudochiral_outliers": 0,
+          "num_tetrahedral_outliers": 0,
+          "num_total": 460
+        }
+      },
+      "validation_type": "chirality",
+      "wall_seconds": 1.9136219280007936
+    },
+    "clashscore2": {
+      "ignore_missing_restraints": false,
+      "log": "cctbx-clashscore2.log",
+      "parsed_json": "cctbx-clashscore2-parsed.json",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "clashscore": 4.4075266994405835,
+          "num_clashes": 26
+        }
+      },
+      "validation_type": "clashscore",
+      "wall_seconds": 9.586286718000338
+    },
+    "iotbx_parse": {
+      "all_coordinates_finite": true,
+      "atom_count": 2996,
+      "chain_ids": [
+        "A",
+        "L"
+      ],
+      "heavy_atom_count": 2996,
+      "model_count": 1,
+      "status": "passed"
+    },
+    "ligand_66F_cctbx": {
+      "json": "ligand-cctbx.json",
+      "log": "validate-ligand-cctbx.log",
+      "returncode": 0,
+      "status": "passed",
+      "summary": {
+        "all_expected_heavy_bonds_present_unique_pairs": true,
+        "atom_count": 28,
+        "atom_names_match_expected": true,
+        "bonds_over_4esd": 2,
+        "chirality_all_centers_match_deposited": true,
+        "chirality_all_centers_match_geostd": true,
+        "elements_match_expected": true
+      },
+      "wall_seconds": 0.3156208160035021
+    },
+    "ligand_66F_rdkit": {
+      "json": "ligand-rdkit.json",
+      "log": "validate-ligand-rdkit.log",
+      "returncode": 0,
+      "status": "passed",
+      "summary": {
+        "chirality_center_count": 1,
+        "isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "isomeric_inchikey_matches_expected": true,
+        "observed_atom_count": 28
+      },
+      "wall_seconds": 7.062904619000619
+    },
+    "mp_geo": {
+      "log": "cctbx-mp_geo.log",
+      "outlier_line_count": 86,
+      "outlier_lines": [
+        "prediction.cif: L:   1: : :66F:C17--F18:1.273:4.542:UNK",
+        "prediction.cif: L:   1: : :66F:C22--N23:1.443:5.729:UNK",
+        "prediction.cif: A:   4: : :LEU:C--N:1.265:4.603:PROTEIN",
+        "prediction.cif: A:  24: : :ILE:C--N:1.259:5.018:PROTEIN",
+        "prediction.cif: A:  26: : :THR:C--N:1.220:7.752:PROTEIN",
+        "prediction.cif: A:  27: : :PRO:N--CA:1.393:4.882:PROTEIN",
+        "prediction.cif: A:  27: : :PRO:N--CD:1.551:5.567:PROTEIN",
+        "prediction.cif: A:  45: : :ALA:C--N:1.386:4.105:PROTEIN",
+        "prediction.cif: A:  49: : :HIS:CD2--NE2:1.328:4.140:PROTEIN",
+        "prediction.cif: A:  51: : :TYR:C--N:1.246:5.914:PROTEIN",
+        "prediction.cif: A:  54: : :THR:C--O:1.335:5.212:PROTEIN",
+        "prediction.cif: A:  59: : :GLU:C--N:1.264:4.638:PROTEIN",
+        "prediction.cif: A:  59: : :GLU:CD--OE1:1.167:4.337:PROTEIN",
+        "prediction.cif: A:  60: : :ARG:C--N:1.209:8.588:PROTEIN",
+        "prediction.cif: A:  60: : :ARG:CZ--NH1:1.418:6.788:PROTEIN",
+        "prediction.cif: A:  60: : :ARG:CZ--NH2:1.251:6.062:PROTEIN",
+        "prediction.cif: A:  62: : :SER:CA--CB:1.639:5.466:PROTEIN",
+        "prediction.cif: A:  63: : :THR:C--N:1.207:8.746:PROTEIN",
+        "prediction.cif: A:  65: : :ARG:CZ--NH2:1.410:6.178:PROTEIN",
+        "prediction.cif: A:  65: : :ARG:NE--CZ:1.256:6.366:PROTEIN",
+        "prediction.cif: A:  69: : :PHE:C--N:1.203:9.028:PROTEIN",
+        "prediction.cif: A:  71: : :VAL:C--N:1.234:6.821:PROTEIN",
+        "prediction.cif: A:  86: : :GLU:C--N:1.270:4.238:PROTEIN",
+        "prediction.cif: A:  92: : :PRO:N--CA:1.535:4.568:PROTEIN",
+        "prediction.cif: A:  95: : :PHE:C--N:1.266:4.523:PROTEIN",
+        "prediction.cif: A:  97: : :THR:C--N:1.260:4.949:PROTEIN",
+        "prediction.cif: A:  97: : :THR:C--O:1.131:4.991:PROTEIN",
+        "prediction.cif: A: 100: : :LEU:CA--CB:1.432:4.898:PROTEIN",
+        "prediction.cif: A: 102: : :ASN:CG--OD1:1.107:6.511:PROTEIN",
+        "prediction.cif: A: 109: : :SER:CA--CB:1.449:4.042:PROTEIN",
+        "prediction.cif: A: 129: : :THR:CB--OG1:1.365:4.236:PROTEIN",
+        "prediction.cif: A: 132: : :LYS:C--N:1.392:4.507:PROTEIN",
+        "prediction.cif: A: 137: : :LEU:C--N:1.417:6.266:PROTEIN",
+        "prediction.cif: A: 140: : :PHE:C--N:1.393:4.578:PROTEIN",
+        "prediction.cif: A: 146: : :THR:C--N:1.405:5.430:PROTEIN",
+        "prediction.cif: A: 151: : :PRO:N--CD:1.529:4.006:PROTEIN",
+        "prediction.cif: A: 152: : :ASN:C--N:1.271:4.155:PROTEIN",
+        "prediction.cif: A: 154: : :PHE:C--N:1.250:5.673:PROTEIN",
+        "prediction.cif: A: 161: : :ALA:C--N:1.386:4.051:PROTEIN",
+        "prediction.cif: A: 163: : :LEU:C--N:1.424:6.751:PROTEIN",
+        "prediction.cif: A: 169: : :GLY:C--N:1.404:5.382:PROTEIN",
+        "prediction.cif: A: 181: : :GLU:C--N:1.401:5.116:PROTEIN",
+        "prediction.cif: A: 184: : :LEU:C--N:1.254:5.350:PROTEIN",
+        "prediction.cif: A: 185: : :TYR:C--N:1.411:5.838:PROTEIN",
+        "prediction.cif: A: 190: : :TRP:C--N:1.385:4.024:PROTEIN",
+        "prediction.cif: A: 211: : :GLY:C--N:1.272:4.078:PROTEIN",
+        "prediction.cif: A: 215: : :ASN:CG--ND2:1.235:4.413:PROTEIN",
+        "prediction.cif: A: 216: : :LEU:C--N:1.385:4.010:PROTEIN",
+        "prediction.cif: A: 239: : :GLN:C--N:1.261:4.888:PROTEIN",
+        "prediction.cif: A: 241: : :VAL:C--N:1.214:8.231:PROTEIN",
+        "prediction.cif: A: 242: : :PHE:C--N:1.396:4.814:PROTEIN",
+        "prediction.cif: A: 249: : :VAL:N--CA:1.539:4.239:PROTEIN",
+        "prediction.cif: A: 251: : :ARG:CZ--NH1:1.397:5.258:PROTEIN",
+        "prediction.cif: A: 256: : :PRO:N--CD:1.532:4.192:PROTEIN",
+        "prediction.cif: A: 257: : :GLU:C--N:1.273:4.012:PROTEIN",
+        "prediction.cif: A: 258: : :PHE:CA--CB:1.431:4.926:PROTEIN",
+        "prediction.cif: A: 258: : :PHE:N--CA:1.574:6.114:PROTEIN",
+        "prediction.cif: A: 261: : :GLY:CA--C:1.435:4.504:PROTEIN",
+        "prediction.cif: A: 271: : :TRP:CD2--CE3:1.329:4.314:PROTEIN",
+        "prediction.cif: A: 272: : :THR:C--N:1.230:7.061:PROTEIN",
+        "prediction.cif: A: 274: : :SER:CA--CB:1.620:4.513:PROTEIN",
+        "prediction.cif: A: 278: : :TRP:N--CA:1.554:5.078:PROTEIN",
+        "prediction.cif: A: 281: : :PHE:C--N:1.403:5.270:PROTEIN",
+        "prediction.cif: A: 290: : :ASP:C--N:1.265:4.605:PROTEIN",
+        "prediction.cif: A: 292: : :ASN:N--CA:1.572:6.025:PROTEIN",
+        "prediction.cif: A: 294: : :SER:C--N:1.402:5.190:PROTEIN",
+        "prediction.cif: A: 295: : :ARG:NE--CZ:1.256:6.388:PROTEIN",
+        "prediction.cif: A: 298: : :ARG:NE--CZ:1.267:5.389:PROTEIN",
+        "prediction.cif: A: 308: : :GLN:C--N:1.263:4.711:PROTEIN",
+        "prediction.cif: A: 313: : :ALA:C--N:1.387:4.170:PROTEIN",
+        "prediction.cif: A: 317: : :TYR:C--N:1.254:5.381:PROTEIN",
+        "prediction.cif: A: 320: : :TYR:CG--CD1:1.272:5.551:PROTEIN",
+        "prediction.cif: A: 343: : :VAL:C--N:1.266:4.468:PROTEIN",
+        "prediction.cif: A: 374: : :PHE:N--CA:1.373:4.491:PROTEIN",
+        "prediction.cif: A: 377: : :GLU:C--N:1.427:6.976:PROTEIN",
+        "prediction.cif: A: 383: : :CYS:C--N:1.264:4.630:PROTEIN",
+        "prediction.cif: A: 386: : :ALA:C--N:1.259:4.980:PROTEIN",
+        "prediction.cif: A:  60: : :ARG:NE-CZ-NH2:122.955:4.173:PROTEIN",
+        "prediction.cif: A:  99: : :PHE:CA-CB-CG:109.272:4.528:PROTEIN",
+        "prediction.cif: A: 133: : :PRO:O-C-N:130.178:4.486:PROTEIN",
+        "prediction.cif: A: 224: : :ASP:CA-CB-CG:116.804:4.204:PROTEIN",
+        "prediction.cif: A: 251: : :ARG:NE-CZ-NH2:123.420:4.689:PROTEIN",
+        "prediction.cif: A: 260: : :ASP:CA-C-N:124.810:4.305:PROTEIN",
+        "prediction.cif: A: 260: : :ASP:O-C-N:114.710:5.181:PROTEIN",
+        "prediction.cif: A: 271: : :TRP:CG-CD2-CE3:137.949:4.049:PROTEIN",
+        "prediction.cif: A: 295: : :ARG:NE-CZ-NH2:122.853:4.059:PROTEIN"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "wall_seconds": 2.6474618389984244
+    },
+    "omegalyze": {
+      "flat_result_count": 4,
+      "log": "cctbx-omegalyze.log",
+      "parsed_json": "cctbx-omegalyze-parsed.json",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "num_cis_general": 1,
+          "num_cis_proline": 3,
+          "num_general": 365,
+          "num_proline": 20,
+          "num_twisted_general": 0,
+          "num_twisted_proline": 0
+        }
+      },
+      "validation_type": "omegalyze",
+      "wall_seconds": 0.897096730001067
+    },
+    "rama_z": {
+      "log": "cctbx-rama_z.log",
+      "parsed": {
+        "helix": {
+          "residues": 32,
+          "uncertainty": 0.8,
+          "value": -0.3
+        },
+        "loop": {
+          "residues": 270,
+          "uncertainty": 0.38,
+          "value": 0.16
+        },
+        "sheet": {
+          "residues": 82,
+          "uncertainty": 0.54,
+          "value": 0.38
+        },
+        "whole": {
+          "residues": 384,
+          "uncertainty": 0.41,
+          "value": 0.17
+        }
+      },
+      "returncode": 0,
+      "status": "passed",
+      "stdout_tail": "Starting /tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/mmtbx/command_line/rama_z.py\non Fri Dec 18 00:12:08 2026 by vscode\n===============================================================================\n\nProcessing files:\n-------------------------------------------------------------------------------\n\n  Found model, /workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif\n\nProcessing PHIL parameters:\n-------------------------------------------------------------------------------\n\n  No PHIL parameters found\n\nFinal processed PHIL parameters:\n-------------------------------------------------------------------------------\n  data_manager {\n    model {\n      file = \"/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif\"\n    }\n    default_model = \"/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif\"\n  }\n\n\nStarting job\n===============================================================================\nValidating inputs\nInputs OK\n\nRama-Z values with (uncertainties):\nInterpretation: poor |Rama-Z| > 3; suspicious 2 < |Rama-Z| < 3; good |Rama-Z| < 2.\nScores below are scaled independently, so they are not related in a simple way.\n  whole:  0.17 (0.41), residues: 384\n  helix: -0.30 (0.80), residues: 32\n  sheet:  0.38 (0.54), residues: 82\n  loop :  0.16 (0.38), residues: 270\n\n===============================================================================\nJob complete\nusr+sys time: 2.38 seconds\nwall clock time: 2.40 seconds\n",
+      "wall_seconds": 1.4379091470000276
+    },
+    "ramalyze": {
+      "flat_result_count": 384,
+      "log": "cctbx-ramalyze.log",
+      "parsed_json": "cctbx-ramalyze-parsed.json",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "favored_goal": "> 98%",
+          "favored_percentage": 97.91666666666666,
+          "num_allowed": 8,
+          "num_favored": 376,
+          "num_outliers": 0,
+          "num_residues": 384,
+          "outlier_goal": "< 0.2%",
+          "outlier_percentage": 0.0
+        }
+      },
+      "validation_type": "ramalyze",
+      "wall_seconds": 1.0464940540005045
+    },
+    "restraints_combined": {
+      "classes": {
+        "angles": {
+          "ligand_66F_outlier_count": 0,
+          "ligand_66F_outliers": [],
+          "outlier_count": 51,
+          "summary_results": {
+            "": {
+              "num_outliers": 51,
+              "num_total": 4195
+            }
+          },
+          "worst_outlier": {
+            "atom_selection": null,
+            "atoms_info": [
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "A",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " CA ",
+                "occupancy": 1.0,
+                "resname": "PHE",
+                "resseq": " 107",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  19.673,
+                  10.431999999999997,
+                  -12.403
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "A",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " C  ",
+                "occupancy": 1.0,
+                "resname": "PHE",
+                "resseq": " 107",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  19.298999999999996,
+                  9.896,
+                  -13.781
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "A",
+                "element": "N",
+                "icode": " ",
+                "model_id": "",
+                "name": " N  ",
+                "occupancy": 1.0,
+                "resname": "GLU",
+                "resseq": " 108",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  18.649,
+                  8.740999999999996,
+                  -13.648
+                ]
+              }
+            ],
+            "delta": 9.066564601744489,
+            "model": 109.52343539825551,
+            "model_id": "",
+            "outlier": true,
+            "residual": 50.172481492679566,
+            "score": 7.083253595112882,
+            "sigma": 1.28,
+            "target": 118.59,
+            "xyz": [
+              19.298999999999996,
+              9.896,
+              -13.781
+            ]
+          }
+        },
+        "bonds": {
+          "ligand_66F_outlier_count": 2,
+          "ligand_66F_outliers": [
+            {
+              "atom_selection": null,
+              "atoms_info": [
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C22",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    -0.305,
+                    3.769999999999999,
+                    -4.646
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "N",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " N23",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    0.915,
+                    3.856,
+                    -5.411
+                  ]
+                }
+              ],
+              "delta": -0.11457443482130225,
+              "model": 1.4425744348213023,
+              "model_id": "",
+              "outlier": true,
+              "residual": 32.818252786552094,
+              "score": 5.728721741065113,
+              "sigma": 0.02,
+              "slack": 0.0,
+              "symop": "",
+              "target": 1.328,
+              "xyz": [
+                0.30500000000000005,
+                3.8129999999999997,
+                -5.028499999999999
+              ]
+            },
+            {
+              "atom_selection": null,
+              "atoms_info": [
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C17",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    6.771,
+                    2.567,
+                    -8.505
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "F",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " F18",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    7.922,
+                    2.263999999999999,
+                    -8.957
+                  ]
+                }
+              ],
+              "delta": 0.09084879138414981,
+              "model": 1.2731512086158503,
+              "model_id": "",
+              "outlier": true,
+              "residual": 20.63375723990193,
+              "score": 4.54243956920749,
+              "sigma": 0.02,
+              "slack": 0.0,
+              "symop": "",
+              "target": 1.364,
+              "xyz": [
+                7.3465,
+                2.4154999999999998,
+                -8.731000000000002
+              ]
+            }
+          ],
+          "outlier_count": 176,
+          "summary_results": {
+            "": {
+              "num_outliers": 176,
+              "num_total": 3076
+            }
+          },
+          "worst_outlier": {
+            "atom_selection": null,
+            "atoms_info": [
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "A",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " C  ",
+                "occupancy": 1.0,
+                "resname": "GLY",
+                "resseq": "  68",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  30.213,
+                  4.986,
+                  -4.673
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "A",
+                "element": "N",
+                "icode": " ",
+                "model_id": "",
+                "name": " N  ",
+                "occupancy": 1.0,
+                "resname": "PHE",
+                "resseq": "  69",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  29.038,
+                  4.729999999999999,
+                  -4.684
+                ]
+              }
+            ],
+            "delta": 0.12858534850102443,
+            "model": 1.2026146514989755,
+            "model_id": "",
+            "outlier": true,
+            "residual": 97.83545472857932,
+            "score": 9.891180653924955,
+            "sigma": 0.013000000000000001,
+            "slack": 0.0,
+            "symop": "",
+            "target": 1.3312,
+            "xyz": [
+              29.625500000000002,
+              4.857999999999999,
+              -4.6785
+            ]
+          }
+        },
+        "chiralities": {
+          "ligand_66F_outlier_count": 0,
+          "ligand_66F_outliers": [],
+          "outlier_count": 0,
+          "summary_results": {
+            "": {
+              "num_chiral_centers": 404,
+              "num_handedness_outliers": 0,
+              "num_outliers": 0,
+              "num_pseudochiral_outliers": 0,
+              "num_tetrahedral_outliers": 0,
+              "num_total": 460
+            }
+          },
+          "worst_outlier": null
+        },
+        "dihedrals": {
+          "ligand_66F_outlier_count": 6,
+          "ligand_66F_outliers": [
+            {
+              "atom_selection": null,
+              "atoms_info": [
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C10",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    3.8129999999999993,
+                    -2.359999999999999,
+                    -6.839000000000001
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "N",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " N6 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    4.957,
+                    -1.4209999999999996,
+                    -6.807999999999999
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "S",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " S5 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    5.753,
+                    -1.204,
+                    -8.235
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "O",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " O12",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    6.204999999999999,
+                    -2.546,
+                    -8.722
+                  ]
+                }
+              ],
+              "delta": 133.13907516915413,
+              "model": -56.01907516915412,
+              "model_id": "",
+              "outlier": true,
+              "residual": 17.960230169336075,
+              "score": 4.437969172305137,
+              "sigma": 30.0,
+              "target": 77.12,
+              "xyz": [
+                5.355,
+                -1.3124999999999998,
+                -7.5215
+              ]
+            },
+            {
+              "atom_selection": null,
+              "atoms_info": [
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C2 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    7.017999999999998,
+                    0.6869999999999998,
+                    -6.818999999999999
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C4 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    7.204999999999998,
+                    -0.3619999999999999,
+                    -7.877999999999999
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "S",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " S5 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    5.753,
+                    -1.204,
+                    -8.235
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "O",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " O12",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    6.204999999999999,
+                    -2.546,
+                    -8.722
+                  ]
+                }
+              ],
+              "delta": -132.714987592797,
+              "model": -152.95501240720301,
+              "model_id": "",
+              "outlier": true,
+              "residual": 17.90242013559491,
+              "score": 4.4238329197599,
+              "sigma": 30.0,
+              "target": 74.33,
+              "xyz": [
+                6.478999999999999,
+                -0.7829999999999999,
+                -8.0565
+              ]
+            },
+            {
+              "atom_selection": null,
+              "atoms_info": [
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C7 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    5.351999999999999,
+                    -0.7749999999999998,
+                    -5.703
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "N",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " N6 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    4.957,
+                    -1.4209999999999996,
+                    -6.807999999999999
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "S",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " S5 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    5.753,
+                    -1.204,
+                    -8.235
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "O",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " O11",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    4.94,
+                    -0.43099999999999977,
+                    -9.109
+                  ]
+                }
+              ],
+              "delta": -131.5230064336639,
+              "model": -107.6669935663361,
+              "model_id": "",
+              "outlier": true,
+              "residual": 17.73782110916534,
+              "score": 4.384100214455463,
+              "sigma": 30.0,
+              "target": 120.81,
+              "xyz": [
+                5.355,
+                -1.3124999999999998,
+                -7.5215
+              ]
+            },
+            {
+              "atom_selection": null,
+              "atoms_info": [
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C2 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    7.017999999999998,
+                    0.6869999999999998,
+                    -6.818999999999999
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C4 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    7.204999999999998,
+                    -0.3619999999999999,
+                    -7.877999999999999
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "S",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " S5 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    5.753,
+                    -1.204,
+                    -8.235
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "O",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " O11",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    4.94,
+                    -0.43099999999999977,
+                    -9.109
+                  ]
+                }
+              ],
+              "delta": 124.8192854947091,
+              "model": 80.04071450529091,
+              "model_id": "",
+              "outlier": true,
+              "residual": 16.757225924051617,
+              "score": 4.1606428498236365,
+              "sigma": 30.0,
+              "target": -155.14,
+              "xyz": [
+                6.478999999999999,
+                -0.7829999999999999,
+                -8.0565
+              ]
+            },
+            {
+              "atom_selection": null,
+              "atoms_info": [
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C7 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    5.351999999999999,
+                    -0.7749999999999998,
+                    -5.703
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "N",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " N6 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    4.957,
+                    -1.4209999999999996,
+                    -6.807999999999999
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "S",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " S5 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    5.753,
+                    -1.204,
+                    -8.235
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "O",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " O12",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    6.204999999999999,
+                    -2.546,
+                    -8.722
+                  ]
+                }
+              ],
+              "delta": 124.26400733612445,
+              "model": 123.68599266387554,
+              "model_id": "",
+              "outlier": true,
+              "residual": 16.672074567339322,
+              "score": 4.142133577870815,
+              "sigma": 30.0,
+              "target": -112.05,
+              "xyz": [
+                5.355,
+                -1.3124999999999998,
+                -7.5215
+              ]
+            },
+            {
+              "atom_selection": null,
+              "atoms_info": [
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C10",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    3.8129999999999993,
+                    -2.359999999999999,
+                    -6.839000000000001
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "N",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " N6 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    4.957,
+                    -1.4209999999999996,
+                    -6.807999999999999
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "S",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " S5 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    5.753,
+                    -1.204,
+                    -8.235
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "O",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " O11",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    4.94,
+                    -0.43099999999999977,
+                    -9.109
+                  ]
+                }
+              ],
+              "delta": -122.65793860063425,
+              "model": 72.62793860063425,
+              "model_id": "",
+              "outlier": true,
+              "residual": 16.422639077961524,
+              "score": 4.088597953354475,
+              "sigma": 30.0,
+              "target": -50.03,
+              "xyz": [
+                5.355,
+                -1.3124999999999998,
+                -7.5215
+              ]
+            }
+          ],
+          "outlier_count": 10,
+          "summary_results": {
+            "": {
+              "num_outliers": 10,
+              "num_total": 1808
+            }
+          },
+          "worst_outlier": {
+            "atom_selection": null,
+            "atoms_info": [
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "A",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " CA ",
+                "occupancy": 1.0,
+                "resname": "TRP",
+                "resseq": " 198",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  10.458,
+                  -9.119999999999996,
+                  2.959
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "A",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " C  ",
+                "occupancy": 1.0,
+                "resname": "TRP",
+                "resseq": " 198",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  9.416999999999996,
+                  -8.088,
+                  2.475
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "A",
+                "element": "N",
+                "icode": " ",
+                "model_id": "",
+                "name": " N  ",
+                "occupancy": 1.0,
+                "resname": "TYR",
+                "resseq": " 199",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  8.362000000000002,
+                  -8.519,
+                  1.754
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "A",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " CA ",
+                "occupancy": 1.0,
+                "resname": "TYR",
+                "resseq": " 199",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  7.119999999999997,
+                  -7.775,
+                  1.697
+                ]
+              }
+            ],
+            "delta": 24.100971077936066,
+            "model": 155.89902892206393,
+            "model_id": "",
+            "outlier": true,
+            "residual": 23.23427227598043,
+            "score": 4.820194215587213,
+            "sigma": 5.0,
+            "target": 180.0,
+            "xyz": [
+              8.889499999999998,
+              -8.3035,
+              2.1145
+            ]
+          }
+        },
+        "planarities": {
+          "ligand_66F_outlier_count": 1,
+          "ligand_66F_outliers": [
+            {
+              "atom_selection": null,
+              "atoms_info": [
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C10",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    3.8129999999999993,
+                    -2.359999999999999,
+                    -6.839000000000001
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C2 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    7.017999999999998,
+                    0.6869999999999998,
+                    -6.818999999999999
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C7 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    5.351999999999999,
+                    -0.7749999999999998,
+                    -5.703
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "N",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " N6 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    4.957,
+                    -1.4209999999999996,
+                    -6.807999999999999
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "N",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " N8 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    6.299,
+                    0.19199999999999995,
+                    -5.653
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "N",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " N9 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    4.701,
+                    -1.051,
+                    -4.467
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "S",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " S5 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    5.753,
+                    -1.204,
+                    -8.235
+                  ]
+                }
+              ],
+              "delta_max": 0.10712558293360651,
+              "model_id": "",
+              "outlier": true,
+              "residual": 87.25314437137321,
+              "rms_deltas": 0.07061086293254368,
+              "score": 5.3562791466803255,
+              "xyz": [
+                5.413285714285713,
+                -0.8474285714285712,
+                -6.360571428571428
+              ]
+            }
+          ],
+          "outlier_count": 1,
+          "summary_results": {
+            "": {
+              "num_outliers": 1,
+              "num_total": 538
+            }
+          },
+          "worst_outlier": {
+            "atom_selection": null,
+            "atoms_info": [
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "L",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " C10",
+                "occupancy": 1.0,
+                "resname": "66F",
+                "resseq": "   1",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  3.8129999999999993,
+                  -2.359999999999999,
+                  -6.839000000000001
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "L",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " C2 ",
+                "occupancy": 1.0,
+                "resname": "66F",
+                "resseq": "   1",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  7.017999999999998,
+                  0.6869999999999998,
+                  -6.818999999999999
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "L",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " C7 ",
+                "occupancy": 1.0,
+                "resname": "66F",
+                "resseq": "   1",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  5.351999999999999,
+                  -0.7749999999999998,
+                  -5.703
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "L",
+                "element": "N",
+                "icode": " ",
+                "model_id": "",
+                "name": " N6 ",
+                "occupancy": 1.0,
+                "resname": "66F",
+                "resseq": "   1",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  4.957,
+                  -1.4209999999999996,
+                  -6.807999999999999
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "L",
+                "element": "N",
+                "icode": " ",
+                "model_id": "",
+                "name": " N8 ",
+                "occupancy": 1.0,
+                "resname": "66F",
+                "resseq": "   1",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  6.299,
+                  0.19199999999999995,
+                  -5.653
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "L",
+                "element": "N",
+                "icode": " ",
+                "model_id": "",
+                "name": " N9 ",
+                "occupancy": 1.0,
+                "resname": "66F",
+                "resseq": "   1",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  4.701,
+                  -1.051,
+                  -4.467
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "L",
+                "element": "S",
+                "icode": " ",
+                "model_id": "",
+                "name": " S5 ",
+                "occupancy": 1.0,
+                "resname": "66F",
+                "resseq": "   1",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  5.753,
+                  -1.204,
+                  -8.235
+                ]
+              }
+            ],
+            "delta_max": 0.10712558293360651,
+            "model_id": "",
+            "outlier": true,
+            "residual": 87.25314437137321,
+            "rms_deltas": 0.07061086293254368,
+            "score": 5.3562791466803255,
+            "xyz": [
+              5.413285714285713,
+              -0.8474285714285712,
+              -6.360571428571428
+            ]
+          }
+        }
+      },
+      "log": "cctbx-restraints.log",
+      "raw_jsonl": "restraints-five-class.jsonl",
+      "returncode": 0,
+      "status": "passed",
+      "wall_seconds": 10.03509620800105
+    },
+    "rotalyze": {
+      "flat_result_count": 320,
+      "log": "cctbx-rotalyze.log",
+      "parsed_json": "cctbx-rotalyze-parsed.json",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "favored_goal": "> 98%",
+          "favored_percentage": 99.0625,
+          "num_allowed": 3,
+          "num_favored": 317,
+          "num_outliers": 0,
+          "num_residues": 320,
+          "outlier_goal": "< 0.3%",
+          "outlier_percentage": 0.0
+        }
+      },
+      "validation_type": "rotalyze",
+      "wall_seconds": 1.2971074160013814
+    }
+  },
+  "finished_at_utc": "2026-12-18T00:12:39.310904+00:00",
+  "legacy_holton_gate_used": false,
+  "model": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif",
+  "model_sha256": "b4a58c3a0fa6c9dab69eef4c1ceb5f0a0588a4079ea8b9674f99d4e5573c238c",
+  "pdb_id": "7D5B",
+  "reduce2_ignore_missing_restraints": false,
+  "reduce2_preflight": {
+    "command": [
+      "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/mmtbx.reduce2",
+      "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif",
+      "approach=add",
+      "ignore_missing_restraints=False",
+      "output.write_files=False",
+      "verbosity=0"
+    ],
+    "log": "reduce2-preflight.log",
+    "returncode": 0,
+    "status": "passed",
+    "wall_seconds": 5.49482845500097
+  },
+  "schema": "bace-esmfold2-refinement-cctbx-validation/1",
+  "slot_id": "7D5B_seed20261220",
+  "started_at_utc": "2026-12-18T00:11:54.764092+00:00",
+  "state": "unrefined",
+  "status": "cctbx_validators_completed",
+  "validator_env": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env"
+}

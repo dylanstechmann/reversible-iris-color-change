@@ -1,0 +1,74 @@
+{
+  "allowed_extra_heavy_atoms": [],
+  "constraint_counts": {
+    "ligand_heavy": 28,
+    "protein_backbone": 184,
+    "unresolved_heavy": 0
+  },
+  "coordinate_constraint_weight": 1.0,
+  "disulfide_coordinate_shift_angstrom": 0.0,
+  "disulfides": [
+    {
+      "is_disulfide_bond": true,
+      "label_pair": [
+        3,
+        40
+      ]
+    },
+    {
+      "is_disulfide_bond": true,
+      "label_pair": [
+        4,
+        32
+      ]
+    },
+    {
+      "is_disulfide_bond": true,
+      "label_pair": [
+        16,
+        26
+      ]
+    }
+  ],
+  "elapsed_seconds": 3.4359867130006023,
+  "finished_at_utc": "2026-12-18T00:02:47.117766+00:00",
+  "fixture_pdb_sha256": "96bb99e87ff5514b85cc92b0c86205451c8c41d87216776e8f5ff7c1193fb8cc",
+  "ligand_heavy_atom_count": 28,
+  "ligand_heavy_atom_names_exact": true,
+  "ligand_hydrogen_count": 17,
+  "ligand_initial_max_coordinate_diff_angstrom": 0.0,
+  "ligand_move_map_atom_count": 45,
+  "minimizer": {
+    "cartesian": true,
+    "elapsed_seconds": 1.849790345000656,
+    "max_iter": 500,
+    "min_type": "lbfgs_armijo_nonmonotone",
+    "tolerance": 0.01
+  },
+  "mode": "tiny",
+  "move_map_bb": true,
+  "move_map_chi": true,
+  "output_pdb": "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/tiny/out/tiny_refined_full.pdb",
+  "output_pdb_sha256": "7722b2fbb5e4f7e8596d74ab172a0ff404c42126cba28a0d20bc3b6c69f74922",
+  "outputs": {
+    "tiny_refined_full.pdb": {
+      "bytes": 68067,
+      "sha256": "7722b2fbb5e4f7e8596d74ab172a0ff404c42126cba28a0d20bc3b6c69f74922"
+    }
+  },
+  "pose_initial_max_coordinate_diff_angstrom": 0.0,
+  "protein_heavy_atom_count_input": 327,
+  "protein_heavy_atom_count_pose": 327,
+  "pyrosetta_readback_max_ligand_coordinate_error_angstrom": 0.0006461204400067114,
+  "readback_verified": true,
+  "schema": "bace-esmfold2-refinement-preflight-result/1",
+  "score_after_minimization": -70.90714033849916,
+  "score_delta": -131.49884249370763,
+  "score_with_constraints_before_min": 60.591702155208466,
+  "scorefunction": "ref2015_cart.wts",
+  "seed": 20261222,
+  "selected_chain_groups_checked": true,
+  "sequence_exact": true,
+  "started_at_utc": "2026-12-18T00:02:43.681780+00:00",
+  "status": "passed"
+}

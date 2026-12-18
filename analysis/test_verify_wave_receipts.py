@@ -194,6 +194,63 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertFalse(bad["dossiers"][2]["hash_matches"])
         self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
 
+    def test_additive_wave16_refinement_receipt_stays_outside_unified_and_detects_mismatch(self) -> None:
+        receipt_path = REPO_ROOT / "analysis" / "bace-esmfold2-refinement-run-2026-12-17" / "receipt.json"
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt["status"], "BOUNDED_REFINEMENT_GEOMETRY_ONLY_NO_ELIGIBLE_STATES")
+        self.assertEqual(receipt["cap_accounting"]["consumed_total"], 10)
+        self.assertEqual(receipt["cap_accounting"]["remaining_global_cap"], 20)
+        self.assertEqual(receipt["wave13_blockers_resolved_count"], 0)
+        self.assertTrue(receipt["all_19_wave13_blockers_unresolved"])
+        self.assertFalse(receipt["docking_eligible"])
+        self.assertEqual(receipt["eligible_states"], 0)
+        self.assertFalse(receipt["docking_executed"])
+        self.assertFalse(receipt["candidate_promotion_allowed"])
+        self.assertFalse(receipt["synthetic_criterion_owner_approved"])
+        self.assertTrue(receipt["refinement_results"]["no_selection_by_native_rmsd_contacts_confidence_or_rosetta_score"])
+        hist = receipt["historical_preservation"]
+        self.assertFalse(hist["historical_artifacts_modified"])
+        self.assertEqual(hist["unified_wave_accounting"]["historical_runs"], 14)
+        self.assertEqual(hist["unified_wave_accounting"]["historical_outputs"], 85)
+        self.assertEqual(hist["unified_wave_accounting"]["historical_tracked_input_pins"], 21)
+        self.assertTrue(hist["unified_wave_accounting"]["additive_wave16_refinement_receipt"])
+        self.assertFalse(hist["unified_wave_accounting"]["included_in_unified_numerical_wave_count"])
+        self.assertTrue(hist["unified_wave_accounting"]["prior_wave15_additive_lanes_unchanged"])
+        self.assertEqual(len(receipt["outputs"]), 7)
+        for path, digest in [
+            (REPO_ROOT / "analysis" / "bace-expanded-donor-run-2026-12-16" / "receipt.json", "5f747f44c789636ffbd2c8b930d38d6f1bdc9918ff0844413e4a67d052eabfd5"),
+            (REPO_ROOT / "analysis" / "bace-human-iris-expression-run-2026-12-17" / "receipt.json", "95b357d190561deee7625a24cd004072c393445e6472ac3aa9521e94290e6432"),
+            (REPO_ROOT / "analysis" / "bace-esmfold2-hypotheses-run-2026-12-17" / "receipt.json", "bedc4fec1162d00866fa0f0ffca5b37b3575d663e231af3e0b07f18a46609384"),
+        ]:
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
+        result = mod.verify_all_wave_receipts(check_explorer=True)
+        self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
+        self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
+        self.assertNotIn("bace-esmfold2-refinement-run-2026-12-17", {row["run"] for row in result["runs"]})
+        lane = result["additive_wave16_refinement"]
+        self.assertIsNotNone(lane)
+        self.assertTrue(lane["ok"], msg=f"Wave16 lane errors: {lane['errors']}")
+        self.assertEqual(len(lane["dossiers"]), 1)
+        item = lane["dossiers"][0]
+        self.assertEqual(item["name"], "esmfold2_refinement")
+        self.assertTrue(item["ok"] and item["hash_matches"] and item["verifier_ok"])
+        self.assertEqual(item["verifier_returncode"], 0)
+        self.assertEqual(item["receipt_sha256"], hashlib.sha256(receipt_path.read_bytes()).hexdigest())
+        self.assertEqual(lane["receipt_hashes"], {"esmfold2_refinement": item["receipt_sha256"]})
+        self.assertEqual(result["historical_count_exclusion"]["additive_wave16_refinement_receipts"], [
+            "analysis/bace-esmfold2-refinement-run-2026-12-17/receipt.json",
+        ])
+        for rel in ["README.md", "analysis/README.md"]:
+            text = (REPO_ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn("Wave16 refinement lane", text)
+        bad_specs = copy.deepcopy(mod.ADDITIVE_WAVE16_REFINEMENT_SPECS)
+        bad_specs[0]["receipt_sha256"] = "0" * 64
+        with mock.patch.object(mod, "ADDITIVE_WAVE16_REFINEMENT_SPECS", tuple(bad_specs)):
+            bad = mod.verify_additive_wave16_refinement(ANALYSIS_DIR, REPO_ROOT)
+        self.assertFalse(bad["ok"])
+        self.assertFalse(bad["dossiers"][0]["hash_matches"])
+        self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
+
     def test_default_min_runs_requires_all_current_receipts(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

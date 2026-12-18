@@ -1,0 +1,420 @@
+{
+  "confidence_arrays_link": {
+    "note": "Original ESMFold2 pLDDT/PAE arrays remain linked from Wave 15; not accuracy evidence and not used for selection.",
+    "slots": {
+      "7D2V_seed20261221": {
+        "bytes": 21613973,
+        "confidence_summary": {
+          "complex_token_plddt": {
+            "all_finite": true,
+            "max": 0.9898227453231812,
+            "mean": 0.9045747814418601,
+            "median": 0.9622027277946472,
+            "min": 0.3432078957557678,
+            "shape": [
+              417
+            ],
+            "std": 0.14259269163824786
+          },
+          "iptm": {
+            "all_finite": true,
+            "value": 0.9926708340644836
+          },
+          "pae": {
+            "all_finite": true,
+            "max": 31.4788761138916,
+            "mean": 4.949439308333743,
+            "min": 0.2517045736312866,
+            "shape": [
+              444,
+              444
+            ]
+          },
+          "pair_chains_iptm": {
+            "all_finite": true,
+            "max": 0.9951794743537903,
+            "mean": 0.9569454789161682,
+            "min": 0.9039582014083862,
+            "shape": [
+              2,
+              2
+            ]
+          },
+          "plddt": {
+            "all_finite": true,
+            "max": 0.9898227453231812,
+            "mean": 0.9074879912911235,
+            "median": 0.962308257818222,
+            "min": 0.3432078957557678,
+            "shape": [
+              444
+            ],
+            "std": 0.13881104469530992
+          },
+          "ptm": {
+            "all_finite": true,
+            "value": 0.9390917420387268
+          }
+        },
+        "directional_iptm": {
+          "chain_order": [
+            "0=receptor entity 0",
+            "1=ligand 66F entity 1"
+          ],
+          "definition": "ESMFold2 pair_chains_iptm[c1,c2] = max over rows in chain c2 of mean over columns in chain c1; scalar iptm equals max off-diagonal entry [1,0]",
+          "entry_0_0": 0.9359734058380127,
+          "entry_0_1": 0.9039582014083862,
+          "entry_1_0": 0.9926708340644836,
+          "entry_1_1": 0.9951794743537903,
+          "matrix": [
+            [
+              0.9359734058380127,
+              0.9039582014083862
+            ],
+            [
+              0.9926708340644836,
+              0.9951794743537903
+            ]
+          ]
+        },
+        "external_path": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D2V_seed20261221/confidence-arrays.npz",
+        "sha256": "dda8f22575a7829102be74b014d1f981d85162d5dfabb866786879ce786e839f"
+      },
+      "7D5B_seed20261219": {
+        "bytes": 18583797,
+        "confidence_summary": {
+          "complex_token_plddt": {
+            "all_finite": true,
+            "max": 0.9886487126350403,
+            "mean": 0.8960069122240525,
+            "median": 0.9419969916343689,
+            "min": 0.45282936096191406,
+            "shape": [
+              387
+            ],
+            "std": 0.11260661367794439
+          },
+          "iptm": {
+            "all_finite": true,
+            "value": 0.9916998147964478
+          },
+          "pae": {
+            "all_finite": true,
+            "max": 28.621503829956055,
+            "mean": 4.480601153732759,
+            "min": 0.251677930355072,
+            "shape": [
+              414,
+              414
+            ]
+          },
+          "pair_chains_iptm": {
+            "all_finite": true,
+            "max": 0.995154082775116,
+            "mean": 0.9630330950021744,
+            "min": 0.9128187894821167,
+            "shape": [
+              2,
+              2
+            ]
+          },
+          "plddt": {
+            "all_finite": true,
+            "max": 0.9886487126350403,
+            "mean": 0.8996115151234871,
+            "median": 0.9441235363483429,
+            "min": 0.45282936096191406,
+            "shape": [
+              414
+            ],
+            "std": 0.1098820603581328
+          },
+          "ptm": {
+            "all_finite": true,
+            "value": 0.9550520777702332
+          }
+        },
+        "directional_iptm": {
+          "chain_order": [
+            "0=receptor entity 0",
+            "1=ligand 66F entity 1"
+          ],
+          "definition": "ESMFold2 pair_chains_iptm[c1,c2] = max over rows in chain c2 of mean over columns in chain c1; scalar iptm equals max off-diagonal entry [1,0]",
+          "entry_0_0": 0.9524596929550171,
+          "entry_0_1": 0.9128187894821167,
+          "entry_1_0": 0.9916998147964478,
+          "entry_1_1": 0.995154082775116,
+          "matrix": [
+            [
+              0.9524596929550171,
+              0.9128187894821167
+            ],
+            [
+              0.9916998147964478,
+              0.995154082775116
+            ]
+          ]
+        },
+        "external_path": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219/confidence-arrays.npz",
+        "sha256": "6a58aefee32d8ab493d6682d55a961ad08940b0e838b0a0de154a93edb817dc5"
+      },
+      "7D5B_seed20261220": {
+        "bytes": 18582005,
+        "confidence_summary": {
+          "complex_token_plddt": {
+            "all_finite": true,
+            "max": 0.9886388778686523,
+            "mean": 0.8956697791891812,
+            "median": 0.9415766000747681,
+            "min": 0.46506762504577637,
+            "shape": [
+              387
+            ],
+            "std": 0.11304225051980597
+          },
+          "iptm": {
+            "all_finite": true,
+            "value": 0.9918723702430725
+          },
+          "pae": {
+            "all_finite": true,
+            "max": 28.45728874206543,
+            "mean": 4.496562536241889,
+            "min": 0.25168395042419434,
+            "shape": [
+              414,
+              414
+            ]
+          },
+          "pair_chains_iptm": {
+            "all_finite": true,
+            "max": 0.9952065348625183,
+            "mean": 0.9631834775209427,
+            "min": 0.913105309009552,
+            "shape": [
+              2,
+              2
+            ]
+          },
+          "plddt": {
+            "all_finite": true,
+            "max": 0.9886388778686523,
+            "mean": 0.8993228779754777,
+            "median": 0.9440784156322479,
+            "min": 0.46506762504577637,
+            "shape": [
+              414
+            ],
+            "std": 0.1103109897744897
+          },
+          "ptm": {
+            "all_finite": true,
+            "value": 0.9551451206207275
+          }
+        },
+        "directional_iptm": {
+          "chain_order": [
+            "0=receptor entity 0",
+            "1=ligand 66F entity 1"
+          ],
+          "definition": "ESMFold2 pair_chains_iptm[c1,c2] = max over rows in chain c2 of mean over columns in chain c1; scalar iptm equals max off-diagonal entry [1,0]",
+          "entry_0_0": 0.9525496959686279,
+          "entry_0_1": 0.913105309009552,
+          "entry_1_0": 0.9918723702430725,
+          "entry_1_1": 0.9952065348625183,
+          "matrix": [
+            [
+              0.9525496959686279,
+              0.913105309009552
+            ],
+            [
+              0.9918723702430725,
+              0.9952065348625183
+            ]
+          ]
+        },
+        "external_path": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261220/confidence-arrays.npz",
+        "sha256": "ff6218fb6c80006fc49412abb5016cfaca4d00b59d9977fd5094daac341b162a"
+      },
+      "7D5B_seed20261221": {
+        "bytes": 18582463,
+        "confidence_summary": {
+          "complex_token_plddt": {
+            "all_finite": true,
+            "max": 0.9886379241943359,
+            "mean": 0.8954279646854992,
+            "median": 0.9406633377075195,
+            "min": 0.46345067024230957,
+            "shape": [
+              387
+            ],
+            "std": 0.11267976021839797
+          },
+          "iptm": {
+            "all_finite": true,
+            "value": 0.9917997717857361
+          },
+          "pae": {
+            "all_finite": true,
+            "max": 28.99677085876465,
+            "mean": 4.498624037188159,
+            "min": 0.2516813576221466,
+            "shape": [
+              414,
+              414
+            ]
+          },
+          "pair_chains_iptm": {
+            "all_finite": true,
+            "max": 0.9951747059822083,
+            "mean": 0.9630210250616074,
+            "min": 0.9127122759819031,
+            "shape": [
+              2,
+              2
+            ]
+          },
+          "plddt": {
+            "all_finite": true,
+            "max": 0.9886379241943359,
+            "mean": 0.8990702029443594,
+            "median": 0.943408727645874,
+            "min": 0.46345067024230957,
+            "shape": [
+              414
+            ],
+            "std": 0.10995679215650347
+          },
+          "ptm": {
+            "all_finite": true,
+            "value": 0.9550036191940308
+          }
+        },
+        "directional_iptm": {
+          "chain_order": [
+            "0=receptor entity 0",
+            "1=ligand 66F entity 1"
+          ],
+          "definition": "ESMFold2 pair_chains_iptm[c1,c2] = max over rows in chain c2 of mean over columns in chain c1; scalar iptm equals max off-diagonal entry [1,0]",
+          "entry_0_0": 0.952397346496582,
+          "entry_0_1": 0.9127122759819031,
+          "entry_1_0": 0.9917997717857361,
+          "entry_1_1": 0.9951747059822083,
+          "matrix": [
+            [
+              0.952397346496582,
+              0.9127122759819031
+            ],
+            [
+              0.9917997717857361,
+              0.9951747059822083
+            ]
+          ]
+        },
+        "external_path": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261221/confidence-arrays.npz",
+        "sha256": "4ea9fcd27846f9cf92d1d54d467097319b47b1bcd6dc253801ee93797e20c960"
+      }
+    },
+    "source_meta": {
+      "bytes": 9591,
+      "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/provenance/confidence_arrays.json",
+      "sha256": "03b945c8a0dbd6202273097636808655c2bd64b9a0c64c661a0ca34c6a94bac2"
+    },
+    "source_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/provenance/confidence_arrays.json"
+  },
+  "date": "2026-12-17",
+  "deposited_structure_pins": {
+    "7D2V": {
+      "bytes": 393421,
+      "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/7D2V.cif",
+      "sha256": "2ae0b06b2f2f787eb5e6e1c1daea7b858e239c47c68c5179e345d6b17ae9735c"
+    },
+    "7D5B": {
+      "bytes": 522054,
+      "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/7D5B.cif",
+      "sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f"
+    }
+  },
+  "excluded_esmfold_failures": {
+    "7D2V_seed20261219": {
+      "prediction_cif": null,
+      "reason": "ESMFold2 technical failure (wall-timeout); not admitted; do not retry"
+    },
+    "7D2V_seed20261220": {
+      "bytes": 282103,
+      "reason": "complete-but-unvalidated technical-failure CIF; not admitted; do not retry",
+      "repo_relative_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/failures/7D2V_seed20261220/prediction.cif",
+      "sha256": "5e2a73414f0c6bceba5be030b2091e8e2affff55640ac9458c63a8169b971e6c"
+    }
+  },
+  "inputs": [
+    {
+      "bytes": 282103,
+      "input_seed": 20261221,
+      "path": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D2V_seed20261221/prediction.cif",
+      "pdb_id": "7D2V",
+      "repo_relative_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D2V_seed20261221/prediction.cif",
+      "sha256": "b8bdf68abac70379d2b905fc4b5df0ca0718478c246c16126bc071a7c10644a3",
+      "slot_id": "7D2V_seed20261221",
+      "target": "BACE1"
+    },
+    {
+      "bytes": 256597,
+      "input_seed": 20261219,
+      "path": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261219/prediction.cif",
+      "pdb_id": "7D5B",
+      "repo_relative_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261219/prediction.cif",
+      "sha256": "29ce77edc0fd34ee870c89b088b43e7ba9665d0471453c390a70e1b8facfcfad",
+      "slot_id": "7D5B_seed20261219",
+      "target": "BACE2"
+    },
+    {
+      "bytes": 256597,
+      "input_seed": 20261220,
+      "path": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif",
+      "pdb_id": "7D5B",
+      "repo_relative_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif",
+      "sha256": "b4a58c3a0fa6c9dab69eef4c1ceb5f0a0588a4079ea8b9674f99d4e5573c238c",
+      "slot_id": "7D5B_seed20261220",
+      "target": "BACE2"
+    },
+    {
+      "bytes": 256597,
+      "input_seed": 20261221,
+      "path": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261221/prediction.cif",
+      "pdb_id": "7D5B",
+      "repo_relative_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261221/prediction.cif",
+      "sha256": "8294656072da2ada3b3535fadacdf944d9b7729b66c0d9eb6bb7a902c415b939",
+      "slot_id": "7D5B_seed20261221",
+      "target": "BACE2"
+    }
+  ],
+  "ligand_reference_pins": {
+    "66F_ideal_sdf": {
+      "bytes": 3176,
+      "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/66F_ideal.sdf",
+      "sha256": "4614289193213b63d06d31ccc99dfb17162622f5c3b27ea00b2e7208801fcd89"
+    },
+    "66F_stereo_check": {
+      "bytes": 2339,
+      "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/66F_stereo_check.json",
+      "sha256": "94f6ca4f74a3701011b9f4b008c6522ac7ae2dfefb315728b3934be8606393ba"
+    },
+    "7D2V_66F_reference": {
+      "bytes": 4935,
+      "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/7D2V_66F_reference.json",
+      "sha256": "94bb2707673801b032aaed94fb67c883447cec22537771a822584f30ec0a0f55"
+    },
+    "7D5B_66F_reference": {
+      "bytes": 4973,
+      "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/7D5B_66F_reference.json",
+      "sha256": "044c13e7b9824f8deb0217b3b2d683e4bf60b5e502a6d0bf7c04f2ca3d3f49bd"
+    }
+  },
+  "schema": "bace-esmfold2-refinement-inputs/1",
+  "targets_pin": {
+    "bytes": 8583,
+    "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/targets.json",
+    "sha256": "3591b1f1e8651c7e6c0a46f5cc2f869eedfdd7ecfe05526bc14b6cafdec88090"
+  }
+}

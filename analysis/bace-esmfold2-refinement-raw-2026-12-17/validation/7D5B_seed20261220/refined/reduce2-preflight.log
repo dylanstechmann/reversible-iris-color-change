@@ -1,0 +1,76 @@
+Starting mmtbx.reduce2
+on Fri Dec 18 00:12:40 2026 by vscode
+===============================================================================
+
+Processing files:
+-------------------------------------------------------------------------------
+
+  Found model, /tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/refined.cif
+
+Processing PHIL parameters:
+-------------------------------------------------------------------------------
+
+  Adding command-line PHIL:
+  -------------------------
+    approach=add
+    ignore_missing_restraints=False
+    output.write_files=False
+    verbosity=0
+
+Final processed PHIL parameters:
+-------------------------------------------------------------------------------
+  data_manager {
+    model {
+      file = "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/refined.cif"
+    }
+    default_model = "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/refined.cif"
+  }
+  verbosity = 0
+  output {
+    write_files = False
+  }
+
+
+Starting job
+===============================================================================
+Writing model output to refinedH.cif
+
+                       ----------Loading Model----------                       
+
+
+                      ----------Adding Hydrogens----------                     
+
+Number of hydrogen atoms added to the input model: 2903 
+
+
+H atoms not placed: 6 H, 6 residues
+  link: 6 H, 6 residues: CYS A 159, CYS A 218, CYS A 270, ...
+  Full list: see the description file.
+
+IUPAC renaming of symmetric side-chain atoms: 9 residue(s) (the names of equivalent atoms are exchanged)
+  TYR A 19: CD1/CD2, CE1/CE2
+  TYR A 55: CD1/CD2, CE1/CE2
+  PHE A 69: CD1/CD2, CE1/CE2
+  TYR A 127: CD1/CD2, CE1/CE2
+  PHE A 140: CD1/CD2, CE1/CE2
+  TYR A 191: CD1/CD2, CE1/CE2
+  GLU A 291: OE1/OE2
+  PHE A 345: CD1/CD2, CE1/CE2
+  PHE A 374: CD1/CD2, CE1/CE2
+
+
+                         ----------Optimizing----------                        
+
+
+Suggested flips (add_flip_movers=False, none made): 1 (listed in the description file)
+  Use add_flip_movers=True to apply them.
+
+                       ----------Writing output----------                      
+
+
+peak memory: 221.2 MB
+
+===============================================================================
+Job complete
+usr+sys time: 5.44 seconds
+wall clock time: 5.43 seconds

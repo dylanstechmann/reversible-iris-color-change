@@ -1,0 +1,1013 @@
+{
+  "attempt_count": 14,
+  "attempts": [
+    {
+      "attempt_id": "env_probe",
+      "cctbx_probe": {
+        "command": [
+          "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+          "-B",
+          "-c",
+          "import json,sys; print(json.dumps({'python':sys.version.split()[0]},sort_keys=True))"
+        ],
+        "cwd": null,
+        "log": "preflight/logs/env_probe_cctbx.log",
+        "log_bytes": 22,
+        "log_sha256": "b697a65f71a21a4ebcd8293089340d3562c373342573a515a496b83b34d35c14",
+        "returncode": 0,
+        "stderr_tail": "",
+        "stdout_tail": "{\"python\": \"3.12.16\"}\n",
+        "wall_seconds": 0.015000747000158299
+      },
+      "description": "Probe PyRosetta, CCTBX/MMTBX and RDKit environments",
+      "finished_at_utc": "2026-12-18T00:02:40.416286+00:00",
+      "pyrosetta_probe": {
+        "command": [
+          "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+          "-B",
+          "-c",
+          "import json,sys,importlib.metadata,numpy;print(json.dumps({'python':sys.version.split()[0],'pyrosetta':importlib.metadata.version('pyrosetta'),'numpy':numpy.__version__},sort_keys=True))"
+        ],
+        "cwd": null,
+        "log": "preflight/logs/env_probe_pyrosetta.log",
+        "log_bytes": 91,
+        "log_sha256": "444d99640666cf9c7ecaaa0ee49b2d81d79d219b44def5e042957496566dc09d",
+        "returncode": 0,
+        "stderr_tail": "",
+        "stdout_tail": "{\"numpy\": \"2.5.5\", \"pyrosetta\": \"2026.29+releasequarterly.80a0635615\", \"python\": \"3.12.3\"}\n",
+        "wall_seconds": 0.10316181199959829
+      },
+      "rdkit_probe": {
+        "command": [
+          "/tmp/bace-esmfold2-provision-2026-12-17/env/esmfold2/bin/python",
+          "-B",
+          "-c",
+          "import json,rdkit,numpy;print(json.dumps({'rdkit':rdkit.__version__,'numpy':numpy.__version__},sort_keys=True))"
+        ],
+        "cwd": null,
+        "log": "preflight/logs/env_probe_rdkit.log",
+        "log_bytes": 41,
+        "log_sha256": "f82f8c3d05f07f25f5617bb022efb6237ea69f34068fbe2d43b675bd399eacf2",
+        "returncode": 0,
+        "stderr_tail": "",
+        "stdout_tail": "{\"numpy\": \"2.5.5\", \"rdkit\": \"2026.09.3\"}\n",
+        "wall_seconds": 0.08538090100046247
+      },
+      "started_at_utc": "2026-12-18T00:02:40.211681+00:00",
+      "status": "passed",
+      "wall_seconds": 0.20460027100125444
+    },
+    {
+      "attempt_id": "params_generation",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/make_66f_params.py",
+        "--sdf",
+        "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/66F_ideal.sdf",
+        "--ccd-cif",
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/chem_data/chemical_components/6/data_66F.cif",
+        "--out",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params"
+      ],
+      "description": "Generate deterministic 66F.params from pinned SDF + CCD atom table",
+      "finished_at_utc": "2026-12-18T00:02:42.273852+00:00",
+      "log": "preflight/logs/params_generation.log",
+      "log_bytes": 2788,
+      "log_sha256": "98c6dd47f40e885c22093a4e1035ae96f72f983f3f014c996ef888c3327d3375",
+      "result": {
+        "atom_count": 45,
+        "heavy_atom_count": 28,
+        "heavy_bond_count": 30,
+        "hydrogen_count": 17,
+        "out_bytes": 5634,
+        "out_sha256": "6ab19b6fa46cb7128c549eb831ecb462440ec1c847f538d24eacfbe47d734446",
+        "remap_pdb_atom_names_removed": true
+      },
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:02:40.416303+00:00",
+      "status": "passed",
+      "wall_seconds": 1.8575619949988322
+    },
+    {
+      "attempt_id": "tiny_fixture_build",
+      "bridge": {
+        "command": [
+          "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/iotbx.cif_as_pdb",
+          "input.cif"
+        ],
+        "cwd": "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/tiny/source_7D2V",
+        "log": "preflight/logs/tiny_source_bridge.log",
+        "log_bytes": 54,
+        "log_sha256": "63144a3ea7093ddd5e0c07a50f0a182cd58401c89a898e14710914d6fe5db5d9",
+        "returncode": 0,
+        "stderr_tail": "",
+        "stdout_tail": "Converting input.cif to PDB format.\nWriting input.pdb\n",
+        "wall_seconds": 0.5120585510012461
+      },
+      "description": "Build non-BACE 1CRN + translated 66F tiny fixture PDB",
+      "finished_at_utc": "2026-12-18T00:02:42.797314+00:00",
+      "fixture_bytes": 28739,
+      "fixture_path": "preflight/tiny/tiny_fixture.pdb",
+      "fixture_sha256": "96bb99e87ff5514b85cc92b0c86205451c8c41d87216776e8f5ff7c1193fb8cc",
+      "ligand_heavy_atom_count": 28,
+      "ligand_source_translation_x_angstrom": 40.0,
+      "protein_heavy_atom_count": 327,
+      "started_at_utc": "2026-12-18T00:02:42.273876+00:00",
+      "status": "passed",
+      "wall_seconds": 0.5234567719999177
+    },
+    {
+      "attempt_id": "tiny_preflight",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/preflight_check.py",
+        "--mode",
+        "tiny",
+        "--fixture-pdb",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/tiny/tiny_fixture.pdb",
+        "--params",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+        "--out-dir",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/tiny/out"
+      ],
+      "description": "Tiny non-BACE fixture load/inventory/disulfides/scoring/MinMover/output/readback",
+      "finished_at_utc": "2026-12-18T00:02:47.579692+00:00",
+      "log": "preflight/logs/tiny_preflight.log",
+      "log_bytes": 1270,
+      "log_sha256": "ab54b705d7c052f9b5940570334b530802b222efb14e7fa7ad5a038c19332d04",
+      "result": {
+        "constraint_counts": {
+          "ligand_heavy": 28,
+          "protein_backbone": 184,
+          "unresolved_heavy": 0
+        },
+        "disulfides": [
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              3,
+              40
+            ]
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              4,
+              32
+            ]
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              16,
+              26
+            ]
+          }
+        ],
+        "ligand_heavy_atom_count": 28,
+        "ligand_heavy_atom_names_exact": true,
+        "ligand_hydrogen_count": 17,
+        "protein_heavy_atom_count_input": 327,
+        "protein_heavy_atom_count_pose": 327,
+        "pyrosetta_readback_max_ligand_coordinate_error_angstrom": 0.0006461204400067114,
+        "readback_verified": true,
+        "score_after_minimization": -70.90714033849916,
+        "score_delta": -131.49884249370763,
+        "score_with_constraints_before_min": 60.591702155208466,
+        "sequence_exact": true,
+        "status": "passed"
+      },
+      "result_path": "preflight/tiny/out/preflight_result.json",
+      "result_sha256": "9fe18c012d6eae0506a5708b1b20f3c2ef11460ce71fd08066630f7eb0f96e06",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:02:42.797342+00:00",
+      "status": "passed",
+      "wall_seconds": 4.782359903001634
+    },
+    {
+      "attempt_id": "tiny_cctbx_readback",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/cctbx_readback.py",
+        "--model",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/tiny/out/tiny_refined_full.pdb",
+        "--out",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/tiny/out/cctbx_readback.json"
+      ],
+      "description": "Independent CCTBX parse/readback of tiny minimized output PDB",
+      "finished_at_utc": "2026-12-18T00:02:47.789351+00:00",
+      "log": "preflight/logs/tiny_cctbx_readback.log",
+      "log_bytes": 112,
+      "log_sha256": "c11a2ef5df9af53c3fad7f99ec3aad9ac455727a6779cfec3237bc8d1d9db44e",
+      "result": {
+        "all_coordinates_finite": true,
+        "atom_count": 687,
+        "chain_ids": [
+          "A",
+          "L"
+        ],
+        "heavy_atom_count": 355,
+        "ligand_66F_atom_count": 45,
+        "ligand_66F_heavy_atom_count": 28,
+        "model_sha256": "7722b2fbb5e4f7e8596d74ab172a0ff404c42126cba28a0d20bc3b6c69f74922"
+      },
+      "result_path": "preflight/tiny/out/cctbx_readback.json",
+      "result_sha256": "f17d687aeb8402f3f7582bc580423c55f86f5727fe441bc7c6d9a7c71da221ef",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:02:47.579706+00:00",
+      "status": "passed",
+      "wall_seconds": 0.20966486999896006
+    },
+    {
+      "attempt_id": "tiny_rdkit_readback",
+      "command": [
+        "/tmp/bace-esmfold2-provision-2026-12-17/env/esmfold2/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_ligand_rdkit.py",
+        "--model",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/tiny/out/tiny_refined_full.pdb",
+        "--out",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/tiny/out/ligand-rdkit.json"
+      ],
+      "description": "Independent RDKit 66F identity/chirality readback of tiny output",
+      "finished_at_utc": "2026-12-18T00:02:53.982391+00:00",
+      "log": "preflight/logs/tiny_rdkit_readback.log",
+      "log_bytes": 200,
+      "log_sha256": "70ec36fdec08b63c7728cb62a01c290e5b972718e43020990e058066dba72da3",
+      "result": {
+        "chirality_center_count": 1,
+        "formula": "C17H17F2N5O3S",
+        "isomeric_inchikey_from_coordinates_3d": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "isomeric_inchikey_matches_expected": true,
+        "status": "passed"
+      },
+      "result_path": "preflight/tiny/out/ligand-rdkit.json",
+      "result_sha256": "070e546b909add02ec05aa347cee94be997db37fc1ce17226cf98e404438bfb8",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:02:47.789376+00:00",
+      "status": "passed",
+      "wall_seconds": 6.193038334000448
+    },
+    {
+      "attempt_id": "bace_7D2V_bridge",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/iotbx.cif_as_pdb",
+        "input.cif"
+      ],
+      "cwd": "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V",
+      "description": "CCTBX iotbx.cif_as_pdb bridge for 7D2V_seed20261221",
+      "finished_at_utc": "2026-12-18T00:02:54.527855+00:00",
+      "input_cif_sha256": "b8bdf68abac70379d2b905fc4b5df0ca0718478c246c16126bc071a7c10644a3",
+      "input_pdb_bytes": 260313,
+      "input_pdb_sha256": "2637e24c1d6b38f2930552ab41c303716b2412e657c12aacb1ba8d385cfa1e27",
+      "log": "preflight/logs/7D2V_cif_as_pdb.log",
+      "log_bytes": 54,
+      "log_sha256": "63144a3ea7093ddd5e0c07a50f0a182cd58401c89a898e14710914d6fe5db5d9",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:02:53.982481+00:00",
+      "status": "passed",
+      "wall_seconds": 0.5453854580009647
+    },
+    {
+      "attempt_id": "bace_7D2V_read_score",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/preflight_check.py",
+        "--mode",
+        "bace_read_score",
+        "--slot-id",
+        "7D2V_seed20261221",
+        "--pdb-id",
+        "7D2V",
+        "--input-cif",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V/input.cif",
+        "--input-pdb",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V/input.pdb",
+        "--params",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+        "--out-dir",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V/read_score"
+      ],
+      "description": "Read/score-only BACE 7D2V preflight; no minimization/output",
+      "finished_at_utc": "2026-12-18T00:02:57.783620+00:00",
+      "log": "preflight/logs/7D2V_read_score.log",
+      "log_bytes": 1281,
+      "log_sha256": "60e7989c32bdf7a010d02b396f94e021b9567996c73235bcc37cca6429fb6916",
+      "result": {
+        "constraint_counts": {
+          "ligand_heavy": 28,
+          "protein_backbone": 1664,
+          "unresolved_heavy": 87
+        },
+        "coordinate_output_written": false,
+        "disulfides": [
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              178,
+              382
+            ]
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              240,
+              405
+            ]
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              292,
+              342
+            ]
+          }
+        ],
+        "ligand_heavy_atom_count": 28,
+        "ligand_hydrogen_count": 17,
+        "minimized": false,
+        "protein_heavy_atom_count_input": 3267,
+        "protein_heavy_atom_count_pose": 3268,
+        "read_only_score_only": true,
+        "score_after": 236.46779300752848,
+        "score_with_constraints_before_min": 236.46779300752848,
+        "sequence_exact": true,
+        "status": "passed"
+      },
+      "result_path": "preflight/bace/7D2V/read_score/preflight_result.json",
+      "result_sha256": "1524404ceedde4ba0d0917e83e41517cda57a5906cfcb97e1c8d39b0b8297bca",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:02:54.527875+00:00",
+      "status": "passed",
+      "wall_seconds": 3.2557562820002204
+    },
+    {
+      "attempt_id": "bace_7D2V_rdkit_input",
+      "command": [
+        "/tmp/bace-esmfold2-provision-2026-12-17/env/esmfold2/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_ligand_rdkit.py",
+        "--model",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V/input.cif",
+        "--out",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V/ligand-rdkit-preflight.json"
+      ],
+      "description": "Independent RDKit 66F chemistry check on 7D2V input",
+      "finished_at_utc": "2026-12-18T00:03:03.428582+00:00",
+      "log": "preflight/logs/7D2V_rdkit_input.log",
+      "log_bytes": 189,
+      "log_sha256": "b7a9465a167fa0eb5c236821c8bc5dd6644eb9189d2be07b1fd0384e02d0c148",
+      "result": {
+        "chirality_center_count": 1,
+        "formula": "C17H17F2N5O3S",
+        "isomeric_inchikey_from_coordinates_3d": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "isomeric_inchikey_matches_expected": true,
+        "status": "passed"
+      },
+      "result_path": "preflight/bace/7D2V/ligand-rdkit-preflight.json",
+      "result_sha256": "d5c5f721e46fef925d360f92a1a652418a2f5dab7aa8ec1d3767872a98952877",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:02:57.783636+00:00",
+      "status": "passed",
+      "wall_seconds": 5.644956579999416
+    },
+    {
+      "attempt_id": "bace_7D2V_ligand_cctbx_input",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_ligand_cctbx.py",
+        "--model",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V/input.cif",
+        "--pdb-id",
+        "7D2V",
+        "--out",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V/ligand-cctbx-preflight.json"
+      ],
+      "description": "CCTBX geostd 66F geometry/chirality preflight on 7D2V input",
+      "finished_at_utc": "2026-12-18T00:03:03.642080+00:00",
+      "log": "preflight/logs/7D2V_ligand_cctbx_input.log",
+      "log_bytes": 360,
+      "log_sha256": "b2d719654a48afbf458a774df6df08aa6e03088cccc44d29eba11044fa53aa6a",
+      "result": {
+        "all_expected_heavy_bonds_present_unique_pairs": true,
+        "angles_over_4esd": 0,
+        "atom_count": 28,
+        "atom_names_match_expected": true,
+        "bonds_over_4esd": 1,
+        "chirality_all_centers_match_deposited": true,
+        "chirality_all_centers_match_geostd": true,
+        "elements_match_expected": true,
+        "expected_heavy_atom_count": 28,
+        "topology_bond_count_expected_heavy": 30
+      },
+      "result_path": "preflight/bace/7D2V/ligand-cctbx-preflight.json",
+      "result_sha256": "d9649646cad7e96ba914f8027235e9f091f9fc848f01c6d13f179fc33be502cb",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:03:03.428598+00:00",
+      "status": "passed",
+      "wall_seconds": 0.21349856699816883
+    },
+    {
+      "attempt_id": "bace_7D5B_bridge",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/iotbx.cif_as_pdb",
+        "input.cif"
+      ],
+      "cwd": "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B",
+      "description": "CCTBX iotbx.cif_as_pdb bridge for 7D5B_seed20261219",
+      "finished_at_utc": "2026-12-18T00:03:04.172687+00:00",
+      "input_cif_sha256": "29ce77edc0fd34ee870c89b088b43e7ba9665d0471453c390a70e1b8facfcfad",
+      "input_pdb_bytes": 236692,
+      "input_pdb_sha256": "694adbffb3fe1cababd195ae144f7c5e4e2ad25664bbd194dfc15f9e426e3c80",
+      "log": "preflight/logs/7D5B_cif_as_pdb.log",
+      "log_bytes": 54,
+      "log_sha256": "63144a3ea7093ddd5e0c07a50f0a182cd58401c89a898e14710914d6fe5db5d9",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:03:03.642146+00:00",
+      "status": "passed",
+      "wall_seconds": 0.5305535980005516
+    },
+    {
+      "attempt_id": "bace_7D5B_read_score",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/preflight_check.py",
+        "--mode",
+        "bace_read_score",
+        "--slot-id",
+        "7D5B_seed20261219",
+        "--pdb-id",
+        "7D5B",
+        "--input-cif",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B/input.cif",
+        "--input-pdb",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B/input.pdb",
+        "--params",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+        "--out-dir",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B/read_score"
+      ],
+      "description": "Read/score-only BACE 7D5B preflight; no minimization/output",
+      "finished_at_utc": "2026-12-18T00:03:07.417610+00:00",
+      "log": "preflight/logs/7D5B_read_score.log",
+      "log_bytes": 1281,
+      "log_sha256": "7a82a1da31d41294416cc17f8b314a01d6ddec53ba6be6875075c4e8372a900a",
+      "result": {
+        "constraint_counts": {
+          "ligand_heavy": 28,
+          "protein_backbone": 1544,
+          "unresolved_heavy": 109
+        },
+        "coordinate_output_written": false,
+        "disulfides": [
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              159,
+              359
+            ]
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              218,
+              383
+            ]
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              270,
+              319
+            ]
+          }
+        ],
+        "ligand_heavy_atom_count": 28,
+        "ligand_hydrogen_count": 17,
+        "minimized": false,
+        "protein_heavy_atom_count_input": 2968,
+        "protein_heavy_atom_count_pose": 2969,
+        "read_only_score_only": true,
+        "score_after": 135.8937247116147,
+        "score_with_constraints_before_min": 135.8937247116147,
+        "sequence_exact": true,
+        "status": "passed"
+      },
+      "result_path": "preflight/bace/7D5B/read_score/preflight_result.json",
+      "result_sha256": "8e3256de30b5dd2a8e158b2feb311d2e3a7358b2a7fe1ad3e12bacffec1ace54",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:03:04.172708+00:00",
+      "status": "passed",
+      "wall_seconds": 3.2449132120018476
+    },
+    {
+      "attempt_id": "bace_7D5B_rdkit_input",
+      "command": [
+        "/tmp/bace-esmfold2-provision-2026-12-17/env/esmfold2/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_ligand_rdkit.py",
+        "--model",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B/input.cif",
+        "--out",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B/ligand-rdkit-preflight.json"
+      ],
+      "description": "Independent RDKit 66F chemistry check on 7D5B input",
+      "finished_at_utc": "2026-12-18T00:03:13.227630+00:00",
+      "log": "preflight/logs/7D5B_rdkit_input.log",
+      "log_bytes": 189,
+      "log_sha256": "f67d5c413797e85ab69c30feedacc59d2370e93c51100ad168fe19117b6f39fd",
+      "result": {
+        "chirality_center_count": 1,
+        "formula": "C17H17F2N5O3S",
+        "isomeric_inchikey_from_coordinates_3d": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "isomeric_inchikey_matches_expected": true,
+        "status": "passed"
+      },
+      "result_path": "preflight/bace/7D5B/ligand-rdkit-preflight.json",
+      "result_sha256": "1d9d0b7af962d81f677cd4d741614fc522b695f8a43d23d45eac31595bcc6c25",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:03:07.417627+00:00",
+      "status": "passed",
+      "wall_seconds": 5.810016363000614
+    },
+    {
+      "attempt_id": "bace_7D5B_ligand_cctbx_input",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_ligand_cctbx.py",
+        "--model",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B/input.cif",
+        "--pdb-id",
+        "7D5B",
+        "--out",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B/ligand-cctbx-preflight.json"
+      ],
+      "description": "CCTBX geostd 66F geometry/chirality preflight on 7D5B input",
+      "finished_at_utc": "2026-12-18T00:03:13.437580+00:00",
+      "log": "preflight/logs/7D5B_ligand_cctbx_input.log",
+      "log_bytes": 360,
+      "log_sha256": "ea0eb19e3dd5014c6edd644279a4218015fd3db8a76266e9e3b541be4b5d9b3c",
+      "result": {
+        "all_expected_heavy_bonds_present_unique_pairs": true,
+        "angles_over_4esd": 0,
+        "atom_count": 28,
+        "atom_names_match_expected": true,
+        "bonds_over_4esd": 0,
+        "chirality_all_centers_match_deposited": true,
+        "chirality_all_centers_match_geostd": true,
+        "elements_match_expected": true,
+        "expected_heavy_atom_count": 28,
+        "topology_bond_count_expected_heavy": 30
+      },
+      "result_path": "preflight/bace/7D5B/ligand-cctbx-preflight.json",
+      "result_sha256": "7ceacd48bd6fff8d33b13f9210b25dce875634d7ea6df05cfeeb24e8310266ed",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:03:13.227653+00:00",
+      "status": "passed",
+      "wall_seconds": 0.20993936599916196
+    }
+  ],
+  "checks": {
+    "bace_7D2V_ligand_cctbx_input": {
+      "attempt_id": "bace_7D2V_ligand_cctbx_input",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_ligand_cctbx.py",
+        "--model",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V/input.cif",
+        "--pdb-id",
+        "7D2V",
+        "--out",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V/ligand-cctbx-preflight.json"
+      ],
+      "description": "CCTBX geostd 66F geometry/chirality preflight on 7D2V input",
+      "finished_at_utc": "2026-12-18T00:03:03.642080+00:00",
+      "log": "preflight/logs/7D2V_ligand_cctbx_input.log",
+      "log_bytes": 360,
+      "log_sha256": "b2d719654a48afbf458a774df6df08aa6e03088cccc44d29eba11044fa53aa6a",
+      "result": {
+        "all_expected_heavy_bonds_present_unique_pairs": true,
+        "angles_over_4esd": 0,
+        "atom_count": 28,
+        "atom_names_match_expected": true,
+        "bonds_over_4esd": 1,
+        "chirality_all_centers_match_deposited": true,
+        "chirality_all_centers_match_geostd": true,
+        "elements_match_expected": true,
+        "expected_heavy_atom_count": 28,
+        "topology_bond_count_expected_heavy": 30
+      },
+      "result_path": "preflight/bace/7D2V/ligand-cctbx-preflight.json",
+      "result_sha256": "d9649646cad7e96ba914f8027235e9f091f9fc848f01c6d13f179fc33be502cb",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:03:03.428598+00:00",
+      "status": "passed",
+      "wall_seconds": 0.21349856699816883
+    },
+    "bace_7D2V_rdkit_input": {
+      "attempt_id": "bace_7D2V_rdkit_input",
+      "command": [
+        "/tmp/bace-esmfold2-provision-2026-12-17/env/esmfold2/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_ligand_rdkit.py",
+        "--model",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V/input.cif",
+        "--out",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V/ligand-rdkit-preflight.json"
+      ],
+      "description": "Independent RDKit 66F chemistry check on 7D2V input",
+      "finished_at_utc": "2026-12-18T00:03:03.428582+00:00",
+      "log": "preflight/logs/7D2V_rdkit_input.log",
+      "log_bytes": 189,
+      "log_sha256": "b7a9465a167fa0eb5c236821c8bc5dd6644eb9189d2be07b1fd0384e02d0c148",
+      "result": {
+        "chirality_center_count": 1,
+        "formula": "C17H17F2N5O3S",
+        "isomeric_inchikey_from_coordinates_3d": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "isomeric_inchikey_matches_expected": true,
+        "status": "passed"
+      },
+      "result_path": "preflight/bace/7D2V/ligand-rdkit-preflight.json",
+      "result_sha256": "d5c5f721e46fef925d360f92a1a652418a2f5dab7aa8ec1d3767872a98952877",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:02:57.783636+00:00",
+      "status": "passed",
+      "wall_seconds": 5.644956579999416
+    },
+    "bace_7D2V_read_score": {
+      "attempt_id": "bace_7D2V_read_score",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/preflight_check.py",
+        "--mode",
+        "bace_read_score",
+        "--slot-id",
+        "7D2V_seed20261221",
+        "--pdb-id",
+        "7D2V",
+        "--input-cif",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V/input.cif",
+        "--input-pdb",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V/input.pdb",
+        "--params",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+        "--out-dir",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D2V/read_score"
+      ],
+      "description": "Read/score-only BACE 7D2V preflight; no minimization/output",
+      "finished_at_utc": "2026-12-18T00:02:57.783620+00:00",
+      "log": "preflight/logs/7D2V_read_score.log",
+      "log_bytes": 1281,
+      "log_sha256": "60e7989c32bdf7a010d02b396f94e021b9567996c73235bcc37cca6429fb6916",
+      "result": {
+        "constraint_counts": {
+          "ligand_heavy": 28,
+          "protein_backbone": 1664,
+          "unresolved_heavy": 87
+        },
+        "coordinate_output_written": false,
+        "disulfides": [
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              178,
+              382
+            ]
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              240,
+              405
+            ]
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              292,
+              342
+            ]
+          }
+        ],
+        "ligand_heavy_atom_count": 28,
+        "ligand_hydrogen_count": 17,
+        "minimized": false,
+        "protein_heavy_atom_count_input": 3267,
+        "protein_heavy_atom_count_pose": 3268,
+        "read_only_score_only": true,
+        "score_after": 236.46779300752848,
+        "score_with_constraints_before_min": 236.46779300752848,
+        "sequence_exact": true,
+        "status": "passed"
+      },
+      "result_path": "preflight/bace/7D2V/read_score/preflight_result.json",
+      "result_sha256": "1524404ceedde4ba0d0917e83e41517cda57a5906cfcb97e1c8d39b0b8297bca",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:02:54.527875+00:00",
+      "status": "passed",
+      "wall_seconds": 3.2557562820002204
+    },
+    "bace_7D5B_ligand_cctbx_input": {
+      "attempt_id": "bace_7D5B_ligand_cctbx_input",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_ligand_cctbx.py",
+        "--model",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B/input.cif",
+        "--pdb-id",
+        "7D5B",
+        "--out",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B/ligand-cctbx-preflight.json"
+      ],
+      "description": "CCTBX geostd 66F geometry/chirality preflight on 7D5B input",
+      "finished_at_utc": "2026-12-18T00:03:13.437580+00:00",
+      "log": "preflight/logs/7D5B_ligand_cctbx_input.log",
+      "log_bytes": 360,
+      "log_sha256": "ea0eb19e3dd5014c6edd644279a4218015fd3db8a76266e9e3b541be4b5d9b3c",
+      "result": {
+        "all_expected_heavy_bonds_present_unique_pairs": true,
+        "angles_over_4esd": 0,
+        "atom_count": 28,
+        "atom_names_match_expected": true,
+        "bonds_over_4esd": 0,
+        "chirality_all_centers_match_deposited": true,
+        "chirality_all_centers_match_geostd": true,
+        "elements_match_expected": true,
+        "expected_heavy_atom_count": 28,
+        "topology_bond_count_expected_heavy": 30
+      },
+      "result_path": "preflight/bace/7D5B/ligand-cctbx-preflight.json",
+      "result_sha256": "7ceacd48bd6fff8d33b13f9210b25dce875634d7ea6df05cfeeb24e8310266ed",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:03:13.227653+00:00",
+      "status": "passed",
+      "wall_seconds": 0.20993936599916196
+    },
+    "bace_7D5B_rdkit_input": {
+      "attempt_id": "bace_7D5B_rdkit_input",
+      "command": [
+        "/tmp/bace-esmfold2-provision-2026-12-17/env/esmfold2/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_ligand_rdkit.py",
+        "--model",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B/input.cif",
+        "--out",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B/ligand-rdkit-preflight.json"
+      ],
+      "description": "Independent RDKit 66F chemistry check on 7D5B input",
+      "finished_at_utc": "2026-12-18T00:03:13.227630+00:00",
+      "log": "preflight/logs/7D5B_rdkit_input.log",
+      "log_bytes": 189,
+      "log_sha256": "f67d5c413797e85ab69c30feedacc59d2370e93c51100ad168fe19117b6f39fd",
+      "result": {
+        "chirality_center_count": 1,
+        "formula": "C17H17F2N5O3S",
+        "isomeric_inchikey_from_coordinates_3d": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "isomeric_inchikey_matches_expected": true,
+        "status": "passed"
+      },
+      "result_path": "preflight/bace/7D5B/ligand-rdkit-preflight.json",
+      "result_sha256": "1d9d0b7af962d81f677cd4d741614fc522b695f8a43d23d45eac31595bcc6c25",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:03:07.417627+00:00",
+      "status": "passed",
+      "wall_seconds": 5.810016363000614
+    },
+    "bace_7D5B_read_score": {
+      "attempt_id": "bace_7D5B_read_score",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/preflight_check.py",
+        "--mode",
+        "bace_read_score",
+        "--slot-id",
+        "7D5B_seed20261219",
+        "--pdb-id",
+        "7D5B",
+        "--input-cif",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B/input.cif",
+        "--input-pdb",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B/input.pdb",
+        "--params",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+        "--out-dir",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/bace/7D5B/read_score"
+      ],
+      "description": "Read/score-only BACE 7D5B preflight; no minimization/output",
+      "finished_at_utc": "2026-12-18T00:03:07.417610+00:00",
+      "log": "preflight/logs/7D5B_read_score.log",
+      "log_bytes": 1281,
+      "log_sha256": "7a82a1da31d41294416cc17f8b314a01d6ddec53ba6be6875075c4e8372a900a",
+      "result": {
+        "constraint_counts": {
+          "ligand_heavy": 28,
+          "protein_backbone": 1544,
+          "unresolved_heavy": 109
+        },
+        "coordinate_output_written": false,
+        "disulfides": [
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              159,
+              359
+            ]
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              218,
+              383
+            ]
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              270,
+              319
+            ]
+          }
+        ],
+        "ligand_heavy_atom_count": 28,
+        "ligand_hydrogen_count": 17,
+        "minimized": false,
+        "protein_heavy_atom_count_input": 2968,
+        "protein_heavy_atom_count_pose": 2969,
+        "read_only_score_only": true,
+        "score_after": 135.8937247116147,
+        "score_with_constraints_before_min": 135.8937247116147,
+        "sequence_exact": true,
+        "status": "passed"
+      },
+      "result_path": "preflight/bace/7D5B/read_score/preflight_result.json",
+      "result_sha256": "8e3256de30b5dd2a8e158b2feb311d2e3a7358b2a7fe1ad3e12bacffec1ace54",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:03:04.172708+00:00",
+      "status": "passed",
+      "wall_seconds": 3.2449132120018476
+    },
+    "params_generation": {
+      "attempt_id": "params_generation",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/make_66f_params.py",
+        "--sdf",
+        "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/66F_ideal.sdf",
+        "--ccd-cif",
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/chem_data/chemical_components/6/data_66F.cif",
+        "--out",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params"
+      ],
+      "description": "Generate deterministic 66F.params from pinned SDF + CCD atom table",
+      "finished_at_utc": "2026-12-18T00:02:42.273852+00:00",
+      "log": "preflight/logs/params_generation.log",
+      "log_bytes": 2788,
+      "log_sha256": "98c6dd47f40e885c22093a4e1035ae96f72f983f3f014c996ef888c3327d3375",
+      "result": {
+        "atom_count": 45,
+        "heavy_atom_count": 28,
+        "heavy_bond_count": 30,
+        "hydrogen_count": 17,
+        "out_bytes": 5634,
+        "out_sha256": "6ab19b6fa46cb7128c549eb831ecb462440ec1c847f538d24eacfbe47d734446",
+        "remap_pdb_atom_names_removed": true
+      },
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:02:40.416303+00:00",
+      "status": "passed",
+      "wall_seconds": 1.8575619949988322
+    },
+    "tiny_cctbx_readback": {
+      "attempt_id": "tiny_cctbx_readback",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/cctbx_readback.py",
+        "--model",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/tiny/out/tiny_refined_full.pdb",
+        "--out",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/tiny/out/cctbx_readback.json"
+      ],
+      "description": "Independent CCTBX parse/readback of tiny minimized output PDB",
+      "finished_at_utc": "2026-12-18T00:02:47.789351+00:00",
+      "log": "preflight/logs/tiny_cctbx_readback.log",
+      "log_bytes": 112,
+      "log_sha256": "c11a2ef5df9af53c3fad7f99ec3aad9ac455727a6779cfec3237bc8d1d9db44e",
+      "result": {
+        "all_coordinates_finite": true,
+        "atom_count": 687,
+        "chain_ids": [
+          "A",
+          "L"
+        ],
+        "heavy_atom_count": 355,
+        "ligand_66F_atom_count": 45,
+        "ligand_66F_heavy_atom_count": 28,
+        "model_sha256": "7722b2fbb5e4f7e8596d74ab172a0ff404c42126cba28a0d20bc3b6c69f74922"
+      },
+      "result_path": "preflight/tiny/out/cctbx_readback.json",
+      "result_sha256": "f17d687aeb8402f3f7582bc580423c55f86f5727fe441bc7c6d9a7c71da221ef",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:02:47.579706+00:00",
+      "status": "passed",
+      "wall_seconds": 0.20966486999896006
+    },
+    "tiny_fixture": {
+      "attempt_id": "tiny_preflight",
+      "command": [
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/preflight_check.py",
+        "--mode",
+        "tiny",
+        "--fixture-pdb",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/tiny/tiny_fixture.pdb",
+        "--params",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+        "--out-dir",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/tiny/out"
+      ],
+      "description": "Tiny non-BACE fixture load/inventory/disulfides/scoring/MinMover/output/readback",
+      "finished_at_utc": "2026-12-18T00:02:47.579692+00:00",
+      "log": "preflight/logs/tiny_preflight.log",
+      "log_bytes": 1270,
+      "log_sha256": "ab54b705d7c052f9b5940570334b530802b222efb14e7fa7ad5a038c19332d04",
+      "result": {
+        "constraint_counts": {
+          "ligand_heavy": 28,
+          "protein_backbone": 184,
+          "unresolved_heavy": 0
+        },
+        "disulfides": [
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              3,
+              40
+            ]
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              4,
+              32
+            ]
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              16,
+              26
+            ]
+          }
+        ],
+        "ligand_heavy_atom_count": 28,
+        "ligand_heavy_atom_names_exact": true,
+        "ligand_hydrogen_count": 17,
+        "protein_heavy_atom_count_input": 327,
+        "protein_heavy_atom_count_pose": 327,
+        "pyrosetta_readback_max_ligand_coordinate_error_angstrom": 0.0006461204400067114,
+        "readback_verified": true,
+        "score_after_minimization": -70.90714033849916,
+        "score_delta": -131.49884249370763,
+        "score_with_constraints_before_min": 60.591702155208466,
+        "sequence_exact": true,
+        "status": "passed"
+      },
+      "result_path": "preflight/tiny/out/preflight_result.json",
+      "result_sha256": "9fe18c012d6eae0506a5708b1b20f3c2ef11460ce71fd08066630f7eb0f96e06",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:02:42.797342+00:00",
+      "status": "passed",
+      "wall_seconds": 4.782359903001634
+    },
+    "tiny_rdkit_readback": {
+      "attempt_id": "tiny_rdkit_readback",
+      "command": [
+        "/tmp/bace-esmfold2-provision-2026-12-17/env/esmfold2/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_ligand_rdkit.py",
+        "--model",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/tiny/out/tiny_refined_full.pdb",
+        "--out",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/tiny/out/ligand-rdkit.json"
+      ],
+      "description": "Independent RDKit 66F identity/chirality readback of tiny output",
+      "finished_at_utc": "2026-12-18T00:02:53.982391+00:00",
+      "log": "preflight/logs/tiny_rdkit_readback.log",
+      "log_bytes": 200,
+      "log_sha256": "70ec36fdec08b63c7728cb62a01c290e5b972718e43020990e058066dba72da3",
+      "result": {
+        "chirality_center_count": 1,
+        "formula": "C17H17F2N5O3S",
+        "isomeric_inchikey_from_coordinates_3d": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "isomeric_inchikey_matches_expected": true,
+        "status": "passed"
+      },
+      "result_path": "preflight/tiny/out/ligand-rdkit.json",
+      "result_sha256": "070e546b909add02ec05aa347cee94be997db37fc1ce17226cf98e404438bfb8",
+      "returncode": 0,
+      "started_at_utc": "2026-12-18T00:02:47.789376+00:00",
+      "status": "passed",
+      "wall_seconds": 6.193038334000448
+    }
+  },
+  "failed_count": 0,
+  "finished_at_utc": "2026-12-18T00:03:13.437599+00:00",
+  "passed_count": 14,
+  "schema": "bace-esmfold2-refinement-preflight/1",
+  "started_utc": "2026-12-18T00:02:40.211681+00:00",
+  "status": "PREFLIGHT_PASSED"
+}

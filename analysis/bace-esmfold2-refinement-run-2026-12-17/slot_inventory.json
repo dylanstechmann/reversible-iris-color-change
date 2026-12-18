@@ -1,0 +1,637 @@
+{
+  "atom_origin_ledger_file": "atom_origin_ledger.json",
+  "date": "2026-12-17",
+  "packet": "bace-esmfold2-refinement-2026-12-17",
+  "paired_validation_file": "paired_validation.json",
+  "schema": "reversible-iris-color-change/bace-esmfold2-refinement-slot-inventory/1",
+  "slots": {
+    "7D2V_seed20261221": {
+      "attempt_number": 1,
+      "constraint_counts": {
+        "ligand_heavy": 28,
+        "protein_backbone": 1664,
+        "unresolved_heavy": 87
+      },
+      "disulfides": [
+        {
+          "is_disulfide_bond": true,
+          "label_pair": [
+            178,
+            382
+          ],
+          "partner_verified": true
+        },
+        {
+          "is_disulfide_bond": true,
+          "label_pair": [
+            240,
+            405
+          ],
+          "partner_verified": true
+        },
+        {
+          "is_disulfide_bond": true,
+          "label_pair": [
+            292,
+            342
+          ],
+          "partner_verified": true
+        }
+      ],
+      "geometry_summary": {
+        "catalytic_dyad_max_abs_difference_refined": 0.215975139,
+        "catalytic_dyad_max_abs_difference_unrefined": 0.053634125,
+        "clashscore_delta": -2.933909821,
+        "clashscore_refined": 1.544163064,
+        "clashscore_unrefined": 4.478072884,
+        "combined_restraints_angles_outliers_refined": 27,
+        "combined_restraints_angles_outliers_unrefined": 63,
+        "combined_restraints_bonds_outliers_refined": 2,
+        "combined_restraints_bonds_outliers_unrefined": 160,
+        "deposited_ligand_primary_rmsd_refined": 0.540862916,
+        "deposited_ligand_primary_rmsd_unrefined": 0.540660489,
+        "deposited_receptor_ca_rmsd_refined": 1.254160484,
+        "deposited_receptor_ca_rmsd_unrefined": 1.251322397,
+        "input_vs_refined_heavy_atom_max_displacement_angstrom": 2.64096365,
+        "input_vs_refined_heavy_atom_rmsd_angstrom": 0.288895057,
+        "ligand_cctbx_bonds_over_4esd_refined": 0,
+        "ligand_cctbx_bonds_over_4esd_unrefined": 1,
+        "ligand_centroid_shift_angstrom": 0.000602927,
+        "ligand_heavy_rmsd_angstrom": 0.027333261,
+        "pocket_clash_pairs_refined": 0,
+        "pocket_clash_pairs_unrefined": 0,
+        "protein_backbone_max_drift_angstrom": 0.366941412,
+        "ramachandran_outliers_refined": 1,
+        "ramachandran_outliers_unrefined": 1,
+        "required_catalytic_contacts_recovered_refined": 6,
+        "required_catalytic_contacts_recovered_unrefined": 6,
+        "required_catalytic_contacts_total": 6,
+        "unresolved_region_drift": [
+          {
+            "atom_count": 87,
+            "auth_range": [
+              157,
+              168
+            ],
+            "label_range": [
+              180,
+              191
+            ],
+            "max_angstrom": 0.021283797,
+            "mean_angstrom": 0.007947192,
+            "sequence": "AGFPLNQSEVLA"
+          }
+        ],
+        "unresolved_region_max_drift_angstrom": 0.021283797
+      },
+      "input_prediction_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D2V_seed20261221/prediction.cif",
+      "input_prediction_sha256": "b8bdf68abac70379d2b905fc4b5df0ca0718478c246c16126bc071a7c10644a3",
+      "input_seed": 20261221,
+      "ligand_heavy_atom_count": 28,
+      "ligand_hydrogen_count": 17,
+      "ligand_isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+      "ligand_rdkit_isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+      "pLDDT_PAE_linked_not_accuracy_evidence": true,
+      "pdb_id": "7D2V",
+      "plddt_b_factor_copied_from_input": true,
+      "refined_output_bytes": 255555,
+      "refined_output_path": "refined/7D2V_seed20261221/refined.cif",
+      "refined_output_sha256": "dfeae4010e6c37329996cbfb4e32a299cf242ce23b04a948c8ee5c916a9bb776",
+      "resource_usage": {
+        "limits": {
+          "poll_seconds": 0.25,
+          "rlimit_as_bytes": 34359738368,
+          "rss_anon_bytes": 8589934592,
+          "rss_total_bytes": 12884901888,
+          "wall_seconds": 900.0
+        },
+        "memory_limit_exceeded": false,
+        "peak_rss_anon_bytes": 749858816,
+        "peak_vm_peak_bytes": 2094305280,
+        "peak_vm_rss_bytes": 1137328128,
+        "returncode": 0,
+        "terminated_reason": null,
+        "timed_out": false,
+        "wall_seconds": 50.825200686
+      },
+      "restraint_sd_angstrom": {
+        "ligand_heavy": 0.1,
+        "protein_backbone": 0.5,
+        "unresolved_heavy": 0.05
+      },
+      "score_after_minimization": -1049.748978927,
+      "score_before_minimization": 236.467793008,
+      "score_delta": -1286.216771934,
+      "scorefunction": "ref2015_cart.wts",
+      "scorefunction_sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097",
+      "slot_id": "7D2V_seed20261221",
+      "target": "BACE1",
+      "technical_failure": false,
+      "trial_status": "success"
+    },
+    "7D5B_seed20261219": {
+      "attempt_number": 1,
+      "constraint_counts": {
+        "ligand_heavy": 28,
+        "protein_backbone": 1544,
+        "unresolved_heavy": 109
+      },
+      "disulfides": [
+        {
+          "is_disulfide_bond": true,
+          "label_pair": [
+            159,
+            359
+          ],
+          "partner_verified": true
+        },
+        {
+          "is_disulfide_bond": true,
+          "label_pair": [
+            218,
+            383
+          ],
+          "partner_verified": true
+        },
+        {
+          "is_disulfide_bond": true,
+          "label_pair": [
+            270,
+            319
+          ],
+          "partner_verified": true
+        }
+      ],
+      "geometry_summary": {
+        "catalytic_dyad_max_abs_difference_refined": 0.122838187,
+        "catalytic_dyad_max_abs_difference_unrefined": 0.046894021,
+        "clashscore_delta": -3.729445669,
+        "clashscore_refined": 0.847601288,
+        "clashscore_unrefined": 4.577046957,
+        "combined_restraints_angles_outliers_refined": 20,
+        "combined_restraints_angles_outliers_unrefined": 81,
+        "combined_restraints_bonds_outliers_refined": 1,
+        "combined_restraints_bonds_outliers_unrefined": 168,
+        "deposited_ligand_primary_rmsd_refined": 0.322687704,
+        "deposited_ligand_primary_rmsd_unrefined": 0.328017185,
+        "deposited_receptor_ca_rmsd_refined": 0.733612579,
+        "deposited_receptor_ca_rmsd_unrefined": 0.735393018,
+        "input_vs_refined_heavy_atom_max_displacement_angstrom": 2.993128464,
+        "input_vs_refined_heavy_atom_rmsd_angstrom": 0.263272743,
+        "ligand_cctbx_bonds_over_4esd_refined": 0,
+        "ligand_cctbx_bonds_over_4esd_unrefined": 0,
+        "ligand_centroid_shift_angstrom": 0.00104552,
+        "ligand_heavy_rmsd_angstrom": 0.027523367,
+        "pocket_clash_pairs_refined": 0,
+        "pocket_clash_pairs_unrefined": 0,
+        "protein_backbone_max_drift_angstrom": 0.382482679,
+        "ramachandran_outliers_refined": 0,
+        "ramachandran_outliers_unrefined": 1,
+        "required_catalytic_contacts_recovered_refined": 6,
+        "required_catalytic_contacts_recovered_unrefined": 6,
+        "required_catalytic_contacts_total": 6,
+        "unresolved_region_drift": [
+          {
+            "atom_count": 40,
+            "auth_range": [
+              176,
+              182
+            ],
+            "label_range": [
+              164,
+              170
+            ],
+            "max_angstrom": 0.026795522,
+            "mean_angstrom": 0.009396476,
+            "sequence": "PVAGSGT"
+          },
+          {
+            "atom_count": 15,
+            "auth_range": [
+              286,
+              287
+            ],
+            "label_range": [
+              274,
+              275
+            ],
+            "max_angstrom": 0.023958297,
+            "mean_angstrom": 0.011125855,
+            "sequence": "SE"
+          },
+          {
+            "atom_count": 49,
+            "auth_range": [
+              323,
+              329
+            ],
+            "label_range": [
+              311,
+              317
+            ],
+            "max_angstrom": 0.02787472,
+            "mean_angstrom": 0.011252916,
+            "sequence": "MGAGLNY"
+          },
+          {
+            "atom_count": 5,
+            "auth_range": [
+              398,
+              398
+            ],
+            "label_range": [
+              386,
+              386
+            ],
+            "max_angstrom": 0.016062378,
+            "mean_angstrom": 0.010468881,
+            "sequence": "A"
+          }
+        ],
+        "unresolved_region_max_drift_angstrom": 0.02787472
+      },
+      "input_prediction_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261219/prediction.cif",
+      "input_prediction_sha256": "29ce77edc0fd34ee870c89b088b43e7ba9665d0471453c390a70e1b8facfcfad",
+      "input_seed": 20261219,
+      "ligand_heavy_atom_count": 28,
+      "ligand_hydrogen_count": 17,
+      "ligand_isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+      "ligand_rdkit_isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+      "pLDDT_PAE_linked_not_accuracy_evidence": true,
+      "pdb_id": "7D5B",
+      "plddt_b_factor_copied_from_input": true,
+      "refined_output_bytes": 232625,
+      "refined_output_path": "refined/7D5B_seed20261219/refined.cif",
+      "refined_output_sha256": "c72de7fe3e280a744052b8c28ae4d7d6c8c6df444ccf6fc31f82af1ec9c2b330",
+      "resource_usage": {
+        "limits": {
+          "poll_seconds": 0.25,
+          "rlimit_as_bytes": 34359738368,
+          "rss_anon_bytes": 8589934592,
+          "rss_total_bytes": 12884901888,
+          "wall_seconds": 900.0
+        },
+        "memory_limit_exceeded": false,
+        "peak_rss_anon_bytes": 728653824,
+        "peak_vm_peak_bytes": 2073911296,
+        "peak_vm_rss_bytes": 1116209152,
+        "returncode": 0,
+        "terminated_reason": null,
+        "timed_out": false,
+        "wall_seconds": 47.57162356
+      },
+      "restraint_sd_angstrom": {
+        "ligand_heavy": 0.1,
+        "protein_backbone": 0.5,
+        "unresolved_heavy": 0.05
+      },
+      "score_after_minimization": -1044.909989501,
+      "score_before_minimization": 135.893724712,
+      "score_delta": -1180.803714213,
+      "scorefunction": "ref2015_cart.wts",
+      "scorefunction_sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097",
+      "slot_id": "7D5B_seed20261219",
+      "target": "BACE2",
+      "technical_failure": false,
+      "trial_status": "success"
+    },
+    "7D5B_seed20261220": {
+      "attempt_number": 1,
+      "constraint_counts": {
+        "ligand_heavy": 28,
+        "protein_backbone": 1544,
+        "unresolved_heavy": 109
+      },
+      "disulfides": [
+        {
+          "is_disulfide_bond": true,
+          "label_pair": [
+            159,
+            359
+          ],
+          "partner_verified": true
+        },
+        {
+          "is_disulfide_bond": true,
+          "label_pair": [
+            218,
+            383
+          ],
+          "partner_verified": true
+        },
+        {
+          "is_disulfide_bond": true,
+          "label_pair": [
+            270,
+            319
+          ],
+          "partner_verified": true
+        }
+      ],
+      "geometry_summary": {
+        "catalytic_dyad_max_abs_difference_refined": 0.139573857,
+        "catalytic_dyad_max_abs_difference_unrefined": 0.05473696,
+        "clashscore_delta": -3.390405153,
+        "clashscore_refined": 1.017121546,
+        "clashscore_unrefined": 4.407526699,
+        "combined_restraints_angles_outliers_refined": 16,
+        "combined_restraints_angles_outliers_unrefined": 51,
+        "combined_restraints_bonds_outliers_refined": 2,
+        "combined_restraints_bonds_outliers_unrefined": 176,
+        "deposited_ligand_primary_rmsd_refined": 0.307828626,
+        "deposited_ligand_primary_rmsd_unrefined": 0.312765727,
+        "deposited_receptor_ca_rmsd_refined": 0.753279455,
+        "deposited_receptor_ca_rmsd_unrefined": 0.754953856,
+        "input_vs_refined_heavy_atom_max_displacement_angstrom": 2.223027215,
+        "input_vs_refined_heavy_atom_rmsd_angstrom": 0.232099677,
+        "ligand_cctbx_bonds_over_4esd_refined": 0,
+        "ligand_cctbx_bonds_over_4esd_unrefined": 2,
+        "ligand_centroid_shift_angstrom": 0.000843644,
+        "ligand_heavy_rmsd_angstrom": 0.025971138,
+        "pocket_clash_pairs_refined": 0,
+        "pocket_clash_pairs_unrefined": 0,
+        "protein_backbone_max_drift_angstrom": 0.407343835,
+        "ramachandran_outliers_refined": 0,
+        "ramachandran_outliers_unrefined": 0,
+        "required_catalytic_contacts_recovered_refined": 6,
+        "required_catalytic_contacts_recovered_unrefined": 6,
+        "required_catalytic_contacts_total": 6,
+        "unresolved_region_drift": [
+          {
+            "atom_count": 40,
+            "auth_range": [
+              176,
+              182
+            ],
+            "label_range": [
+              164,
+              170
+            ],
+            "max_angstrom": 0.022405357,
+            "mean_angstrom": 0.008193173,
+            "sequence": "PVAGSGT"
+          },
+          {
+            "atom_count": 15,
+            "auth_range": [
+              286,
+              287
+            ],
+            "label_range": [
+              274,
+              275
+            ],
+            "max_angstrom": 0.027730849,
+            "mean_angstrom": 0.011823657,
+            "sequence": "SE"
+          },
+          {
+            "atom_count": 49,
+            "auth_range": [
+              323,
+              329
+            ],
+            "label_range": [
+              311,
+              317
+            ],
+            "max_angstrom": 0.027221315,
+            "mean_angstrom": 0.008758874,
+            "sequence": "MGAGLNY"
+          },
+          {
+            "atom_count": 5,
+            "auth_range": [
+              398,
+              398
+            ],
+            "label_range": [
+              386,
+              386
+            ],
+            "max_angstrom": 0.014798649,
+            "mean_angstrom": 0.00781302,
+            "sequence": "A"
+          }
+        ],
+        "unresolved_region_max_drift_angstrom": 0.027730849
+      },
+      "input_prediction_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif",
+      "input_prediction_sha256": "b4a58c3a0fa6c9dab69eef4c1ceb5f0a0588a4079ea8b9674f99d4e5573c238c",
+      "input_seed": 20261220,
+      "ligand_heavy_atom_count": 28,
+      "ligand_hydrogen_count": 17,
+      "ligand_isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+      "ligand_rdkit_isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+      "pLDDT_PAE_linked_not_accuracy_evidence": true,
+      "pdb_id": "7D5B",
+      "plddt_b_factor_copied_from_input": true,
+      "refined_output_bytes": 232532,
+      "refined_output_path": "refined/7D5B_seed20261220/refined.cif",
+      "refined_output_sha256": "0c70057ac5efe8f2b8e76a21a77b119bd585120def671001c7130326253b426d",
+      "resource_usage": {
+        "limits": {
+          "poll_seconds": 0.25,
+          "rlimit_as_bytes": 34359738368,
+          "rss_anon_bytes": 8589934592,
+          "rss_total_bytes": 12884901888,
+          "wall_seconds": 900.0
+        },
+        "memory_limit_exceeded": false,
+        "peak_rss_anon_bytes": 727826432,
+        "peak_vm_peak_bytes": 2072657920,
+        "peak_vm_rss_bytes": 1114894336,
+        "returncode": 0,
+        "terminated_reason": null,
+        "timed_out": false,
+        "wall_seconds": 43.812125499
+      },
+      "restraint_sd_angstrom": {
+        "ligand_heavy": 0.1,
+        "protein_backbone": 0.5,
+        "unresolved_heavy": 0.05
+      },
+      "score_after_minimization": -1058.333033672,
+      "score_before_minimization": 78.723651653,
+      "score_delta": -1137.056685325,
+      "scorefunction": "ref2015_cart.wts",
+      "scorefunction_sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097",
+      "slot_id": "7D5B_seed20261220",
+      "target": "BACE2",
+      "technical_failure": false,
+      "trial_status": "success"
+    },
+    "7D5B_seed20261221": {
+      "attempt_number": 1,
+      "constraint_counts": {
+        "ligand_heavy": 28,
+        "protein_backbone": 1544,
+        "unresolved_heavy": 109
+      },
+      "disulfides": [
+        {
+          "is_disulfide_bond": true,
+          "label_pair": [
+            159,
+            359
+          ],
+          "partner_verified": true
+        },
+        {
+          "is_disulfide_bond": true,
+          "label_pair": [
+            218,
+            383
+          ],
+          "partner_verified": true
+        },
+        {
+          "is_disulfide_bond": true,
+          "label_pair": [
+            270,
+            319
+          ],
+          "partner_verified": true
+        }
+      ],
+      "geometry_summary": {
+        "catalytic_dyad_max_abs_difference_refined": 0.165880498,
+        "catalytic_dyad_max_abs_difference_unrefined": 0.048099514,
+        "clashscore_delta": -3.220884896,
+        "clashscore_refined": 1.695202577,
+        "clashscore_unrefined": 4.916087472,
+        "combined_restraints_angles_outliers_refined": 24,
+        "combined_restraints_angles_outliers_unrefined": 63,
+        "combined_restraints_bonds_outliers_refined": 4,
+        "combined_restraints_bonds_outliers_unrefined": 139,
+        "deposited_ligand_primary_rmsd_refined": 0.259518869,
+        "deposited_ligand_primary_rmsd_unrefined": 0.261153304,
+        "deposited_receptor_ca_rmsd_refined": 0.820891827,
+        "deposited_receptor_ca_rmsd_unrefined": 0.81854123,
+        "input_vs_refined_heavy_atom_max_displacement_angstrom": 2.572170095,
+        "input_vs_refined_heavy_atom_rmsd_angstrom": 0.247187495,
+        "ligand_cctbx_bonds_over_4esd_refined": 0,
+        "ligand_cctbx_bonds_over_4esd_unrefined": 1,
+        "ligand_centroid_shift_angstrom": 0.000501274,
+        "ligand_heavy_rmsd_angstrom": 0.025915384,
+        "pocket_clash_pairs_refined": 0,
+        "pocket_clash_pairs_unrefined": 0,
+        "protein_backbone_max_drift_angstrom": 0.390832445,
+        "ramachandran_outliers_refined": 1,
+        "ramachandran_outliers_unrefined": 3,
+        "required_catalytic_contacts_recovered_refined": 6,
+        "required_catalytic_contacts_recovered_unrefined": 6,
+        "required_catalytic_contacts_total": 6,
+        "unresolved_region_drift": [
+          {
+            "atom_count": 40,
+            "auth_range": [
+              176,
+              182
+            ],
+            "label_range": [
+              164,
+              170
+            ],
+            "max_angstrom": 0.016763055,
+            "mean_angstrom": 0.008190494,
+            "sequence": "PVAGSGT"
+          },
+          {
+            "atom_count": 15,
+            "auth_range": [
+              286,
+              287
+            ],
+            "label_range": [
+              274,
+              275
+            ],
+            "max_angstrom": 0.033301652,
+            "mean_angstrom": 0.011540593,
+            "sequence": "SE"
+          },
+          {
+            "atom_count": 49,
+            "auth_range": [
+              323,
+              329
+            ],
+            "label_range": [
+              311,
+              317
+            ],
+            "max_angstrom": 0.171665372,
+            "mean_angstrom": 0.016164307,
+            "sequence": "MGAGLNY"
+          },
+          {
+            "atom_count": 5,
+            "auth_range": [
+              398,
+              398
+            ],
+            "label_range": [
+              386,
+              386
+            ],
+            "max_angstrom": 0.027892651,
+            "mean_angstrom": 0.018588362,
+            "sequence": "A"
+          }
+        ],
+        "unresolved_region_max_drift_angstrom": 0.171665372
+      },
+      "input_prediction_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261221/prediction.cif",
+      "input_prediction_sha256": "8294656072da2ada3b3535fadacdf944d9b7729b66c0d9eb6bb7a902c415b939",
+      "input_seed": 20261221,
+      "ligand_heavy_atom_count": 28,
+      "ligand_hydrogen_count": 17,
+      "ligand_isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+      "ligand_rdkit_isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+      "pLDDT_PAE_linked_not_accuracy_evidence": true,
+      "pdb_id": "7D5B",
+      "plddt_b_factor_copied_from_input": true,
+      "refined_output_bytes": 232471,
+      "refined_output_path": "refined/7D5B_seed20261221/refined.cif",
+      "refined_output_sha256": "b3dc7c5c94b4edf11a4d4009ecde84c4f09d2664d73d350f421ef05cd78238e9",
+      "resource_usage": {
+        "limits": {
+          "poll_seconds": 0.25,
+          "rlimit_as_bytes": 34359738368,
+          "rss_anon_bytes": 8589934592,
+          "rss_total_bytes": 12884901888,
+          "wall_seconds": 900.0
+        },
+        "memory_limit_exceeded": false,
+        "peak_rss_anon_bytes": 730943488,
+        "peak_vm_peak_bytes": 2072702976,
+        "peak_vm_rss_bytes": 1118535680,
+        "returncode": 0,
+        "terminated_reason": null,
+        "timed_out": false,
+        "wall_seconds": 48.82116023
+      },
+      "restraint_sd_angstrom": {
+        "ligand_heavy": 0.1,
+        "protein_backbone": 0.5,
+        "unresolved_heavy": 0.05
+      },
+      "score_after_minimization": -961.057714135,
+      "score_before_minimization": 262.196725635,
+      "score_delta": -1223.25443977,
+      "scorefunction": "ref2015_cart.wts",
+      "scorefunction_sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097",
+      "slot_id": "7D5B_seed20261221",
+      "target": "BACE2",
+      "technical_failure": false,
+      "trial_status": "success"
+    }
+  },
+  "slots_order": [
+    "7D2V_seed20261221",
+    "7D5B_seed20261219",
+    "7D5B_seed20261220",
+    "7D5B_seed20261221"
+  ]
+}

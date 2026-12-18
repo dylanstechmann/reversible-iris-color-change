@@ -1,0 +1,748 @@
+{
+  "cctbx_validators": {
+    "cablam": {
+      "flat_result_count": 382,
+      "log": "cctbx-cablam.log",
+      "parsed_json": "cctbx-cablam-parsed.json",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "ca_geom_outliers_percentage": 0.2617801047120419,
+          "cablam_disfavored_percentage": 7.068062827225131,
+          "cablam_outliers_percentage": 1.5706806282722512,
+          "num_ca_geom_outliers": 1,
+          "num_cablam_disfavored": 27,
+          "num_cablam_outliers": 6,
+          "num_residues": 382
+        }
+      },
+      "validation_type": "cablam",
+      "wall_seconds": 1.124118987001566
+    },
+    "cbetadev": {
+      "flat_result_count": 350,
+      "log": "cctbx-cbetadev.log",
+      "parsed_json": "cctbx-cbetadev-parsed.json",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "num_cbeta_residues": 350,
+          "num_outliers": 0,
+          "outlier_goal": 0,
+          "outlier_percentage": 0.0
+        }
+      },
+      "validation_type": "cbetadev",
+      "wall_seconds": 1.1143138369989174
+    },
+    "chiral_validation": {
+      "flat_result_count": 0,
+      "log": "cctbx-chiral_validation.log",
+      "parsed_json": "cctbx-chiral_validation-parsed.json",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "num_chiral_centers": 404,
+          "num_handedness_outliers": 0,
+          "num_outliers": 0,
+          "num_pseudochiral_outliers": 0,
+          "num_tetrahedral_outliers": 0,
+          "num_total": 460
+        }
+      },
+      "validation_type": "chirality",
+      "wall_seconds": 2.1050107250011934
+    },
+    "clashscore2": {
+      "ignore_missing_restraints": false,
+      "log": "cctbx-clashscore2.log",
+      "parsed_json": "cctbx-clashscore2-parsed.json",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "clashscore": 0.8476012883539583,
+          "num_clashes": 5
+        }
+      },
+      "validation_type": "clashscore",
+      "wall_seconds": 7.864953902000707
+    },
+    "iotbx_parse": {
+      "all_coordinates_finite": true,
+      "atom_count": 2996,
+      "chain_ids": [
+        "A",
+        "L"
+      ],
+      "heavy_atom_count": 2996,
+      "model_count": 1,
+      "status": "passed"
+    },
+    "ligand_66F_cctbx": {
+      "json": "ligand-cctbx.json",
+      "log": "validate-ligand-cctbx.log",
+      "returncode": 0,
+      "status": "passed",
+      "summary": {
+        "all_expected_heavy_bonds_present_unique_pairs": true,
+        "atom_count": 28,
+        "atom_names_match_expected": true,
+        "bonds_over_4esd": 0,
+        "chirality_all_centers_match_deposited": true,
+        "chirality_all_centers_match_geostd": true,
+        "elements_match_expected": true
+      },
+      "wall_seconds": 0.3749188559995673
+    },
+    "ligand_66F_rdkit": {
+      "json": "ligand-rdkit.json",
+      "log": "validate-ligand-rdkit.log",
+      "returncode": 0,
+      "status": "passed",
+      "summary": {
+        "chirality_center_count": 1,
+        "isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "isomeric_inchikey_matches_expected": true,
+        "observed_atom_count": 28
+      },
+      "wall_seconds": 9.073262150002847
+    },
+    "mp_geo": {
+      "log": "cctbx-mp_geo.log",
+      "outlier_line_count": 6,
+      "outlier_lines": [
+        "refined.cif: A:  13: : :ASP:CA-CB-CG:116.694:4.094:PROTEIN",
+        "refined.cif: A: 198: : :TRP:C-CA-CB:117.784:4.044:PROTEIN",
+        "refined.cif: A: 224: : :ASP:CA-CB-CG:117.715:5.115:PROTEIN",
+        "refined.cif: A: 281: : :PHE:CA-CB-CG:119.351:5.551:PROTEIN",
+        "refined.cif: A: 322: : :PHE:CA-CB-CG:117.806:4.006:PROTEIN",
+        "refined.cif: A: 346: : :ASP:CA-CB-CG:117.500:4.900:PROTEIN"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "wall_seconds": 2.25650119599959
+    },
+    "omegalyze": {
+      "flat_result_count": 4,
+      "log": "cctbx-omegalyze.log",
+      "parsed_json": "cctbx-omegalyze-parsed.json",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "num_cis_general": 1,
+          "num_cis_proline": 3,
+          "num_general": 365,
+          "num_proline": 20,
+          "num_twisted_general": 0,
+          "num_twisted_proline": 0
+        }
+      },
+      "validation_type": "omegalyze",
+      "wall_seconds": 0.9587130229992908
+    },
+    "rama_z": {
+      "log": "cctbx-rama_z.log",
+      "parsed": {
+        "helix": {
+          "residues": 32,
+          "uncertainty": 0.84,
+          "value": 0.7
+        },
+        "loop": {
+          "residues": 262,
+          "uncertainty": 0.4,
+          "value": 1.03
+        },
+        "sheet": {
+          "residues": 90,
+          "uncertainty": 0.53,
+          "value": 1.02
+        },
+        "whole": {
+          "residues": 384,
+          "uncertainty": 0.43,
+          "value": 1.33
+        }
+      },
+      "returncode": 0,
+      "status": "passed",
+      "stdout_tail": "Starting /tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/mmtbx/command_line/rama_z.py\non Fri Dec 18 00:11:26 2026 by vscode\n===============================================================================\n\nProcessing files:\n-------------------------------------------------------------------------------\n\n  Found model, /tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/refined.cif\n\nProcessing PHIL parameters:\n-------------------------------------------------------------------------------\n\n  No PHIL parameters found\n\nFinal processed PHIL parameters:\n-------------------------------------------------------------------------------\n  data_manager {\n    model {\n      file = \"/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/refined.cif\"\n    }\n    default_model = \"/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/refined.cif\"\n  }\n\n\nStarting job\n===============================================================================\nValidating inputs\nInputs OK\n\nRama-Z values with (uncertainties):\nInterpretation: poor |Rama-Z| > 3; suspicious 2 < |Rama-Z| < 3; good |Rama-Z| < 2.\nScores below are scaled independently, so they are not related in a simple way.\n  whole:  1.33 (0.43), residues: 384\n  helix:  0.70 (0.84), residues: 32\n  sheet:  1.02 (0.53), residues: 90\n  loop :  1.03 (0.40), residues: 262\n\n===============================================================================\nJob complete\nusr+sys time: 2.22 seconds\nwall clock time: 2.21 seconds\n",
+      "wall_seconds": 1.286074372001167
+    },
+    "ramalyze": {
+      "flat_result_count": 384,
+      "log": "cctbx-ramalyze.log",
+      "parsed_json": "cctbx-ramalyze-parsed.json",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "favored_goal": "> 98%",
+          "favored_percentage": 98.69791666666666,
+          "num_allowed": 5,
+          "num_favored": 379,
+          "num_outliers": 0,
+          "num_residues": 384,
+          "outlier_goal": "< 0.2%",
+          "outlier_percentage": 0.0
+        }
+      },
+      "validation_type": "ramalyze",
+      "wall_seconds": 1.402768546002335
+    },
+    "restraints_combined": {
+      "classes": {
+        "angles": {
+          "ligand_66F_outlier_count": 0,
+          "ligand_66F_outliers": [],
+          "outlier_count": 20,
+          "summary_results": {
+            "": {
+              "num_outliers": 20,
+              "num_total": 4195
+            }
+          },
+          "worst_outlier": {
+            "atom_selection": null,
+            "atoms_info": [
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "A",
+                "element": "N",
+                "icode": " ",
+                "model_id": "",
+                "name": " N  ",
+                "occupancy": 1.0,
+                "resname": "TYR",
+                "resseq": " 199",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  -3.217,
+                  1.326,
+                  -12.731
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "A",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " CA ",
+                "occupancy": 1.0,
+                "resname": "TYR",
+                "resseq": " 199",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  -2.99,
+                  1.29,
+                  -11.317
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "A",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " C  ",
+                "occupancy": 1.0,
+                "resname": "TYR",
+                "resseq": " 199",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  -4.402,
+                  1.381,
+                  -10.801
+                ]
+              }
+            ],
+            "delta": 9.7483689761942,
+            "model": 100.8416310238058,
+            "model_id": "",
+            "outlier": true,
+            "residual": 45.19890496838314,
+            "score": 6.723013087030483,
+            "sigma": 1.45,
+            "target": 110.59,
+            "xyz": [
+              -2.99,
+              1.29,
+              -11.317
+            ]
+          }
+        },
+        "bonds": {
+          "ligand_66F_outlier_count": 0,
+          "ligand_66F_outliers": [],
+          "outlier_count": 1,
+          "summary_results": {
+            "": {
+              "num_outliers": 1,
+              "num_total": 3076
+            }
+          },
+          "worst_outlier": {
+            "atom_selection": null,
+            "atoms_info": [
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "A",
+                "element": "N",
+                "icode": " ",
+                "model_id": "",
+                "name": " N  ",
+                "occupancy": 1.0,
+                "resname": "ASN",
+                "resseq": " 316",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  12.864,
+                  4.151999999999998,
+                  28.44
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "A",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " CA ",
+                "occupancy": 1.0,
+                "resname": "ASN",
+                "resseq": " 316",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  11.733,
+                  5.110999999999998,
+                  28.707
+                ]
+              }
+            ],
+            "delta": -0.0511953905816529,
+            "model": 1.506695390581653,
+            "model_id": "",
+            "outlier": true,
+            "residual": 16.50899481486517,
+            "score": 4.063126236639119,
+            "sigma": 0.0126,
+            "slack": 0.0,
+            "symop": "",
+            "target": 1.4555,
+            "xyz": [
+              12.2985,
+              4.631499999999998,
+              28.573500000000003
+            ]
+          }
+        },
+        "chiralities": {
+          "ligand_66F_outlier_count": 0,
+          "ligand_66F_outliers": [],
+          "outlier_count": 0,
+          "summary_results": {
+            "": {
+              "num_chiral_centers": 404,
+              "num_handedness_outliers": 0,
+              "num_outliers": 0,
+              "num_pseudochiral_outliers": 0,
+              "num_tetrahedral_outliers": 0,
+              "num_total": 460
+            }
+          },
+          "worst_outlier": null
+        },
+        "dihedrals": {
+          "ligand_66F_outlier_count": 0,
+          "ligand_66F_outliers": [],
+          "outlier_count": 0,
+          "summary_results": {
+            "": {
+              "num_outliers": 0,
+              "num_total": 1808
+            }
+          },
+          "worst_outlier": null
+        },
+        "planarities": {
+          "ligand_66F_outlier_count": 1,
+          "ligand_66F_outliers": [
+            {
+              "atom_selection": null,
+              "atoms_info": [
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C10",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    5.911,
+                    2.107,
+                    -5.444
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C2 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    7.636999999999999,
+                    -1.6939999999999995,
+                    -6.804
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "C",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " C7 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    5.729,
+                    -0.251,
+                    -6.087
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "N",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " N6 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    6.451,
+                    0.8989999999999998,
+                    -6.031
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "N",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " N8 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    6.24,
+                    -1.391,
+                    -6.453
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "N",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " N9 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    4.409,
+                    -0.215,
+                    -5.711
+                  ]
+                },
+                {
+                  "altloc": "",
+                  "b_iso": null,
+                  "chain_id": "L",
+                  "element": "S",
+                  "icode": " ",
+                  "model_id": "",
+                  "name": " S5 ",
+                  "occupancy": 1.0,
+                  "resname": "66F",
+                  "resseq": "   1",
+                  "segid": null,
+                  "symop": null,
+                  "xyz": [
+                    7.998,
+                    0.9579999999999996,
+                    -6.673
+                  ]
+                }
+              ],
+              "delta_max": 0.15400970781285117,
+              "model_id": "",
+              "outlier": true,
+              "residual": 186.674319273533,
+              "rms_deltas": 0.10328167290709227,
+              "score": 7.700485390642559,
+              "xyz": [
+                6.3392857142857135,
+                0.059000000000000004,
+                -6.171857142857143
+              ]
+            }
+          ],
+          "outlier_count": 1,
+          "summary_results": {
+            "": {
+              "num_outliers": 1,
+              "num_total": 538
+            }
+          },
+          "worst_outlier": {
+            "atom_selection": null,
+            "atoms_info": [
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "L",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " C10",
+                "occupancy": 1.0,
+                "resname": "66F",
+                "resseq": "   1",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  5.911,
+                  2.107,
+                  -5.444
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "L",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " C2 ",
+                "occupancy": 1.0,
+                "resname": "66F",
+                "resseq": "   1",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  7.636999999999999,
+                  -1.6939999999999995,
+                  -6.804
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "L",
+                "element": "C",
+                "icode": " ",
+                "model_id": "",
+                "name": " C7 ",
+                "occupancy": 1.0,
+                "resname": "66F",
+                "resseq": "   1",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  5.729,
+                  -0.251,
+                  -6.087
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "L",
+                "element": "N",
+                "icode": " ",
+                "model_id": "",
+                "name": " N6 ",
+                "occupancy": 1.0,
+                "resname": "66F",
+                "resseq": "   1",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  6.451,
+                  0.8989999999999998,
+                  -6.031
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "L",
+                "element": "N",
+                "icode": " ",
+                "model_id": "",
+                "name": " N8 ",
+                "occupancy": 1.0,
+                "resname": "66F",
+                "resseq": "   1",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  6.24,
+                  -1.391,
+                  -6.453
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "L",
+                "element": "N",
+                "icode": " ",
+                "model_id": "",
+                "name": " N9 ",
+                "occupancy": 1.0,
+                "resname": "66F",
+                "resseq": "   1",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  4.409,
+                  -0.215,
+                  -5.711
+                ]
+              },
+              {
+                "altloc": "",
+                "b_iso": null,
+                "chain_id": "L",
+                "element": "S",
+                "icode": " ",
+                "model_id": "",
+                "name": " S5 ",
+                "occupancy": 1.0,
+                "resname": "66F",
+                "resseq": "   1",
+                "segid": null,
+                "symop": null,
+                "xyz": [
+                  7.998,
+                  0.9579999999999996,
+                  -6.673
+                ]
+              }
+            ],
+            "delta_max": 0.15400970781285117,
+            "model_id": "",
+            "outlier": true,
+            "residual": 186.674319273533,
+            "rms_deltas": 0.10328167290709227,
+            "score": 7.700485390642559,
+            "xyz": [
+              6.3392857142857135,
+              0.059000000000000004,
+              -6.171857142857143
+            ]
+          }
+        }
+      },
+      "log": "cctbx-restraints.log",
+      "raw_jsonl": "restraints-five-class.jsonl",
+      "returncode": 0,
+      "status": "passed",
+      "wall_seconds": 7.938890511002683
+    },
+    "rotalyze": {
+      "flat_result_count": 320,
+      "log": "cctbx-rotalyze.log",
+      "parsed_json": "cctbx-rotalyze-parsed.json",
+      "returncode": 0,
+      "status": "passed",
+      "summary_results": {
+        "": {
+          "favored_goal": "> 98%",
+          "favored_percentage": 98.75,
+          "num_allowed": 4,
+          "num_favored": 316,
+          "num_outliers": 0,
+          "num_residues": 320,
+          "outlier_goal": "< 0.3%",
+          "outlier_percentage": 0.0
+        }
+      },
+      "validation_type": "rotalyze",
+      "wall_seconds": 1.5676462040028127
+    }
+  },
+  "finished_at_utc": "2026-12-18T00:11:54.555853+00:00",
+  "legacy_holton_gate_used": false,
+  "model": "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/refined.cif",
+  "model_sha256": "c72de7fe3e280a744052b8c28ae4d7d6c8c6df444ccf6fc31f82af1ec9c2b330",
+  "pdb_id": "7D5B",
+  "reduce2_ignore_missing_restraints": false,
+  "reduce2_preflight": {
+    "command": [
+      "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/mmtbx.reduce2",
+      "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/refined.cif",
+      "approach=add",
+      "ignore_missing_restraints=False",
+      "output.write_files=False",
+      "verbosity=0"
+    ],
+    "log": "reduce2-preflight.log",
+    "returncode": 0,
+    "status": "passed",
+    "wall_seconds": 7.533106800998212
+  },
+  "schema": "bace-esmfold2-refinement-cctbx-validation/1",
+  "slot_id": "7D5B_seed20261219",
+  "started_at_utc": "2026-12-18T00:11:09.622364+00:00",
+  "state": "refined",
+  "status": "cctbx_validators_completed",
+  "validator_env": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env"
+}

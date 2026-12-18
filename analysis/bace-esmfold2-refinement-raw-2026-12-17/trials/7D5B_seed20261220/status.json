@@ -1,0 +1,90 @@
+{
+  "allowed_extra_heavy_atoms": [
+    "386:OXT"
+  ],
+  "constraint_counts": {
+    "ligand_heavy": 28,
+    "protein_backbone": 1544,
+    "unresolved_heavy": 109
+  },
+  "coordinate_constraint_weight": 1.0,
+  "disulfide_checks": [
+    {
+      "is_disulfide_bond": true,
+      "label_pair": [
+        159,
+        359
+      ],
+      "partner_verified": true
+    },
+    {
+      "is_disulfide_bond": true,
+      "label_pair": [
+        218,
+        383
+      ],
+      "partner_verified": true
+    },
+    {
+      "is_disulfide_bond": true,
+      "label_pair": [
+        270,
+        319
+      ],
+      "partner_verified": true
+    }
+  ],
+  "elapsed_seconds": 42.19747100299719,
+  "error": null,
+  "finished_at_utc": "2026-12-18T00:07:26.447140+00:00",
+  "input_cif_sha256": "b4a58c3a0fa6c9dab69eef4c1ceb5f0a0588a4079ea8b9674f99d4e5573c238c",
+  "ligand_heavy_atom_names_exact": true,
+  "ligand_hydrogen_names_exact": true,
+  "ligand_initial_max_coordinate_diff_angstrom": 0.0,
+  "numpy_version": "2.5.5",
+  "outputs": {
+    "refined.cif": {
+      "bytes": 232532,
+      "sha256": "0c70057ac5efe8f2b8e76a21a77b119bd585120def671001c7130326253b426d"
+    },
+    "ros_minimized_full.pdb": {
+      "bytes": 539542,
+      "sha256": "cffc6e6ef805d2f1a8b27c228c646c4eb3bbe4caef6e0b93e5788bd11742ec65"
+    }
+  },
+  "pdb_id": "7D5B",
+  "pose_initial_max_coordinate_diff_angstrom": 0.0,
+  "pose_residue_count": 388,
+  "protein_heavy_atom_count_input": 2968,
+  "protein_heavy_atom_count_pose": 2969,
+  "protein_residue_count": 386,
+  "protocol": {
+    "cartesian": true,
+    "cartesian_ensemble_expansion_used": false,
+    "deposited_coordinate_restraints_used": false,
+    "docking_used": false,
+    "fastrelax_used": false,
+    "ligand_sampling_or_translation_used": false,
+    "loop_rebuilding_used": false,
+    "max_iter": 500,
+    "min_type": "lbfgs_armijo_nonmonotone",
+    "minimizer": "MinMover",
+    "protonation_or_tautomer_change_used": false,
+    "repacking_used": false,
+    "tolerance": 0.01
+  },
+  "pyrosetta_version": "2026.29+releasequarterly.80a0635615",
+  "python_version": "3.12.3",
+  "readback_max_error_angstrom": 0.0,
+  "readback_verified": true,
+  "schema": "bace-esmfold2-refinement-trial-status/1",
+  "scorefunction": "ref2015_cart.wts",
+  "scorefunction_sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097",
+  "seed": 20261222,
+  "seed_options": "-mute all -constant_seed -jran 20261222 -detect_disulf false",
+  "slot_id": "7D5B_seed20261220",
+  "started_at_utc": "2026-12-18T00:06:44.249668+00:00",
+  "status": "success",
+  "target": "BACE2",
+  "traceback": null
+}

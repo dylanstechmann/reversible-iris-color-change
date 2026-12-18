@@ -1,0 +1,76 @@
+{
+  "all_attempts_retained": true,
+  "attempts_per_slot": 1,
+  "date": "2026-12-17",
+  "excluded_esmfold_failure_slots": {
+    "7D2V_seed20261219": {
+      "prediction_cif": null,
+      "reason": "ESMFold2 technical failure (wall-timeout); not admitted; do not retry"
+    },
+    "7D2V_seed20261220": {
+      "bytes": 282103,
+      "reason": "complete-but-unvalidated technical-failure CIF; not admitted; do not retry",
+      "repo_relative_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/failures/7D2V_seed20261220/prediction.cif",
+      "sha256": "5e2a73414f0c6bceba5be030b2091e8e2affff55640ac9458c63a8169b971e6c"
+    }
+  },
+  "failed_or_partial_artifacts": [
+    "trials/7D2V_seed20261221/run.log",
+    "trials/7D2V_seed20261221/bounded-run.json",
+    "trials/7D2V_seed20261221/status.json",
+    "trials/7D2V_seed20261221/scores.json",
+    "trials/7D5B_seed20261219/run.log",
+    "trials/7D5B_seed20261219/bounded-run.json",
+    "trials/7D5B_seed20261219/status.json",
+    "trials/7D5B_seed20261219/scores.json",
+    "trials/7D5B_seed20261220/run.log",
+    "trials/7D5B_seed20261220/bounded-run.json",
+    "trials/7D5B_seed20261220/status.json",
+    "trials/7D5B_seed20261220/scores.json",
+    "trials/7D5B_seed20261221/run.log",
+    "trials/7D5B_seed20261221/bounded-run.json",
+    "trials/7D5B_seed20261221/status.json",
+    "trials/7D5B_seed20261221/scores.json"
+  ],
+  "nonselected_outputs_retained": true,
+  "not_attempted_total_budget_count": 0,
+  "note": "All four refinement attempts succeeded; all trial logs/status/scores/full-atom traces and refined outputs retained. No retries and no selection by native RMSD/contacts/confidence/Rosetta score.",
+  "partial_outputs_retained": true,
+  "preflight_failed_attempt_history": {
+    "note": "First preflight attempt failed only on AtomID JSON serialization after tiny minimization/output; retained as raw evidence, fixed by popping _root before serialization, final preflight then passed 14/14.",
+    "path": "preflight/attempt1-failed/attempts.json",
+    "sha256": "945baea9edf9197b6e25e627bba62a6c560fdf3de90fe7e5c9e683e2eb021e1f"
+  },
+  "refinement_attempt_statuses": {
+    "7D2V_seed20261221": {
+      "attempt_number": 1,
+      "reason": null,
+      "status": "success",
+      "technical_failure": false
+    },
+    "7D5B_seed20261219": {
+      "attempt_number": 1,
+      "reason": null,
+      "status": "success",
+      "technical_failure": false
+    },
+    "7D5B_seed20261220": {
+      "attempt_number": 1,
+      "reason": null,
+      "status": "success",
+      "technical_failure": false
+    },
+    "7D5B_seed20261221": {
+      "attempt_number": 1,
+      "reason": null,
+      "status": "success",
+      "technical_failure": false
+    }
+  },
+  "retries_allowed": false,
+  "retry_count": 0,
+  "schema": "bace-esmfold2-refinement-failure-retention/1",
+  "selection_performed": false,
+  "successful_slot_count": 4,
+  "technical_failed_attempt_count": 0
+}

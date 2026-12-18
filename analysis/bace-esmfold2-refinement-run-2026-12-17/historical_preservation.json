@@ -1,0 +1,90 @@
+{
+  "all_19_wave13_blockers_unresolved": true,
+  "base_commit": "91c6232f70b73dff0900518728f50de70a11be9a",
+  "branch": "wave16-esmfold2-refinement-2026-12-17",
+  "date": "2026-12-17",
+  "expanded_donor_raw": {
+    "file_count": 8,
+    "tree_sha256": "ab916dd5899630591deb8a09ca30ba95437bf0e3423ffec7066d1130140a9679"
+  },
+  "expanded_donor_receipt_sha256": "5f747f44c789636ffbd2c8b930d38d6f1bdc9918ff0844413e4a67d052eabfd5",
+  "expanded_donor_run": {
+    "file_count": 13,
+    "tree_sha256": "724ab8a5e669151f9722aa2261754f56e1a5bdc27d458e344d8519c17ae77ba3"
+  },
+  "historical_artifacts_modified": false,
+  "human_iris_raw": {
+    "file_count": 32,
+    "tree_sha256": "2657c944ee2a0bdc6c23c085e48e49ffad9c89605d9aad7429aaef1e1e77afd1"
+  },
+  "human_iris_receipt_sha256": "95b357d190561deee7625a24cd004072c393445e6472ac3aa9521e94290e6432",
+  "human_iris_run": {
+    "file_count": 3,
+    "tree_sha256": "379a60f51785d32c6eff2af598aad98e440effe9ba6da5c3acd1656859b77722"
+  },
+  "native_redocking_gates_relaxed": false,
+  "prior_wave15_refinement_lanes_unchanged": true,
+  "schema": "reversible-iris-color-change/bace-esmfold2-refinement-historical-preservation/1",
+  "unified_wave_accounting": {
+    "additive_wave16_refinement_receipt": true,
+    "historical_outputs": 85,
+    "historical_runs": 14,
+    "historical_tracked_input_pins": 21,
+    "included_in_unified_numerical_wave_count": false,
+    "prior_wave15_additive_lanes_unchanged": true,
+    "unified_wave_receipt_counts_modified": false
+  },
+  "unresolved_donor_modeling_limitations_retained": true,
+  "wave11": {
+    "file_count": 203,
+    "tree_sha256": "9d7ba9a30a2ad352303cc697260fed1ea346148ab54f8f4b847f8c73c0c9c913"
+  },
+  "wave12": {
+    "file_count": 43,
+    "tree_sha256": "d85345f9dcb16218aba04dc0763ec58ee8ab16db0f7fcd1263ae841c5f3a2843"
+  },
+  "wave13": {
+    "file_count": 20,
+    "tree_sha256": "b9637b5a7d992fc6fe394facc45674fedb531e72a6d01f7fd4d481718f95073c"
+  },
+  "wave13_blocker_codes": [
+    "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+    "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+    "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+    "NATIVE_CONTACT_ALTLOC_STATE_UNRESOLVED",
+    "NATIVE_CONTACT_ALTLOC_STATE_UNRESOLVED",
+    "OTHER_ALTLOC_COHERENCE_UNRESOLVED",
+    "PARTIAL_OCCUPANCY_WATERS_NOT_ADMITTED"
+  ],
+  "wave13_blocker_count": 19,
+  "wave13_blockers_resolved_by_refinement_count": 0,
+  "wave13_blockers_sha256": "0f9760a1f4260437785ac233a6c0ba008870a8cfab0db4dcd5971d9826294524",
+  "wave13_blockers_source": "analysis/bace-receptor-state-policy-run-2026-12-16/blockers.json",
+  "wave13_receipt_sha256": "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe",
+  "wave14": {
+    "file_count": 16,
+    "tree_sha256": "4716777fab79a4ddca3b5fa58c8a175f5ee9d635d1134f31d37d6109b6afed29"
+  },
+  "wave14_receipt_sha256": "1dd55035fcc2039378de45c08c77f0bd65d803433b95e664e9b5a8240b2dc6c5",
+  "wave15_esmfold2_raw": {
+    "file_count": 59,
+    "tree_sha256": "2b58d166c687ce199890336b94e671d50a7b90b8e8b0d6374a82f422118cc92a"
+  },
+  "wave15_esmfold2_receipt_sha256": "bedc4fec1162d00866fa0f0ffca5b37b3575d663e231af3e0b07f18a46609384",
+  "wave15_esmfold2_run": {
+    "file_count": 7,
+    "tree_sha256": "07f39400f6dbc5bbd986c43660bf7a5c6c85f2eb67e1c1e1285d00f931e96d9a"
+  }
+}

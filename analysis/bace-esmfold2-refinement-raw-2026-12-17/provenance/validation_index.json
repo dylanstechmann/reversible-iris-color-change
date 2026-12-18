@@ -1,0 +1,1080 @@
+{
+  "entries": [
+    {
+      "pdb_id": "7D2V",
+      "slot_id": "7D2V_seed20261221",
+      "states": {
+        "refined": {
+          "artifacts": {
+            "cctbx-cablam-parsed.json": {
+              "bytes": 919782,
+              "sha256": "1d6150c3c7b63d710632ef24938dd7a68bb554b40438c7d1e00ca99649b143ae"
+            },
+            "cctbx-cablam.log": {
+              "bytes": 921022,
+              "sha256": "47384ecbc1b04db26c94faea303020358247323addfeeed35135363e717e3c7a"
+            },
+            "cctbx-cbetadev-parsed.json": {
+              "bytes": 499242,
+              "sha256": "06e5852a7f117f7b7e94291a4623c5b2ccc8f367b88490cdeddaab9473cc62d5"
+            },
+            "cctbx-cbetadev.log": {
+              "bytes": 500484,
+              "sha256": "6a976c4f6de041d8740ccfc2797bc37d43f8908044b89758973b5f168b177e33"
+            },
+            "cctbx-chiral_validation-parsed.json": {
+              "bytes": 473,
+              "sha256": "b18fc823faf7c81d830bc8d903e5e806823e5e1cdcd7a4f870eb761384db60c6"
+            },
+            "cctbx-chiral_validation.log": {
+              "bytes": 1724,
+              "sha256": "fbc80bca13f503d5ebb67163a53f7e771327155b51a33f71a25bd32e32d899e7"
+            },
+            "cctbx-clashscore2-parsed.json": {
+              "bytes": 20642,
+              "sha256": "c4ad7849daec6aaa05501122d99955cb32c835bfe8179236cfbfa916d22ef5ee"
+            },
+            "cctbx-clashscore2.log": {
+              "bytes": 22448,
+              "sha256": "d9e0a945567b571ad7b07ca4915b9dddf51188b15e0e24fe570921e0814ac76c"
+            },
+            "cctbx-mp_geo.log": {
+              "bytes": 408,
+              "sha256": "b04fec8a7832d06b226e6ab020064f85401b15ab075c01fb10c66048e95be1e1"
+            },
+            "cctbx-omegalyze-parsed.json": {
+              "bytes": 5936,
+              "sha256": "6f6ba0d984230687519add339b8e5a337ec32fcb6bc0ab6219098aa251e8e99e"
+            },
+            "cctbx-omegalyze.log": {
+              "bytes": 7179,
+              "sha256": "adbc3544ba141752ab214670f5206fba005d47ee0dd8db26b7d830f99187b39b"
+            },
+            "cctbx-rama_z.log": {
+              "bytes": 1541,
+              "sha256": "f48ab6d9c6cbda6b13db4e26ab864dcb081e0705d2cb46459cf2724c19aac80f"
+            },
+            "cctbx-ramalyze-parsed.json": {
+              "bytes": 495143,
+              "sha256": "65cb504e4156ab44c32d7e28e15bb1faa6e1bc6547e7f964772aa22fbbe40af6"
+            },
+            "cctbx-ramalyze.log": {
+              "bytes": 496385,
+              "sha256": "95fc24ccb82cccc3772403409821eb382c3710e7c2ce7116e245450e744b739c"
+            },
+            "cctbx-restraints.log": {
+              "bytes": 35168,
+              "sha256": "c4ada8ac6c5208fc7411f3db6fdfff9fbfe152ef877712e5ca521ec791ec243b"
+            },
+            "cctbx-rotalyze-parsed.json": {
+              "bytes": 460844,
+              "sha256": "5f104fc857e49c675f7091811a090433906270ff65b2a734b8bc896eb243fe75"
+            },
+            "cctbx-rotalyze.log": {
+              "bytes": 462086,
+              "sha256": "d22e5313e23b1d42ae30475eac3bae08fabc8fdd322393764be9b4cf8945c2c9"
+            },
+            "cctbx-summary.json": {
+              "bytes": 31840,
+              "sha256": "95a922564f9fc42413cabb490205a84e3ee6a04eff473aaa01a0b7370020a5a6"
+            },
+            "driver.log": {
+              "bytes": 429,
+              "sha256": "20c1feda3659efccb7dfa3a10d11ae403d1e3bf2d60f2e3a034ea4c06a8ce804"
+            },
+            "ligand-cctbx.json": {
+              "bytes": 21587,
+              "sha256": "b4a0dfb214a4ba3d2ddf0fd42f14853578cc5e63f4aee110dda89f6ed29c6c98"
+            },
+            "ligand-rdkit.json": {
+              "bytes": 1519,
+              "sha256": "55cbfecc3edfe4cf5d145630b84cbeaad5b556a1bdd4eb1a01a2abdabe8877a3"
+            },
+            "reduce2-preflight.log": {
+              "bytes": 2570,
+              "sha256": "9553781bf25777eaaf894cbfa56458ec7840c137a51dd9ee89c89863449b1229"
+            },
+            "restraints-five-class.jsonl": {
+              "bytes": 35168,
+              "sha256": "c4ada8ac6c5208fc7411f3db6fdfff9fbfe152ef877712e5ca521ec791ec243b"
+            },
+            "validate-ligand-cctbx.log": {
+              "bytes": 360,
+              "sha256": "fdbf5a480a7b39e2a9f04729b711880e14582b4fbbba12b421ab9961f4277cc6"
+            },
+            "validate-ligand-rdkit.log": {
+              "bytes": 194,
+              "sha256": "ab23a69c6d85c282dd5062621042c072ec589009ce93955ba02951b4130f0abd"
+            }
+          },
+          "command": [
+            "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_one.py",
+            "--model",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/refined.cif",
+            "--pdb-id",
+            "7D2V",
+            "--slot-id",
+            "7D2V_seed20261221",
+            "--state",
+            "refined",
+            "--out-dir",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/validation/7D2V_seed20261221/refined"
+          ],
+          "driver_log": "validation/7D2V_seed20261221/refined/driver.log",
+          "driver_log_sha256": "20c1feda3659efccb7dfa3a10d11ae403d1e3bf2d60f2e3a034ea4c06a8ce804",
+          "finished_at_utc": "2026-12-18T00:10:35.507061+00:00",
+          "model": "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/refined.cif",
+          "model_bytes": 255555,
+          "model_sha256": "dfeae4010e6c37329996cbfb4e32a299cf242ce23b04a948c8ee5c916a9bb776",
+          "returncode": 0,
+          "started_at_utc": "2026-12-18T00:10:01.645044+00:00",
+          "state": "refined",
+          "status": "success",
+          "summary_path": "validation/7D2V_seed20261221/refined/cctbx-summary.json",
+          "summary_sha256": "95a922564f9fc42413cabb490205a84e3ee6a04eff473aaa01a0b7370020a5a6",
+          "wall_seconds": 33.86118343999988
+        },
+        "unrefined": {
+          "artifacts": {
+            "cctbx-cablam-parsed.json": {
+              "bytes": 919913,
+              "sha256": "72195c82f446ea1f5db763e840bb3581a2f9a1c8ed44f17b9192fb5ecc3d0ebc"
+            },
+            "cctbx-cablam.log": {
+              "bytes": 921315,
+              "sha256": "0b22d8bc83c78729a816b2a9e9ea14176d5ef2e6560fb6c3b7294f5f44239e66"
+            },
+            "cctbx-cbetadev-parsed.json": {
+              "bytes": 499214,
+              "sha256": "7eac3693b03cdb12f44e6c0009ff40c9f4ffe554d835bac53c6088ee7fa7a76b"
+            },
+            "cctbx-cbetadev.log": {
+              "bytes": 500618,
+              "sha256": "2ea6651001334a2d9047b633201049e000df204d43fec009e5ed6d4105f01892"
+            },
+            "cctbx-chiral_validation-parsed.json": {
+              "bytes": 527,
+              "sha256": "651ce71b512407ff8181afa5f37635bf662672182d623c1e175de8048c76f29d"
+            },
+            "cctbx-chiral_validation.log": {
+              "bytes": 1940,
+              "sha256": "52ccfe6a70537e0ce604006d231a6d721da34f07da9920de825aa177ad6b92a1"
+            },
+            "cctbx-clashscore2-parsed.json": {
+              "bytes": 58905,
+              "sha256": "f5b6e9bc5ff53c6d78edc408cec60e3370345a8341764b660b3440cdaa9732c0"
+            },
+            "cctbx-clashscore2.log": {
+              "bytes": 60981,
+              "sha256": "f96bc30a0777623345aeaaf3dffdf7f0921b726ad187654a698a8720408fd749"
+            },
+            "cctbx-mp_geo.log": {
+              "bytes": 5705,
+              "sha256": "e412a703154e59c9cdeb992c97aa045060b8ed9f1e439e0379fb9bf2e814973f"
+            },
+            "cctbx-omegalyze-parsed.json": {
+              "bytes": 5994,
+              "sha256": "03356b86bb8cb2b1add7c1dedcc8e4a4c0f64464f884e04998f710d3fd4cfde9"
+            },
+            "cctbx-omegalyze.log": {
+              "bytes": 7399,
+              "sha256": "670b7bcdc7a403e48e18b054f9bff31bd5093dba72184eca5b3bcb48928eee2a"
+            },
+            "cctbx-rama_z.log": {
+              "bytes": 1703,
+              "sha256": "ec365139aa4ab28fce232234ce9c1f384edf33512f7ac4203553d468ab1d3f5b"
+            },
+            "cctbx-ramalyze-parsed.json": {
+              "bytes": 495233,
+              "sha256": "20c8dc210c2ffa10e731ed6056b064bf2eca188e982dc251b02c4919ce59c936"
+            },
+            "cctbx-ramalyze.log": {
+              "bytes": 496637,
+              "sha256": "696820cce99a564377fbdf6d7e74bf572abe6c9e57e36db2418bd7785e836b3b"
+            },
+            "cctbx-restraints.log": {
+              "bytes": 199981,
+              "sha256": "ba3f776cac3954680e1df95eb335b138fb15baeb430f2d3d2cb06990344c9ef6"
+            },
+            "cctbx-rotalyze-parsed.json": {
+              "bytes": 460962,
+              "sha256": "ec10c551d3379ec84909be7974a2ef0c4181ade2aa5ffabbd51202bb63081bb3"
+            },
+            "cctbx-rotalyze.log": {
+              "bytes": 462366,
+              "sha256": "6df0aa5e5fa906190192a0f17e90ae3313131438913cc878d2e9cc6f2bc58479"
+            },
+            "cctbx-summary.json": {
+              "bytes": 42925,
+              "sha256": "1a509049a72732b611f47a106f9a909e6d7b2ecee5348ca048c7b4817a56764e"
+            },
+            "driver.log": {
+              "bytes": 431,
+              "sha256": "a92885bb5f01843578335640c34be6bf5bb07f882a9e3a7ff9ffe6028f69475f"
+            },
+            "ligand-cctbx.json": {
+              "bytes": 21634,
+              "sha256": "2e822a551b6dcec245d740ee5f982bb9e09f5f670a6868396da0c3292523fa75"
+            },
+            "ligand-rdkit.json": {
+              "bytes": 1573,
+              "sha256": "a0b657e95e611df10dde1a88d2ff3c7bfdeb758ed80d96bf12f152c5378bfbe0"
+            },
+            "reduce2-preflight.log": {
+              "bytes": 2745,
+              "sha256": "d581681f848a26b68ceaed454989362dadcc474640a926f8a582fafc2553a3c2"
+            },
+            "restraints-five-class.jsonl": {
+              "bytes": 199981,
+              "sha256": "ba3f776cac3954680e1df95eb335b138fb15baeb430f2d3d2cb06990344c9ef6"
+            },
+            "validate-ligand-cctbx.log": {
+              "bytes": 360,
+              "sha256": "b2d719654a48afbf458a774df6df08aa6e03088cccc44d29eba11044fa53aa6a"
+            },
+            "validate-ligand-rdkit.log": {
+              "bytes": 248,
+              "sha256": "e598722f8eddfe574e204c38af7f05467dc66719309fc041be513bd38ba70265"
+            }
+          },
+          "command": [
+            "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_one.py",
+            "--model",
+            "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D2V_seed20261221/prediction.cif",
+            "--pdb-id",
+            "7D2V",
+            "--slot-id",
+            "7D2V_seed20261221",
+            "--state",
+            "unrefined",
+            "--out-dir",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/validation/7D2V_seed20261221/unrefined"
+          ],
+          "driver_log": "validation/7D2V_seed20261221/unrefined/driver.log",
+          "driver_log_sha256": "a92885bb5f01843578335640c34be6bf5bb07f882a9e3a7ff9ffe6028f69475f",
+          "finished_at_utc": "2026-12-18T00:10:01.637420+00:00",
+          "model": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D2V_seed20261221/prediction.cif",
+          "model_bytes": 282103,
+          "model_sha256": "b8bdf68abac70379d2b905fc4b5df0ca0718478c246c16126bc071a7c10644a3",
+          "returncode": 0,
+          "started_at_utc": "2026-12-18T00:09:27.920547+00:00",
+          "state": "unrefined",
+          "status": "success",
+          "summary_path": "validation/7D2V_seed20261221/unrefined/cctbx-summary.json",
+          "summary_sha256": "1a509049a72732b611f47a106f9a909e6d7b2ecee5348ca048c7b4817a56764e",
+          "wall_seconds": 33.708089075000316
+        }
+      }
+    },
+    {
+      "pdb_id": "7D5B",
+      "slot_id": "7D5B_seed20261219",
+      "states": {
+        "refined": {
+          "artifacts": {
+            "cctbx-cablam-parsed.json": {
+              "bytes": 852448,
+              "sha256": "b34234af974d9b9c364817f69707fba376a62e6feef2d92f5aa9c252a7c70046"
+            },
+            "cctbx-cablam.log": {
+              "bytes": 853688,
+              "sha256": "99e6edffed473b53094b1b885569e29750c16f3239db9c8353dd9f07980b94a4"
+            },
+            "cctbx-cbetadev-parsed.json": {
+              "bytes": 460136,
+              "sha256": "57e35361548c543ef0941360813a525a03556b0f04fdd61b43d94e206574b267"
+            },
+            "cctbx-cbetadev.log": {
+              "bytes": 461378,
+              "sha256": "4c974d36c4d0e5b645ecaa56c33393d2e9fcb9a144b43db31c7d675882356542"
+            },
+            "cctbx-chiral_validation-parsed.json": {
+              "bytes": 473,
+              "sha256": "71faebdc16f21ae91ce3a8ff1208f48b266f00511d43b190c79a2106fb7c1245"
+            },
+            "cctbx-chiral_validation.log": {
+              "bytes": 1724,
+              "sha256": "ebbe7f50750f602ccccc9fd60c6c162c1445159943da2497a28f5826b5bbbf73"
+            },
+            "cctbx-clashscore2-parsed.json": {
+              "bytes": 10534,
+              "sha256": "ebdc23b43b2efc5281dc502460f84aec62f437c1867a93b852429eb9ad3b4440"
+            },
+            "cctbx-clashscore2.log": {
+              "bytes": 12340,
+              "sha256": "358c44b102fde21847c26b1ad95e50198c5a42537788559945d215158dd456f6"
+            },
+            "cctbx-mp_geo.log": {
+              "bytes": 353,
+              "sha256": "4be170ddf7a2e7175f4e8a7f4b24c77ca9917a2dc7c6caf2090b76b6490a967b"
+            },
+            "cctbx-omegalyze-parsed.json": {
+              "bytes": 5930,
+              "sha256": "aa1c105249f458923029bb95bc6fd3c36135c9062b857f66d23f8bdc71d7a763"
+            },
+            "cctbx-omegalyze.log": {
+              "bytes": 7173,
+              "sha256": "ea1c91526063af8ddd57fdd554e4d3b4e25e64133d24fb835ca43a7728c00fd2"
+            },
+            "cctbx-rama_z.log": {
+              "bytes": 1541,
+              "sha256": "c615a47bc5990b594751f28be9019815119d9ae7a2e2420688142869b1cdcf10"
+            },
+            "cctbx-ramalyze-parsed.json": {
+              "bytes": 459339,
+              "sha256": "e36b89809d520a0b83c81a90ab0b6c7a07d0d2cce11083a11510a71873bd7e7a"
+            },
+            "cctbx-ramalyze.log": {
+              "bytes": 460581,
+              "sha256": "efb3afce821972beca02dcc0adab5e422575c857ced193bba3965f03bb4edadf"
+            },
+            "cctbx-restraints.log": {
+              "bytes": 23730,
+              "sha256": "291406708f2b0a632b1232083198a4956db6395074bf941f8a1f959c211257ca"
+            },
+            "cctbx-rotalyze-parsed.json": {
+              "bytes": 413589,
+              "sha256": "6f8fbf9f3c239bf8e1a761f5accacc101cd9710b5ea8c9a56464e5513780bbe9"
+            },
+            "cctbx-rotalyze.log": {
+              "bytes": 414831,
+              "sha256": "b1ccfd04ce0ec163932aaba369f3119a33ddd5405694b892240f2001e3045ff6"
+            },
+            "cctbx-summary.json": {
+              "bytes": 23500,
+              "sha256": "c3740f9ba89c36b541025bb8c4c3044f23bd6030a32f5998ad08bef9749b8e83"
+            },
+            "driver.log": {
+              "bytes": 429,
+              "sha256": "a684432fab239317f74896c8c106d162654331e7ed49f5aec583e91f90b76092"
+            },
+            "ligand-cctbx.json": {
+              "bytes": 21579,
+              "sha256": "9c6d4517a32998ab0000c48967e8cd9ace4e1c0e47c59c0c8c8efcb4fe9cd07f"
+            },
+            "ligand-rdkit.json": {
+              "bytes": 1519,
+              "sha256": "69c2e5c763d2aa12eec783797b524e831bc7b223f037fed3305bbdaa51a76d13"
+            },
+            "reduce2-preflight.log": {
+              "bytes": 2161,
+              "sha256": "88050bb4a82a74e4653387213f1136f9ae6689831c0ae1fd526dba9415553efe"
+            },
+            "restraints-five-class.jsonl": {
+              "bytes": 23730,
+              "sha256": "291406708f2b0a632b1232083198a4956db6395074bf941f8a1f959c211257ca"
+            },
+            "validate-ligand-cctbx.log": {
+              "bytes": 361,
+              "sha256": "c6932a3f42e7515254283edb78a84640c97e575b4d1a849abbd6ca36464ea959"
+            },
+            "validate-ligand-rdkit.log": {
+              "bytes": 194,
+              "sha256": "50be03083ced6a59c30c5b6767d171a89662033618af7c38e8077774ea5dd38d"
+            }
+          },
+          "command": [
+            "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_one.py",
+            "--model",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/refined.cif",
+            "--pdb-id",
+            "7D5B",
+            "--slot-id",
+            "7D5B_seed20261219",
+            "--state",
+            "refined",
+            "--out-dir",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/validation/7D5B_seed20261219/refined"
+          ],
+          "driver_log": "validation/7D5B_seed20261219/refined/driver.log",
+          "driver_log_sha256": "a684432fab239317f74896c8c106d162654331e7ed49f5aec583e91f90b76092",
+          "finished_at_utc": "2026-12-18T00:11:54.608131+00:00",
+          "model": "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/refined.cif",
+          "model_bytes": 232625,
+          "model_sha256": "c72de7fe3e280a744052b8c28ae4d7d6c8c6df444ccf6fc31f82af1ec9c2b330",
+          "returncode": 0,
+          "started_at_utc": "2026-12-18T00:11:09.429187+00:00",
+          "state": "refined",
+          "status": "success",
+          "summary_path": "validation/7D5B_seed20261219/refined/cctbx-summary.json",
+          "summary_sha256": "c3740f9ba89c36b541025bb8c4c3044f23bd6030a32f5998ad08bef9749b8e83",
+          "wall_seconds": 45.17806438600019
+        },
+        "unrefined": {
+          "artifacts": {
+            "cctbx-cablam-parsed.json": {
+              "bytes": 852631,
+              "sha256": "b65495d2eedf160836de545cf5ba733067f143d24cfde14f5072064e8b5fc792"
+            },
+            "cctbx-cablam.log": {
+              "bytes": 854033,
+              "sha256": "6c545d4c8dc1aa4a46eb03ff50d790039fadcb9dbc00466d9c17d55eb4554266"
+            },
+            "cctbx-cbetadev-parsed.json": {
+              "bytes": 460102,
+              "sha256": "ecfe4700b9233c9f2714ad154e2e1f375c4f87ddfe07658be2977c7b4cf00acf"
+            },
+            "cctbx-cbetadev.log": {
+              "bytes": 461506,
+              "sha256": "addc2f631a3d109feae249b1a0bce0feb7fbe3cc7f08ab596b5b5d62c41ee636"
+            },
+            "cctbx-chiral_validation-parsed.json": {
+              "bytes": 527,
+              "sha256": "527061b2ea1eb4d0046f0cb90747184cbe8517551fa78f796c226278fc357655"
+            },
+            "cctbx-chiral_validation.log": {
+              "bytes": 1940,
+              "sha256": "07c941d71fd7fc3821936ccb2954e4e9461ae07f313896424e92905c9496a240"
+            },
+            "cctbx-clashscore2-parsed.json": {
+              "bytes": 55100,
+              "sha256": "9a3a7c2ed45c386493cb0f8443bd894fa87dfa896484c0c8fbe960413afc3737"
+            },
+            "cctbx-clashscore2.log": {
+              "bytes": 57176,
+              "sha256": "7b1c4e8c51ab50257e866efafd989b2b7d720418b29bae39aa160b5f1dde2184"
+            },
+            "cctbx-mp_geo.log": {
+              "bytes": 5330,
+              "sha256": "a1f0a19c385c09136dbfcf05b9cf4b35fa47934c81939cc5bdb737361476f77f"
+            },
+            "cctbx-omegalyze-parsed.json": {
+              "bytes": 5986,
+              "sha256": "753212338a7de5db6b7222734cb38973b89efd5ac3cb23f983f709adaa8bae7d"
+            },
+            "cctbx-omegalyze.log": {
+              "bytes": 7391,
+              "sha256": "5e214bb23af90f8f2a625d145a11afe2800f412fdec487d65097ffac810b52bc"
+            },
+            "cctbx-rama_z.log": {
+              "bytes": 1703,
+              "sha256": "72f959ff21b8713529888833e88ddd65272e0bcf3f513841f9120b3b9b6673bf"
+            },
+            "cctbx-ramalyze-parsed.json": {
+              "bytes": 459407,
+              "sha256": "7479b1603203eaacb3bd51a431d6a0f72f818c267b0ace5765cadb7a14054cba"
+            },
+            "cctbx-ramalyze.log": {
+              "bytes": 460811,
+              "sha256": "c36b67f5260398a444af6b6ddf8b3f63f6b8c6a11cbb1c1a9fd19b76473fa027"
+            },
+            "cctbx-restraints.log": {
+              "bytes": 217762,
+              "sha256": "9a91021d55acca38818d77b73608c175e09171dce5cef4ec41e617351753778d"
+            },
+            "cctbx-rotalyze-parsed.json": {
+              "bytes": 413731,
+              "sha256": "da5cae93c76d144d472e94ad8039f565253c3db229e56dcf073f5f4e5cbc2a54"
+            },
+            "cctbx-rotalyze.log": {
+              "bytes": 415135,
+              "sha256": "a918cbd482c93213a14440da46d7366f050354dd2ef4d9cf01f8a1a1f9e15a65"
+            },
+            "cctbx-summary.json": {
+              "bytes": 32517,
+              "sha256": "4844645e74b7a39f30e89875caf142a5a00597fbd8852617cc691a3693c4597b"
+            },
+            "driver.log": {
+              "bytes": 431,
+              "sha256": "0d5d1b56231755d67998623cc80801734f8e03054136c0757cc9d37faeccb4c4"
+            },
+            "ligand-cctbx.json": {
+              "bytes": 21615,
+              "sha256": "2e1e1aef42c7ff2b0a7265aeb06cac971720d5fcb8133db3abf532168f2a05b1"
+            },
+            "ligand-rdkit.json": {
+              "bytes": 1573,
+              "sha256": "c3a2dacd8fa707e199978329627ae2f0b78f575d92cc0d71bef1434903c8f605"
+            },
+            "reduce2-preflight.log": {
+              "bytes": 2416,
+              "sha256": "33818b8ae0f6a6457d5849de42b157f6d096acda95c27e05f46c6826711f956e"
+            },
+            "restraints-five-class.jsonl": {
+              "bytes": 217762,
+              "sha256": "9a91021d55acca38818d77b73608c175e09171dce5cef4ec41e617351753778d"
+            },
+            "validate-ligand-cctbx.log": {
+              "bytes": 360,
+              "sha256": "ea0eb19e3dd5014c6edd644279a4218015fd3db8a76266e9e3b541be4b5d9b3c"
+            },
+            "validate-ligand-rdkit.log": {
+              "bytes": 248,
+              "sha256": "0c3198b92bbc92aa64cc2163b5e965a0983ba2da955ba433778c6efa2747cfc0"
+            }
+          },
+          "command": [
+            "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_one.py",
+            "--model",
+            "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261219/prediction.cif",
+            "--pdb-id",
+            "7D5B",
+            "--slot-id",
+            "7D5B_seed20261219",
+            "--state",
+            "unrefined",
+            "--out-dir",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/validation/7D5B_seed20261219/unrefined"
+          ],
+          "driver_log": "validation/7D5B_seed20261219/unrefined/driver.log",
+          "driver_log_sha256": "0d5d1b56231755d67998623cc80801734f8e03054136c0757cc9d37faeccb4c4",
+          "finished_at_utc": "2026-12-18T00:11:09.421591+00:00",
+          "model": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261219/prediction.cif",
+          "model_bytes": 256597,
+          "model_sha256": "29ce77edc0fd34ee870c89b088b43e7ba9665d0471453c390a70e1b8facfcfad",
+          "returncode": 0,
+          "started_at_utc": "2026-12-18T00:10:35.514614+00:00",
+          "state": "unrefined",
+          "status": "success",
+          "summary_path": "validation/7D5B_seed20261219/unrefined/cctbx-summary.json",
+          "summary_sha256": "4844645e74b7a39f30e89875caf142a5a00597fbd8852617cc691a3693c4597b",
+          "wall_seconds": 33.89768521500082
+        }
+      }
+    },
+    {
+      "pdb_id": "7D5B",
+      "slot_id": "7D5B_seed20261220",
+      "states": {
+        "refined": {
+          "artifacts": {
+            "cctbx-cablam-parsed.json": {
+              "bytes": 853022,
+              "sha256": "3f225a32584265ef6ad3b005d30115f8a69a92b90ae6ddb2a35c6acaef8c8b89"
+            },
+            "cctbx-cablam.log": {
+              "bytes": 854262,
+              "sha256": "742cf11cc9f7c1dd7712e098d2d2e7dcfb3c699e7c909ddd135e937961361d3c"
+            },
+            "cctbx-cbetadev-parsed.json": {
+              "bytes": 460054,
+              "sha256": "bbe32c31e4c8538f115e43ee6b56be9441490b9ebcf1d949543803dd44178201"
+            },
+            "cctbx-cbetadev.log": {
+              "bytes": 461296,
+              "sha256": "5900dd22d20582539185d9fe81e4d59235719980864435751410bee8096fec4f"
+            },
+            "cctbx-chiral_validation-parsed.json": {
+              "bytes": 473,
+              "sha256": "9cf9b4a8d02a37af309c714b7554fc496ff95cc07400e5b1b84c2c589c36bda4"
+            },
+            "cctbx-chiral_validation.log": {
+              "bytes": 1724,
+              "sha256": "066a8e86a1d7bc1b2f54119f0cdbaaf8ee08adb25b745f985b95faa13cd991c8"
+            },
+            "cctbx-clashscore2-parsed.json": {
+              "bytes": 12565,
+              "sha256": "5eeb76880f8324bee13515221b86cda23345f866930210dfcd3f621c7018bfa4"
+            },
+            "cctbx-clashscore2.log": {
+              "bytes": 14371,
+              "sha256": "9f9082e627d8c15490c19a4b305f031f29a44ac8e6289d113d3333c02696f8fa"
+            },
+            "cctbx-mp_geo.log": {
+              "bytes": 176,
+              "sha256": "7ca3166a5e95838eb2ac24a0b049bfff58a2f97ae25660f11b1c2547ec0ab99e"
+            },
+            "cctbx-omegalyze-parsed.json": {
+              "bytes": 5934,
+              "sha256": "d2357239753938e12d9f55dde405da4154000883969977e44ee99e789f5873bd"
+            },
+            "cctbx-omegalyze.log": {
+              "bytes": 7177,
+              "sha256": "383002e15cc186901e644b9000a00d7346a02c3d1ebf3c463dbb06fa684ed65e"
+            },
+            "cctbx-rama_z.log": {
+              "bytes": 1541,
+              "sha256": "64d37fc63c2542bae53a34c74c60338d424324001160c4d444de7075039ff79b"
+            },
+            "cctbx-ramalyze-parsed.json": {
+              "bytes": 459263,
+              "sha256": "73e94e87e4caa8164a6cb82be7a0fe3e6a556a38cd202773241557352d2bb029"
+            },
+            "cctbx-ramalyze.log": {
+              "bytes": 460505,
+              "sha256": "db852cdd0e74265a5c37368f2853d2d12d113299f58688da92a4ef3b26a6b89d"
+            },
+            "cctbx-restraints.log": {
+              "bytes": 28091,
+              "sha256": "add3d90d2d3514b747ec6546c4646f119473b29384fc1489c6476cf3ce2dd773"
+            },
+            "cctbx-rotalyze-parsed.json": {
+              "bytes": 413565,
+              "sha256": "10a0f0e7707d20293d09b1dba2ebc13a60eab409b311d644fb377cb50fd8ab49"
+            },
+            "cctbx-rotalyze.log": {
+              "bytes": 414807,
+              "sha256": "b9cae03eaf6300fd1bbf6a67b7b6dedae159deae11ccc97d98793a5ce1173f89"
+            },
+            "cctbx-summary.json": {
+              "bytes": 43578,
+              "sha256": "4e81dbf4051cb08a736f02064e1cce46190642a3805330b2b26398cc7980a362"
+            },
+            "driver.log": {
+              "bytes": 429,
+              "sha256": "6187ca2629653ec320a898fee2cfe7330693e75c40bc6fb4acea1d329fb17af2"
+            },
+            "ligand-cctbx.json": {
+              "bytes": 21584,
+              "sha256": "6cf35500b333b733d648290ef5e5aab7bdc8f85e4e29351b4e8bd9c3daac82e8"
+            },
+            "ligand-rdkit.json": {
+              "bytes": 1519,
+              "sha256": "f5ab16b51632c7d107e3e4ea407e0b25704833a55e66f705054f244a93a94011"
+            },
+            "reduce2-preflight.log": {
+              "bytes": 2330,
+              "sha256": "a4d33802bfff00b2618f1063aac36f69d6eca055d7877598d15f136dccc15614"
+            },
+            "restraints-five-class.jsonl": {
+              "bytes": 28091,
+              "sha256": "add3d90d2d3514b747ec6546c4646f119473b29384fc1489c6476cf3ce2dd773"
+            },
+            "validate-ligand-cctbx.log": {
+              "bytes": 361,
+              "sha256": "ff0b421481d40b84cb2295d8ae1d12e57f27939b76f0298d5c2282651e8016de"
+            },
+            "validate-ligand-rdkit.log": {
+              "bytes": 194,
+              "sha256": "b59166c49ec8d594c1fdbe04f7d7552ba2fac5b5a90f3e6b1c66b9fe582f7aa5"
+            }
+          },
+          "command": [
+            "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_one.py",
+            "--model",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/refined.cif",
+            "--pdb-id",
+            "7D5B",
+            "--slot-id",
+            "7D5B_seed20261220",
+            "--state",
+            "refined",
+            "--out-dir",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/validation/7D5B_seed20261220/refined"
+          ],
+          "driver_log": "validation/7D5B_seed20261220/refined/driver.log",
+          "driver_log_sha256": "6187ca2629653ec320a898fee2cfe7330693e75c40bc6fb4acea1d329fb17af2",
+          "finished_at_utc": "2026-12-18T00:13:11.928349+00:00",
+          "model": "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/refined.cif",
+          "model_bytes": 232532,
+          "model_sha256": "0c70057ac5efe8f2b8e76a21a77b119bd585120def671001c7130326253b426d",
+          "returncode": 0,
+          "started_at_utc": "2026-12-18T00:12:39.359613+00:00",
+          "state": "refined",
+          "status": "success",
+          "summary_path": "validation/7D5B_seed20261220/refined/cctbx-summary.json",
+          "summary_sha256": "4e81dbf4051cb08a736f02064e1cce46190642a3805330b2b26398cc7980a362",
+          "wall_seconds": 32.56775212199864
+        },
+        "unrefined": {
+          "artifacts": {
+            "cctbx-cablam-parsed.json": {
+              "bytes": 852881,
+              "sha256": "3e0064243331853b9d9d47fd684e5f3026552c51f8bd91cbfa7b730fcc97a4dd"
+            },
+            "cctbx-cablam.log": {
+              "bytes": 854283,
+              "sha256": "abb4ef548a95ea6794925a0c6858d73463cb4b6a6c9dbdd596c879ba98514f24"
+            },
+            "cctbx-cbetadev-parsed.json": {
+              "bytes": 460031,
+              "sha256": "b4f18a680e39059038aa24baabf0402faa84f79f24308d9a233df688f9eff003"
+            },
+            "cctbx-cbetadev.log": {
+              "bytes": 461435,
+              "sha256": "f10eaef5bd3e46e9468fa3f4d9237c7715c8818fae2b583182dd5bd591e19420"
+            },
+            "cctbx-chiral_validation-parsed.json": {
+              "bytes": 527,
+              "sha256": "b323b32da8951afa1212b9c01fc26b35991c10087df00831ce95fcb9a32e7b8a"
+            },
+            "cctbx-chiral_validation.log": {
+              "bytes": 1940,
+              "sha256": "588068d509f6fcca8a6114fe608091b43cf381a1ba4cb5cffa10c85c1b3e5719"
+            },
+            "cctbx-clashscore2-parsed.json": {
+              "bytes": 52969,
+              "sha256": "a6a2fd401782f7bf92b53f51078c56ca6f3c7056bdf2325f72685bea17dc5b44"
+            },
+            "cctbx-clashscore2.log": {
+              "bytes": 55047,
+              "sha256": "df088913c161e7005543a627ec5ff9a9a56f206253cf93899c20b5b99bd6a785"
+            },
+            "cctbx-mp_geo.log": {
+              "bytes": 4929,
+              "sha256": "e3c9126aea455ce22790ccdbbb14f8e349d9fbdc4890b079080c24841c0fd153"
+            },
+            "cctbx-omegalyze-parsed.json": {
+              "bytes": 5984,
+              "sha256": "9c0592b10fdf4d7e05cf43ce343deb6a2c670e446d78ea8557f1421e94a34003"
+            },
+            "cctbx-omegalyze.log": {
+              "bytes": 7389,
+              "sha256": "7de84ee54771cee241c007fbdf15a4bdb4dcf52dac107542ff1d52a343396847"
+            },
+            "cctbx-rama_z.log": {
+              "bytes": 1703,
+              "sha256": "d680179bfb2f09435c7eb3755008c93934e4c2cf3bf1feee4c391f779c03125d"
+            },
+            "cctbx-ramalyze-parsed.json": {
+              "bytes": 459337,
+              "sha256": "93082a66deacaf34b506eadecd1cfff381ddd7b169c12e0a3f9d61af42409f6d"
+            },
+            "cctbx-ramalyze.log": {
+              "bytes": 460741,
+              "sha256": "85130cc7990f7aff57c791fda45bf2a266ac58fdbfc5df2233e2a0659918646b"
+            },
+            "cctbx-restraints.log": {
+              "bytes": 205490,
+              "sha256": "4e5b2fec86e17e950899a0bffb3f8c582087a3d9b42f886ed564587471a05d9b"
+            },
+            "cctbx-rotalyze-parsed.json": {
+              "bytes": 413649,
+              "sha256": "e00e337e3802b7bf705b3c18a224716c04cf0c9f8874093ab2ef995c8027f3a8"
+            },
+            "cctbx-rotalyze.log": {
+              "bytes": 415053,
+              "sha256": "0b9260ff67c80ae506e3148547c33e57118976e9dcbc83fd29ca63b0bc21f56d"
+            },
+            "cctbx-summary.json": {
+              "bytes": 53137,
+              "sha256": "894dc81223eb9616e61883a5a51930a78d715bb1269bacc8da324d5edecbfa92"
+            },
+            "driver.log": {
+              "bytes": 431,
+              "sha256": "186957f7a179aceb2a8517f7e60356bb3c073e6914335869af6ae89d83721b21"
+            },
+            "ligand-cctbx.json": {
+              "bytes": 21591,
+              "sha256": "b7dd5112800ceb27e6462a1135b9bc30821c4af5d2d134b1bf6affde0a9bcdb5"
+            },
+            "ligand-rdkit.json": {
+              "bytes": 1573,
+              "sha256": "0de837f8bb31c269eb47fd3018fde88eda85e2e16dcab794328e2385c0ff52a3"
+            },
+            "reduce2-preflight.log": {
+              "bytes": 2385,
+              "sha256": "98716563e23ce28fa3e08c3e8452673c193f7be3803ceab7938437a4f72137f1"
+            },
+            "restraints-five-class.jsonl": {
+              "bytes": 205490,
+              "sha256": "4e5b2fec86e17e950899a0bffb3f8c582087a3d9b42f886ed564587471a05d9b"
+            },
+            "validate-ligand-cctbx.log": {
+              "bytes": 360,
+              "sha256": "eadb7d434dbfe6b53553477f222ad08a20d829c17576165ab093706468aa72b3"
+            },
+            "validate-ligand-rdkit.log": {
+              "bytes": 248,
+              "sha256": "292ddc85d71aaaa756fb1c6de0e747e25a1de2347423d1980ee713b0f3629589"
+            }
+          },
+          "command": [
+            "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_one.py",
+            "--model",
+            "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif",
+            "--pdb-id",
+            "7D5B",
+            "--slot-id",
+            "7D5B_seed20261220",
+            "--state",
+            "unrefined",
+            "--out-dir",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/validation/7D5B_seed20261220/unrefined"
+          ],
+          "driver_log": "validation/7D5B_seed20261220/unrefined/driver.log",
+          "driver_log_sha256": "186957f7a179aceb2a8517f7e60356bb3c073e6914335869af6ae89d83721b21",
+          "finished_at_utc": "2026-12-18T00:12:39.352625+00:00",
+          "model": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif",
+          "model_bytes": 256597,
+          "model_sha256": "b4a58c3a0fa6c9dab69eef4c1ceb5f0a0588a4079ea8b9674f99d4e5573c238c",
+          "returncode": 0,
+          "started_at_utc": "2026-12-18T00:11:54.618877+00:00",
+          "state": "unrefined",
+          "status": "success",
+          "summary_path": "validation/7D5B_seed20261220/unrefined/cctbx-summary.json",
+          "summary_sha256": "894dc81223eb9616e61883a5a51930a78d715bb1269bacc8da324d5edecbfa92",
+          "wall_seconds": 44.726938636998966
+        }
+      }
+    },
+    {
+      "pdb_id": "7D5B",
+      "slot_id": "7D5B_seed20261221",
+      "states": {
+        "refined": {
+          "artifacts": {
+            "cctbx-cablam-parsed.json": {
+              "bytes": 852509,
+              "sha256": "4bba29ca754b6e88ece8a53d9441935031d2c438f89833dc89143c9fb29cab57"
+            },
+            "cctbx-cablam.log": {
+              "bytes": 853749,
+              "sha256": "2302ddb74b9ffab4e0247a71e2a30367008ce01645f630abef001b3a54681135"
+            },
+            "cctbx-cbetadev-parsed.json": {
+              "bytes": 459898,
+              "sha256": "e20ffd2bb4ffe955da0ba93bc3b6b8d652133602368bad6242bebfb1e376a0fd"
+            },
+            "cctbx-cbetadev.log": {
+              "bytes": 461140,
+              "sha256": "97c88de63efa1b2b3b12c68221a97efa85956ebef77b4271997d264432a177b5"
+            },
+            "cctbx-chiral_validation-parsed.json": {
+              "bytes": 473,
+              "sha256": "7620a30a534a8384bdd9025af3ac0484eda8ef3302d64febe4c72487f2333ae4"
+            },
+            "cctbx-chiral_validation.log": {
+              "bytes": 1724,
+              "sha256": "84c2e97eafe21f2e7e9376d7a0dc0e77544aecbcd704aea525f49aeae57f2fa2"
+            },
+            "cctbx-clashscore2-parsed.json": {
+              "bytes": 20734,
+              "sha256": "e2d252b9bffb4909f6bdf70a9438c93b710caaff0a45f6051fd2436942ab2c0f"
+            },
+            "cctbx-clashscore2.log": {
+              "bytes": 22540,
+              "sha256": "a75bc3d18444663db254c76e248b11a8371c70694c17a8ac292c6600904ce2ed"
+            },
+            "cctbx-mp_geo.log": {
+              "bytes": 513,
+              "sha256": "e23386d16c202997839c904ba624a0da3f6b2760a5bda8d8671faff7d5dd487e"
+            },
+            "cctbx-omegalyze-parsed.json": {
+              "bytes": 5938,
+              "sha256": "69f0e146c759f2419548307c928d4d203071bd5c9ceef92674f25b2a5526e6bd"
+            },
+            "cctbx-omegalyze.log": {
+              "bytes": 7181,
+              "sha256": "a4f518c01a70fd8e5a4b4bb9cd854c70f1468906f49357ced6092d12edb190b5"
+            },
+            "cctbx-rama_z.log": {
+              "bytes": 1541,
+              "sha256": "2a6646163698339df80dfb0fc303f90f0b5667100381b09946e4f1dedcf84b7e"
+            },
+            "cctbx-ramalyze-parsed.json": {
+              "bytes": 459293,
+              "sha256": "466e49bfef0c1f795bc1e28b4f3edc7415fde8233f2f605d9ba99fa6a6a1a411"
+            },
+            "cctbx-ramalyze.log": {
+              "bytes": 460535,
+              "sha256": "34a08f02ef6a1f2ddec63ff44705df38fc58658111b4164139c2a7a33ece1ee3"
+            },
+            "cctbx-restraints.log": {
+              "bytes": 38761,
+              "sha256": "4433ad38813f47e963574507eeda1717af436071f463b427f004d8028f23729f"
+            },
+            "cctbx-rotalyze-parsed.json": {
+              "bytes": 413546,
+              "sha256": "436918cde2ba6cb9ccdd9558ec1541470e4cc651a3c0e9cb46cba8f5091f6974"
+            },
+            "cctbx-rotalyze.log": {
+              "bytes": 414788,
+              "sha256": "bfc3323ff6e7386a00dd3a196c6e9e77dfab98f09621f0b503fdfc27bdd56938"
+            },
+            "cctbx-summary.json": {
+              "bytes": 43815,
+              "sha256": "9e3ec718d817f33910e94ab0e0cbc8eae703ced68b819d77ed03861d65a6819c"
+            },
+            "driver.log": {
+              "bytes": 429,
+              "sha256": "51b1986a5097e556db7af8661fd3dca63281592f19b6a1b3438e64c1f76186de"
+            },
+            "ligand-cctbx.json": {
+              "bytes": 21587,
+              "sha256": "9cb223d06eeb85ed43eef4d1cabda335677808d15b3c70bfab7fdb1362b558e6"
+            },
+            "ligand-rdkit.json": {
+              "bytes": 1519,
+              "sha256": "68b5a3c20ccae53f8c30977abdb5d3227396c97f5a734c42476fda6c928f1ae8"
+            },
+            "reduce2-preflight.log": {
+              "bytes": 2219,
+              "sha256": "a6533c1ea0ebebf81cb7f4d37962c247f31b006d853c5da79caef6fbd9997b7a"
+            },
+            "restraints-five-class.jsonl": {
+              "bytes": 38761,
+              "sha256": "4433ad38813f47e963574507eeda1717af436071f463b427f004d8028f23729f"
+            },
+            "validate-ligand-cctbx.log": {
+              "bytes": 361,
+              "sha256": "b101838fc400250368f37f2e2398e8ab814a4c6d53e79b055e29da9cff8ef7b9"
+            },
+            "validate-ligand-rdkit.log": {
+              "bytes": 194,
+              "sha256": "9a07b72d6599fd208b68727dac4d5d1490d00917c01d09a23fa6540d0026e7d0"
+            }
+          },
+          "command": [
+            "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_one.py",
+            "--model",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261221/refined.cif",
+            "--pdb-id",
+            "7D5B",
+            "--slot-id",
+            "7D5B_seed20261221",
+            "--state",
+            "refined",
+            "--out-dir",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/validation/7D5B_seed20261221/refined"
+          ],
+          "driver_log": "validation/7D5B_seed20261221/refined/driver.log",
+          "driver_log_sha256": "51b1986a5097e556db7af8661fd3dca63281592f19b6a1b3438e64c1f76186de",
+          "finished_at_utc": "2026-12-18T00:14:18.985630+00:00",
+          "model": "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261221/refined.cif",
+          "model_bytes": 232471,
+          "model_sha256": "b3dc7c5c94b4edf11a4d4009ecde84c4f09d2664d73d350f421ef05cd78238e9",
+          "returncode": 0,
+          "started_at_utc": "2026-12-18T00:13:45.367740+00:00",
+          "state": "refined",
+          "status": "success",
+          "summary_path": "validation/7D5B_seed20261221/refined/cctbx-summary.json",
+          "summary_sha256": "9e3ec718d817f33910e94ab0e0cbc8eae703ced68b819d77ed03861d65a6819c",
+          "wall_seconds": 33.61680404800063
+        },
+        "unrefined": {
+          "artifacts": {
+            "cctbx-cablam-parsed.json": {
+              "bytes": 852393,
+              "sha256": "b0888d53931788b5ffe81313aea4a03dddebf1db2e1974c608e6b13ef3fb336d"
+            },
+            "cctbx-cablam.log": {
+              "bytes": 853795,
+              "sha256": "32705df6e21cb926fef6609719003c1b8cda3f8f1df66600cdb4ce13d2ebc1f3"
+            },
+            "cctbx-cbetadev-parsed.json": {
+              "bytes": 460015,
+              "sha256": "69d302650305c8ea209ef04f1ec7b1c8a7e2db72c3694b8e95a3f43c34a81339"
+            },
+            "cctbx-cbetadev.log": {
+              "bytes": 461419,
+              "sha256": "ae102ad1b99dc7612927b00bf7c9259b31eedb6a505305a06181eb0cdffb2ad3"
+            },
+            "cctbx-chiral_validation-parsed.json": {
+              "bytes": 527,
+              "sha256": "9557c8838c99290cfa91def2556420df90edbd6e9dddfdb3993fde332f3bd901"
+            },
+            "cctbx-chiral_validation.log": {
+              "bytes": 1940,
+              "sha256": "65bd33147b1ee09fbc901835ee747f71a7f637e27a9b0142bc8ee44d5749bf93"
+            },
+            "cctbx-clashscore2-parsed.json": {
+              "bytes": 59135,
+              "sha256": "12e9421e5a4486ae458dd26b7858bf5ccad24e58ad0f2aae6c534105ee4ecc62"
+            },
+            "cctbx-clashscore2.log": {
+              "bytes": 61211,
+              "sha256": "f4a3ddd8c518b953c6aba2bd2a9894bcac461259d1592d1e39be4e7608263ab9"
+            },
+            "cctbx-mp_geo.log": {
+              "bytes": 6455,
+              "sha256": "e72e1186277b04b66c604206f109c89fead4c8352d51d154c1b2377a1f1464bd"
+            },
+            "cctbx-omegalyze-parsed.json": {
+              "bytes": 5992,
+              "sha256": "e41d90579a71c9e3d98f20a7081282f08985ebdd4c68f2a3c7bee48370e95d46"
+            },
+            "cctbx-omegalyze.log": {
+              "bytes": 7397,
+              "sha256": "6e9dfcc967cbec9ce45aa8c124cbe8f118360792edc5392e0282b99cd888ca61"
+            },
+            "cctbx-rama_z.log": {
+              "bytes": 1703,
+              "sha256": "4400fd0b432c318fcb1bd6969367e91bb5dd3539efab68091844c878cfdee2ec"
+            },
+            "cctbx-ramalyze-parsed.json": {
+              "bytes": 459266,
+              "sha256": "074925d3d0993e46b4a1cc75377ea83097b7537285f720a8c8252131611a734b"
+            },
+            "cctbx-ramalyze.log": {
+              "bytes": 460670,
+              "sha256": "5e9e2e1c949e7a3d61e474f93996e590ab11da4b7324ef0cffbbafc9c4a03be6"
+            },
+            "cctbx-restraints.log": {
+              "bytes": 191447,
+              "sha256": "2458d44af7164451241fe35eaa1c7c7e07a7433d4e74adb941ac0cac1f2a096b"
+            },
+            "cctbx-rotalyze-parsed.json": {
+              "bytes": 413564,
+              "sha256": "488f7fd6923dd858d9cfb45b7ebdc90b0f220c0e2a3a72b73f603caf63dedbf2"
+            },
+            "cctbx-rotalyze.log": {
+              "bytes": 414968,
+              "sha256": "4acb337a27b0ceff59eea8f0c65f8337c03d2e55fee5f44fb3591016b2e6fd77"
+            },
+            "cctbx-summary.json": {
+              "bytes": 53366,
+              "sha256": "d5b98b7636ac5e3ca2f885a5f6936c1dc5a5a460eddccf82f44966c6c98d9149"
+            },
+            "driver.log": {
+              "bytes": 431,
+              "sha256": "27c87f59af1bade1950f0762da9eafdf10f9b90e1ef2472298c88ab2ac054361"
+            },
+            "ligand-cctbx.json": {
+              "bytes": 21604,
+              "sha256": "5c920ced42534190d173b6ce17e2637b4f05bf387db8c014c32ebc1c0b1ecae6"
+            },
+            "ligand-rdkit.json": {
+              "bytes": 1573,
+              "sha256": "15c23b6bf001f072e9dbce2ee9c0eb188edea08be76de8c9727b17a103bf9cd2"
+            },
+            "reduce2-preflight.log": {
+              "bytes": 2249,
+              "sha256": "546b32076d8fb072950957742a679b8bd054ba6e2f9fbbf5d3766272ccce026b"
+            },
+            "restraints-five-class.jsonl": {
+              "bytes": 191447,
+              "sha256": "2458d44af7164451241fe35eaa1c7c7e07a7433d4e74adb941ac0cac1f2a096b"
+            },
+            "validate-ligand-cctbx.log": {
+              "bytes": 361,
+              "sha256": "da979cd7088ed9f6525375939e9ed3dd415de429a2d7ef7af608058211779dc6"
+            },
+            "validate-ligand-rdkit.log": {
+              "bytes": 248,
+              "sha256": "0808479e2ecf4e83ca0d1d7adc93667a41caabc676e93840743cbd891b3c68e1"
+            }
+          },
+          "command": [
+            "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/validate_one.py",
+            "--model",
+            "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261221/prediction.cif",
+            "--pdb-id",
+            "7D5B",
+            "--slot-id",
+            "7D5B_seed20261221",
+            "--state",
+            "unrefined",
+            "--out-dir",
+            "/tmp/bace-esmfold2-refinement-run-2026-12-17/validation/7D5B_seed20261221/unrefined"
+          ],
+          "driver_log": "validation/7D5B_seed20261221/unrefined/driver.log",
+          "driver_log_sha256": "27c87f59af1bade1950f0762da9eafdf10f9b90e1ef2472298c88ab2ac054361",
+          "finished_at_utc": "2026-12-18T00:13:45.360530+00:00",
+          "model": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261221/prediction.cif",
+          "model_bytes": 256597,
+          "model_sha256": "8294656072da2ada3b3535fadacdf944d9b7729b66c0d9eb6bb7a902c415b939",
+          "returncode": 0,
+          "started_at_utc": "2026-12-18T00:13:11.935879+00:00",
+          "state": "unrefined",
+          "status": "success",
+          "summary_path": "validation/7D5B_seed20261221/unrefined/cctbx-summary.json",
+          "summary_sha256": "d5b98b7636ac5e3ca2f885a5f6936c1dc5a5a460eddccf82f44966c6c98d9149",
+          "wall_seconds": 33.417535091997706
+        }
+      }
+    }
+  ],
+  "finished_at_utc": "2026-12-18T00:14:18.992160+00:00",
+  "schema": "bace-esmfold2-refinement-validation-index/1",
+  "started_at_utc": "2026-12-18T00:09:27.920080+00:00",
+  "successful_state_count": 8
+}
