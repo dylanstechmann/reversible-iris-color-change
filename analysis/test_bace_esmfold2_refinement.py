@@ -569,37 +569,114 @@ class RefinementDossierTests(unittest.TestCase):
                 verify_structural(d)
 
     def test_review_live_external_pin_resolution_and_drift(self) -> None:
-        base_docs = [load(RAW / "provenance" / name) for name in
-                     ["inputs.json", "trial_index.json", "validation_index.json", "external_environment.json"]]
-        inputs_doc, trial_index, validation_index, env_doc = copy.deepcopy(base_docs)
+        from pathlib import Path as _P
+        raw_inputs = load(RAW / "provenance/inputs.json")
+        raw_trial = load(RAW / "provenance/trial_index.json")
+        raw_val = load(RAW / "provenance/validation_index.json")
+        raw_env = load(RAW / "provenance/external_environment.json")
         source_doc = load(DOSSIER / "source_provenance.json")
+        # Actual raw documents must pass exact inventory metadata checks (even without synthetic substitutions).
+        actual = verifier.verify_live_external_evidence(
+            raw_inputs, raw_trial, raw_val, source_doc, raw_env,
+            repo_root=REPO_ROOT, external_root=_P("/tmp/bace-esmfold2-refinement-run-2026-12-17"))
+        self.assertEqual(set(raw_inputs["confidence_arrays_link"]["slots"]), set(verifier.SLOTS[i][0] for i in range(4)))
+        # Required actual-document entries: mutate copies and require failure.
+        for label, mutate in [
+            ("remove_confidence_slot", lambda d: d["inputs"]["confidence_arrays_link"]["slots"].pop("7D5B_seed20261221")),
+            ("remove_confidence_external_path", lambda d: d["inputs"]["confidence_arrays_link"]["slots"]["7D2V_seed20261221"].pop("external_path")),
+            ("remove_trial_retained_artifacts_key", lambda d: d["trial"]["entries"][0]["retained_artifacts"].pop("status.json")),
+            ("remove_trial_retained_artifacts_field", lambda d: d["trial"]["entries"][0].pop("retained_artifacts")),
+            ("remove_validation_summary_path", lambda d: d["validation"]["entries"][0]["states"]["refined"].pop("summary_path")),
+            ("remove_validation_driver_log", lambda d: d["validation"]["entries"][0]["states"]["refined"].pop("driver_log")),
+            ("remove_validation_artifact", lambda d: d["validation"]["entries"][0]["states"]["refined"]["artifacts"].pop("cctbx-cablam.log")),
+            ("remove_validation_model", lambda d: d["validation"]["entries"][0]["states"]["refined"].pop("model")),
+        ]:
+            docs = {"inputs": copy.deepcopy(raw_inputs), "trial": copy.deepcopy(raw_trial),
+                    "validation": copy.deepcopy(raw_val)}
+            with self.subTest(actual_docs=label):
+                mutate(docs)
+                with self.assertRaises(ValueError):
+                    verifier.verify_live_external_evidence(
+                        docs["inputs"], docs["trial"], docs["validation"], source_doc, raw_env,
+                        repo_root=REPO_ROOT, external_root=_P("/tmp/bace-esmfold2-refinement-run-2026-12-17"))
+        # Complete synthetic temp fixture for drift isolation (no original writes).
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
             ext = td / "external"; repo = td / "repo"
-            (ext / "runs/7D2V_seed20261221").mkdir(parents=True)
-            (ext / "validation/7D2V_seed20261221/refined").mkdir(parents=True)
+            (ext / "preflight").mkdir(parents=True)
+            (ext / "conf").mkdir(parents=True)
             (repo / "inputs").mkdir(parents=True)
-            f_conf = td / "conf.npz"; f_conf.write_bytes(b"confidence-live")
-            f_trial = ext / "runs/7D2V_seed20261221/status.json"; f_trial.write_bytes(b"trial-live")
-            f_val = ext / "validation/7D2V_seed20261221/refined/cctbx-summary.json"; f_val.write_bytes(b"val-live")
-            f_repo = repo / "inputs/pred.cif"; f_repo.write_bytes(b"input-live")
-            def pin(p): return {"bytes": p.stat().st_size, "sha256": sha(p)}
-            inputs_doc["confidence_arrays_link"]["slots"] = {"7D2V_seed20261221": {**pin(f_conf), "external_path": str(f_conf)}}
-            trial_index = {"entries": [{"slot_id": "7D2V_seed20261221",
-                                        "retained_artifacts": {"status.json": pin(f_trial)}}]}
-            validation_index = {"entries": [{"slot_id": "7D2V_seed20261221",
-                                             "states": {"refined": {
-                                                 "model": str(f_repo), "model_bytes": f_repo.stat().st_size,
-                                                 "model_sha256": sha(f_repo),
-                                                 "artifacts": {"cctbx-summary.json": pin(f_val)},
-                                             }}}]}
+            for slot in [s[0] for s in verifier.SLOTS]:
+                dst = repo / "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions" / slot / "prediction.cif"
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(REPO_ROOT / "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions" / slot / "prediction.cif", dst)
+            inputs_doc = copy.deepcopy(raw_inputs)
+            trial_index = copy.deepcopy(raw_trial)
+            validation_index = copy.deepcopy(raw_val)
+            env_doc = copy.deepcopy(raw_env)
             base_source = copy.deepcopy(source_doc); base_source["external_root"] = str(ext)
+            # confidence slots exact four synthetic files
+            conf_files = {}
+            for slot in [s[0] for s in verifier.SLOTS]:
+                p = ext / "conf" / f"{slot}.npz"; p.write_bytes(f"conf-{slot}".encode())
+                conf_files[slot] = p
+                inputs_doc["confidence_arrays_link"]["slots"][slot] = {
+                    "bytes": p.stat().st_size, "sha256": sha(p), "external_path": str(p),
+                }
+            # trial entries exact retained artifact inventories
+            trial_files = {}
+            for entry in trial_index["entries"]:
+                slot = entry["slot_id"]
+                d = ext / "runs" / slot; d.mkdir(parents=True)
+                trial_files[slot] = {}
+                for art in sorted(verifier.EXPECTED_TRIAL_RETAINED_ARTIFACTS):
+                    p = d / art
+                    p.write_bytes(f"{slot}-{art}".encode())
+                    trial_files[slot][art] = p
+                    entry["retained_artifacts"][art] = {"bytes": p.stat().st_size, "sha256": sha(p)}
+                entry["retained_artifact_count"] = len(entry["retained_artifacts"])
+                entry["input_cif"] = {"path": f"runs/{slot}/input.cif",
+                                      "bytes": trial_files[slot]["input.cif"].stat().st_size,
+                                      "sha256": sha(trial_files[slot]["input.cif"])}
+                entry["bridge"]["input_pdb"] = {"path": f"runs/{slot}/input.pdb",
+                                                "bytes": trial_files[slot]["input.pdb"].stat().st_size,
+                                                "sha256": sha(trial_files[slot]["input.pdb"])}
+            params_file = ext / "preflight/66F.params"; params_file.write_bytes(b"params")
+            trial_index["params"] = {"path": str(params_file), "bytes": params_file.stat().st_size, "sha256": sha(params_file)}
+            # validation artifacts/models exact 25 per state
+            validation_files = {}
+            for entry in validation_index["entries"]:
+                slot = entry["slot_id"]
+                validation_files[slot] = {}
+                for state in ("unrefined", "refined"):
+                    st = entry["states"][state]
+                    d = ext / "validation" / slot / state; d.mkdir(parents=True)
+                    validation_files[slot][state] = {}
+                    for art in sorted(verifier.EXPECTED_VALIDATION_ARTIFACTS):
+                        p = d / art; p.write_bytes(f"{slot}-{state}-{art}".encode())
+                        validation_files[slot][state][art] = p
+                        st["artifacts"][art] = {"bytes": p.stat().st_size, "sha256": sha(p)}
+                    if state == "unrefined":
+                        model_path = (repo / "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions" / slot / "prediction.cif").resolve()
+                        st["model"] = str(model_path)
+                    else:
+                        model_path = trial_files[slot]["refined.cif"]
+                        st["model"] = str(model_path.resolve())
+                    st["model_bytes"] = model_path.stat().st_size
+                    st["model_sha256"] = sha(model_path)
+                    st["summary_path"] = f"validation/{slot}/{state}/cctbx-summary.json"
+                    st["summary_sha256"] = sha(validation_files[slot][state]["cctbx-summary.json"])
+                    st["driver_log"] = f"validation/{slot}/{state}/driver.log"
+                    st["driver_log_sha256"] = sha(validation_files[slot][state]["driver.log"])
             result = verifier.verify_live_external_evidence(
                 inputs_doc, trial_index, validation_index, base_source, env_doc,
                 repo_root=repo, external_root=ext)
-            self.assertGreaterEqual(result["checked_count"], 1)
-            originals = {"confidence": f_conf, "trial": f_trial, "validation": f_val, "repo": f_repo}
-            for label, target in originals.items():
+            self.assertTrue(result["external_root_present"])
+            self.assertGreaterEqual(result["checked_count"], 200)
+            f_conf = conf_files["7D2V_seed20261221"]
+            f_trial = trial_files["7D5B_seed20261219"]["status.json"]
+            f_val = validation_files["7D5B_seed20261220"]["refined"]["cctbx-cablam.log"]
+            for label, target in [("confidence", f_conf), ("trial", f_trial), ("validation", f_val)]:
                 good = target.read_bytes(); target.write_bytes(good + b"-drift")
                 with self.subTest(label=label):
                     with self.assertRaises(ValueError):
@@ -607,7 +684,10 @@ class RefinementDossierTests(unittest.TestCase):
                             inputs_doc, trial_index, validation_index, base_source, env_doc,
                             repo_root=repo, external_root=ext)
                 target.write_bytes(good)
-            inputs_doc["inputs"] = [{"slot_id": "7D2V_seed20261221", "repo_relative_path": "inputs/pred.cif", **pin(f_repo)}]
+            # repo_relative_path pin check
+            f_repo = repo / "inputs/pred.cif"; f_repo.write_bytes(b"input-live")
+            inputs_doc["inputs"] = [{"slot_id": "7D2V_seed20261221", "repo_relative_path": "inputs/pred.cif",
+                                     "bytes": f_repo.stat().st_size, "sha256": sha(f_repo)}]
             verifier.verify_live_external_evidence(inputs_doc, trial_index, validation_index, base_source, env_doc,
                                                    repo_root=repo, external_root=ext)
             f_repo.write_bytes(b"input-drift")
@@ -621,7 +701,12 @@ class RefinementDossierTests(unittest.TestCase):
         raw_tree_before = verifier.tree_record(RAW)
         protected = [RAW, REPO_ROOT, REPO_ROOT / "analysis/bace-esmfold2-hypotheses-raw-2026-12-17",
                      REPO_ROOT / "analysis/bace-esmfold2-hypotheses-run-2026-12-17", REPO_ROOT / ".github",
-                     REPO_ROOT.parent]
+                     REPO_ROOT.parent, Path("/tmp"), Path("/"), Path("/workspace"), Path("/home"),
+                     Path("/tmp/bace-esmfold2-refinement-run-2026-12-17"),
+                     Path("/tmp/bace-esmfold2-bace-run-2026-12-17"),
+                     Path("/tmp/bace-esmfold2-provision-2026-12-17"),
+                     Path("/tmp/bace-provisioning-smoke-20261216T2140Z"),
+                     Path("/tmp/bace-esmfold2-refinement-run-2026-12-17/subdir")]
         for target in protected:
             with self.subTest(target=str(target)):
                 with self.assertRaises(ValueError):
@@ -651,11 +736,16 @@ class RefinementDossierTests(unittest.TestCase):
             good_lines = (RAW / "validation/7D2V_seed20261221/refined/restraints-five-class.jsonl").read_text().splitlines()
             dup = td / "dup.jsonl"; dup.write_text(good_lines[0][:-1] + ', "restraint_class": "bonds"}\n')
             nan = td / "nan.jsonl"; nan.write_text(good_lines[0][:-1] + ', "bad": NaN}\n', encoding="utf-8")
-            for path in (dup, nan):
-                with self.assertRaises(ValueError):
-                    verifier.raw_restraint_classes(path)
-                with self.assertRaises(ValueError):
-                    driver.load_jsonl_strict(path)
+            blank = td / "blank.jsonl"; blank.write_text("\n".join(good_lines) + "\n\n", encoding="utf-8")
+            foo = td / "foo.jsonl"; foo.write_text('{"foo": 1}\n', encoding="utf-8")
+            missing_field = td / "missing.jsonl"
+            missing_field.write_text('{"restraint_class": "bonds", "summary_results": {"": {"num_outliers": 0, "num_total": 1}}}\n', encoding="utf-8")
+            for path in (dup, nan, blank, foo, missing_field):
+                with self.subTest(path=path.name):
+                    with self.assertRaises(ValueError):
+                        verifier.raw_restraint_classes(path)
+                    with self.assertRaises(ValueError):
+                        driver.restraint_data_from_raw(path)
 
     def test_review_failed_slot_admission_exact_directories(self) -> None:
         excluded = {"7D2V_seed20261219", "7D2V_seed20261220"}
@@ -696,6 +786,99 @@ class RefinementDossierTests(unittest.TestCase):
                 wf.write_text(WORKFLOW.read_text().replace("verify_wave_receipts.py --check-explorer --json", "verify_wave_receipts.py --json"), encoding="utf-8")
                 with self.assertRaises(ValueError):
                     verifier.verify_workflow_receipt_pin(receipt_sha)
+
+    def test_review2_failure_retention_summary_fields_and_sha_mutations(self) -> None:
+        raw_attempts = load(RAW / "preflight/attempt1-failed/attempts.json")
+        raw_fr = load(RAW / "provenance/failure_retention.json")
+        derived = load(DOSSIER / "failure_retention.json")
+        errs = [a["attempt_id"] for a in raw_attempts["attempts"] if a["status"] == "failed"]
+        self.assertEqual(errs, ["tiny_preflight", "bace_7D2V_read_score", "bace_7D5B_read_score"])
+        self.assertEqual(derived["preflight_failed_checks_count"], raw_attempts["failed_count"])
+        self.assertEqual(derived["preflight_failed_check_ids"], errs)
+        self.assertEqual(derived["preflight_failed_cause"], raw_fr["preflight_failed_attempt_history"]["cause"])
+        self.assertEqual(derived["raw_failure_retention"], {"path": "provenance/failure_retention.json", **meta(RAW / "provenance/failure_retention.json")})
+        self.assertEqual(derived["preflight_failed_attempt_history"]["path"], "preflight/attempt1-failed/attempts.json")
+        self.assertEqual(derived["preflight_failed_attempt_history"]["sha256"], sha(RAW / "preflight/attempt1-failed/attempts.json"))
+        mutators = [
+            lambda d: d["raw_failure_retention"].__setitem__("sha256", "0" * 64),
+            lambda d: d["raw_failure_retention"].__setitem__("bytes", 1),
+            lambda d: d["raw_failure_retention"].__setitem__("path", "provenance/other.json"),
+            lambda d: d.__setitem__("preflight_failed_checks_count", 1),
+            lambda d: d.__setitem__("preflight_failed_check_ids", ["tiny_preflight"]),
+            lambda d: d.__setitem__("preflight_failed_cause", "wrong cause"),
+            lambda d: d["preflight_failed_attempt_history"].__setitem__("sha256", "1" * 64),
+            lambda d: d["preflight_failed_attempt_history"].__setitem__("path", "preflight/other.json"),
+        ]
+        for i, fn in enumerate(mutators):
+            with self.subTest(mutation=i), tempfile.TemporaryDirectory() as td:
+                d = copy_dossier(Path(td)); mutate_doc(d, "failure_retention.json", fn)
+                with self.assertRaises(ValueError):
+                    verify_structural(d)
+
+    def test_review2_slot_paths_bytes_and_receipt_duplicates(self) -> None:
+        si = load(DOSSIER / "slot_inventory.json")
+        receipt = load(DOSSIER / "receipt.json")
+        slot = "7D2V_seed20261221"
+        canonical = f"analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/{slot}/prediction.cif"
+        self.assertEqual(si["slots"][slot]["input_prediction_path"], canonical)
+        self.assertEqual(si["slots"][slot]["refined_output_path"], f"refined/{slot}/refined.cif")
+        self.assertEqual(si["slots"][slot]["refined_output_bytes"], (RAW / "refined" / slot / "refined.cif").stat().st_size)
+        self.assertEqual(receipt["refinement_results"]["slots"][slot]["refined_output_bytes"], si["slots"][slot]["refined_output_bytes"])
+        doc_mutators = [
+            lambda d: d["slots"][slot].__setitem__("input_prediction_path", "analysis/other/prediction.cif"),
+            lambda d: d["slots"][slot].__setitem__("refined_output_path", "refined/other.cif"),
+            lambda d: d["slots"][slot].__setitem__("refined_output_bytes", d["slots"][slot]["refined_output_bytes"] + 1),
+        ]
+        for i, fn in enumerate(doc_mutators):
+            with self.subTest(doc_mutation=i), tempfile.TemporaryDirectory() as td:
+                d = copy_dossier(Path(td)); mutate_doc(d, "slot_inventory.json", fn)
+                with self.assertRaises(ValueError):
+                    verify_structural(d)
+        receipt_mutators = [
+            lambda r: r["refinement_results"]["slots"][slot].__setitem__("input_prediction_path", "analysis/other/prediction.cif"),
+            lambda r: r["refinement_results"]["slots"][slot].__setitem__("refined_output_path", "refined/other.cif"),
+            lambda r: r["refinement_results"]["slots"][slot].__setitem__("refined_output_bytes", r["refinement_results"]["slots"][slot]["refined_output_bytes"] + 1),
+        ]
+        for i, fn in enumerate(receipt_mutators):
+            with self.subTest(receipt_mutation=i), tempfile.TemporaryDirectory() as td:
+                d = copy_dossier(Path(td)); mutate_receipt(d, fn)
+                with self.assertRaises(ValueError):
+                    verify_structural(d)
+
+    def test_review2_validation_source_checks_and_duplicate_audit_mutations(self) -> None:
+        paired = load(DOSSIER / "paired_validation.json")
+        slot = "7D5B_seed20261219"
+        self.assertEqual(paired["validation_source_checks"][slot]["unrefined"]["summary_sha256"],
+                         meta(RAW / "validation" / slot / "unrefined/cctbx-summary.json")["sha256"])
+        self.assertEqual(paired["validation_source_checks"][slot]["refined"]["summary_sha256"],
+                         meta(RAW / "validation" / slot / "refined/cctbx-summary.json")["sha256"])
+        doc_cases = [
+            ("paired_validation.json", lambda p: p["validation_source_checks"][slot]["refined"].__setitem__("model_sha256", "0" * 64)),
+            ("paired_validation.json", lambda p: p["validation_source_checks"][slot]["unrefined"].__setitem__("summary_sha256", "1" * 64)),
+            ("paired_validation.json", lambda p: p.__setitem__("alignment_frame", "wrong frame")),
+            ("paired_validation.json", lambda p: p["slots"][slot].__setitem__("status", "incomplete")),
+            ("source_provenance.json", lambda p: p.__setitem__("alignment_frame", "wrong frame")),
+            ("source_provenance.json", lambda p: p["authorization"].__setitem__("docking_authorized", True)),
+            ("source_provenance.json", lambda p: p.__setitem__("claim_boundary", "no blockers")),
+            ("source_provenance.json", lambda p: p["runtime"].__setitem__("total_trial_wall_seconds", 0.0)),
+            ("atom_origin_ledger.json", lambda p: p.__setitem__("moved_rule", "wrong rule")),
+            ("historical_preservation.json", lambda p: p.__setitem__("wave13_blocker_codes", ["X"])),
+        ]
+        for i, (rel, fn) in enumerate(doc_cases):
+            with self.subTest(doc_case=i), tempfile.TemporaryDirectory() as td:
+                d = copy_dossier(Path(td)); mutate_doc(d, rel, fn)
+                with self.assertRaises(ValueError):
+                    verify_structural(d)
+        receipt_cases = [
+            lambda r: r["paired_validation"].__setitem__("no_hard_geometry_gate_or_accuracy_claim", False),
+            lambda r: r["paired_validation"].__setitem__("rdkit_isomeric_identity_recomputed", False),
+            lambda r: r["source_provenance_missing"] if False else r["historical_preservation"].__setitem__("prior_wave15_additive_lanes_unchanged", False),
+        ]
+        for i, fn in enumerate(receipt_cases):
+            with self.subTest(receipt_case=i), tempfile.TemporaryDirectory() as td:
+                d = copy_dossier(Path(td)); mutate_receipt(d, fn)
+                with self.assertRaises(ValueError):
+                    verify_structural(d)
 
     def test_preflight_failure_history_and_all_attempts_logged(self):
         pre = load(RAW / "provenance/preflight.json")

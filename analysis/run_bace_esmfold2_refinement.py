@@ -190,12 +190,28 @@ def load_strict(path: Path) -> Any:
 
 
 def load_jsonl_strict(path: Path) -> list[Any]:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    require(len(lines) > 0, f"empty JSONL: {path}")
     out = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
+    for line_no, line in enumerate(lines, 1):
+        require(line.strip() != "", f"blank line in JSONL {path}:{line_no}")
         out.append(json.loads(line, object_pairs_hook=pairs_no_duplicates, parse_constant=no_constant))
     return out
+
+
+def validate_restraint_line(obj: Any, path: Path) -> None:
+    require(isinstance(obj, dict), f"restraint JSONL line is not an object: {path}")
+    require({"restraint_class", "summary_results", "flat_results"} <= set(obj),
+            f"restraint JSONL line missing required schema fields: {path}")
+    require(isinstance(obj["restraint_class"], str) and obj["restraint_class"], f"invalid restraint_class: {path}")
+    require(isinstance(obj["summary_results"], dict) and "" in obj["summary_results"]
+            and isinstance(obj["summary_results"][""], dict)
+            and {"num_outliers", "num_total"} <= set(obj["summary_results"][""]),
+            f"invalid summary_results schema: {path}")
+    require(isinstance(obj["flat_results"], list), f"flat_results is not a list: {path}")
+    for fr in obj["flat_results"]:
+        require(isinstance(fr, dict) and isinstance(fr.get("atoms_info"), list),
+                f"flat_results entry missing atoms_info list: {path}")
 
 
 def parse_mp_geo_counts(path: Path, summary_total: int) -> dict[str, int]:
@@ -689,10 +705,12 @@ def compute_descriptor(atoms, pdb_id, target, dep_atoms, dep_ca, ref_coords,
 
 def restraint_data_from_raw(path: Path) -> dict[str, Any]:
     classes = {}
+    expected_classes = {"bonds", "angles", "dihedrals", "chiralities", "planarities"}
     for obj in load_jsonl_strict(path):
-        if not isinstance(obj, dict) or "restraint_class" not in obj:
-            continue
+        validate_restraint_line(obj, path)
         name = obj["restraint_class"]
+        require(name in expected_classes, f"unknown restraint class {name}: {path}")
+        require(name not in classes, f"duplicate restraint class {name}: {path}")
         summary = obj["summary_results"][""]
         flats = obj.get("flat_results") or []
         require(int(summary["num_outliers"]) == len(flats), f"restraint flat count mismatch: {name}")
@@ -1860,6 +1878,13 @@ PROTECTED_SOURCE_ROOTS = [
     WAVE11, WAVE12, WAVE13, WAVE14, EXPANDED_RAW, EXPANDED_RUN, HUMAN_RAW, HUMAN_RUN,
     WAVE15_RAW, WAVE15_RUN,
 ]
+PROTECTED_EXTERNAL_ROOTS = [
+    Path("/tmp/bace-esmfold2-refinement-run-2026-12-17"),
+    Path("/tmp/bace-esmfold2-bace-run-2026-12-17"),
+    Path("/tmp/bace-esmfold2-provision-2026-12-17"),
+    Path("/tmp/bace-provisioning-smoke-20261216T2140Z"),
+]
+BROAD_PROTECTED_ROOTS = [Path("/"), Path("/tmp"), Path("/workspace"), Path("/home")]
 
 
 def _overlaps(a: Path, b: Path) -> bool:
@@ -1875,6 +1900,12 @@ def validate_out_dir_target(out_dir: Path, raw_dir: Path, repo_root: Path) -> Pa
     for protected in PROTECTED_SOURCE_ROOTS:
         pr = Path(protected).resolve()
         require(not _overlaps(out, pr), f"output overlaps protected historical/source root: {pr}")
+    for protected in PROTECTED_EXTERNAL_ROOTS:
+        pr = Path(protected).resolve()
+        require(not _overlaps(out, pr), f"output overlaps protected live external evidence root: {pr}")
+    for broad in BROAD_PROTECTED_ROOTS:
+        br = Path(broad).resolve()
+        require(not (out == br or out in br.parents), f"output is or contains broad protected system root: {br}")
     for protected_path in [repo / ".git", repo / ".github"]:
         pr = protected_path.resolve()
         require(not _overlaps(out, pr), f"output overlaps protected metadata path: {pr}")

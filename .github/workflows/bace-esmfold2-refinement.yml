@@ -24,7 +24,7 @@ jobs:
       - name: Assert mandatory RDKit availability
         run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; print(rdkit.__version__)"
       - name: Verify pinned additive Wave 16 refinement receipt offline
-        run: python -B analysis/verify_bace_esmfold2_refinement.py --receipt-sha256 c76ebe2ebf65df50fcfd6236a9054b228f11fd2b3af6a6f23ae5f4d418a1c90d --json
+        run: python -B analysis/verify_bace_esmfold2_refinement.py --receipt-sha256 4a70f78f1cb6c0b2d3ad0a4c16b938322a0f3774b98979857022f59fc2e505ca --json
       - name: Run Wave 16 refinement focused mutation and adversarial tests
         run: python -B -m unittest discover -s analysis -p 'test_bace_esmfold2_refinement.py' -v
       - name: Verify unified historical receipts, additive Wave 16 refinement lane and explorer

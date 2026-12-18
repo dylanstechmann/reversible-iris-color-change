@@ -57,7 +57,7 @@ ADDITIVE_WAVE16_REFINEMENT_SPECS = (
         "name": "esmfold2_refinement",
         "run": "bace-esmfold2-refinement-run-2026-12-17",
         "verifier": "verify_bace_esmfold2_refinement.py",
-        "receipt_sha256": "c76ebe2ebf65df50fcfd6236a9054b228f11fd2b3af6a6f23ae5f4d418a1c90d",
+        "receipt_sha256": "4a70f78f1cb6c0b2d3ad0a4c16b938322a0f3774b98979857022f59fc2e505ca",
     },
 )
 
