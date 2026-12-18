@@ -288,6 +288,42 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertFalse(bad["dossiers"][0]["hash_matches"])
         self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
 
+    def test_additive_wave18_envelope_receipt_stays_outside_unified_and_detects_mismatch(self) -> None:
+        receipt_path = REPO_ROOT / "analysis" / "bace-missing-segment-envelope-run-2026-12-18" / "receipt.json"
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt["status"], "PREPARATION_BLOCKED")
+        self.assertEqual(receipt["model_accounting"], {"consumed_total": 10, "global_model_cap": 30, "remaining_global_cap": 20, "new_wave18_models": 0})
+        self.assertEqual(receipt["gap_classifications"], {"A176-182": "UNKNOWN", "A286-287": "DISJOINT_UNDER_ASSUMPTIONS", "A323-329": "UNKNOWN"})
+        self.assertEqual(receipt["derivative_blocker_count"], 18)
+        self.assertEqual(receipt["heavy_atom_count"], 104)
+        self.assertEqual(receipt["atom_anchor_bound_count"], 208)
+        self.assertEqual(receipt["eligible_state_count"], 0)
+        self.assertEqual(receipt["actual_docking_run_count"], 0)
+        self.assertEqual(receipt["candidate_promotion_count"], 0)
+        self.assertEqual(receipt["next_modeling_scope"], "not_authorized")
+        self.assertFalse(receipt["unified_wave_accounting"]["included_in_unified_numerical_wave_count"])
+        result = mod.verify_all_wave_receipts(check_explorer=True)
+        self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
+        self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
+        self.assertNotIn("bace-missing-segment-envelope-run-2026-12-18", {row["run"] for row in result["runs"]})
+        lane = result["additive_wave18_missing_segment_envelope"]
+        self.assertIsNotNone(lane)
+        self.assertTrue(lane["ok"], msg=f"Wave18 lane errors: {lane['errors']}")
+        self.assertEqual(len(lane["dossiers"]), 1)
+        item = lane["dossiers"][0]
+        self.assertEqual(item["name"], "missing_segment_envelope")
+        self.assertTrue(item["ok"] and item["hash_matches"] and item["verifier_ok"])
+        self.assertEqual(item["verifier_returncode"], 0)
+        self.assertEqual(item["receipt_sha256"], hashlib.sha256(receipt_path.read_bytes()).hexdigest())
+        self.assertEqual(result["historical_count_exclusion"]["additive_wave18_envelope_receipts"], ["analysis/bace-missing-segment-envelope-run-2026-12-18/receipt.json"])
+        bad_specs = copy.deepcopy(mod.ADDITIVE_WAVE18_ENVELOPE_SPECS)
+        bad_specs[0]["receipt_sha256"] = "0" * 64
+        with mock.patch.object(mod, "ADDITIVE_WAVE18_ENVELOPE_SPECS", tuple(bad_specs)):
+            bad = mod.verify_additive_wave18_envelope(ANALYSIS_DIR, REPO_ROOT)
+        self.assertFalse(bad["ok"])
+        self.assertFalse(bad["dossiers"][0]["hash_matches"])
+        self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
+
     def test_default_min_runs_requires_all_current_receipts(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -70,6 +70,15 @@ ADDITIVE_WAVE17_DONOR_CENSUS_SPECS = (
     },
 )
 
+ADDITIVE_WAVE18_ENVELOPE_SPECS = (
+    {
+        "name": "missing_segment_envelope",
+        "run": "bace-missing-segment-envelope-run-2026-12-18",
+        "verifier": "verify_bace_missing_segment_envelope.py",
+        "receipt_sha256": "719d77c1086e3f37e63d7d72f1b5d3d209c432eb1ef9f302738dd6f256c0c1e9",
+    },
+)
+
 ESMFOLD_VERIFIER_WRAPPER = """
 import sys
 from pathlib import Path
@@ -618,6 +627,71 @@ def verify_additive_wave17_donor_census(
     }
 
 
+def verify_additive_wave18_envelope(
+    analysis_dir: Path,
+    repo_root: Path,
+    *,
+    timeout_seconds: int = 600,
+) -> dict[str, Any]:
+    errors: list[str] = []
+    dossiers: list[dict[str, Any]] = []
+    receipt_hashes: dict[str, str] = {}
+    for spec in ADDITIVE_WAVE18_ENVELOPE_SPECS:
+        name = spec["name"]
+        receipt_path = analysis_dir / spec["run"] / "receipt.json"
+        verifier_path = analysis_dir / spec["verifier"]
+        expected = spec["receipt_sha256"]
+        item: dict[str, Any] = {
+            "name": name, "run": spec["run"],
+            "receipt": f"analysis/{spec['run']}/receipt.json",
+            "verifier": f"analysis/{spec['verifier']}",
+            "expected_receipt_sha256": expected, "receipt_sha256": None,
+            "hash_matches": False, "verifier_returncode": None,
+            "verifier_ok": False, "verifier_status": None, "ok": False,
+        }
+        if not receipt_path.is_file():
+            errors.append(f"additive Wave18 envelope receipt missing: {name}: {receipt_path}")
+            dossiers.append(item)
+            continue
+        actual = sha256_file(receipt_path)
+        item["receipt_sha256"] = actual
+        receipt_hashes[name] = actual
+        item["hash_matches"] = actual == expected
+        if not item["hash_matches"]:
+            errors.append(f"additive Wave18 envelope receipt SHA-256 mismatch: {name} (expected {expected}, got {actual})")
+        if not verifier_path.is_file():
+            errors.append(f"additive Wave18 envelope standalone verifier missing: {name}: {verifier_path}")
+            dossiers.append(item)
+            continue
+        command = [sys.executable, "-B", str(verifier_path), "--offline", "--receipt-sha256", expected, "--json"]
+        try:
+            proc = subprocess.run(command, cwd=repo_root, capture_output=True, text=True, timeout=timeout_seconds, check=False)
+        except subprocess.TimeoutExpired:
+            errors.append(f"additive Wave18 envelope standalone verifier timed out: {name}")
+            dossiers.append(item)
+            continue
+        item["verifier_returncode"] = proc.returncode
+        payload: Any = None
+        try:
+            payload = json.loads(proc.stdout)
+        except (ValueError, json.JSONDecodeError) as exc:
+            errors.append(f"additive Wave18 envelope standalone verifier JSON parse failure: {name}: {exc}")
+        if isinstance(payload, dict):
+            item["verifier_ok"] = payload.get("ok") is True
+            item["verifier_status"] = payload.get("status")
+            item["verifier_result"] = payload
+        if proc.returncode != 0 or not item["verifier_ok"]:
+            detail = proc.stderr.strip() or proc.stdout.strip()
+            errors.append(f"additive Wave18 envelope standalone verifier failed: {name} (returncode {proc.returncode}): {detail}")
+        item["ok"] = item["hash_matches"] and proc.returncode == 0 and item["verifier_ok"]
+        dossiers.append(item)
+    return {
+        "schema": "reversible-iris-color-change/wave-receipt-additive-envelope-verification/1",
+        "ok": len(errors) == 0, "dossiers": dossiers,
+        "receipt_hashes": receipt_hashes, "errors": errors,
+    }
+
+
 def verify_all_wave_receipts(
     analysis_dir: Path = DEFAULT_ANALYSIS_DIR,
     repo_root: Path = REPO_ROOT,
@@ -631,7 +705,7 @@ def verify_all_wave_receipts(
     # (14 runs / 85 outputs / 21 tracked input pins). These dossiers have their
     # own standalone verifiers and receipts and are verified separately in the
     # additive Wave15 lane below.
-    additive_receipts_outside_unified = {'bace-pair-readiness-run-2026-12-15', 'bace-verubecestat-redocking-run-2026-12-15', 'bace-receptor-state-policy-run-2026-12-16', 'bace-template-feasibility-run-2026-12-16', 'bace-expanded-donor-run-2026-12-16', 'bace-human-iris-expression-run-2026-12-17', 'bace-esmfold2-hypotheses-run-2026-12-17', 'bace-esmfold2-refinement-run-2026-12-17', 'bace2-donor-census-run-2026-12-18'}
+    additive_receipts_outside_unified = {'bace-pair-readiness-run-2026-12-15', 'bace-verubecestat-redocking-run-2026-12-15', 'bace-receptor-state-policy-run-2026-12-16', 'bace-template-feasibility-run-2026-12-16', 'bace-expanded-donor-run-2026-12-16', 'bace-human-iris-expression-run-2026-12-17', 'bace-esmfold2-hypotheses-run-2026-12-17', 'bace-esmfold2-refinement-run-2026-12-17', 'bace2-donor-census-run-2026-12-18', 'bace-missing-segment-envelope-run-2026-12-18'}
     receipt_paths = sorted(path for path in analysis_dir.glob(glob_pattern) if path.parent.name not in additive_receipts_outside_unified)
     errors: list[str] = []
     if len(receipt_paths) < min_runs:
@@ -664,10 +738,13 @@ def verify_all_wave_receipts(
                    for spec in ADDITIVE_WAVE16_REFINEMENT_SPECS)
             or any((analysis_dir / spec["run"] / "receipt.json").is_file()
                    for spec in ADDITIVE_WAVE17_DONOR_CENSUS_SPECS)
+            or any((analysis_dir / spec["run"] / "receipt.json").is_file()
+                   for spec in ADDITIVE_WAVE18_ENVELOPE_SPECS)
         )
     additive_report: dict[str, Any] | None = None
     additive_wave16_report: dict[str, Any] | None = None
     additive_wave17_report: dict[str, Any] | None = None
+    additive_wave18_report: dict[str, Any] | None = None
     if verify_additive:
         additive_report = verify_additive_wave15(analysis_dir, repo_root)
         errors.extend(additive_report["errors"])
@@ -675,6 +752,8 @@ def verify_all_wave_receipts(
         errors.extend(additive_wave16_report["errors"])
         additive_wave17_report = verify_additive_wave17_donor_census(analysis_dir, repo_root)
         errors.extend(additive_wave17_report["errors"])
+        additive_wave18_report = verify_additive_wave18_envelope(analysis_dir, repo_root)
+        errors.extend(additive_wave18_report["errors"])
 
     return {
         "schema": "reversible-iris-color-change/wave-receipt-verification/1",
@@ -689,11 +768,13 @@ def verify_all_wave_receipts(
             "additive_wave15_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE15_SPECS],
             "additive_wave16_refinement_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE16_REFINEMENT_SPECS],
             "additive_wave17_donor_census_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE17_DONOR_CENSUS_SPECS],
+            "additive_wave18_envelope_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE18_ENVELOPE_SPECS],
         },
         "runs": runs,
         "additive_wave15": additive_report,
         "additive_wave16_refinement": additive_wave16_report,
         "additive_wave17_donor_census": additive_wave17_report,
+        "additive_wave18_missing_segment_envelope": additive_wave18_report,
         "explorer": explorer_report,
         "errors": errors,
     }

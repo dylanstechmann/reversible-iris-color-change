@@ -1,0 +1,76 @@
+{
+  "schema": "reversible-iris-color-change/bace-wave18-independent-verification/1",
+  "ok": true,
+  "network_access": false,
+  "raw_mmcif_sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f",
+  "native_coordinate_sha256": "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0",
+  "native_sdf_sha256": "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037",
+  "realized_box_sha256": "043961d946738bba688aefa2e2854728bd6547ce9ce915ab0a4740f1d9d8c335",
+  "gap_outcomes": {
+    "A176-182": {
+      "classification": "UNKNOWN",
+      "worst_inflated_clearance_angstrom": null,
+      "worst_atom": null
+    },
+    "A286-287": {
+      "classification": "DISJOINT_UNDER_ASSUMPTIONS",
+      "worst_inflated_clearance_angstrom": 1.2761667829126857,
+      "worst_atom": {
+        "resseq": 287,
+        "resname": "GLU",
+        "atom": "OE1",
+        "direction": "C",
+        "anchor_hypothesis_id": "C:blank"
+      }
+    },
+    "A323-329": {
+      "classification": "UNKNOWN",
+      "worst_inflated_clearance_angstrom": null,
+      "worst_atom": null
+    }
+  },
+  "gap_count": 3,
+  "residue_count": 16,
+  "heavy_atom_count": 104,
+  "attached_hydrogen_count": 97,
+  "atom_anchor_bound_count": 208,
+  "derivative_blocker_count": 18,
+  "raw_mmCIF_and_native_ligand_reparsed": true,
+  "graphs_and_H_coverage_recomputed": true,
+  "box_radii_margins_classifications_recomputed": true,
+  "all_208_atom_anchor_bounds_recomputed": true,
+  "historical_wave13_blockers": 19,
+  "historical_wave17_blockers": 19,
+  "model_accounting": {
+    "consumed_total": 10,
+    "global_model_cap": 30,
+    "remaining_global_cap": 20,
+    "new_wave18_models": 0
+  },
+  "status": "PREPARATION_BLOCKED",
+  "native_segment_geometry_established": false,
+  "missing_coordinates_assigned": false,
+  "coordinate_transfer_invoked": false,
+  "model_generation_invoked": false,
+  "refinement_invoked": false,
+  "receptor_conversion_invoked": false,
+  "conformer_generation_invoked": false,
+  "alignment_invoked": false,
+  "donor_or_template_coordinates_read": false,
+  "docking_engine_invoked": false,
+  "generated_model_count": 0,
+  "new_wave18_models": 0,
+  "models_consumed_total": 10,
+  "global_model_cap": 30,
+  "models_remaining": 20,
+  "eligible_state_count": 0,
+  "actual_docking_run_count": 0,
+  "candidate_promotion_count": 0,
+  "candidate_promotion_allowed": false,
+  "next_modeling_scope": "not_authorized",
+  "native_7D5B_geometry_established": false,
+  "loop_closure_established": false,
+  "steric_validation_established": false,
+  "binding_or_biological_claim": false,
+  "redocking_gates_unchanged": true
+}

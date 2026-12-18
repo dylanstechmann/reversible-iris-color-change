@@ -1,0 +1,249 @@
+{
+  "schema": "reversible-iris-color-change/bace-wave18-receipt/1",
+  "wave": 18,
+  "date": "2026-12-18",
+  "base_commit": "842ef6e48273e168f605ee9b108e8fc38fd2d2f7",
+  "branch": "wave18-bace-gap-envelope-2026-12-18",
+  "status": "PREPARATION_BLOCKED",
+  "native_segment_geometry_established": false,
+  "missing_coordinates_assigned": false,
+  "coordinate_transfer_invoked": false,
+  "model_generation_invoked": false,
+  "refinement_invoked": false,
+  "receptor_conversion_invoked": false,
+  "conformer_generation_invoked": false,
+  "alignment_invoked": false,
+  "donor_or_template_coordinates_read": false,
+  "docking_engine_invoked": false,
+  "network_access": false,
+  "generated_model_count": 0,
+  "new_wave18_models": 0,
+  "models_consumed_total": 10,
+  "global_model_cap": 30,
+  "models_remaining": 20,
+  "eligible_state_count": 0,
+  "actual_docking_run_count": 0,
+  "candidate_promotion_count": 0,
+  "candidate_promotion_allowed": false,
+  "next_modeling_scope": "not_authorized",
+  "native_7D5B_geometry_established": false,
+  "loop_closure_established": false,
+  "steric_validation_established": false,
+  "binding_or_biological_claim": false,
+  "redocking_gates_unchanged": true,
+  "gap_count": 3,
+  "residue_count": 16,
+  "heavy_atom_count": 104,
+  "attached_hydrogen_count": 97,
+  "atom_anchor_bound_count": 208,
+  "gap_classifications": {
+    "A176-182": "UNKNOWN",
+    "A286-287": "DISJOINT_UNDER_ASSUMPTIONS",
+    "A323-329": "UNKNOWN"
+  },
+  "gap_worst_inflated_clearance_angstrom": {
+    "A176-182": null,
+    "A286-287": 1.2761667829126857,
+    "A323-329": null
+  },
+  "derivative_blocker_count": 18,
+  "historical_wave13_blockers": 19,
+  "historical_wave17_blockers": 19,
+  "model_accounting": {
+    "consumed_total": 10,
+    "global_model_cap": 30,
+    "remaining_global_cap": 20,
+    "new_wave18_models": 0
+  },
+  "acceptance": {
+    "same_frame_symmetry_aware_exact_mapped_native_heavy_atom_RMSD_max_angstrom": 2.0,
+    "alignment_allowed": false,
+    "reference_substitution_allowed": false,
+    "seed_relaxation_allowed": false,
+    "all_required_native_catalytic_contacts_both_targets": true,
+    "every_seed": [
+      20261215,
+      20261216,
+      20261217,
+      20261218
+    ],
+    "affinity_score_is_pose_validation": false,
+    "passed": false
+  },
+  "historical_preservation": {
+    "schema": "reversible-iris-color-change/bace-wave18-historical-preservation/1",
+    "historical_artifacts_modified": false,
+    "wave13_expected_blockers": 19,
+    "wave17_expected_blockers": 19,
+    "wave13_receipt_sha256": "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe",
+    "wave17_receipt_sha256": "7b1bc4d384cdf96b5b98ba007cb1e68e02966e841e24dd5114432777943882dc",
+    "wave13_tree": {
+      "file_count": 20,
+      "tree_sha256": "b9637b5a7d992fc6fe394facc45674fedb531e72a6d01f7fd4d481718f95073c"
+    },
+    "wave17_tree": {
+      "file_count": 18,
+      "tree_sha256": "6eb9aec4943f5f622bfa2f407366a1aa7f5d7f366b7fac50e5ccf109033f8ae1"
+    },
+    "unified_historical_counts": {
+      "runs": 14,
+      "outputs": 85,
+      "tracked_input_pins": 21
+    },
+    "additive_wave18_receipt": true,
+    "included_in_unified_numerical_wave_count": false,
+    "origin_main_modified": false,
+    "other_repositories_modified": false
+  },
+  "native_coordinate_sha256": "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0",
+  "raw_mmcif_sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f",
+  "analysis_sources": {
+    "analysis/run_bace_missing_segment_envelope.py": "3c075b98ef56e818347c708bbfeec91dea777660c2a3c445c552a6e9de344cfc",
+    "analysis/test_bace_missing_segment_envelope.py": "385315e459e91cafeb91b3c5656aca0c4b86c961fdd62facc6c9ffe486a33204",
+    "analysis/verify_bace_missing_segment_envelope.py": "cb5bf97520450a130a5bd5a58a2d47ccfbeb384a42a3b4dd92a6a5f16fc55204"
+  },
+  "unified_wave_accounting": {
+    "additive_wave18_envelope_receipt": true,
+    "included_in_unified_numerical_wave_count": false,
+    "existing_unified_counts_expected": {
+      "runs": 14,
+      "outputs": 85,
+      "tracked_input_pins": 21
+    },
+    "unified_wave_receipt_counts_modified": false
+  },
+  "expected_file_inventory": [
+    "BACE_MISSING_SEGMENT_ENVELOPE.md",
+    "analysis_results.json",
+    "atom_margins.csv",
+    "blockers.json",
+    "box_recomputed.json",
+    "covalent_graphs.json",
+    "gap_evidence/A176-182.csv",
+    "gap_evidence/A176-182.json",
+    "gap_evidence/A286-287.csv",
+    "gap_evidence/A286-287.json",
+    "gap_evidence/A323-329.csv",
+    "gap_evidence/A323-329.json",
+    "gap_summary.csv",
+    "historical_preservation.json",
+    "hydrogen_coverage.json",
+    "provenance/commands.json",
+    "provenance/environment.json",
+    "provenance/scientific-driver-execution.log",
+    "raw_outputs/no_models_or_docking.json",
+    "residue_coverage.csv",
+    "run_manifest.json",
+    "sensitivity_controls.json",
+    "source_provenance.json",
+    "summary.json",
+    "verification/independent_verification.json",
+    "verification/mutation_results.json"
+  ],
+  "outputs": {
+    "BACE_MISSING_SEGMENT_ENVELOPE.md": {
+      "bytes": 3883,
+      "sha256": "330acf7be8d8527113cb5a9eb78f6860c9becb508463bb40c0a7e86687078c85"
+    },
+    "analysis_results.json": {
+      "bytes": 460763,
+      "sha256": "d49171353d3ed7f0cf7f008beaca63578643820c787cf7fc993399e7ad7ebc2d"
+    },
+    "atom_margins.csv": {
+      "bytes": 63887,
+      "sha256": "6848c322ec7c94fbe6aef5bdd5bc3873f211672d6b447ac09920f50576fe74ac"
+    },
+    "blockers.json": {
+      "bytes": 11717,
+      "sha256": "63d7486fba03cb0fa696d61feed84f4bf2ef2d0fef9cb41107c9f550f11bbb8b"
+    },
+    "box_recomputed.json": {
+      "bytes": 931,
+      "sha256": "fe49eb01ae7f466a634aded80598f94e234ba03fe46fdc9e266408726e30039f"
+    },
+    "covalent_graphs.json": {
+      "bytes": 10702,
+      "sha256": "7c22cf30247b4cf6d14720faeda760c675b08a22ce8265bdcf07bcf9864b12b8"
+    },
+    "gap_evidence/A176-182.csv": {
+      "bytes": 24944,
+      "sha256": "910a4b38dbc3d2297a72fd8f959ff518a16d91737591d75bc7de82df10a7ff4b"
+    },
+    "gap_evidence/A176-182.json": {
+      "bytes": 152782,
+      "sha256": "c5d10320df4aaeb1bbc65b2005f9e52d8c77c551622bb87db15bfdbba1b8c123"
+    },
+    "gap_evidence/A286-287.csv": {
+      "bytes": 7555,
+      "sha256": "59e0452eada88b6a3a1170338f42247f25469fd0880092eec9ff9496a8ca387b"
+    },
+    "gap_evidence/A286-287.json": {
+      "bytes": 55327,
+      "sha256": "668ed1e5d197c466cb6f2f8cfce29a509cbbf2bdaa6c014e6863ad04bf20be8c"
+    },
+    "gap_evidence/A323-329.csv": {
+      "bytes": 32170,
+      "sha256": "4f54e264144cc298b47e691af049250b5e013f8e7fb66ab84003dee26c6f9970"
+    },
+    "gap_evidence/A323-329.json": {
+      "bytes": 188508,
+      "sha256": "01ba39780003d0272939ec6c9a98baab94bf43652c52a82227e1495414c6f95b"
+    },
+    "gap_summary.csv": {
+      "bytes": 276,
+      "sha256": "944c16c6fb5b9127636a32fe7e6e4e03a7add8e54914fd3a0ec5a095405527aa"
+    },
+    "historical_preservation.json": {
+      "bytes": 912,
+      "sha256": "e9deaf2004fe860d653a97cac56226fc3b7e705f42848d54a8502ded465e79f0"
+    },
+    "hydrogen_coverage.json": {
+      "bytes": 35493,
+      "sha256": "2f74017e4024d4d02cbb6cdd40339c9e64c96a137ccb19061cfeab9286fcd23a"
+    },
+    "provenance/commands.json": {
+      "bytes": 1247,
+      "sha256": "2333200055d0e40ded936e3feefb1f8e927e475b453b90353e13c218f5cede87"
+    },
+    "provenance/environment.json": {
+      "bytes": 1131,
+      "sha256": "f07438b707affa3d40a6dc4f796907b9d331ee5ae38eebf63ec584f5aaf5f618"
+    },
+    "provenance/scientific-driver-execution.log": {
+      "bytes": 977,
+      "sha256": "aa088e470f70f093a4c98669dc19dc73938e6c1ba8bc0797d2b4e837d951bfbf"
+    },
+    "raw_outputs/no_models_or_docking.json": {
+      "bytes": 1043,
+      "sha256": "dd64449d39c1d7bc46b3b74468d4e1602ff5dbd2734911e48dc3511470682a91"
+    },
+    "residue_coverage.csv": {
+      "bytes": 440,
+      "sha256": "1cf0125d50519de595edd14cc250229a963aef3787f88ec0c02a14202f6522c6"
+    },
+    "run_manifest.json": {
+      "bytes": 2147,
+      "sha256": "1c1169fc096828405a41dcf4c100fa12694c8d6f1b0b8c1d8a917aec3c5e1e6b"
+    },
+    "sensitivity_controls.json": {
+      "bytes": 1761,
+      "sha256": "b444aad6edc4208aaf1f2acaba08257af38d493e5bc76d584a845b393e10010a"
+    },
+    "source_provenance.json": {
+      "bytes": 2842,
+      "sha256": "5fe4efac5b66022fe049ef68513163fb638316e6b644c8ab21ccb51a226291a9"
+    },
+    "summary.json": {
+      "bytes": 2322,
+      "sha256": "318695b22fce1b80a3ea7f8296c690b59c578532db1e5b09c6d81ac01e375a8e"
+    },
+    "verification/independent_verification.json": {
+      "bytes": 2627,
+      "sha256": "23c4523613405c0033f5fb5010ecf954c85cbf2a7b6983dde9edff28e9617987"
+    },
+    "verification/mutation_results.json": {
+      "bytes": 4635,
+      "sha256": "929e49d91858c7024fe4ed66bcb4ac4e8c4fe7bd3de4a3f20b38fe9e15954836"
+    }
+  }
+}
