@@ -1,0 +1,594 @@
+[
+  {
+    "pdb": "2EWY",
+    "title": "'Crystal structure of human BACE2 in complex with a hydroxyethylenamine transition-state inhibitor'",
+    "resolution": 3.1,
+    "deposition": "2005-11-07",
+    "revision": {
+      "ordinal": "5",
+      "data_content_type": "'Structure model'",
+      "major_revision": "1",
+      "minor_revision": "4",
+      "revision_date": "2024-11-20"
+    },
+    "length": 383,
+    "seq_sha": "2a5c89440008197e02b6550b3304a8a035dc30bebb18b72900353fe42032c33d",
+    "mutation": "",
+    "alignment": {
+      "score": 760,
+      "aligned_pair_count": 383,
+      "identical_pair_count": 383,
+      "substitution_count": 0,
+      "target_gap_count": 0,
+      "donor_gap_count": 3
+    },
+    "polymer": [
+      {
+        "entity_id": "1",
+        "description": "'Beta-secretase 2'",
+        "role": "receptor",
+        "auth_chains": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "sequence_length": 383,
+        "sequence_three_letter_sha256": "3b930c913ebaff85475d891e9e3586adc986e5c29f49cb5b889b3b3df4b73d4a",
+        "entity_pdbx_mutation": "",
+        "model1_atom_record_count": 11572
+      }
+    ],
+    "hetero_counts": [
+      152,
+      134,
+      134
+    ],
+    "66F": false
+  },
+  {
+    "pdb": "3ZKG",
+    "title": "'BACE2 MUTANT APO STRUCTURE'",
+    "resolution": 1.9,
+    "deposition": "2013-01-23",
+    "revision": {
+      "ordinal": "4",
+      "data_content_type": "'Structure model'",
+      "major_revision": "1",
+      "minor_revision": "3",
+      "revision_date": "2024-11-06"
+    },
+    "length": 386,
+    "seq_sha": "e83ff3ad6a14bd02a205e021cf82a6062e172f84760cb0b265cbf157f4cdf119",
+    "mutation": "YES",
+    "alignment": {
+      "score": 769,
+      "aligned_pair_count": 386,
+      "identical_pair_count": 385,
+      "substitution_count": 1,
+      "target_gap_count": 0,
+      "donor_gap_count": 0
+    },
+    "polymer": [
+      {
+        "entity_id": "1",
+        "description": "'BETA-SECRETASE 2'",
+        "role": "receptor",
+        "auth_chains": [
+          "A",
+          "B"
+        ],
+        "sequence_length": 386,
+        "sequence_three_letter_sha256": "d5f0b2521b50faccdf9cb3f2343074593a0854566df60d1877d281eb2495331c",
+        "entity_pdbx_mutation": "YES",
+        "model1_atom_record_count": 5633
+      }
+    ],
+    "hetero_counts": [
+      19,
+      302,
+      302
+    ],
+    "66F": false
+  },
+  {
+    "pdb": "3ZKI",
+    "title": "'BACE2 MUTANT STRUCTURE WITH LIGAND'",
+    "resolution": 2.4,
+    "deposition": "2013-01-23",
+    "revision": {
+      "ordinal": "4",
+      "data_content_type": "'Structure model'",
+      "major_revision": "1",
+      "minor_revision": "3",
+      "revision_date": "2024-11-20"
+    },
+    "length": 386,
+    "seq_sha": "e83ff3ad6a14bd02a205e021cf82a6062e172f84760cb0b265cbf157f4cdf119",
+    "mutation": "YES",
+    "alignment": {
+      "score": 769,
+      "aligned_pair_count": 386,
+      "identical_pair_count": 385,
+      "substitution_count": 1,
+      "target_gap_count": 0,
+      "donor_gap_count": 0
+    },
+    "polymer": [
+      {
+        "entity_id": "1",
+        "description": "'BETA-SECRETASE 2'",
+        "role": "receptor",
+        "auth_chains": [
+          "A",
+          "B"
+        ],
+        "sequence_length": 386,
+        "sequence_three_letter_sha256": "d5f0b2521b50faccdf9cb3f2343074593a0854566df60d1877d281eb2495331c",
+        "entity_pdbx_mutation": "YES",
+        "model1_atom_record_count": 5656
+      }
+    ],
+    "hetero_counts": [
+      62,
+      248,
+      248
+    ],
+    "66F": false
+  },
+  {
+    "pdb": "3ZKQ",
+    "title": "'BACE2 XAPERONE COMPLEX'",
+    "resolution": 1.51,
+    "deposition": "2013-01-24",
+    "revision": {
+      "ordinal": "4",
+      "data_content_type": "'Structure model'",
+      "major_revision": "1",
+      "minor_revision": "3",
+      "revision_date": "2024-11-20"
+    },
+    "length": 386,
+    "seq_sha": "2a01be4427f54320a69b172ef64d60ad1e5c2e107d68dadd8308bccb9d272138",
+    "mutation": "",
+    "alignment": {
+      "score": 772,
+      "aligned_pair_count": 386,
+      "identical_pair_count": 386,
+      "substitution_count": 0,
+      "target_gap_count": 0,
+      "donor_gap_count": 0
+    },
+    "polymer": [
+      {
+        "entity_id": "1",
+        "description": "'BETA-SECRETASE 2'",
+        "role": "receptor",
+        "auth_chains": [
+          "A"
+        ],
+        "sequence_length": 386,
+        "sequence_three_letter_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+        "entity_pdbx_mutation": "",
+        "model1_atom_record_count": 2931
+      },
+      {
+        "entity_id": "2",
+        "description": "XA4813",
+        "role": "other_polymer",
+        "auth_chains": [
+          "D"
+        ],
+        "sequence_length": 122,
+        "sequence_three_letter_sha256": "7d7d858b0c1444555a8aa368f21b9a556edb0dbdb25b455ea825130a37d701c4",
+        "entity_pdbx_mutation": "",
+        "model1_atom_record_count": 883
+      }
+    ],
+    "hetero_counts": [
+      20,
+      419,
+      419
+    ],
+    "66F": false
+  },
+  {
+    "pdb": "3ZKS",
+    "title": "'BACE2 XAPERONE COMPLEX WITH INHIBITOR'",
+    "resolution": 2.11,
+    "deposition": "2013-01-24",
+    "revision": {
+      "ordinal": "4",
+      "data_content_type": "'Structure model'",
+      "major_revision": "1",
+      "minor_revision": "3",
+      "revision_date": "2024-11-20"
+    },
+    "length": 386,
+    "seq_sha": "2a01be4427f54320a69b172ef64d60ad1e5c2e107d68dadd8308bccb9d272138",
+    "mutation": "",
+    "alignment": {
+      "score": 772,
+      "aligned_pair_count": 386,
+      "identical_pair_count": 386,
+      "substitution_count": 0,
+      "target_gap_count": 0,
+      "donor_gap_count": 0
+    },
+    "polymer": [
+      {
+        "entity_id": "1",
+        "description": "'BETA-SECRETASE 2'",
+        "role": "receptor",
+        "auth_chains": [
+          "A"
+        ],
+        "sequence_length": 386,
+        "sequence_three_letter_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+        "entity_pdbx_mutation": "",
+        "model1_atom_record_count": 2825
+      },
+      {
+        "entity_id": "2",
+        "description": "XA4813",
+        "role": "other_polymer",
+        "auth_chains": [
+          "D"
+        ],
+        "sequence_length": 122,
+        "sequence_three_letter_sha256": "7d7d858b0c1444555a8aa368f21b9a556edb0dbdb25b455ea825130a37d701c4",
+        "entity_pdbx_mutation": "",
+        "model1_atom_record_count": 845
+      }
+    ],
+    "hetero_counts": [
+      31,
+      150,
+      150
+    ],
+    "66F": false
+  },
+  {
+    "pdb": "3ZKX",
+    "title": "'TERNARY BACE2 XAPERONE COMPLEX'",
+    "resolution": 2.37,
+    "deposition": "2013-01-25",
+    "revision": {
+      "ordinal": "4",
+      "data_content_type": "'Structure model'",
+      "major_revision": "1",
+      "minor_revision": "3",
+      "revision_date": "2024-11-20"
+    },
+    "length": 386,
+    "seq_sha": "e83ff3ad6a14bd02a205e021cf82a6062e172f84760cb0b265cbf157f4cdf119",
+    "mutation": "YES",
+    "alignment": {
+      "score": 769,
+      "aligned_pair_count": 386,
+      "identical_pair_count": 385,
+      "substitution_count": 1,
+      "target_gap_count": 0,
+      "donor_gap_count": 0
+    },
+    "polymer": [
+      {
+        "entity_id": "1",
+        "description": "'BETA-SECRETASE 2'",
+        "role": "receptor",
+        "auth_chains": [
+          "A"
+        ],
+        "sequence_length": 386,
+        "sequence_three_letter_sha256": "d5f0b2521b50faccdf9cb3f2343074593a0854566df60d1877d281eb2495331c",
+        "entity_pdbx_mutation": "YES",
+        "model1_atom_record_count": 2866
+      },
+      {
+        "entity_id": "2",
+        "description": "XA4813",
+        "role": "other_polymer",
+        "auth_chains": [
+          "B"
+        ],
+        "sequence_length": 122,
+        "sequence_three_letter_sha256": "7d7d858b0c1444555a8aa368f21b9a556edb0dbdb25b455ea825130a37d701c4",
+        "entity_pdbx_mutation": "",
+        "model1_atom_record_count": 827
+      },
+      {
+        "entity_id": "3",
+        "description": "XA4815",
+        "role": "other_polymer",
+        "auth_chains": [
+          "C"
+        ],
+        "sequence_length": 122,
+        "sequence_three_letter_sha256": "45926868c55d7c07e9a6677770e77990d655801ce4f27968631404647997bc48",
+        "entity_pdbx_mutation": "",
+        "model1_atom_record_count": 848
+      }
+    ],
+    "hetero_counts": [
+      5,
+      311,
+      311
+    ],
+    "66F": false
+  },
+  {
+    "pdb": "3ZL7",
+    "title": "'BACE2 FYNOMER COMPLEX'",
+    "resolution": 3.2,
+    "deposition": "2013-01-28",
+    "revision": {
+      "ordinal": "4",
+      "data_content_type": "'Structure model'",
+      "major_revision": "1",
+      "minor_revision": "3",
+      "revision_date": "2024-11-13"
+    },
+    "length": 386,
+    "seq_sha": "e83ff3ad6a14bd02a205e021cf82a6062e172f84760cb0b265cbf157f4cdf119",
+    "mutation": "YES",
+    "alignment": {
+      "score": 769,
+      "aligned_pair_count": 386,
+      "identical_pair_count": 385,
+      "substitution_count": 1,
+      "target_gap_count": 0,
+      "donor_gap_count": 0
+    },
+    "polymer": [
+      {
+        "entity_id": "1",
+        "description": "'BETA-SECRETASE 2'",
+        "role": "receptor",
+        "auth_chains": [
+          "A"
+        ],
+        "sequence_length": 386,
+        "sequence_three_letter_sha256": "d5f0b2521b50faccdf9cb3f2343074593a0854566df60d1877d281eb2495331c",
+        "entity_pdbx_mutation": "YES",
+        "model1_atom_record_count": 2813
+      },
+      {
+        "entity_id": "2",
+        "description": "'FYNOMER 2B-H11'",
+        "role": "Fynomer",
+        "auth_chains": [
+          "C"
+        ],
+        "sequence_length": 88,
+        "sequence_three_letter_sha256": "2f16ffe47c77e9599006dfe3ffdc22166f58775c01826d8076436c762e3990ae",
+        "entity_pdbx_mutation": "",
+        "model1_atom_record_count": 521
+      }
+    ],
+    "hetero_counts": [
+      0,
+      22,
+      22
+    ],
+    "66F": false
+  },
+  {
+    "pdb": "3ZLQ",
+    "title": "'BACE2 XAPERONE COMPLEX'",
+    "resolution": 2.1,
+    "deposition": "2013-02-04",
+    "revision": {
+      "ordinal": "4",
+      "data_content_type": "'Structure model'",
+      "major_revision": "1",
+      "minor_revision": "3",
+      "revision_date": "2024-10-23"
+    },
+    "length": 386,
+    "seq_sha": "e83ff3ad6a14bd02a205e021cf82a6062e172f84760cb0b265cbf157f4cdf119",
+    "mutation": "YES",
+    "alignment": {
+      "score": 769,
+      "aligned_pair_count": 386,
+      "identical_pair_count": 385,
+      "substitution_count": 1,
+      "target_gap_count": 0,
+      "donor_gap_count": 0
+    },
+    "polymer": [
+      {
+        "entity_id": "1",
+        "description": "'BETA-SECRETASE 2'",
+        "role": "receptor",
+        "auth_chains": [
+          "A",
+          "B"
+        ],
+        "sequence_length": 386,
+        "sequence_three_letter_sha256": "d5f0b2521b50faccdf9cb3f2343074593a0854566df60d1877d281eb2495331c",
+        "entity_pdbx_mutation": "YES",
+        "model1_atom_record_count": 5721
+      },
+      {
+        "entity_id": "2",
+        "description": "XA4813",
+        "role": "other_polymer",
+        "auth_chains": [
+          "C",
+          "D"
+        ],
+        "sequence_length": 122,
+        "sequence_three_letter_sha256": "7d7d858b0c1444555a8aa368f21b9a556edb0dbdb25b455ea825130a37d701c4",
+        "entity_pdbx_mutation": "",
+        "model1_atom_record_count": 1675
+      }
+    ],
+    "hetero_counts": [
+      58,
+      159,
+      159
+    ],
+    "66F": false
+  },
+  {
+    "pdb": "4BEL",
+    "title": "'BACE2 XAPERONE COMPLEX'",
+    "resolution": 1.85,
+    "deposition": "2013-03-11",
+    "revision": {
+      "ordinal": "4",
+      "data_content_type": "'Structure model'",
+      "major_revision": "1",
+      "minor_revision": "3",
+      "revision_date": "2024-10-16"
+    },
+    "length": 386,
+    "seq_sha": "2a01be4427f54320a69b172ef64d60ad1e5c2e107d68dadd8308bccb9d272138",
+    "mutation": "",
+    "alignment": {
+      "score": 772,
+      "aligned_pair_count": 386,
+      "identical_pair_count": 386,
+      "substitution_count": 0,
+      "target_gap_count": 0,
+      "donor_gap_count": 0
+    },
+    "polymer": [
+      {
+        "entity_id": "1",
+        "description": "'BETA-SECRETASE 2'",
+        "role": "receptor",
+        "auth_chains": [
+          "A",
+          "B"
+        ],
+        "sequence_length": 386,
+        "sequence_three_letter_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+        "entity_pdbx_mutation": "",
+        "model1_atom_record_count": 5655
+      },
+      {
+        "entity_id": "2",
+        "description": "XA4813",
+        "role": "other_polymer",
+        "auth_chains": [
+          "D",
+          "E"
+        ],
+        "sequence_length": 122,
+        "sequence_three_letter_sha256": "7d7d858b0c1444555a8aa368f21b9a556edb0dbdb25b455ea825130a37d701c4",
+        "entity_pdbx_mutation": "",
+        "model1_atom_record_count": 1747
+      }
+    ],
+    "hetero_counts": [
+      39,
+      618,
+      618
+    ],
+    "66F": false
+  },
+  {
+    "pdb": "6UJ0",
+    "title": "'Unbound BACE2 mutant structure'",
+    "resolution": 2.15,
+    "deposition": "2019-10-01",
+    "revision": {
+      "ordinal": "4",
+      "data_content_type": "'Structure model'",
+      "major_revision": "1",
+      "minor_revision": "3",
+      "revision_date": "2024-10-23"
+    },
+    "length": 460,
+    "seq_sha": "62a6bdfe2ca3e2b3dac6559816c1b8f9f12b07f234f78d79a0180b1560b43b02",
+    "mutation": "E269A",
+    "alignment": {
+      "score": 621,
+      "aligned_pair_count": 386,
+      "identical_pair_count": 385,
+      "substitution_count": 1,
+      "target_gap_count": 74,
+      "donor_gap_count": 0
+    },
+    "polymer": [
+      {
+        "entity_id": "1",
+        "description": "'Beta-secretase 2'",
+        "role": "receptor",
+        "auth_chains": [
+          "A",
+          "B"
+        ],
+        "sequence_length": 460,
+        "sequence_three_letter_sha256": "de5a07459115cfb712bedddb55b8cda42a1d68f4c64a7b9927af2ecb4daeee82",
+        "entity_pdbx_mutation": "E269A",
+        "model1_atom_record_count": 5686
+      },
+      {
+        "entity_id": "2",
+        "description": "'unidentified polypeptide'",
+        "role": "unidentified_polypeptide",
+        "auth_chains": [
+          "C",
+          "D"
+        ],
+        "sequence_length": 7,
+        "sequence_three_letter_sha256": "7ea4ac8b7f75b766dccc7a469cc28c43c78aaccbedde4abdafa7a590fa12901f",
+        "entity_pdbx_mutation": "",
+        "model1_atom_record_count": 60
+      }
+    ],
+    "hetero_counts": [
+      0,
+      172,
+      172
+    ],
+    "66F": false
+  },
+  {
+    "pdb": "6UJ1",
+    "title": "'BACE2 mutant in complex with a macrocyclic compound'",
+    "resolution": 3.03,
+    "deposition": "2019-10-02",
+    "revision": {
+      "ordinal": "4",
+      "data_content_type": "'Structure model'",
+      "major_revision": "1",
+      "minor_revision": "3",
+      "revision_date": "2024-11-06"
+    },
+    "length": 460,
+    "seq_sha": "62a6bdfe2ca3e2b3dac6559816c1b8f9f12b07f234f78d79a0180b1560b43b02",
+    "mutation": "E269A",
+    "alignment": {
+      "score": 621,
+      "aligned_pair_count": 386,
+      "identical_pair_count": 385,
+      "substitution_count": 1,
+      "target_gap_count": 74,
+      "donor_gap_count": 0
+    },
+    "polymer": [
+      {
+        "entity_id": "1",
+        "description": "'Beta-secretase 2'",
+        "role": "receptor",
+        "auth_chains": [
+          "A",
+          "B"
+        ],
+        "sequence_length": 460,
+        "sequence_three_letter_sha256": "de5a07459115cfb712bedddb55b8cda42a1d68f4c64a7b9927af2ecb4daeee82",
+        "entity_pdbx_mutation": "E269A",
+        "model1_atom_record_count": 5613
+      }
+    ],
+    "hetero_counts": [
+      88,
+      0,
+      0
+    ],
+    "66F": false
+  }
+]

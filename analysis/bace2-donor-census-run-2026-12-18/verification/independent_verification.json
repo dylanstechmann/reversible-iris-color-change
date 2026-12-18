@@ -1,0 +1,198 @@
+{
+  "schema": "reversible-iris-color-change/bace2-donor-census-independent-verification/1",
+  "ok": true,
+  "parser": "two preserved standard-library mmCIF verifiers; primary output confined to a disposable results copy; generator never imported",
+  "network_access": false,
+  "online_source_revalidation": "not_run_in_offline_mode",
+  "raw_mmcif_sha256": {
+    "2EWY": "3974990f732acdcdb9f3af36eb604f249f00201d7604edda5f5fde5eef11417a",
+    "3ZKG": "1638ff0acf50f536014aa7235a4994f2967ff045bde1693b85847bf093a66c43",
+    "3ZKI": "0713fde42d23b2b9610aecfd34e838ed25e31336b77147f41f30bf72534500dd",
+    "3ZKQ": "173592bd96890144653dc043b6073c3af23cd5c1348777a3fd470855767889c0",
+    "3ZKS": "c7ed1216ede8eba4de5a7324e42772ebda6e29c42117248724bcba2084c15846",
+    "3ZKX": "adf9bb85f69275e6b5ca679af6638209274df55702d98802c906efe8dd0699bc",
+    "3ZL7": "a4554060f997ecdfb41f696690e7cd8c76f45db96f4520b821b1098dba7b2121",
+    "3ZLQ": "0081da62db66f8142b75c965b5d845ffe73f86c0617e8b2c1f25d408fdb263a9",
+    "4BEL": "a2f41f8021363abd43d104af171e723af60bb3d3230f980593bfaf2e64af1837",
+    "6UJ0": "a4fa898ff198a0db62961371aef2e6bc2f439fde92968f801eeb91466d158ff7",
+    "6UJ1": "f48707c8bf1458f0d56d7b7a97b6490f1a45e3cea0dc35ee436d3fb1813b9672"
+  },
+  "previous_A175_A183_files_verified": 60,
+  "two_region_additive_files_verified": 39,
+  "raw_evidence_files_verified_including_manifests": 101,
+  "previous_manifest_sha256": "e56896304e90a52852bbb39b5dbc605a3b78d1ce6316df2447365ecdbe32c7e9",
+  "additive_manifest_sha256": "f250f38a5edcb898d322ff4076f894a6cd4a8cd813596a36f8ee7de574ae3a44",
+  "raw_tree": {
+    "file_count": 101,
+    "tree_sha256": "eef1b5f890f92803b5abf81ac839601e7f73ae63b1845986b1ebf760efd0d9cb"
+  },
+  "entries_reparsed": 11,
+  "receptor_chains_recomputed": 20,
+  "chain_region_records_verified": 60,
+  "target_chain_residues_recomputed": 440,
+  "region_residue_counts": {
+    "A175_A183_GSGT": 180,
+    "A285_A288_NSET": 80,
+    "A322_A330_MMGAGLNYE": 180
+  },
+  "classification_counts": {
+    "A175_A183_GSGT": {
+      "no_mapped_coverage": 17,
+      "fragment_only": 3
+    },
+    "A285_A288_NSET": {
+      "atom_complete_local_candidate_requires_modeling_and_independent_validation": 12,
+      "no_mapped_coverage": 7,
+      "fragment_only": 1
+    },
+    "A322_A330_MMGAGLNYE": {
+      "atom_complete_local_candidate_requires_modeling_and_independent_validation": 6,
+      "fragment_only": 11,
+      "no_mapped_coverage": 3
+    }
+  },
+  "primary_verification_sha256": "f15f4015df43708b827f7af66634d9ad484dcd1ef239c1da6643c9d1c79679bc",
+  "two_region_verification_sha256": "b584045c2fa5d252f4b4427e44372795bfa23719f4640608736846a0dbd8b830",
+  "other_region_receipt": {
+    "schema": "bace2-new-donor-survey/other-gaps-independent-verification/1",
+    "ok": true,
+    "parser": "independent Python standard-library mmCIF parser; no import of the additive survey driver",
+    "raw_sources_reparsed": 11,
+    "chain_region_rows_verified": 40,
+    "chain_residues_verified": 260,
+    "regions": {
+      "A285_A288_NSET": {
+        "classification_counts": {
+          "atom_complete_local_candidate_requires_modeling_and_independent_validation": 12,
+          "no_mapped_coverage": 7,
+          "fragment_only": 1
+        },
+        "atom_complete_local_candidates": [
+          {
+            "pdb_id": "2EWY",
+            "chain": "A",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "2EWY",
+            "chain": "B",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "2EWY",
+            "chain": "C",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "2EWY",
+            "chain": "D",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "3ZKQ",
+            "chain": "A",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "3ZKX",
+            "chain": "A",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "3ZL7",
+            "chain": "A",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "3ZLQ",
+            "chain": "A",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "3ZLQ",
+            "chain": "B",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "6UJ0",
+            "chain": "A",
+            "full_including_flanks_complete": false
+          },
+          {
+            "pdb_id": "6UJ0",
+            "chain": "B",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "6UJ1",
+            "chain": "A",
+            "full_including_flanks_complete": true
+          }
+        ],
+        "chains_verified": 20,
+        "residues_verified": 80
+      },
+      "A322_A330_MMGAGLNYE": {
+        "classification_counts": {
+          "atom_complete_local_candidate_requires_modeling_and_independent_validation": 6,
+          "fragment_only": 11,
+          "no_mapped_coverage": 3
+        },
+        "atom_complete_local_candidates": [
+          {
+            "pdb_id": "2EWY",
+            "chain": "A",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "2EWY",
+            "chain": "B",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "2EWY",
+            "chain": "C",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "2EWY",
+            "chain": "D",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "3ZLQ",
+            "chain": "A",
+            "full_including_flanks_complete": true
+          },
+          {
+            "pdb_id": "3ZLQ",
+            "chain": "B",
+            "full_including_flanks_complete": true
+          }
+        ],
+        "chains_verified": 20,
+        "residues_verified": 180
+      }
+    },
+    "previous_A175_A183_files_reverified": 60,
+    "new_structures_fetched": 0,
+    "source_hash_changes": 0,
+    "omitted_chains": 0,
+    "failures": [],
+    "claim_boundaries_verified": true
+  },
+  "preserved_mutation_cases_verified": 7,
+  "source_substitutions": 0,
+  "failures": [],
+  "combined_experimental_Q9Y5Z0_entity_count": 19,
+  "wave13_blockers_remaining": 19,
+  "models_consumed_total": 10,
+  "model_cap": 30,
+  "models_remaining": 20,
+  "eligible_states": 0,
+  "docking_runs": 0,
+  "candidate_promotions": 0,
+  "new_models_predictions_refinement_coordinate_transfer_or_docking": 0,
+  "next_modeling_scope": "not_authorized",
+  "claim_boundaries_verified": true
+}

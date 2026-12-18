@@ -1,0 +1,371 @@
+{
+  "schema": "reversible-iris-color-change/bace2-donor-census-blockers/1",
+  "status": "BACE2_DONOR_CENSUS_COMPLETE_NO_MODELING_OR_DOCKING",
+  "wave13_blockers_total": 19,
+  "wave13_blockers_remaining": 19,
+  "wave13_blockers": [
+    {
+      "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "chain": "A",
+      "range": "A157-168",
+      "residues": [
+        "A:ALA:157",
+        "A:GLY:158",
+        "A:PHE:159",
+        "A:PRO:160",
+        "A:LEU:161",
+        "A:ASN:162",
+        "A:GLN:163",
+        "A:SER:164",
+        "A:GLU:165",
+        "A:VAL:166",
+        "A:LEU:167",
+        "A:ALA:168"
+      ],
+      "reason": "internal gap lacks deposited segment coordinates, conservative segment-envelope/box analysis and sensitivity control",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif"
+    },
+    {
+      "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "chain": "A",
+      "residue_id": "A:LYS:9",
+      "missing_heavy_atoms": [
+        "CD",
+        "CE",
+        "CG",
+        "NZ"
+      ],
+      "regions": [
+        "10s_loop",
+        "pocket_observed_8A",
+        "control_box"
+      ],
+      "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif"
+    },
+    {
+      "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "chain": "A",
+      "residue_id": "A:GLN:73",
+      "missing_heavy_atoms": [
+        "CB",
+        "CD",
+        "CG",
+        "NE2",
+        "OE1"
+      ],
+      "regions": [
+        "flap",
+        "pocket_observed_8A",
+        "control_box"
+      ],
+      "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif"
+    },
+    {
+      "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "chain": "A",
+      "residue_id": "A:GLU:310",
+      "missing_heavy_atoms": [
+        "CD",
+        "CG",
+        "OE1",
+        "OE2"
+      ],
+      "regions": [
+        "control_box"
+      ],
+      "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif"
+    },
+    {
+      "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "range": "A176-182",
+      "residues": [
+        "A:PRO:176",
+        "A:VAL:177",
+        "A:ALA:178",
+        "A:GLY:179",
+        "A:SER:180",
+        "A:GLY:181",
+        "A:THR:182"
+      ],
+      "reason": "internal gap lacks deposited segment coordinates, conservative segment-envelope/box analysis and sensitivity control",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "range": "A286-287",
+      "residues": [
+        "A:SER:286",
+        "A:GLU:287"
+      ],
+      "reason": "internal gap lacks deposited segment coordinates, conservative segment-envelope/box analysis and sensitivity control",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "range": "A323-329",
+      "residues": [
+        "A:MET:323",
+        "A:GLY:324",
+        "A:ALA:325",
+        "A:GLY:326",
+        "A:LEU:327",
+        "A:ASN:328",
+        "A:TYR:329"
+      ],
+      "reason": "internal gap lacks deposited segment coordinates, conservative segment-envelope/box analysis and sensitivity control",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue_id": "A:ARG:28",
+      "missing_heavy_atoms": [
+        "CZ",
+        "NE",
+        "NH1",
+        "NH2"
+      ],
+      "regions": [
+        "10s_loop",
+        "native_contact",
+        "pocket_observed_8A",
+        "control_box"
+      ],
+      "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue_id": "A:TYR:63",
+      "missing_heavy_atoms": [
+        "CD1",
+        "CD2",
+        "CE1",
+        "CE2",
+        "CG",
+        "CZ",
+        "OH"
+      ],
+      "regions": [
+        "control_box"
+      ],
+      "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue_id": "A:LYS:86",
+      "missing_heavy_atoms": [
+        "CE",
+        "NZ"
+      ],
+      "regions": [
+        "flap",
+        "pocket_observed_8A",
+        "control_box"
+      ],
+      "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue_id": "A:GLN:89",
+      "missing_heavy_atoms": [
+        "CD",
+        "CG",
+        "NE2",
+        "OE1"
+      ],
+      "regions": [
+        "flap",
+        "pocket_observed_8A",
+        "control_box"
+      ],
+      "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue_id": "A:GLU:122",
+      "missing_heavy_atoms": [
+        "CD",
+        "OE1",
+        "OE2"
+      ],
+      "regions": [
+        "pocket_observed_8A",
+        "control_box"
+      ],
+      "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue_id": "A:LEU:126",
+      "missing_heavy_atoms": [
+        "CD1",
+        "CD2"
+      ],
+      "regions": [
+        "pocket_observed_8A",
+        "control_box"
+      ],
+      "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue_id": "A:LYS:130",
+      "missing_heavy_atoms": [
+        "NZ"
+      ],
+      "regions": [
+        "control_box"
+      ],
+      "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue_id": "A:THR:340",
+      "missing_heavy_atoms": [
+        "CG2",
+        "OG1"
+      ],
+      "regions": [
+        "control_box"
+      ],
+      "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "NATIVE_CONTACT_ALTLOC_STATE_UNRESOLVED",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue_id": "A:ILE:134",
+      "altlocs": [
+        "A",
+        "B"
+      ],
+      "reason": "complete 0.5/0.5 A/B states have state-specific native chemistry; no averaging, alphabetical promotion or global-conformer inference",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "NATIVE_CONTACT_ALTLOC_STATE_UNRESOLVED",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue_id": "A:THR:245",
+      "altlocs": [
+        "A",
+        "B"
+      ],
+      "reason": "complete 0.5/0.5 A/B states have state-specific native chemistry; no averaging, alphabetical promotion or global-conformer inference",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "OTHER_ALTLOC_COHERENCE_UNRESOLVED",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "residue_ids": [
+        "A:GLU:33",
+        "A:ILE:36",
+        "A:GLN:44",
+        "A:VAL:101",
+        "A:SER:110",
+        "A:THR:141",
+        "A:SER:148",
+        "A:THR:158",
+        "A:MET:168",
+        "A:SER:265",
+        "A:ARG:307",
+        "A:GLN:320",
+        "A:GLU:373"
+      ],
+      "reason": "13 additional complete 0.5/0.5 altloc residues are audited, not declared irrelevant; global coherence and state admission remain unresolved",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    },
+    {
+      "code": "PARTIAL_OCCUPANCY_WATERS_NOT_ADMITTED",
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "chain": "A",
+      "water_ids": [
+        "A:HOH:501:O:blank",
+        "A:HOH:636:O:blank",
+        "A:HOH:684:O:blank",
+        "A:HOH:702:O:blank",
+        "A:HOH:756:O:blank",
+        "A:HOH:779:O:blank",
+        "A:HOH:798:O:blank",
+        "A:HOH:800:O:blank",
+        "A:HOH:801:O:blank",
+        "A:HOH:807:O:blank",
+        "A:HOH:821:O:blank",
+        "A:HOH:850:O:blank",
+        "A:HOH:854:O:blank"
+      ],
+      "reason": "13 occupancy-0.5 waters are excluded by full identity in every candidate variant; occupancy is never rewritten to 1.0",
+      "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+    }
+  ],
+  "all_19_blockers_independently_unresolved": true,
+  "local_donor_coordinates_do_not_clear": [
+    "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+    "native_7D5B_geometry",
+    "transferability",
+    "water_state_coherence",
+    "modeling_readiness",
+    "docking_readiness"
+  ],
+  "atom_complete_coordinates_are_not_native_geometry": true,
+  "eligible_state_count": 0,
+  "docking_run_count": 0,
+  "candidate_promotion_count": 0,
+  "next_modeling_scope": "not_authorized"
+}

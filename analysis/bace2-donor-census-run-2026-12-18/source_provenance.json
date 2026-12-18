@@ -1,0 +1,921 @@
+{
+  "schema": "reversible-iris-color-change/bace2-donor-census-source-provenance/1",
+  "raw_directory": "analysis/bace2-donor-census-raw-2026-12-18",
+  "raw_mmcif_file_count": 11,
+  "structures": {
+    "2EWY": {
+      "pdb_id": "2EWY",
+      "title": "Crystal structure of human BACE2 in complex with a hydroxyethylenamine transition-state inhibitor",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 3.1,
+      "deposition_date": "2005-11-07",
+      "current_revision": {
+        "ordinal": "5",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "4",
+        "revision_date": "2024-11-20"
+      },
+      "revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2006-11-07"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2008-05-01"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2011-07-13"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "3",
+          "revision_date": "2023-08-23"
+        },
+        {
+          "ordinal": "5",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "4",
+          "revision_date": "2024-11-20"
+        }
+      ],
+      "uniprot_accessions": [
+        "Q9Y5Z0"
+      ],
+      "entity_id": "1",
+      "entity_description": "Beta-secretase 2",
+      "entity_pdbx_mutation": "",
+      "entity_sequence_length": 383,
+      "entity_sequence_one_letter_sha256": "2a5c89440008197e02b6550b3304a8a035dc30bebb18b72900353fe42032c33d",
+      "entity_sequence_three_letter_sha256": "3b930c913ebaff85475d891e9e3586adc986e5c29f49cb5b889b3b3df4b73d4a",
+      "full_entity_sequences_and_revision_source": "analysis/bace2-donor-census-raw-2026-12-18/results/source_provenance.json",
+      "receptor_auth_chains": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "model_numbers_deposited": [
+        "1"
+      ],
+      "coordinate_model_reviewed": 1,
+      "download": {
+        "pdb_id": "2EWY",
+        "requested_url": "https://files.rcsb.org/download/2EWY.cif",
+        "effective_url": "https://files.rcsb.org/download/2EWY.cif",
+        "http_status": "200",
+        "redirect_count": 0,
+        "retrieval_method": "curl -q --fail --silent --show-error --location HTTPS GET; no alternate source or revision fallback",
+        "started_at_utc": "2026-12-18T10:22:48.048989Z",
+        "retrieved_at_utc": "2026-12-18T10:22:48.550291Z",
+        "retrieval_succeeded": true,
+        "raw_mmcif_path": "analysis/bace2-donor-census-raw-2026-12-18/sources/2EWY.cif",
+        "raw_mmcif_bytes": 1227051,
+        "raw_mmcif_sha256": "3974990f732acdcdb9f3af36eb604f249f00201d7604edda5f5fde5eef11417a",
+        "response_headers_path": "analysis/bace2-donor-census-raw-2026-12-18/logs/2EWY.response-headers.txt",
+        "curl_stderr": "",
+        "failure": null
+      },
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false
+    },
+    "3ZKG": {
+      "pdb_id": "3ZKG",
+      "title": "BACE2 MUTANT APO STRUCTURE",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.9,
+      "deposition_date": "2013-01-23",
+      "current_revision": {
+        "ordinal": "4",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "3",
+        "revision_date": "2024-11-06"
+      },
+      "revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2013-05-29"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2013-06-05"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2023-12-20"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "3",
+          "revision_date": "2024-11-06"
+        }
+      ],
+      "uniprot_accessions": [
+        "Q9Y5Z0"
+      ],
+      "entity_id": "1",
+      "entity_description": "BETA-SECRETASE 2",
+      "entity_pdbx_mutation": "YES",
+      "entity_sequence_length": 386,
+      "entity_sequence_one_letter_sha256": "e83ff3ad6a14bd02a205e021cf82a6062e172f84760cb0b265cbf157f4cdf119",
+      "entity_sequence_three_letter_sha256": "d5f0b2521b50faccdf9cb3f2343074593a0854566df60d1877d281eb2495331c",
+      "full_entity_sequences_and_revision_source": "analysis/bace2-donor-census-raw-2026-12-18/results/source_provenance.json",
+      "receptor_auth_chains": [
+        "A",
+        "B"
+      ],
+      "model_numbers_deposited": [
+        "1"
+      ],
+      "coordinate_model_reviewed": 1,
+      "download": {
+        "pdb_id": "3ZKG",
+        "requested_url": "https://files.rcsb.org/download/3ZKG.cif",
+        "effective_url": "https://files.rcsb.org/download/3ZKG.cif",
+        "http_status": "200",
+        "redirect_count": 0,
+        "retrieval_method": "curl -q --fail --silent --show-error --location HTTPS GET; no alternate source or revision fallback",
+        "started_at_utc": "2026-12-18T10:22:48.551881Z",
+        "retrieved_at_utc": "2026-12-18T10:22:49.303269Z",
+        "retrieval_succeeded": true,
+        "raw_mmcif_path": "analysis/bace2-donor-census-raw-2026-12-18/sources/3ZKG.cif",
+        "raw_mmcif_bytes": 648876,
+        "raw_mmcif_sha256": "1638ff0acf50f536014aa7235a4994f2967ff045bde1693b85847bf093a66c43",
+        "response_headers_path": "analysis/bace2-donor-census-raw-2026-12-18/logs/3ZKG.response-headers.txt",
+        "curl_stderr": "",
+        "failure": null
+      },
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false
+    },
+    "3ZKI": {
+      "pdb_id": "3ZKI",
+      "title": "BACE2 MUTANT STRUCTURE WITH LIGAND",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 2.4,
+      "deposition_date": "2013-01-23",
+      "current_revision": {
+        "ordinal": "4",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "3",
+        "revision_date": "2024-11-20"
+      },
+      "revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2013-05-29"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2013-06-05"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2023-12-20"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "3",
+          "revision_date": "2024-11-20"
+        }
+      ],
+      "uniprot_accessions": [
+        "Q9Y5Z0"
+      ],
+      "entity_id": "1",
+      "entity_description": "BETA-SECRETASE 2",
+      "entity_pdbx_mutation": "YES",
+      "entity_sequence_length": 386,
+      "entity_sequence_one_letter_sha256": "e83ff3ad6a14bd02a205e021cf82a6062e172f84760cb0b265cbf157f4cdf119",
+      "entity_sequence_three_letter_sha256": "d5f0b2521b50faccdf9cb3f2343074593a0854566df60d1877d281eb2495331c",
+      "full_entity_sequences_and_revision_source": "analysis/bace2-donor-census-raw-2026-12-18/results/source_provenance.json",
+      "receptor_auth_chains": [
+        "A",
+        "B"
+      ],
+      "model_numbers_deposited": [
+        "1"
+      ],
+      "coordinate_model_reviewed": 1,
+      "download": {
+        "pdb_id": "3ZKI",
+        "requested_url": "https://files.rcsb.org/download/3ZKI.cif",
+        "effective_url": "https://files.rcsb.org/download/3ZKI.cif",
+        "http_status": "200",
+        "redirect_count": 0,
+        "retrieval_method": "curl -q --fail --silent --show-error --location HTTPS GET; no alternate source or revision fallback",
+        "started_at_utc": "2026-12-18T10:22:49.304336Z",
+        "retrieved_at_utc": "2026-12-18T10:22:49.931234Z",
+        "retrieval_succeeded": true,
+        "raw_mmcif_path": "analysis/bace2-donor-census-raw-2026-12-18/sources/3ZKI.cif",
+        "raw_mmcif_bytes": 655393,
+        "raw_mmcif_sha256": "0713fde42d23b2b9610aecfd34e838ed25e31336b77147f41f30bf72534500dd",
+        "response_headers_path": "analysis/bace2-donor-census-raw-2026-12-18/logs/3ZKI.response-headers.txt",
+        "curl_stderr": "",
+        "failure": null
+      },
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false
+    },
+    "3ZKQ": {
+      "pdb_id": "3ZKQ",
+      "title": "BACE2 XAPERONE COMPLEX",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.51,
+      "deposition_date": "2013-01-24",
+      "current_revision": {
+        "ordinal": "4",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "3",
+        "revision_date": "2024-11-20"
+      },
+      "revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2013-05-29"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2013-07-03"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2023-12-20"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "3",
+          "revision_date": "2024-11-20"
+        }
+      ],
+      "uniprot_accessions": [
+        "Q9Y5Z0"
+      ],
+      "entity_id": "1",
+      "entity_description": "BETA-SECRETASE 2",
+      "entity_pdbx_mutation": "",
+      "entity_sequence_length": 386,
+      "entity_sequence_one_letter_sha256": "2a01be4427f54320a69b172ef64d60ad1e5c2e107d68dadd8308bccb9d272138",
+      "entity_sequence_three_letter_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+      "full_entity_sequences_and_revision_source": "analysis/bace2-donor-census-raw-2026-12-18/results/source_provenance.json",
+      "receptor_auth_chains": [
+        "A"
+      ],
+      "model_numbers_deposited": [
+        "1"
+      ],
+      "coordinate_model_reviewed": 1,
+      "download": {
+        "pdb_id": "3ZKQ",
+        "requested_url": "https://files.rcsb.org/download/3ZKQ.cif",
+        "effective_url": "https://files.rcsb.org/download/3ZKQ.cif",
+        "http_status": "200",
+        "redirect_count": 0,
+        "retrieval_method": "curl -q --fail --silent --show-error --location HTTPS GET; no alternate source or revision fallback",
+        "started_at_utc": "2026-12-18T10:22:49.931975Z",
+        "retrieved_at_utc": "2026-12-18T10:22:50.093103Z",
+        "retrieval_succeeded": true,
+        "raw_mmcif_path": "analysis/bace2-donor-census-raw-2026-12-18/sources/3ZKQ.cif",
+        "raw_mmcif_bytes": 490411,
+        "raw_mmcif_sha256": "173592bd96890144653dc043b6073c3af23cd5c1348777a3fd470855767889c0",
+        "response_headers_path": "analysis/bace2-donor-census-raw-2026-12-18/logs/3ZKQ.response-headers.txt",
+        "curl_stderr": "",
+        "failure": null
+      },
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false
+    },
+    "3ZKS": {
+      "pdb_id": "3ZKS",
+      "title": "BACE2 XAPERONE COMPLEX WITH INHIBITOR",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 2.11,
+      "deposition_date": "2013-01-24",
+      "current_revision": {
+        "ordinal": "4",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "3",
+        "revision_date": "2024-11-20"
+      },
+      "revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2013-05-29"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2013-06-05"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2023-12-20"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "3",
+          "revision_date": "2024-11-20"
+        }
+      ],
+      "uniprot_accessions": [
+        "Q9Y5Z0"
+      ],
+      "entity_id": "1",
+      "entity_description": "BETA-SECRETASE 2",
+      "entity_pdbx_mutation": "",
+      "entity_sequence_length": 386,
+      "entity_sequence_one_letter_sha256": "2a01be4427f54320a69b172ef64d60ad1e5c2e107d68dadd8308bccb9d272138",
+      "entity_sequence_three_letter_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+      "full_entity_sequences_and_revision_source": "analysis/bace2-donor-census-raw-2026-12-18/results/source_provenance.json",
+      "receptor_auth_chains": [
+        "A"
+      ],
+      "model_numbers_deposited": [
+        "1"
+      ],
+      "coordinate_model_reviewed": 1,
+      "download": {
+        "pdb_id": "3ZKS",
+        "requested_url": "https://files.rcsb.org/download/3ZKS.cif",
+        "effective_url": "https://files.rcsb.org/download/3ZKS.cif",
+        "http_status": "200",
+        "redirect_count": 0,
+        "retrieval_method": "curl -q --fail --silent --show-error --location HTTPS GET; no alternate source or revision fallback",
+        "started_at_utc": "2026-12-18T10:22:50.093741Z",
+        "retrieved_at_utc": "2026-12-18T10:22:50.501267Z",
+        "retrieval_succeeded": true,
+        "raw_mmcif_path": "analysis/bace2-donor-census-raw-2026-12-18/sources/3ZKS.cif",
+        "raw_mmcif_bytes": 438411,
+        "raw_mmcif_sha256": "c7ed1216ede8eba4de5a7324e42772ebda6e29c42117248724bcba2084c15846",
+        "response_headers_path": "analysis/bace2-donor-census-raw-2026-12-18/logs/3ZKS.response-headers.txt",
+        "curl_stderr": "",
+        "failure": null
+      },
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false
+    },
+    "3ZKX": {
+      "pdb_id": "3ZKX",
+      "title": "TERNARY BACE2 XAPERONE COMPLEX",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 2.37,
+      "deposition_date": "2013-01-25",
+      "current_revision": {
+        "ordinal": "4",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "3",
+        "revision_date": "2024-11-20"
+      },
+      "revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2013-05-29"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2013-06-05"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2023-12-20"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "3",
+          "revision_date": "2024-11-20"
+        }
+      ],
+      "uniprot_accessions": [
+        "Q9Y5Z0"
+      ],
+      "entity_id": "1",
+      "entity_description": "BETA-SECRETASE 2",
+      "entity_pdbx_mutation": "YES",
+      "entity_sequence_length": 386,
+      "entity_sequence_one_letter_sha256": "e83ff3ad6a14bd02a205e021cf82a6062e172f84760cb0b265cbf157f4cdf119",
+      "entity_sequence_three_letter_sha256": "d5f0b2521b50faccdf9cb3f2343074593a0854566df60d1877d281eb2495331c",
+      "full_entity_sequences_and_revision_source": "analysis/bace2-donor-census-raw-2026-12-18/results/source_provenance.json",
+      "receptor_auth_chains": [
+        "A"
+      ],
+      "model_numbers_deposited": [
+        "1"
+      ],
+      "coordinate_model_reviewed": 1,
+      "download": {
+        "pdb_id": "3ZKX",
+        "requested_url": "https://files.rcsb.org/download/3ZKX.cif",
+        "effective_url": "https://files.rcsb.org/download/3ZKX.cif",
+        "http_status": "200",
+        "redirect_count": 0,
+        "retrieval_method": "curl -q --fail --silent --show-error --location HTTPS GET; no alternate source or revision fallback",
+        "started_at_utc": "2026-12-18T10:22:50.501963Z",
+        "retrieved_at_utc": "2026-12-18T10:22:51.007125Z",
+        "retrieval_succeeded": true,
+        "raw_mmcif_path": "analysis/bace2-donor-census-raw-2026-12-18/sources/3ZKX.cif",
+        "raw_mmcif_bytes": 942616,
+        "raw_mmcif_sha256": "adf9bb85f69275e6b5ca679af6638209274df55702d98802c906efe8dd0699bc",
+        "response_headers_path": "analysis/bace2-donor-census-raw-2026-12-18/logs/3ZKX.response-headers.txt",
+        "curl_stderr": "",
+        "failure": null
+      },
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false
+    },
+    "3ZL7": {
+      "pdb_id": "3ZL7",
+      "title": "BACE2 FYNOMER COMPLEX",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 3.2,
+      "deposition_date": "2013-01-28",
+      "current_revision": {
+        "ordinal": "4",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "3",
+        "revision_date": "2024-11-13"
+      },
+      "revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2013-05-29"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2013-06-05"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2023-12-20"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "3",
+          "revision_date": "2024-11-13"
+        }
+      ],
+      "uniprot_accessions": [
+        "Q9Y5Z0"
+      ],
+      "entity_id": "1",
+      "entity_description": "BETA-SECRETASE 2",
+      "entity_pdbx_mutation": "YES",
+      "entity_sequence_length": 386,
+      "entity_sequence_one_letter_sha256": "e83ff3ad6a14bd02a205e021cf82a6062e172f84760cb0b265cbf157f4cdf119",
+      "entity_sequence_three_letter_sha256": "d5f0b2521b50faccdf9cb3f2343074593a0854566df60d1877d281eb2495331c",
+      "full_entity_sequences_and_revision_source": "analysis/bace2-donor-census-raw-2026-12-18/results/source_provenance.json",
+      "receptor_auth_chains": [
+        "A"
+      ],
+      "model_numbers_deposited": [
+        "1"
+      ],
+      "coordinate_model_reviewed": 1,
+      "download": {
+        "pdb_id": "3ZL7",
+        "requested_url": "https://files.rcsb.org/download/3ZL7.cif",
+        "effective_url": "https://files.rcsb.org/download/3ZL7.cif",
+        "http_status": "200",
+        "redirect_count": 0,
+        "retrieval_method": "curl -q --fail --silent --show-error --location HTTPS GET; no alternate source or revision fallback",
+        "started_at_utc": "2026-12-18T10:22:51.008240Z",
+        "retrieved_at_utc": "2026-12-18T10:22:51.392876Z",
+        "retrieval_succeeded": true,
+        "raw_mmcif_path": "analysis/bace2-donor-census-raw-2026-12-18/sources/3ZL7.cif",
+        "raw_mmcif_bytes": 386993,
+        "raw_mmcif_sha256": "a4554060f997ecdfb41f696690e7cd8c76f45db96f4520b821b1098dba7b2121",
+        "response_headers_path": "analysis/bace2-donor-census-raw-2026-12-18/logs/3ZL7.response-headers.txt",
+        "curl_stderr": "",
+        "failure": null
+      },
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false
+    },
+    "3ZLQ": {
+      "pdb_id": "3ZLQ",
+      "title": "BACE2 XAPERONE COMPLEX",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 2.1,
+      "deposition_date": "2013-02-04",
+      "current_revision": {
+        "ordinal": "4",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "3",
+        "revision_date": "2024-10-23"
+      },
+      "revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2013-05-01"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2013-05-22"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2013-06-05"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "3",
+          "revision_date": "2024-10-23"
+        }
+      ],
+      "uniprot_accessions": [
+        "Q9Y5Z0"
+      ],
+      "entity_id": "1",
+      "entity_description": "BETA-SECRETASE 2",
+      "entity_pdbx_mutation": "YES",
+      "entity_sequence_length": 386,
+      "entity_sequence_one_letter_sha256": "e83ff3ad6a14bd02a205e021cf82a6062e172f84760cb0b265cbf157f4cdf119",
+      "entity_sequence_three_letter_sha256": "d5f0b2521b50faccdf9cb3f2343074593a0854566df60d1877d281eb2495331c",
+      "full_entity_sequences_and_revision_source": "analysis/bace2-donor-census-raw-2026-12-18/results/source_provenance.json",
+      "receptor_auth_chains": [
+        "A",
+        "B"
+      ],
+      "model_numbers_deposited": [
+        "1"
+      ],
+      "coordinate_model_reviewed": 1,
+      "download": {
+        "pdb_id": "3ZLQ",
+        "requested_url": "https://files.rcsb.org/download/3ZLQ.cif",
+        "effective_url": "https://files.rcsb.org/download/3ZLQ.cif",
+        "http_status": "200",
+        "redirect_count": 0,
+        "retrieval_method": "curl -q --fail --silent --show-error --location HTTPS GET; no alternate source or revision fallback",
+        "started_at_utc": "2026-12-18T10:22:51.393437Z",
+        "retrieved_at_utc": "2026-12-18T10:22:51.852299Z",
+        "retrieval_succeeded": true,
+        "raw_mmcif_path": "analysis/bace2-donor-census-raw-2026-12-18/sources/3ZLQ.cif",
+        "raw_mmcif_bytes": 1441040,
+        "raw_mmcif_sha256": "0081da62db66f8142b75c965b5d845ffe73f86c0617e8b2c1f25d408fdb263a9",
+        "response_headers_path": "analysis/bace2-donor-census-raw-2026-12-18/logs/3ZLQ.response-headers.txt",
+        "curl_stderr": "",
+        "failure": null
+      },
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false
+    },
+    "4BEL": {
+      "pdb_id": "4BEL",
+      "title": "BACE2 XAPERONE COMPLEX",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.85,
+      "deposition_date": "2013-03-11",
+      "current_revision": {
+        "ordinal": "4",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "3",
+        "revision_date": "2024-10-16"
+      },
+      "revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2013-05-29"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2013-06-05"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2023-12-20"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "3",
+          "revision_date": "2024-10-16"
+        }
+      ],
+      "uniprot_accessions": [
+        "Q9Y5Z0"
+      ],
+      "entity_id": "1",
+      "entity_description": "BETA-SECRETASE 2",
+      "entity_pdbx_mutation": "",
+      "entity_sequence_length": 386,
+      "entity_sequence_one_letter_sha256": "2a01be4427f54320a69b172ef64d60ad1e5c2e107d68dadd8308bccb9d272138",
+      "entity_sequence_three_letter_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+      "full_entity_sequences_and_revision_source": "analysis/bace2-donor-census-raw-2026-12-18/results/source_provenance.json",
+      "receptor_auth_chains": [
+        "A",
+        "B"
+      ],
+      "model_numbers_deposited": [
+        "1"
+      ],
+      "coordinate_model_reviewed": 1,
+      "download": {
+        "pdb_id": "4BEL",
+        "requested_url": "https://files.rcsb.org/download/4BEL.cif",
+        "effective_url": "https://files.rcsb.org/download/4BEL.cif",
+        "http_status": "200",
+        "redirect_count": 0,
+        "retrieval_method": "curl -q --fail --silent --show-error --location HTTPS GET; no alternate source or revision fallback",
+        "started_at_utc": "2026-12-18T10:22:51.854111Z",
+        "retrieved_at_utc": "2026-12-18T10:22:52.238447Z",
+        "retrieval_succeeded": true,
+        "raw_mmcif_path": "analysis/bace2-donor-census-raw-2026-12-18/sources/4BEL.cif",
+        "raw_mmcif_bytes": 874894,
+        "raw_mmcif_sha256": "a2f41f8021363abd43d104af171e723af60bb3d3230f980593bfaf2e64af1837",
+        "response_headers_path": "analysis/bace2-donor-census-raw-2026-12-18/logs/4BEL.response-headers.txt",
+        "curl_stderr": "",
+        "failure": null
+      },
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false
+    },
+    "6UJ0": {
+      "pdb_id": "6UJ0",
+      "title": "Unbound BACE2 mutant structure",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 2.15,
+      "deposition_date": "2019-10-01",
+      "current_revision": {
+        "ordinal": "4",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "3",
+        "revision_date": "2024-10-23"
+      },
+      "revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2020-10-07"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2021-04-21"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2023-10-11"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "3",
+          "revision_date": "2024-10-23"
+        }
+      ],
+      "uniprot_accessions": [
+        "Q9Y5Z0"
+      ],
+      "entity_id": "1",
+      "entity_description": "Beta-secretase 2",
+      "entity_pdbx_mutation": "E269A",
+      "entity_sequence_length": 460,
+      "entity_sequence_one_letter_sha256": "62a6bdfe2ca3e2b3dac6559816c1b8f9f12b07f234f78d79a0180b1560b43b02",
+      "entity_sequence_three_letter_sha256": "de5a07459115cfb712bedddb55b8cda42a1d68f4c64a7b9927af2ecb4daeee82",
+      "full_entity_sequences_and_revision_source": "analysis/bace2-donor-census-raw-2026-12-18/results/source_provenance.json",
+      "receptor_auth_chains": [
+        "A",
+        "B"
+      ],
+      "model_numbers_deposited": [
+        "1"
+      ],
+      "coordinate_model_reviewed": 1,
+      "download": {
+        "pdb_id": "6UJ0",
+        "requested_url": "https://files.rcsb.org/download/6UJ0.cif",
+        "effective_url": "https://files.rcsb.org/download/6UJ0.cif",
+        "http_status": "200",
+        "redirect_count": 0,
+        "retrieval_method": "curl -q --fail --silent --show-error --location HTTPS GET; no alternate source or revision fallback",
+        "started_at_utc": "2026-12-18T10:22:52.239456Z",
+        "retrieved_at_utc": "2026-12-18T10:22:52.934798Z",
+        "retrieval_succeeded": true,
+        "raw_mmcif_path": "analysis/bace2-donor-census-raw-2026-12-18/sources/6UJ0.cif",
+        "raw_mmcif_bytes": 714395,
+        "raw_mmcif_sha256": "a4fa898ff198a0db62961371aef2e6bc2f439fde92968f801eeb91466d158ff7",
+        "response_headers_path": "analysis/bace2-donor-census-raw-2026-12-18/logs/6UJ0.response-headers.txt",
+        "curl_stderr": "",
+        "failure": null
+      },
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false
+    },
+    "6UJ1": {
+      "pdb_id": "6UJ1",
+      "title": "BACE2 mutant in complex with a macrocyclic compound",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 3.03,
+      "deposition_date": "2019-10-02",
+      "current_revision": {
+        "ordinal": "4",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "3",
+        "revision_date": "2024-11-06"
+      },
+      "revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2020-10-07"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2021-04-21"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2023-10-11"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "3",
+          "revision_date": "2024-11-06"
+        }
+      ],
+      "uniprot_accessions": [
+        "Q9Y5Z0"
+      ],
+      "entity_id": "1",
+      "entity_description": "Beta-secretase 2",
+      "entity_pdbx_mutation": "E269A",
+      "entity_sequence_length": 460,
+      "entity_sequence_one_letter_sha256": "62a6bdfe2ca3e2b3dac6559816c1b8f9f12b07f234f78d79a0180b1560b43b02",
+      "entity_sequence_three_letter_sha256": "de5a07459115cfb712bedddb55b8cda42a1d68f4c64a7b9927af2ecb4daeee82",
+      "full_entity_sequences_and_revision_source": "analysis/bace2-donor-census-raw-2026-12-18/results/source_provenance.json",
+      "receptor_auth_chains": [
+        "A",
+        "B"
+      ],
+      "model_numbers_deposited": [
+        "1"
+      ],
+      "coordinate_model_reviewed": 1,
+      "download": {
+        "pdb_id": "6UJ1",
+        "requested_url": "https://files.rcsb.org/download/6UJ1.cif",
+        "effective_url": "https://files.rcsb.org/download/6UJ1.cif",
+        "http_status": "200",
+        "redirect_count": 0,
+        "retrieval_method": "curl -q --fail --silent --show-error --location HTTPS GET; no alternate source or revision fallback",
+        "started_at_utc": "2026-12-18T10:22:52.935566Z",
+        "retrieved_at_utc": "2026-12-18T10:22:53.412682Z",
+        "retrieval_succeeded": true,
+        "raw_mmcif_path": "analysis/bace2-donor-census-raw-2026-12-18/sources/6UJ1.cif",
+        "raw_mmcif_bytes": 712357,
+        "raw_mmcif_sha256": "f48707c8bf1458f0d56d7b7a97b6490f1a45e3cea0dc35ee436d3fb1813b9672",
+        "response_headers_path": "analysis/bace2-donor-census-raw-2026-12-18/logs/6UJ1.response-headers.txt",
+        "curl_stderr": "",
+        "failure": null
+      },
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false
+    }
+  },
+  "raw_acquisition": {
+    "attempted": 11,
+    "successful": 11,
+    "failed": 0,
+    "failed_retrievals": [],
+    "failure_disposition": "analysis/bace2-donor-census-raw-2026-12-18/logs/failure-disposition.json",
+    "development_failures_resolved_retained": true
+  },
+  "complete_retrieval_logs": "analysis/bace2-donor-census-raw-2026-12-18/logs",
+  "source_retrieval_ledger": "analysis/bace2-donor-census-raw-2026-12-18/results/source_retrieval.json",
+  "historical_artifacts_modified": false,
+  "raw_structure_modifications_after_retrieval": false,
+  "generation_network_access": false,
+  "software_installed": false,
+  "coordinate_modeling_invoked": false,
+  "donor_coordinate_transfer_invoked": false,
+  "refinement_invoked": false,
+  "docking_engine_invoked": false
+}

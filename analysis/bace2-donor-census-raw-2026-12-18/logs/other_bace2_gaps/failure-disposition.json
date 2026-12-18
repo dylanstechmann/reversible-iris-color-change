@@ -1,0 +1,16 @@
+{
+  "schema": "bace2-new-donor-survey/other-gaps-failure-disposition/1",
+  "source_hash_failures": [],
+  "mapping_or_provenance_failures": [],
+  "coordinate_analysis_failures": [],
+  "independent_verification_failures": [],
+  "mutation_test_failures": [],
+  "development_failures_resolved": [
+    {
+      "component": "compact occupancy renderer",
+      "failure": "candidate-summary objects do not contain target_residues, causing a KeyError during occupancy annotation",
+      "disposition": "resolved by looking up the full chain record for candidate occupancy rendering; reran compact rendering successfully; coordinate ledgers and independent verification were unchanged"
+    }
+  ],
+  "final_status": "40/40 chain-region rows and 260/260 chain-residue records independently verified; 7/7 mutation checks passed; previous 60 A175-A183 evidence files remained hash-identical"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "bace2-new-donor-survey/failure-disposition/1",
+  "retrieval_failures": [],
+  "entry_provenance_or_mapping_failures": [],
+  "coordinate_analysis_failures": [],
+  "development_failures_resolved": [
+    {
+      "component": "initial Gemmi survey parser",
+      "failure": "raw=True retained multiline semicolon delimiters, causing the first canonical/entity_poly_seq consistency check to fail",
+      "disposition": "normalized only CIF delimiter/quote syntax, reran sequence/hash comparisons, and retained diagnostics in parse-entry-diagnostic.log and parse-entry-diagnostic-2.log; no source or residue substitution"
+    },
+    {
+      "component": "independent verifier scalar reader",
+      "failure": "initial reader did not accept a quoted scalar continued on the following line for _struct.title",
+      "disposition": "added standards-compatible continued-scalar handling and reran; no scientific result was inferred from the failed verifier run"
+    },
+    {
+      "component": "independent verifier category reader",
+      "failure": "initial verifier calls incorrectly included a leading underscore in category names, yielding an empty revision category",
+      "disposition": "corrected category names and reran the complete independent audit successfully"
+    }
+  ],
+  "final_status": "11/11 exact RCSB retrievals; 20/20 chain reviews; 180/180 target chain-residue records independently verified; final verification ok=true",
+  "failed_source_or_revision_substitutions": 0
+}

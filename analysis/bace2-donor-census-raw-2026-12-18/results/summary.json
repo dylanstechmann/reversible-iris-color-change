@@ -1,0 +1,40 @@
+{
+  "schema": "bace2-new-donor-survey/summary/1",
+  "generated_at_utc": "2026-12-18T10:32:13.221400Z",
+  "entry_count": 11,
+  "chain_count": 20,
+  "classification_counts": {
+    "no_mapped_coverage": 17,
+    "fragment_only": 3
+  },
+  "atom_complete_local_candidates": [],
+  "G179_T182_complete_chains": [],
+  "failures": [],
+  "claim_boundaries": {
+    "complete_donor_coordinates_are_observed_7D5B_coordinates": false,
+    "validated_native_like_target_geometry": false,
+    "wave13_INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE_cleared": false,
+    "wave13_blockers_total": 19,
+    "wave13_blockers_remaining": 19,
+    "eligible_states": 0,
+    "docking_runs": 0,
+    "redocking_gates_unchanged": true,
+    "models_consumed": 10,
+    "model_cap": 30,
+    "models_remaining": 20,
+    "new_models_predictions_refinement_docking_or_coordinate_transfer": 0,
+    "biological_or_docking_advancement_claimed": false,
+    "repository_files_modified": false,
+    "credentials_or_research_desk_used": false
+  },
+  "recommended_next_safe_step": "Preserve this read-only ledger. Before any coordinate transfer or promotion, obtain separate authorization for modeling plus independent geometry/native-like validation; do not treat local atom completeness as target-native geometry, blocker clearance, eligible states, or docking readiness.",
+  "artifacts": {
+    "ledger": "/tmp/bace2-new-donor-survey-2026-12-18/results/review_ledger.json",
+    "provenance": "/tmp/bace2-new-donor-survey-2026-12-18/results/source_provenance.json",
+    "mappings": "/tmp/bace2-new-donor-survey-2026-12-18/results/full_construct_mappings.json",
+    "chain_csv": "/tmp/bace2-new-donor-survey-2026-12-18/results/chain_coverage.csv",
+    "residue_csv": "/tmp/bace2-new-donor-survey-2026-12-18/results/target_residue_coverage.csv",
+    "survey_script": "/tmp/bace2-new-donor-survey-2026-12-18/scripts/survey_bace2_donors.py",
+    "acquisition_script": "/tmp/bace2-new-donor-survey-2026-12-18/scripts/fetch_mmcif.py"
+  }
+}

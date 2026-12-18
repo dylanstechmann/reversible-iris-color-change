@@ -1,0 +1,145 @@
+{
+  "schema": "reversible-iris-color-change/bace2-donor-census-summary/1",
+  "status": "BACE2_DONOR_CENSUS_COMPLETE_NO_MODELING_OR_DOCKING",
+  "new_experimental_entry_count": 11,
+  "new_receptor_chain_count": 20,
+  "chain_region_record_count": 60,
+  "target_chain_residue_record_count": 440,
+  "region_residue_counts": {
+    "A175_A183_GSGT": 180,
+    "A285_A288_NSET": 80,
+    "A322_A330_MMGAGLNYE": 180
+  },
+  "classification_counts": {
+    "A175_A183_GSGT": {
+      "no_mapped_coverage": 17,
+      "fragment_only": 3
+    },
+    "A285_A288_NSET": {
+      "atom_complete_local_candidate_requires_modeling_and_independent_validation": 12,
+      "no_mapped_coverage": 7,
+      "fragment_only": 1
+    },
+    "A322_A330_MMGAGLNYE": {
+      "atom_complete_local_candidate_requires_modeling_and_independent_validation": 6,
+      "fragment_only": 11,
+      "no_mapped_coverage": 3
+    }
+  },
+  "atom_complete_local_candidates": {
+    "A175_A183_GSGT": [],
+    "A285_A288_NSET": [
+      {
+        "pdb_id": "2EWY",
+        "chain": "A",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "2EWY",
+        "chain": "B",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "2EWY",
+        "chain": "C",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "2EWY",
+        "chain": "D",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "3ZKQ",
+        "chain": "A",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "3ZKX",
+        "chain": "A",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "3ZL7",
+        "chain": "A",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "3ZLQ",
+        "chain": "A",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "3ZLQ",
+        "chain": "B",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "6UJ0",
+        "chain": "A",
+        "full_including_flanks_complete": false
+      },
+      {
+        "pdb_id": "6UJ0",
+        "chain": "B",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "6UJ1",
+        "chain": "A",
+        "full_including_flanks_complete": true
+      }
+    ],
+    "A322_A330_MMGAGLNYE": [
+      {
+        "pdb_id": "2EWY",
+        "chain": "A",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "2EWY",
+        "chain": "B",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "2EWY",
+        "chain": "C",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "2EWY",
+        "chain": "D",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "3ZLQ",
+        "chain": "A",
+        "full_including_flanks_complete": true
+      },
+      {
+        "pdb_id": "3ZLQ",
+        "chain": "B",
+        "full_including_flanks_complete": true
+      }
+    ]
+  },
+  "G179_S180_unobserved_in_all_20_new_chains": true,
+  "full_P176_T182_or_G179_T182_chain_count": 0,
+  "NSET_full_including_flanks_complete_count": 11,
+  "N285_missing_only_in_6UJ0A_among_12_core_complete_chains": true,
+  "MMGAGLNYE_full_including_flanks_complete_count": 6,
+  "combined_experimental_Q9Y5Z0_entity_count": 19,
+  "prior_experimental_Q9Y5Z0_entity_count": 8,
+  "predicted_not_experimental_counted_as_donor": false,
+  "wave13_blockers_total": 19,
+  "wave13_blockers_remaining": 19,
+  "models_consumed_total": 10,
+  "model_cap": 30,
+  "models_remaining": 20,
+  "new_models_predictions_refinement_coordinate_transfer_or_docking": 0,
+  "eligible_states": 0,
+  "docking_runs": 0,
+  "candidate_promotions": 0,
+  "redocking_gates_unchanged": true,
+  "next_modeling_scope": "not_authorized"
+}

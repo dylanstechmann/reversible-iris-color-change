@@ -1,0 +1,105 @@
+{
+  "schema": "reversible-iris-color-change/bace2-donor-census-mutation-tests/1",
+  "baseline_verification_ok": true,
+  "case_count": 12,
+  "passed_count": 12,
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "swapped_residues",
+      "expected_error_substring": "286 required count",
+      "detected": true,
+      "verifier_error": "2EWY A 286 required count",
+      "passed": true
+    },
+    {
+      "case": "missing_atoms",
+      "expected_error_substring": "286 deposited count",
+      "detected": true,
+      "verifier_error": "2EWY A 286 deposited count",
+      "passed": true
+    },
+    {
+      "case": "zero_occupancy",
+      "expected_error_substring": "286 positive count",
+      "detected": true,
+      "verifier_error": "2EWY A 286 positive count",
+      "passed": true
+    },
+    {
+      "case": "altloc_union",
+      "expected_error_substring": "286 separate states",
+      "detected": true,
+      "verifier_error": "2EWY A 286 separate states",
+      "passed": true
+    },
+    {
+      "case": "wrong_mapping",
+      "expected_error_substring": "A286: explicit map",
+      "detected": true,
+      "verifier_error": "2EWY A A286: explicit map",
+      "passed": true
+    },
+    {
+      "case": "source_hash_change",
+      "expected_error_substring": "2EWY: source hash/bytes",
+      "detected": true,
+      "verifier_error": "2EWY: source hash/bytes",
+      "passed": true
+    },
+    {
+      "case": "omitted_chain",
+      "expected_error_substring": "omitted or additional chains",
+      "detected": true,
+      "verifier_error": "A285_A288_NSET: omitted or additional chains",
+      "passed": true
+    },
+    {
+      "case": "raw_source_byte_change",
+      "detected": true,
+      "verifier_error": "raw artifact hash/byte drift",
+      "passed": true
+    },
+    {
+      "case": "raw_artifact_deletion",
+      "detected": true,
+      "verifier_error": "raw evidence exact inventory drift",
+      "passed": true
+    },
+    {
+      "case": "stale_receipt",
+      "detected": true,
+      "verifier_error": "stale receipt wave/date/identity/status drift",
+      "passed": true
+    },
+    {
+      "case": "contradictory_receipt",
+      "detected": true,
+      "verifier_error": "receipt count/cap/claim accounting drift",
+      "passed": true
+    },
+    {
+      "case": "report_tampering",
+      "detected": true,
+      "verifier_error": "canonical report SHA-256 mismatch",
+      "passed": true
+    }
+  ],
+  "temporary_mutated_dossiers_retained": false,
+  "raw_sources_modified": false,
+  "historical_artifacts_modified": false,
+  "required_mutation_coverage": [
+    "swapped_residues",
+    "missing_atoms",
+    "zero_occupancy",
+    "altloc_union",
+    "wrong_mapping",
+    "source_hash_change",
+    "raw_source_byte_change",
+    "omitted_chain",
+    "stale_receipt",
+    "contradictory_receipt",
+    "report_tampering",
+    "raw_artifact_deletion"
+  ]
+}

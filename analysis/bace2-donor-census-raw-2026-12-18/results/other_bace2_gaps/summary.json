@@ -1,0 +1,131 @@
+{
+  "schema": "bace2-new-donor-survey/other-gaps-summary/1",
+  "generated_at_utc": "2026-12-18T10:52:10.346510Z",
+  "regions": {
+    "A285_A288_NSET": {
+      "classification_counts": {
+        "atom_complete_local_candidate_requires_modeling_and_independent_validation": 12,
+        "no_mapped_coverage": 7,
+        "fragment_only": 1
+      },
+      "atom_complete_local_candidates": [
+        {
+          "pdb_id": "2EWY",
+          "chain": "A",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "2EWY",
+          "chain": "B",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "2EWY",
+          "chain": "C",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "2EWY",
+          "chain": "D",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "3ZKQ",
+          "chain": "A",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "3ZKX",
+          "chain": "A",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "3ZL7",
+          "chain": "A",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "3ZLQ",
+          "chain": "A",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "3ZLQ",
+          "chain": "B",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "6UJ0",
+          "chain": "A",
+          "full_including_flanks_complete": false
+        },
+        {
+          "pdb_id": "6UJ0",
+          "chain": "B",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "6UJ1",
+          "chain": "A",
+          "full_including_flanks_complete": true
+        }
+      ]
+    },
+    "A322_A330_MMGAGLNYE": {
+      "classification_counts": {
+        "atom_complete_local_candidate_requires_modeling_and_independent_validation": 6,
+        "fragment_only": 11,
+        "no_mapped_coverage": 3
+      },
+      "atom_complete_local_candidates": [
+        {
+          "pdb_id": "2EWY",
+          "chain": "A",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "2EWY",
+          "chain": "B",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "2EWY",
+          "chain": "C",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "2EWY",
+          "chain": "D",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "3ZLQ",
+          "chain": "A",
+          "full_including_flanks_complete": true
+        },
+        {
+          "pdb_id": "3ZLQ",
+          "chain": "B",
+          "full_including_flanks_complete": true
+        }
+      ]
+    }
+  },
+  "chain_count_per_region": 20,
+  "target_chain_residue_counts": {
+    "A285_A288_NSET": 80,
+    "A322_A330_MMGAGLNYE": 180
+  },
+  "new_structures_fetched": 0,
+  "previous_A175_A183_results_modified": false,
+  "wave13_blockers_total": 19,
+  "wave13_blockers_remaining": 19,
+  "eligible_states": 0,
+  "docking_runs": 0,
+  "redocking_gates_unchanged": true,
+  "models_consumed": 10,
+  "model_cap": 30,
+  "models_remaining": 20,
+  "predictions_modeling_refinement_docking_coordinate_transfer": 0,
+  "biological_or_docking_advancement_claimed": false
+}
