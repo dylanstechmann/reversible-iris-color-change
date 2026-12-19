@@ -324,6 +324,42 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertFalse(bad["dossiers"][0]["hash_matches"])
         self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
 
+    def test_additive_wave19_raw_state_audit_receipt_stays_outside_unified_and_detects_mismatch(self) -> None:
+        receipt_path = REPO_ROOT / "analysis" / "bace2-raw-state-audit-run-2026-12-19" / "receipt.json"
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt["status"], "BACE2_RAW_STATE_AUDIT_COMPLETE_PREPARATION_BLOCKED")
+        self.assertEqual(receipt["model_accounting"], {"consumed_total": 10, "global_model_cap": 30, "remaining_global_cap": 20, "new_wave19_models": 0})
+        self.assertEqual((receipt["experimental_entry_count"], receipt["scope_chain_count"], receipt["sidechain_row_count"], receipt["altloc_row_count"]), (19, 32, 248, 465))
+        self.assertEqual((receipt["target_positive_water_count"], receipt["target_full_water_count"], receipt["target_partial_water_count"], receipt["target_displaced_full_water_count"]), (355, 342, 13, 12))
+        self.assertEqual(receipt["target_uniform_altloc_heavy_atom_counts"], {"A": 117, "B": 117})
+        self.assertEqual((receipt["scoped_wave12_blocker_count"], receipt["full_wave13_blocker_count"]), (12, 19))
+        self.assertEqual(receipt["candidate_state_count"], 4)
+        self.assertEqual(receipt["eligible_state_count"], 0)
+        self.assertEqual(receipt["actual_docking_run_count"], 0)
+        self.assertEqual(receipt["candidate_promotion_count"], 0)
+        self.assertFalse(receipt["unified_wave_accounting"]["included_in_unified_numerical_wave_count"])
+        result = mod.verify_all_wave_receipts(check_explorer=True)
+        self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
+        self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
+        self.assertNotIn("bace2-raw-state-audit-run-2026-12-19", {row["run"] for row in result["runs"]})
+        lane = result["additive_wave19_raw_state_audit"]
+        self.assertIsNotNone(lane)
+        self.assertTrue(lane["ok"], msg=f"Wave19 lane errors: {lane['errors']}")
+        self.assertEqual(len(lane["dossiers"]), 1)
+        item = lane["dossiers"][0]
+        self.assertEqual(item["name"], "bace2_raw_state_audit")
+        self.assertTrue(item["ok"] and item["hash_matches"] and item["verifier_ok"])
+        self.assertEqual(item["verifier_returncode"], 0)
+        self.assertEqual(item["receipt_sha256"], hashlib.sha256(receipt_path.read_bytes()).hexdigest())
+        self.assertEqual(result["historical_count_exclusion"]["additive_wave19_raw_state_audit_receipts"], ["analysis/bace2-raw-state-audit-run-2026-12-19/receipt.json"])
+        bad_specs = copy.deepcopy(mod.ADDITIVE_WAVE19_RAW_STATE_AUDIT_SPECS)
+        bad_specs[0]["receipt_sha256"] = "0" * 64
+        with mock.patch.object(mod, "ADDITIVE_WAVE19_RAW_STATE_AUDIT_SPECS", tuple(bad_specs)):
+            bad = mod.verify_additive_wave19_raw_state_audit(ANALYSIS_DIR, REPO_ROOT)
+        self.assertFalse(bad["ok"])
+        self.assertFalse(bad["dossiers"][0]["hash_matches"])
+        self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
+
     def test_default_min_runs_requires_all_current_receipts(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

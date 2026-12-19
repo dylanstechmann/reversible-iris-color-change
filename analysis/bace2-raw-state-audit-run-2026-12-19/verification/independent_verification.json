@@ -1,0 +1,245 @@
+{
+  "schema": "reversible-iris-color-change/bace-wave19-independent-verification/1",
+  "ok": true,
+  "network_access": false,
+  "raw_mmcif_entries_reparsed": 19,
+  "bace2_receptor_chains_rederived": 31,
+  "declared_scope_chains_rederived": 32,
+  "residue_census_chains_rederived": 31,
+  "scope_note": "31 BACE2 receptor chains supply residue matrices; 7D5B chain-D is exclusively a separate water/helper control",
+  "full_entity_sequence_auth_label_insertion_mappings_rederived": true,
+  "nullable_auth_seq_num_preserved": true,
+  "whole_residue_unobserved_states_explicit": true,
+  "whole_residue_unobserved_sidechain_rows": 1,
+  "whole_residue_unobserved_altloc_rows": 1,
+  "sidechain_rows_rederived": 248,
+  "altloc_rows_rederived": 465,
+  "model_1_water_oxygens_rederived": 6426,
+  "declared_scope_water_oxygens": 4260,
+  "water_identity_sha256": "a70644ccc3b595aa75f4e3590254bc9abf0b2fd76273c53a5351ecbc0fb73284",
+  "expected_water_chain_counts": {
+    "2EWY:A": 34,
+    "2EWY:B": 32,
+    "2EWY:C": 34,
+    "2EWY:D": 34,
+    "3ZKG:A": 199,
+    "3ZKG:B": 103,
+    "3ZKI:A": 173,
+    "3ZKI:B": 75,
+    "3ZKM:A": 177,
+    "3ZKM:B": 174,
+    "3ZKM:C": 153,
+    "3ZKM:D": 141,
+    "3ZKM:H": 157,
+    "3ZKM:L": 151,
+    "3ZKN:A": 159,
+    "3ZKN:B": 161,
+    "3ZKN:C": 138,
+    "3ZKN:D": 126,
+    "3ZKN:H": 135,
+    "3ZKN:L": 123,
+    "3ZKQ:A": 296,
+    "3ZKQ:D": 123,
+    "3ZKS:A": 108,
+    "3ZKS:D": 42,
+    "3ZKX:A": 202,
+    "3ZKX:B": 53,
+    "3ZKX:C": 56,
+    "3ZL7:A": 18,
+    "3ZL7:C": 4,
+    "3ZLQ:A": 74,
+    "3ZLQ:B": 51,
+    "3ZLQ:C": 16,
+    "3ZLQ:D": 18,
+    "4BEL:A": 210,
+    "4BEL:B": 212,
+    "4BEL:D": 96,
+    "4BEL:E": 100,
+    "4BFB:A": 125,
+    "4BFB:B": 140,
+    "4BFB:D": 49,
+    "4BFB:E": 41,
+    "6JSZ:A": 188,
+    "6JSZ:D": 111,
+    "6UJ0:A": 99,
+    "6UJ0:B": 71,
+    "6UJ0:C": 1,
+    "6UJ0:D": 1,
+    "7D5B:A": 355,
+    "7D5B:D": 180,
+    "7D5U:A": 85,
+    "7D5U:D": 47,
+    "7F1G:A": 197,
+    "7F1G:D": 108,
+    "7N4N:A": 294,
+    "7N4N:D": 176
+  },
+  "target_water_counts": {
+    "positive": 355,
+    "full": 342,
+    "partial": 13,
+    "displaced_full": 12
+  },
+  "partial_water_ids": [
+    "501",
+    "636",
+    "684",
+    "702",
+    "756",
+    "779",
+    "798",
+    "800",
+    "801",
+    "807",
+    "821",
+    "850",
+    "854"
+  ],
+  "displaced_water_ids": [
+    "502",
+    "534",
+    "560",
+    "571",
+    "579",
+    "580",
+    "587",
+    "648",
+    "658",
+    "727",
+    "793",
+    "797"
+  ],
+  "uniform_altloc_heavy_atom_counts": {
+    "A": 117,
+    "B": 117
+  },
+  "ILE134_contact_counts": {
+    "A": 8,
+    "B": 1
+  },
+  "ILE134_minima_angstrom_4dp": {
+    "A": 3.6606,
+    "B": 3.7172
+  },
+  "THR245_contact_counts": {
+    "A": 14,
+    "B": 14
+  },
+  "THR245_minima_angstrom_4dp": {
+    "A": 3.3141,
+    "B": 3.4723
+  },
+  "raw_contact_controls": {
+    "ILE:134": {
+      "A": {
+        "contact_pair_count": 8,
+        "minimum_control_distance_angstrom": 3.6605537832410016
+      },
+      "B": {
+        "contact_pair_count": 1,
+        "minimum_control_distance_angstrom": 3.7172071505365425
+      }
+    },
+    "THR:245": {
+      "A": {
+        "contact_pair_count": 14,
+        "minimum_control_distance_angstrom": 3.3141059126105192
+      },
+      "B": {
+        "contact_pair_count": 14,
+        "minimum_control_distance_angstrom": 3.472276774682572
+      }
+    }
+  },
+  "chain_D_helper_water_count": 180,
+  "helper_waters_separate": true,
+  "wave18": {
+    "gaps": 3,
+    "residues": 16,
+    "heavy_atoms": 104,
+    "attached_H": 97,
+    "bounds": 208,
+    "certified": 0,
+    "classification": "UNKNOWN",
+    "blockers": 19
+  },
+  "scoped_wave12_blockers": 12,
+  "full_wave13_blockers": 19,
+  "four_ineligible_candidates_preserved": true,
+  "model_accounting": {
+    "consumed_total": 10,
+    "global_model_cap": 30,
+    "remaining_global_cap": 20,
+    "new_wave19_models": 0
+  },
+  "eligible_states": 0,
+  "docking_runs": 0,
+  "candidate_promotions": 0,
+  "new_altloc_candidate_combinations": 0,
+  "raw_mmcif_sha256": {
+    "7D5B": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f",
+    "6JSZ": "902758c08ba46b74202fe3ee7970dfb86ff0dd03204539254313ebbb1bd83983",
+    "7D5U": "98a72ac5d8e055bae5754ed6afae1b78e04a97bce7f502206d444eb7f9f4a3a7",
+    "7F1G": "36ddc6fd6dd7a2d9adb6246159d19dc2524ad45260af9422863dc87c0639c622",
+    "4BFB": "435c6199c5e5a1c2fa402bc4a94d7cb14f317ef6686356793bcda543189bea54",
+    "3ZKM": "378f41516db31b995d8b9d89563e66bac2fa31978fea93215b5b0a10ee97cccf",
+    "3ZKN": "10d1825da22428d61e4c42f7e167afdc62c80a7fd7722ff68d638636db57e24c",
+    "7N4N": "3e2a93e4bb5c621a720aa403630547a46b5c2d27b96b2cd2bf55d42e18ea1be0",
+    "2EWY": "3974990f732acdcdb9f3af36eb604f249f00201d7604edda5f5fde5eef11417a",
+    "3ZKG": "1638ff0acf50f536014aa7235a4994f2967ff045bde1693b85847bf093a66c43",
+    "3ZKI": "0713fde42d23b2b9610aecfd34e838ed25e31336b77147f41f30bf72534500dd",
+    "3ZKQ": "173592bd96890144653dc043b6073c3af23cd5c1348777a3fd470855767889c0",
+    "3ZKS": "c7ed1216ede8eba4de5a7324e42772ebda6e29c42117248724bcba2084c15846",
+    "3ZKX": "adf9bb85f69275e6b5ca679af6638209274df55702d98802c906efe8dd0699bc",
+    "3ZL7": "a4554060f997ecdfb41f696690e7cd8c76f45db96f4520b821b1098dba7b2121",
+    "3ZLQ": "0081da62db66f8142b75c965b5d845ffe73f86c0617e8b2c1f25d408fdb263a9",
+    "4BEL": "a2f41f8021363abd43d104af171e723af60bb3d3230f980593bfaf2e64af1837",
+    "6UJ0": "a4fa898ff198a0db62961371aef2e6bc2f439fde92968f801eeb91466d158ff7",
+    "6UJ1": "f48707c8bf1458f0d56d7b7a97b6490f1a45e3cea0dc35ee436d3fb1813b9672"
+  },
+  "raw_trees": {
+    "original": {
+      "file_count": 11,
+      "tree_sha256": "99a1dc5ced20eb0cf8a0449b3bb1942849a3bdd5d7abb2cedd76f7e236903969"
+    },
+    "expanded": {
+      "file_count": 8,
+      "tree_sha256": "ab916dd5899630591deb8a09ca30ba95437bf0e3423ffec7066d1130140a9679"
+    },
+    "wave17": {
+      "file_count": 11,
+      "tree_sha256": "174dcbc71e2272113ca66cdd414d7f9a1a488101144d401cd61122a6af9d478b"
+    }
+  },
+  "mutation_case_count": 58,
+  "next_modeling_scope": "not_authorized",
+  "status": "BACE2_RAW_STATE_AUDIT_COMPLETE_PREPARATION_BLOCKED",
+  "downloads_invoked": false,
+  "models_or_model_slots_invoked": false,
+  "coordinate_generation_invoked": false,
+  "coordinate_transfer_invoked": false,
+  "coordinate_alignment_invoked": false,
+  "sequence_alignment_for_residue_mapping_only": true,
+  "fitting_invoked": false,
+  "refinement_invoked": false,
+  "receptor_conversion_invoked": false,
+  "docking_engine_invoked": false,
+  "candidate_promotion_allowed": false,
+  "credentials_or_research_desk_used": false,
+  "other_repositories_modified": false,
+  "generated_model_count": 0,
+  "new_wave19_models": 0,
+  "models_consumed_total": 10,
+  "global_model_cap": 30,
+  "models_remaining": 20,
+  "candidate_state_count": 4,
+  "eligible_state_count": 0,
+  "actual_docking_run_count": 0,
+  "candidate_promotion_count": 0,
+  "donor_to_target_atom_transfer_count": 0,
+  "new_altloc_candidate_combination_count": 0,
+  "native_7D5B_geometry_established": false,
+  "water_or_donor_state_transferability_established": false,
+  "binding_or_biological_claim": false,
+  "redocking_gates_unchanged": true
+}
