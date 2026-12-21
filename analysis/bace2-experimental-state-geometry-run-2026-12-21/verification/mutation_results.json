@@ -1,7 +1,7 @@
 {
   "all_passed": true,
   "baseline_verification_ok": true,
-  "case_count": 62,
+  "case_count": 75,
   "cases": [
     {
       "case": "altloc_substitution",
@@ -90,7 +90,7 @@
     {
       "case": "missing_restraints",
       "detected": true,
-      "evidence": "removing cached GLU connectivity makes local status UNRESOLVED, never a pass",
+      "evidence": "known close pairs stay nonclassified with explicit unresolved reasons; no empty-graph nonbonded claim or geometry pass",
       "passed": true
     },
     {
@@ -324,19 +324,19 @@
     {
       "case": "CI_comment_noop_substitution",
       "detected": true,
-      "evidence": "commented run:true no-op cannot impersonate the independent verifier command",
+      "evidence": "production release and public-integration gates reject a commented run:true verifier no-op",
       "passed": true
     },
     {
       "case": "CI_command_deletion",
       "detected": true,
-      "evidence": "deleting the focused-test command invalidates the exact workflow",
+      "evidence": "production release_pin_consistency rejects deletion of the focused-test command",
       "passed": true
     },
     {
       "case": "CI_command_reordering",
       "detected": true,
-      "evidence": "reordering unified commands invalidates exact job/step structure",
+      "evidence": "production release_pin_consistency rejects reordered unified commands",
       "passed": true
     },
     {
@@ -370,6 +370,84 @@
       "passed": true
     },
     {
+      "case": "stored_local_geometry_tamper",
+      "detected": true,
+      "evidence": "rehashed stored local_state_geometry.json tampering is rejected by trusted validation or independent recomputation",
+      "passed": true
+    },
+    {
+      "case": "stored_independent_verification_tamper",
+      "detected": true,
+      "evidence": "rehashed stored verification/independent_verification.json tampering is rejected by trusted validation or independent recomputation",
+      "passed": true
+    },
+    {
+      "case": "geometry_policy_status_drift",
+      "detected": true,
+      "evidence": "rehashed stored geometry_policy.json tampering is rejected by trusted validation or independent recomputation",
+      "passed": true
+    },
+    {
+      "case": "geometry_policy_predeclaration_drift",
+      "detected": true,
+      "evidence": "rehashed stored geometry_policy.json tampering is rejected by trusted validation or independent recomputation",
+      "passed": true
+    },
+    {
+      "case": "trusted_policy_semantic_drift",
+      "detected": true,
+      "evidence": "rehashed stored geometry_policy.json tampering is rejected by trusted validation or independent recomputation",
+      "passed": true
+    },
+    {
+      "case": "source_provenance_tamper",
+      "detected": true,
+      "evidence": "rehashed stored source_provenance.json tampering is rejected by trusted validation or independent recomputation",
+      "passed": true
+    },
+    {
+      "case": "native_control_comparison_tamper",
+      "detected": true,
+      "evidence": "rehashed stored native_control_comparison.json tampering is rejected by trusted validation or independent recomputation",
+      "passed": true
+    },
+    {
+      "case": "model_uncertainty_policy_tamper",
+      "detected": true,
+      "evidence": "rehashed stored model_uncertainty_policy.json tampering is rejected by trusted validation or independent recomputation",
+      "passed": true
+    },
+    {
+      "case": "root_readme_receipt_pin_drift",
+      "detected": true,
+      "evidence": "production release consistency rejects a root-README-only receipt pin edit",
+      "passed": true
+    },
+    {
+      "case": "no_action_boundary_contradictions",
+      "detected": true,
+      "evidence": "all no-action network/tool/model/coordinate/transfer/docking/claim/repository boundaries fail exact recomputation",
+      "passed": true
+    },
+    {
+      "case": "generator_source_drift",
+      "detected": true,
+      "evidence": "receipt analysis_sources rejects analysis/run_bace2_experimental_state_geometry.py before raw derivation",
+      "passed": true
+    },
+    {
+      "case": "verifier_source_drift",
+      "detected": true,
+      "evidence": "receipt analysis_sources rejects analysis/verify_bace2_experimental_state_geometry.py before raw derivation",
+      "passed": true
+    },
+    {
+      "case": "focused_test_source_drift",
+      "detected": true,
+      "evidence": "receipt analysis_sources rejects analysis/test_bace2_experimental_state_geometry.py before raw derivation",
+      "passed": true
+    },
+    {
       "case": "mutation_evidence_contradiction",
       "detected": true,
       "evidence": "fabricated mutation evidence fails strict ordered mutation-document validation",
@@ -377,7 +455,7 @@
     }
   ],
   "historical_artifacts_modified": false,
-  "passed_count": 62,
+  "passed_count": 75,
   "raw_sources_modified": false,
   "required_mutation_coverage": [
     "altloc_substitution",
@@ -441,6 +519,19 @@
     "listed_history_file_addition",
     "listed_history_file_deletion",
     "listed_history_content_edit",
+    "stored_local_geometry_tamper",
+    "stored_independent_verification_tamper",
+    "geometry_policy_status_drift",
+    "geometry_policy_predeclaration_drift",
+    "trusted_policy_semantic_drift",
+    "source_provenance_tamper",
+    "native_control_comparison_tamper",
+    "model_uncertainty_policy_tamper",
+    "root_readme_receipt_pin_drift",
+    "no_action_boundary_contradictions",
+    "generator_source_drift",
+    "verifier_source_drift",
+    "focused_test_source_drift",
     "mutation_evidence_contradiction"
   ],
   "schema": "reversible-iris-color-change/bace-wave20-mutation-results/2",

@@ -25,6 +25,9 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUT_REL = "analysis/bace2-experimental-state-geometry-run-2026-12-21"
+TRUSTED_POLICY_REL = "analysis/bace2_experimental_state_geometry_policy.json"
+# Independent review pin: intentional policy revisions require updating this constant explicitly.
+TRUSTED_POLICY_SHA256 = "c838c60c1b71e12dbabc209d8448b8280de02309c0cbb9e5636eb23d68758d7b"
 DEFAULT_DOSSIER = REPO_ROOT / OUT_REL
 BASE_COMMIT = "0ac1467eef599c3c87950d2140e2248f5b0f7d44"
 BRANCH = "wave20-bace2-experimental-state-geometry-2026-12-21"  # SECRETS-GUARD-IGNORE: public wave branch label
@@ -141,13 +144,22 @@ GENERATED_FILES = {
 }
 SOURCE_SCRIPTS = {
     "analysis/run_bace2_experimental_state_geometry.py", "analysis/verify_bace2_experimental_state_geometry.py",
-    "analysis/test_bace2_experimental_state_geometry.py",
+    "analysis/test_bace2_experimental_state_geometry.py", TRUSTED_POLICY_REL,
+}
+POLICY_TOP_LEVEL_KEYS = {
+    "date", "expected_raw_controls", "measurement_rules", "next_modeling_scope", "policy_version",
+    "predeclared_before_outcome_computation", "preservation_requirements", "schema", "scope", "status_rules", "thresholds", "wave",
+}
+POLICY_STATUS_RULE_KEYS = {
+    "LOCAL_HEAVY_GEOMETRY_ADMISSIBLE_ONLY", "MEASURED_NOT_INDEPENDENTLY_VALIDATED", "UNRESOLVED",
+    "all_atom_clash_validation_claimed", "candidate", "independent_validator_provisioned", "molprobity_score_invented",
+    "quality_rank_or_affinity_or_selectivity_inferred", "whole_receptor_geometry_validation_claimed",
 }
 SCHEMAS = {name: f"reversible-iris-color-change/bace-wave20-{Path(name).stem.replace('_', '-')}/2" for name in GENERATED_FILES}
 SCHEMAS.update({
     "BACE2_EXPERIMENTAL_STATE_GEOMETRY.md": "reversible-iris-color-change/bace-wave20-canonical-report/2",
     "run_manifest.json": "reversible-iris-color-change/bace-wave20-run-manifest/2",
-    "geometry_policy.json": "reversible-iris-color-change/bace-wave20-geometry-policy/2",
+    "geometry_policy.json": "reversible-iris-color-change/bace-wave20-geometry-policy/3",
     "raw_outputs/no_actions.json": "reversible-iris-color-change/bace-wave20-no-actions/2",
     "verification/independent_verification.json": "reversible-iris-color-change/bace-wave20-independent-verification/2",
     "verification/mutation_results.json": "reversible-iris-color-change/bace-wave20-mutation-results/2",
@@ -175,6 +187,11 @@ MUTATION_CASES = (
     "planning_correction_record_contradiction", "CI_comment_noop_substitution", "CI_command_deletion",
     "CI_command_reordering", "public_pin_cross_file_drift", "pair_readiness_receipt_edit",
     "listed_history_file_addition", "listed_history_file_deletion", "listed_history_content_edit",
+    "stored_local_geometry_tamper", "stored_independent_verification_tamper",
+    "geometry_policy_status_drift", "geometry_policy_predeclaration_drift", "trusted_policy_semantic_drift",
+    "source_provenance_tamper", "native_control_comparison_tamper", "model_uncertainty_policy_tamper",
+    "root_readme_receipt_pin_drift", "no_action_boundary_contradictions",
+    "generator_source_drift", "verifier_source_drift", "focused_test_source_drift",
     "mutation_evidence_contradiction",
 )
 
@@ -210,6 +227,69 @@ def load(path: Path) -> Any:
 
 def json_bytes(value: Any) -> bytes:
     return (json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+
+
+def bounded_diagnostic_segment(value: Any, limit: int = 96) -> str:
+    text = str(value)
+    if len(text) <= limit:
+        return text
+    suffix = f"...<{sha_bytes(text.encode('utf-8', 'replace'))[:12]}>"
+    return text[:max(1, limit - len(suffix))] + suffix
+
+
+def drift_paths(stored: Any, fresh: Any, root: str, *, limit: int = 8, max_depth: int = 12) -> list[str]:
+    """Return deterministic bounded nested paths without dumping artifact values."""
+    paths: list[str] = []
+
+    def visit(old: Any, new: Any, path: str, depth: int) -> None:
+        if len(paths) >= limit:
+            return
+        if depth > max_depth:
+            paths.append(f"{path}.<max-depth>")
+            return
+        if type(old) is not type(new):
+            paths.append(path)
+            return
+        if isinstance(old, dict):
+            for key in sorted(set(old) | set(new)):
+                child = f"{path}.{bounded_diagnostic_segment(key)}"
+                if key not in old or key not in new:
+                    paths.append(child)
+                else:
+                    visit(old[key], new[key], child, depth + 1)
+                if len(paths) >= limit:
+                    break
+            return
+        if isinstance(old, list):
+            if len(old) != len(new):
+                paths.append(f"{path}.length")
+            for index in range(min(len(old), len(new))):
+                visit(old[index], new[index], f"{path}[{index}]", depth + 1)
+                if len(paths) >= limit:
+                    break
+            return
+        if old != new:
+            paths.append(path)
+
+    visit(stored, fresh, root, 0)
+    return paths
+
+
+def require_no_drift(stored: Any, fresh: Any, root: str, message: str) -> None:
+    if stored != fresh:
+        raise ValueError(f"{message}: {drift_paths(stored, fresh, root)}")
+
+
+def json_failure_payload(exc: Exception) -> dict[str, Any]:
+    """Return one deterministic JSON-safe failure bounded below 16 KiB."""
+    message = str(exc)
+    if len(message) > 2048:
+        message = bounded_diagnostic_segment(message, 2048)
+    payload = {"ok": False, "error": {"type": bounded_diagnostic_segment(type(exc).__name__), "message": message}}
+    if len(json.dumps(payload, sort_keys=True).encode("utf-8")) > 16 * 1024:
+        payload["error"]["message"] = bounded_diagnostic_segment(message, 192)
+    require(len(json.dumps(payload, sort_keys=True).encode("utf-8")) <= 16 * 1024, "JSON failure diagnostic exceeds 16 KiB")
+    return payload
 
 
 def sha_bytes(data: bytes) -> str:
@@ -369,6 +449,32 @@ def pose_path(repo_root: Path, pdb: str) -> Path:
     return repo_root / POSE_REL / f"{pdb}_66F.sdf"
 
 
+def component_atom_elements(resname: str, atom_rows: list[dict[str, str]]) -> dict[str, str]:
+    elements: dict[str, str] = {}
+    for row in atom_rows:
+        name = clean(row.get("atom_id"))
+        element = clean(row.get("type_symbol")).upper()
+        require(name and name not in elements, f"{resname}: duplicate/missing chemical-component atom identifier")
+        require(element not in {"", "X", "UNK", "UNKNOWN"}, f"{resname}: unresolved chemical-component element metadata for {name}")
+        elements[name] = element
+    return elements
+
+
+def component_attached_hydrogens(resname: str, heavy: set[str], atom_rows: list[dict[str, str]],
+                                 bond_rows: list[dict[str, str]]) -> dict[str, list[str]]:
+    """Attach only chem_comp_atom H/D rows; retain raw H2/H3 alternatives."""
+    elements = component_atom_elements(resname, atom_rows)
+    attached = {name: [] for name in heavy}
+    for row in bond_rows:
+        left, right = clean(row.get("atom_id_1")), clean(row.get("atom_id_2"))
+        require(left in elements and right in elements, f"{resname}: unresolved chemical-component bond element metadata")
+        if left in heavy and elements[right] in {"H", "D"}:
+            attached[left].append(right)
+        elif right in heavy and elements[left] in {"H", "D"}:
+            attached[right].append(left)
+    return {name: sorted(values) for name, values in attached.items()}
+
+
 def read_entry(repo_root: Path, pdb: str, expected_raw_sha256: str | None = None) -> dict[str, Any]:
     path = raw_path(repo_root, pdb)
     require(sha(path) == (expected_raw_sha256 or RAW_SHA256[pdb]), f"{pdb}: raw mmCIF hash drift")
@@ -383,7 +489,8 @@ def read_entry(repo_root: Path, pdb: str, expected_raw_sha256: str | None = None
     for resname in HEAVY:
         atom_rows = [row for row in component_atoms if clean(row.get("comp_id")) == resname]
         bond_rows = [row for row in component_bonds if clean(row.get("comp_id")) == resname]
-        heavy = {clean(row.get("atom_id")) for row in atom_rows if clean(row.get("type_symbol")).upper() not in {"H", "D"} and clean(row.get("atom_id")) != "OXT"}
+        elements = component_atom_elements(resname, atom_rows)
+        heavy = {name for name, element in elements.items() if element not in {"H", "D"} and name != "OXT"}
         require(heavy == HEAVY[resname], f"{resname}: raw chemical-component heavy inventory mismatch")
         stereo = {clean(row.get("atom_id")): clean(row.get("pdbx_stereo_config")) for row in atom_rows}
         bonds = []
@@ -397,15 +504,9 @@ def read_entry(repo_root: Path, pdb: str, expected_raw_sha256: str | None = None
             bonds.append({"atoms": sorted([left, right]), "value_order": clean(row.get("value_order")),
                           "aromatic": clean(row.get("pdbx_aromatic_flag")) == "Y", "ideal_length_angstrom": ideal})
         require(bonds, f"{resname}: missing raw heavy connectivity")
-        attached_h = {name: [] for name in heavy}
-        for row in bond_rows:
-            left, right = clean(row.get("atom_id_1")), clean(row.get("atom_id_2"))
-            if left in heavy and right not in heavy:
-                attached_h[left].append(right)
-            elif right in heavy and left not in heavy:
-                attached_h[right].append(left)
+        attached_h = component_attached_hydrogens(resname, heavy, atom_rows, bond_rows)
         restraints[resname] = {"heavy_atoms": heavy, "stereo": stereo, "bonds": bonds,
-                               "attached_hydrogens": {key: sorted(value) for key, value in attached_h.items()},
+                               "attached_hydrogens": attached_h,
                                "ideal_angle_restraints_available": False, "independent_validator_available": False}
     return {"pdb_id": pdb, "path": path, "atoms": atoms, "restraints": restraints}
 
@@ -536,6 +637,24 @@ def graph_distances(adjacency: dict[str, set[str]], start: str) -> dict[str, int
     return result
 
 
+def connected_components(adjacency: dict[str, set[str]]) -> list[list[str]]:
+    """Deterministic queue-based traversal of every connected component."""
+    unseen = {name for name, neighbours in adjacency.items() if neighbours}
+    components = []
+    while unseen:
+        start = min(unseen)
+        component = {start}
+        queue = [start]
+        for node in queue:
+            for neighbour in sorted(adjacency[node]):
+                if neighbour not in component:
+                    component.add(neighbour)
+                    queue.append(neighbour)
+        unseen -= component
+        components.append(sorted(component))
+    return sorted(components)
+
+
 def contact_rows(receptor_atoms: list[dict[str, Any]], ligand: list[dict[str, Any]], cutoff: float = 4.5) -> list[dict[str, Any]]:
     rows = [{"receptor": atom_key(atom), "ligand_atom": atom_key(other), "distance_angstrom": distance(atom["xyz_angstrom"], other["xyz_angstrom"])}
             for atom in receptor_atoms for other in ligand if distance(atom["xyz_angstrom"], other["xyz_angstrom"]) <= cutoff]
@@ -640,14 +759,9 @@ def measure_local_state(entry: dict[str, Any], ligand: list[dict[str, Any]], res
         for left, right in aromatic_edges:
             aromatic_adj[left].add(right)
             aromatic_adj[right].add(left)
-        unseen = {name for name, neighbours in aromatic_adj.items() if neighbours}
-        while unseen:
-            component = {min(unseen)}
-            for node in list(component):
-                component.update(aromatic_adj[node])
-            unseen -= component
+        for component in connected_components(aromatic_adj):
             if len(component) >= 3:
-                plane_sets.append(("aromatic:" + "-".join(sorted(component)), sorted(component)))
+                plane_sets.append(("aromatic:" + "-".join(component), component))
     for plane_id, names in sorted(plane_sets):
         if set(names) <= set(by_name):
             selected = [by_name[name] for name in names]
@@ -664,15 +778,23 @@ def measure_local_state(entry: dict[str, Any], ligand: list[dict[str, Any]], res
         selected = [prev_ca, prev_c, by_name["N"], by_name["CA"]]
         omega = {"status": "UNRESOLVED_NO_INDEPENDENT_CIS_TRANS_VALIDATOR", "omega_degrees": dihedral_degrees([atom["xyz_angstrom"] for atom in selected]),
                  "atom_keys": [atom_key(atom) for atom in selected], "cis_trans_classification": "UNRESOLVED_NO_PREDECLARED_CLASSIFICATION_THRESHOLD"}
+    unresolved_graph_fields: dict[str, Any] = {}
     if missing_restraints:
+        reason = "missing component restraints/connectivity; an empty graph cannot classify polymer covalent, 1-3, or nonbonded pairs"
         polymer_graph: dict[str, set[str]] = {}
-        peptide_measurements = [{"linkage": "both", "status": "UNRESOLVED_MISSING_RESTRAINTS", "distance_angstrom": None,
-                                 "ideal_length_angstrom": None, "atom_keys": []}]
+        peptide_measurements = [{"linkage": "both", "status": "UNRESOLVED_MISSING_RESTRAINTS", "reason": reason,
+                                 "distance_angstrom": None, "ideal_length_angstrom": None, "atom_keys": []}]
+        unresolved_graph_fields = {
+            "polymer_covalent_or_1_3_exclusions_2_2A_status": "UNRESOLVED_MISSING_RESTRAINTS",
+            "polymer_covalent_or_1_3_exclusions_2_2A_reason": reason,
+            "direct_heavy_overlap_measurements_2_2A_status": "UNRESOLVED_MISSING_RESTRAINTS",
+            "direct_heavy_overlap_measurements_2_2A_reason": reason,
+        }
     else:
         polymer_graph, peptide_measurements = polymer_extension(entry, resseq, resname, state, by_name)
     overlap_rows = []
     polymer_exclusions = []
-    if complete:
+    if complete and not missing_restraints:
         distances = {name: graph_distances(adjacency, name) for name in adjacency}
         for left, right in itertools.combinations(sorted(by_name), 2):
             if distances[left].get(right, 999) >= THRESHOLDS["intraresidue_nonbonded_minimum_graph_separation"]:
@@ -710,6 +832,7 @@ def measure_local_state(entry: dict[str, Any], ligand: list[dict[str, Any]], res
         "polymer_C_N_bond_length_measurements": peptide_measurements,
         "polymer_covalent_or_1_3_exclusions_2_2A": sorted(polymer_exclusions, key=lambda row: json.dumps(row, sort_keys=True)),
         "direct_heavy_overlap_measurements_2_2A": sorted(overlap_rows, key=lambda row: json.dumps(row, sort_keys=True)),
+        **unresolved_graph_fields,
         "native_contact_measurements_4_5A": native, "minimum_native_heavy_distance_angstrom": minimum_native,
         "hydrogens_generated": False, "attached_hydrogen_inventory": {} if missing_restraints else restraint["attached_hydrogens"],
         "all_atom_geometry_status": "UNRESOLVED_HYDROGENS_NOT_GENERATED", "independent_validation_status": "UNRESOLVED_VALIDATOR_UNAVAILABLE",
@@ -768,6 +891,7 @@ def candidate_water_audit(entry: dict[str, Any], ligand: list[dict[str, Any]], r
         minimum = min((distance(water["xyz_angstrom"], atom["xyz_angstrom"]) for atom in ligand), default=None) if positive else None
         receptor_pairs = [{"water": atom_key(water), "receptor": atom_key(atom), "distance_angstrom": distance(water["xyz_angstrom"], atom["xyz_angstrom"])}
                           for atom in receptor if positive and distance(water["xyz_angstrom"], atom["xyz_angstrom"]) <= 4.5]
+        # Exact deposited full occupancy only; 0.999999 is never promoted.
         full = water["occupancy"] == 1.0
         rows.append({
             "water": atom_key(water), "occupancy": water["occupancy"], "occupancy_class": "zero" if not positive else "full" if full else "partial",
@@ -988,6 +1112,7 @@ def native_control(entries: dict[str, dict[str, Any]], ligands: dict[str, list[d
 
 
 def water_state_document(entry: dict[str, Any], audits: dict[str, Any]) -> dict[str, Any]:
+    """Retain the Wave13-compatible verbose water schema; compaction is deferred."""
     baseline = next(iter(audits.values()))
     require((baseline["positive_count"], baseline["full_count"], baseline["partial_count"], baseline["displaced_full_count"]) == (355, 342, 13, 12),
             "7D5B water occupancy/displacement control drift")
@@ -1103,18 +1228,19 @@ def source_document(repo_root: Path, entries: dict[str, dict[str, Any]], preserv
 
 
 def policy_document(repo_root: Path) -> dict[str, Any]:
-    policy = load(repo_root / OUT_REL / "geometry_policy.json")
-    require(policy.get("schema") == SCHEMAS["geometry_policy.json"] and policy.get("policy_version") == 2 and policy.get("predeclared_before_outcome_computation") is True,
-            "geometry policy version/predeclaration drift")
-    require(policy.get("thresholds") == THRESHOLDS, "geometry policy threshold drift")
-    require(policy.get("expected_raw_controls") == EXPECTED_CONTROLS, "geometry policy raw-control drift")
-    require(policy["status_rules"]["independent_validator_provisioned"] is False, "geometry policy validator drift")
+    """Load the versioned trusted source, never a generated dossier policy."""
+    path = repo_root / TRUSTED_POLICY_REL
+    raw = path.read_bytes()
+    require(sha_bytes(raw) == TRUSTED_POLICY_SHA256, "trusted geometry policy canonical SHA-256 drift")
+    policy = load(path)
+    validate_policy_against_module(policy)
+    require(raw == json_bytes(policy), "trusted geometry policy must be canonical JSON")
     return policy
 
 
 def derive_geometry(repo_root: Path = REPO_ROOT, entries_override: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     repo_root = repo_root.resolve()
-    policy_document(repo_root)
+    policy = policy_document(repo_root)
     entries = load_entries(repo_root) if entries_override is None else entries_override
     require(set(entries) == {"7D5B", "7D2V"}, "Wave20 exact two-entry source scope drift")
     ligands = {pdb: native_ligand(entries[pdb], repo_root) for pdb in ("7D5B", "7D2V")}
@@ -1127,7 +1253,7 @@ def derive_geometry(repo_root: Path = REPO_ROOT, entries_override: dict[str, dic
     native = native_control(entries, ligands, local, candidates, water_audits)
     blockers = blocker_document(preservation)
     source = source_document(repo_root, entries, preservation)
-    return {"geometry_policy.json": policy_document(repo_root), "source_provenance.json": source,
+    return {"geometry_policy.json": policy, "source_provenance.json": source,
             "local_state_geometry.json": local, "candidate_state_assessment.json": candidates,
             "native_control_comparison.json": native, "water_state_assessment.json": water,
             "planning_control_correction.json": correction, "blocker_register.json": blockers,
@@ -1192,7 +1318,7 @@ The target retains **355 positive waters = 342 full + 13 partial**, **12** full-
 
 ## Preservation and no-action boundary
 
-All **19 Wave13 blockers**, both native-contact altloc blockers, `OTHER_ALTLOC_COHERENCE_UNRESOLVED`, all gaps/sidechains and partial-water restrictions remain. All three Wave18 outcomes remain **UNKNOWN**. Four candidates remain with **0 eligible states**; Wave12 remains **80 planned / 0 actual docking runs**. Model accounting remains **10/30 consumed, 20 remaining**, with zero Wave20 models, refinements, transfers, conversions, docking runs or promotions. No donor clearance/transfer or clinical, PMEL, pigment, PK, safety, reversibility, dosing or human-use claim is made.
+next_modeling_scope=not_authorized; all 19 blockers remain unresolved; four candidates remain ineligible with **0 eligible receptor states**; Wave12 remains **80 planned / 0 actual docking runs**; and there are **0 candidate promotions**. Both native-contact altloc blockers, `OTHER_ALTLOC_COHERENCE_UNRESOLVED`, all gaps/sidechains and partial-water restrictions remain. All three Wave18 outcomes remain **UNKNOWN**. Model accounting remains **10/30 consumed, 20 remaining**, with zero Wave20 models, refinements, transfers, conversions or docking runs. No donor clearance/transfer or clinical, PMEL, pigment, PK, safety, reversibility, dosing or human-use claim is made.
 
 The independent verifier reparses raw sources and recomputes every scientific record, checks strict receipt SHA-256 and exact inventory, runs **{len(MUTATION_CASES)} ordered adversarial mutations**, requires deterministic regeneration and exact relocated-archive verification, and fails closed on stale receipts at execution start. Ten historical dossiers, including pair-readiness, are pinned to independent base-commit `{BASE_COMMIT}` tree/count constants covering **{HISTORICAL_PINNED_FILE_COUNT} files**; current-disk additions, deletions, receipt edits and content edits fail even after Wave20 rehashing. Finalization synchronizes the release receipt across workflow, analysis index, unified spec and unified test, and exact canonical workflow bytes plus cheap cross-file pin equality reject comment/no-op, deletion, reordering and mixed-generation substitutions.
 """
@@ -1249,8 +1375,14 @@ def validate_receipt_accounting(receipt: dict[str, Any]) -> None:
 
 
 def validate_policy_against_module(policy: dict[str, Any]) -> None:
-    require(policy.get("schema") == SCHEMAS["geometry_policy.json"] and policy.get("policy_version") == 2, "geometry policy schema/version drift")
-    require(policy.get("thresholds") == THRESHOLDS and policy.get("expected_raw_controls") == EXPECTED_CONTROLS, "geometry policy threshold/control drift")
+    require(set(policy) == POLICY_TOP_LEVEL_KEYS, "geometry policy top-level/unknown-key drift")
+    require(policy.get("schema") == SCHEMAS["geometry_policy.json"] and policy.get("policy_version") == 3, "geometry policy schema/version drift")
+    require(policy.get("predeclared_before_outcome_computation") is True, "geometry policy predeclaration drift")
+    require(policy.get("next_modeling_scope") == "not_authorized", "geometry policy next-modeling-scope drift")
+    require(set(policy.get("status_rules", {})) == POLICY_STATUS_RULE_KEYS, "geometry policy status-rule drift")
+    require(policy["status_rules"]["independent_validator_provisioned"] is False, "geometry policy validator drift")
+    require_no_drift(policy.get("thresholds"), THRESHOLDS, "geometry_policy.json.thresholds", "geometry policy threshold drift")
+    require_no_drift(policy.get("expected_raw_controls"), EXPECTED_CONTROLS, "geometry_policy.json.expected_raw_controls", "geometry policy raw-control drift")
 
 
 def validate_record_inventories(local: dict[str, Any], candidates: dict[str, Any]) -> None:
@@ -1275,47 +1407,68 @@ on:
     branches: [main, {BRANCH}]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   verify-bace2-experimental-state-geometry:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &setup-python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - run: python -B analysis/verify_bace2_experimental_state_geometry.py --offline --receipt-sha256 {receipt_sha256} --mutation-tests --json
+      - name: Verify pinned Wave 20 geometry offline
+        run: python -B analysis/verify_bace2_experimental_state_geometry.py --offline --receipt-sha256 {receipt_sha256} --mutation-tests --json
+
   test-bace2-experimental-state-geometry:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install numpy rdkit
-      - run: python -B -m unittest discover -s analysis -p 'test_bace2_experimental_state_geometry.py' -v
+      - *checkout
+      - *setup-python
+      - &install-verification-dependencies
+        name: Install verification dependencies
+        run: python -m pip install numpy==2.5.4 rdkit==2026.9.3
+      - &assert-rdkit
+        name: Assert mandatory RDKit and InChI availability
+        run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; assert inchi.INCHI_AVAILABLE; mol=Chem.MolFromSmiles('CC'); assert Chem.MolToInchi(mol) == 'InChI=1S/C2H6/c1-2/h1-2H3'; assert Chem.MolToInchiKey(mol) == 'OTMSDBZUPAUEDD-UHFFFAOYSA-N'; print(rdkit.__version__)"
+      - name: Run Wave 20 focused scientific and mutation tests
+        run: python -B -m unittest discover -s analysis -p 'test_bace2_experimental_state_geometry.py' -v
+
   verify-wave-receipts:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install numpy rdkit
-      - run: python -B analysis/verify_wave_receipts.py --check-explorer --json
+      - *checkout
+      - *setup-python
+      - *install-verification-dependencies
+      - *assert-rdkit
+      - name: Verify historical receipts and every additive lane including Wave 20
+        run: python -B analysis/verify_wave_receipts.py --check-explorer --json
+
   test-wave-receipt-verifier:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install numpy rdkit
-      - run: python -B -m unittest discover -s analysis -p 'test_verify_wave_receipts.py' -v
+      - *checkout
+      - *setup-python
+      - *install-verification-dependencies
+      - *assert-rdkit
+      - name: Run unified receipt verifier tests
+        run: python -B -m unittest discover -s analysis -p 'test_verify_wave_receipts.py' -v
 """
 
 
 PUBLIC_PIN_PATTERNS = {
     "workflow": (".github/workflows/bace2-experimental-state-geometry.yml", r"verify_bace2_experimental_state_geometry\.py --offline --receipt-sha256 ([0-9a-f]{64})"),
+    "root_README": ("README.md", r"\.venv/bin/python3 -B analysis/verify_bace2_experimental_state_geometry\.py \\\s*--offline --receipt-sha256 ([0-9a-f]{64})"),
     "analysis_README": ("analysis/README.md", r"\.venv/bin/python3 -B analysis/verify_bace2_experimental_state_geometry\.py --offline --receipt-sha256 ([0-9a-f]{64})"),
     "unified_spec": ("analysis/verify_wave_receipts.py", r'("name": "bace2_experimental_state_geometry",\s*"run": "bace2-experimental-state-geometry-run-2026-12-21",\s*"verifier": "verify_bace2_experimental_state_geometry\.py",\s*"receipt_sha256": ")([0-9a-f]{64})(")'),
     "unified_test": ("analysis/test_verify_wave_receipts.py", r'(WAVE20_RECEIPT_SHA256 = ")([0-9a-f]{64})(")'),
@@ -1351,22 +1504,39 @@ def replace_public_pin(text: str, pattern: str, receipt_sha256: str, label: str)
 
 def atomic_write_text(path: Path, text: str) -> None:
     temporary = path.with_name(f".{path.name}.wave20-release.tmp")
-    temporary.write_text(text, encoding="utf-8")
-    os.replace(temporary, path)
+    try:
+        temporary.write_text(text, encoding="utf-8")
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def synchronize_public_release(repo_root: Path, receipt_sha256: str) -> None:
-    """Synchronize every public pin from one finalized receipt, then fail closed."""
+    """Stage all public updates and roll back every attempted file on failure."""
     repo_root = repo_root.resolve()
     require(valid_hash(receipt_sha256), "release synchronization requires receipt SHA-256")
     updates: dict[Path, str] = {repo_root / PUBLIC_PIN_PATTERNS["workflow"][0]: canonical_workflow(receipt_sha256)}
-    for name in ("analysis_README", "unified_spec", "unified_test"):
+    for name in ("root_README", "analysis_README", "unified_spec", "unified_test"):
         relative, pattern = PUBLIC_PIN_PATTERNS[name]
         path = repo_root / relative
         updates[path] = replace_public_pin(path.read_text(encoding="utf-8"), pattern, receipt_sha256, name)
-    for path, text in updates.items():
-        atomic_write_text(path, text)
-    require(release_pin_consistency(repo_root)["receipt"] == receipt_sha256, "post-release public pin consistency failure")
+    originals = {path: path.read_bytes() for path in updates}
+    attempted: list[Path] = []
+    try:
+        for path, text in updates.items():
+            attempted.append(path)
+            atomic_write_text(path, text)
+        require(release_pin_consistency(repo_root)["receipt"] == receipt_sha256, "post-release public pin consistency failure")
+    except Exception as exc:
+        rollback_errors = []
+        for path in reversed(attempted):
+            try:
+                atomic_write_text(path, originals[path].decode("utf-8"))
+            except Exception as rollback_exc:  # pragma: no cover - exercised only by persistent I/O failures
+                rollback_errors.append(f"{path}: {rollback_exc}")
+        if rollback_errors:
+            raise RuntimeError(f"public pin rollback failed: {rollback_errors}") from exc
+        raise
 
 
 def validate_public_integration(repo_root: Path, receipt_sha256: str) -> None:
@@ -1401,6 +1571,60 @@ def expect_failure(function, fragment: str) -> str:
     raise ValueError(f"failure {fragment!r} was not detected")
 
 
+def exercise_workflow_mutation(repo_root: Path, dossier: Path, workflow_text: str, *, check_public_integration: bool = False) -> None:
+    """Exercise production release/public gates on a minimal temporary release tree."""
+    with tempfile.TemporaryDirectory(prefix="wave21-production-workflow-") as temporary:
+        root = Path(temporary)
+        relatives = {f"{OUT_REL}/receipt.json", "README.md", "analysis/README.md",
+                     *(value[0] for value in PUBLIC_PIN_PATTERNS.values())}
+        for relative in relatives:
+            target = root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            source = dossier / "receipt.json" if relative == f"{OUT_REL}/receipt.json" else repo_root / relative
+            shutil.copy2(source, target)
+        release_pin = sha(dossier / "receipt.json")
+        synchronize_public_release(root, release_pin)
+        workflow_path = root / PUBLIC_PIN_PATTERNS["workflow"][0]
+        workflow_path.write_text(workflow_text, encoding="utf-8")
+        expect_failure(lambda: release_pin_consistency(root), "canonical workflow command structure drift")
+        if check_public_integration:
+            expect_failure(lambda: validate_public_integration(root, release_pin),
+                           "canonical workflow command structure drift")
+
+
+def exercise_analysis_source_drift(repo_root: Path, dossier: Path, relative: str) -> None:
+    """Prove receipt source hashes fail before any raw-source derivation is possible."""
+    with tempfile.TemporaryDirectory(prefix="wave21-analysis-source-drift-") as temporary:
+        root = Path(temporary)
+        for source_relative in SOURCE_SCRIPTS:
+            target = root / source_relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.symlink_to(repo_root / source_relative)
+        target = root / relative
+        target.unlink()
+        target.write_bytes((repo_root / relative).read_bytes() + b"\n# injected source drift\n")
+        expect_failure(lambda: verify_dossier(dossier, root, expected_receipt_sha256=sha(dossier / "receipt.json"),
+                                              execute_mutations=False, check_public_integration=False),
+                       f"analysis source hash drift: {relative}")
+
+
+def exercise_root_readme_pin_drift(repo_root: Path, dossier: Path) -> None:
+    """Require production consistency to reject a root-README-only pin edit."""
+    with tempfile.TemporaryDirectory(prefix="wave21-root-readme-pin-") as temporary:
+        root = Path(temporary)
+        relatives = {f"{OUT_REL}/receipt.json", *(value[0] for value in PUBLIC_PIN_PATTERNS.values())}
+        for relative in relatives:
+            target = root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            source = dossier / "receipt.json" if relative == f"{OUT_REL}/receipt.json" else repo_root / relative
+            shutil.copy2(source, target)
+        release_pin = sha(dossier / "receipt.json")
+        synchronize_public_release(root, release_pin)
+        readme = root / PUBLIC_PIN_PATTERNS["root_README"][0]
+        readme.write_text(readme.read_text(encoding="utf-8").replace(release_pin, "0" * 64, 1), encoding="utf-8")
+        expect_failure(lambda: release_pin_consistency(root), "Wave20 public receipt pin mismatch")
+
+
 def validate_mutation_document(mutations: dict[str, Any]) -> None:
     require(set(mutations) == {"schema", "baseline_verification_ok", "case_count", "passed_count", "all_passed", "cases",
             "required_mutation_coverage", "temporary_mutated_dossiers_retained", "raw_sources_modified", "historical_artifacts_modified"}, "mutation record top-level schema drift")
@@ -1411,6 +1635,21 @@ def validate_mutation_document(mutations: dict[str, Any]) -> None:
     for row in mutations["cases"]:
         require(set(row) == {"case", "detected", "evidence", "passed"} and row["detected"] is True and row["passed"] is True and isinstance(row["evidence"], str) and row["evidence"].strip(), "mutation case evidence/detection schema drift")
     require(mutations["temporary_mutated_dossiers_retained"] is False and mutations["raw_sources_modified"] is False and mutations["historical_artifacts_modified"] is False, "mutation preservation flags drift")
+
+
+def clone_dossier_for_mutation(dossier: Path, mutant: Path, relative: str | None = None) -> None:
+    """Symlink read-only files; physically copy only receipt and mutation targets."""
+    mutant.mkdir(parents=True)
+    for source in dossier.rglob("*"):
+        if not source.is_file():
+            continue
+        name = source.relative_to(dossier).as_posix()
+        target = mutant / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if name == "receipt.json" or name == relative:
+            shutil.copy2(source, target)
+        else:
+            target.symlink_to(source)
 
 
 def rehash_mutant(dossier: Path, relative: str) -> str:
@@ -1440,6 +1679,7 @@ def rotated_vector(vector: list[float], axis: list[float], degrees: float) -> li
 
 def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = DEFAULT_DOSSIER, *, check_public_integration: bool = True) -> dict[str, Any]:
     repo_root, dossier = repo_root.resolve(), dossier.resolve()
+    source_tree_before = tree_record(dossier)
     entries = load_entries(repo_root)
     baseline = derive_geometry(repo_root, entries_override=entries)
     ligand = native_ligand(entries["7D5B"], repo_root)
@@ -1559,12 +1799,25 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = DEFAULT_DOSS
     changed = copy.deepcopy(entries)
     del changed["7D5B"]["restraints"]["GLU"]
     unresolved = measure_local_state(changed["7D5B"], ligand, 33, "GLU", "A")
+    missing_baseline = baseline_records[state_id("GLU", "33", "A")]
+    known_close_pairs = [row for row in missing_baseline["polymer_covalent_or_1_3_exclusions_2_2A"]
+                         if row["graph_separation"] in {1, 2} and row["distance_angstrom"] <= THRESHOLDS["heavy_overlap_max_angstrom_inclusive"]]
+    require(known_close_pairs, "missing-restraints regression lacks a known close polymer pair")
     require(unresolved["local_status"] == "UNRESOLVED" and not unresolved["bond_length_measurements"], "missing restraints did not remain unresolved")
-    expect_failure(lambda: require(unresolved == baseline_records[state_id("GLU", "33", "A")], "independently rederived local_state_geometry.json drift"), "independently rederived local_state_geometry.json drift")
-    record("missing_restraints", "removing cached GLU connectivity makes local status UNRESOLVED, never a pass")
+    require(not unresolved["direct_heavy_overlap_measurements_2_2A"], "known close pairs were classified with an empty graph")
+    require(not unresolved["polymer_covalent_or_1_3_exclusions_2_2A"], "missing connectivity fabricated polymer covalent/1-3 exclusions")
+    for field in ("polymer_covalent_or_1_3_exclusions_2_2A", "direct_heavy_overlap_measurements_2_2A"):
+        require(unresolved[f"{field}_status"] == "UNRESOLVED_MISSING_RESTRAINTS" and unresolved[f"{field}_reason"],
+                f"missing restraints did not explain unresolved {field}")
+    require(all(row["status"] == "UNRESOLVED_MISSING_RESTRAINTS" and row["reason"] for row in unresolved["polymer_C_N_bond_length_measurements"]),
+            "missing restraints did not explain unresolved polymer covalent measurements")
+    require(unresolved["all_atom_geometry_status"] != "PASS" and unresolved["independent_validation_status"] != "PASS",
+            "missing restraints produced a geometry pass")
+    expect_failure(lambda: require(unresolved == missing_baseline, "independently rederived local_state_geometry.json drift"), "independently rederived local_state_geometry.json drift")
+    record("missing_restraints", "known close pairs stay nonclassified with explicit unresolved reasons; no empty-graph nonbonded claim or geometry pass")
 
     with tempfile.TemporaryDirectory(prefix="wave20-validator-") as temporary:
-        mutant = Path(temporary) / "dossier"; shutil.copytree(dossier, mutant)
+        mutant = Path(temporary) / "dossier"; clone_dossier_for_mutation(dossier, mutant, "local_state_geometry.json")
         path = mutant / "local_state_geometry.json"; value = load(path)
         value["records"][0]["local_status"] = "LOCAL_HEAVY_GEOMETRY_ADMISSIBLE_ONLY"
         value["records"][0]["independent_validation_status"] = "PASS"
@@ -1587,7 +1840,7 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = DEFAULT_DOSS
     record("native_reference_substitution", "the BACE1 SDF cannot replace the BACE2 native reference")
 
     with tempfile.TemporaryDirectory(prefix="wave20-candidate-contact-") as temporary:
-        mutant = Path(temporary) / "dossier"; shutil.copytree(dossier, mutant)
+        mutant = Path(temporary) / "dossier"; clone_dossier_for_mutation(dossier, mutant, "candidate_state_assessment.json")
         path = mutant / "candidate_state_assessment.json"; value = load(path)
         value["records"][0]["native_contact_measurements_4_5A"][0]["distance_angstrom"] += 0.125
         path.write_bytes(json_bytes(value))
@@ -1595,7 +1848,7 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = DEFAULT_DOSS
     record("candidate_contact_substitution", "an internally rehashed candidate distance substitution fails raw recomputation")
 
     with tempfile.TemporaryDirectory(prefix="wave20-candidate-water-") as temporary:
-        mutant = Path(temporary) / "dossier"; shutil.copytree(dossier, mutant)
+        mutant = Path(temporary) / "dossier"; clone_dossier_for_mutation(dossier, mutant, "water_state_assessment.json")
         path = mutant / "water_state_assessment.json"; value = load(path)
         audit = value["candidate_water_audits"]["7D5B__ILE134-A__THR245-A"]
         audit["waters"][0]["candidate_receptor_contacts_4_5A"] = []
@@ -1615,7 +1868,7 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = DEFAULT_DOSS
     ]
     for name, relative, error in semantic_cases:
         with tempfile.TemporaryDirectory(prefix=f"wave20-{name}-") as temporary:
-            mutant = Path(temporary) / "dossier"; shutil.copytree(dossier, mutant)
+            mutant = Path(temporary) / "dossier"; clone_dossier_for_mutation(dossier, mutant, relative)
             path = mutant / relative; value = load(path)
             if name == "local_pass_to_global_eligibility":
                 value["records"][0]["eligible"] = True; value["eligible_state_count"] = 1
@@ -1636,13 +1889,13 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = DEFAULT_DOSS
     ]
     for name, relative, field, replacement, error in counter_cases:
         with tempfile.TemporaryDirectory(prefix=f"wave20-{name}-") as temporary:
-            mutant = Path(temporary) / "dossier"; shutil.copytree(dossier, mutant)
+            mutant = Path(temporary) / "dossier"; clone_dossier_for_mutation(dossier, mutant, relative)
             path = mutant / relative; value = load(path); value[field] = replacement; path.write_bytes(json_bytes(value))
             verify_rehashed_mutant(mutant, relative, error)
         record(name, error)
 
     with tempfile.TemporaryDirectory(prefix="wave20-new-combination-") as temporary:
-        mutant = Path(temporary) / "dossier"; shutil.copytree(dossier, mutant)
+        mutant = Path(temporary) / "dossier"; clone_dossier_for_mutation(dossier, mutant, "candidate_state_assessment.json")
         path = mutant / "candidate_state_assessment.json"; value = load(path)
         extra = copy.deepcopy(value["records"][0]); extra["candidate_code"] = "AX"; extra["candidate_state_id"] = "invented-2^15-combination"
         value["records"].append(extra); path.write_bytes(json_bytes(value))
@@ -1659,7 +1912,7 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = DEFAULT_DOSS
     ]
     for name, relative, error in inventory_cases:
         with tempfile.TemporaryDirectory(prefix=f"wave20-{name}-") as temporary:
-            mutant = Path(temporary) / "dossier"; shutil.copytree(dossier, mutant)
+            mutant = Path(temporary) / "dossier"; clone_dossier_for_mutation(dossier, mutant, relative)
             path = mutant / relative; value = load(path); rows = value["records"]
             if name.startswith("duplicate"):
                 rows.insert(0, copy.deepcopy(rows[0]))
@@ -1672,7 +1925,7 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = DEFAULT_DOSS
         record(name, error)
 
     with tempfile.TemporaryDirectory(prefix="wave20-helper-merge-") as temporary:
-        mutant = Path(temporary) / "dossier"; shutil.copytree(dossier, mutant)
+        mutant = Path(temporary) / "dossier"; clone_dossier_for_mutation(dossier, mutant, "water_state_assessment.json")
         path = mutant / "water_state_assessment.json"; value = load(path)
         value["helper_chain_D"] = {"water_count": 180, "separate": False, "target_native_or_transfer": True}
         path.write_bytes(json_bytes(value))
@@ -1691,7 +1944,7 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = DEFAULT_DOSS
     record("nonfinite_JSON_constant", "strict JSON rejects nonfinite constants and overflow numbers")
 
     with tempfile.TemporaryDirectory(prefix="wave20-stale-receipt-") as temporary:
-        mutant = Path(temporary) / "dossier"; shutil.copytree(dossier, mutant)
+        mutant = Path(temporary) / "dossier"; clone_dossier_for_mutation(dossier, mutant)
         path = mutant / "receipt.json"; value = load(path); value["date"] = "2026-12-20"; path.write_bytes(json_bytes(value))
         expect_failure(lambda: verify_dossier(mutant, repo_root, expected_receipt_sha256=sha(path), execute_mutations=False, check_public_integration=False), "stale receipt wave/date/identity/status drift")
     record("stale_receipt", "stale receipt identity fails at execution start before scientific acceptance")
@@ -1709,16 +1962,16 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = DEFAULT_DOSS
     record("raw_SDF_hash_drift", "native reference SDF byte drift fails exact source hashing")
 
     with tempfile.TemporaryDirectory(prefix="wave20-report-") as temporary:
-        mutant = Path(temporary) / "dossier"; shutil.copytree(dossier, mutant)
+        mutant = Path(temporary) / "dossier"; clone_dossier_for_mutation(dossier, mutant, "BACE2_EXPERIMENTAL_STATE_GEOMETRY.md")
         path = mutant / "BACE2_EXPERIMENTAL_STATE_GEOMETRY.md"; path.write_text(path.read_text(encoding="utf-8") + "\nDocking succeeded.\n", encoding="utf-8")
         verify_rehashed_mutant(mutant, "BACE2_EXPERIMENTAL_STATE_GEOMETRY.md", "independently rendered canonical report drift")
     record("report_contradiction", "a report-only success claim fails independently rendered canonical comparison")
     with tempfile.TemporaryDirectory(prefix="wave20-extra-output-") as temporary:
-        mutant = Path(temporary) / "dossier"; shutil.copytree(dossier, mutant); (mutant / "unexpected.json").write_text("{}\n", encoding="utf-8")
+        mutant = Path(temporary) / "dossier"; clone_dossier_for_mutation(dossier, mutant); (mutant / "unexpected.json").write_text("{}\n", encoding="utf-8")
         expect_failure(lambda: verify_dossier(mutant, repo_root, expected_receipt_sha256=sha(dossier / "receipt.json"), execute_mutations=False, check_public_integration=False), "canonical output inventory")
     record("unexpected_output_file", "unexpected dossier content invalidates the exact artifact inventory")
     with tempfile.TemporaryDirectory(prefix="wave20-missing-output-") as temporary:
-        mutant = Path(temporary) / "dossier"; shutil.copytree(dossier, mutant); (mutant / "local_state_geometry.json").unlink()
+        mutant = Path(temporary) / "dossier"; clone_dossier_for_mutation(dossier, mutant, "local_state_geometry.json"); (mutant / "local_state_geometry.json").unlink()
         expect_failure(lambda: verify_dossier(mutant, repo_root, expected_receipt_sha256=sha(dossier / "receipt.json"), execute_mutations=False, check_public_integration=False), "canonical output inventory")
     record("missing_output_file", "a missing required artifact fails the exact inventory before science acceptance")
     expect_failure(lambda: cif_rows("loop_\n_demo.a\n_demo.b\n1\n", "demo"), "incomplete trailing mmCIF demo row")
@@ -1738,7 +1991,7 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = DEFAULT_DOSS
     ]
     for name, relative, operation, replacement, error in correction_mutations:
         with tempfile.TemporaryDirectory(prefix=f"wave20-{name}-") as temporary:
-            mutant = Path(temporary) / "dossier"; shutil.copytree(dossier, mutant)
+            mutant = Path(temporary) / "dossier"; clone_dossier_for_mutation(dossier, mutant, relative)
             path = mutant / relative; value = load(path)
             if operation == "pair_unique":
                 audit = value["candidate_water_audits"]["7D5B__ILE134-A__THR245-A"]
@@ -1758,23 +2011,23 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = DEFAULT_DOSS
 
     release_pin = sha(dossier / "receipt.json")
     workflow = canonical_workflow(release_pin)
-    comment_noop = workflow.replace("      - run: python -B analysis/verify_bace2_experimental_state_geometry.py", "      - run: true # python -B analysis/verify_bace2_experimental_state_geometry.py", 1)
+    comment_noop = workflow.replace("        run: python -B analysis/verify_bace2_experimental_state_geometry.py", "        run: true # python -B analysis/verify_bace2_experimental_state_geometry.py", 1)
     require(comment_noop != workflow, "CI no-op mutation did not execute")
-    expect_failure(lambda: require(comment_noop == workflow, "canonical workflow command structure drift"), "canonical workflow command structure drift")
-    record("CI_comment_noop_substitution", "commented run:true no-op cannot impersonate the independent verifier command")
+    exercise_workflow_mutation(repo_root, dossier, comment_noop, check_public_integration=True)
+    record("CI_comment_noop_substitution", "production release and public-integration gates reject a commented run:true verifier no-op")
 
-    command_line = "      - run: python -B -m unittest discover -s analysis -p 'test_bace2_experimental_state_geometry.py' -v\n"
+    command_line = "        run: python -B -m unittest discover -s analysis -p 'test_bace2_experimental_state_geometry.py' -v\n"
     deleted = workflow.replace(command_line, "", 1)
     require(deleted != workflow, "CI command deletion mutation did not execute")
-    expect_failure(lambda: require(deleted == workflow, "canonical workflow command structure drift"), "canonical workflow command structure drift")
-    record("CI_command_deletion", "deleting the focused-test command invalidates the exact workflow")
+    exercise_workflow_mutation(repo_root, dossier, deleted)
+    record("CI_command_deletion", "production release_pin_consistency rejects deletion of the focused-test command")
 
-    unified_verify = "      - run: python -B analysis/verify_wave_receipts.py --check-explorer --json"
-    unified_test = "      - run: python -B -m unittest discover -s analysis -p 'test_verify_wave_receipts.py' -v"
+    unified_verify = "        run: python -B analysis/verify_wave_receipts.py --check-explorer --json"
+    unified_test = "        run: python -B -m unittest discover -s analysis -p 'test_verify_wave_receipts.py' -v"
     reordered = workflow.replace(unified_verify, "__REORDER__").replace(unified_test, unified_verify).replace("__REORDER__", unified_test)
     require(reordered != workflow, "CI command reorder mutation did not execute")
-    expect_failure(lambda: require(reordered == workflow, "canonical workflow command structure drift"), "canonical workflow command structure drift")
-    record("CI_command_reordering", "reordering unified commands invalidates exact job/step structure")
+    exercise_workflow_mutation(repo_root, dossier, reordered)
+    record("CI_command_reordering", "production release_pin_consistency rejects reordered unified commands")
 
     with tempfile.TemporaryDirectory(prefix="wave20-public-pin-drift-") as temporary:
         root = Path(temporary)
@@ -1812,12 +2065,87 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path = DEFAULT_DOSS
             expect_failure(lambda: validate_historical_run(root, "wave13"), "wave13: historical tree/count/content drift")
         record(name, f"Wave13 {operation} mutation fails the independent base-commit tree/count pin")
 
+    stored_output_cases = (
+        ("stored_local_geometry_tamper", "local_state_geometry.json", "independently rederived local_state_geometry.json drift"),
+        ("stored_independent_verification_tamper", "verification/independent_verification.json", "independent verification output drift"),
+        ("geometry_policy_status_drift", "geometry_policy.json", "geometry policy status-rule drift"),
+        ("geometry_policy_predeclaration_drift", "geometry_policy.json", "geometry policy predeclaration drift"),
+        ("trusted_policy_semantic_drift", "geometry_policy.json", "target geometry policy trusted-source drift"),
+        ("source_provenance_tamper", "source_provenance.json", "independently rederived source_provenance.json drift"),
+        ("native_control_comparison_tamper", "native_control_comparison.json", "independently rederived native_control_comparison.json drift"),
+        ("model_uncertainty_policy_tamper", "model_uncertainty_policy.json", "independently rederived model_uncertainty_policy.json drift"),
+    )
+    for name, relative, error in stored_output_cases:
+        with tempfile.TemporaryDirectory(prefix=f"wave21-{name}-") as temporary:
+            mutant = Path(temporary) / "dossier"
+            clone_dossier_for_mutation(dossier, mutant, relative)
+            path = mutant / relative
+            value = load(path)
+            if name == "stored_local_geometry_tamper":
+                value["records"][0]["local_status"] = "UNRESOLVED"
+            elif name == "stored_independent_verification_tamper":
+                value["local_states_recomputed"] = 29
+            elif name == "geometry_policy_status_drift":
+                value["status_rules"]["LOCAL_MEASURED_NOT_INDEPENDENTLY_VALIDATED"] = value["status_rules"].pop("MEASURED_NOT_INDEPENDENTLY_VALIDATED")
+            elif name == "geometry_policy_predeclaration_drift":
+                value["predeclared_before_outcome_computation"] = False
+            elif name == "trusted_policy_semantic_drift":
+                value["scope"]["target_entry"] = "7D2V"
+                value["preservation_requirements"]["global_model_cap"] = 999
+                value["preservation_requirements"]["actual_docking_runs"] = 80
+                value["preservation_requirements"]["eligible_states"] = 1
+                value["measurement_rules"]["coordinate_frame"] = "generated and aligned coordinates are allowed"
+                value["status_rules"]["whole_receptor_geometry_validation_claimed"] = True
+                value["status_rules"]["candidate"] = "candidate states are eligible"
+            elif name == "source_provenance_tamper":
+                value["network_access"] = True
+            elif name == "native_control_comparison_tamper":
+                value["target_7D5B"]["candidate_native_contact_pairs"]["AA"] += 1
+            else:
+                value["whole_receptor_geometry_validated"] = True
+            path.write_bytes(json_bytes(value))
+            verify_rehashed_mutant(mutant, relative, error)
+        record(name, f"rehashed stored {relative} tampering is rejected by trusted validation or independent recomputation")
+
+    exercise_root_readme_pin_drift(repo_root, dossier)
+    record("root_readme_receipt_pin_drift", "production release consistency rejects a root-README-only receipt pin edit")
+
+    with tempfile.TemporaryDirectory(prefix="wave21-no-action-boundaries-") as temporary:
+        relative = "raw_outputs/no_actions.json"
+        mutant = Path(temporary) / "dossier"
+        clone_dossier_for_mutation(dossier, mutant, relative)
+        path = mutant / relative
+        value = load(path)
+        value.update({
+            "network_access": True, "downloads_invoked": True, "credentials_or_research_desk_used": True,
+            "package_installation_invoked": True, "models_or_model_slots_invoked": True, "generated_model_count": 1,
+            "new_wave20_models": 1, "coordinate_generation_invoked": True, "coordinate_alignment_invoked": True,
+            "coordinate_transfer_invoked": True, "wave20_transfer_count": 1, "wave20_refinement_count": 1,
+            "refinement_invoked": True, "receptor_conversion_invoked": True, "wave20_conversion_count": 1,
+            "conformer_generation_invoked": True, "docking_engine_invoked": True, "actual_docking_run_count": 1,
+            "donor_to_target_atom_transfer_count": 1, "native_7D5B_geometry_established": True,
+            "donor_or_water_transferability_established": True, "candidate_promotion_count": 1,
+            "next_modeling_scope": "authorized", "historical_artifacts_modified": True, "other_repositories_modified": True,
+        })
+        path.write_bytes(json_bytes(value))
+        verify_rehashed_mutant(mutant, relative, "raw no-action counters drift")
+    record("no_action_boundary_contradictions", "all no-action network/tool/model/coordinate/transfer/docking/claim/repository boundaries fail exact recomputation")
+
+    for name, relative in (
+        ("generator_source_drift", "analysis/run_bace2_experimental_state_geometry.py"),
+        ("verifier_source_drift", "analysis/verify_bace2_experimental_state_geometry.py"),
+        ("focused_test_source_drift", "analysis/test_bace2_experimental_state_geometry.py"),
+    ):
+        exercise_analysis_source_drift(repo_root, dossier, relative)
+        record(name, f"receipt analysis_sources rejects {relative} before raw derivation")
+
     with tempfile.TemporaryDirectory(prefix="wave20-mutation-evidence-") as temporary:
-        mutant = Path(temporary) / "dossier"; shutil.copytree(dossier, mutant)
+        mutant = Path(temporary) / "dossier"; clone_dossier_for_mutation(dossier, mutant, "verification/mutation_results.json")
         path = mutant / "verification/mutation_results.json"; value = load(path); value["cases"][0]["detected"] = False; value["cases"][0]["evidence"] = ""
         path.write_bytes(json_bytes(value)); verify_rehashed_mutant(mutant, "verification/mutation_results.json", "mutation case evidence/detection schema drift")
     record("mutation_evidence_contradiction", "fabricated mutation evidence fails strict ordered mutation-document validation")
 
+    require(tree_record(dossier) == source_tree_before, "mutation source dossier tree modified")
     require([row["case"] for row in cases] == list(MUTATION_CASES), f"mutation order/scope drift: {[row['case'] for row in cases]}")
     result = {"schema": SCHEMAS["verification/mutation_results.json"], "baseline_verification_ok": True,
               "case_count": len(cases), "passed_count": len(cases), "all_passed": True, "cases": cases,
@@ -1850,40 +2178,33 @@ def verify_dossier(dossier: Path = DEFAULT_DOSSIER, repo_root: Path = REPO_ROOT,
         if relative.endswith(".json"):
             value = load(dossier / relative)
             require(isinstance(value, dict) and value.get("schema") == SCHEMAS[relative], f"schema drift: {relative}")
-    policy = load(dossier / "geometry_policy.json")
+    policy_path = dossier / "geometry_policy.json"
+    policy = load(policy_path)
     validate_policy_against_module(policy)
+    trusted_policy = policy_document(repo_root)
+    require_no_drift(policy, trusted_policy, "geometry_policy.json", "target geometry policy trusted-source drift")
+    require(policy_path.read_bytes() == json_bytes(trusted_policy), "target geometry policy trusted-source byte drift")
     validate_record_inventories(load(dossier / "local_state_geometry.json"), load(dossier / "candidate_state_assessment.json"))
     if check_public_integration:
         validate_public_integration(repo_root, public_receipt_sha256 or expected_receipt_sha256)
     with offline_network_guard():
         derived = derive_geometry(repo_root)
-        require(receipt["historical_preservation"] == derived["historical_preservation"], "receipt historical preservation drift")
-        require(load(dossier / "run_manifest.json") == expected_manifest_document(derived), "manifest complete identity/static document drift")
+        require_no_drift(receipt["historical_preservation"], derived["historical_preservation"],
+                         "receipt.historical_preservation", "receipt historical preservation drift")
+        require_no_drift(load(dossier / "run_manifest.json"), expected_manifest_document(derived),
+                         "run_manifest.json", "manifest complete identity/static document drift")
         for relative in ("source_provenance.json", "geometry_policy.json", "local_state_geometry.json", "candidate_state_assessment.json",
                          "native_control_comparison.json", "water_state_assessment.json", "planning_control_correction.json",
                          "blocker_register.json", "model_uncertainty_policy.json"):
-            stored = load(dossier / relative)
-            if stored != derived[relative]:
-                detail = [key for key in stored if stored[key] != derived[relative].get(key)]
-                if relative == "local_state_geometry.json" and "records" in detail:
-                    detail = []
-                    for row, fresh in zip(stored["records"], derived[relative]["records"]):
-                        if row != fresh:
-                            differing_keys = [key for key in row if row[key] != fresh.get(key)]
-                            detail.append(f"{row.get('state_id')}:{differing_keys}")
-                            if "covalent_connectivity" in differing_keys:
-                                for old_bond, new_bond in zip(row["covalent_connectivity"], fresh["covalent_connectivity"]):
-                                    if old_bond != new_bond:
-                                        detail.append(f"bond-old={old_bond};bond-new={new_bond}")
-                                        break
-                                break
-                raise ValueError(f"independently rederived {relative} drift: {detail[:5]}")
-        require(load(dossier / "verification" / "independent_verification.json") == verification_summary(derived), "independent verification output drift")
+            require_no_drift(load(dossier / relative), derived[relative], relative, f"independently rederived {relative} drift")
+        require_no_drift(load(dossier / "verification" / "independent_verification.json"), verification_summary(derived),
+                         "verification/independent_verification.json", "independent verification output drift")
         require((dossier / "BACE2_EXPERIMENTAL_STATE_GEOMETRY.md").read_text(encoding="utf-8") == report_text(derived), "independently rendered canonical report drift")
     expected_no_actions = {"schema": SCHEMAS["raw_outputs/no_actions.json"], **no_action_fields(),
                            "model_accounting": {"consumed_total": 10, "global_model_cap": 30, "remaining_global_cap": 20, "new_wave20_models": 0},
                            "acceptance": redocking_gates()}
-    require(load(dossier / "raw_outputs" / "no_actions.json") == expected_no_actions, "raw no-action counters drift")
+    require_no_drift(load(dossier / "raw_outputs" / "no_actions.json"), expected_no_actions,
+                     "raw_outputs/no_actions.json", "raw no-action counters drift")
     mutations = load(dossier / "verification" / "mutation_results.json")
     validate_mutation_document(mutations)
     if execute_mutations:
@@ -1913,14 +2234,20 @@ def verify_dossier(dossier: Path = DEFAULT_DOSSIER, repo_root: Path = REPO_ROOT,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dossier", type=Path, default=DEFAULT_DOSSIER)
-    parser.add_argument("--repo-root", type=Path, default=REPO_ROOT)
-    parser.add_argument("--offline", action="store_true", required=True)
-    parser.add_argument("--receipt-sha256", required=True)
-    parser.add_argument("--mutation-tests", action="store_true")
-    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--dossier", type=Path, default=DEFAULT_DOSSIER, help="Dossier to verify; defaults to the canonical Wave20 dossier.")
+    parser.add_argument("--repo-root", type=Path, default=REPO_ROOT, help="Repository containing pinned raw/historical sources and public release pins.")
+    parser.add_argument("--offline", action="store_true", required=True, help="Required read-only offline mode; network access fails closed.")
+    parser.add_argument("--receipt-sha256", required=True, help="Existing release receipt SHA-256; verification never rewrites this pin or public files.")
+    parser.add_argument("--mutation-tests", action="store_true", help="Also rerun the ordered adversarial mutation harness.")
+    parser.add_argument("--json", action="store_true", help="Emit one JSON result, including structured expected verification failures.")
     args = parser.parse_args()
-    result = verify_dossier(args.dossier, args.repo_root, args.receipt_sha256, execute_mutations=args.mutation_tests)
+    try:
+        result = verify_dossier(args.dossier, args.repo_root, args.receipt_sha256, execute_mutations=args.mutation_tests)
+    except Exception as exc:
+        if not args.json:
+            raise
+        print(json.dumps(json_failure_payload(exc), sort_keys=True))
+        raise SystemExit(1) from None
     print(json.dumps(result, indent=2, sort_keys=True))
 
 

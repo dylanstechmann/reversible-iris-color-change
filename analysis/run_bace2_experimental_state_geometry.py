@@ -50,6 +50,15 @@ def write_bytes(path: Path, data: bytes) -> None:
     path.write_bytes(data)
 
 
+def atomic_write_bytes(path: Path, data: bytes) -> None:
+    temporary = path.with_name(f".{path.stem}.tmp")
+    try:
+        write_bytes(temporary, data)
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def manifest_document(derived: dict[str, Any]) -> dict[str, Any]:
     return independent.expected_manifest_document(derived)
 
@@ -87,10 +96,12 @@ def validate_existing_output(out: Path) -> None:
     if not out.exists():
         return
     require(out.is_dir(), "existing output is not a directory")
+    target_policy = out / "geometry_policy.json"
+    if target_policy.exists():
+        trusted = independent.policy_document(REPO_ROOT)
+        require(target_policy.read_bytes() == independent.json_bytes(trusted), "target geometry policy trusted-source drift")
     actual = {path.relative_to(out).as_posix() for path in out.rglob("*") if path.is_file()}
     if actual in (set(), {"geometry_policy.json"}):
-        if actual:
-            independent.policy_document(REPO_ROOT)
         return
     receipt_path = out / "receipt.json"
     require(actual == GENERATED_FILES | ({"receipt.json"} if receipt_path.exists() else set()), "existing Wave20 exact file inventory drift")
@@ -136,8 +147,11 @@ def scientific_run(out: Path = OUT) -> None:
     finally:
         if stage.exists():
             shutil.rmtree(stage)
-        if backup is not None and backup.exists() and not out.exists():
-            os.replace(backup, out)
+        if backup is not None and backup.exists():
+            if out.exists():
+                shutil.rmtree(backup)
+            else:
+                os.replace(backup, out)
 
 
 def bootstrap_mutations(derived: dict[str, Any], stage: Path) -> dict[str, Any]:
@@ -177,19 +191,42 @@ def finalize(out: Path = OUT) -> None:
     derived = independent.derive_geometry(REPO_ROOT)
     require(load(out / "run_manifest.json") == manifest_document(derived), "finalization manifest/source drift")
     receipt = receipt_document(out, derived)
-    temporary = out / ".receipt.tmp"
-    write_bytes(temporary, independent.json_bytes(receipt))
-    os.replace(temporary, out / "receipt.json")
-    receipt_sha256 = sha(out / "receipt.json")
-    if out == OUT.resolve():
-        independent.synchronize_public_release(REPO_ROOT, receipt_sha256)
+    receipt_path = out / "receipt.json"
+    canonical = out == OUT.resolve()
+    previous_receipt = receipt_path.read_bytes() if receipt_path.exists() else None
+    try:
+        atomic_write_bytes(receipt_path, independent.json_bytes(receipt))
+        receipt_sha256 = sha(receipt_path)
+        if canonical:
+            independent.synchronize_public_release(REPO_ROOT, receipt_sha256)
+    except Exception as exc:
+        if canonical:
+            try:
+                if previous_receipt is None:
+                    receipt_path.unlink(missing_ok=True)
+                else:
+                    atomic_write_bytes(receipt_path, previous_receipt)
+            except Exception as rollback_exc:  # pragma: no cover - persistent I/O failure only
+                raise RuntimeError(f"canonical receipt rollback failed: {rollback_exc}") from exc
+        raise
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=OUT)
-    parser.add_argument("--execute", action="store_true")
-    parser.add_argument("--finalize", action="store_true")
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""Sequence:
+  External reproduction: --execute --out PATH, then --finalize --out PATH.
+    A custom PATH writes only that dossier and never updates public pins.
+  Canonical release: default --execute, then default --finalize.
+    Default finalization writes the canonical receipt and rewrites the workflow,
+    analysis index, unified verifier pin and unified test pin.
+  Read-only verification uses verify_bace2_experimental_state_geometry.py with
+  --offline and an existing --receipt-sha256; it does not rewrite any pins.""",
+    )
+    parser.add_argument("--out", type=Path, default=OUT, help="Dossier output path; custom paths never update public pins.")
+    parser.add_argument("--execute", action="store_true", help="Step 1: derive and write the dossier without finalizing its receipt.")
+    parser.add_argument("--finalize", action="store_true", help="Step 2: finalize after execute; the default path also rewrites public release pins.")
     args = parser.parse_args()
     require(args.execute != args.finalize, "choose exactly one of --execute or --finalize")
     if args.execute:

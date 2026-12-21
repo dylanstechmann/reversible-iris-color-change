@@ -18,9 +18,10 @@
   "actual_docking_run_count": 0,
   "all_four_wave13_full_candidate_records_exact": true,
   "analysis_sources": {
-    "analysis/run_bace2_experimental_state_geometry.py": "8131bd53252d79c9ce92a0e09e777c26c36c240c6e3f15ccfb220d0c05ad2626",
-    "analysis/test_bace2_experimental_state_geometry.py": "17084d6e6852fe472d0e8c9658d3435bf9bc5a219ca443b56dd14d1f91fc077c",
-    "analysis/verify_bace2_experimental_state_geometry.py": "2ba764e16e938288a3af62e34faeb7814908ea6bb5962ee9a4932c2e69bff7e2"
+    "analysis/bace2_experimental_state_geometry_policy.json": "c838c60c1b71e12dbabc209d8448b8280de02309c0cbb9e5636eb23d68758d7b",
+    "analysis/run_bace2_experimental_state_geometry.py": "11ebc8df04c2a4f97e077b2d50e36a4b0d3bac82c6fb71c1232d0c60d6354f84",
+    "analysis/test_bace2_experimental_state_geometry.py": "1b4badab40307ebfffe56d9bdcf505c3f03c40cb737b0be9eb1212596d89bbee",
+    "analysis/verify_bace2_experimental_state_geometry.py": "b06de137fce49c6321633edc8f3c7dbc6b19ee1985c1ab99b51af3a2ee1d2091"
   },
   "base_commit": "0ac1467eef599c3c87950d2140e2248f5b0f7d44",
   "branch": "wave20-bace2-experimental-state-geometry-2026-12-21",
@@ -575,7 +576,7 @@
   "models_consumed_total": 10,
   "models_or_model_slots_invoked": false,
   "models_remaining": 20,
-  "mutation_case_count": 62,
+  "mutation_case_count": 75,
   "native_7D5B_geometry_established": false,
   "network_access": false,
   "new_altloc_candidate_combination_count": 0,
@@ -586,8 +587,8 @@
   "other_repositories_modified": false,
   "outputs": {
     "BACE2_EXPERIMENTAL_STATE_GEOMETRY.md": {
-      "bytes": 6044,
-      "sha256": "f0deb6d401a9850bd509b78c2dc5c1d2c461fb16d88f521eaa4bb31c11540b44"
+      "bytes": 6137,
+      "sha256": "646cd6de9bf774afd9913caef4be7806b21830a02238516ef80606c90609340a"
     },
     "blocker_register.json": {
       "bytes": 12747,
@@ -598,12 +599,12 @@
       "sha256": "471e2d6af9421e5cc8de87c9be8cffbe145555bc9f5c08e35d1b3d085a74f1e3"
     },
     "geometry_policy.json": {
-      "bytes": 7507,
-      "sha256": "dd49358af937929dcd4d0eac593827cf3f76f2748ce64cdcb4d383d7a3de230a"
+      "bytes": 7544,
+      "sha256": "c838c60c1b71e12dbabc209d8448b8280de02309c0cbb9e5636eb23d68758d7b"
     },
     "local_state_geometry.json": {
-      "bytes": 1292728,
-      "sha256": "14972c81c12aec15c1b2449804e615bde1fde789c2477207a4ac5f3347b4070f"
+      "bytes": 1291978,
+      "sha256": "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c"
     },
     "model_uncertainty_policy.json": {
       "bytes": 2364,
@@ -623,7 +624,7 @@
     },
     "run_manifest.json": {
       "bytes": 20708,
-      "sha256": "ca6b5b647aaf29e55b945c17001cc62bca9a0e8c2f8869c7b31381c9936238c1"
+      "sha256": "fff5b5881bb918ec79169a5e8bc85914b52677bc494901efcf518101ab57e608"
     },
     "source_provenance.json": {
       "bytes": 5328,
@@ -631,11 +632,11 @@
     },
     "verification/independent_verification.json": {
       "bytes": 3732,
-      "sha256": "e4a6af3aa11cdc15ca34717855bdb1b7319525ea08ee503308da081b812399c2"
+      "sha256": "87bf53747210c0985ab77c837f705940a1951d2edc0feefc1dff5635174188ab"
     },
     "verification/mutation_results.json": {
-      "bytes": 14265,
-      "sha256": "b8758f9ac75901739a057690fe247fc7f6ac73e81090763abd28dabbf15a2756"
+      "bytes": 17894,
+      "sha256": "39d172905b8624c546d2a844a25c99e37da4215b818662d21724bbf9382f2387"
     },
     "water_state_assessment.json": {
       "bytes": 15134774,

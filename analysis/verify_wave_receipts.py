@@ -93,7 +93,7 @@ ADDITIVE_WAVE20_EXPERIMENTAL_STATE_GEOMETRY_SPECS = (
         "name": "bace2_experimental_state_geometry",
         "run": "bace2-experimental-state-geometry-run-2026-12-21",
         "verifier": "verify_bace2_experimental_state_geometry.py",
-        "receipt_sha256": "1747eef1eb5ba6146a75691b0348cea90fcc699af2cc816beb5f6e070902d8d3",
+        "receipt_sha256": "16b9a3fd2d19e329c80cbef95d4a33e49d7701fa7931efde930521682352cc26",
     },
 )
 
@@ -781,6 +781,7 @@ def verify_additive_wave20_experimental_state_geometry(
     *,
     timeout_seconds: int = 900,
 ) -> dict[str, Any]:
+    analysis_dir, repo_root = analysis_dir.resolve(), repo_root.resolve()
     errors: list[str] = []
     dossiers: list[dict[str, Any]] = []
     receipt_hashes: dict[str, str] = {}
@@ -811,7 +812,8 @@ def verify_additive_wave20_experimental_state_geometry(
             errors.append(f"additive Wave20 experimental-state-geometry standalone verifier missing: {name}: {verifier_path}")
             dossiers.append(item)
             continue
-        command = [sys.executable, "-B", str(verifier_path), "--offline", "--receipt-sha256", expected, "--json"]
+        command = [sys.executable, "-B", str(verifier_path), "--repo-root", str(repo_root), "--dossier", str(receipt_path.parent.resolve()),
+                   "--offline", "--receipt-sha256", expected, "--json"]
         try:
             proc = subprocess.run(command, cwd=repo_root, capture_output=True, text=True, timeout=timeout_seconds, check=False)
         except subprocess.TimeoutExpired:
@@ -852,7 +854,7 @@ def verify_all_wave_receipts(
     # Explicitly exclude additive dossiers from the historical Wave 1-9 counts
     # (14 runs / 85 outputs / 21 tracked input pins). These dossiers have their
     # own standalone verifiers and receipts and are verified separately in the
-    # additive Wave15 lane below.
+    # additive Wave15-20 lanes below.
     additive_receipts_outside_unified = {'bace-pair-readiness-run-2026-12-15', 'bace-verubecestat-redocking-run-2026-12-15', 'bace-receptor-state-policy-run-2026-12-16', 'bace-template-feasibility-run-2026-12-16', 'bace-expanded-donor-run-2026-12-16', 'bace-human-iris-expression-run-2026-12-17', 'bace-esmfold2-hypotheses-run-2026-12-17', 'bace-esmfold2-refinement-run-2026-12-17', 'bace2-donor-census-run-2026-12-18', 'bace-missing-segment-envelope-run-2026-12-18', 'bace2-raw-state-audit-run-2026-12-19', 'bace2-experimental-state-geometry-run-2026-12-21'}
     receipt_paths = sorted(path for path in analysis_dir.glob(glob_pattern) if path.parent.name not in additive_receipts_outside_unified)
     errors: list[str] = []
@@ -922,7 +924,7 @@ def verify_all_wave_receipts(
         "historical_counts": {"runs": 14, "outputs": 85, "tracked_input_pins": 21},
         "historical_count_exclusion": {
             "excluded_from_historical_counts": sorted(additive_receipts_outside_unified),
-            "reason": "Additive dossiers have standalone verifiers and separate receipts; they are excluded from the historical Wave 1-9 14/85/21 counts and verified in the additive_wave15 lane.",
+            "reason": "Additive dossiers have standalone verifiers and separate receipts; they are excluded from the historical Wave 1-9 14/85/21 counts and verified in their respective additive Wave15-20 lanes.",
             "additive_wave15_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE15_SPECS],
             "additive_wave16_refinement_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE16_REFINEMENT_SPECS],
             "additive_wave17_donor_census_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE17_DONOR_CENSUS_SPECS],
@@ -952,7 +954,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--glob", default="*-2026-12-*/receipt.json")
     parser.add_argument("--min-runs", type=int, default=14)
     parser.add_argument("--check-explorer", action="store_true")
-    parser.add_argument("--skip-additive-wave15", action="store_true")
+    parser.add_argument("--skip-additive", "--skip-additive-wave15", dest="skip_additive", action="store_true",
+                        help="Skip all additive Wave15-20 lanes; --skip-additive-wave15 is retained as a compatibility alias.")
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args(argv)
 
@@ -962,7 +965,7 @@ def main(argv: list[str] | None = None) -> int:
         glob_pattern=args.glob,
         min_runs=args.min_runs,
         check_explorer=args.check_explorer,
-        verify_additive=False if args.skip_additive_wave15 else None,
+        verify_additive=False if args.skip_additive else None,
     )
 
     if args.as_json:

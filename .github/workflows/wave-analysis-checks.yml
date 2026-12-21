@@ -12,14 +12,16 @@ jobs:
   verify-waves:
     runs-on: ubuntu-24.04
     container: python:3.12-bookworm
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Install offline scientific dependencies
         run: |
-          python -m pip install --only-binary=:all: numpy scipy matplotlib rdkit pypdf==7.3.1
+          python -m pip install --only-binary=:all: numpy==2.5.4 scipy==1.18.1 matplotlib==3.11.2 rdkit==2026.9.3 pypdf==7.3.1
+      - name: Assert mandatory RDKit and InChI availability
+        run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; assert inchi.INCHI_AVAILABLE; mol=Chem.MolFromSmiles('CC'); assert Chem.MolToInchi(mol) == 'InChI=1S/C2H6/c1-2/h1-2H3'; assert Chem.MolToInchiKey(mol) == 'OTMSDBZUPAUEDD-UHFFFAOYSA-N'; print(rdkit.__version__)"
       - name: Verify pinned artifact SHA-256 receipts
         run: python -B analysis/verify_artifacts.py
       - name: Verify Wave 1-9 SHA-256 receipts and explorer determinism

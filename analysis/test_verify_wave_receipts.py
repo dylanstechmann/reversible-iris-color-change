@@ -19,7 +19,7 @@ if str(ANALYSIS_DIR) not in sys.path:
 
 import verify_wave_receipts as mod
 
-WAVE20_RECEIPT_SHA256 = "1747eef1eb5ba6146a75691b0348cea90fcc699af2cc816beb5f6e070902d8d3"
+WAVE20_RECEIPT_SHA256 = "16b9a3fd2d19e329c80cbef95d4a33e49d7701fa7931efde930521682352cc26"
 
 
 def _write_synthetic_run(
@@ -58,8 +58,20 @@ def _write_synthetic_run(
 
 
 class WaveReceiptVerifierTests(unittest.TestCase):
+    _committed_success_result = None
+
+    @classmethod
+    def committed_success(cls) -> dict:
+        """Compute the expensive committed success result once, then share read-only copies."""
+        if cls._committed_success_result is None:
+            result = mod.verify_all_wave_receipts(check_explorer=True)
+            if not result["ok"]:
+                raise AssertionError(f"Unexpected committed unified errors: {result['errors']}")
+            cls._committed_success_result = result
+        return copy.deepcopy(cls._committed_success_result)
+
     def test_committed_wave_receipts_and_explorer_all_pass(self) -> None:
-        result = mod.verify_all_wave_receipts(check_explorer=True)
+        result = self.committed_success()
         self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
         self.assertEqual(result["runs_verified"], 14)
         self.assertEqual(result["outputs_verified"], 85)
@@ -91,7 +103,7 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertEqual(receipt["unified_wave_accounting"]["existing_unified_counts_expected"], {"runs": 14, "outputs": 85, "tracked_input_pins": 21})
         self.assertTrue(receipt["unified_wave_accounting"]["additive_template_feasibility_receipt"])
         self.assertFalse(receipt["unified_wave_accounting"]["included_in_unified_numerical_wave_count"])
-        result = mod.verify_all_wave_receipts(check_explorer=True)
+        result = self.committed_success()
         self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
         self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
         self.assertNotIn("bace-template-feasibility-run-2026-12-16", {row["run"] for row in result["runs"]})
@@ -103,7 +115,7 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertEqual(receipt["unified_wave_accounting"]["existing_unified_counts_expected"], {"runs": 14, "outputs": 85, "tracked_input_pins": 21})
         self.assertTrue(receipt["unified_wave_accounting"]["additive_expanded_donor_receipt"])
         self.assertFalse(receipt["unified_wave_accounting"]["included_in_unified_numerical_wave_count"])
-        result = mod.verify_all_wave_receipts(check_explorer=True)
+        result = self.committed_success()
         self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
         self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
         self.assertNotIn("bace-expanded-donor-run-2026-12-16", {row["run"] for row in result["runs"]})
@@ -133,7 +145,7 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertEqual([wave15[key] for key in ["generated_model_count", "eligible_state_count", "executable_planned_docking_run_count", "actual_docking_run_count", "donor_atoms_copied_to_target_count"]], [0, 0, 0, 0, 0])
         self.assertFalse(wave15["candidate_promotion_allowed"])
         self.assertFalse(wave15["native_contact_recovery_claimed"])
-        result = mod.verify_all_wave_receipts(check_explorer=True)
+        result = self.committed_success()
         self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
         self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
         self.assertNotIn("bace-human-iris-expression-run-2026-12-17", {row["run"] for row in result["runs"]})
@@ -161,7 +173,7 @@ class WaveReceiptVerifierTests(unittest.TestCase):
             (REPO_ROOT / "analysis" / "bace-esmfold2-hypotheses-run-2026-12-17" / "receipt.json", "bedc4fec1162d00866fa0f0ffca5b37b3575d663e231af3e0b07f18a46609384"),
         ]:
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
-        result = mod.verify_all_wave_receipts(check_explorer=True)
+        result = self.committed_success()
         self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
         self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
         self.assertNotIn("bace-esmfold2-hypotheses-run-2026-12-17", {row["run"] for row in result["runs"]})
@@ -169,7 +181,7 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertNotIn("bace-expanded-donor-run-2026-12-16", {row["run"] for row in result["runs"]})
 
     def test_additive_wave15_lane_pins_all_three_receipts_and_detects_mismatch(self) -> None:
-        result = mod.verify_all_wave_receipts(check_explorer=False)
+        result = self.committed_success()
         additive = result["additive_wave15"]
         self.assertTrue(additive["ok"], msg=additive["errors"])
         pinned = {
@@ -225,7 +237,7 @@ class WaveReceiptVerifierTests(unittest.TestCase):
             (REPO_ROOT / "analysis" / "bace-esmfold2-hypotheses-run-2026-12-17" / "receipt.json", "bedc4fec1162d00866fa0f0ffca5b37b3575d663e231af3e0b07f18a46609384"),
         ]:
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
-        result = mod.verify_all_wave_receipts(check_explorer=True)
+        result = self.committed_success()
         self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
         self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
         self.assertNotIn("bace-esmfold2-refinement-run-2026-12-17", {row["run"] for row in result["runs"]})
@@ -268,7 +280,7 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertEqual(receipt["candidate_promotion_count"], 0)
         self.assertEqual(receipt["next_modeling_scope"], "not_authorized")
         self.assertFalse(receipt["unified_wave_accounting"]["included_in_unified_numerical_wave_count"])
-        result = mod.verify_all_wave_receipts(check_explorer=True)
+        result = self.committed_success()
         self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
         self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
         self.assertNotIn("bace2-donor-census-run-2026-12-18", {row["run"] for row in result["runs"]})
@@ -304,7 +316,7 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertEqual(receipt["candidate_promotion_count"], 0)
         self.assertEqual(receipt["next_modeling_scope"], "not_authorized")
         self.assertFalse(receipt["unified_wave_accounting"]["included_in_unified_numerical_wave_count"])
-        result = mod.verify_all_wave_receipts(check_explorer=True)
+        result = self.committed_success()
         self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
         self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
         self.assertNotIn("bace-missing-segment-envelope-run-2026-12-18", {row["run"] for row in result["runs"]})
@@ -340,7 +352,7 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertEqual(receipt["actual_docking_run_count"], 0)
         self.assertEqual(receipt["candidate_promotion_count"], 0)
         self.assertFalse(receipt["unified_wave_accounting"]["included_in_unified_numerical_wave_count"])
-        result = mod.verify_all_wave_receipts(check_explorer=True)
+        result = self.committed_success()
         self.assertTrue(result["ok"], msg=f"Unexpected errors: {result['errors']}")
         self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
         self.assertNotIn("bace2-raw-state-audit-run-2026-12-19", {row["run"] for row in result["runs"]})
@@ -379,7 +391,7 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertEqual(receipt["polymer_covalent_or_1_3_excluded_pairs_2_2A"], 60)
         self.assertEqual(receipt["nonbonded_direct_heavy_overlap_pairs_2_2A"], 0)
         self.assertEqual((receipt["historical_tree_pinned_runs"], receipt["historical_tree_pinned_files"]), (10, 373))
-        result = mod.verify_all_wave_receipts(analysis_dir=ANALYSIS_DIR, repo_root=REPO_ROOT, check_explorer=True)
+        result = self.committed_success()
         self.assertTrue(result["ok"], msg=result["errors"])
         self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
         self.assertEqual(result["historical_wave20_experimental_state_geometry_excluded_from_legacy_counters"], ["bace2-experimental-state-geometry-run-2026-12-21"])
@@ -394,6 +406,81 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertFalse(bad["ok"])
         self.assertFalse(bad["dossiers"][0]["hash_matches"])
         self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
+
+    def test_wave20_relocated_launcher_forwards_only_relocated_paths(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="wave21-unified-relocation-") as temporary:
+            moved = Path(temporary) / "checkout"
+            spec = mod.ADDITIVE_WAVE20_EXPERIMENTAL_STATE_GEOMETRY_SPECS[0]
+            analysis_dir = moved / "analysis"
+            receipt_path = analysis_dir / spec["run"] / "receipt.json"
+            receipt_path.parent.mkdir(parents=True)
+            receipt_path.write_text("{}\n", encoding="utf-8")
+            verifier_path = analysis_dir / spec["verifier"]
+            verifier_path.write_text(f"""import argparse
+import json
+from pathlib import Path
+parser = argparse.ArgumentParser()
+parser.add_argument('--repo-root', required=True)
+parser.add_argument('--dossier', required=True)
+parser.add_argument('--offline', action='store_true')
+parser.add_argument('--receipt-sha256', required=True)
+parser.add_argument('--json', action='store_true')
+args = parser.parse_args()
+root = Path(__file__).resolve().parent.parent
+dossier = root / 'analysis' / {spec['run']!r}
+original = Path({str(REPO_ROOT)!r})
+if Path(args.repo_root).resolve() != root or Path(args.dossier).resolve() != dossier:
+    raise SystemExit('path forwarding drift')
+if original == Path(args.repo_root).resolve() or original == Path(args.dossier).resolve():
+    raise SystemExit('original checkout was read')
+print(json.dumps({{'ok': True, 'status': 'PATH_FORWARDING_OK', 'repo_root': args.repo_root, 'dossier_root': args.dossier}}))
+""", encoding="utf-8")
+            result = mod.verify_additive_wave20_experimental_state_geometry(analysis_dir, moved)
+            item = result["dossiers"][0]
+            self.assertEqual(item["verifier_returncode"], 0, result["errors"])
+            self.assertTrue(item["verifier_ok"], result["errors"])
+            self.assertEqual(item["verifier_result"]["repo_root"], str(moved.resolve()))
+            self.assertEqual(item["verifier_result"]["dossier_root"], str(receipt_path.parent.resolve()))
+            self.assertFalse(item["hash_matches"])
+
+    def test_skip_additive_option_and_wave15_compatibility_alias(self) -> None:
+        for option in ("--skip-additive", "--skip-additive-wave15"):
+            with self.subTest(option=option), mock.patch.object(mod, "verify_all_wave_receipts", return_value={"ok": True}) as verify, mock.patch("builtins.print"):
+                self.assertEqual(mod.main([option, "--json"]), 0)
+                self.assertIs(verify.call_args.kwargs["verify_additive"], False)
+        completed = subprocess.run([sys.executable, "-B", str(ANALYSIS_DIR / "verify_wave_receipts.py"), "--help"],
+                                   capture_output=True, text=True, check=False)
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertIn("--skip-additive", completed.stdout)
+        self.assertIn("--skip-additive-wave15", completed.stdout)
+        self.assertIn("compatibility alias", completed.stdout)
+
+    def test_committed_success_fixture_is_lazy_shared_and_isolated(self) -> None:
+        previous = type(self)._committed_success_result
+        success = {"ok": True, "errors": [], "nested": []}
+        try:
+            type(self)._committed_success_result = None
+            with mock.patch.object(mod, "verify_all_wave_receipts", return_value=success) as verify:
+                first = self.committed_success()
+                first["nested"].append("local mutation")
+                second = self.committed_success()
+            self.assertEqual(verify.call_count, 1)
+            self.assertEqual(second["nested"], [])
+            self.assertIsNot(first, second)
+        finally:
+            type(self)._committed_success_result = previous
+
+    def test_wave_analysis_dependency_pins_and_rdkit_preflight(self) -> None:
+        text = (REPO_ROOT / ".github/workflows/wave-analysis-checks.yml").read_text(encoding="utf-8")
+        self.assertIn("timeout-minutes: 45", text)
+        dependency = "python -m pip install --only-binary=:all: numpy==2.5.4 scipy==1.18.1 matplotlib==3.11.2 rdkit==2026.9.3 pypdf==7.3.1"
+        preflight = 'run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; assert inchi.INCHI_AVAILABLE; mol=Chem.MolFromSmiles(\'CC\'); assert Chem.MolToInchi(mol) == \'InChI=1S/C2H6/c1-2/h1-2H3\'; assert Chem.MolToInchiKey(mol) == \'OTMSDBZUPAUEDD-UHFFFAOYSA-N\'; print(rdkit.__version__)"'
+        self.assertIn(dependency, text)
+        self.assertEqual(text.count(preflight), 1)
+        self.assertLess(text.index(dependency), text.index(preflight))
+        self.assertLess(text.index(preflight), text.index("- name: Verify pinned artifact SHA-256 receipts"))
+        self.assertIn("actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1", text)
+        self.assertIn("persist-credentials: false", text)
 
     def test_default_min_runs_requires_all_current_receipts(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -85,7 +85,8 @@
     "polymer_covalent_extension": "previous/current/next polymer connectivity adds peptide C-N bonds; record both C-N distances per local state as covalent bond-length measurements and retain close covalent/1-3 exclusions separately from nonbonded overlaps",
     "waters": "count receptor-positive-water contact PAIRS and unique waters separately at 4.5 A, and receptor-water heavy-atom contact PAIRS and unique waters separately at 2.2 A; full and partial identities are retained; chain-D helper waters stay separate"
   },
-  "policy_version": 2,
+  "next_modeling_scope": "not_authorized",
+  "policy_version": 3,
   "predeclared_before_outcome_computation": true,
   "preservation_requirements": {
     "actual_docking_runs": 0,
@@ -105,7 +106,7 @@
     "wave18_unknown_gap_outcomes": 3,
     "wave20_models_refinements_transfers_conversions_docking_promotions": 0
   },
-  "schema": "reversible-iris-color-change/bace-wave20-geometry-policy/2",
+  "schema": "reversible-iris-color-change/bace-wave20-geometry-policy/3",
   "scope": {
     "candidate_combinations": [
       "AA",
@@ -127,7 +128,7 @@
   },
   "status_rules": {
     "LOCAL_HEAVY_GEOMETRY_ADMISSIBLE_ONLY": "reserved and forbidden unless every predeclared local check independently validates; unavailable validators can never produce this status",
-    "LOCAL_MEASURED_NOT_INDEPENDENTLY_VALIDATED": "finite complete positive heavy state with raw measurements, but numeric ideal restraints and/or independent validators are unavailable",
+    "MEASURED_NOT_INDEPENDENTLY_VALIDATED": "finite complete positive heavy state with raw measurements, but numeric ideal restraints and/or independent validators are unavailable",
     "UNRESOLVED": "missing atoms/restraints, malformed or nonfinite state, unavailable required measurement, or unavailable independent validation prevents any stronger statement",
     "all_atom_clash_validation_claimed": false,
     "candidate": "additive raw measurement summary only; never eligible and never a global physical-conformer claim",
