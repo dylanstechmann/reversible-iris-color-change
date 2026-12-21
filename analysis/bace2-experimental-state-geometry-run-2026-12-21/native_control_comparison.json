@@ -1,0 +1,1319 @@
+{
+  "BACE1_7D2V": {
+    "blank_altloc_residue_count": 0,
+    "displaced_sensitivity_water_count": 9,
+    "native_coordinate_sha256": "ccb76b72647a403120a8f5ed3266d7599ad3588bdbeef8da36557e7848cdbd88",
+    "native_ligand_atom_count": 28,
+    "native_reference_pose_sha256": "ff026450faa07cba75e3541347a2061e70ca757ec009939c1e5ed33dee3dc946",
+    "positive_full_water_count": 231,
+    "preparation_performed": false,
+    "role": "existing blank-altloc native control only; not preparation"
+  },
+  "coordinate_frame": "deposited only; no alignment or frame changes",
+  "native_frame_or_reference_substitution": false,
+  "native_reference_sdf_reparsed_and_matched": true,
+  "schema": "reversible-iris-color-change/bace-wave20-native-control-comparison/2",
+  "target_7D5B": {
+    "altloc_residue_count": 15,
+    "candidate_native_contact_pairs": {
+      "AA": 186,
+      "AB": 186,
+      "BA": 179,
+      "BB": 179
+    },
+    "candidate_receptor_positive_water_contact_pairs": {
+      "AA": 3186,
+      "AB": 3188,
+      "BA": 3188,
+      "BB": 3190
+    },
+    "candidate_receptor_positive_water_unique_counts": {
+      "AA": 349,
+      "AB": 349,
+      "BA": 349,
+      "BB": 349
+    },
+    "candidate_receptor_water_heavy_atom_contact_pairs_2_2A": {
+      "AA": 0,
+      "AB": 0,
+      "BA": 0,
+      "BB": 0
+    },
+    "candidate_receptor_water_heavy_atom_unique_counts_2_2A": {
+      "AA": 0,
+      "AB": 0,
+      "BA": 0,
+      "BB": 0
+    },
+    "exact_contact_controls": {
+      "ILE:134": {
+        "A": {
+          "contact_pair_count": 8,
+          "contact_pairs": [
+            {
+              "distance_angstrom": 4.043044521149873,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C1",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CD1",
+                "auth_chain": "A",
+                "auth_resname": "ILE",
+                "auth_seq": "134",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "ILE",
+                "label_seq": "122",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.407381535560544,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C13",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CD1",
+                "auth_chain": "A",
+                "auth_resname": "ILE",
+                "auth_seq": "134",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "ILE",
+                "label_seq": "122",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.204750408763877,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C16",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CD1",
+                "auth_chain": "A",
+                "auth_resname": "ILE",
+                "auth_seq": "134",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "ILE",
+                "label_seq": "122",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 3.9259773305509538,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C17",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CD1",
+                "auth_chain": "A",
+                "auth_resname": "ILE",
+                "auth_seq": "134",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "ILE",
+                "label_seq": "122",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.497880056204257,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C2",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CD1",
+                "auth_chain": "A",
+                "auth_resname": "ILE",
+                "auth_seq": "134",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "ILE",
+                "label_seq": "122",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 3.6605537832410016,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C3",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CD1",
+                "auth_chain": "A",
+                "auth_resname": "ILE",
+                "auth_seq": "134",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "ILE",
+                "label_seq": "122",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.221933324911704,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "F18",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CD1",
+                "auth_chain": "A",
+                "auth_resname": "ILE",
+                "auth_seq": "134",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "ILE",
+                "label_seq": "122",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.461876735186663,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C3",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CG2",
+                "auth_chain": "A",
+                "auth_resname": "ILE",
+                "auth_seq": "134",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "ILE",
+                "label_seq": "122",
+                "model": "1"
+              }
+            }
+          ],
+          "control_atom": "CD1",
+          "control_ligand_atom": "C3",
+          "minimum_control_distance_angstrom": 3.6605537832410016,
+          "minimum_control_distance_angstrom_4dp": 3.6606
+        },
+        "B": {
+          "contact_pair_count": 1,
+          "contact_pairs": [
+            {
+              "distance_angstrom": 3.7172071505365425,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C3",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "CD1",
+                "auth_chain": "A",
+                "auth_resname": "ILE",
+                "auth_seq": "134",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "ILE",
+                "label_seq": "122",
+                "model": "1"
+              }
+            }
+          ],
+          "control_atom": "CD1",
+          "control_ligand_atom": "C3",
+          "minimum_control_distance_angstrom": 3.7172071505365425,
+          "minimum_control_distance_angstrom_4dp": 3.7172
+        }
+      },
+      "THR:245": {
+        "A": {
+          "contact_pair_count": 14,
+          "contact_pairs": [
+            {
+              "distance_angstrom": 4.14573576099587,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C21",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CA",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.411648558078942,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C22",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CA",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.059850366700724,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "F28",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CA",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.478435217796504,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C20",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CB",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.46934961711433,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C21",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CB",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 3.3141059126105192,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C20",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CG2",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 3.644611090363415,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C21",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CG2",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.19541750008268,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C22",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CG2",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.155210824976273,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C24",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CG2",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 3.5852287235265754,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C25",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CG2",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.113133841731872,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "F28",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CG2",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.402288722925838,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "N23",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "CG2",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.341651644247841,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C21",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "N",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.145924384259797,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C22",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "A",
+                "atom": "N",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            }
+          ],
+          "control_atom": "CG2",
+          "control_ligand_atom": "C20",
+          "minimum_control_distance_angstrom": 3.3141059126105192,
+          "minimum_control_distance_angstrom_4dp": 3.3141
+        },
+        "B": {
+          "contact_pair_count": 14,
+          "contact_pairs": [
+            {
+              "distance_angstrom": 4.155586240231335,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C21",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "CA",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.41097234178588,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C22",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "CA",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.08162920902916,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "F28",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "CA",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.488734454164113,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C20",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "CB",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.479129714576259,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C21",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "CB",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.376030735723872,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C21",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "N",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.175204306378313,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C22",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "N",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 3.472276774682572,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C20",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "OG1",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 3.7519853411227504,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C21",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "OG1",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.191856629227675,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C22",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "OG1",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.117902985744077,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C24",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "OG1",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 3.656852608459902,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "C25",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "OG1",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.266580129330751,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "F28",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "OG1",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            },
+            {
+              "distance_angstrom": 4.339292338619282,
+              "ligand_atom": {
+                "altloc": "",
+                "atom": "N23",
+                "auth_chain": "A",
+                "auth_resname": "66F",
+                "auth_seq": "401",
+                "entity_id": "3",
+                "entry": "7D5B",
+                "group": "HETATM",
+                "insertion_code": "",
+                "label_chain": "C",
+                "label_resname": "66F",
+                "label_seq": "",
+                "model": "1"
+              },
+              "receptor": {
+                "altloc": "B",
+                "atom": "OG1",
+                "auth_chain": "A",
+                "auth_resname": "THR",
+                "auth_seq": "245",
+                "entity_id": "1",
+                "entry": "7D5B",
+                "group": "ATOM",
+                "insertion_code": "",
+                "label_chain": "A",
+                "label_resname": "THR",
+                "label_seq": "233",
+                "model": "1"
+              }
+            }
+          ],
+          "control_atom": "OG1",
+          "control_ligand_atom": "C20",
+          "minimum_control_distance_angstrom": 3.472276774682572,
+          "minimum_control_distance_angstrom_4dp": 3.4723
+        }
+      }
+    },
+    "native_coordinate_sha256": "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0",
+    "native_ligand_atom_count": 28,
+    "native_reference_pose_sha256": "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037",
+    "uniform_altloc_heavy_atom_counts": {
+      "A": 117,
+      "B": 117
+    }
+  }
+}

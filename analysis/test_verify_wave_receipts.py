@@ -19,6 +19,8 @@ if str(ANALYSIS_DIR) not in sys.path:
 
 import verify_wave_receipts as mod
 
+WAVE20_RECEIPT_SHA256 = "1747eef1eb5ba6146a75691b0348cea90fcc699af2cc816beb5f6e070902d8d3"
+
 
 def _write_synthetic_run(
     root: Path,
@@ -356,6 +358,39 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         bad_specs[0]["receipt_sha256"] = "0" * 64
         with mock.patch.object(mod, "ADDITIVE_WAVE19_RAW_STATE_AUDIT_SPECS", tuple(bad_specs)):
             bad = mod.verify_additive_wave19_raw_state_audit(ANALYSIS_DIR, REPO_ROOT)
+        self.assertFalse(bad["ok"])
+        self.assertFalse(bad["dossiers"][0]["hash_matches"])
+        self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
+
+    def test_additive_wave20_experimental_state_geometry_lane_and_corrections(self) -> None:
+        spec = mod.ADDITIVE_WAVE20_EXPERIMENTAL_STATE_GEOMETRY_SPECS[0]
+        self.assertEqual(spec["verifier"], "verify_bace2_experimental_state_geometry.py")
+        self.assertEqual(spec["receipt_sha256"], WAVE20_RECEIPT_SHA256)
+        receipt_path = ANALYSIS_DIR / spec["run"] / "receipt.json"
+        self.assertEqual(hashlib.sha256(receipt_path.read_bytes()).hexdigest(), spec["receipt_sha256"])
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt["candidate_native_contact_pairs"], {"AA": 186, "AB": 186, "BA": 179, "BB": 179})
+        self.assertEqual(receipt["candidate_receptor_positive_water_contact_pairs"], {"AA": 3186, "AB": 3188, "BA": 3188, "BB": 3190})
+        self.assertEqual(receipt["candidate_receptor_water_heavy_atom_contact_pairs_2_2A"], {"AA": 0, "AB": 0, "BA": 0, "BB": 0})
+        self.assertEqual(receipt["candidate_receptor_positive_water_unique_counts"], {"AA": 349, "AB": 349, "BA": 349, "BB": 349})
+        self.assertTrue(receipt["planning_control_correction_documented"])
+        self.assertTrue(receipt["all_four_wave13_full_candidate_records_exact"])
+        self.assertEqual(receipt["polymer_C_N_bond_length_measurements"], 60)
+        self.assertEqual(receipt["polymer_covalent_or_1_3_excluded_pairs_2_2A"], 60)
+        self.assertEqual(receipt["nonbonded_direct_heavy_overlap_pairs_2_2A"], 0)
+        self.assertEqual((receipt["historical_tree_pinned_runs"], receipt["historical_tree_pinned_files"]), (10, 373))
+        result = mod.verify_all_wave_receipts(analysis_dir=ANALYSIS_DIR, repo_root=REPO_ROOT, check_explorer=True)
+        self.assertTrue(result["ok"], msg=result["errors"])
+        self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
+        self.assertEqual(result["historical_wave20_experimental_state_geometry_excluded_from_legacy_counters"], ["bace2-experimental-state-geometry-run-2026-12-21"])
+        lane = result["additive_wave20_experimental_state_geometry"]
+        self.assertTrue(lane["ok"], msg=lane["errors"])
+        self.assertEqual(len(lane["dossiers"]), 1)
+        self.assertTrue(lane["dossiers"][0]["verifier_ok"])
+        bad_specs = copy.deepcopy(mod.ADDITIVE_WAVE20_EXPERIMENTAL_STATE_GEOMETRY_SPECS)
+        bad_specs[0]["receipt_sha256"] = "0" * 64
+        with mock.patch.object(mod, "ADDITIVE_WAVE20_EXPERIMENTAL_STATE_GEOMETRY_SPECS", tuple(bad_specs)):
+            bad = mod.verify_additive_wave20_experimental_state_geometry(ANALYSIS_DIR, REPO_ROOT)
         self.assertFalse(bad["ok"])
         self.assertFalse(bad["dossiers"][0]["hash_matches"])
         self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))

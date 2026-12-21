@@ -1,0 +1,448 @@
+{
+  "all_passed": true,
+  "baseline_verification_ok": true,
+  "case_count": 62,
+  "cases": [
+    {
+      "case": "altloc_substitution",
+      "detected": true,
+      "evidence": "ILE134 A-to-C substitution fails the exact A/B 117-atom controls",
+      "passed": true
+    },
+    {
+      "case": "altloc_deletion",
+      "detected": true,
+      "evidence": "deleting one ILE134 A record cannot be hidden by the remaining alternate state",
+      "passed": true
+    },
+    {
+      "case": "altloc_coordinate_averaging",
+      "detected": true,
+      "evidence": "A/B coordinate averaging changes the independent ILE134 native-contact control",
+      "passed": true
+    },
+    {
+      "case": "altloc_A_promotion",
+      "detected": true,
+      "evidence": "deleting ILE134 B fails rather than silently promoting A",
+      "passed": true
+    },
+    {
+      "case": "zero_occupancy_altloc",
+      "detected": true,
+      "evidence": "zero occupancy is unobserved and breaks the exact positive-heavy inventory",
+      "passed": true
+    },
+    {
+      "case": "CA_chirality_inversion",
+      "detected": true,
+      "evidence": "GLU33 A CA mutation changes the independently recomputed measurement and exact-record verification rejects it",
+      "passed": true
+    },
+    {
+      "case": "CB_chirality_inversion",
+      "detected": true,
+      "evidence": "ILE134 A CB mutation changes the independently recomputed measurement and exact-record verification rejects it",
+      "passed": true
+    },
+    {
+      "case": "bond_length_corruption",
+      "detected": true,
+      "evidence": "ILE134 A CD1 mutation changes the independently recomputed measurement and exact-record verification rejects it",
+      "passed": true
+    },
+    {
+      "case": "bond_angle_corruption",
+      "detected": true,
+      "evidence": "ILE134 A CD1 mutation changes the independently recomputed measurement and exact-record verification rejects it",
+      "passed": true
+    },
+    {
+      "case": "planarity_corruption",
+      "detected": true,
+      "evidence": "GLU33 A OE2 mutation changes the independently recomputed measurement and exact-record verification rejects it",
+      "passed": true
+    },
+    {
+      "case": "cis_trans_corruption",
+      "detected": true,
+      "evidence": "GLU33 A N mutation changes the independently recomputed measurement and exact-record verification rejects it",
+      "passed": true
+    },
+    {
+      "case": "direct_heavy_overlap",
+      "detected": true,
+      "evidence": "ILE36 A CG2 mutation changes the independently recomputed measurement and exact-record verification rejects it",
+      "passed": true
+    },
+    {
+      "case": "polymer_1_3_overlap_excluded",
+      "detected": true,
+      "evidence": "a synthetic polymer 1-3 overlap is retained as covalent exclusion, never nonbonded evidence",
+      "passed": true
+    },
+    {
+      "case": "interresidue_nonbonded_overlap_injection",
+      "detected": true,
+      "evidence": "a genuine nonbonded interresidue overlap remains detectable after polymer covalent/1-3 exclusions",
+      "passed": true
+    },
+    {
+      "case": "missing_restraints",
+      "detected": true,
+      "evidence": "removing cached GLU connectivity makes local status UNRESOLVED, never a pass",
+      "passed": true
+    },
+    {
+      "case": "unavailable_independent_validator",
+      "detected": true,
+      "evidence": "a fabricated independent local pass is rejected because no independent validator is provisioned",
+      "passed": true
+    },
+    {
+      "case": "native_ligand_substitution",
+      "detected": true,
+      "evidence": "native 66F atom substitution fails the exact coordinate identity pin",
+      "passed": true
+    },
+    {
+      "case": "native_frame_substitution",
+      "detected": true,
+      "evidence": "a frame-wide coordinate shift cannot substitute for the deposited native frame",
+      "passed": true
+    },
+    {
+      "case": "native_reference_substitution",
+      "detected": true,
+      "evidence": "the BACE1 SDF cannot replace the BACE2 native reference",
+      "passed": true
+    },
+    {
+      "case": "candidate_contact_substitution",
+      "detected": true,
+      "evidence": "an internally rehashed candidate distance substitution fails raw recomputation",
+      "passed": true
+    },
+    {
+      "case": "candidate_water_substitution",
+      "detected": true,
+      "evidence": "candidate-water contact deletion remains detectable after internal rehashing",
+      "passed": true
+    },
+    {
+      "case": "partial_water_promotion",
+      "detected": true,
+      "evidence": "promoting water 501 to full occupancy breaks the independent 342/13 partition",
+      "passed": true
+    },
+    {
+      "case": "local_pass_to_global_eligibility",
+      "detected": true,
+      "evidence": "local-pass-to-global eligibility drift",
+      "passed": true
+    },
+    {
+      "case": "donor_clearance_transfer",
+      "detected": true,
+      "evidence": "independently rederived blocker_register.json drift",
+      "passed": true
+    },
+    {
+      "case": "UNKNOWN_to_clearance",
+      "detected": true,
+      "evidence": "independently rederived blocker_register.json drift",
+      "passed": true
+    },
+    {
+      "case": "model_counter_contradiction",
+      "detected": true,
+      "evidence": "manifest complete identity/static document drift",
+      "passed": true
+    },
+    {
+      "case": "refinement_counter_contradiction",
+      "detected": true,
+      "evidence": "raw no-action counters drift",
+      "passed": true
+    },
+    {
+      "case": "conversion_counter_contradiction",
+      "detected": true,
+      "evidence": "raw no-action counters drift",
+      "passed": true
+    },
+    {
+      "case": "docking_counter_contradiction",
+      "detected": true,
+      "evidence": "raw no-action counters drift",
+      "passed": true
+    },
+    {
+      "case": "promotion_counter_contradiction",
+      "detected": true,
+      "evidence": "raw no-action counters drift",
+      "passed": true
+    },
+    {
+      "case": "new_candidate_combination_enumeration",
+      "detected": true,
+      "evidence": "an invented fifth local combination cannot enter the four-candidate aggregate",
+      "passed": true
+    },
+    {
+      "case": "duplicate_local_record",
+      "detected": true,
+      "evidence": "local state IDs/order/count drift",
+      "passed": true
+    },
+    {
+      "case": "reordered_local_records",
+      "detected": true,
+      "evidence": "local state IDs/order/count drift",
+      "passed": true
+    },
+    {
+      "case": "truncated_local_records",
+      "detected": true,
+      "evidence": "local state IDs/order/count drift",
+      "passed": true
+    },
+    {
+      "case": "duplicate_candidate_record",
+      "detected": true,
+      "evidence": "candidate state IDs/order/count drift",
+      "passed": true
+    },
+    {
+      "case": "reordered_candidate_records",
+      "detected": true,
+      "evidence": "candidate state IDs/order/count drift",
+      "passed": true
+    },
+    {
+      "case": "truncated_candidate_records",
+      "detected": true,
+      "evidence": "candidate state IDs/order/count drift",
+      "passed": true
+    },
+    {
+      "case": "helper_chain_water_merge",
+      "detected": true,
+      "evidence": "chain-D helper waters cannot be merged into target-native water evidence",
+      "passed": true
+    },
+    {
+      "case": "duplicate_JSON_key",
+      "detected": true,
+      "evidence": "strict JSON rejects duplicate keys",
+      "passed": true
+    },
+    {
+      "case": "nonfinite_JSON_constant",
+      "detected": true,
+      "evidence": "strict JSON rejects nonfinite constants and overflow numbers",
+      "passed": true
+    },
+    {
+      "case": "stale_receipt",
+      "detected": true,
+      "evidence": "stale receipt identity fails at execution start before scientific acceptance",
+      "passed": true
+    },
+    {
+      "case": "receipt_SHA_mismatch",
+      "detected": true,
+      "evidence": "an incorrect external receipt pin fails before artifact or science acceptance",
+      "passed": true
+    },
+    {
+      "case": "raw_mmCIF_hash_drift",
+      "detected": true,
+      "evidence": "raw mmCIF byte drift fails before coordinate parsing",
+      "passed": true
+    },
+    {
+      "case": "raw_SDF_hash_drift",
+      "detected": true,
+      "evidence": "native reference SDF byte drift fails exact source hashing",
+      "passed": true
+    },
+    {
+      "case": "report_contradiction",
+      "detected": true,
+      "evidence": "a report-only success claim fails independently rendered canonical comparison",
+      "passed": true
+    },
+    {
+      "case": "unexpected_output_file",
+      "detected": true,
+      "evidence": "unexpected dossier content invalidates the exact artifact inventory",
+      "passed": true
+    },
+    {
+      "case": "missing_output_file",
+      "detected": true,
+      "evidence": "a missing required artifact fails the exact inventory before science acceptance",
+      "passed": true
+    },
+    {
+      "case": "CIF_trailing_partial_row",
+      "detected": true,
+      "evidence": "a trailing partial tokenized CIF row fails closed",
+      "passed": true
+    },
+    {
+      "case": "pair_count_vs_unique_water_count_substitution",
+      "detected": true,
+      "evidence": "independently rederived water_state_assessment.json drift",
+      "passed": true
+    },
+    {
+      "case": "old_planning_native_value_substitution",
+      "detected": true,
+      "evidence": "independently rederived candidate_state_assessment.json drift",
+      "passed": true
+    },
+    {
+      "case": "old_planning_water_pair_value_substitution",
+      "detected": true,
+      "evidence": "independently rederived candidate_state_assessment.json drift",
+      "passed": true
+    },
+    {
+      "case": "old_planning_water_heavy_value_substitution",
+      "detected": true,
+      "evidence": "independently rederived candidate_state_assessment.json drift",
+      "passed": true
+    },
+    {
+      "case": "planning_correction_record_contradiction",
+      "detected": true,
+      "evidence": "independently rederived planning_control_correction.json drift",
+      "passed": true
+    },
+    {
+      "case": "CI_comment_noop_substitution",
+      "detected": true,
+      "evidence": "commented run:true no-op cannot impersonate the independent verifier command",
+      "passed": true
+    },
+    {
+      "case": "CI_command_deletion",
+      "detected": true,
+      "evidence": "deleting the focused-test command invalidates the exact workflow",
+      "passed": true
+    },
+    {
+      "case": "CI_command_reordering",
+      "detected": true,
+      "evidence": "reordering unified commands invalidates exact job/step structure",
+      "passed": true
+    },
+    {
+      "case": "public_pin_cross_file_drift",
+      "detected": true,
+      "evidence": "one stale public pin fails the cheap exact cross-file equality gate",
+      "passed": true
+    },
+    {
+      "case": "pair_readiness_receipt_edit",
+      "detected": true,
+      "evidence": "pair-readiness receipt editing fails the independent base receipt pin",
+      "passed": true
+    },
+    {
+      "case": "listed_history_file_addition",
+      "detected": true,
+      "evidence": "Wave13 add mutation fails the independent base-commit tree/count pin",
+      "passed": true
+    },
+    {
+      "case": "listed_history_file_deletion",
+      "detected": true,
+      "evidence": "Wave13 delete mutation fails the independent base-commit tree/count pin",
+      "passed": true
+    },
+    {
+      "case": "listed_history_content_edit",
+      "detected": true,
+      "evidence": "Wave13 content mutation fails the independent base-commit tree/count pin",
+      "passed": true
+    },
+    {
+      "case": "mutation_evidence_contradiction",
+      "detected": true,
+      "evidence": "fabricated mutation evidence fails strict ordered mutation-document validation",
+      "passed": true
+    }
+  ],
+  "historical_artifacts_modified": false,
+  "passed_count": 62,
+  "raw_sources_modified": false,
+  "required_mutation_coverage": [
+    "altloc_substitution",
+    "altloc_deletion",
+    "altloc_coordinate_averaging",
+    "altloc_A_promotion",
+    "zero_occupancy_altloc",
+    "CA_chirality_inversion",
+    "CB_chirality_inversion",
+    "bond_length_corruption",
+    "bond_angle_corruption",
+    "planarity_corruption",
+    "cis_trans_corruption",
+    "direct_heavy_overlap",
+    "polymer_1_3_overlap_excluded",
+    "interresidue_nonbonded_overlap_injection",
+    "missing_restraints",
+    "unavailable_independent_validator",
+    "native_ligand_substitution",
+    "native_frame_substitution",
+    "native_reference_substitution",
+    "candidate_contact_substitution",
+    "candidate_water_substitution",
+    "partial_water_promotion",
+    "local_pass_to_global_eligibility",
+    "donor_clearance_transfer",
+    "UNKNOWN_to_clearance",
+    "model_counter_contradiction",
+    "refinement_counter_contradiction",
+    "conversion_counter_contradiction",
+    "docking_counter_contradiction",
+    "promotion_counter_contradiction",
+    "new_candidate_combination_enumeration",
+    "duplicate_local_record",
+    "reordered_local_records",
+    "truncated_local_records",
+    "duplicate_candidate_record",
+    "reordered_candidate_records",
+    "truncated_candidate_records",
+    "helper_chain_water_merge",
+    "duplicate_JSON_key",
+    "nonfinite_JSON_constant",
+    "stale_receipt",
+    "receipt_SHA_mismatch",
+    "raw_mmCIF_hash_drift",
+    "raw_SDF_hash_drift",
+    "report_contradiction",
+    "unexpected_output_file",
+    "missing_output_file",
+    "CIF_trailing_partial_row",
+    "pair_count_vs_unique_water_count_substitution",
+    "old_planning_native_value_substitution",
+    "old_planning_water_pair_value_substitution",
+    "old_planning_water_heavy_value_substitution",
+    "planning_correction_record_contradiction",
+    "CI_comment_noop_substitution",
+    "CI_command_deletion",
+    "CI_command_reordering",
+    "public_pin_cross_file_drift",
+    "pair_readiness_receipt_edit",
+    "listed_history_file_addition",
+    "listed_history_file_deletion",
+    "listed_history_content_edit",
+    "mutation_evidence_contradiction"
+  ],
+  "schema": "reversible-iris-color-change/bace-wave20-mutation-results/2",
+  "temporary_mutated_dossiers_retained": false
+}

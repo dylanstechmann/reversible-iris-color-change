@@ -1,0 +1,134 @@
+{
+  "BACE1_blank_altloc_control": {
+    "altloc_residues": 0,
+    "displaced_full_waters": 9,
+    "positive_full_waters": 231,
+    "preparation": false
+  },
+  "ILE134_contact_counts": {
+    "A": 8,
+    "B": 1
+  },
+  "ILE134_minima_angstrom_4dp": {
+    "A": 3.6606,
+    "B": 3.7172
+  },
+  "THR245_contact_counts": {
+    "A": 14,
+    "B": 14
+  },
+  "THR245_minima_angstrom_4dp": {
+    "A": 3.3141,
+    "B": 3.4723
+  },
+  "actual_docking_run_count": 0,
+  "all_four_wave13_full_candidate_records_exact": true,
+  "candidate_native_contact_pairs": {
+    "AA": 186,
+    "AB": 186,
+    "BA": 179,
+    "BB": 179
+  },
+  "candidate_promotion_count": 0,
+  "candidate_receptor_positive_water_contact_pairs": {
+    "AA": 3186,
+    "AB": 3188,
+    "BA": 3188,
+    "BB": 3190
+  },
+  "candidate_receptor_positive_water_unique_counts": {
+    "AA": 349,
+    "AB": 349,
+    "BA": 349,
+    "BB": 349
+  },
+  "candidate_receptor_water_heavy_atom_contact_pairs_2_2A": {
+    "AA": 0,
+    "AB": 0,
+    "BA": 0,
+    "BB": 0
+  },
+  "candidate_receptor_water_heavy_atom_unique_counts_2_2A": {
+    "AA": 0,
+    "AB": 0,
+    "BA": 0,
+    "BB": 0
+  },
+  "candidate_state_count": 4,
+  "candidate_states_recomputed": 4,
+  "conformer_generation_invoked": false,
+  "coordinate_alignment_invoked": false,
+  "coordinate_generation_invoked": false,
+  "coordinate_transfer_invoked": false,
+  "credentials_or_research_desk_used": false,
+  "deterministic_regeneration_required": true,
+  "docking_engine_invoked": false,
+  "donor_or_water_transferability_established": false,
+  "donor_to_target_atom_transfer_count": 0,
+  "downloads_invoked": false,
+  "eligible_state_count": 0,
+  "eligible_states": 0,
+  "generated_model_count": 0,
+  "global_model_cap": 30,
+  "helper_chain_D_waters": 180,
+  "historical_artifacts_modified": false,
+  "historical_tree_pin_source_commit": "0ac1467eef599c3c87950d2140e2248f5b0f7d44",
+  "historical_tree_pinned_files": 373,
+  "historical_tree_pinned_runs": 10,
+  "local_states_recomputed": 30,
+  "local_status_distribution": {
+    "MEASURED_NOT_INDEPENDENTLY_VALIDATED": 30
+  },
+  "model_accounting": {
+    "consumed_total": 10,
+    "global_model_cap": 30,
+    "new_wave20_models": 0,
+    "remaining_global_cap": 20
+  },
+  "models_consumed_total": 10,
+  "models_or_model_slots_invoked": false,
+  "models_remaining": 20,
+  "mutation_case_count": 62,
+  "native_7D5B_geometry_established": false,
+  "native_reference_SDF_reparsed": [
+    "7D5B",
+    "7D2V"
+  ],
+  "network_access": false,
+  "new_altloc_candidate_combination_count": 0,
+  "new_wave20_models": 0,
+  "next_modeling_scope": "not_authorized",
+  "nonbonded_direct_heavy_overlap_pairs_2_2A": 0,
+  "ok": true,
+  "other_repositories_modified": false,
+  "package_installation_invoked": false,
+  "planned_wave12_docking_run_count": 80,
+  "planning_control_correction": "unsupported planning values replaced by raw/Wave13 values; no threshold or gate change",
+  "polymer_C_N_bond_length_measurements": 60,
+  "polymer_covalent_or_1_3_excluded_pairs_2_2A": 60,
+  "raw_mmCIF_entries_reparsed": [
+    "7D5B",
+    "7D2V"
+  ],
+  "receptor_conversion_invoked": false,
+  "refinement_invoked": false,
+  "schema": "reversible-iris-color-change/bace-wave20-independent-verification/2",
+  "status": "BACE2_EXPERIMENTAL_STATE_GEOMETRY_COMPLETE_PREPARATION_BLOCKED",
+  "strict_receipt_and_relocation_required": true,
+  "target_water_counts": {
+    "displaced_full": 12,
+    "full": 342,
+    "partial": 13,
+    "positive": 355
+  },
+  "uniform_altloc_heavy_atom_counts": {
+    "A": 117,
+    "B": 117
+  },
+  "wave12_planned_docking_runs": 80,
+  "wave13_blockers_preserved": 19,
+  "wave18_UNKNOWN_gap_outcomes": 3,
+  "wave20_conversion_count": 0,
+  "wave20_refinement_count": 0,
+  "wave20_transfer_count": 0
+}

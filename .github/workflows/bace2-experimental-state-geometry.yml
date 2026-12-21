@@ -1,0 +1,42 @@
+name: BACE2 experimental-state geometry
+on:
+  push:
+    branches: [main, wave20-bace2-experimental-state-geometry-2026-12-21]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verify-bace2-experimental-state-geometry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B analysis/verify_bace2_experimental_state_geometry.py --offline --receipt-sha256 1747eef1eb5ba6146a75691b0348cea90fcc699af2cc816beb5f6e070902d8d3 --mutation-tests --json
+  test-bace2-experimental-state-geometry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy rdkit
+      - run: python -B -m unittest discover -s analysis -p 'test_bace2_experimental_state_geometry.py' -v
+  verify-wave-receipts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy rdkit
+      - run: python -B analysis/verify_wave_receipts.py --check-explorer --json
+  test-wave-receipt-verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy rdkit
+      - run: python -B -m unittest discover -s analysis -p 'test_verify_wave_receipts.py' -v

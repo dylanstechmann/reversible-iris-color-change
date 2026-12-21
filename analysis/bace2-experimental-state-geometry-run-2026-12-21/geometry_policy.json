@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-21",
+  "expected_raw_controls": {
+    "BACE1_blank_altloc_residues": 0,
+    "BACE1_displaced_sensitivity_waters": 9,
+    "BACE1_positive_waters": 231,
+    "ILE134_contacts": {
+      "A": 8,
+      "B": 1
+    },
+    "ILE134_minima_angstrom_4dp": {
+      "A": 3.6606,
+      "B": 3.7172
+    },
+    "THR245_contacts": {
+      "A": 14,
+      "B": 14
+    },
+    "THR245_minima_angstrom_4dp": {
+      "A": 3.3141,
+      "B": 3.4723
+    },
+    "candidate_native_contact_pairs": {
+      "AA": 186,
+      "AB": 186,
+      "BA": 179,
+      "BB": 179
+    },
+    "candidate_receptor_positive_water_contact_pairs": {
+      "AA": 3186,
+      "AB": 3188,
+      "BA": 3188,
+      "BB": 3190
+    },
+    "candidate_receptor_positive_water_unique_counts": {
+      "AA": 349,
+      "AB": 349,
+      "BA": 349,
+      "BB": 349
+    },
+    "candidate_receptor_water_heavy_atom_contact_pairs_2_2A": {
+      "AA": 0,
+      "AB": 0,
+      "BA": 0,
+      "BB": 0
+    },
+    "candidate_receptor_water_heavy_atom_unique_counts_2_2A": {
+      "AA": 0,
+      "AB": 0,
+      "BA": 0,
+      "BB": 0
+    },
+    "helper_chain_D_waters": 180,
+    "nonbonded_direct_heavy_overlap_pairs_2_2A": 0,
+    "polymer_C_N_bond_length_measurements": 60,
+    "polymer_covalent_or_1_3_excluded_pairs_2_2A": 60,
+    "target_altloc_residues": 15,
+    "target_displaced_sensitivity_waters": 12,
+    "target_full_waters": 342,
+    "target_occupancies": [
+      0.5,
+      0.5
+    ],
+    "target_partial_waters": 13,
+    "target_positive_waters": 355,
+    "target_uniform_altloc_heavy_atoms": {
+      "A": 117,
+      "B": 117
+    }
+  },
+  "measurement_rules": {
+    "altloc": "separate exact A/B states only; no union, averaging, blank-state inheritance inside the 15 complete altloc residues or alphabetical A promotion",
+    "atom_identity": "entry/model/group/auth+label chain/entity/auth+label residue name/auth+label residue ID/insertion code/atom/altloc",
+    "bond_angles": "measure every heavy two-edge graph angle; no numeric ideal angle is available in the deposited component records",
+    "bond_lengths": "measure every deposited heavy graph edge; deposited component records supply connectivity but no numeric ideal length, so restraint verdicts remain unresolved",
+    "chirality": "measure signed triple products at deposited stereo-marked centers with three heavy neighbours in deterministic atom-name order; no independent chirality verdict",
+    "cis_trans": "measure the N-side peptide omega dihedral where all four deposited heavy atoms exist; no pass/fail or cis/trans threshold is invented",
+    "connectivity": "raw 7D5B chem_comp_atom and chem_comp_bond records define the local heavy graph and attached-hydrogen limitations",
+    "direct_heavy_overlap": "raw nonbonded distance inventory only: exclude intraresidue and extended-polymer covalent bonds and all 1-3 neighbours before counting pairs at or below 2.2 A; never a clash score or all-atom clash validation",
+    "malformed_or_nonfinite": "fail closed and mark affected checks unresolved; never coerce to a pass",
+    "native_contacts": "count all local-state or selected-candidate heavy-atom/native-66F-heavy-atom PAIRS at or below 4.5 A",
+    "occupancy": "zero occupancy is unobserved; exact deposited occupancy is retained; no rewrite or promotion",
+    "planarity": "minimum-eigenvector least-squares plane RMSD using deterministic symmetric Jacobi diagonalisation for three-plus neighbour sp2 centres and aromatic components; no independent planarity verdict",
+    "planning_control_correction": "planning_control_correction.json records the unsupported old planning values and the corrected raw/Wave13 values; correction does not change thresholds or gates",
+    "polymer_covalent_extension": "previous/current/next polymer connectivity adds peptide C-N bonds; record both C-N distances per local state as covalent bond-length measurements and retain close covalent/1-3 exclusions separately from nonbonded overlaps",
+    "waters": "count receptor-positive-water contact PAIRS and unique waters separately at 4.5 A, and receptor-water heavy-atom contact PAIRS and unique waters separately at 2.2 A; full and partial identities are retained; chain-D helper waters stay separate"
+  },
+  "policy_version": 2,
+  "predeclared_before_outcome_computation": true,
+  "preservation_requirements": {
+    "actual_docking_runs": 0,
+    "candidate_states": 4,
+    "canonical_workflow_exact_bytes_required": true,
+    "cross_file_receipt_pin_equality_required": true,
+    "eligible_states": 0,
+    "global_model_cap": 30,
+    "historical_base_commit_tree_pinned_files": 373,
+    "historical_base_commit_tree_pinned_runs": 10,
+    "models_consumed_total": 10,
+    "models_remaining": 20,
+    "native_contact_altloc_state_unresolved": true,
+    "other_altloc_coherence_unresolved": true,
+    "wave12_planned_docking_runs": 80,
+    "wave13_blockers": 19,
+    "wave18_unknown_gap_outcomes": 3,
+    "wave20_models_refinements_transfers_conversions_docking_promotions": 0
+  },
+  "schema": "reversible-iris-color-change/bace-wave20-geometry-policy/2",
+  "scope": {
+    "candidate_combinations": [
+      "AA",
+      "AB",
+      "BA",
+      "BB"
+    ],
+    "candidate_selection": "only existing ILE134/THR245 combinations; other 13 altloc states remain separate evidence and are never enumerated into candidates",
+    "coordinate_frame": "deposited model-1 frame with no alignment, coordinate generation, refinement, conversion or donor transfer",
+    "deposited_altloc_residue_count": 15,
+    "hydrogens": "not generated; absent hydrogens make all-atom validation unresolved",
+    "local_heavy_atom_state_count": 30,
+    "local_states_are_receptor_candidates": false,
+    "native_control_entry": "7D2V",
+    "native_control_role": "existing BACE1 blank-altloc native 66F control only; never preparation",
+    "target_auth_chain": "A",
+    "target_entry": "7D5B",
+    "target_model": 1
+  },
+  "status_rules": {
+    "LOCAL_HEAVY_GEOMETRY_ADMISSIBLE_ONLY": "reserved and forbidden unless every predeclared local check independently validates; unavailable validators can never produce this status",
+    "LOCAL_MEASURED_NOT_INDEPENDENTLY_VALIDATED": "finite complete positive heavy state with raw measurements, but numeric ideal restraints and/or independent validators are unavailable",
+    "UNRESOLVED": "missing atoms/restraints, malformed or nonfinite state, unavailable required measurement, or unavailable independent validation prevents any stronger statement",
+    "all_atom_clash_validation_claimed": false,
+    "candidate": "additive raw measurement summary only; never eligible and never a global physical-conformer claim",
+    "independent_validator_provisioned": false,
+    "molprobity_score_invented": false,
+    "quality_rank_or_affinity_or_selectivity_inferred": false,
+    "whole_receptor_geometry_validation_claimed": false
+  },
+  "thresholds": {
+    "chirality_pass_threshold": null,
+    "cis_trans_classification_thresholds": null,
+    "geometry_pass_thresholds": null,
+    "heavy_overlap_max_angstrom_inclusive": 2.2,
+    "intraresidue_nonbonded_minimum_graph_separation": 3,
+    "native_contact_max_angstrom_inclusive": 4.5,
+    "native_sdf_coordinate_identity_tolerance_angstrom": 1e-09,
+    "planarity_pass_threshold": null,
+    "thresholds_were_tuned_after_outcomes": false,
+    "water_clash_max_angstrom_inclusive": 2.2,
+    "water_contact_max_angstrom_inclusive": 4.5,
+    "water_displacement_sensitivity_max_angstrom_inclusive": 5.0
+  },
+  "wave": 20
+}
