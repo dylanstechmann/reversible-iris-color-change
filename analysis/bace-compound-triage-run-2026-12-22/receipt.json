@@ -1,25 +1,44 @@
 {
   "analysis_sources": {
-    "analysis/bace-compound-triage-policy.json": "a60c5cc36407091b2e92f2717f61acff7b2a8fccdcf8e18f26fd1506888e3240",
-    "analysis/run_bace_compound_triage.py": "1cae19234d3313d49db74f37822c6685d187fe60650eb40eb83eb9c8a713d1c1",
-    "analysis/test_bace_compound_triage.py": "b6067a17a56b7573f91027083b062958491979a9729feb5bda0625bb2cc29e10",
-    "analysis/verify_bace_compound_triage.py": "1961fc1aa3913a8ec5f4063133e6ec7a6aa0119f769c16fed9a1ed3006d30db6"
+    "analysis/bace-compound-triage-policy.json": "c328f0552348f37aa0b2f4e201f0403494a571f658901c1a5ed951d2ae169fe5",
+    "analysis/run_bace_compound_triage.py": "9dd70a98c71653aac5e17eb0177ecddf96f3dca61db326fea2cea2714bc0603a",
+    "analysis/test_bace_compound_triage.py": "643e8ebd2e998aaeb55491589b3b9c094401b4c56b3e80c6c03b618297130fae",
+    "analysis/verify_bace_compound_triage.py": "eb59aa5d64b5365b9284e66d67f3ec35cbe4194b927a1cf160a32c13cb290bd0"
+  },
+  "assay_calibration_panel": {
+    "animal_ready": false,
+    "candidate_promotion_allowed": false,
+    "commercial_availability_verified": false,
+    "decision_grade": false,
+    "diagnostic_status": "diagnostic_after_failed_proxy_control",
+    "no_purchase_made": true,
+    "not_validated_eye_drug_candidates": true,
+    "panel_rows": 4,
+    "panel_type": "assay_calibration_panel",
+    "vendor_quote_and_identity_purity_review_required": true
   },
   "base_commit": "8889e355ce1e55d92967ab8caaf021784126d915",
   "branch": "wave22-compound-triage-colab-2026-12-22",
+  "candidate_promotion_allowed": false,
+  "candidate_proxy_results_decision_grade": false,
   "claim_flags": {
     "animal_dosing_readiness_claimed": false,
     "animal_use_claim": false,
     "bace_inhibition_measured": false,
     "bace_selectivity_claimed": false,
     "biological_efficacy_claimed": false,
+    "candidate_promotion_allowed": false,
+    "candidate_proxy_results_decision_grade": false,
     "clinical_claim": false,
+    "decision_grade": false,
     "docking_score_is_experimental_affinity": false,
+    "historical_native_execution_rule_satisfied": false,
     "human_use_claim": false,
     "iris_claim": false,
     "native_gate_cleared": false,
     "pigmentation_claim": false,
     "pmel_claim": false,
+    "proxy_control_passed": false,
     "proxy_redocking_is_validated_native_redocking": false,
     "reversibility_claim": false,
     "safety_claim": false,
@@ -43,24 +62,35 @@
     "unique_valid_structures": 93
   },
   "date": "2026-12-22",
+  "decision_grade": false,
+  "diagnostic_status": "diagnostic_after_failed_proxy_control",
   "docking": {
     "actual_runs_are_separate_from_historical_wave12": true,
     "candidate_confirmation_runs_attempted": 32,
+    "candidate_promotion_allowed": false,
+    "candidate_proxy_results_decision_grade": false,
     "candidate_screening_runs_attempted": 24,
+    "decision_grade": false,
+    "diagnostic_status": "diagnostic_after_failed_proxy_control",
+    "historical_native_execution_rule_satisfied": false,
     "native_gate_cleared": false,
     "native_redocking_runs_attempted": 8,
     "new_proxy_actual_docking_runs": 64,
     "new_proxy_completed_docking_runs": 64,
     "new_proxy_failed_docking_runs": 0,
+    "proxy_control_passed": false,
     "proxy_docking_executed": true,
     "proxy_lane_name": "exploratory_proxy_docking_not_validated_native_redocking",
     "proxy_redocking_acceptance_under_existing_criteria": false,
-    "proxy_results_path": "proxy_docking_results.json"
+    "proxy_results_path": "proxy_docking_results.json",
+    "reused_existing_pose_runs_in_this_rebuild": 64,
+    "vina_runs_executed_in_this_rebuild": 0
   },
   "expected_file_inventory": [
     "candidate_library.csv",
     "duplicates_excluded.csv",
     "external_resources.json",
+    "laboratory_handoff.md",
     "procurement_candidates.csv",
     "provenance/commands.json",
     "provenance/environment.json",
@@ -217,6 +247,8 @@
     },
     "predicted_affinity_is_measured_affinity": false
   },
+  "historical_native_execution_rule": "either-side failure on either target => stop and do not interpret or promote candidates",
+  "historical_native_execution_rule_satisfied": false,
   "historical_preservation": {
     "all_historical_receipts_pinned_unchanged_by_verifier": true,
     "historical_receipts": {
@@ -281,6 +313,11 @@
     "planned_native_configurations": 80,
     "preserved_unchanged": true
   },
+  "laboratory_handoff": {
+    "citations_required": true,
+    "generated_and_receipted": true,
+    "path": "laboratory_handoff.md"
+  },
   "outputs": {
     "candidate_library.csv": {
       "bytes": 73479,
@@ -294,17 +331,21 @@
       "bytes": 2597,
       "sha256": "ae4bcb725f6a8af44370bbcd95a52b40e6e796d1f09473fa22e7e3fdbd4603ca"
     },
+    "laboratory_handoff.md": {
+      "bytes": 4442,
+      "sha256": "a6f37d6de5d9088b230820e822e66c433ea4a1b7c664bbe8c0b6d123dbcd27ce"
+    },
     "procurement_candidates.csv": {
-      "bytes": 3497,
-      "sha256": "56802070d30911e003a90e4e1536003698c78736e0a904f65c3714c1417cffcc"
+      "bytes": 5153,
+      "sha256": "31d130fedbbf564e241593ecaaf9201cac688860f234b1e820967ad18344c9fb"
     },
     "provenance/commands.json": {
-      "bytes": 906,
-      "sha256": "9cc346b3ffff832384d0b80867b8c57897b7a91e8f6774e385c8aea8df75dcf7"
+      "bytes": 1100,
+      "sha256": "5cce7785486698a2a67ccfab228847fe2e5acf0310a30fb9f55e57ba452730b7"
     },
     "provenance/environment.json": {
-      "bytes": 523,
-      "sha256": "ad4e11cf35b6e839718efc2e536e136301a400cfed184cff4fe72eb82f9594d4"
+      "bytes": 938,
+      "sha256": "5d378fb68e06729eb2aeabf43263af4e12f778c9cf2c41a388fef3e862e6e574"
     },
     "proxy_docking/confirmation/BCT0001_7D2V_seed20261215_poses.pdbqt": {
       "bytes": 62551,
@@ -619,8 +660,8 @@
       "sha256": "a599204d66016fe818ebafa425ae2b7c68ca5953c6d3d042d23b1f0d1bd337f0"
     },
     "proxy_docking/receptors/7D2V_proxy.log": {
-      "bytes": 105741,
-      "sha256": "b15827490153a543ae70145937fa1b84ac9e4c83fe7ef6165a38fe7c31941ced"
+      "bytes": 158607,
+      "sha256": "e3f2f8426c94608949d5ac1d5e1bab4d14d798b35a38e100b1609d202ea6e42e"
     },
     "proxy_docking/receptors/7D2V_proxy.pdbqt": {
       "bytes": 290720,
@@ -647,8 +688,8 @@
       "sha256": "95bb584eb601b597e93e6f7ffc07c13fdb290608e064154984254259d9c6c11d"
     },
     "proxy_docking/receptors/7D5B_proxy.log": {
-      "bytes": 112665,
-      "sha256": "873d2087acbd8d72f20f002ce350971b9a9d3444086d5dff30b4b4bc4081375f"
+      "bytes": 168993,
+      "sha256": "b5ea5ed706ac947a48d1bb67614c63ce7d8cea62a859b35110396c587f7bd445"
     },
     "proxy_docking/receptors/7D5B_proxy.pdbqt": {
       "bytes": 276240,
@@ -763,12 +804,12 @@
       "sha256": "d86b52e3848777c044922628a801a6affe11ec10efe7f75a4241980fd3cc5798"
     },
     "proxy_docking_results.json": {
-      "bytes": 800813,
-      "sha256": "a8edd302ec349864283b6448721f8453e1c16dfd1f8287e1189e18cbf2a78e0f"
+      "bytes": 857653,
+      "sha256": "98bdd64a631c4cd2a2b4af1839b6187d9a2022f6d7fa73ff7fa0906717cb3c98"
     },
     "report.md": {
-      "bytes": 14172,
-      "sha256": "d057a8dbf3d06933640408162fdb2d1caff4dc0cb64675013e6e5673814986f9"
+      "bytes": 18700,
+      "sha256": "e134607c97b23252374dd2c35b2987ce95c179e58f213a8942f5545b20dd1b06"
     },
     "triage_ranked.csv": {
       "bytes": 73479,
@@ -776,9 +817,11 @@
     }
   },
   "policy": "analysis/bace-compound-triage-policy.json",
-  "policy_sha256": "a60c5cc36407091b2e92f2717f61acff7b2a8fccdcf8e18f26fd1506888e3240",
+  "policy_sha256": "c328f0552348f37aa0b2f4e201f0403494a571f658901c1a5ed951d2ae169fe5",
   "procurement_candidate_count": 4,
-  "procurement_evidence_tier": "proxy_docking_and_property_hypothesis",
+  "procurement_evidence_tier": "diagnostic_after_failed_proxy_control",
+  "procurement_panel_is_assay_calibration_panel": true,
+  "proxy_control_passed": false,
   "schema": "reversible-iris-color-change/bace-compound-triage-receipt/1",
   "script": "analysis/run_bace_compound_triage.py",
   "source_counts": {
@@ -813,7 +856,7 @@
     "ocular_prodrug_library": "800defcb617c3322311fdee61b2e9684e07d2098b524004a2d2274436b66b51d",
     "systemic_neighbor_inventory": "f462f58cf5265f12007eaef2102c789ac886c8acbcd3e1a99eb2178f761c7bbe"
   },
-  "status": "BACE_COMPOUND_TRIAGE_PROXY_DOCKING_COMPLETE_NOT_NATIVE_GATE_CLEARED",
+  "status": "BACE_COMPOUND_TRIAGE_DIAGNOSTIC_AFTER_FAILED_PROXY_CONTROL",
   "unified_wave_accounting": {
     "additive_compound_triage_receipt": true,
     "existing_unified_counts_expected": {

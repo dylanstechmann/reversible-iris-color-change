@@ -1,5 +1,20 @@
 {
   "actual_proxy_docking_runs": 64,
+  "assay_calibration_panel": {
+    "animal_ready": false,
+    "candidate_promotion_allowed": false,
+    "candidate_proxy_results_decision_grade": false,
+    "commercial_availability_verified": false,
+    "decision_grade": false,
+    "diagnostic_status": "diagnostic_after_failed_proxy_control",
+    "historical_native_execution_rule_satisfied": false,
+    "no_purchase_made": true,
+    "not_validated_eye_drug_candidates": true,
+    "note": "Reframed as an assay calibration/control panel after failed proxy control; never animal-ready and not new validated eye-drug candidates",
+    "panel_type": "assay_calibration_panel",
+    "proxy_control_passed": false,
+    "vendor_quote_and_identity_purity_review_required": true
+  },
   "box_source_sha256": "043961d946738bba688aefa2e2854728bd6547ce9ce915ab0a4740f1d9d8c335",
   "boxes": {
     "equivalent_rule": true,
@@ -38,14 +53,41 @@
     }
   },
   "candidate_confirmation": {
+    "candidate_promotion_allowed": false,
     "confirmation_cap": 4,
+    "decision_grade": false,
+    "diagnostic_status": "diagnostic_after_failed_proxy_control",
     "exhaustiveness": 16,
-    "label": "exploratory_proxy_confirmation_not_measured_affinity",
+    "label": "exploratory_proxy_four_seed_diagnostic_repeatability_after_failed_proxy_control_not_measured_affinity",
     "min_rmsd": 1.0,
     "n_poses": 20,
     "performed": true,
+    "prose_name": "four-seed diagnostic repeatability (not validated confirmation)",
+    "proxy_control_passed": false,
     "runs": [
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.933,
+          -8.804,
+          -8.784,
+          -8.375,
+          -8.329,
+          -8.299,
+          -8.245,
+          -8.152,
+          -8.14,
+          -8.117,
+          -8.113,
+          -8.078,
+          -8.004,
+          -7.938,
+          -7.881,
+          -7.864,
+          -7.781,
+          -7.762,
+          -7.712,
+          -7.609
+        ],
         "best_vina_score_kcal_per_mol": -8.933,
         "command": {
           "box_size": [
@@ -70,6 +112,7 @@
           "seed": 20261215
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -77,11 +120,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0004_7D2V_seed20261215_poses.pdbqt",
         "pose_sha256": "72e9ef174b9d7c2f70cb5293b5fa5888090a00b20b2fb0fc324195c1621f600c",
         "registry_id": "BCT0004",
+        "reused_existing_pose": true,
         "seed": 20261215,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.878,
+          -8.729,
+          -8.63,
+          -8.21,
+          -8.193,
+          -8.183,
+          -8.096,
+          -8.085,
+          -8.051,
+          -8.05,
+          -7.998,
+          -7.886,
+          -7.74,
+          -7.729,
+          -7.718,
+          -7.706,
+          -7.639,
+          -7.607,
+          -7.571,
+          -7.529
+        ],
         "best_vina_score_kcal_per_mol": -8.878,
         "command": {
           "box_size": [
@@ -106,6 +172,7 @@
           "seed": 20261216
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -113,11 +180,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0004_7D2V_seed20261216_poses.pdbqt",
         "pose_sha256": "b0f0b53f24a144f9412527d5a259010799111625ea97bf8f81e11eea42298a8e",
         "registry_id": "BCT0004",
+        "reused_existing_pose": true,
         "seed": 20261216,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.864,
+          -8.725,
+          -8.72,
+          -8.308,
+          -8.296,
+          -8.27,
+          -8.259,
+          -8.247,
+          -8.172,
+          -8.158,
+          -8.099,
+          -8.077,
+          -8.041,
+          -8.03,
+          -7.902,
+          -7.734,
+          -7.696,
+          -7.648,
+          -7.63,
+          -7.595
+        ],
         "best_vina_score_kcal_per_mol": -8.864,
         "command": {
           "box_size": [
@@ -142,6 +232,7 @@
           "seed": 20261217
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -149,11 +240,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0004_7D2V_seed20261217_poses.pdbqt",
         "pose_sha256": "5720a5740932d0809a02cf9a372c6ecce1c6ac66af0eafd1e2f54ad8ef53ab17",
         "registry_id": "BCT0004",
+        "reused_existing_pose": true,
         "seed": 20261217,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.943,
+          -8.737,
+          -8.683,
+          -8.333,
+          -8.306,
+          -8.288,
+          -8.213,
+          -8.151,
+          -8.032,
+          -7.927,
+          -7.921,
+          -7.783,
+          -7.775,
+          -7.755,
+          -7.737,
+          -7.725,
+          -7.665,
+          -7.66,
+          -7.617,
+          -7.548
+        ],
         "best_vina_score_kcal_per_mol": -8.943,
         "command": {
           "box_size": [
@@ -178,6 +292,7 @@
           "seed": 20261218
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -185,11 +300,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0004_7D2V_seed20261218_poses.pdbqt",
         "pose_sha256": "fc49c880cf2f6b7d67f8ee38add52aec634c096e485d6d1957a1686b96e4f4d2",
         "registry_id": "BCT0004",
+        "reused_existing_pose": true,
         "seed": 20261218,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.206,
+          -8.971,
+          -8.827,
+          -8.659,
+          -8.496,
+          -8.492,
+          -8.436,
+          -8.424,
+          -8.304,
+          -8.281,
+          -8.231,
+          -8.171,
+          -8.053,
+          -8.042,
+          -8.036,
+          -8.025,
+          -7.919,
+          -7.845,
+          -7.837,
+          -7.832
+        ],
         "best_vina_score_kcal_per_mol": -9.206,
         "command": {
           "box_size": [
@@ -214,6 +352,7 @@
           "seed": 20261215
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -221,11 +360,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0004_7D5B_seed20261215_poses.pdbqt",
         "pose_sha256": "1d13367857dd64f193a0a446cb775b03e6e2e1bf8a1580226de7979cbca32c3a",
         "registry_id": "BCT0004",
+        "reused_existing_pose": true,
         "seed": 20261215,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.195,
+          -8.961,
+          -8.695,
+          -8.671,
+          -8.668,
+          -8.461,
+          -8.374,
+          -8.358,
+          -8.333,
+          -8.318,
+          -8.279,
+          -8.234,
+          -8.21,
+          -8.097,
+          -8.07,
+          -7.873,
+          -7.864,
+          -7.846,
+          -7.78,
+          -7.714
+        ],
         "best_vina_score_kcal_per_mol": -9.195,
         "command": {
           "box_size": [
@@ -250,6 +412,7 @@
           "seed": 20261216
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -257,11 +420,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0004_7D5B_seed20261216_poses.pdbqt",
         "pose_sha256": "bb475199c212f8d9ab69d8ae1b0bf6425e4c2cf3e57ab105de133d150bd67c70",
         "registry_id": "BCT0004",
+        "reused_existing_pose": true,
         "seed": 20261216,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.216,
+          -9.059,
+          -8.868,
+          -8.677,
+          -8.483,
+          -8.483,
+          -8.448,
+          -8.44,
+          -8.44,
+          -8.429,
+          -8.319,
+          -8.31,
+          -8.213,
+          -8.16,
+          -8.148,
+          -8.135,
+          -8.103,
+          -8.08,
+          -8.075,
+          -8.066
+        ],
         "best_vina_score_kcal_per_mol": -9.216,
         "command": {
           "box_size": [
@@ -286,6 +472,7 @@
           "seed": 20261217
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -293,11 +480,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0004_7D5B_seed20261217_poses.pdbqt",
         "pose_sha256": "b1988ded52e3c9ee38a987a870bd389de9db0f00e92066fa919858f1ead33e6c",
         "registry_id": "BCT0004",
+        "reused_existing_pose": true,
         "seed": 20261217,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.209,
+          -9.079,
+          -8.749,
+          -8.649,
+          -8.473,
+          -8.469,
+          -8.44,
+          -8.309,
+          -8.265,
+          -8.256,
+          -8.229,
+          -8.138,
+          -8.098,
+          -8.085,
+          -8.077,
+          -7.987,
+          -7.935,
+          -7.933,
+          -7.863,
+          -7.809
+        ],
         "best_vina_score_kcal_per_mol": -9.209,
         "command": {
           "box_size": [
@@ -322,6 +532,7 @@
           "seed": 20261218
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -329,11 +540,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0004_7D5B_seed20261218_poses.pdbqt",
         "pose_sha256": "7f110cd99ea4107517b9fc7cf078b4c025360df15d969a8ee4248dd386e0470d",
         "registry_id": "BCT0004",
+        "reused_existing_pose": true,
         "seed": 20261218,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.871,
+          -8.837,
+          -8.691,
+          -8.417,
+          -8.209,
+          -8.181,
+          -8.016,
+          -7.961,
+          -7.945,
+          -7.926,
+          -7.858,
+          -7.849,
+          -7.807,
+          -7.793,
+          -7.743,
+          -7.726,
+          -7.7,
+          -7.668,
+          -7.583,
+          -7.536
+        ],
         "best_vina_score_kcal_per_mol": -8.871,
         "command": {
           "box_size": [
@@ -358,6 +592,7 @@
           "seed": 20261215
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -365,11 +600,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0005_7D2V_seed20261215_poses.pdbqt",
         "pose_sha256": "5c803f91432b81e5fd65b42a23b763b427fd796389c977d42e03cd8cdac049f9",
         "registry_id": "BCT0005",
+        "reused_existing_pose": true,
         "seed": 20261215,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.875,
+          -8.79,
+          -8.673,
+          -8.666,
+          -8.407,
+          -8.205,
+          -8.152,
+          -8.049,
+          -8.034,
+          -8.028,
+          -8.016,
+          -7.919,
+          -7.854,
+          -7.736,
+          -7.722,
+          -7.672,
+          -7.642,
+          -7.585,
+          -7.584,
+          -7.572
+        ],
         "best_vina_score_kcal_per_mol": -8.875,
         "command": {
           "box_size": [
@@ -394,6 +652,7 @@
           "seed": 20261216
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -401,11 +660,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0005_7D2V_seed20261216_poses.pdbqt",
         "pose_sha256": "50e755dd037c8e26f9c3573afe9527291f883e2a568669318b0aa309b5d33431",
         "registry_id": "BCT0005",
+        "reused_existing_pose": true,
         "seed": 20261216,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.865,
+          -8.83,
+          -8.696,
+          -8.621,
+          -8.354,
+          -8.294,
+          -8.163,
+          -8.125,
+          -7.944,
+          -7.892,
+          -7.862,
+          -7.835,
+          -7.814,
+          -7.754,
+          -7.729,
+          -7.688,
+          -7.678,
+          -7.637,
+          -7.616,
+          -7.614
+        ],
         "best_vina_score_kcal_per_mol": -8.865,
         "command": {
           "box_size": [
@@ -430,6 +712,7 @@
           "seed": 20261217
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -437,11 +720,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0005_7D2V_seed20261217_poses.pdbqt",
         "pose_sha256": "396924a8d8285c5c531d3abb41fb7c421546d1149dd7731b301a3aa2fd5e8737",
         "registry_id": "BCT0005",
+        "reused_existing_pose": true,
         "seed": 20261217,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.879,
+          -8.828,
+          -8.693,
+          -8.212,
+          -8.175,
+          -8.124,
+          -8.082,
+          -7.96,
+          -7.907,
+          -7.828,
+          -7.818,
+          -7.796,
+          -7.74,
+          -7.738,
+          -7.719,
+          -7.659,
+          -7.609,
+          -7.558,
+          -7.54,
+          -7.521
+        ],
         "best_vina_score_kcal_per_mol": -8.879,
         "command": {
           "box_size": [
@@ -466,6 +772,7 @@
           "seed": 20261218
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -473,11 +780,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0005_7D2V_seed20261218_poses.pdbqt",
         "pose_sha256": "bae6ef5e074eb5b31982029777bd9e6237017375d07d4ce14149658f72dfbd1c",
         "registry_id": "BCT0005",
+        "reused_existing_pose": true,
         "seed": 20261218,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.222,
+          -8.946,
+          -8.767,
+          -8.694,
+          -8.688,
+          -8.657,
+          -8.636,
+          -8.509,
+          -8.45,
+          -8.44,
+          -8.409,
+          -8.309,
+          -8.264,
+          -8.189,
+          -8.149,
+          -8.13,
+          -8.092,
+          -8.088,
+          -8.021,
+          -7.963
+        ],
         "best_vina_score_kcal_per_mol": -9.222,
         "command": {
           "box_size": [
@@ -502,6 +832,7 @@
           "seed": 20261215
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -509,11 +840,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0005_7D5B_seed20261215_poses.pdbqt",
         "pose_sha256": "fcba9ab3f5f488516e5c866d178645caab6f09a0fbbe14804dab64e91d4494fa",
         "registry_id": "BCT0005",
+        "reused_existing_pose": true,
         "seed": 20261215,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.238,
+          -8.977,
+          -8.945,
+          -8.71,
+          -8.658,
+          -8.65,
+          -8.623,
+          -8.61,
+          -8.516,
+          -8.4,
+          -8.39,
+          -8.302,
+          -8.3,
+          -8.251,
+          -8.226,
+          -8.188,
+          -8.139,
+          -8.116,
+          -7.98,
+          -7.972
+        ],
         "best_vina_score_kcal_per_mol": -9.238,
         "command": {
           "box_size": [
@@ -538,6 +892,7 @@
           "seed": 20261216
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -545,11 +900,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0005_7D5B_seed20261216_poses.pdbqt",
         "pose_sha256": "4e7b16269f76603ddac33868e57eded14d81197206132c47ccc4a487571d5f9c",
         "registry_id": "BCT0005",
+        "reused_existing_pose": true,
         "seed": 20261216,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.216,
+          -8.967,
+          -8.931,
+          -8.801,
+          -8.733,
+          -8.715,
+          -8.628,
+          -8.609,
+          -8.508,
+          -8.418,
+          -8.396,
+          -8.32,
+          -8.301,
+          -8.29,
+          -8.26,
+          -8.256,
+          -8.218,
+          -8.171,
+          -8.094,
+          -8.041
+        ],
         "best_vina_score_kcal_per_mol": -9.216,
         "command": {
           "box_size": [
@@ -574,6 +952,7 @@
           "seed": 20261217
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -581,11 +960,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0005_7D5B_seed20261217_poses.pdbqt",
         "pose_sha256": "1baef7763c276347c91134d8d55c68fdaa7ba6187485041d67e5971e5bd339dd",
         "registry_id": "BCT0005",
+        "reused_existing_pose": true,
         "seed": 20261217,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.226,
+          -8.995,
+          -8.953,
+          -8.731,
+          -8.633,
+          -8.633,
+          -8.61,
+          -8.608,
+          -8.525,
+          -8.479,
+          -8.454,
+          -8.305,
+          -8.284,
+          -8.163,
+          -8.089,
+          -8.074,
+          -7.982,
+          -7.829,
+          -7.825,
+          -7.812
+        ],
         "best_vina_score_kcal_per_mol": -9.226,
         "command": {
           "box_size": [
@@ -610,6 +1012,7 @@
           "seed": 20261218
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -617,11 +1020,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0005_7D5B_seed20261218_poses.pdbqt",
         "pose_sha256": "256100957ae0ff1b50a188773ff94a68f7e47f57d3d9a9902844b84f01ba3a01",
         "registry_id": "BCT0005",
+        "reused_existing_pose": true,
         "seed": 20261218,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.02,
+          -9.004,
+          -8.555,
+          -8.468,
+          -8.338,
+          -8.286,
+          -8.231,
+          -8.198,
+          -8.157,
+          -8.139,
+          -8.085,
+          -7.86,
+          -7.843,
+          -7.842,
+          -7.819,
+          -7.796,
+          -7.795,
+          -7.717,
+          -7.648,
+          -7.552
+        ],
         "best_vina_score_kcal_per_mol": -9.02,
         "command": {
           "box_size": [
@@ -646,6 +1072,7 @@
           "seed": 20261215
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -653,11 +1080,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0007_7D2V_seed20261215_poses.pdbqt",
         "pose_sha256": "a57b6de138821179a8da3aae348dbc0103cdcec854c9a74e901ab89fd9f93850",
         "registry_id": "BCT0007",
+        "reused_existing_pose": true,
         "seed": 20261215,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.155,
+          -8.991,
+          -8.59,
+          -8.45,
+          -8.326,
+          -8.305,
+          -8.262,
+          -8.187,
+          -8.135,
+          -8.096,
+          -8.011,
+          -7.967,
+          -7.949,
+          -7.889,
+          -7.802,
+          -7.725,
+          -7.713,
+          -7.677,
+          -7.65,
+          -7.635
+        ],
         "best_vina_score_kcal_per_mol": -9.155,
         "command": {
           "box_size": [
@@ -682,6 +1132,7 @@
           "seed": 20261216
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -689,11 +1140,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0007_7D2V_seed20261216_poses.pdbqt",
         "pose_sha256": "9aa75fa96353cbb739b1ed4a592b33fdc6d2b56251ab19d649d26c87a8dbec80",
         "registry_id": "BCT0007",
+        "reused_existing_pose": true,
         "seed": 20261216,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.041,
+          -8.996,
+          -8.572,
+          -8.361,
+          -8.264,
+          -8.26,
+          -8.171,
+          -8.083,
+          -8.069,
+          -8.021,
+          -7.967,
+          -7.925,
+          -7.898,
+          -7.877,
+          -7.819,
+          -7.803,
+          -7.799,
+          -7.785,
+          -7.765,
+          -7.722
+        ],
         "best_vina_score_kcal_per_mol": -9.041,
         "command": {
           "box_size": [
@@ -718,6 +1192,7 @@
           "seed": 20261217
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -725,11 +1200,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0007_7D2V_seed20261217_poses.pdbqt",
         "pose_sha256": "c0b3d8bcb43ae1be7a50f1cd9c09e15d6995ce0a9daca4ef0d0db6111aea7ae3",
         "registry_id": "BCT0007",
+        "reused_existing_pose": true,
         "seed": 20261217,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.05,
+          -9.046,
+          -8.574,
+          -8.454,
+          -8.387,
+          -8.286,
+          -8.197,
+          -8.185,
+          -8.049,
+          -7.993,
+          -7.972,
+          -7.9,
+          -7.893,
+          -7.844,
+          -7.77,
+          -7.753,
+          -7.747,
+          -7.741,
+          -7.699,
+          -7.622
+        ],
         "best_vina_score_kcal_per_mol": -9.05,
         "command": {
           "box_size": [
@@ -754,6 +1252,7 @@
           "seed": 20261218
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -761,11 +1260,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0007_7D2V_seed20261218_poses.pdbqt",
         "pose_sha256": "162e0ebbe6f1abd7f1c8add69572a5e4f69b8752b9c2307b8655b9baf89c470d",
         "registry_id": "BCT0007",
+        "reused_existing_pose": true,
         "seed": 20261218,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.479,
+          -8.998,
+          -8.977,
+          -8.83,
+          -8.786,
+          -8.763,
+          -8.688,
+          -8.645,
+          -8.64,
+          -8.587,
+          -8.545,
+          -8.457,
+          -8.395,
+          -8.355,
+          -8.341,
+          -8.311,
+          -8.193,
+          -8.154,
+          -8.099,
+          -8.045
+        ],
         "best_vina_score_kcal_per_mol": -9.479,
         "command": {
           "box_size": [
@@ -790,6 +1312,7 @@
           "seed": 20261215
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -797,11 +1320,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0007_7D5B_seed20261215_poses.pdbqt",
         "pose_sha256": "a8ec0842d8f2b99d3e492d29dee0a585f1ee33c7f026513a04f9634eba7ca1e0",
         "registry_id": "BCT0007",
+        "reused_existing_pose": true,
         "seed": 20261215,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.491,
+          -9.042,
+          -9.0,
+          -8.85,
+          -8.836,
+          -8.784,
+          -8.769,
+          -8.743,
+          -8.692,
+          -8.65,
+          -8.629,
+          -8.608,
+          -8.514,
+          -8.508,
+          -8.327,
+          -8.295,
+          -8.259,
+          -8.197,
+          -8.121,
+          -8.028
+        ],
         "best_vina_score_kcal_per_mol": -9.491,
         "command": {
           "box_size": [
@@ -826,6 +1372,7 @@
           "seed": 20261216
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -833,11 +1380,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0007_7D5B_seed20261216_poses.pdbqt",
         "pose_sha256": "cdc9d30b777bcc5d8b9ad2f9f1dfa548148809fe3c31032338d8ab98a621f2a8",
         "registry_id": "BCT0007",
+        "reused_existing_pose": true,
         "seed": 20261216,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.423,
+          -9.109,
+          -8.989,
+          -8.775,
+          -8.758,
+          -8.697,
+          -8.667,
+          -8.651,
+          -8.629,
+          -8.608,
+          -8.587,
+          -8.519,
+          -8.504,
+          -8.366,
+          -8.312,
+          -8.297,
+          -8.166,
+          -8.07,
+          -8.07,
+          -8.051
+        ],
         "best_vina_score_kcal_per_mol": -9.423,
         "command": {
           "box_size": [
@@ -862,6 +1432,7 @@
           "seed": 20261217
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -869,11 +1440,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0007_7D5B_seed20261217_poses.pdbqt",
         "pose_sha256": "be45d02e425a59148c34c632c55f5da695d400e2b081add911f088b43ed03ca3",
         "registry_id": "BCT0007",
+        "reused_existing_pose": true,
         "seed": 20261217,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -9.478,
+          -9.125,
+          -9.009,
+          -8.992,
+          -8.868,
+          -8.833,
+          -8.703,
+          -8.686,
+          -8.679,
+          -8.659,
+          -8.639,
+          -8.598,
+          -8.466,
+          -8.465,
+          -8.282,
+          -8.229,
+          -8.172,
+          -8.145,
+          -8.101,
+          -8.054
+        ],
         "best_vina_score_kcal_per_mol": -9.478,
         "command": {
           "box_size": [
@@ -898,6 +1492,7 @@
           "seed": 20261218
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -905,11 +1500,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0007_7D5B_seed20261218_poses.pdbqt",
         "pose_sha256": "035e3cad694eff0fa6bfddd0f467b58b5c484e0052f7dae3f3cf10fc73b4feb5",
         "registry_id": "BCT0007",
+        "reused_existing_pose": true,
         "seed": 20261218,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.953,
+          -8.546,
+          -8.483,
+          -8.028,
+          -7.983,
+          -7.876,
+          -7.814,
+          -7.78,
+          -7.78,
+          -7.778,
+          -7.741,
+          -7.632,
+          -7.595,
+          -7.579,
+          -7.541,
+          -7.426,
+          -7.407,
+          -7.289,
+          -7.287,
+          -7.15
+        ],
         "best_vina_score_kcal_per_mol": -8.953,
         "command": {
           "box_size": [
@@ -934,6 +1552,7 @@
           "seed": 20261215
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -941,11 +1560,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0001_7D2V_seed20261215_poses.pdbqt",
         "pose_sha256": "f82a24823d6c87f7ecca6d3f879a8f7a6fab5240a3b080e09c2c0a57158ae1a0",
         "registry_id": "BCT0001",
+        "reused_existing_pose": true,
         "seed": 20261215,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.512,
+          -8.452,
+          -8.096,
+          -7.998,
+          -7.927,
+          -7.923,
+          -7.723,
+          -7.698,
+          -7.685,
+          -7.585,
+          -7.565,
+          -7.516,
+          -7.512,
+          -7.348,
+          -7.321,
+          -7.321,
+          -7.293,
+          -7.162,
+          -7.15,
+          -7.062
+        ],
         "best_vina_score_kcal_per_mol": -8.512,
         "command": {
           "box_size": [
@@ -970,6 +1612,7 @@
           "seed": 20261216
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -977,11 +1620,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0001_7D2V_seed20261216_poses.pdbqt",
         "pose_sha256": "1ebdc9876cd42b4da109c1b328ecda589a357453b9b4df0805838e0ae6b95b21",
         "registry_id": "BCT0001",
+        "reused_existing_pose": true,
         "seed": 20261216,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.536,
+          -8.45,
+          -8.059,
+          -8.037,
+          -8.007,
+          -7.89,
+          -7.885,
+          -7.783,
+          -7.739,
+          -7.599,
+          -7.539,
+          -7.537,
+          -7.438,
+          -7.411,
+          -7.364,
+          -7.342,
+          -7.266,
+          -7.266,
+          -7.261,
+          -6.966
+        ],
         "best_vina_score_kcal_per_mol": -8.536,
         "command": {
           "box_size": [
@@ -1006,6 +1672,7 @@
           "seed": 20261217
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -1013,11 +1680,33 @@
         "pose_path": "proxy_docking/confirmation/BCT0001_7D2V_seed20261217_poses.pdbqt",
         "pose_sha256": "66da9789705e0822b7c742728a9a03d00614179060b45828603319d3c66fdf41",
         "registry_id": "BCT0001",
+        "reused_existing_pose": true,
         "seed": 20261217,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.533,
+          -8.444,
+          -8.312,
+          -8.1,
+          -8.055,
+          -7.996,
+          -7.93,
+          -7.78,
+          -7.767,
+          -7.67,
+          -7.576,
+          -7.512,
+          -7.435,
+          -7.41,
+          -7.399,
+          -7.377,
+          -7.366,
+          -7.284,
+          -7.154
+        ],
         "best_vina_score_kcal_per_mol": -8.533,
         "command": {
           "box_size": [
@@ -1042,6 +1731,7 @@
           "seed": 20261218
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 19,
@@ -1049,11 +1739,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0001_7D2V_seed20261218_poses.pdbqt",
         "pose_sha256": "a428269daa680f71bfc097227289628c86cf75d018d0d1b9df42e6602f8c51bd",
         "registry_id": "BCT0001",
+        "reused_existing_pose": true,
         "seed": 20261218,
         "status": "completed",
         "target": "BACE1"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.603,
+          -8.543,
+          -8.484,
+          -8.342,
+          -8.268,
+          -8.125,
+          -8.037,
+          -8.0,
+          -7.976,
+          -7.943,
+          -7.929,
+          -7.925,
+          -7.808,
+          -7.78,
+          -7.707,
+          -7.543,
+          -7.534,
+          -7.443,
+          -7.419,
+          -7.374
+        ],
         "best_vina_score_kcal_per_mol": -8.603,
         "command": {
           "box_size": [
@@ -1078,6 +1791,7 @@
           "seed": 20261215
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -1085,11 +1799,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0001_7D5B_seed20261215_poses.pdbqt",
         "pose_sha256": "371797bd73f3bdd1c5de628f41ea3582d9dc5294d0337a65f2b0313522ac6b04",
         "registry_id": "BCT0001",
+        "reused_existing_pose": true,
         "seed": 20261215,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.617,
+          -8.554,
+          -8.421,
+          -8.412,
+          -8.27,
+          -8.234,
+          -8.106,
+          -8.037,
+          -7.904,
+          -7.806,
+          -7.794,
+          -7.764,
+          -7.725,
+          -7.642,
+          -7.623,
+          -7.569,
+          -7.549,
+          -7.496,
+          -7.486,
+          -7.392
+        ],
         "best_vina_score_kcal_per_mol": -8.617,
         "command": {
           "box_size": [
@@ -1114,6 +1851,7 @@
           "seed": 20261216
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -1121,11 +1859,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0001_7D5B_seed20261216_poses.pdbqt",
         "pose_sha256": "8bf65be09d2b0636d15b8a8a9eec7fa142d9dba655f42e9354d78ccd644ec1c5",
         "registry_id": "BCT0001",
+        "reused_existing_pose": true,
         "seed": 20261216,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.582,
+          -8.512,
+          -8.442,
+          -8.399,
+          -8.385,
+          -8.281,
+          -8.098,
+          -8.05,
+          -8.045,
+          -8.034,
+          -7.81,
+          -7.802,
+          -7.734,
+          -7.698,
+          -7.675,
+          -7.631,
+          -7.585,
+          -7.538,
+          -7.534,
+          -7.431
+        ],
         "best_vina_score_kcal_per_mol": -8.582,
         "command": {
           "box_size": [
@@ -1150,6 +1911,7 @@
           "seed": 20261217
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -1157,11 +1919,34 @@
         "pose_path": "proxy_docking/confirmation/BCT0001_7D5B_seed20261217_poses.pdbqt",
         "pose_sha256": "dee8959306976948b80c40c74a44e5c37aa5026dc378dc4e0ed3e39a21ad4d73",
         "registry_id": "BCT0001",
+        "reused_existing_pose": true,
         "seed": 20261217,
         "status": "completed",
         "target": "BACE2"
       },
       {
+        "all_mode_scores_kcal_per_mol": [
+          -8.531,
+          -8.527,
+          -8.479,
+          -8.364,
+          -8.275,
+          -8.077,
+          -8.046,
+          -8.013,
+          -7.928,
+          -7.826,
+          -7.814,
+          -7.761,
+          -7.567,
+          -7.49,
+          -7.475,
+          -7.469,
+          -7.46,
+          -7.414,
+          -7.407,
+          -7.395
+        ],
         "best_vina_score_kcal_per_mol": -8.531,
         "command": {
           "box_size": [
@@ -1186,6 +1971,7 @@
           "seed": 20261218
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 20,
@@ -1193,6 +1979,7 @@
         "pose_path": "proxy_docking/confirmation/BCT0001_7D5B_seed20261218_poses.pdbqt",
         "pose_sha256": "5df75208f90d45c3dc1d3800a958f497e8f00aee0a9e6c158bdef7e14af24ff9",
         "registry_id": "BCT0001",
+        "reused_existing_pose": true,
         "seed": 20261218,
         "status": "completed",
         "target": "BACE2"
@@ -1209,6 +1996,9 @@
         "all_seeds_complete_both_targets": true,
         "bace2_minus_bace1_median_delta": -0.302,
         "bace2_seed_score_range": 0.021,
+        "candidate_promotion_allowed": false,
+        "decision_grade": false,
+        "diagnostic_status": "diagnostic_after_failed_proxy_control",
         "full_inchikey": "LQVIUEMPEFSVOL-CPRIZNHFSA-N",
         "median_bace1_vina_score_kcal_per_mol": -8.905,
         "median_bace2_vina_score_kcal_per_mol": -9.207,
@@ -1223,6 +2013,9 @@
         "all_seeds_complete_both_targets": true,
         "bace2_minus_bace1_median_delta": -0.351,
         "bace2_seed_score_range": 0.022,
+        "candidate_promotion_allowed": false,
+        "decision_grade": false,
+        "diagnostic_status": "diagnostic_after_failed_proxy_control",
         "full_inchikey": "BQFHTVUWPJXLOW-VQTJNVASSA-N",
         "median_bace1_vina_score_kcal_per_mol": -8.873,
         "median_bace2_vina_score_kcal_per_mol": -9.224,
@@ -1237,6 +2030,9 @@
         "all_seeds_complete_both_targets": true,
         "bace2_minus_bace1_median_delta": -0.433,
         "bace2_seed_score_range": 0.068,
+        "candidate_promotion_allowed": false,
+        "decision_grade": false,
+        "diagnostic_status": "diagnostic_after_failed_proxy_control",
         "full_inchikey": "PSBBWFNMHDUTRH-DLBZAZTESA-N",
         "median_bace1_vina_score_kcal_per_mol": -9.046,
         "median_bace2_vina_score_kcal_per_mol": -9.479,
@@ -1251,6 +2047,9 @@
         "all_seeds_complete_both_targets": true,
         "bace2_minus_bace1_median_delta": -0.058,
         "bace2_seed_score_range": 0.086,
+        "candidate_promotion_allowed": false,
+        "decision_grade": false,
+        "diagnostic_status": "diagnostic_after_failed_proxy_control",
         "full_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
         "median_bace1_vina_score_kcal_per_mol": -8.534,
         "median_bace2_vina_score_kcal_per_mol": -8.593,
@@ -1263,11 +2062,17 @@
       }
     ]
   },
+  "candidate_promotion_allowed": false,
+  "candidate_proxy_results_decision_grade": false,
   "candidate_screening": {
+    "candidate_promotion_allowed": false,
+    "decision_grade": false,
+    "diagnostic_status": "diagnostic_after_failed_proxy_control",
     "exhaustiveness": 8,
-    "label": "exploratory_proxy_screening_not_measured_affinity",
+    "label": "exploratory_proxy_screening_diagnostic_after_failed_proxy_control_not_measured_affinity",
     "min_rmsd": 1.0,
     "n_poses": 9,
+    "proxy_control_passed": false,
     "runs": [
       {
         "all_mode_scores_kcal_per_mol": [
@@ -1305,6 +2110,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1312,6 +2118,7 @@
         "pose_path": "proxy_docking/screening/BCT0004_7D2V_seed20261222_poses.pdbqt",
         "pose_sha256": "0fdfe77aa09be9a0aacc7542ba755e8d14b4fd0786a86f9251bb0c051e1fefd6",
         "registry_id": "BCT0004",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE1"
@@ -1352,6 +2159,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1359,6 +2167,7 @@
         "pose_path": "proxy_docking/screening/BCT0004_7D5B_seed20261222_poses.pdbqt",
         "pose_sha256": "6f8c5ff98969aedba5bcb687b6b000a924b720190c34dbebf3d0db7d54a25d0f",
         "registry_id": "BCT0004",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE2"
@@ -1399,6 +2208,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1406,6 +2216,7 @@
         "pose_path": "proxy_docking/screening/BCT0005_7D2V_seed20261222_poses.pdbqt",
         "pose_sha256": "7904154fbfd3fc192273c1526726537fc035a1a895eee6dd6df573d89ceeeb1d",
         "registry_id": "BCT0005",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE1"
@@ -1446,6 +2257,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1453,6 +2265,7 @@
         "pose_path": "proxy_docking/screening/BCT0005_7D5B_seed20261222_poses.pdbqt",
         "pose_sha256": "885ca30acc733a297e3542e96c83a6d3a7c646fce52cd935d18c0f991a6b772b",
         "registry_id": "BCT0005",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE2"
@@ -1493,6 +2306,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1500,6 +2314,7 @@
         "pose_path": "proxy_docking/screening/BCT0001_7D2V_seed20261222_poses.pdbqt",
         "pose_sha256": "88c29e28c1d965ee88f69c6d786c30588893a7c16f4a01efa09698e3288d2e5f",
         "registry_id": "BCT0001",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE1"
@@ -1540,6 +2355,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1547,6 +2363,7 @@
         "pose_path": "proxy_docking/screening/BCT0001_7D5B_seed20261222_poses.pdbqt",
         "pose_sha256": "2f02b66ebd107e5891e152d21519af8dba12ad1018e5220bb80ea18aef794921",
         "registry_id": "BCT0001",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE2"
@@ -1587,6 +2404,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1594,6 +2412,7 @@
         "pose_path": "proxy_docking/screening/BCT0003_7D2V_seed20261222_poses.pdbqt",
         "pose_sha256": "176af62676b3b032e6e99d48353e0c3b8f1e4004c98f5fb2bd91e9707bbcefbf",
         "registry_id": "BCT0003",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE1"
@@ -1634,6 +2453,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1641,6 +2461,7 @@
         "pose_path": "proxy_docking/screening/BCT0003_7D5B_seed20261222_poses.pdbqt",
         "pose_sha256": "43bf29a03aafe9819ab46e3936185e857161eb98d361a3d09795492b62a59f3a",
         "registry_id": "BCT0003",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE2"
@@ -1681,6 +2502,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1688,6 +2510,7 @@
         "pose_path": "proxy_docking/screening/BCT0007_7D2V_seed20261222_poses.pdbqt",
         "pose_sha256": "22ba72be817cd3827e6648ef4cc98e1c6d49d92196129d792ae9e63ae3f84c68",
         "registry_id": "BCT0007",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE1"
@@ -1728,6 +2551,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1735,6 +2559,7 @@
         "pose_path": "proxy_docking/screening/BCT0007_7D5B_seed20261222_poses.pdbqt",
         "pose_sha256": "c5945c323e40cdb56b289de0df3e7d33c0963ecd16e7a157f73402f328982534",
         "registry_id": "BCT0007",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE2"
@@ -1775,6 +2600,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1782,6 +2608,7 @@
         "pose_path": "proxy_docking/screening/BCT0006_7D2V_seed20261222_poses.pdbqt",
         "pose_sha256": "e8c97d805f2cc804a1510138fd2ee04908cac518cbc2ac75b8cd8b016b35b8a1",
         "registry_id": "BCT0006",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE1"
@@ -1822,6 +2649,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1829,6 +2657,7 @@
         "pose_path": "proxy_docking/screening/BCT0006_7D5B_seed20261222_poses.pdbqt",
         "pose_sha256": "3ffd3be2f232c5c286090a2b9b0c13f701ac7801ba79ae44b3b3aa2621fed1a0",
         "registry_id": "BCT0006",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE2"
@@ -1869,6 +2698,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1876,6 +2706,7 @@
         "pose_path": "proxy_docking/screening/BCT0002_7D2V_seed20261222_poses.pdbqt",
         "pose_sha256": "a9edd8352e1adbbe033e24ceb72f13cad5f058d9fe08330d3a037dd9f4264b95",
         "registry_id": "BCT0002",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE1"
@@ -1916,6 +2747,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1923,6 +2755,7 @@
         "pose_path": "proxy_docking/screening/BCT0002_7D5B_seed20261222_poses.pdbqt",
         "pose_sha256": "aff224b6caf8abdb82732211ba5d4affe908f4efa206aa7bef63593ed61dcd51",
         "registry_id": "BCT0002",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE2"
@@ -1963,6 +2796,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -1970,6 +2804,7 @@
         "pose_path": "proxy_docking/screening/BCT0061_7D2V_seed20261222_poses.pdbqt",
         "pose_sha256": "a8f078d05f7c7bfdb81afea0fdfdc04a645cfb74069d91a5492d2b48fedff752",
         "registry_id": "BCT0061",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE1"
@@ -2010,6 +2845,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -2017,6 +2853,7 @@
         "pose_path": "proxy_docking/screening/BCT0061_7D5B_seed20261222_poses.pdbqt",
         "pose_sha256": "5305e71ba148ef6631e30ee84b1cad166a11786ab7afe7e678ea6918fa160e3c",
         "registry_id": "BCT0061",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE2"
@@ -2057,6 +2894,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -2064,6 +2902,7 @@
         "pose_path": "proxy_docking/screening/BCT0009_7D2V_seed20261222_poses.pdbqt",
         "pose_sha256": "80d9e7b2c6f66138dcc77d268f6154acc88033840c8a7ecbdd3f2696f0456d7b",
         "registry_id": "BCT0009",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE1"
@@ -2104,6 +2943,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -2111,6 +2951,7 @@
         "pose_path": "proxy_docking/screening/BCT0009_7D5B_seed20261222_poses.pdbqt",
         "pose_sha256": "323f3bb3017cb65b244ef6e3389c6c3cfd4fcd4659b9f936cecd71c6a6596f78",
         "registry_id": "BCT0009",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE2"
@@ -2151,6 +2992,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -2158,6 +3000,7 @@
         "pose_path": "proxy_docking/screening/BCT0073_7D2V_seed20261222_poses.pdbqt",
         "pose_sha256": "ea65e58d760216945c43f7b75fbafd98be1338fe35ef79ec91f09cc6d17e7887",
         "registry_id": "BCT0073",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE1"
@@ -2198,6 +3041,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -2205,6 +3049,7 @@
         "pose_path": "proxy_docking/screening/BCT0073_7D5B_seed20261222_poses.pdbqt",
         "pose_sha256": "e8757fa64d047d3a967c019c07ff40d768e38f76c9510bc5409dbe9b35add643",
         "registry_id": "BCT0073",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE2"
@@ -2245,6 +3090,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -2252,6 +3098,7 @@
         "pose_path": "proxy_docking/screening/BCT0084_7D2V_seed20261222_poses.pdbqt",
         "pose_sha256": "b14d004032845c0790f8aef5f26a66ef444a76b62872ac1633cadc12df81f9c9",
         "registry_id": "BCT0084",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE1"
@@ -2292,6 +3139,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -2299,6 +3147,7 @@
         "pose_path": "proxy_docking/screening/BCT0084_7D5B_seed20261222_poses.pdbqt",
         "pose_sha256": "d86b52e3848777c044922628a801a6affe11ec10efe7f75a4241980fd3cc5798",
         "registry_id": "BCT0084",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE2"
@@ -2339,6 +3188,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -2346,6 +3196,7 @@
         "pose_path": "proxy_docking/screening/BCT0049_7D2V_seed20261222_poses.pdbqt",
         "pose_sha256": "b667f38c093817e50ad1d81f0ff8b3a935773468ef1d02bea8d2c7af22ad8214",
         "registry_id": "BCT0049",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE1"
@@ -2386,6 +3237,7 @@
           "seed": 20261222
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 9,
@@ -2393,6 +3245,7 @@
         "pose_path": "proxy_docking/screening/BCT0049_7D5B_seed20261222_poses.pdbqt",
         "pose_sha256": "1531f326f5b25cb61d05543215ab111b7d4ba7dd51c1a2eba05f61bda9563c65",
         "registry_id": "BCT0049",
+        "reused_existing_pose": true,
         "seed": 20261222,
         "status": "completed",
         "target": "BACE2"
@@ -2401,7 +3254,10 @@
     "screening_cap": 12,
     "screening_seed": 20261222,
     "summary": {
+      "candidate_promotion_allowed": false,
       "compound_count": 12,
+      "decision_grade": false,
+      "diagnostic_status": "diagnostic_after_failed_proxy_control",
       "ligand_preparation": [
         {
           "conformer_protocol": "ETKDGv3 seed 20261222 single conformer + MMFF94s max 400 iterations",
@@ -2815,6 +3671,7 @@
         }
       },
       "performed": true,
+      "proxy_control_passed": false,
       "runs_attempted": 24,
       "runs_completed": 24,
       "runs_failed": 0
@@ -2823,16 +3680,25 @@
   "claim_flags": {
     "animal_dosing_readiness_claimed": false,
     "biological_efficacy_claimed": false,
+    "candidate_promotion_allowed": false,
+    "candidate_proxy_results_decision_grade": false,
+    "decision_grade": false,
     "docking_score_alone_promotes_candidate": false,
     "docking_score_is_experimental_affinity": false,
+    "historical_native_execution_rule_satisfied": false,
     "native_gate_cleared": false,
+    "proxy_control_passed": false,
     "proxy_redocking_is_validated_native_redocking": false,
     "vina_score_is_measured_affinity": false
   },
   "completed_proxy_docking_runs": 64,
   "date": "2026-12-22",
+  "decision_grade": false,
+  "diagnostic_status": "diagnostic_after_failed_proxy_control",
   "explicit_label": "proxy_redocking",
   "failed_proxy_docking_runs": 0,
+  "historical_native_execution_rule": "either-side failure on either target => stop and do not interpret or promote candidates; completed exploratory candidate outputs after a failed proxy control are retained only as diagnostic_after_failed_proxy_control",
+  "historical_native_execution_rule_satisfied": false,
   "historical_wave12_actual_native_runs": 0,
   "historical_wave12_planned_native_runs": 80,
   "lane_name": "exploratory_proxy_docking_not_validated_native_redocking",
@@ -2906,12 +3772,14 @@
           "seed": 20261215
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 40,
         "modes": [
           {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6744,
             "native_contacts_recovered": 116,
             "native_contacts_total": 172,
@@ -2967,6 +3835,7 @@
           },
           {
             "mode_index": 2,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0581,
             "native_contacts_recovered": 10,
             "native_contacts_total": 172,
@@ -3022,6 +3891,7 @@
           },
           {
             "mode_index": 3,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0698,
             "native_contacts_recovered": 12,
             "native_contacts_total": 172,
@@ -3077,6 +3947,7 @@
           },
           {
             "mode_index": 4,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0174,
             "native_contacts_recovered": 3,
             "native_contacts_total": 172,
@@ -3132,6 +4003,7 @@
           },
           {
             "mode_index": 5,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0756,
             "native_contacts_recovered": 13,
             "native_contacts_total": 172,
@@ -3187,8 +4059,9 @@
           },
           {
             "mode_index": 6,
-            "native_contact_recovery_fraction": 0.1047,
-            "native_contacts_recovered": 18,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1163,
+            "native_contacts_recovered": 20,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -3242,6 +4115,7 @@
           },
           {
             "mode_index": 7,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0174,
             "native_contacts_recovered": 3,
             "native_contacts_total": 172,
@@ -3297,6 +4171,7 @@
           },
           {
             "mode_index": 8,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0233,
             "native_contacts_recovered": 4,
             "native_contacts_total": 172,
@@ -3352,6 +4227,7 @@
           },
           {
             "mode_index": 9,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0349,
             "native_contacts_recovered": 6,
             "native_contacts_total": 172,
@@ -3407,8 +4283,9 @@
           },
           {
             "mode_index": 10,
-            "native_contact_recovery_fraction": 0.1686,
-            "native_contacts_recovered": 29,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1802,
+            "native_contacts_recovered": 31,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -3462,6 +4339,7 @@
           },
           {
             "mode_index": 11,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0407,
             "native_contacts_recovered": 7,
             "native_contacts_total": 172,
@@ -3517,6 +4395,7 @@
           },
           {
             "mode_index": 12,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0349,
             "native_contacts_recovered": 6,
             "native_contacts_total": 172,
@@ -3572,6 +4451,7 @@
           },
           {
             "mode_index": 13,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0988,
             "native_contacts_recovered": 17,
             "native_contacts_total": 172,
@@ -3627,6 +4507,7 @@
           },
           {
             "mode_index": 14,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.2209,
             "native_contacts_recovered": 38,
             "native_contacts_total": 172,
@@ -3682,6 +4563,7 @@
           },
           {
             "mode_index": 15,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0814,
             "native_contacts_recovered": 14,
             "native_contacts_total": 172,
@@ -3737,6 +4619,7 @@
           },
           {
             "mode_index": 16,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0465,
             "native_contacts_recovered": 8,
             "native_contacts_total": 172,
@@ -3792,6 +4675,7 @@
           },
           {
             "mode_index": 17,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0,
             "native_contacts_recovered": 0,
             "native_contacts_total": 172,
@@ -3847,6 +4731,7 @@
           },
           {
             "mode_index": 18,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.064,
             "native_contacts_recovered": 11,
             "native_contacts_total": 172,
@@ -3902,6 +4787,7 @@
           },
           {
             "mode_index": 19,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0988,
             "native_contacts_recovered": 17,
             "native_contacts_total": 172,
@@ -3957,6 +4843,7 @@
           },
           {
             "mode_index": 20,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.1047,
             "native_contacts_recovered": 18,
             "native_contacts_total": 172,
@@ -4012,8 +4899,9 @@
           },
           {
             "mode_index": 21,
-            "native_contact_recovery_fraction": 0.0581,
-            "native_contacts_recovered": 10,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0698,
+            "native_contacts_recovered": 12,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -4067,6 +4955,7 @@
           },
           {
             "mode_index": 22,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.064,
             "native_contacts_recovered": 11,
             "native_contacts_total": 172,
@@ -4122,6 +5011,7 @@
           },
           {
             "mode_index": 23,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0407,
             "native_contacts_recovered": 7,
             "native_contacts_total": 172,
@@ -4177,8 +5067,9 @@
           },
           {
             "mode_index": 24,
-            "native_contact_recovery_fraction": 0.0174,
-            "native_contacts_recovered": 3,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0233,
+            "native_contacts_recovered": 4,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -4232,8 +5123,9 @@
           },
           {
             "mode_index": 25,
-            "native_contact_recovery_fraction": 0.0174,
-            "native_contacts_recovered": 3,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0233,
+            "native_contacts_recovered": 4,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -4287,6 +5179,7 @@
           },
           {
             "mode_index": 26,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.064,
             "native_contacts_recovered": 11,
             "native_contacts_total": 172,
@@ -4342,8 +5235,9 @@
           },
           {
             "mode_index": 27,
-            "native_contact_recovery_fraction": 0.0174,
-            "native_contacts_recovered": 3,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0349,
+            "native_contacts_recovered": 6,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -4397,8 +5291,9 @@
           },
           {
             "mode_index": 28,
-            "native_contact_recovery_fraction": 0.0814,
-            "native_contacts_recovered": 14,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0872,
+            "native_contacts_recovered": 15,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -4452,8 +5347,9 @@
           },
           {
             "mode_index": 29,
-            "native_contact_recovery_fraction": 0.0581,
-            "native_contacts_recovered": 10,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0698,
+            "native_contacts_recovered": 12,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -4507,6 +5403,7 @@
           },
           {
             "mode_index": 30,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0465,
             "native_contacts_recovered": 8,
             "native_contacts_total": 172,
@@ -4562,8 +5459,9 @@
           },
           {
             "mode_index": 31,
-            "native_contact_recovery_fraction": 0.0233,
-            "native_contacts_recovered": 4,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0349,
+            "native_contacts_recovered": 6,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -4617,6 +5515,7 @@
           },
           {
             "mode_index": 32,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0116,
             "native_contacts_recovered": 2,
             "native_contacts_total": 172,
@@ -4672,6 +5571,7 @@
           },
           {
             "mode_index": 33,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0058,
             "native_contacts_recovered": 1,
             "native_contacts_total": 172,
@@ -4727,8 +5627,9 @@
           },
           {
             "mode_index": 34,
-            "native_contact_recovery_fraction": 0.0814,
-            "native_contacts_recovered": 14,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0988,
+            "native_contacts_recovered": 17,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -4782,6 +5683,7 @@
           },
           {
             "mode_index": 35,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0872,
             "native_contacts_recovered": 15,
             "native_contacts_total": 172,
@@ -4837,6 +5739,7 @@
           },
           {
             "mode_index": 36,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.2849,
             "native_contacts_recovered": 49,
             "native_contacts_total": 172,
@@ -4892,6 +5795,7 @@
           },
           {
             "mode_index": 37,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0,
             "native_contacts_recovered": 0,
             "native_contacts_total": 172,
@@ -4947,6 +5851,7 @@
           },
           {
             "mode_index": 38,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0349,
             "native_contacts_recovered": 6,
             "native_contacts_total": 172,
@@ -5002,8 +5907,9 @@
           },
           {
             "mode_index": 39,
-            "native_contact_recovery_fraction": 0.0174,
-            "native_contacts_recovered": 3,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0349,
+            "native_contacts_recovered": 6,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -5057,6 +5963,7 @@
           },
           {
             "mode_index": 40,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0756,
             "native_contacts_recovered": 13,
             "native_contacts_total": 172,
@@ -5113,13 +6020,57 @@
         ],
         "pdb_id": "7D2V",
         "pose_path": "proxy_docking/native_redocking/7D2V_seed20261215_poses.pdbqt",
+        "pose_scores_kcal_per_mol": [
+          -8.972,
+          -8.454,
+          -8.387,
+          -8.252,
+          -8.143,
+          -8.103,
+          -7.974,
+          -7.95,
+          -7.926,
+          -7.903,
+          -7.887,
+          -7.881,
+          -7.879,
+          -7.856,
+          -7.832,
+          -7.748,
+          -7.735,
+          -7.732,
+          -7.731,
+          -7.728,
+          -7.684,
+          -7.653,
+          -7.602,
+          -7.595,
+          -7.584,
+          -7.573,
+          -7.569,
+          -7.56,
+          -7.531,
+          -7.447,
+          -7.432,
+          -7.42,
+          -7.407,
+          -7.388,
+          -7.375,
+          -7.358,
+          -7.352,
+          -7.268,
+          -7.232,
+          -7.115
+        ],
         "pose_sha256": "66ca2f7f730620ad073839929b81ad85c3f2988202f04bb3babc71b8e6d57c0c",
+        "reused_existing_pose": true,
         "seed": 20261215,
         "status": "completed",
         "summary": {
           "best_rmsd_angstrom": 1.0641,
           "best_rmsd_mode": {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6744,
             "native_contacts_recovered": 116,
             "native_contacts_total": 172,
@@ -5180,6 +6131,7 @@
           "seed_passed": true,
           "top_score_mode": {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6744,
             "native_contacts_recovered": 116,
             "native_contacts_total": 172,
@@ -5260,12 +6212,14 @@
           "seed": 20261216
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 40,
         "modes": [
           {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6337,
             "native_contacts_recovered": 109,
             "native_contacts_total": 172,
@@ -5321,6 +6275,7 @@
           },
           {
             "mode_index": 2,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0581,
             "native_contacts_recovered": 10,
             "native_contacts_total": 172,
@@ -5376,6 +6331,7 @@
           },
           {
             "mode_index": 3,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.4186,
             "native_contacts_recovered": 72,
             "native_contacts_total": 172,
@@ -5431,6 +6387,7 @@
           },
           {
             "mode_index": 4,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0698,
             "native_contacts_recovered": 12,
             "native_contacts_total": 172,
@@ -5486,6 +6443,7 @@
           },
           {
             "mode_index": 5,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0174,
             "native_contacts_recovered": 3,
             "native_contacts_total": 172,
@@ -5541,6 +6499,7 @@
           },
           {
             "mode_index": 6,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0756,
             "native_contacts_recovered": 13,
             "native_contacts_total": 172,
@@ -5596,8 +6555,9 @@
           },
           {
             "mode_index": 7,
-            "native_contact_recovery_fraction": 0.1105,
-            "native_contacts_recovered": 19,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1221,
+            "native_contacts_recovered": 21,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -5651,8 +6611,9 @@
           },
           {
             "mode_index": 8,
-            "native_contact_recovery_fraction": 0.0407,
-            "native_contacts_recovered": 7,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0465,
+            "native_contacts_recovered": 8,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -5706,6 +6667,7 @@
           },
           {
             "mode_index": 9,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.3256,
             "native_contacts_recovered": 56,
             "native_contacts_total": 172,
@@ -5761,6 +6723,7 @@
           },
           {
             "mode_index": 10,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0349,
             "native_contacts_recovered": 6,
             "native_contacts_total": 172,
@@ -5816,6 +6779,7 @@
           },
           {
             "mode_index": 11,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0407,
             "native_contacts_recovered": 7,
             "native_contacts_total": 172,
@@ -5871,6 +6835,7 @@
           },
           {
             "mode_index": 12,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0988,
             "native_contacts_recovered": 17,
             "native_contacts_total": 172,
@@ -5926,6 +6891,7 @@
           },
           {
             "mode_index": 13,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.1163,
             "native_contacts_recovered": 20,
             "native_contacts_total": 172,
@@ -5981,6 +6947,7 @@
           },
           {
             "mode_index": 14,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0291,
             "native_contacts_recovered": 5,
             "native_contacts_total": 172,
@@ -6036,6 +7003,7 @@
           },
           {
             "mode_index": 15,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0,
             "native_contacts_recovered": 0,
             "native_contacts_total": 172,
@@ -6091,6 +7059,7 @@
           },
           {
             "mode_index": 16,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0698,
             "native_contacts_recovered": 12,
             "native_contacts_total": 172,
@@ -6146,6 +7115,7 @@
           },
           {
             "mode_index": 17,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0814,
             "native_contacts_recovered": 14,
             "native_contacts_total": 172,
@@ -6201,6 +7171,7 @@
           },
           {
             "mode_index": 18,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0349,
             "native_contacts_recovered": 6,
             "native_contacts_total": 172,
@@ -6256,8 +7227,9 @@
           },
           {
             "mode_index": 19,
-            "native_contact_recovery_fraction": 0.1628,
-            "native_contacts_recovered": 28,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1802,
+            "native_contacts_recovered": 31,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -6311,6 +7283,7 @@
           },
           {
             "mode_index": 20,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0988,
             "native_contacts_recovered": 17,
             "native_contacts_total": 172,
@@ -6366,6 +7339,7 @@
           },
           {
             "mode_index": 21,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.064,
             "native_contacts_recovered": 11,
             "native_contacts_total": 172,
@@ -6421,8 +7395,9 @@
           },
           {
             "mode_index": 22,
-            "native_contact_recovery_fraction": 0.0814,
-            "native_contacts_recovered": 14,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0872,
+            "native_contacts_recovered": 15,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -6476,6 +7451,7 @@
           },
           {
             "mode_index": 23,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0058,
             "native_contacts_recovered": 1,
             "native_contacts_total": 172,
@@ -6531,6 +7507,7 @@
           },
           {
             "mode_index": 24,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.064,
             "native_contacts_recovered": 11,
             "native_contacts_total": 172,
@@ -6586,8 +7563,9 @@
           },
           {
             "mode_index": 25,
-            "native_contact_recovery_fraction": 0.0233,
-            "native_contacts_recovered": 4,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0291,
+            "native_contacts_recovered": 5,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -6641,6 +7619,7 @@
           },
           {
             "mode_index": 26,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0233,
             "native_contacts_recovered": 4,
             "native_contacts_total": 172,
@@ -6696,8 +7675,9 @@
           },
           {
             "mode_index": 27,
-            "native_contact_recovery_fraction": 0.0233,
-            "native_contacts_recovered": 4,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0349,
+            "native_contacts_recovered": 6,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -6751,6 +7731,7 @@
           },
           {
             "mode_index": 28,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0988,
             "native_contacts_recovered": 17,
             "native_contacts_total": 172,
@@ -6806,6 +7787,7 @@
           },
           {
             "mode_index": 29,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.064,
             "native_contacts_recovered": 11,
             "native_contacts_total": 172,
@@ -6861,6 +7843,7 @@
           },
           {
             "mode_index": 30,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0872,
             "native_contacts_recovered": 15,
             "native_contacts_total": 172,
@@ -6916,6 +7899,7 @@
           },
           {
             "mode_index": 31,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0465,
             "native_contacts_recovered": 8,
             "native_contacts_total": 172,
@@ -6971,6 +7955,7 @@
           },
           {
             "mode_index": 32,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0058,
             "native_contacts_recovered": 1,
             "native_contacts_total": 172,
@@ -7026,6 +8011,7 @@
           },
           {
             "mode_index": 33,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0116,
             "native_contacts_recovered": 2,
             "native_contacts_total": 172,
@@ -7081,6 +8067,7 @@
           },
           {
             "mode_index": 34,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0233,
             "native_contacts_recovered": 4,
             "native_contacts_total": 172,
@@ -7136,6 +8123,7 @@
           },
           {
             "mode_index": 35,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0407,
             "native_contacts_recovered": 7,
             "native_contacts_total": 172,
@@ -7191,8 +8179,9 @@
           },
           {
             "mode_index": 36,
-            "native_contact_recovery_fraction": 0.064,
-            "native_contacts_recovered": 11,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0698,
+            "native_contacts_recovered": 12,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -7246,6 +8235,7 @@
           },
           {
             "mode_index": 37,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0058,
             "native_contacts_recovered": 1,
             "native_contacts_total": 172,
@@ -7301,6 +8291,7 @@
           },
           {
             "mode_index": 38,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0349,
             "native_contacts_recovered": 6,
             "native_contacts_total": 172,
@@ -7356,8 +8347,9 @@
           },
           {
             "mode_index": 39,
-            "native_contact_recovery_fraction": 0.0116,
-            "native_contacts_recovered": 2,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0291,
+            "native_contacts_recovered": 5,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -7411,8 +8403,9 @@
           },
           {
             "mode_index": 40,
-            "native_contact_recovery_fraction": 0.0814,
-            "native_contacts_recovered": 14,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0988,
+            "native_contacts_recovered": 17,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -7467,13 +8460,57 @@
         ],
         "pdb_id": "7D2V",
         "pose_path": "proxy_docking/native_redocking/7D2V_seed20261216_poses.pdbqt",
+        "pose_scores_kcal_per_mol": [
+          -8.946,
+          -8.496,
+          -8.407,
+          -8.403,
+          -8.34,
+          -8.192,
+          -8.134,
+          -8.113,
+          -8.097,
+          -7.947,
+          -7.934,
+          -7.893,
+          -7.851,
+          -7.846,
+          -7.796,
+          -7.769,
+          -7.753,
+          -7.725,
+          -7.69,
+          -7.684,
+          -7.674,
+          -7.605,
+          -7.596,
+          -7.557,
+          -7.542,
+          -7.502,
+          -7.476,
+          -7.469,
+          -7.425,
+          -7.413,
+          -7.404,
+          -7.386,
+          -7.372,
+          -7.371,
+          -7.344,
+          -7.33,
+          -7.319,
+          -7.304,
+          -7.267,
+          -7.253
+        ],
         "pose_sha256": "8d9e6531ac62c64a762aa6d90e9c3aa8e9033bae9bddd0ad36f1aa7466c21b65",
+        "reused_existing_pose": true,
         "seed": 20261216,
         "status": "completed",
         "summary": {
           "best_rmsd_angstrom": 1.1006,
           "best_rmsd_mode": {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6337,
             "native_contacts_recovered": 109,
             "native_contacts_total": 172,
@@ -7532,6 +8569,7 @@
           "seed_passed": false,
           "top_score_mode": {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6337,
             "native_contacts_recovered": 109,
             "native_contacts_total": 172,
@@ -7612,12 +8650,14 @@
           "seed": 20261217
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 40,
         "modes": [
           {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6395,
             "native_contacts_recovered": 110,
             "native_contacts_total": 172,
@@ -7673,6 +8713,7 @@
           },
           {
             "mode_index": 2,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.064,
             "native_contacts_recovered": 11,
             "native_contacts_total": 172,
@@ -7728,6 +8769,7 @@
           },
           {
             "mode_index": 3,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0698,
             "native_contacts_recovered": 12,
             "native_contacts_total": 172,
@@ -7783,6 +8825,7 @@
           },
           {
             "mode_index": 4,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0116,
             "native_contacts_recovered": 2,
             "native_contacts_total": 172,
@@ -7838,6 +8881,7 @@
           },
           {
             "mode_index": 5,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0756,
             "native_contacts_recovered": 13,
             "native_contacts_total": 172,
@@ -7893,8 +8937,9 @@
           },
           {
             "mode_index": 6,
-            "native_contact_recovery_fraction": 0.1047,
-            "native_contacts_recovered": 18,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1163,
+            "native_contacts_recovered": 20,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -7948,8 +8993,9 @@
           },
           {
             "mode_index": 7,
-            "native_contact_recovery_fraction": 0.0291,
-            "native_contacts_recovered": 5,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0349,
+            "native_contacts_recovered": 6,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -8003,6 +9049,7 @@
           },
           {
             "mode_index": 8,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0349,
             "native_contacts_recovered": 6,
             "native_contacts_total": 172,
@@ -8058,6 +9105,7 @@
           },
           {
             "mode_index": 9,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.093,
             "native_contacts_recovered": 16,
             "native_contacts_total": 172,
@@ -8113,6 +9161,7 @@
           },
           {
             "mode_index": 10,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0407,
             "native_contacts_recovered": 7,
             "native_contacts_total": 172,
@@ -8168,8 +9217,9 @@
           },
           {
             "mode_index": 11,
-            "native_contact_recovery_fraction": 0.0814,
-            "native_contacts_recovered": 14,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0988,
+            "native_contacts_recovered": 17,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -8223,6 +9273,7 @@
           },
           {
             "mode_index": 12,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0349,
             "native_contacts_recovered": 6,
             "native_contacts_total": 172,
@@ -8278,6 +9329,7 @@
           },
           {
             "mode_index": 13,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0581,
             "native_contacts_recovered": 10,
             "native_contacts_total": 172,
@@ -8333,6 +9385,7 @@
           },
           {
             "mode_index": 14,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.064,
             "native_contacts_recovered": 11,
             "native_contacts_total": 172,
@@ -8388,8 +9441,9 @@
           },
           {
             "mode_index": 15,
-            "native_contact_recovery_fraction": 0.0872,
-            "native_contacts_recovered": 15,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0988,
+            "native_contacts_recovered": 17,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -8443,6 +9497,7 @@
           },
           {
             "mode_index": 16,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0465,
             "native_contacts_recovered": 8,
             "native_contacts_total": 172,
@@ -8498,6 +9553,7 @@
           },
           {
             "mode_index": 17,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0988,
             "native_contacts_recovered": 17,
             "native_contacts_total": 172,
@@ -8553,6 +9609,7 @@
           },
           {
             "mode_index": 18,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0581,
             "native_contacts_recovered": 10,
             "native_contacts_total": 172,
@@ -8608,6 +9665,7 @@
           },
           {
             "mode_index": 19,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0581,
             "native_contacts_recovered": 10,
             "native_contacts_total": 172,
@@ -8663,6 +9721,7 @@
           },
           {
             "mode_index": 20,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0756,
             "native_contacts_recovered": 13,
             "native_contacts_total": 172,
@@ -8718,8 +9777,9 @@
           },
           {
             "mode_index": 21,
-            "native_contact_recovery_fraction": 0.0058,
-            "native_contacts_recovered": 1,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0174,
+            "native_contacts_recovered": 3,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -8773,6 +9833,7 @@
           },
           {
             "mode_index": 22,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0581,
             "native_contacts_recovered": 10,
             "native_contacts_total": 172,
@@ -8828,6 +9889,7 @@
           },
           {
             "mode_index": 23,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0058,
             "native_contacts_recovered": 1,
             "native_contacts_total": 172,
@@ -8883,6 +9945,7 @@
           },
           {
             "mode_index": 24,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0872,
             "native_contacts_recovered": 15,
             "native_contacts_total": 172,
@@ -8938,8 +10001,9 @@
           },
           {
             "mode_index": 25,
-            "native_contact_recovery_fraction": 0.0233,
-            "native_contacts_recovered": 4,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0349,
+            "native_contacts_recovered": 6,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -8993,6 +10057,7 @@
           },
           {
             "mode_index": 26,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0581,
             "native_contacts_recovered": 10,
             "native_contacts_total": 172,
@@ -9048,6 +10113,7 @@
           },
           {
             "mode_index": 27,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0407,
             "native_contacts_recovered": 7,
             "native_contacts_total": 172,
@@ -9103,8 +10169,9 @@
           },
           {
             "mode_index": 28,
-            "native_contact_recovery_fraction": 0.0233,
-            "native_contacts_recovered": 4,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0349,
+            "native_contacts_recovered": 6,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -9158,8 +10225,9 @@
           },
           {
             "mode_index": 29,
-            "native_contact_recovery_fraction": 0.0465,
-            "native_contacts_recovered": 8,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0581,
+            "native_contacts_recovered": 10,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -9213,6 +10281,7 @@
           },
           {
             "mode_index": 30,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0058,
             "native_contacts_recovered": 1,
             "native_contacts_total": 172,
@@ -9268,6 +10337,7 @@
           },
           {
             "mode_index": 31,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0233,
             "native_contacts_recovered": 4,
             "native_contacts_total": 172,
@@ -9323,6 +10393,7 @@
           },
           {
             "mode_index": 32,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0407,
             "native_contacts_recovered": 7,
             "native_contacts_total": 172,
@@ -9378,8 +10449,9 @@
           },
           {
             "mode_index": 33,
-            "native_contact_recovery_fraction": 0.0291,
-            "native_contacts_recovered": 5,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0407,
+            "native_contacts_recovered": 7,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -9433,6 +10505,7 @@
           },
           {
             "mode_index": 34,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.2849,
             "native_contacts_recovered": 49,
             "native_contacts_total": 172,
@@ -9488,8 +10561,9 @@
           },
           {
             "mode_index": 35,
-            "native_contact_recovery_fraction": 0.0349,
-            "native_contacts_recovered": 6,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0523,
+            "native_contacts_recovered": 9,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -9543,6 +10617,7 @@
           },
           {
             "mode_index": 36,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0058,
             "native_contacts_recovered": 1,
             "native_contacts_total": 172,
@@ -9598,6 +10673,7 @@
           },
           {
             "mode_index": 37,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0523,
             "native_contacts_recovered": 9,
             "native_contacts_total": 172,
@@ -9653,8 +10729,9 @@
           },
           {
             "mode_index": 38,
-            "native_contact_recovery_fraction": 0.0581,
-            "native_contacts_recovered": 10,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0756,
+            "native_contacts_recovered": 13,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -9708,6 +10785,7 @@
           },
           {
             "mode_index": 39,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0291,
             "native_contacts_recovered": 5,
             "native_contacts_total": 172,
@@ -9763,6 +10841,7 @@
           },
           {
             "mode_index": 40,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0291,
             "native_contacts_recovered": 5,
             "native_contacts_total": 172,
@@ -9819,13 +10898,57 @@
         ],
         "pdb_id": "7D2V",
         "pose_path": "proxy_docking/native_redocking/7D2V_seed20261217_poses.pdbqt",
+        "pose_scores_kcal_per_mol": [
+          -9.032,
+          -8.53,
+          -8.451,
+          -8.332,
+          -8.225,
+          -8.189,
+          -8.119,
+          -8.003,
+          -7.969,
+          -7.945,
+          -7.91,
+          -7.887,
+          -7.845,
+          -7.782,
+          -7.747,
+          -7.716,
+          -7.713,
+          -7.701,
+          -7.7,
+          -7.7,
+          -7.666,
+          -7.624,
+          -7.624,
+          -7.6,
+          -7.592,
+          -7.568,
+          -7.511,
+          -7.501,
+          -7.49,
+          -7.488,
+          -7.452,
+          -7.423,
+          -7.395,
+          -7.395,
+          -7.36,
+          -7.35,
+          -7.312,
+          -7.306,
+          -7.276,
+          -7.248
+        ],
         "pose_sha256": "9503bc421040189e7dafee693b7230694d8751dcc3360fe116410cbfc5529d52",
+        "reused_existing_pose": true,
         "seed": 20261217,
         "status": "completed",
         "summary": {
           "best_rmsd_angstrom": 1.1136,
           "best_rmsd_mode": {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6395,
             "native_contacts_recovered": 110,
             "native_contacts_total": 172,
@@ -9886,6 +11009,7 @@
           "seed_passed": true,
           "top_score_mode": {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6395,
             "native_contacts_recovered": 110,
             "native_contacts_total": 172,
@@ -9966,12 +11090,14 @@
           "seed": 20261218
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 40,
         "modes": [
           {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6744,
             "native_contacts_recovered": 116,
             "native_contacts_total": 172,
@@ -10027,6 +11153,7 @@
           },
           {
             "mode_index": 2,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.064,
             "native_contacts_recovered": 11,
             "native_contacts_total": 172,
@@ -10082,6 +11209,7 @@
           },
           {
             "mode_index": 3,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0698,
             "native_contacts_recovered": 12,
             "native_contacts_total": 172,
@@ -10137,6 +11265,7 @@
           },
           {
             "mode_index": 4,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0233,
             "native_contacts_recovered": 4,
             "native_contacts_total": 172,
@@ -10192,6 +11321,7 @@
           },
           {
             "mode_index": 5,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0756,
             "native_contacts_recovered": 13,
             "native_contacts_total": 172,
@@ -10247,8 +11377,9 @@
           },
           {
             "mode_index": 6,
-            "native_contact_recovery_fraction": 0.157,
-            "native_contacts_recovered": 27,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1686,
+            "native_contacts_recovered": 29,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -10302,6 +11433,7 @@
           },
           {
             "mode_index": 7,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.5814,
             "native_contacts_recovered": 100,
             "native_contacts_total": 172,
@@ -10357,6 +11489,7 @@
           },
           {
             "mode_index": 8,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0872,
             "native_contacts_recovered": 15,
             "native_contacts_total": 172,
@@ -10412,6 +11545,7 @@
           },
           {
             "mode_index": 9,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0349,
             "native_contacts_recovered": 6,
             "native_contacts_total": 172,
@@ -10467,6 +11601,7 @@
           },
           {
             "mode_index": 10,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0407,
             "native_contacts_recovered": 7,
             "native_contacts_total": 172,
@@ -10522,6 +11657,7 @@
           },
           {
             "mode_index": 11,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0,
             "native_contacts_recovered": 0,
             "native_contacts_total": 172,
@@ -10577,6 +11713,7 @@
           },
           {
             "mode_index": 12,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0291,
             "native_contacts_recovered": 5,
             "native_contacts_total": 172,
@@ -10632,6 +11769,7 @@
           },
           {
             "mode_index": 13,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.1163,
             "native_contacts_recovered": 20,
             "native_contacts_total": 172,
@@ -10687,6 +11825,7 @@
           },
           {
             "mode_index": 14,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0581,
             "native_contacts_recovered": 10,
             "native_contacts_total": 172,
@@ -10742,6 +11881,7 @@
           },
           {
             "mode_index": 15,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.1105,
             "native_contacts_recovered": 19,
             "native_contacts_total": 172,
@@ -10797,6 +11937,7 @@
           },
           {
             "mode_index": 16,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0291,
             "native_contacts_recovered": 5,
             "native_contacts_total": 172,
@@ -10852,8 +11993,9 @@
           },
           {
             "mode_index": 17,
-            "native_contact_recovery_fraction": 0.0872,
-            "native_contacts_recovered": 15,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0988,
+            "native_contacts_recovered": 17,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -10907,6 +12049,7 @@
           },
           {
             "mode_index": 18,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0581,
             "native_contacts_recovered": 10,
             "native_contacts_total": 172,
@@ -10962,6 +12105,7 @@
           },
           {
             "mode_index": 19,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0465,
             "native_contacts_recovered": 8,
             "native_contacts_total": 172,
@@ -11017,6 +12161,7 @@
           },
           {
             "mode_index": 20,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.064,
             "native_contacts_recovered": 11,
             "native_contacts_total": 172,
@@ -11072,6 +12217,7 @@
           },
           {
             "mode_index": 21,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0581,
             "native_contacts_recovered": 10,
             "native_contacts_total": 172,
@@ -11127,6 +12273,7 @@
           },
           {
             "mode_index": 22,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0523,
             "native_contacts_recovered": 9,
             "native_contacts_total": 172,
@@ -11182,8 +12329,9 @@
           },
           {
             "mode_index": 23,
-            "native_contact_recovery_fraction": 0.0116,
-            "native_contacts_recovered": 2,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0291,
+            "native_contacts_recovered": 5,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -11237,6 +12385,7 @@
           },
           {
             "mode_index": 24,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0523,
             "native_contacts_recovered": 9,
             "native_contacts_total": 172,
@@ -11292,6 +12441,7 @@
           },
           {
             "mode_index": 25,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0698,
             "native_contacts_recovered": 12,
             "native_contacts_total": 172,
@@ -11347,8 +12497,9 @@
           },
           {
             "mode_index": 26,
-            "native_contact_recovery_fraction": 0.0174,
-            "native_contacts_recovered": 3,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0233,
+            "native_contacts_recovered": 4,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -11402,8 +12553,9 @@
           },
           {
             "mode_index": 27,
-            "native_contact_recovery_fraction": 0.0523,
-            "native_contacts_recovered": 9,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0581,
+            "native_contacts_recovered": 10,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -11457,6 +12609,7 @@
           },
           {
             "mode_index": 28,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.4419,
             "native_contacts_recovered": 76,
             "native_contacts_total": 172,
@@ -11512,8 +12665,9 @@
           },
           {
             "mode_index": 29,
-            "native_contact_recovery_fraction": 0.0465,
-            "native_contacts_recovered": 8,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0581,
+            "native_contacts_recovered": 10,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -11567,6 +12721,7 @@
           },
           {
             "mode_index": 30,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0523,
             "native_contacts_recovered": 9,
             "native_contacts_total": 172,
@@ -11622,6 +12777,7 @@
           },
           {
             "mode_index": 31,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0814,
             "native_contacts_recovered": 14,
             "native_contacts_total": 172,
@@ -11677,8 +12833,9 @@
           },
           {
             "mode_index": 32,
-            "native_contact_recovery_fraction": 0.0233,
-            "native_contacts_recovered": 4,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0349,
+            "native_contacts_recovered": 6,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -11732,6 +12889,7 @@
           },
           {
             "mode_index": 33,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.2849,
             "native_contacts_recovered": 49,
             "native_contacts_total": 172,
@@ -11787,6 +12945,7 @@
           },
           {
             "mode_index": 34,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.064,
             "native_contacts_recovered": 11,
             "native_contacts_total": 172,
@@ -11842,6 +13001,7 @@
           },
           {
             "mode_index": 35,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0349,
             "native_contacts_recovered": 6,
             "native_contacts_total": 172,
@@ -11897,8 +13057,9 @@
           },
           {
             "mode_index": 36,
-            "native_contact_recovery_fraction": 0.0407,
-            "native_contacts_recovered": 7,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0581,
+            "native_contacts_recovered": 10,
             "native_contacts_total": 172,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -11952,6 +13113,7 @@
           },
           {
             "mode_index": 37,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0349,
             "native_contacts_recovered": 6,
             "native_contacts_total": 172,
@@ -12007,6 +13169,7 @@
           },
           {
             "mode_index": 38,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0,
             "native_contacts_recovered": 0,
             "native_contacts_total": 172,
@@ -12062,6 +13225,7 @@
           },
           {
             "mode_index": 39,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0058,
             "native_contacts_recovered": 1,
             "native_contacts_total": 172,
@@ -12117,6 +13281,7 @@
           },
           {
             "mode_index": 40,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0698,
             "native_contacts_recovered": 12,
             "native_contacts_total": 172,
@@ -12173,13 +13338,57 @@
         ],
         "pdb_id": "7D2V",
         "pose_path": "proxy_docking/native_redocking/7D2V_seed20261218_poses.pdbqt",
+        "pose_scores_kcal_per_mol": [
+          -9.03,
+          -8.605,
+          -8.498,
+          -8.35,
+          -8.299,
+          -8.212,
+          -8.107,
+          -8.089,
+          -8.084,
+          -8.042,
+          -7.992,
+          -7.98,
+          -7.971,
+          -7.937,
+          -7.915,
+          -7.858,
+          -7.835,
+          -7.83,
+          -7.816,
+          -7.794,
+          -7.755,
+          -7.743,
+          -7.743,
+          -7.74,
+          -7.722,
+          -7.707,
+          -7.685,
+          -7.661,
+          -7.66,
+          -7.621,
+          -7.597,
+          -7.595,
+          -7.522,
+          -7.513,
+          -7.511,
+          -7.501,
+          -7.494,
+          -7.485,
+          -7.474,
+          -7.42
+        ],
         "pose_sha256": "b009d94513ab604ccd3b58dae18a08b5a5060223ea15acf16695ed964c9e5573",
+        "reused_existing_pose": true,
         "seed": 20261218,
         "status": "completed",
         "summary": {
           "best_rmsd_angstrom": 1.071,
           "best_rmsd_mode": {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6744,
             "native_contacts_recovered": 116,
             "native_contacts_total": 172,
@@ -12240,6 +13449,7 @@
           "seed_passed": true,
           "top_score_mode": {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6744,
             "native_contacts_recovered": 116,
             "native_contacts_total": 172,
@@ -12320,12 +13530,14 @@
           "seed": 20261215
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 40,
         "modes": [
           {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0538,
             "native_contacts_recovered": 10,
             "native_contacts_total": 186,
@@ -12381,6 +13593,7 @@
           },
           {
             "mode_index": 2,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0591,
             "native_contacts_recovered": 11,
             "native_contacts_total": 186,
@@ -12436,6 +13649,7 @@
           },
           {
             "mode_index": 3,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.5914,
             "native_contacts_recovered": 110,
             "native_contacts_total": 186,
@@ -12491,6 +13705,7 @@
           },
           {
             "mode_index": 4,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0806,
             "native_contacts_recovered": 15,
             "native_contacts_total": 186,
@@ -12546,6 +13761,7 @@
           },
           {
             "mode_index": 5,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0269,
             "native_contacts_recovered": 5,
             "native_contacts_total": 186,
@@ -12601,8 +13817,9 @@
           },
           {
             "mode_index": 6,
-            "native_contact_recovery_fraction": 0.0269,
-            "native_contacts_recovered": 5,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0323,
+            "native_contacts_recovered": 6,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -12656,6 +13873,7 @@
           },
           {
             "mode_index": 7,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.3925,
             "native_contacts_recovered": 73,
             "native_contacts_total": 186,
@@ -12711,6 +13929,7 @@
           },
           {
             "mode_index": 8,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0591,
             "native_contacts_recovered": 11,
             "native_contacts_total": 186,
@@ -12766,6 +13985,7 @@
           },
           {
             "mode_index": 9,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0161,
             "native_contacts_recovered": 3,
             "native_contacts_total": 186,
@@ -12821,8 +14041,9 @@
           },
           {
             "mode_index": 10,
-            "native_contact_recovery_fraction": 0.0914,
-            "native_contacts_recovered": 17,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1022,
+            "native_contacts_recovered": 19,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -12876,6 +14097,7 @@
           },
           {
             "mode_index": 11,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0,
             "native_contacts_recovered": 0,
             "native_contacts_total": 186,
@@ -12931,8 +14153,9 @@
           },
           {
             "mode_index": 12,
-            "native_contact_recovery_fraction": 0.129,
-            "native_contacts_recovered": 24,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1344,
+            "native_contacts_recovered": 25,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -12986,8 +14209,9 @@
           },
           {
             "mode_index": 13,
-            "native_contact_recovery_fraction": 0.0484,
-            "native_contacts_recovered": 9,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0538,
+            "native_contacts_recovered": 10,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -13041,6 +14265,7 @@
           },
           {
             "mode_index": 14,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0215,
             "native_contacts_recovered": 4,
             "native_contacts_total": 186,
@@ -13096,6 +14321,7 @@
           },
           {
             "mode_index": 15,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0161,
             "native_contacts_recovered": 3,
             "native_contacts_total": 186,
@@ -13151,6 +14377,7 @@
           },
           {
             "mode_index": 16,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0215,
             "native_contacts_recovered": 4,
             "native_contacts_total": 186,
@@ -13206,8 +14433,9 @@
           },
           {
             "mode_index": 17,
-            "native_contact_recovery_fraction": 0.0699,
-            "native_contacts_recovered": 13,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0753,
+            "native_contacts_recovered": 14,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -13261,6 +14489,7 @@
           },
           {
             "mode_index": 18,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0269,
             "native_contacts_recovered": 5,
             "native_contacts_total": 186,
@@ -13316,8 +14545,9 @@
           },
           {
             "mode_index": 19,
-            "native_contact_recovery_fraction": 0.0108,
-            "native_contacts_recovered": 2,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0161,
+            "native_contacts_recovered": 3,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -13371,8 +14601,9 @@
           },
           {
             "mode_index": 20,
-            "native_contact_recovery_fraction": 0.0269,
-            "native_contacts_recovered": 5,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0376,
+            "native_contacts_recovered": 7,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -13426,6 +14657,7 @@
           },
           {
             "mode_index": 21,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0376,
             "native_contacts_recovered": 7,
             "native_contacts_total": 186,
@@ -13481,6 +14713,7 @@
           },
           {
             "mode_index": 22,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0161,
             "native_contacts_recovered": 3,
             "native_contacts_total": 186,
@@ -13536,8 +14769,9 @@
           },
           {
             "mode_index": 23,
-            "native_contact_recovery_fraction": 0.0323,
-            "native_contacts_recovered": 6,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.043,
+            "native_contacts_recovered": 8,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -13591,6 +14825,7 @@
           },
           {
             "mode_index": 24,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0215,
             "native_contacts_recovered": 4,
             "native_contacts_total": 186,
@@ -13646,8 +14881,9 @@
           },
           {
             "mode_index": 25,
-            "native_contact_recovery_fraction": 0.0699,
-            "native_contacts_recovered": 13,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.086,
+            "native_contacts_recovered": 16,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -13701,8 +14937,9 @@
           },
           {
             "mode_index": 26,
-            "native_contact_recovery_fraction": 0.0645,
-            "native_contacts_recovered": 12,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0753,
+            "native_contacts_recovered": 14,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -13756,6 +14993,7 @@
           },
           {
             "mode_index": 27,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0108,
             "native_contacts_recovered": 2,
             "native_contacts_total": 186,
@@ -13811,8 +15049,9 @@
           },
           {
             "mode_index": 28,
-            "native_contact_recovery_fraction": 0.086,
-            "native_contacts_recovered": 16,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0968,
+            "native_contacts_recovered": 18,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -13866,8 +15105,9 @@
           },
           {
             "mode_index": 29,
-            "native_contact_recovery_fraction": 0.0484,
-            "native_contacts_recovered": 9,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0538,
+            "native_contacts_recovered": 10,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -13921,8 +15161,9 @@
           },
           {
             "mode_index": 30,
-            "native_contact_recovery_fraction": 0.086,
-            "native_contacts_recovered": 16,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1022,
+            "native_contacts_recovered": 19,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -13976,6 +15217,7 @@
           },
           {
             "mode_index": 31,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0215,
             "native_contacts_recovered": 4,
             "native_contacts_total": 186,
@@ -14031,6 +15273,7 @@
           },
           {
             "mode_index": 32,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0484,
             "native_contacts_recovered": 9,
             "native_contacts_total": 186,
@@ -14086,6 +15329,7 @@
           },
           {
             "mode_index": 33,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0054,
             "native_contacts_recovered": 1,
             "native_contacts_total": 186,
@@ -14141,6 +15385,7 @@
           },
           {
             "mode_index": 34,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0645,
             "native_contacts_recovered": 12,
             "native_contacts_total": 186,
@@ -14196,8 +15441,9 @@
           },
           {
             "mode_index": 35,
-            "native_contact_recovery_fraction": 0.0591,
-            "native_contacts_recovered": 11,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0753,
+            "native_contacts_recovered": 14,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -14251,6 +15497,7 @@
           },
           {
             "mode_index": 36,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0108,
             "native_contacts_recovered": 2,
             "native_contacts_total": 186,
@@ -14306,6 +15553,7 @@
           },
           {
             "mode_index": 37,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0806,
             "native_contacts_recovered": 15,
             "native_contacts_total": 186,
@@ -14361,6 +15609,7 @@
           },
           {
             "mode_index": 38,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0699,
             "native_contacts_recovered": 13,
             "native_contacts_total": 186,
@@ -14416,8 +15665,9 @@
           },
           {
             "mode_index": 39,
-            "native_contact_recovery_fraction": 0.0484,
-            "native_contacts_recovered": 9,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0538,
+            "native_contacts_recovered": 10,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -14471,6 +15721,7 @@
           },
           {
             "mode_index": 40,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.1129,
             "native_contacts_recovered": 21,
             "native_contacts_total": 186,
@@ -14527,13 +15778,57 @@
         ],
         "pdb_id": "7D5B",
         "pose_path": "proxy_docking/native_redocking/7D5B_seed20261215_poses.pdbqt",
+        "pose_scores_kcal_per_mol": [
+          -8.947,
+          -8.904,
+          -8.9,
+          -8.855,
+          -8.714,
+          -8.593,
+          -8.435,
+          -8.244,
+          -8.206,
+          -8.136,
+          -8.09,
+          -8.009,
+          -7.995,
+          -7.968,
+          -7.806,
+          -7.781,
+          -7.665,
+          -7.645,
+          -7.62,
+          -7.619,
+          -7.568,
+          -7.565,
+          -7.561,
+          -7.532,
+          -7.462,
+          -7.435,
+          -7.408,
+          -7.301,
+          -7.216,
+          -7.213,
+          -7.197,
+          -7.195,
+          -7.187,
+          -7.176,
+          -7.164,
+          -7.159,
+          -7.144,
+          -7.082,
+          -7.078,
+          -7.002
+        ],
         "pose_sha256": "95fa98d09a99875241ba56a7128bed28c49e14b3f29f1a2ac1cc2f6e6cf5da6a",
+        "reused_existing_pose": true,
         "seed": 20261215,
         "status": "completed",
         "summary": {
           "best_rmsd_angstrom": 1.2209,
           "best_rmsd_mode": {
             "mode_index": 3,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.5914,
             "native_contacts_recovered": 110,
             "native_contacts_total": 186,
@@ -14592,6 +15887,7 @@
           "seed_passed": false,
           "top_score_mode": {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0538,
             "native_contacts_recovered": 10,
             "native_contacts_total": 186,
@@ -14672,12 +15968,14 @@
           "seed": 20261216
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 40,
         "modes": [
           {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6828,
             "native_contacts_recovered": 127,
             "native_contacts_total": 186,
@@ -14733,6 +16031,7 @@
           },
           {
             "mode_index": 2,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0484,
             "native_contacts_recovered": 9,
             "native_contacts_total": 186,
@@ -14788,6 +16087,7 @@
           },
           {
             "mode_index": 3,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0645,
             "native_contacts_recovered": 12,
             "native_contacts_total": 186,
@@ -14843,6 +16143,7 @@
           },
           {
             "mode_index": 4,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0269,
             "native_contacts_recovered": 5,
             "native_contacts_total": 186,
@@ -14898,8 +16199,9 @@
           },
           {
             "mode_index": 5,
-            "native_contact_recovery_fraction": 0.0323,
-            "native_contacts_recovered": 6,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0376,
+            "native_contacts_recovered": 7,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -14953,6 +16255,7 @@
           },
           {
             "mode_index": 6,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.3978,
             "native_contacts_recovered": 74,
             "native_contacts_total": 186,
@@ -15008,6 +16311,7 @@
           },
           {
             "mode_index": 7,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0538,
             "native_contacts_recovered": 10,
             "native_contacts_total": 186,
@@ -15063,6 +16367,7 @@
           },
           {
             "mode_index": 8,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0,
             "native_contacts_recovered": 0,
             "native_contacts_total": 186,
@@ -15118,6 +16423,7 @@
           },
           {
             "mode_index": 9,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0161,
             "native_contacts_recovered": 3,
             "native_contacts_total": 186,
@@ -15173,8 +16479,9 @@
           },
           {
             "mode_index": 10,
-            "native_contact_recovery_fraction": 0.0914,
-            "native_contacts_recovered": 17,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1075,
+            "native_contacts_recovered": 20,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -15228,8 +16535,9 @@
           },
           {
             "mode_index": 11,
-            "native_contact_recovery_fraction": 0.1882,
-            "native_contacts_recovered": 35,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1935,
+            "native_contacts_recovered": 36,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -15283,6 +16591,7 @@
           },
           {
             "mode_index": 12,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.2849,
             "native_contacts_recovered": 53,
             "native_contacts_total": 186,
@@ -15338,8 +16647,9 @@
           },
           {
             "mode_index": 13,
-            "native_contact_recovery_fraction": 0.0484,
-            "native_contacts_recovered": 9,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0538,
+            "native_contacts_recovered": 10,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -15393,6 +16703,7 @@
           },
           {
             "mode_index": 14,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0,
             "native_contacts_recovered": 0,
             "native_contacts_total": 186,
@@ -15448,8 +16759,9 @@
           },
           {
             "mode_index": 15,
-            "native_contact_recovery_fraction": 0.0645,
-            "native_contacts_recovered": 12,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0699,
+            "native_contacts_recovered": 13,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -15503,8 +16815,9 @@
           },
           {
             "mode_index": 16,
-            "native_contact_recovery_fraction": 0.0161,
-            "native_contacts_recovered": 3,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0215,
+            "native_contacts_recovered": 4,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -15558,6 +16871,7 @@
           },
           {
             "mode_index": 17,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0538,
             "native_contacts_recovered": 10,
             "native_contacts_total": 186,
@@ -15613,8 +16927,9 @@
           },
           {
             "mode_index": 18,
-            "native_contact_recovery_fraction": 0.0269,
-            "native_contacts_recovered": 5,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0376,
+            "native_contacts_recovered": 7,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -15668,8 +16983,9 @@
           },
           {
             "mode_index": 19,
-            "native_contact_recovery_fraction": 0.1022,
-            "native_contacts_recovered": 19,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1129,
+            "native_contacts_recovered": 21,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -15723,6 +17039,7 @@
           },
           {
             "mode_index": 20,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0215,
             "native_contacts_recovered": 4,
             "native_contacts_total": 186,
@@ -15778,6 +17095,7 @@
           },
           {
             "mode_index": 21,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0323,
             "native_contacts_recovered": 6,
             "native_contacts_total": 186,
@@ -15833,6 +17151,7 @@
           },
           {
             "mode_index": 22,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0376,
             "native_contacts_recovered": 7,
             "native_contacts_total": 186,
@@ -15888,6 +17207,7 @@
           },
           {
             "mode_index": 23,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0269,
             "native_contacts_recovered": 5,
             "native_contacts_total": 186,
@@ -15943,6 +17263,7 @@
           },
           {
             "mode_index": 24,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0161,
             "native_contacts_recovered": 3,
             "native_contacts_total": 186,
@@ -15998,8 +17319,9 @@
           },
           {
             "mode_index": 25,
-            "native_contact_recovery_fraction": 0.0323,
-            "native_contacts_recovered": 6,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.043,
+            "native_contacts_recovered": 8,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -16053,6 +17375,7 @@
           },
           {
             "mode_index": 26,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0699,
             "native_contacts_recovered": 13,
             "native_contacts_total": 186,
@@ -16108,8 +17431,9 @@
           },
           {
             "mode_index": 27,
-            "native_contact_recovery_fraction": 0.1237,
-            "native_contacts_recovered": 23,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1344,
+            "native_contacts_recovered": 25,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -16163,8 +17487,9 @@
           },
           {
             "mode_index": 28,
-            "native_contact_recovery_fraction": 0.0699,
-            "native_contacts_recovered": 13,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.086,
+            "native_contacts_recovered": 16,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -16218,8 +17543,9 @@
           },
           {
             "mode_index": 29,
-            "native_contact_recovery_fraction": 0.0806,
-            "native_contacts_recovered": 15,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0968,
+            "native_contacts_recovered": 18,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -16273,6 +17599,7 @@
           },
           {
             "mode_index": 30,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0699,
             "native_contacts_recovered": 13,
             "native_contacts_total": 186,
@@ -16328,8 +17655,9 @@
           },
           {
             "mode_index": 31,
-            "native_contact_recovery_fraction": 0.0914,
-            "native_contacts_recovered": 17,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1022,
+            "native_contacts_recovered": 19,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -16383,6 +17711,7 @@
           },
           {
             "mode_index": 32,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.043,
             "native_contacts_recovered": 8,
             "native_contacts_total": 186,
@@ -16438,8 +17767,9 @@
           },
           {
             "mode_index": 33,
-            "native_contact_recovery_fraction": 0.043,
-            "native_contacts_recovered": 8,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0484,
+            "native_contacts_recovered": 9,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -16493,6 +17823,7 @@
           },
           {
             "mode_index": 34,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0161,
             "native_contacts_recovered": 3,
             "native_contacts_total": 186,
@@ -16548,6 +17879,7 @@
           },
           {
             "mode_index": 35,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0645,
             "native_contacts_recovered": 12,
             "native_contacts_total": 186,
@@ -16603,8 +17935,9 @@
           },
           {
             "mode_index": 36,
-            "native_contact_recovery_fraction": 0.0591,
-            "native_contacts_recovered": 11,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0645,
+            "native_contacts_recovered": 12,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -16658,6 +17991,7 @@
           },
           {
             "mode_index": 37,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.043,
             "native_contacts_recovered": 8,
             "native_contacts_total": 186,
@@ -16713,6 +18047,7 @@
           },
           {
             "mode_index": 38,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0323,
             "native_contacts_recovered": 6,
             "native_contacts_total": 186,
@@ -16768,6 +18103,7 @@
           },
           {
             "mode_index": 39,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.1129,
             "native_contacts_recovered": 21,
             "native_contacts_total": 186,
@@ -16823,8 +18159,9 @@
           },
           {
             "mode_index": 40,
-            "native_contact_recovery_fraction": 0.043,
-            "native_contacts_recovered": 8,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0484,
+            "native_contacts_recovered": 9,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -16879,13 +18216,57 @@
         ],
         "pdb_id": "7D5B",
         "pose_path": "proxy_docking/native_redocking/7D5B_seed20261216_poses.pdbqt",
+        "pose_scores_kcal_per_mol": [
+          -9.346,
+          -9.112,
+          -9.107,
+          -8.892,
+          -8.606,
+          -8.6,
+          -8.462,
+          -8.405,
+          -8.369,
+          -8.29,
+          -8.268,
+          -8.266,
+          -8.172,
+          -8.099,
+          -8.039,
+          -7.979,
+          -7.949,
+          -7.932,
+          -7.908,
+          -7.885,
+          -7.87,
+          -7.793,
+          -7.766,
+          -7.752,
+          -7.721,
+          -7.692,
+          -7.649,
+          -7.609,
+          -7.608,
+          -7.564,
+          -7.503,
+          -7.438,
+          -7.425,
+          -7.423,
+          -7.323,
+          -7.313,
+          -7.277,
+          -7.258,
+          -7.229,
+          -7.17
+        ],
         "pose_sha256": "8e15a62dc318672808968d9c5623a1fd22c973469162f13ba0f0c02887fb36d9",
+        "reused_existing_pose": true,
         "seed": 20261216,
         "status": "completed",
         "summary": {
           "best_rmsd_angstrom": 0.9954,
           "best_rmsd_mode": {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6828,
             "native_contacts_recovered": 127,
             "native_contacts_total": 186,
@@ -16946,6 +18327,7 @@
           "seed_passed": true,
           "top_score_mode": {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6828,
             "native_contacts_recovered": 127,
             "native_contacts_total": 186,
@@ -17026,12 +18408,14 @@
           "seed": 20261217
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 40,
         "modes": [
           {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0484,
             "native_contacts_recovered": 9,
             "native_contacts_total": 186,
@@ -17087,6 +18471,7 @@
           },
           {
             "mode_index": 2,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0269,
             "native_contacts_recovered": 5,
             "native_contacts_total": 186,
@@ -17142,6 +18527,7 @@
           },
           {
             "mode_index": 3,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0054,
             "native_contacts_recovered": 1,
             "native_contacts_total": 186,
@@ -17197,6 +18583,7 @@
           },
           {
             "mode_index": 4,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0699,
             "native_contacts_recovered": 13,
             "native_contacts_total": 186,
@@ -17252,6 +18639,7 @@
           },
           {
             "mode_index": 5,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.7419,
             "native_contacts_recovered": 138,
             "native_contacts_total": 186,
@@ -17307,8 +18695,9 @@
           },
           {
             "mode_index": 6,
-            "native_contact_recovery_fraction": 0.0269,
-            "native_contacts_recovered": 5,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0323,
+            "native_contacts_recovered": 6,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -17362,6 +18751,7 @@
           },
           {
             "mode_index": 7,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.3925,
             "native_contacts_recovered": 73,
             "native_contacts_total": 186,
@@ -17417,6 +18807,7 @@
           },
           {
             "mode_index": 8,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0,
             "native_contacts_recovered": 0,
             "native_contacts_total": 186,
@@ -17472,6 +18863,7 @@
           },
           {
             "mode_index": 9,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0538,
             "native_contacts_recovered": 10,
             "native_contacts_total": 186,
@@ -17527,8 +18919,9 @@
           },
           {
             "mode_index": 10,
-            "native_contact_recovery_fraction": 0.0914,
-            "native_contacts_recovered": 17,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1075,
+            "native_contacts_recovered": 20,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -17582,6 +18975,7 @@
           },
           {
             "mode_index": 11,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0376,
             "native_contacts_recovered": 7,
             "native_contacts_total": 186,
@@ -17637,6 +19031,7 @@
           },
           {
             "mode_index": 12,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0484,
             "native_contacts_recovered": 9,
             "native_contacts_total": 186,
@@ -17692,6 +19087,7 @@
           },
           {
             "mode_index": 13,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0161,
             "native_contacts_recovered": 3,
             "native_contacts_total": 186,
@@ -17747,8 +19143,9 @@
           },
           {
             "mode_index": 14,
-            "native_contact_recovery_fraction": 0.086,
-            "native_contacts_recovered": 16,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0968,
+            "native_contacts_recovered": 18,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -17802,6 +19199,7 @@
           },
           {
             "mode_index": 15,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0054,
             "native_contacts_recovered": 1,
             "native_contacts_total": 186,
@@ -17857,6 +19255,7 @@
           },
           {
             "mode_index": 16,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0215,
             "native_contacts_recovered": 4,
             "native_contacts_total": 186,
@@ -17912,8 +19311,9 @@
           },
           {
             "mode_index": 17,
-            "native_contact_recovery_fraction": 0.0215,
-            "native_contacts_recovered": 4,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0269,
+            "native_contacts_recovered": 5,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -17967,6 +19367,7 @@
           },
           {
             "mode_index": 18,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0161,
             "native_contacts_recovered": 3,
             "native_contacts_total": 186,
@@ -18022,6 +19423,7 @@
           },
           {
             "mode_index": 19,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0484,
             "native_contacts_recovered": 9,
             "native_contacts_total": 186,
@@ -18077,6 +19479,7 @@
           },
           {
             "mode_index": 20,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0269,
             "native_contacts_recovered": 5,
             "native_contacts_total": 186,
@@ -18132,6 +19535,7 @@
           },
           {
             "mode_index": 21,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0215,
             "native_contacts_recovered": 4,
             "native_contacts_total": 186,
@@ -18187,6 +19591,7 @@
           },
           {
             "mode_index": 22,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.043,
             "native_contacts_recovered": 8,
             "native_contacts_total": 186,
@@ -18242,8 +19647,9 @@
           },
           {
             "mode_index": 23,
-            "native_contact_recovery_fraction": 0.086,
-            "native_contacts_recovered": 16,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1022,
+            "native_contacts_recovered": 19,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -18297,6 +19703,7 @@
           },
           {
             "mode_index": 24,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0108,
             "native_contacts_recovered": 2,
             "native_contacts_total": 186,
@@ -18352,6 +19759,7 @@
           },
           {
             "mode_index": 25,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0376,
             "native_contacts_recovered": 7,
             "native_contacts_total": 186,
@@ -18407,6 +19815,7 @@
           },
           {
             "mode_index": 26,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0699,
             "native_contacts_recovered": 13,
             "native_contacts_total": 186,
@@ -18462,8 +19871,9 @@
           },
           {
             "mode_index": 27,
-            "native_contact_recovery_fraction": 0.0968,
-            "native_contacts_recovered": 18,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1075,
+            "native_contacts_recovered": 20,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -18517,8 +19927,9 @@
           },
           {
             "mode_index": 28,
-            "native_contact_recovery_fraction": 0.0591,
-            "native_contacts_recovered": 11,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0753,
+            "native_contacts_recovered": 14,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -18572,8 +19983,9 @@
           },
           {
             "mode_index": 29,
-            "native_contact_recovery_fraction": 0.0484,
-            "native_contacts_recovered": 9,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0538,
+            "native_contacts_recovered": 10,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -18627,6 +20039,7 @@
           },
           {
             "mode_index": 30,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0215,
             "native_contacts_recovered": 4,
             "native_contacts_total": 186,
@@ -18682,8 +20095,9 @@
           },
           {
             "mode_index": 31,
-            "native_contact_recovery_fraction": 0.0645,
-            "native_contacts_recovered": 12,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0753,
+            "native_contacts_recovered": 14,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -18737,6 +20151,7 @@
           },
           {
             "mode_index": 32,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0323,
             "native_contacts_recovered": 6,
             "native_contacts_total": 186,
@@ -18792,8 +20207,9 @@
           },
           {
             "mode_index": 33,
-            "native_contact_recovery_fraction": 0.0538,
-            "native_contacts_recovered": 10,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0699,
+            "native_contacts_recovered": 13,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -18847,8 +20263,9 @@
           },
           {
             "mode_index": 34,
-            "native_contact_recovery_fraction": 0.0699,
-            "native_contacts_recovered": 13,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0753,
+            "native_contacts_recovered": 14,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -18902,6 +20319,7 @@
           },
           {
             "mode_index": 35,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0,
             "native_contacts_recovered": 0,
             "native_contacts_total": 186,
@@ -18957,8 +20375,9 @@
           },
           {
             "mode_index": 36,
-            "native_contact_recovery_fraction": 0.0161,
-            "native_contacts_recovered": 3,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0269,
+            "native_contacts_recovered": 5,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -19012,8 +20431,9 @@
           },
           {
             "mode_index": 37,
-            "native_contact_recovery_fraction": 0.0323,
-            "native_contacts_recovered": 6,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0376,
+            "native_contacts_recovered": 7,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -19067,6 +20487,7 @@
           },
           {
             "mode_index": 38,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0215,
             "native_contacts_recovered": 4,
             "native_contacts_total": 186,
@@ -19122,6 +20543,7 @@
           },
           {
             "mode_index": 39,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0753,
             "native_contacts_recovered": 14,
             "native_contacts_total": 186,
@@ -19177,6 +20599,7 @@
           },
           {
             "mode_index": 40,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.1075,
             "native_contacts_recovered": 20,
             "native_contacts_total": 186,
@@ -19233,13 +20656,57 @@
         ],
         "pdb_id": "7D5B",
         "pose_path": "proxy_docking/native_redocking/7D5B_seed20261217_poses.pdbqt",
+        "pose_scores_kcal_per_mol": [
+          -8.937,
+          -8.701,
+          -8.685,
+          -8.652,
+          -8.626,
+          -8.448,
+          -8.421,
+          -8.207,
+          -8.157,
+          -8.098,
+          -8.036,
+          -7.967,
+          -7.916,
+          -7.834,
+          -7.788,
+          -7.782,
+          -7.684,
+          -7.669,
+          -7.631,
+          -7.607,
+          -7.578,
+          -7.53,
+          -7.44,
+          -7.419,
+          -7.391,
+          -7.35,
+          -7.345,
+          -7.287,
+          -7.249,
+          -7.241,
+          -7.225,
+          -7.212,
+          -7.166,
+          -7.136,
+          -7.129,
+          -7.122,
+          -7.08,
+          -7.068,
+          -7.054,
+          -7.001
+        ],
         "pose_sha256": "980724d367d81ddeb0a823b87f239e1910367ee0feb189255b0edc3a0fa04f26",
+        "reused_existing_pose": true,
         "seed": 20261217,
         "status": "completed",
         "summary": {
           "best_rmsd_angstrom": 1.1243,
           "best_rmsd_mode": {
             "mode_index": 5,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.7419,
             "native_contacts_recovered": 138,
             "native_contacts_total": 186,
@@ -19298,6 +20765,7 @@
           "seed_passed": false,
           "top_score_mode": {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0484,
             "native_contacts_recovered": 9,
             "native_contacts_total": 186,
@@ -19378,12 +20846,14 @@
           "seed": 20261218
         },
         "energies": [],
+        "energies_unavailable_on_reuse": true,
         "error": null,
         "exit_code": 0,
         "mode_count": 39,
         "modes": [
           {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6183,
             "native_contacts_recovered": 115,
             "native_contacts_total": 186,
@@ -19439,6 +20909,7 @@
           },
           {
             "mode_index": 2,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0484,
             "native_contacts_recovered": 9,
             "native_contacts_total": 186,
@@ -19494,6 +20965,7 @@
           },
           {
             "mode_index": 3,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0591,
             "native_contacts_recovered": 11,
             "native_contacts_total": 186,
@@ -19549,6 +21021,7 @@
           },
           {
             "mode_index": 4,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0269,
             "native_contacts_recovered": 5,
             "native_contacts_total": 186,
@@ -19604,8 +21077,9 @@
           },
           {
             "mode_index": 5,
-            "native_contact_recovery_fraction": 0.0323,
-            "native_contacts_recovered": 6,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0376,
+            "native_contacts_recovered": 7,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -19659,6 +21133,7 @@
           },
           {
             "mode_index": 6,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.3925,
             "native_contacts_recovered": 73,
             "native_contacts_total": 186,
@@ -19714,6 +21189,7 @@
           },
           {
             "mode_index": 7,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0538,
             "native_contacts_recovered": 10,
             "native_contacts_total": 186,
@@ -19769,6 +21245,7 @@
           },
           {
             "mode_index": 8,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0,
             "native_contacts_recovered": 0,
             "native_contacts_total": 186,
@@ -19824,6 +21301,7 @@
           },
           {
             "mode_index": 9,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0215,
             "native_contacts_recovered": 4,
             "native_contacts_total": 186,
@@ -19879,6 +21357,7 @@
           },
           {
             "mode_index": 10,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.043,
             "native_contacts_recovered": 8,
             "native_contacts_total": 186,
@@ -19934,8 +21413,9 @@
           },
           {
             "mode_index": 11,
-            "native_contact_recovery_fraction": 0.1344,
-            "native_contacts_recovered": 25,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1452,
+            "native_contacts_recovered": 27,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -19989,8 +21469,9 @@
           },
           {
             "mode_index": 12,
-            "native_contact_recovery_fraction": 0.0538,
-            "native_contacts_recovered": 10,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0591,
+            "native_contacts_recovered": 11,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -20044,8 +21525,9 @@
           },
           {
             "mode_index": 13,
-            "native_contact_recovery_fraction": 0.0484,
-            "native_contacts_recovered": 9,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0538,
+            "native_contacts_recovered": 10,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -20099,6 +21581,7 @@
           },
           {
             "mode_index": 14,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0,
             "native_contacts_recovered": 0,
             "native_contacts_total": 186,
@@ -20154,6 +21637,7 @@
           },
           {
             "mode_index": 15,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0054,
             "native_contacts_recovered": 1,
             "native_contacts_total": 186,
@@ -20209,6 +21693,7 @@
           },
           {
             "mode_index": 16,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0161,
             "native_contacts_recovered": 3,
             "native_contacts_total": 186,
@@ -20264,6 +21749,7 @@
           },
           {
             "mode_index": 17,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0215,
             "native_contacts_recovered": 4,
             "native_contacts_total": 186,
@@ -20319,6 +21805,7 @@
           },
           {
             "mode_index": 18,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0699,
             "native_contacts_recovered": 13,
             "native_contacts_total": 186,
@@ -20374,6 +21861,7 @@
           },
           {
             "mode_index": 19,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0161,
             "native_contacts_recovered": 3,
             "native_contacts_total": 186,
@@ -20429,6 +21917,7 @@
           },
           {
             "mode_index": 20,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0538,
             "native_contacts_recovered": 10,
             "native_contacts_total": 186,
@@ -20484,8 +21973,9 @@
           },
           {
             "mode_index": 21,
-            "native_contact_recovery_fraction": 0.086,
-            "native_contacts_recovered": 16,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0968,
+            "native_contacts_recovered": 18,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -20539,8 +22029,9 @@
           },
           {
             "mode_index": 22,
-            "native_contact_recovery_fraction": 0.0538,
-            "native_contacts_recovered": 10,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0699,
+            "native_contacts_recovered": 13,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -20594,8 +22085,9 @@
           },
           {
             "mode_index": 23,
-            "native_contact_recovery_fraction": 0.0215,
-            "native_contacts_recovered": 4,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0269,
+            "native_contacts_recovered": 5,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -20649,6 +22141,7 @@
           },
           {
             "mode_index": 24,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0269,
             "native_contacts_recovered": 5,
             "native_contacts_total": 186,
@@ -20704,8 +22197,9 @@
           },
           {
             "mode_index": 25,
-            "native_contact_recovery_fraction": 0.1237,
-            "native_contacts_recovered": 23,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1398,
+            "native_contacts_recovered": 26,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -20759,8 +22253,9 @@
           },
           {
             "mode_index": 26,
-            "native_contact_recovery_fraction": 0.0645,
-            "native_contacts_recovered": 12,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.0699,
+            "native_contacts_recovered": 13,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -20814,8 +22309,9 @@
           },
           {
             "mode_index": 27,
-            "native_contact_recovery_fraction": 0.129,
-            "native_contacts_recovered": 24,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1344,
+            "native_contacts_recovered": 25,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -20869,8 +22365,9 @@
           },
           {
             "mode_index": 28,
-            "native_contact_recovery_fraction": 0.1022,
-            "native_contacts_recovered": 19,
+            "native_contact_recovery_automorphism_index": 1,
+            "native_contact_recovery_fraction": 0.1129,
+            "native_contacts_recovered": 21,
             "native_contacts_total": 186,
             "passes_proxy_redocking_criteria": false,
             "required_contact_details": [
@@ -20924,6 +22421,7 @@
           },
           {
             "mode_index": 29,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0269,
             "native_contacts_recovered": 5,
             "native_contacts_total": 186,
@@ -20979,6 +22477,7 @@
           },
           {
             "mode_index": 30,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0269,
             "native_contacts_recovered": 5,
             "native_contacts_total": 186,
@@ -21034,6 +22533,7 @@
           },
           {
             "mode_index": 31,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0108,
             "native_contacts_recovered": 2,
             "native_contacts_total": 186,
@@ -21089,6 +22589,7 @@
           },
           {
             "mode_index": 32,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0376,
             "native_contacts_recovered": 7,
             "native_contacts_total": 186,
@@ -21144,6 +22645,7 @@
           },
           {
             "mode_index": 33,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0645,
             "native_contacts_recovered": 12,
             "native_contacts_total": 186,
@@ -21199,6 +22701,7 @@
           },
           {
             "mode_index": 34,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0108,
             "native_contacts_recovered": 2,
             "native_contacts_total": 186,
@@ -21254,6 +22757,7 @@
           },
           {
             "mode_index": 35,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0645,
             "native_contacts_recovered": 12,
             "native_contacts_total": 186,
@@ -21309,6 +22813,7 @@
           },
           {
             "mode_index": 36,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0376,
             "native_contacts_recovered": 7,
             "native_contacts_total": 186,
@@ -21364,6 +22869,7 @@
           },
           {
             "mode_index": 37,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0215,
             "native_contacts_recovered": 4,
             "native_contacts_total": 186,
@@ -21419,6 +22925,7 @@
           },
           {
             "mode_index": 38,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0269,
             "native_contacts_recovered": 5,
             "native_contacts_total": 186,
@@ -21474,6 +22981,7 @@
           },
           {
             "mode_index": 39,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.0806,
             "native_contacts_recovered": 15,
             "native_contacts_total": 186,
@@ -21530,13 +23038,56 @@
         ],
         "pdb_id": "7D5B",
         "pose_path": "proxy_docking/native_redocking/7D5B_seed20261218_poses.pdbqt",
+        "pose_scores_kcal_per_mol": [
+          -9.062,
+          -8.943,
+          -8.902,
+          -8.694,
+          -8.555,
+          -8.435,
+          -8.276,
+          -8.204,
+          -8.157,
+          -8.137,
+          -8.132,
+          -8.054,
+          -8.003,
+          -7.962,
+          -7.837,
+          -7.782,
+          -7.728,
+          -7.702,
+          -7.674,
+          -7.667,
+          -7.662,
+          -7.634,
+          -7.61,
+          -7.607,
+          -7.546,
+          -7.454,
+          -7.407,
+          -7.374,
+          -7.365,
+          -7.347,
+          -7.304,
+          -7.29,
+          -7.252,
+          -7.238,
+          -7.223,
+          -7.207,
+          -7.174,
+          -7.164,
+          -7.138
+        ],
         "pose_sha256": "e345f2786e887160a8c1f3b4506244cba6ea1e72cfcffe682f8485690ac39d52",
+        "reused_existing_pose": true,
         "seed": 20261218,
         "status": "completed",
         "summary": {
           "best_rmsd_angstrom": 1.1474,
           "best_rmsd_mode": {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6183,
             "native_contacts_recovered": 115,
             "native_contacts_total": 186,
@@ -21595,6 +23146,7 @@
           "seed_passed": false,
           "top_score_mode": {
             "mode_index": 1,
+            "native_contact_recovery_automorphism_index": 0,
             "native_contact_recovery_fraction": 0.6183,
             "native_contacts_recovered": 115,
             "native_contacts_total": 186,
@@ -21665,61 +23217,90 @@
   "procurement_ranking": [
     {
       "all_seeds_complete_both_targets": true,
+      "animal_ready": false,
       "bace2_minus_bace1_median_delta": -0.302,
       "bace2_seed_score_range": 0.021,
+      "candidate_promotion_allowed": false,
+      "commercial_availability_verified": false,
+      "decision_grade": false,
+      "diagnostic_status": "diagnostic_after_failed_proxy_control",
       "full_inchikey": "LQVIUEMPEFSVOL-CPRIZNHFSA-N",
       "median_bace1_vina_score_kcal_per_mol": -8.905,
       "median_bace2_vina_score_kcal_per_mol": -9.207,
+      "panel_type": "assay_calibration_panel",
       "procurement_priority_score": 0.577043,
       "property_triage_score": 0.156068,
       "registry_id": "BCT0004",
       "seeds_completed_bace1": 4,
       "seeds_completed_bace2": 4,
-      "source_name": "compound6"
+      "source_name": "compound6",
+      "vendor_quote_and_identity_purity_review_required": true
     },
     {
       "all_seeds_complete_both_targets": true,
+      "animal_ready": false,
       "bace2_minus_bace1_median_delta": -0.351,
       "bace2_seed_score_range": 0.022,
+      "candidate_promotion_allowed": false,
+      "commercial_availability_verified": false,
+      "decision_grade": false,
+      "diagnostic_status": "diagnostic_after_failed_proxy_control",
       "full_inchikey": "BQFHTVUWPJXLOW-VQTJNVASSA-N",
       "median_bace1_vina_score_kcal_per_mol": -8.873,
       "median_bace2_vina_score_kcal_per_mol": -9.224,
+      "panel_type": "assay_calibration_panel",
       "procurement_priority_score": 0.680987,
       "property_triage_score": 0.262387,
       "registry_id": "BCT0005",
       "seeds_completed_bace1": 4,
       "seeds_completed_bace2": 4,
-      "source_name": "NB-360"
+      "source_name": "NB-360",
+      "vendor_quote_and_identity_purity_review_required": true
     },
     {
       "all_seeds_complete_both_targets": true,
+      "animal_ready": false,
       "bace2_minus_bace1_median_delta": -0.433,
       "bace2_seed_score_range": 0.068,
+      "candidate_promotion_allowed": false,
+      "commercial_availability_verified": false,
+      "decision_grade": false,
+      "diagnostic_status": "diagnostic_after_failed_proxy_control",
       "full_inchikey": "PSBBWFNMHDUTRH-DLBZAZTESA-N",
       "median_bace1_vina_score_kcal_per_mol": -9.046,
       "median_bace2_vina_score_kcal_per_mol": -9.479,
+      "panel_type": "assay_calibration_panel",
       "procurement_priority_score": 0.918797,
       "property_triage_score": 0.533772,
       "registry_id": "BCT0007",
       "seeds_completed_bace1": 4,
       "seeds_completed_bace2": 4,
-      "source_name": "CNP520"
+      "source_name": "CNP520",
+      "vendor_quote_and_identity_purity_review_required": true
     },
     {
       "all_seeds_complete_both_targets": true,
+      "animal_ready": false,
       "bace2_minus_bace1_median_delta": -0.058,
       "bace2_seed_score_range": 0.086,
+      "candidate_promotion_allowed": false,
+      "commercial_availability_verified": false,
+      "decision_grade": false,
+      "diagnostic_status": "diagnostic_after_failed_proxy_control",
       "full_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
       "median_bace1_vina_score_kcal_per_mol": -8.534,
       "median_bace2_vina_score_kcal_per_mol": -8.593,
+      "panel_type": "assay_calibration_panel",
       "procurement_priority_score": 1.009556,
       "property_triage_score": 0.489831,
       "registry_id": "BCT0001",
       "seeds_completed_bace1": 4,
       "seeds_completed_bace2": 4,
-      "source_name": "verubecestat"
+      "source_name": "verubecestat",
+      "vendor_quote_and_identity_purity_review_required": true
     }
   ],
+  "proxy_control_passed": false,
   "receptor_origin_and_repairs": {
     "7D2V": {
       "commands": [
@@ -22165,6 +23746,145 @@
             "resseq": 364
           }
         ],
+        "retained_heavy_atom_displacements": {
+          "compared_heavy_atoms": 2935,
+          "max_displacement_angstrom": 2.3919,
+          "moved_atoms": [
+            {
+              "atom": "ND2",
+              "displacement_angstrom": 2.3919,
+              "pdb2pqr_xyz": [
+                19.342,
+                19.461,
+                11.79
+              ],
+              "proxy_input_xyz": [
+                18.974,
+                17.51,
+                13.124
+              ],
+              "resname": "ASN",
+              "resseq": 92
+            },
+            {
+              "atom": "NE2",
+              "displacement_angstrom": 2.384,
+              "pdb2pqr_xyz": [
+                29.834,
+                41.333,
+                -1.691
+              ],
+              "proxy_input_xyz": [
+                30.591,
+                42.972,
+                -3.248
+              ],
+              "resname": "GLN",
+              "resseq": 12
+            },
+            {
+              "atom": "ND1",
+              "displacement_angstrom": 2.3212,
+              "pdb2pqr_xyz": [
+                31.178,
+                34.041,
+                -14.696
+              ],
+              "proxy_input_xyz": [
+                32.584,
+                34.601,
+                -12.936
+              ],
+              "resname": "HIS",
+              "resseq": 45
+            },
+            {
+              "atom": "OE1",
+              "displacement_angstrom": 2.1033,
+              "pdb2pqr_xyz": [
+                30.604,
+                42.853,
+                -3.152
+              ],
+              "proxy_input_xyz": [
+                29.935,
+                41.404,
+                -1.782
+              ],
+              "resname": "GLN",
+              "resseq": 12
+            },
+            {
+              "atom": "OD1",
+              "displacement_angstrom": 2.1027,
+              "pdb2pqr_xyz": [
+                19.055,
+                17.634,
+                13.068
+              ],
+              "proxy_input_xyz": [
+                19.371,
+                19.357,
+                11.905
+              ],
+              "resname": "ASN",
+              "resseq": 92
+            },
+            {
+              "atom": "CD2",
+              "displacement_angstrom": 2.0369,
+              "pdb2pqr_xyz": [
+                32.489,
+                34.713,
+                -13.083
+              ],
+              "proxy_input_xyz": [
+                31.252,
+                34.222,
+                -14.625
+              ],
+              "resname": "HIS",
+              "resseq": 45
+            },
+            {
+              "atom": "CE1",
+              "displacement_angstrom": 1.7125,
+              "pdb2pqr_xyz": [
+                31.279,
+                35.355,
+                -14.793
+              ],
+              "proxy_input_xyz": [
+                32.306,
+                35.77,
+                -13.487
+              ],
+              "resname": "HIS",
+              "resseq": 45
+            },
+            {
+              "atom": "NE2",
+              "displacement_angstrom": 0.9153,
+              "pdb2pqr_xyz": [
+                32.07,
+                35.785,
+                -13.829
+              ],
+              "proxy_input_xyz": [
+                31.499,
+                35.566,
+                -14.51
+              ],
+              "resname": "HIS",
+              "resseq": 45
+            }
+          ],
+          "moved_gt_0.001A_count": 8,
+          "moved_gt_0.01A_count": 8,
+          "moved_gt_0.1A_count": 8,
+          "note": "PDB2PQR moved/flipped these retained heavy atoms (e.g., GLN/ASN/HIS) during proxy preparation; contact metrics use the actual prepared proxy receptor coordinates, not raw mmCIF coordinates",
+          "threshold_angstrom": 0.001
+        },
         "waters_included": false,
         "waters_policy": "all deposited/structural waters excluded from the proxy Vina receptor; water-mediated contacts are not evaluated"
       },
@@ -22765,6 +24485,113 @@
             "resseq": 390
           }
         ],
+        "retained_heavy_atom_displacements": {
+          "compared_heavy_atoms": 2804,
+          "max_displacement_angstrom": 2.4114,
+          "moved_atoms": [
+            {
+              "atom": "NE2",
+              "displacement_angstrom": 2.4114,
+              "pdb2pqr_xyz": [
+                32.714,
+                -14.373,
+                -0.822
+              ],
+              "proxy_input_xyz": [
+                34.697,
+                -13.761,
+                -2.05
+              ],
+              "resname": "GLN",
+              "resseq": 169
+            },
+            {
+              "atom": "ND1",
+              "displacement_angstrom": 2.3129,
+              "pdb2pqr_xyz": [
+                7.0,
+                -11.813,
+                -17.529
+              ],
+              "proxy_input_xyz": [
+                5.795,
+                -10.036,
+                -18.389
+              ],
+              "resname": "HIS",
+              "resseq": 61
+            },
+            {
+              "atom": "OE1",
+              "displacement_angstrom": 2.1225,
+              "pdb2pqr_xyz": [
+                34.595,
+                -13.801,
+                -1.951
+              ],
+              "proxy_input_xyz": [
+                32.85,
+                -14.345,
+                -0.872
+              ],
+              "resname": "GLN",
+              "resseq": 169
+            },
+            {
+              "atom": "CD2",
+              "displacement_angstrom": 2.0433,
+              "pdb2pqr_xyz": [
+                5.915,
+                -10.168,
+                -18.467
+              ],
+              "proxy_input_xyz": [
+                6.999,
+                -11.721,
+                -17.7
+              ],
+              "resname": "HIS",
+              "resseq": 61
+            },
+            {
+              "atom": "CE1",
+              "displacement_angstrom": 1.6945,
+              "pdb2pqr_xyz": [
+                7.376,
+                -11.768,
+                -18.794
+              ],
+              "proxy_input_xyz": [
+                6.513,
+                -10.45,
+                -19.418
+              ],
+              "resname": "HIS",
+              "resseq": 61
+            },
+            {
+              "atom": "NE2",
+              "displacement_angstrom": 0.9398,
+              "pdb2pqr_xyz": [
+                6.727,
+                -10.782,
+                -19.387
+              ],
+              "proxy_input_xyz": [
+                7.257,
+                -11.468,
+                -19.024
+              ],
+              "resname": "HIS",
+              "resseq": 61
+            }
+          ],
+          "moved_gt_0.001A_count": 6,
+          "moved_gt_0.01A_count": 6,
+          "moved_gt_0.1A_count": 6,
+          "note": "PDB2PQR moved/flipped these retained heavy atoms (e.g., GLN/ASN/HIS) during proxy preparation; contact metrics use the actual prepared proxy receptor coordinates, not raw mmCIF coordinates",
+          "threshold_angstrom": 0.001
+        },
         "waters_included": false,
         "waters_policy": "all deposited/structural waters excluded from the proxy Vina receptor; water-mediated contacts are not evaluated"
       },
@@ -22773,8 +24600,28 @@
     }
   },
   "receptors_ready": true,
+  "reused_existing_pose_runs_in_this_rebuild": 64,
   "run_count_semantics": "proxy-lane counts are separate from the historical Wave12 80 planned verubecestat native configurations and 0 actual runs",
   "schema": "reversible-iris-color-change/bace-compound-triage-proxy-docking-results/1",
   "status": "proxy_redocking_completed_not_native_gate_cleared",
+  "toolchain_versions": {
+    "current_rebuild_observation": {
+      "actual_interpreter_patch_version_recorded_in": "noncanonical adjacent <dossier>.observed_runtime.json",
+      "python_series_pin": "3.12",
+      "receptor_preparation_tools_executed_in_this_rebuild": true,
+      "reused_pose_runs_in_this_rebuild": 64,
+      "vina_executed_for_pose_generation_in_this_rebuild": false,
+      "vina_runs_executed_in_this_rebuild": 0
+    },
+    "original_observed_docking_toolchain": {
+      "gemmi": "0.7.5",
+      "meeko": "0.8.0",
+      "pdb2pqr": "3.8.0",
+      "rdkit": "2026.9.3",
+      "vina": "1.2.7"
+    },
+    "original_observed_note": "versions observed during initial Wave22 proxy-docking pose generation; committed pose files were retained and Vina was not executed in the final reuse rebuild"
+  },
+  "vina_runs_executed_in_this_rebuild": 0,
   "wave": 22
 }

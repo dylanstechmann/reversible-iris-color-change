@@ -5,8 +5,12 @@
     "bace_inhibition_measured": false,
     "bace_selectivity_claimed": false,
     "biological_efficacy_claimed": false,
+    "candidate_promotion_allowed": false,
+    "candidate_proxy_results_decision_grade": false,
     "clinical_claim": false,
+    "decision_grade": false,
     "docking_score_is_experimental_affinity": false,
+    "historical_native_execution_rule_satisfied": false,
     "human_use_claim": false,
     "iris_claim": false,
     "native_gate_cleared": false,
@@ -214,6 +218,14 @@
     "status": "source_form_preserved_no_ph_correction"
   },
   "proxy_docking": {
+    "assay_calibration_panel": {
+      "animal_ready": false,
+      "commercial_availability_verified": false,
+      "no_purchase_made": true,
+      "not_validated_eye_drug_candidates": true,
+      "panel_type": "assay_calibration_panel",
+      "vendor_quote_and_identity_purity_review_required": true
+    },
     "box_definitions_sha256": "043961d946738bba688aefa2e2854728bd6547ce9ce915ab0a4740f1d9d8c335",
     "boxes_source": "analysis/bace-verubecestat-redocking-run-2026-12-15/box_definitions.json",
     "claim_flags": {
@@ -221,9 +233,13 @@
       "bace_inhibition_measured": false,
       "bace_selectivity_claimed": false,
       "biological_efficacy_claimed": false,
+      "candidate_promotion_allowed": false,
+      "candidate_proxy_results_decision_grade": false,
       "clinical_claim": false,
+      "decision_grade": false,
       "docking_score_alone_promotes_candidate": false,
       "docking_score_is_experimental_affinity": false,
+      "historical_native_execution_rule_satisfied": false,
       "iris_claim": false,
       "native_gate_cleared": false,
       "pigmentation_claim": false,
@@ -248,6 +264,33 @@
       ]
     },
     "explicit_label": "proxy_redocking",
+    "historical_native_execution_rule": "either-side failure on either target => stop and do not interpret or promote candidates; completed exploratory runs after a failed proxy control are retained only as diagnostic_after_failed_proxy_control",
+    "laboratory_handoff": {
+      "developmental_stage_sequence": [
+        "vendor/QC identity and purity review",
+        "recombinant BACE2/BACE1 concentration-response with interference/aggregation/aspartyl-protease controls",
+        "pigmented-cell PMEL/melanin/viability/washout with BACE2-dependence controls",
+        "primary adult human iris stromal melanocytes or human iris organ culture",
+        "formulation/exposure/melanin-binding/ocular tolerance",
+        "IACUC-approved in vivo study with ARRIVE/3Rs"
+      ],
+      "generated_and_receipted": true,
+      "path": "laboratory_handoff.md",
+      "required_citations": [
+        "https://doi.org/10.1073/pnas.1220748110",
+        "https://doi.org/10.1038/srep21917",
+        "https://doi.org/10.14283/jpad.2016.119",
+        "https://doi.org/10.15252/emmm.201809316",
+        "https://doi.org/10.1021/acs.jmedchem.1c01300",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6986772/",
+        "https://doi.org/10.1001/archopht.119.6.853",
+        "https://doi.org/10.1787/9789264203846-en",
+        "https://doi.org/10.1787/9789264203860-en",
+        "https://arriveguidelines.org/",
+        "https://nc3rs.org.uk/who-we-are/3rs",
+        "https://grants.nih.gov/policy-and-compliance/policy-topics/animal-welfare/compliance-topics/protocol-review"
+      ]
+    },
     "lane_name": "exploratory_proxy_docking_not_validated_native_redocking",
     "native_gate_status_preserved": "BACE2_EXPERIMENTAL_STATE_GEOMETRY_COMPLETE_PREPARATION_BLOCKED; all 19 blockers remain unresolved; 0 eligible native states; native gate not cleared",
     "native_ligand_pdbqt": {
@@ -277,6 +320,15 @@
         20261217,
         20261218
       ]
+    },
+    "post_failed_proxy_control": {
+      "candidate_promotion_allowed": false,
+      "candidate_proxy_results_decision_grade": false,
+      "decision_grade": false,
+      "diagnostic_status": "diagnostic_after_failed_proxy_control",
+      "historical_native_execution_rule_satisfied": false,
+      "labeling_requirement": "All candidate screening, four-seed diagnostic repeatability and procurement/assay-calibration-panel outputs are diagnostic only; never validated or confirmed hits.",
+      "proxy_control_passed": false
     },
     "proxy_repairs": {
       "altloc_rule": "keep blank altloc atoms; where complete A/B altlocs exist, select altloc A (7D5B 15 residues) and drop B; this is a proxy selection, not an owner-approved native-state resolution",

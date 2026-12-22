@@ -29,7 +29,7 @@ jobs:
         name: Assert mandatory RDKit and InChI availability
         run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; assert inchi.INCHI_AVAILABLE; mol=Chem.MolFromSmiles('CC'); assert Chem.MolToInchi(mol) == 'InChI=1S/C2H6/c1-2/h1-2H3'; assert Chem.MolToInchiKey(mol) == 'OTMSDBZUPAUEDD-UHFFFAOYSA-N'; print(rdkit.__version__)"
       - name: Verify pinned Wave 22 compound triage offline with mutation tests
-        run: python -B analysis/verify_bace_compound_triage.py --offline --receipt-sha256 9674f9fe94743d98323a01fbb25f6db4bda4a99ca5a3df470c458309402d1326 --mutation-tests --json
+        run: python -B analysis/verify_bace_compound_triage.py --offline --receipt-sha256 065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76 --mutation-tests --json
 
   test-bace-compound-triage:
     runs-on: ubuntu-24.04

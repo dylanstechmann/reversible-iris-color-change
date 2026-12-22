@@ -1,13 +1,14 @@
 {
   "date": "2026-12-22",
-  "docking_commands_recorded_in": "proxy_docking_results.json receptor_origin_and_repairs[*].commands and each run command",
-  "focused_tests": "python -m unittest analysis.test_bace_compound_triage -v",
+  "docking_commands_recorded_in": "proxy_docking_results.json receptor_origin_and_repairs[*].commands, per-run command blocks, and reuse flags",
+  "final_reuse_rebuild": "python analysis/run_bace_compound_triage.py --execute --run-proxy-docking --reuse-existing-docking --tool-bin <docking-tool-venv-bin> --max-workers 4",
+  "focused_tests": "python -B -m unittest analysis.test_bace_compound_triage -v",
   "no_automatic_hosted_endpoint_retries": true,
   "offline_triage_generation": "python analysis/run_bace_compound_triage.py --execute",
   "offline_verification": "python analysis/verify_bace_compound_triage.py --offline --receipt-sha256 <release-receipt-sha256> --mutation-tests --json",
   "policy_path": "analysis/bace-compound-triage-policy.json",
-  "policy_sha256": "a60c5cc36407091b2e92f2717f61acff7b2a8fccdcf8e18f26fd1506888e3240",
-  "proxy_docking_execution": "python analysis/run_bace_compound_triage.py --execute --run-proxy-docking --tool-bin /tmp/kilo/bace-wave12/venv/bin",
+  "policy_sha256": "c328f0552348f37aa0b2f4e201f0403494a571f658901c1a5ed951d2ae169fe5",
+  "proxy_docking_execution": "python analysis/run_bace_compound_triage.py --execute --run-proxy-docking --tool-bin <docking-tool-venv-bin>",
   "schema": "reversible-iris-color-change/bace-compound-triage-commands/1",
   "wave": 22
 }

@@ -1,17 +1,20 @@
 {
   "credentials_used": false,
   "date": "2026-12-22",
+  "docking_results_present": true,
   "hosted_inference_used": false,
   "network_used_by_driver": false,
-  "platform": "linux",
-  "python": "3.12.16",
-  "rdkit": "2026.09.3",
+  "observed_runtime_note": "exact interpreter patch/platform is recorded only in the noncanonical adjacent <dossier>.observed_runtime.json; it is intentionally excluded from hashed canonical outputs for cross-patch byte-identical regeneration",
+  "python_patch_version_in_canonical_outputs": false,
+  "python_series_pin": "3.12",
+  "rdkit": "2026.9.3",
   "schema": "reversible-iris-color-change/bace-compound-triage-environment/1",
-  "tool_location": "disposable /tmp/kilo/bace-wave12/venv (untracked; verified before use)",
-  "toolchain": {
-    "gemmi": "0.7.5_if_available_else_stdlib_parser",
+  "toolchain_note": "pinned versions observed during the original Wave22 proxy-docking pose generation; final dossier rebuild reused committed Vina poses and reran receptor preparation only",
+  "toolchain_pins": {
+    "gemmi": "0.7.5",
     "meeko": "0.8.0",
     "pdb2pqr": "3.8.0",
+    "rdkit": "2026.9.3",
     "vina": "1.2.7"
   },
   "wave": 22

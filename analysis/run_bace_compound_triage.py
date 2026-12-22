@@ -45,6 +45,47 @@ WAVE = 22
 BASE_COMMIT = "8889e355ce1e55d92967ab8caaf021784126d915"
 BRANCH = "wave22-compound-triage-colab-2026-12-22"
 SCHEMA = "reversible-iris-color-change/bace-compound-triage"
+PYTHON_SERIES_PIN = "3.12"
+ORIGINAL_TOOLCHAIN_VERSIONS = {
+    "vina": "1.2.7",
+    "meeko": "0.8.0",
+    "pdb2pqr": "3.8.0",
+    "gemmi": "0.7.5",
+    "rdkit": "2026.9.3",
+}
+DIAGNOSTIC_AFTER_FAILED_PROXY_CONTROL = "diagnostic_after_failed_proxy_control"
+LITERATURE_ROLES = {
+    "NB-360": {
+        "role": "literature dual BACE1/BACE2 inhibitor and PMEL/hair-depigmentation positive control",
+        "citations": ["https://doi.org/10.1038/srep21917"],
+    },
+    "CNP520": {
+        "role": "BACE1-selective pigmentation-sparing comparator (umibecestat)",
+        "citations": ["https://doi.org/10.15252/emmm.201809316", "https://doi.org/10.1021/acs.jmedchem.1c01300"],
+    },
+    "compound6": {
+        "role": "exact paired BACE1/BACE2 structural control; no pigmentation role inferred",
+        "citations": [],
+    },
+    "verubecestat": {
+        "role": "exact paired structural control; no selectivity inference from proxy scores",
+        "citations": [],
+    },
+}
+LAB_HANDOFF_CITATIONS = [
+    ("Rochin 2013", "https://doi.org/10.1073/pnas.1220748110"),
+    ("Shimshek 2016", "https://doi.org/10.1038/srep21917"),
+    ("Cebers 2016", "https://doi.org/10.14283/jpad.2016.119"),
+    ("Neumann 2018", "https://doi.org/10.15252/emmm.201809316"),
+    ("J. Med. Chem. discovery paper", "https://doi.org/10.1021/acs.jmedchem.1c01300"),
+    ("Pigmentation methods", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6986772/"),
+    ("Human iris organ culture", "https://doi.org/10.1001/archopht.119.6.853"),
+    ("OECD TG437", "https://doi.org/10.1787/9789264203846-en"),
+    ("OECD TG438", "https://doi.org/10.1787/9789264203860-en"),
+    ("ARRIVE guidelines", "https://arriveguidelines.org/"),
+    ("NC3Rs 3Rs", "https://nc3rs.org.uk/who-we-are/3rs"),
+    ("NIH OLAW protocol review", "https://grants.nih.gov/policy-and-compliance/policy-topics/animal-welfare/compliance-topics/protocol-review"),
+]
 
 SOURCE_SPECS = [
     {
@@ -914,13 +955,80 @@ def symmetry_aware_rmsd(
     return best
 
 
-def load_receptor_coordinates(pid: str) -> dict[tuple[int, str, str], tuple[float, float, float]]:
-    cif_path = REPO_ROOT / f"analysis/bace-pair-readiness-run-2026-12-15/raw/structures/{pid}.cif"
-    selected = select_proxy_atoms(cif_path)
+def load_proxy_receptor_coordinates(pdbqt_path: Path) -> dict[tuple[int, str, str], tuple[float, float, float]]:
     coords: dict[tuple[int, str, str], tuple[float, float, float]] = {}
-    for atom in selected["atoms"]:
-        coords[(atom["resseq"], atom["resname"], atom["name"])] = (atom["x"], atom["y"], atom["z"])
+    for line in pdbqt_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        if not line.startswith("ATOM"):
+            continue
+        tokens = line.split()
+        if len(tokens) < 13:
+            continue
+        atom_name = tokens[2]
+        resname = tokens[3]
+        chain = tokens[4]
+        if chain != "A":
+            continue
+        ad_type = tokens[12].strip().upper()
+        if ad_type.startswith("H"):
+            continue
+        resseq = int(tokens[5])
+        key = (resseq, resname, atom_name)
+        coords[key] = (float(tokens[6]), float(tokens[7]), float(tokens[8]))
     return coords
+
+
+def symmetry_contact_recovery(
+    ref: dict[str, Any],
+    receptor_coords: dict[tuple[int, str, str], tuple[float, float, float]],
+    pose_coords: dict[int, tuple[float, float, float]],
+    required_contacts: list[dict[str, Any]],
+    native_contacts: list[dict[str, Any]],
+) -> tuple[int, list[dict[str, Any]], int, int]:
+    best_required = -1
+    best_required_details: list[dict[str, Any]] = []
+    best_native = -1
+    best_native_automorphism = 0
+    for automorphism_index, perm in enumerate(ref["automorphisms"]):
+        required_distances: list[dict[str, Any]] = []
+        required_count = 0
+        for contact in required_contacts:
+            rec = contact["receptor"]
+            key = (int(rec["resseq"]), rec["resname"], rec["atom"])
+            if key not in receptor_coords:
+                raise ValueError(f"required receptor atom missing from proxy structure: {rec}")
+            ref_index = ref["atom_name_to_index"][contact["ligand_atom"]]
+            pose_index = perm[ref_index]
+            distance = math.dist(receptor_coords[key], pose_coords[pose_index])
+            cutoff = float(contact["recovery_cutoff_angstrom"])
+            ok = distance <= cutoff + 1e-9
+            required_count += int(ok)
+            required_distances.append(
+                {
+                    "receptor": f"{rec['resname']}:{rec['resseq']}:{rec['atom']}",
+                    "ligand_atom": contact["ligand_atom"],
+                    "distance_angstrom": round(distance, 4),
+                    "cutoff_angstrom": cutoff,
+                    "recovered": ok,
+                }
+            )
+        if required_count > best_required:
+            best_required = required_count
+            best_required_details = required_distances
+        native_count = 0
+        for contact in native_contacts:
+            rec = contact["receptor"]
+            key = (int(rec["resseq"]), rec["resname"], rec["atom"])
+            if key not in receptor_coords:
+                continue
+            ref_index = ref["atom_name_to_index"][contact["ligand_atom"]]
+            pose_index = perm[ref_index]
+            distance = math.dist(receptor_coords[key], pose_coords[pose_index])
+            if distance <= 4.5 + 1e-9:
+                native_count += 1
+        if native_count > best_native:
+            best_native = native_count
+            best_native_automorphism = automorphism_index
+    return best_required, best_required_details, best_native, best_native_automorphism
 
 
 def compute_native_pose_metrics(
@@ -934,51 +1042,24 @@ def compute_native_pose_metrics(
     heavy_coords = pose_heavy_coordinates(pose_model, ref["heavy_atom_count"])
     rmsd = symmetry_aware_rmsd(ref["coords"], heavy_coords, ref["automorphisms"])
     required = native_contact_report["required_catalytic_contacts"]
-    required_distances = []
-    recovered = 0
-    for contact in required:
-        rec = contact["receptor"]
-        key = (int(rec["resseq"]), rec["resname"], rec["atom"])
-        if key not in receptor_coords:
-            raise ValueError(f"required receptor atom missing from raw structure: {pid} {key}")
-        lig_index = ref["atom_name_to_index"][contact["ligand_atom"]]
-        distance = math.dist(receptor_coords[key], heavy_coords[lig_index])
-        cutoff = float(contact["recovery_cutoff_angstrom"])
-        ok = distance <= cutoff + 1e-9
-        recovered += int(ok)
-        required_distances.append(
-            {
-                "receptor": f"{rec['resname']}:{rec['resseq']}:{rec['atom']}",
-                "ligand_atom": contact["ligand_atom"],
-                "distance_angstrom": round(distance, 4),
-                "cutoff_angstrom": cutoff,
-                "recovered": ok,
-            }
-        )
     contact_set = native_contact_report.get("native_contact_sets", {}).get(altloc_key)
     if contact_set is None:
         raise ValueError(f"native contact set {altloc_key!r} missing for {pid}")
-    recovered_native = 0
-    for contact in contact_set:
-        rec = contact["receptor"]
-        key = (int(rec["resseq"]), rec["resname"], rec["atom"])
-        lig_index = ref["atom_name_to_index"][contact["ligand_atom"]]
-        if key not in receptor_coords:
-            continue
-        distance = math.dist(receptor_coords[key], heavy_coords[lig_index])
-        if distance <= 4.5 + 1e-9:
-            recovered_native += 1
+    recovered_required, required_distances, recovered_native, best_auto = symmetry_contact_recovery(
+        ref, receptor_coords, heavy_coords, required, contact_set
+    )
     total_native = len(contact_set)
-    passing = bool(rmsd <= 2.0 + 1e-9 and recovered == len(required))
+    passing = bool(rmsd <= 2.0 + 1e-9 and recovered_required == len(required))
     return {
         "vina_score_kcal_per_mol": round(float(pose_model["score"]), 3) if pose_model.get("score") is not None else None,
         "rmsd_heavy_symmetry_aware_angstrom": round(rmsd, 4),
-        "required_contacts_recovered": recovered,
+        "required_contacts_recovered": recovered_required,
         "required_contacts_total": len(required),
         "required_contact_details": required_distances,
         "native_contacts_recovered": recovered_native,
         "native_contacts_total": total_native,
         "native_contact_recovery_fraction": round(recovered_native / total_native, 4) if total_native else None,
+        "native_contact_recovery_automorphism_index": best_auto,
         "passes_proxy_redocking_criteria": passing,
     }
 
@@ -1031,16 +1112,25 @@ def prepare_proxy_receptor(pid: str, out_dir: Path, tool_bin: Path, raw_cif: Pat
     added_heavy: list[dict[str, Any]] = []
     added_oxt: list[str] = []
     hydrogen_count = 0
+    retained_moved_atoms: list[dict[str, Any]] = []
+    retained_compared = 0
     if hydrogenated_pdb.is_file() and proxy_input.is_file():
         input_heavy = parse_heavy_atom_keys_from_pdb(proxy_input)
+        input_positions = {
+            (atom["resseq"], atom["resname"], atom["name"]): (atom["x"], atom["y"], atom["z"])
+            for atom in parse_pdb_atom_lines(proxy_input)
+            if atom["element"].strip().upper() != "H"
+        }
         out_atoms = parse_pdb_atom_lines(hydrogenated_pdb)
         out_heavy: dict[tuple[int, str, str], int] = {}
+        out_positions: dict[tuple[int, str, str], tuple[float, float, float]] = {}
         for atom in out_atoms:
             if atom["element"].strip().upper() == "H":
                 hydrogen_count += 1
                 continue
             key = (atom["resseq"], atom["resname"], atom["name"])
             out_heavy[key] = out_heavy.get(key, 0) + 1
+            out_positions[key] = (atom["x"], atom["y"], atom["z"])
         for key, count in sorted(out_heavy.items()):
             extra = max(0, count - input_heavy.get(key, 0))
             if extra:
@@ -1048,6 +1138,24 @@ def prepare_proxy_receptor(pid: str, out_dir: Path, tool_bin: Path, raw_cif: Pat
                     added_oxt.append(f"{key[1]}:{key[0]}:{key[2]}")
                 else:
                     added_heavy.append({"resname": key[1], "resseq": key[0], "atom": key[2], "count": extra})
+        for key, before in sorted(input_positions.items()):
+            if key not in out_positions:
+                continue
+            retained_compared += 1
+            after = out_positions[key]
+            distance = math.dist(before, after)
+            if distance > 0.001:
+                retained_moved_atoms.append(
+                    {
+                        "resname": key[1],
+                        "resseq": key[0],
+                        "atom": key[2],
+                        "displacement_angstrom": round(distance, 4),
+                        "proxy_input_xyz": [round(value, 3) for value in before],
+                        "pdb2pqr_xyz": [round(value, 3) for value in after],
+                    }
+                )
+        retained_moved_atoms.sort(key=lambda item: (-item["displacement_angstrom"], item["resseq"], item["atom"]))
     receptor_atom_count = None
     if pdbqt_path.is_file():
         receptor_atom_count = sum(1 for line in pdbqt_path.read_text(encoding="utf-8").splitlines() if line.startswith("ATOM"))
@@ -1095,6 +1203,16 @@ def prepare_proxy_receptor(pid: str, out_dir: Path, tool_bin: Path, raw_cif: Pat
             "gaps_remaining_unmodeled": wave12_target.get("chain_gap_audit", []),
             "missing_residues_from_deposit": wave12_target.get("missing_residues_from_deposit", []),
             "pdb2pqr_rebuilt_atoms_are_proxy_repairs_only": True,
+            "retained_heavy_atom_displacements": {
+                "compared_heavy_atoms": retained_compared,
+                "moved_gt_0.001A_count": len(retained_moved_atoms),
+                "moved_gt_0.01A_count": sum(1 for item in retained_moved_atoms if item["displacement_angstrom"] > 0.01),
+                "moved_gt_0.1A_count": sum(1 for item in retained_moved_atoms if item["displacement_angstrom"] > 0.1),
+                "max_displacement_angstrom": max((item["displacement_angstrom"] for item in retained_moved_atoms), default=0.0),
+                "threshold_angstrom": 0.001,
+                "moved_atoms": retained_moved_atoms,
+                "note": "PDB2PQR moved/flipped these retained heavy atoms (e.g., GLN/ASN/HIS) during proxy preparation; contact metrics use the actual prepared proxy receptor coordinates, not raw mmCIF coordinates",
+            },
         },
         "receptor_pdbqt_atom_count": receptor_atom_count,
         "limitations": [
@@ -1305,7 +1423,10 @@ def run_proxy_docking(
     proxy_acceptance = False
     if receptors_ready and run_native:
         native_contact_reports = {pid: strict_json_load(REPO_ROOT / NATIVE_CONTACT_REPORTS[pid]) for pid in ("7D2V", "7D5B")}
-        receptor_coords = {pid: load_receptor_coordinates(pid) for pid in ("7D2V", "7D5B")}
+        receptor_coords = {
+            pid: load_proxy_receptor_coordinates(out_dir / receptor_records[pid]["files"]["proxy_pdbqt"])
+            for pid in ("7D2V", "7D5B")
+        }
         references = {pid: load_reference_geometry(pid) for pid in ("7D2V", "7D5B")}
         native_tasks = []
         for pid in ("7D2V", "7D5B"):
@@ -1339,6 +1460,7 @@ def run_proxy_docking(
                 "error": result["error"],
                 "pose_path": f"proxy_docking/native_redocking/{pid}_seed{task['seed']}_poses.pdbqt",
                 "pose_sha256": sha256_file(Path(task["pose_path"])) if Path(task["pose_path"]).is_file() else None,
+                "reused_existing_pose": bool(result.get("reused_existing_pose", False)),
                 "command": vina_command_description(
                     task,
                     receptor_records[pid]["files"]["proxy_pdbqt"],
@@ -1346,6 +1468,7 @@ def run_proxy_docking(
                     f"proxy_docking/native_redocking/{pid}_seed{task['seed']}_poses.pdbqt",
                 ),
                 "energies": [[round(value, 6) for value in row] for row in result.get("energies", [])],
+                "energies_unavailable_on_reuse": bool(result.get("reused_existing_pose", False) and not result.get("energies")),
                 "modes": [],
             }
             metrics_summary = None
@@ -1366,6 +1489,7 @@ def run_proxy_docking(
                     per_mode.append(metrics)
                 record["mode_count"] = len(per_mode)
                 record["modes"] = per_mode
+                record["pose_scores_kcal_per_mol"] = [item["vina_score_kcal_per_mol"] for item in per_mode]
                 best_rmsd = min(item["rmsd_heavy_symmetry_aware_angstrom"] for item in per_mode) if per_mode else None
                 passing_modes = [item["mode_index"] for item in per_mode if item["passes_proxy_redocking_criteria"]]
                 top_mode = per_mode[0] if per_mode else None
@@ -1483,10 +1607,12 @@ def run_proxy_docking(
                     "error": result["error"],
                     "pose_path": f"proxy_docking/screening/{task['registry_id']}_{task['pdb_id']}_seed{task['seed']}_poses.pdbqt",
                     "pose_sha256": sha256_file(pose_path) if pose_path.is_file() else None,
+                    "reused_existing_pose": bool(result.get("reused_existing_pose", False)),
                     "mode_count": mode_count,
                     "best_vina_score_kcal_per_mol": round(best_score, 3) if best_score is not None else None,
                     "all_mode_scores_kcal_per_mol": [round(value, 3) for value in all_scores],
                     "energies": [[round(value, 6) for value in row] for row in result.get("energies", [])],
+                    "energies_unavailable_on_reuse": bool(result.get("reused_existing_pose", False) and not result.get("energies")),
                     "command": vina_command_description(
                         task,
                         receptor_records[task["pdb_id"]]["files"]["proxy_pdbqt"],
@@ -1582,8 +1708,9 @@ def run_proxy_docking(
                 pose_path = Path(task["pose_path"])
                 mode_count = 0
                 best_score = None
+                all_scores: list[float] = []
                 if result["status"] == "completed" and pose_path.is_file():
-                    mode_count, best_score, _ = score_from_pose_file(pose_path)
+                    mode_count, best_score, all_scores = score_from_pose_file(pose_path)
                 confirmation_runs.append(
                     {
                         "registry_id": task["registry_id"],
@@ -1595,9 +1722,12 @@ def run_proxy_docking(
                         "error": result["error"],
                         "pose_path": f"proxy_docking/confirmation/{task['registry_id']}_{task['pdb_id']}_seed{task['seed']}_poses.pdbqt",
                         "pose_sha256": sha256_file(pose_path) if pose_path.is_file() else None,
+                        "reused_existing_pose": bool(result.get("reused_existing_pose", False)),
                         "mode_count": mode_count,
                         "best_vina_score_kcal_per_mol": round(best_score, 3) if best_score is not None else None,
+                        "all_mode_scores_kcal_per_mol": [round(value, 3) for value in all_scores],
                         "energies": [[round(value, 6) for value in row] for row in result.get("energies", [])],
+                        "energies_unavailable_on_reuse": bool(result.get("reused_existing_pose", False) and not result.get("energies")),
                         "command": vina_command_description(
                             task,
                             receptor_records[task["pdb_id"]]["files"]["proxy_pdbqt"],
@@ -1649,8 +1779,14 @@ def run_proxy_docking(
                         "procurement_priority_score": priority,
                     }
                 )
+            entry_by_id = {entry["registry_id"]: entry for entry in screening_entries}
             procurement_summary = sorted(
-                [item for item in confirmation_summary if item["procurement_priority_score"] is not None],
+                [
+                    item
+                    for item in confirmation_summary
+                    if item["procurement_priority_score"] is not None
+                    and int(entry_by_id[item["registry_id"]]["pains_alerts"]) == 0
+                ],
                 key=lambda item: (item["procurement_priority_score"], item["property_triage_score"], item["full_inchikey"]),
             )[: int(policy["ranking_policy"]["procurement_cap"])]
         elif eligible_confirmation:
@@ -1675,6 +1811,49 @@ def run_proxy_docking(
         if run["status"] == "completed" and run.get("mode_count", 1) > 0
     )
     proxy_failed_runs = proxy_actual_runs - proxy_completed_runs
+    all_run_records = list(native_runs) + list(screening_runs) + list(confirmation_runs)
+    reused_pose_runs = sum(1 for run in all_run_records if bool(run.get("reused_existing_pose", False)))
+    fresh_vina_runs = len(all_run_records) - reused_pose_runs
+    proxy_control_passed = bool(proxy_acceptance)
+    diagnostic_status = (
+        DIAGNOSTIC_AFTER_FAILED_PROXY_CONTROL
+        if not proxy_control_passed
+        else "proxy_control_passed_native_gate_unresolved"
+    )
+    panel_flags = {
+        "panel_type": "assay_calibration_panel",
+        "commercial_availability_verified": False,
+        "vendor_quote_and_identity_purity_review_required": True,
+        "animal_ready": False,
+        "diagnostic_status": diagnostic_status,
+        "decision_grade": False,
+        "candidate_promotion_allowed": False,
+        "proxy_control_passed": proxy_control_passed,
+        "historical_native_execution_rule_satisfied": False,
+        "candidate_proxy_results_decision_grade": False,
+    }
+    if isinstance(screening_summary, dict):
+        screening_summary["diagnostic_status"] = diagnostic_status
+        screening_summary["decision_grade"] = False
+        screening_summary["candidate_promotion_allowed"] = False
+        screening_summary["proxy_control_passed"] = proxy_control_passed
+    confirmation_summary = [
+        {**item, "diagnostic_status": diagnostic_status, "decision_grade": False, "candidate_promotion_allowed": False}
+        for item in confirmation_summary
+    ]
+    procurement_summary = [
+        {
+            **item,
+            "panel_type": "assay_calibration_panel",
+            "diagnostic_status": diagnostic_status,
+            "decision_grade": False,
+            "candidate_promotion_allowed": False,
+            "commercial_availability_verified": False,
+            "vendor_quote_and_identity_purity_review_required": True,
+            "animal_ready": False,
+        }
+        for item in procurement_summary
+    ]
     result = {
         "schema": f"{SCHEMA}-proxy-docking-results/1",
         "date": DATE,
@@ -1682,16 +1861,40 @@ def run_proxy_docking(
         "lane_name": "exploratory_proxy_docking_not_validated_native_redocking",
         "explicit_label": "proxy_redocking",
         "status": "proxy_redocking_completed_not_native_gate_cleared" if receptors_ready and native_runs else "proxy_redocking_failed_closed",
+        "diagnostic_status": diagnostic_status,
+        "decision_grade": False,
+        "candidate_promotion_allowed": False,
+        "proxy_control_passed": proxy_control_passed,
+        "historical_native_execution_rule_satisfied": False,
+        "candidate_proxy_results_decision_grade": False,
+        "historical_native_execution_rule": "either-side failure on either target => stop and do not interpret or promote candidates; completed exploratory candidate outputs after a failed proxy control are retained only as diagnostic_after_failed_proxy_control",
         "native_gate_cleared": False,
         "native_gate_status": "BACE2_EXPERIMENTAL_STATE_GEOMETRY_COMPLETE_PREPARATION_BLOCKED; 19 blockers remain unresolved; 0 eligible native states",
         "claim_flags": {
             "proxy_redocking_is_validated_native_redocking": False,
             "native_gate_cleared": False,
+            "proxy_control_passed": proxy_control_passed,
+            "historical_native_execution_rule_satisfied": False,
+            "decision_grade": False,
+            "candidate_promotion_allowed": False,
+            "candidate_proxy_results_decision_grade": False,
             "vina_score_is_measured_affinity": False,
             "docking_score_is_experimental_affinity": False,
             "docking_score_alone_promotes_candidate": False,
             "biological_efficacy_claimed": False,
             "animal_dosing_readiness_claimed": False,
+        },
+        "toolchain_versions": {
+            "original_observed_docking_toolchain": dict(ORIGINAL_TOOLCHAIN_VERSIONS),
+            "original_observed_note": "versions observed during initial Wave22 proxy-docking pose generation; committed pose files were retained and Vina was not executed in the final reuse rebuild",
+            "current_rebuild_observation": {
+                "python_series_pin": PYTHON_SERIES_PIN,
+                "receptor_preparation_tools_executed_in_this_rebuild": bool(receptors_ready),
+                "vina_executed_for_pose_generation_in_this_rebuild": fresh_vina_runs > 0,
+                "vina_runs_executed_in_this_rebuild": fresh_vina_runs,
+                "reused_pose_runs_in_this_rebuild": reused_pose_runs,
+                "actual_interpreter_patch_version_recorded_in": "noncanonical adjacent <dossier>.observed_runtime.json",
+            },
         },
         "receptor_origin_and_repairs": receptor_records,
         "receptors_ready": receptors_ready,
@@ -1719,7 +1922,11 @@ def run_proxy_docking(
             "runs": native_runs,
         },
         "candidate_screening": {
-            "label": "exploratory_proxy_screening_not_measured_affinity",
+            "label": "exploratory_proxy_screening_diagnostic_after_failed_proxy_control_not_measured_affinity",
+            "diagnostic_status": diagnostic_status,
+            "decision_grade": False,
+            "candidate_promotion_allowed": False,
+            "proxy_control_passed": proxy_control_passed,
             "screening_cap": int(policy["ranking_policy"]["screening_cap"]),
             "screening_seed": int(policy["proxy_docking"]["screening"]["seed"]),
             "exhaustiveness": int(policy["proxy_docking"]["screening"]["exhaustiveness"]),
@@ -1729,7 +1936,12 @@ def run_proxy_docking(
             "runs": screening_runs,
         },
         "candidate_confirmation": {
-            "label": "exploratory_proxy_confirmation_not_measured_affinity",
+            "label": "exploratory_proxy_four_seed_diagnostic_repeatability_after_failed_proxy_control_not_measured_affinity",
+            "diagnostic_status": diagnostic_status,
+            "decision_grade": False,
+            "candidate_promotion_allowed": False,
+            "proxy_control_passed": proxy_control_passed,
+            "prose_name": "four-seed diagnostic repeatability (not validated confirmation)",
             "confirmation_cap": int(policy["ranking_policy"]["confirmation_cap"]),
             "seeds": policy["proxy_docking"]["confirmation"]["seeds"],
             "exhaustiveness": int(policy["proxy_docking"]["confirmation"]["exhaustiveness"]),
@@ -1740,9 +1952,17 @@ def run_proxy_docking(
             "runs": confirmation_runs,
         },
         "procurement_ranking": procurement_summary,
+        "assay_calibration_panel": {
+            **panel_flags,
+            "no_purchase_made": True,
+            "not_validated_eye_drug_candidates": True,
+            "note": "Reframed as an assay calibration/control panel after failed proxy control; never animal-ready and not new validated eye-drug candidates",
+        },
         "actual_proxy_docking_runs": proxy_actual_runs,
         "completed_proxy_docking_runs": proxy_completed_runs,
         "failed_proxy_docking_runs": proxy_failed_runs,
+        "reused_existing_pose_runs_in_this_rebuild": reused_pose_runs,
+        "vina_runs_executed_in_this_rebuild": fresh_vina_runs,
         "historical_wave12_planned_native_runs": 80,
         "historical_wave12_actual_native_runs": 0,
         "run_count_semantics": "proxy-lane counts are separate from the historical Wave12 80 planned verubecestat native configurations and 0 actual runs",
@@ -1782,6 +2002,36 @@ def load_or_copy_docking_results(
     return result
 
 
+def procurement_literature_fields(entry: dict[str, Any]) -> dict[str, str]:
+    info = LITERATURE_ROLES.get(entry["source_name"], {"role": "no curated literature role asserted here; requires future assay", "citations": []})
+    return {
+        "literature_role": info["role"],
+        "literature_citations": ";".join(info["citations"]),
+        "measured_activity_claim_status": "requires_future_assay",
+    }
+
+
+def procurement_panel_fields(docking_results: dict[str, Any] | None) -> dict[str, str]:
+    if docking_results:
+        diagnostic_status = docking_results.get("diagnostic_status", DIAGNOSTIC_AFTER_FAILED_PROXY_CONTROL)
+        proxy_control_passed = bool(docking_results.get("proxy_control_passed", False))
+    else:
+        diagnostic_status = "property_only_lower_confidence_no_proxy_control"
+        proxy_control_passed = False
+    return {
+        "panel_type": "assay_calibration_panel",
+        "diagnostic_status": diagnostic_status,
+        "decision_grade": "false",
+        "proxy_control_passed": fmt_bool(proxy_control_passed),
+        "historical_native_execution_rule_satisfied": "false",
+        "candidate_proxy_results_decision_grade": "false",
+        "candidate_promotion_allowed": "false",
+        "commercial_availability_verified": "false",
+        "vendor_quote_and_identity_purity_review_required": "true",
+        "animal_ready": "false",
+    }
+
+
 def build_procurement_rows(
     ranked_rows: list[dict[str, Any]],
     docking_results: dict[str, Any] | None,
@@ -1790,15 +2040,27 @@ def build_procurement_rows(
     cap = int(policy["ranking_policy"]["procurement_cap"])
     ranked_by_id = {row["registry_id"]: row for row in ranked_rows}
     rows: list[dict[str, Any]] = []
-    tier = "property_only_lower_confidence"
+    panel_fields = procurement_panel_fields(docking_results)
+    purchase_hypothesis = "commercial purchase hypothesis for an inexpensive biochemical assay calibration/control panel (recombinant BACE2 concentration-response with BACE1 counter-screen); not animal-ready; not a validated eye-drug candidate"
     if docking_results and docking_results.get("procurement_ranking"):
-        tier = "proxy_docking_and_property_hypothesis"
+        tier = docking_results.get("diagnostic_status", DIAGNOSTIC_AFTER_FAILED_PROXY_CONTROL)
         screening_per_compound = docking_results.get("candidate_screening", {}).get("summary", {}).get("per_compound", {})
-        for rank, item in enumerate(docking_results["procurement_ranking"][:cap], start=1):
-            entry = ranked_by_id[item["registry_id"]]
+        selected = []
+        for item in docking_results["procurement_ranking"]:
+            entry = ranked_by_id.get(item["registry_id"])
+            if entry is None:
+                continue
+            if int(entry["pains_alerts"]) != 0:
+                continue
+            selected.append((item, entry))
+            if len(selected) >= cap:
+                break
+        for rank, (item, entry) in enumerate(selected, start=1):
             screening_item = screening_per_compound.get(item["registry_id"], {})
             rows.append(
                 {
+                    **panel_fields,
+                    **procurement_literature_fields(entry),
                     "procurement_rank": rank,
                     "registry_id": entry["registry_id"],
                     "source_name": entry["source_name"],
@@ -1831,15 +2093,18 @@ def build_procurement_rows(
                     "proxy_confirmation_bace2_minus_bace1_median_delta": item.get("bace2_minus_bace1_median_delta"),
                     "bace2_seed_score_range": item.get("bace2_seed_score_range"),
                     "procurement_priority_score": item.get("procurement_priority_score"),
-                    "purchase_hypothesis": "commercial purchase hypothesis for an inexpensive biochemical assay (recombinant BACE2 concentration-response with BACE1 counter-screen); not animal-ready",
-                    "allowed_claim_scope": "in_silico_triage_and_purchase_hypothesis_only",
+                    "purchase_hypothesis": purchase_hypothesis,
+                    "allowed_claim_scope": "in_silico_triage_and_assay_calibration_panel_hypothesis_only_not_animal_ready",
                 }
             )
     else:
+        tier = "property_only_lower_confidence"
         eligible = [row for row in ranked_rows if row["docking_eligible"] == "true" and int(row["pains_alerts"]) == 0]
         for rank, entry in enumerate(eligible[:cap], start=1):
             rows.append(
                 {
+                    **panel_fields,
+                    **procurement_literature_fields(entry),
                     "procurement_rank": rank,
                     "registry_id": entry["registry_id"],
                     "source_name": entry["source_name"],
@@ -1872,8 +2137,8 @@ def build_procurement_rows(
                     "proxy_confirmation_bace2_minus_bace1_median_delta": "",
                     "bace2_seed_score_range": "",
                     "procurement_priority_score": entry["property_triage_score"],
-                    "purchase_hypothesis": "commercial purchase hypothesis for an inexpensive biochemical assay (recombinant BACE2 concentration-response with BACE1 counter-screen); not animal-ready",
-                    "allowed_claim_scope": "in_silico_triage_and_purchase_hypothesis_only",
+                    "purchase_hypothesis": purchase_hypothesis,
+                    "allowed_claim_scope": "in_silico_triage_and_assay_calibration_panel_hypothesis_only_not_animal_ready",
                 }
             )
     return rows, tier
@@ -1914,6 +2179,19 @@ PROCUREMENT_FIELDS = [
     "procurement_priority_score",
     "purchase_hypothesis",
     "allowed_claim_scope",
+    "panel_type",
+    "diagnostic_status",
+    "decision_grade",
+    "proxy_control_passed",
+    "historical_native_execution_rule_satisfied",
+    "candidate_proxy_results_decision_grade",
+    "candidate_promotion_allowed",
+    "commercial_availability_verified",
+    "vendor_quote_and_identity_purity_review_required",
+    "animal_ready",
+    "literature_role",
+    "literature_citations",
+    "measured_activity_claim_status",
 ]
 
 
@@ -1940,6 +2218,60 @@ def external_resources_document(policy: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def build_laboratory_handoff(policy: dict[str, Any]) -> str:
+    roles = [
+        ("NB-360", "literature dual BACE1/BACE2 inhibitor and PMEL/hair-depigmentation positive control", "https://doi.org/10.1038/srep21917"),
+        ("CNP520 / umibecestat", "BACE1-selective pigmentation-sparing comparator", "https://doi.org/10.15252/emmm.201809316 ; https://doi.org/10.1021/acs.jmedchem.1c01300"),
+        ("compound6", "exact paired BACE1/BACE2 structural control; no pigmentation role inferred", "no pigmentation role inferred here; measured activity requires future assay"),
+        ("verubecestat", "exact paired structural control; no selectivity inference from proxy scores", "measured activity/selectivity requires future assay"),
+    ]
+    lines = [
+        "# Wave 22 laboratory handoff — assay calibration/control panel and staged ocular path",
+        "",
+        "**Status: `diagnostic_after_failed_proxy_control` — diagnostic only after a failed proxy control.** The historical native receptor gate remains UNSATISFIED and all 19 Wave13 blockers remain unresolved. Candidate screening, four-seed diagnostic repeatability and the panel below were retained as exploratory artifacts; `decision_grade=false`, `candidate_promotion_allowed=false`. No compound was purchased. No animal dose or animal-ready claim is made.",
+        "",
+        "## Assay calibration/control panel",
+        "",
+        "This is an **assay_calibration_panel**, not a set of new validated eye-drug candidates. `commercial_availability_verified=false`; `vendor_quote_and_identity_purity_review_required=true`; `animal_ready=false`. Literature roles are context only; measured activity and selectivity must come from future assays.",
+        "",
+        "| Compound | Literature context / control role | Citations |",
+        "|---|---|---|",
+    ]
+    for name, role, cites in roles:
+        lines.append(f"| {name} | {role} | {cites} |")
+    lines += [
+        "",
+        "## Low-budget staged sequence",
+        "",
+        "1. **Vendor/QC:** verify identity, purity and certificates for the panel; obtain quotes before purchase (no purchase has been made).",
+        "2. **Recombinant BACE2/BACE1 concentration-response:** run recombinant enzyme concentration-response assays with BACE1 counter-screen and include interference, aggregation/detergent-sensitivity and aspartyl-protease control checks. A computational score is not measured affinity.",
+        "3. **Pigmented-cell PMEL/melanin/viability/washout:** use pigmented cells with PMEL, melanin content, viability and washout readouts, plus BACE2-dependence controls. Do not treat a proxy score or literature role as demonstrated pigmentation activity.",
+        "4. **Primary adult human iris stromal melanocytes or human iris organ culture:** only after biochemical and pigmented-cell signal; use qualified providers and appropriate donor consent/ethics for human tissue.",
+        "5. **Formulation/exposure/melanin-binding/ocular tolerance:** evaluate formulation compatibility, exposure, melanin binding and ocular tolerance. OECD TG437 (BCOP) and TG438 (ICE) are acute corneal irritation assays, **not iris efficacy assays**.",
+        "6. **IACUC-approved in vivo study with ARRIVE/3Rs:** only after earlier gates; use species-appropriate ocular plan, IACUC/ethics approval, ARRIVE reporting and NC3Rs 3Rs. No animal dose is derived from this computation; require qualified providers for tissue/animal work.",
+        "",
+        "## Interpretation cautions",
+        "",
+        "- Species differences matter; rodent, rabbit, non-human primate and human ocular responses are not interchangeable.",
+        "- Reversibility may be slow or uncertain; washout and durability require direct measurement.",
+        "- Gross iris color is not an adequate early endpoint by itself; use molecular, cellular and pigment readouts before relying on appearance.",
+        "- BCOP OECD TG437 and ICE TG438 are acute corneal irritation tests, not iris efficacy or pigmentation assays.",
+        "- No direct animal dosing, animal-ready status, efficacy, safety, selectivity, clinical or human-use claim follows from the computation.",
+        "",
+        "## Authoritative citations",
+        "",
+    ]
+    for label, url in LAB_HANDOFF_CITATIONS:
+        lines.append(f"- {label}: {url}")
+    handoff_cfg = policy.get("proxy_docking", {}).get("laboratory_handoff", {})
+    if handoff_cfg.get("required_citations"):
+        for url in handoff_cfg["required_citations"]:
+            if url not in [item[1] for item in LAB_HANDOFF_CITATIONS]:
+                lines.append(f"- Required citation: {url}")
+    lines.append("")
+    return "\n".join(lines)
+
+
 def build_report(
     count_info: dict[str, Any],
     ranked_rows: list[dict[str, Any]],
@@ -1952,8 +2284,16 @@ def build_report(
     counts = count_info["counts"]
     source_counts = count_info["source_counts"]
     selected = [row for row in ranked_rows if row["docking_screening_selected"] == "true"]
+    diagnostic_status = (
+        docking_results.get("diagnostic_status", DIAGNOSTIC_AFTER_FAILED_PROXY_CONTROL)
+        if docking_results
+        else "property_only_lower_confidence_no_proxy_control"
+    )
+    proxy_control_passed = bool(docking_results.get("proxy_control_passed", False)) if docking_results else False
     lines = [
         "# Wave 22 — BACE compound triage and Colab route",
+        "",
+        "> **Historical native gate remains UNSATISFIED; the proxy redocking control failed.** The historical execution rule requires both targets and all seeds to pass; proxy redocking acceptance is `false`. All candidate screening, four-seed diagnostic repeatability and the assay calibration/control panel below were produced after this failed proxy control and are **`diagnostic_after_failed_proxy_control`**: `decision_grade=false`, `candidate_promotion_allowed=false`, `proxy_control_passed=false`, `historical_native_execution_rule_satisfied=false`, `candidate_proxy_results_decision_grade=false`. All 19 Wave13 blockers remain unresolved; no native gate was cleared. Vina scores are diagnostic scoring-function values, never measured affinity.",
         "",
         "AI-assisted computational triage of existing SMILES-bearing inventories. No compound was purchased, no wet-lab assay was run, and no animal was used. Computation prioritizes compounds; it does not establish biological efficacy or animal dosing readiness.",
         "",
@@ -1975,7 +2315,7 @@ def build_report(
         "",
         "## Ranking policy (predeclared before docking outcomes)",
         "",
-        f"Property triage score: `{policy['ranking_policy']['property_triage_score_formula']}`. Ties: property score, full InChIKey, registry id. Screening cap `{policy['ranking_policy']['screening_cap']}`, confirmation cap `{policy['ranking_policy']['confirmation_cap']}`, procurement cap `{policy['ranking_policy']['procurement_cap']}`.",
+        f"Property triage score: `{policy['ranking_policy']['property_triage_score_formula']}`. Ties: property score, full InChIKey, registry id. Screening cap `{policy['ranking_policy']['screening_cap']}`, four-seed diagnostic repeatability cap `{policy['ranking_policy']['confirmation_cap']}`, calibration-panel cap `{policy['ranking_policy']['procurement_cap']}`. Screening selection requires `docking_eligible=true`; procurement/panel selection requires `pains_alerts=0` on both docked and fallback paths.",
         "",
         "The BACE-reference Tanimoto term is a structural-context heuristic only and never an activity inheritance claim. Vina scoring-function values in the proxy lane are not measured affinity and are never used alone for promotion.",
         "",
@@ -2011,25 +2351,26 @@ def build_report(
         "",
         "## Exploratory proxy docking lane (not validated native redocking)",
         "",
-        "The proxy lane explicitly uses repaired/proxy 7D2V/7D5B chain-A receptor states. All 19 Wave13 blockers, unmodeled gaps, 7D5B altloc A/B resolution and water choices remain limitations; `native_gate_cleared=false`. The lane is named `proxy_redocking` and is not `validated_native_redocking`.",
+        "The proxy lane explicitly uses repaired/proxy 7D2V/7D5B chain-A receptor states. All 19 Wave13 blockers, unmodeled gaps, 7D5B altloc A/B resolution and water choices remain limitations; `native_gate_cleared=false`. The lane is named `proxy_redocking` and is not `validated_native_redocking`. Required and native contact metrics are computed against the actual prepared proxy receptor heavy-atom coordinates (not raw mmCIF coordinates), with symmetry-aware maximization over the same ligand automorphisms used for RMSD.",
         "",
     ]
     if docking_results is None:
-        lines.append("**Proxy docking was not executed in this dossier.** The procurement list below is property-only and labeled lower confidence.")
+        lines.append("**Proxy docking was not executed in this dossier.** The panel below is property-only and labeled lower confidence.")
     else:
         rec = docking_results["receptor_origin_and_repairs"]
         lines.append("### Proxy receptor preparation")
         for pid, record in rec.items():
             repairs = record["repairs"]
+            disp = repairs["retained_heavy_atom_displacements"]
             lines.append(
-                f"- `{pid}` ({record['target']}): {record['status']}; raw `{record['origin']['raw_mmcif']}` SHA-256 `{record['origin']['raw_mmcif_sha256']}`; selected heavy-atom rows {record['origin']['selected_heavy_atom_rows']}; altloc residues {len(record['origin']['altloc_residues'])}; PDB2PQR rebuilt heavy atoms (excluding OXT) {repairs['rebuilt_missing_heavy_atom_count_excluding_oxt']}; OXT added {repairs['added_oxt_count']}; hydrogens {repairs['hydrogen_count']}; receptor PDBQT atoms {record['receptor_pdbqt_atom_count']}. Waters excluded; gaps remain unmodeled; proxy repairs only."
+                f"- `{pid}` ({record['target']}): {record['status']}; raw `{record['origin']['raw_mmcif']}` SHA-256 `{record['origin']['raw_mmcif_sha256']}`; selected heavy-atom rows {record['origin']['selected_heavy_atom_rows']}; altloc residues {len(record['origin']['altloc_residues'])}; PDB2PQR rebuilt heavy atoms (excluding OXT) {repairs['rebuilt_missing_heavy_atom_count_excluding_oxt']}; OXT added {repairs['added_oxt_count']}; hydrogens {repairs['hydrogen_count']}; retained heavy atoms compared {disp['compared_heavy_atoms']}; moved >0.001 A {disp['moved_gt_0.001A_count']} (max {disp['max_displacement_angstrom']} A); receptor PDBQT atoms {record['receptor_pdbqt_atom_count']}. Waters excluded; gaps remain unmodeled; proxy repairs only."
             )
         native = docking_results["native_redocking"]
         lines += [
             "",
             "### Native-ligand proxy redocking control (66F)",
             "",
-            f"Runs attempted/completed/failed: {native['runs_attempted']}/{native['runs_completed']}/{native['runs_failed']} (2 targets x 4 seeds; exhaustiveness {native['exhaustiveness']}, n_poses {native['n_poses']}). Same-frame symmetry-aware heavy-atom RMSD cutoff 2.0 A; required catalytic contacts 6 per target at 4.0 A. Proxy acceptance under existing criteria: `{str(native['proxy_redocking_acceptance_under_existing_criteria']).lower()}`; this never clears the native gate.",
+            f"Historical native execution rule: either-side failure => stop and do not interpret or promote candidates. Proxy control passed: `{str(proxy_control_passed).lower()}`. Runs attempted/completed/failed: {native['runs_attempted']}/{native['runs_completed']}/{native['runs_failed']} (2 targets x 4 seeds; exhaustiveness {native['exhaustiveness']}, n_poses {native['n_poses']}). Same-frame symmetry-aware heavy-atom RMSD cutoff 2.0 A; required catalytic contacts 6 per target at 4.0 A. Proxy acceptance under existing criteria: `{str(native['proxy_redocking_acceptance_under_existing_criteria']).lower()}`; `historical_native_execution_rule_satisfied=false`; this never clears the native gate.",
             "",
             "| Target | Runs completed | All seeds passed proxy criteria | Best RMSD (A) |",
             "|---|---:|---|---:|",
@@ -2051,13 +2392,15 @@ def build_report(
             )
         lines += [
             "",
-            "Per-seed detail is retained in `proxy_docking_results.json` with every mode, score, RMSD, required-contact distance and pose SHA-256.",
+            "Per-seed detail is retained in `proxy_docking_results.json` with every mode, score, symmetry-aware RMSD, required-contact distance, native-contact recovery, reuse flag and pose SHA-256. All 64 retained pose sets were reused for this dossier rebuild; Vina was not executed during reuse, and per-run `reused_existing_pose=true` / `energies_unavailable_on_reuse=true` flags record that pose-total scores are derived from retained poses without inventing force-field components.",
             "",
         ]
         screening = docking_results["candidate_screening"]
         screening_summary = screening.get("summary", {})
         lines += [
-            "### Candidate proxy screening (top docking-ready compounds, one predeclared seed)",
+            "### Candidate proxy screening — DIAGNOSTIC ONLY after failed proxy control",
+            "",
+            f"Label: `{screening.get('label')}`; diagnostic status `{screening.get('diagnostic_status')}`; `decision_grade=false`; `candidate_promotion_allowed=false`; `proxy_control_passed=false`; `historical_native_execution_rule_satisfied=false`; `candidate_proxy_results_decision_grade=false`.",
             "",
             f"Screening runs attempted/completed/failed: {screening_summary.get('runs_attempted', len(screening.get('runs', [])))}/{screening_summary.get('runs_completed', 0)}/{screening_summary.get('runs_failed', 0)}; compound count {screening_summary.get('compound_count', screening.get('screening_cap'))}; seed {screening.get('screening_seed', policy['proxy_docking']['screening']['seed'])}.",
             "",
@@ -2065,7 +2408,7 @@ def build_report(
         per_compound = screening_summary.get("per_compound", {})
         if per_compound:
             lines += [
-                "| Registry | Name | BACE1 proxy Vina score | BACE2 proxy Vina score | BACE2-BACE1 delta | Confirmation priority |",
+                "| Registry | Name | BACE1 proxy Vina score | BACE2 proxy Vina score | BACE2-BACE1 delta | Diagnostic ranking score |",
                 "|---|---|---:|---:|---:|---:|",
             ]
             for rid, item in sorted(per_compound.items(), key=lambda kv: (kv[1]["confirmation_priority_score"] is None, kv[1]["confirmation_priority_score"] or 0.0, kv[1]["full_inchikey"])):
@@ -2075,45 +2418,54 @@ def build_report(
         confirmation = docking_results["candidate_confirmation"]
         lines += [
             "",
-            f"### Four-seed proxy confirmation (up to cap {confirmation['confirmation_cap']})",
+            f"### Four-seed diagnostic repeatability (cap {confirmation['confirmation_cap']}; not validated confirmation)",
             "",
-            f"Performed: `{str(confirmation['performed']).lower()}`; runs attempted {len(confirmation['runs'])}.",
+            f"Label: `{confirmation.get('label')}`; prose name: four-seed diagnostic repeatability (not validated confirmation). Performed: `{str(confirmation['performed']).lower()}`; runs attempted {len(confirmation['runs'])}; diagnostic only after failed proxy control (`decision_grade=false`, `candidate_promotion_allowed=false`).",
             "",
         ]
         if confirmation["summary"]:
             lines += [
-                "| Registry | Name | Seeds BACE1/BACE2 | Median BACE1 | Median BACE2 | Delta | Range | Procurement priority |",
+                "| Registry | Name | Seeds BACE1/BACE2 | Median BACE1 | Median BACE2 | Delta | Range | Diagnostic ranking score |",
                 "|---|---|---:|---:|---:|---:|---:|---:|",
             ]
             for item in sorted(confirmation["summary"], key=lambda x: (x["procurement_priority_score"] is None, x["procurement_priority_score"] or 0.0, x["full_inchikey"])):
                 lines.append(
                     f"| {item['registry_id']} | {item['source_name']} | {item['seeds_completed_bace1']}/{item['seeds_completed_bace2']} | {item['median_bace1_vina_score_kcal_per_mol']} | {item['median_bace2_vina_score_kcal_per_mol']} | {item['bace2_minus_bace1_median_delta']} | {item['bace2_seed_score_range']} | {item['procurement_priority_score']} |"
                 )
+        tool = docking_results.get("toolchain_versions", {})
+        orig = tool.get("original_observed_docking_toolchain", {})
+        cur = tool.get("current_rebuild_observation", {})
         lines += [
             "",
-            f"New proxy-lane actual runs total: {docking_results['actual_proxy_docking_runs']} attempted ({docking_results['completed_proxy_docking_runs']} completed, {docking_results['failed_proxy_docking_runs']} failed). Separate from historical Wave12 80 planned / 0 actual native runs.",
+            f"New proxy-lane actual runs total: {docking_results['actual_proxy_docking_runs']} attempted ({docking_results['completed_proxy_docking_runs']} completed, {docking_results['failed_proxy_docking_runs']} failed); runs reused in final rebuild: {docking_results.get('reused_existing_pose_runs_in_this_rebuild')}; Vina runs executed in final rebuild: {docking_results.get('vina_runs_executed_in_this_rebuild')}. Original observed toolchain: {json.dumps(orig, sort_keys=True)}; current rebuild: {json.dumps(cur, sort_keys=True)}. Separate from historical Wave12 80 planned / 0 actual native runs.",
         ]
     lines += [
         "",
-        "## Biochemical assay procurement shortlist",
+        "## Assay calibration/control panel (previously procurement shortlist)",
         "",
-        f"Evidence tier: `{procurement_tier}`. This table is limited to **commercial purchase hypotheses for inexpensive biochemical assays**; none of these entries is animal-ready.",
+        f"Evidence tier: `{procurement_tier}`. **No purchase was made.** This table is a **`assay_calibration_panel`** limited to purchase hypotheses for inexpensive biochemical assay calibration/controls; `commercial_availability_verified=false`, `vendor_quote_and_identity_purity_review_required=true`, `animal_ready=false`. It is not a set of new validated eye-drug candidates. All rows carry `diagnostic_status={diagnostic_status}`, `decision_grade=false`, `candidate_promotion_allowed=false`, `proxy_control_passed=false`, `historical_native_execution_rule_satisfied=false`, `candidate_proxy_results_decision_grade=false`.",
         "",
-        "| Rank | Registry | Name | Inventory | InChIKey | Score | Tier | Purchase hypothesis |",
-        "|---:|---|---|---|---|---:|---|---|",
+        "| Rank | Registry | Name | Inventory | InChIKey | Score | Tier | Literature role | Purchase hypothesis |",
+        "|---:|---|---|---|---|---:|---|---|---|",
     ]
     for row in procurement_rows:
         lines.append(
-            f"| {row['procurement_rank']} | {row['registry_id']} | {row['source_name']} | {row['source_inventory']} | `{row['full_inchikey']}` | {row['procurement_priority_score']} | {row['docking_evidence_tier']} | {row['purchase_hypothesis']} |"
+            f"| {row['procurement_rank']} | {row['registry_id']} | {row['source_name']} | {row['source_inventory']} | `{row['full_inchikey']}` | {row['procurement_priority_score']} | {row['docking_evidence_tier']} | {row.get('literature_role', '')} | {row['purchase_hypothesis']} |"
         )
     lines += [
         "",
-        "## Staged handoff",
+        "## Laboratory handoff (separate receipted file)",
         "",
-        "1. **Commercial purchase only:** buy a small set of assay-grade compounds based on the shortlist above. No biological claim is implied.",
-        "2. **Recombinant BACE2 concentration-response with BACE1 counter-screen:** inexpensive biochemical assays plus interference/aggregation controls (e.g., detergent sensitivity, time-dependence, redox/fluorescence interference as appropriate). A Vina score is not measured affinity.",
-        "3. **Adult human iris melanocytes:** only after biochemical signal, test PMEL/pigment/viability/washout phenotypes in adult human iris melanocytes. Cell results are not automatically in vivo efficacy.",
-        "4. **Only then ex vivo/in vivo ocular studies:** species-appropriate ocular plan with formulation, exposure, ocular toxicity, IACUC/ethics approval and ARRIVE/3Rs reporting. No direct animal dosing follows from this computation.",
+        "See [`laboratory_handoff.md`](laboratory_handoff.md) for the low-budget staged sequence, literature roles, interpretation cautions and authoritative citations. No direct animal dosing is derived from computation. BCOP OECD TG437 and ICE TG438 are acute corneal irritation assays, not iris efficacy. Require qualified providers for human tissue and animal work.",
+        "",
+        "## Staged handoff summary",
+        "",
+        "1. **Vendor/QC:** identity, purity, certificates and quotes; no purchase made.",
+        "2. **Recombinant BACE2/BACE1 concentration-response:** plus interference/aggregation/aspartyl-protease controls; measured activity requires future assay.",
+        "3. **Pigmented-cell PMEL/melanin/viability/washout:** plus BACE2-dependence controls.",
+        "4. **Primary adult human iris stromal melanocytes or iris organ culture:** only after biochemical and cell signal; qualified providers/ethics required.",
+        "5. **Formulation/exposure/melanin-binding/ocular tolerance:** BCOP OECD TG437 and ICE TG438 are acute corneal irritation assays, not iris efficacy.",
+        "6. **IACUC-approved in vivo study with ARRIVE/3Rs:** only after earlier gates; species differences, slow/uncertain reversibility and gross iris color limitations apply. No animal dose or animal-ready claim.",
         "",
         "## External model/resource state",
         "",
@@ -2123,41 +2475,24 @@ def build_report(
         "",
         "## Claim boundaries",
         "",
-        "No claim is made for biological efficacy, measured BACE inhibition/selectivity, PMEL, pigmentation, iris activity, reversibility, safety, animal dosing readiness, or clinical use. See `external_resources.json`, `proxy_docking_results.json` and `receipt.json` for machine-readable claim flags and provenance.",
+        "No claim is made for biological efficacy, measured BACE inhibition/selectivity, PMEL, pigmentation, iris activity, reversibility, safety, animal dosing readiness, or clinical use. See `laboratory_handoff.md`, `external_resources.json`, `proxy_docking_results.json` and `receipt.json` for machine-readable claim flags and provenance.",
         "",
     ]
     return "\n".join(lines)
 
 
 def provenance_documents(out_dir: Path, docking_results: dict[str, Any] | None, policy_sha: str) -> dict[str, bytes]:
-    try:
-        import rdkit
-
-        rdkit_version = rdkit.__version__
-    except Exception:
-        rdkit_version = "unknown"
-    versions = {
-        "python": platform_python_version(),
-        "rdkit": rdkit_version,
-        "auto_dock_vina": "1.2.7" if docking_results else "not_executed_by_driver",
-        "meeko": "0.8.0" if docking_results else "not_executed_by_driver",
-        "pdb2pqr": "3.8.0" if docking_results else "not_executed_by_driver",
-        "gemmi": "0.7.5_if_available_else_stdlib_parser" if docking_results else "not_executed_by_driver",
-    }
     environment = {
         "schema": f"{SCHEMA}-environment/1",
         "date": DATE,
         "wave": WAVE,
-        "python": versions["python"],
-        "rdkit": versions["rdkit"],
-        "platform": sys.platform,
-        "toolchain": {
-            "vina": versions["auto_dock_vina"],
-            "meeko": versions["meeko"],
-            "pdb2pqr": versions["pdb2pqr"],
-            "gemmi": versions["gemmi"],
-        },
-        "tool_location": "disposable /tmp/kilo/bace-wave12/venv (untracked; verified before use)" if docking_results else "offline triage only",
+        "python_series_pin": PYTHON_SERIES_PIN,
+        "python_patch_version_in_canonical_outputs": False,
+        "observed_runtime_note": "exact interpreter patch/platform is recorded only in the noncanonical adjacent <dossier>.observed_runtime.json; it is intentionally excluded from hashed canonical outputs for cross-patch byte-identical regeneration",
+        "rdkit": ORIGINAL_TOOLCHAIN_VERSIONS["rdkit"],
+        "toolchain_pins": dict(ORIGINAL_TOOLCHAIN_VERSIONS),
+        "toolchain_note": "pinned versions observed during the original Wave22 proxy-docking pose generation; final dossier rebuild reused committed Vina poses and reran receptor preparation only",
+        "docking_results_present": bool(docking_results),
         "credentials_used": False,
         "hosted_inference_used": False,
         "network_used_by_driver": False,
@@ -2167,12 +2502,13 @@ def provenance_documents(out_dir: Path, docking_results: dict[str, Any] | None, 
         "date": DATE,
         "wave": WAVE,
         "offline_triage_generation": "python analysis/run_bace_compound_triage.py --execute",
-        "proxy_docking_execution": "python analysis/run_bace_compound_triage.py --execute --run-proxy-docking --tool-bin /tmp/kilo/bace-wave12/venv/bin",
+        "proxy_docking_execution": "python analysis/run_bace_compound_triage.py --execute --run-proxy-docking --tool-bin <docking-tool-venv-bin>",
+        "final_reuse_rebuild": "python analysis/run_bace_compound_triage.py --execute --run-proxy-docking --reuse-existing-docking --tool-bin <docking-tool-venv-bin> --max-workers 4",
         "offline_verification": "python analysis/verify_bace_compound_triage.py --offline --receipt-sha256 <release-receipt-sha256> --mutation-tests --json",
-        "focused_tests": "python -m unittest analysis.test_bace_compound_triage -v",
+        "focused_tests": "python -B -m unittest analysis.test_bace_compound_triage -v",
         "policy_path": POLICY_REL,
         "policy_sha256": policy_sha,
-        "docking_commands_recorded_in": "proxy_docking_results.json receptor_origin_and_repairs[*].commands and each run command",
+        "docking_commands_recorded_in": "proxy_docking_results.json receptor_origin_and_repairs[*].commands, per-run command blocks, and reuse flags",
         "no_automatic_hosted_endpoint_retries": True,
     }
     return {
@@ -2181,10 +2517,45 @@ def provenance_documents(out_dir: Path, docking_results: dict[str, Any] | None, 
     }
 
 
-def platform_python_version() -> str:
+def observed_runtime_document(docking_results: dict[str, Any] | None) -> dict[str, Any]:
+    import importlib.metadata
     import platform
 
-    return platform.python_version()
+    def installed(distribution: str) -> str | None:
+        try:
+            return importlib.metadata.version(distribution)
+        except Exception:
+            return None
+
+    try:
+        import rdkit
+
+        rdkit_version = rdkit.__version__
+    except Exception:
+        rdkit_version = None
+    return {
+        "schema": f"{SCHEMA}-observed-runtime/1",
+        "canonical": False,
+        "note": "Noncanonical observed runtime for this execution; excluded from dossier receipt and canonical byte-identical comparison. Exact interpreter patch is allowed to vary here.",
+        "python_version": platform.python_version(),
+        "python_implementation": platform.python_implementation(),
+        "python_series": ".".join(platform.python_version_tuple()[:2]),
+        "platform": platform.platform(),
+        "rdkit": rdkit_version,
+        "installed_docking_tool_distributions": {
+            "vina": installed("vina"),
+            "meeko": installed("meeko"),
+            "pdb2pqr": installed("pdb2pqr"),
+            "gemmi": installed("gemmi"),
+        },
+        "docking_results_present": bool(docking_results),
+    }
+
+
+def write_observed_runtime(out_dir: Path, docking_results: dict[str, Any] | None) -> Path:
+    note_path = out_dir.parent / f"{out_dir.name}.observed_runtime.json"
+    note_path.write_bytes(json_bytes(observed_runtime_document(docking_results)))
+    return note_path
 
 
 def build_receipt(
@@ -2218,9 +2589,15 @@ def build_receipt(
     proxy_runs = docking_results["actual_proxy_docking_runs"] if docking_results else 0
     proxy_completed = docking_results["completed_proxy_docking_runs"] if docking_results else 0
     proxy_failed = docking_results["failed_proxy_docking_runs"] if docking_results else 0
+    proxy_control_passed = bool(docking_results.get("proxy_control_passed", False)) if docking_results else False
+    diagnostic_status = (
+        docking_results.get("diagnostic_status", DIAGNOSTIC_AFTER_FAILED_PROXY_CONTROL)
+        if docking_results
+        else "property_only_lower_confidence_no_proxy_control"
+    )
     status = (
-        "BACE_COMPOUND_TRIAGE_PROXY_DOCKING_COMPLETE_NOT_NATIVE_GATE_CLEARED"
-        if docking_results and docking_results.get("actual_proxy_docking_runs", 0) > 0
+        "BACE_COMPOUND_TRIAGE_DIAGNOSTIC_AFTER_FAILED_PROXY_CONTROL"
+        if docking_results and docking_results.get("actual_proxy_docking_runs", 0) > 0 and not proxy_control_passed
         else "BACE_COMPOUND_TRIAGE_PROPERTY_ONLY_LOWER_CONFIDENCE"
     )
     receipt = {
@@ -2237,8 +2614,33 @@ def build_receipt(
         "counts": counts,
         "source_counts": count_info["source_counts"],
         "source_inventory_sha256": {item["key"]: item["sha256"] for item in policy["source_inventories"]},
+        "diagnostic_status": diagnostic_status,
+        "decision_grade": False,
+        "candidate_promotion_allowed": False,
+        "proxy_control_passed": proxy_control_passed,
+        "historical_native_execution_rule_satisfied": False,
+        "candidate_proxy_results_decision_grade": False,
+        "historical_native_execution_rule": "either-side failure on either target => stop and do not interpret or promote candidates",
+        "assay_calibration_panel": {
+            "panel_type": "assay_calibration_panel",
+            "commercial_availability_verified": False,
+            "vendor_quote_and_identity_purity_review_required": True,
+            "animal_ready": False,
+            "no_purchase_made": True,
+            "not_validated_eye_drug_candidates": True,
+            "diagnostic_status": diagnostic_status,
+            "decision_grade": False,
+            "candidate_promotion_allowed": False,
+            "panel_rows": len(procurement_rows),
+        },
+        "laboratory_handoff": {
+            "path": "laboratory_handoff.md",
+            "generated_and_receipted": True,
+            "citations_required": True,
+        },
         "procurement_candidate_count": len(procurement_rows),
         "procurement_evidence_tier": procurement_tier,
+        "procurement_panel_is_assay_calibration_panel": True,
         "docking": {
             "proxy_lane_name": "exploratory_proxy_docking_not_validated_native_redocking",
             "proxy_docking_executed": bool(docking_results and docking_results.get("actual_proxy_docking_runs", 0) > 0),
@@ -2249,6 +2651,14 @@ def build_receipt(
             "candidate_screening_runs_attempted": docking_results["candidate_screening"]["summary"].get("runs_attempted", 0) if docking_results else 0,
             "candidate_confirmation_runs_attempted": len(docking_results["candidate_confirmation"]["runs"]) if docking_results else 0,
             "proxy_redocking_acceptance_under_existing_criteria": bool(docking_results and docking_results["native_redocking"]["proxy_redocking_acceptance_under_existing_criteria"]),
+            "proxy_control_passed": proxy_control_passed,
+            "historical_native_execution_rule_satisfied": False,
+            "candidate_proxy_results_decision_grade": False,
+            "decision_grade": False,
+            "candidate_promotion_allowed": False,
+            "diagnostic_status": diagnostic_status,
+            "reused_existing_pose_runs_in_this_rebuild": docking_results.get("reused_existing_pose_runs_in_this_rebuild", 0) if docking_results else 0,
+            "vina_runs_executed_in_this_rebuild": docking_results.get("vina_runs_executed_in_this_rebuild", 0) if docking_results else 0,
             "native_gate_cleared": False,
             "actual_runs_are_separate_from_historical_wave12": True,
             "proxy_results_path": "proxy_docking_results.json" if docking_results else None,
@@ -2270,7 +2680,14 @@ def build_receipt(
             "existing_unified_counts_expected": {"runs": 14, "outputs": 85, "tracked_input_pins": 21},
             "unified_wave_receipt_counts_modified": False,
         },
-        "claim_flags": policy["claim_flags"],
+        "claim_flags": {
+            **policy["claim_flags"],
+            "proxy_control_passed": proxy_control_passed,
+            "historical_native_execution_rule_satisfied": False,
+            "decision_grade": False,
+            "candidate_promotion_allowed": False,
+            "candidate_proxy_results_decision_grade": False,
+        },
         "external_model_status": policy["external_model_status"],
         "expected_file_inventory": sorted(outputs.keys()),
         "outputs": outputs,
@@ -2319,6 +2736,7 @@ def execute(out_dir: Path, run_docking: bool, tool_bin: Path | None, max_workers
     ]
     (out_dir / "duplicates_excluded.csv").write_bytes(csv_bytes(duplicate_fields, duplicates))
     (out_dir / "external_resources.json").write_bytes(json_bytes(external_resources_document(policy)))
+    (out_dir / "laboratory_handoff.md").write_text(build_laboratory_handoff(policy), encoding="utf-8")
     report_text = build_report(count_info, ranked_rows, duplicates, procurement_rows, procurement_tier, docking_results, policy)
     (out_dir / "report.md").write_text(report_text, encoding="utf-8")
     provenance = provenance_documents(out_dir, docking_results, policy_sha)
@@ -2328,6 +2746,7 @@ def execute(out_dir: Path, run_docking: bool, tool_bin: Path | None, max_workers
         target.write_bytes(data)
     receipt = build_receipt(out_dir, policy, policy_sha, count_info, docking_results, procurement_rows, procurement_tier)
     (out_dir / "receipt.json").write_bytes(json_bytes(receipt))
+    write_observed_runtime(out_dir, docking_results)
     return receipt
 
 

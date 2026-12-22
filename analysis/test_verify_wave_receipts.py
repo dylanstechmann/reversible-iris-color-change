@@ -20,7 +20,7 @@ if str(ANALYSIS_DIR) not in sys.path:
 import verify_wave_receipts as mod
 
 WAVE20_RECEIPT_SHA256 = "16b9a3fd2d19e329c80cbef95d4a33e49d7701fa7931efde930521682352cc26"
-WAVE22_RECEIPT_SHA256 = "9674f9fe94743d98323a01fbb25f6db4bda4a99ca5a3df470c458309402d1326"
+WAVE22_RECEIPT_SHA256 = "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76"
 
 
 def _write_synthetic_run(
@@ -423,6 +423,18 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertEqual(receipt["historical_wave12"]["planned_native_configurations"], 80)
         self.assertEqual(receipt["historical_wave12"]["actual_native_runs"], 0)
         self.assertFalse(receipt["docking"]["native_gate_cleared"])
+        self.assertEqual(receipt["status"], "BACE_COMPOUND_TRIAGE_DIAGNOSTIC_AFTER_FAILED_PROXY_CONTROL")
+        self.assertEqual(receipt["diagnostic_status"], "diagnostic_after_failed_proxy_control")
+        self.assertFalse(receipt["decision_grade"])
+        self.assertFalse(receipt["candidate_promotion_allowed"])
+        self.assertFalse(receipt["proxy_control_passed"])
+        self.assertFalse(receipt["historical_native_execution_rule_satisfied"])
+        self.assertFalse(receipt["candidate_proxy_results_decision_grade"])
+        self.assertEqual(receipt["assay_calibration_panel"]["panel_type"], "assay_calibration_panel")
+        self.assertFalse(receipt["assay_calibration_panel"]["animal_ready"])
+        self.assertEqual(receipt["docking"]["reused_existing_pose_runs_in_this_rebuild"], 64)
+        self.assertEqual(receipt["docking"]["vina_runs_executed_in_this_rebuild"], 0)
+        self.assertIn("laboratory_handoff.md", receipt["outputs"])
         result = self.committed_success()
         self.assertTrue(result["ok"], msg=result["errors"])
         self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))

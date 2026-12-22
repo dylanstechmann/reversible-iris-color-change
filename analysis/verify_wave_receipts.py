@@ -102,7 +102,7 @@ ADDITIVE_WAVE22_COMPOUND_TRIAGE_SPECS = (
         "name": "bace_compound_triage",
         "run": "bace-compound-triage-run-2026-12-22",
         "verifier": "verify_bace_compound_triage.py",
-        "receipt_sha256": "9674f9fe94743d98323a01fbb25f6db4bda4a99ca5a3df470c458309402d1326",
+        "receipt_sha256": "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76",
     },
 )
 
