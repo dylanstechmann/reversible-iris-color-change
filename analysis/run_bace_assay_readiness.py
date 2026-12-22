@@ -78,6 +78,7 @@ STAGE_IDS = [
     "preflight_solubility_stock_dmso_enzyme_linearity",
     "pilot_primary_bace2",
     "pilot_bace1_counter_screen",
+    "narrow_3fold_refinement_around_transition",
     "independent_repeat",
     "compound_only_autofluorescence",
     "free_fluorophore_quench_inner_filter",
@@ -211,11 +212,94 @@ def load_and_validate_sources(repo_root: Path) -> dict[str, Any]:
     return policy
 
 
-def dilution_series(policy: dict[str, Any]) -> list[float]:
-    top = float(policy["dilution"]["top_nominal_uM"])
-    fold = float(policy["dilution"]["fold"])
-    points = int(policy["dilution"]["points"])
+def test_compound_series(policy: dict[str, Any]) -> list[float]:
+    cfg = policy["dilution"]["test_compound_pilot"]
+    top = float(cfg["top_nominal_uM"])
+    fold = float(cfg["fold"])
+    points = int(cfg["points"])
+    series = [round(top / (fold ** index), 6) for index in range(points)]
+    if abs(series[-1] - float(cfg["bottom_nominal_uM"])) > 1e-9:
+        raise ValueError("test-compound pilot dilution bottom drift")
+    return series
+
+
+def reference_series(policy: dict[str, Any], target: str) -> list[float]:
+    conf = policy["assay_targets"][target]
+    top = float(conf["reference_curve_top_uM"])
+    fold = float(conf["reference_curve_fold"])
+    points = int(conf["reference_curve_points"])
     return [round(top / (fold ** index), 6) for index in range(points)]
+
+
+def reference_feasibility(policy: dict[str, Any], target: str) -> dict[str, Any]:
+    conf = policy["assay_targets"][target]
+    layout = policy["plate_layout"]
+    series = reference_series(policy, target)
+    max_volume_uL = float(layout["conservative_max_well_volume_uL"])
+    theoretical_curve_sum = sum(
+        float(conf["reference_curve_top_uM"]) / (float(conf["reference_curve_fold"]) ** index)
+        for index in range(int(conf["reference_curve_points"]))
+    )
+    curve_nmol = 2.0 * theoretical_curve_sum * (max_volume_uL / 1000.0)
+    fixed_nmol = 8.0 * float(conf["reference_fixed_control_uM"]) * (max_volume_uL / 1000.0)
+    required_nmol = curve_nmol + fixed_nmol
+    supplied_calc = float(conf["reference_stock_concentration_uM"]) * float(conf["reference_supplied_volume_uL"]) / 1000.0
+    if abs(supplied_calc - float(conf["reference_supplied_nmol"])) > 1e-9:
+        raise ValueError(f"{target} reference supplied nmol arithmetic drift")
+    if required_nmol > float(conf["reference_required_nmol_bound"]) + 1e-9:
+        raise ValueError(f"{target} reference required nmol exceeds conservative bound")
+    if required_nmol > supplied_calc + 1e-9:
+        raise ValueError(f"{target} reference required nmol exceeds supplied amount")
+    if abs(float(conf["reference_tds_control_uM"]) - float(conf["reference_curve_top_uM"])) > 1e-9:
+        raise ValueError(f"{target} reference curve top differs from TDS control concentration")
+    if abs(float(conf["reference_tds_control_uM"]) - float(conf["reference_fixed_control_uM"])) > 1e-9:
+        raise ValueError(f"{target} fixed reference control differs from TDS control concentration")
+    final_dmso = float(policy["dilution"]["final_dmso_percent"])
+    stock_uM = float(conf["reference_stock_concentration_uM"])
+    dmso_top = float(conf["reference_curve_top_uM"]) / stock_uM * 100.0
+    dmso_fixed = float(conf["reference_fixed_control_uM"]) / stock_uM * 100.0
+    if abs(dmso_top - float(conf["reference_dmso_from_stock_at_top_percent"])) > 1e-9:
+        raise ValueError(f"{target} reference DMSO at curve top arithmetic drift")
+    if abs(dmso_fixed - float(conf["reference_dmso_from_stock_at_fixed_control_percent"])) > 1e-9:
+        raise ValueError(f"{target} reference DMSO at fixed control arithmetic drift")
+    if dmso_top > final_dmso + 1e-9 or dmso_fixed > final_dmso + 1e-9:
+        raise ValueError(f"{target} reference stock DMSO exceeds final constant DMSO limit")
+    topup = final_dmso - dmso_top
+    if abs(topup - float(conf["reference_dmso_topup_to_constant_final_percent"])) > 1e-9:
+        raise ValueError(f"{target} reference DMSO top-up arithmetic drift")
+    return {
+        "target": target,
+        "inhibitor": conf["reference_inhibitor"],
+        "tds_source": conf["reference_inhibitor_source"],
+        "stock_concentration_uM": stock_uM,
+        "supplied_volume_uL": float(conf["reference_supplied_volume_uL"]),
+        "supplied_nmol": supplied_calc,
+        "tds_control_uM": float(conf["reference_tds_control_uM"]),
+        "curve_top_uM": float(conf["reference_curve_top_uM"]),
+        "fixed_control_concentration_uM": float(conf["reference_fixed_control_uM"]),
+        "curve_points": int(conf["reference_curve_points"]),
+        "curve_fold": float(conf["reference_curve_fold"]),
+        "curve_concentrations_uM": series,
+        "fixed_controls": 8,
+        "replicates": 2,
+        "conservative_max_well_volume_uL": max_volume_uL,
+        "reference_curve_nmol_duplicate": round(curve_nmol, 6),
+        "fixed_controls_nmol": round(fixed_nmol, 6),
+        "required_nmol_conservative": round(required_nmol, 6),
+        "required_nmol_conservative_bound": float(conf["reference_required_nmol_bound"]),
+        "headroom_nmol": round(supplied_calc - required_nmol, 6),
+        "feasible_within_supplied": bool(required_nmol <= supplied_calc),
+        "feasibility_established_from_tds_now": True,
+        "status": "confirmed_feasible_from_target_specific_tds_supplied_amounts",
+        "reference_stock_solvent": conf["reference_stock_solvent"],
+        "dmso_from_stock_at_curve_top_percent": round(dmso_top, 6),
+        "dmso_from_stock_at_fixed_control_percent": round(dmso_fixed, 6),
+        "final_dmso_percent": final_dmso,
+        "dmso_topup_percent": round(topup, 6),
+        "dmso_check_passed": True,
+        "tds_volume_controls_if_lower": bool(conf["reference_tds_volume_controls_if_lower"]),
+        "volume_rule": "Conservative max 100 uL/well capacity arithmetic; actual TDS/kit well volume and supplied volume control if lower.",
+    }
 
 
 def build_plate(
@@ -226,22 +310,26 @@ def build_plate(
     policy: dict[str, Any],
     compounds_by_key: dict[str, dict[str, Any]],
     reagents_by_key: dict[str, dict[str, Any]],
-    series: list[float],
 ) -> dict[str, Any]:
     layout = policy["plate_layout"]
     rows = list(layout["rows"])
     columns = list(layout["columns"])
     target_conf = policy["assay_targets"][target]
     dmso = float(policy["dilution"]["final_dmso_percent"])
-    curve_columns: dict[int, tuple[dict[str, Any], int]] = {}
+    test_series = test_compound_series(policy)
+    target_reference_series = reference_series(policy, target)
+    ref_feas = reference_feasibility(policy, target)
+    curve_columns: dict[int, tuple[dict[str, Any], int, list[float]]] = {}
     for curve in curves:
+        dilution_kind = curve.get("dilution_kind", "test_compound_broad_5fold")
+        curve_series = target_reference_series if dilution_kind == "reference_target_3fold" else test_series
         for idx, column in enumerate(curve["columns"]):
-            curve_columns[int(column)] = (curve, idx + 1)
+            curve_columns[int(column)] = (curve, idx + 1, curve_series)
     well_map: dict[tuple[str, int], dict[str, Any]] = {}
     for row_idx, row in enumerate(rows):
         for column in columns:
             if column in curve_columns:
-                curve, replicate = curve_columns[column]
+                curve, replicate, curve_series = curve_columns[column]
                 if curve["role"] == "kit_reference_curve":
                     compound_name = target_conf["reference_inhibitor"]
                     reference = True
@@ -256,7 +344,7 @@ def build_plate(
                     "curve_id": curve["curve_id"],
                     "compound_key": curve["compound_key"],
                     "compound_name": compound_name,
-                    "concentration_uM": series[row_idx],
+                    "concentration_uM": curve_series[row_idx],
                     "concentration_point_index": row_idx + 1,
                     "replicate": replicate,
                     "dmso_percent": dmso,
@@ -313,7 +401,7 @@ def build_plate(
                     base.update({
                         "compound_key": "kit_reference_inhibitor",
                         "compound_name": target_conf["reference_inhibitor"],
-                        "concentration_uM": float(layout["fixed_reference_control_nominal_uM"]),
+                        "concentration_uM": float(target_conf["reference_fixed_control_uM"]),
                         "concentration_point_index": None,
                         "replicate": row_idx + 1,
                         "enzyme_present": True,
@@ -383,6 +471,12 @@ def build_plate(
         "target": target,
         "design_status": "designed_not_executed",
         "plate_format": "96-well",
+        "plate_specification": {
+            **layout["plate_specification"],
+            "plate_type": layout["plate_specification"]["description"],
+            "required_for_anaspec_assay": True,
+            "not_supplied_by_anaspec": True,
+        },
         "rows": rows,
         "columns": columns,
         "assay_kit": {
@@ -397,9 +491,14 @@ def build_plate(
         "reference_inhibitor": {
             "name": target_conf["reference_inhibitor"],
             "source": target_conf["reference_inhibitor_source"],
-            "supplied_quantity_confirmed": False,
-            "quantity_gate": layout["kit_reference_curve_quantity_gate"],
+            "supplied_quantity_confirmed": True,
+            "curve_top_uM": float(target_conf["reference_curve_top_uM"]),
+            "fixed_control_concentration_uM": float(target_conf["reference_fixed_control_uM"]),
+            "feasibility_status": ref_feas["status"],
+            "feasibility_established_from_tds_now": True,
+            "tds_volume_controls_if_lower": True,
         },
+        "reference_feasibility": ref_feas,
         "fluorescent_reference": target_conf["fluorescent_reference"],
         "readout": {
             "excitation_nm": target_conf["excitation_nm"],
@@ -410,15 +509,19 @@ def build_plate(
             "final_dmso_percent": dmso,
             "constant_across_all_wells": True,
             "max_final_dmso_percent": float(policy["dilution"]["max_final_dmso_percent"]),
+            "reference_dmso_from_stock_percent": ref_feas["dmso_from_stock_at_curve_top_percent"],
+            "reference_dmso_topup_percent": ref_feas["dmso_topup_percent"],
+            "reference_dmso_check_passed": ref_feas["dmso_check_passed"],
         },
-        "top_nominal_uM": float(policy["dilution"]["top_nominal_uM"]),
-        "top_nominal_gate": policy["dilution"]["top_nominal_gate"],
-        "nominal_well_volume_uL": float(layout["nominal_well_volume_uL"]),
+        "top_nominal_uM": float(policy["dilution"]["test_compound_pilot"]["top_nominal_uM"]),
+        "top_nominal_gate": policy["dilution"]["test_compound_pilot"]["top_nominal_gate"],
+        "nominal_well_volume_uL": float(layout["conservative_max_well_volume_uL"]),
         "nominal_well_volume_note": layout["nominal_well_volume_note"],
         "curves": [
             {
                 "curve_id": curve["curve_id"],
                 "role": curve["role"],
+                "dilution_kind": curve.get("dilution_kind", "test_compound_broad_5fold"),
                 "compound_key": curve["compound_key"],
                 "compound_name": (
                     target_conf["reference_inhibitor"]
@@ -426,15 +529,19 @@ def build_plate(
                     else compounds_by_key[curve["compound_key"]]["display_name"]
                 ),
                 "columns": list(curve["columns"]),
-                "concentrations_uM": list(series),
+                "concentrations_uM": (
+                    target_reference_series
+                    if curve.get("dilution_kind") == "reference_target_3fold"
+                    else test_series
+                ),
                 "replicate_columns": {"duplicate_1": curve["columns"][0], "duplicate_2": curve["columns"][1]},
                 "well_count": 16,
-                "supplied_quantity_gate": layout["kit_reference_curve_quantity_gate"] if curve["role"] == "kit_reference_curve" else "",
+                "reference_feasibility_status": ref_feas["status"] if curve["role"] == "kit_reference_curve" else "",
             }
             for curve in curves
         ],
         "role_counts": role_counts,
-        "layout_notes": "Rows A-H are the 8-point 3-fold concentration series (top to bottom); paired columns are duplicate wells. Columns 1-8 are curves and columns 9-12 are controls (8 wells each).",
+        "layout_notes": "Rows A-H are the 8-point 5-fold broad-range test-compound series for compound curves (10 uM -> 0.128 nM), or the target-specific 8-point 3-fold reference series in pilot columns 7-8 (BACE2 top 0.5 uM; BACE1 top 0.25 uM); paired columns are duplicate wells. Columns 1-8 are curves and columns 9-12 are controls (8 wells each). Fixed reference control is target-specific (0.5 uM BACE2 / 0.25 uM BACE1).",
         "row_column_grid": grid,
         "row_column_grid_key": "cell label = compound_or_kitref_pointindex_replicate; control columns show role",
         "wells": wells,
@@ -446,20 +553,24 @@ def build_assay_design(
     compounds_by_key: dict[str, dict[str, Any]],
     reagents_by_key: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
-    series = dilution_series(policy)
+    test_series = test_compound_series(policy)
     layout = policy["plate_layout"]
+    reference_design = {
+        target: reference_feasibility(policy, target)
+        for target in ("BACE2", "BACE1")
+    }
     pilot_targets = ["BACE2", "BACE1"]
     expansion_targets = ["BACE2", "BACE1"]
     plates = []
     for target in pilot_targets:
         plates.append(build_plate(
             f"pilot_{target.lower()}", "pilot", target, layout["pilot_curves"],
-            policy, compounds_by_key, reagents_by_key, series,
+            policy, compounds_by_key, reagents_by_key,
         ))
     for target in expansion_targets:
         plates.append(build_plate(
             f"compound6_expansion_{target.lower()}", "compound6_expansion", target, layout["expansion_curves"],
-            policy, compounds_by_key, reagents_by_key, series,
+            policy, compounds_by_key, reagents_by_key,
         ))
     total_wells = sum(len(plate["wells"]) for plate in plates)
     stages = []
@@ -486,7 +597,7 @@ def build_assay_design(
             "compounds": ["NB360", "CNP520", "verubecestat"],
             "targets": ["BACE2", "BACE1"],
             "plate_ids": ["pilot_bace2", "pilot_bace1"],
-            "design": "3 compound curves + kit-reference curve (64 wells) + 32 control wells per plate",
+            "design": "3 test-compound broad 5-fold curves + target-specific kit-reference 3-fold curve (64 wells) + 32 control wells per plate",
             "budget_scope": "initial three-compound chemical subtotal plus BACE2-only or matched BACE1+BACE2 reagent catalog subtotal; see budget.json",
         },
         "compound6_expansion": {
@@ -494,16 +605,28 @@ def build_assay_design(
             "compounds": ["NB360", "CNP520", "verubecestat", "compound6"],
             "targets": ["BACE2", "BACE1"],
             "plate_ids": ["compound6_expansion_bace2", "compound6_expansion_bace1"],
-            "design": "4 compound curves (64 wells) + 32 control wells per plate",
+            "design": "4 test-compound broad 5-fold curves (64 wells) + 32 control wells per plate, with narrow 3-fold refinement around any interpretable transition",
             "gate": "Resolve compound6 exact identity/COA/purity/availability/lead time/shipping and solubility/DMSO feasibility before execution; no automatic substitution of the peptide or unconfirmed listing.",
         },
-        "dilution_series": {
-            "points": int(policy["dilution"]["points"]),
-            "fold": float(policy["dilution"]["fold"]),
-            "top_nominal_uM": float(policy["dilution"]["top_nominal_uM"]),
-            "concentrations_uM": series,
-            "top_nominal_gate": policy["dilution"]["top_nominal_gate"],
-            "required_stock_concentration_mM_for_top_nominal_at_1pct_dmso": float(policy["dilution"]["required_stock_concentration_mM_for_top_nominal_at_1pct_dmso"]),
+        "dilution_design": {
+            "test_compound_pilot": {
+                "points": int(policy["dilution"]["test_compound_pilot"]["points"]),
+                "fold": float(policy["dilution"]["test_compound_pilot"]["fold"]),
+                "top_nominal_uM": float(policy["dilution"]["test_compound_pilot"]["top_nominal_uM"]),
+                "bottom_nominal_uM": float(policy["dilution"]["test_compound_pilot"]["bottom_nominal_uM"]),
+                "bottom_nominal_nM": float(policy["dilution"]["test_compound_pilot"]["bottom_nominal_nM"]),
+                "concentrations_uM": test_series,
+                "series_note": policy["dilution"]["test_compound_pilot"]["series_note"],
+                "top_nominal_gate": policy["dilution"]["test_compound_pilot"]["top_nominal_gate"],
+                "required_stock_concentration_mM_for_top_nominal_at_1pct_dmso": float(policy["dilution"]["test_compound_pilot"]["required_stock_concentration_mM_for_top_nominal_at_1pct_dmso"]),
+            },
+            "narrow_refinement": {
+                "points": int(policy["dilution"]["narrow_refinement"]["points"]),
+                "fold": float(policy["dilution"]["narrow_refinement"]["fold"]),
+                "adaptive_window": bool(policy["dilution"]["narrow_refinement"]["adaptive_window"]),
+                "status": policy["dilution"]["narrow_refinement"]["status"],
+                "top_bottom_rule": policy["dilution"]["narrow_refinement"]["top_bottom_rule"],
+            },
             "replicate_wells": int(policy["dilution"]["replicates"]),
             "final_dmso_percent": float(policy["dilution"]["final_dmso_percent"]),
             "max_final_dmso_percent": float(policy["dilution"]["max_final_dmso_percent"]),
@@ -511,26 +634,34 @@ def build_assay_design(
             "dmso_note": policy["dilution"]["dmso_note"],
             "concentration_control_note": policy["dilution"]["concentration_control_note"],
         },
+        "reference_inhibitor_design": reference_design,
+        "plate_specification": {
+            **layout["plate_specification"],
+            "required_for_anaspec_assay": True,
+            "not_supplied_by_anaspec": True,
+            "source_status": "separately_sourced_unknown_price",
+        },
         "control_definitions": {
             "vehicle_control": "Enzyme + substrate + constant 1.0% DMSO; no test compound (8 wells/plate).",
             "no_enzyme_control": "Substrate + constant 1.0% DMSO; no enzyme (8 wells/plate).",
             "substrate_blank": "Buffer + constant 1.0% DMSO; no enzyme and no substrate (8 wells/plate).",
-            "reference_control": "Enzyme + substrate + kit reference inhibitor at fixed nominal concentration + constant 1.0% DMSO (8 wells/plate).",
+            "reference_control": "Enzyme + substrate + target-specific kit reference inhibitor (0.5 uM beta-secretase inhibitor IV for BACE2; 0.25 uM LY2886721 for BACE1) + constant 1.0% DMSO (8 wells/plate).",
         },
         "control_columns": {key: int(value) for key, value in layout["control_columns"].items()},
-        "kit_reference_curve_quantity_gate": layout["kit_reference_curve_quantity_gate"],
+        "reference_feasibility_rule": layout["reference_feasibility_rule"],
         "acceptance_criteria": policy["acceptance_criteria"],
         "stages": stages,
         "stages_required": len([stage for stage in stages if stage["required"]]),
-        "not_one_kit_for_full_program": "BACE1 and BACE2 kits supply only the primary matched fluorimetric readout; independent repeat, autofluorescence, free-fluorophore quench/inner-filter, absorbance pre-read, +/-0.01% Triton aggregation, time-dependence, cathepsin D counter-screen and orthogonal LC-MS/absorbance confirmation are separate stages with their own reagent needs.",
+        "not_one_kit_for_full_program": "BACE1 and BACE2 kits supply only the primary matched fluorimetric readout; narrow 3-fold refinement, independent repeat, autofluorescence, free-fluorophore quench/inner-filter, absorbance pre-read, +/-0.01% Triton aggregation, time-dependence, cathepsin D counter-screen and orthogonal LC-MS/absorbance confirmation are separate stages with their own reagent needs. AnaSpec kits do not supply the required black, flat-bottom, non-binding-surface 96-well assay plates.",
         "raw_data_schema": policy["raw_data_schema"],
         "method_citations": policy["method_citations"],
         "limitations": [
             "All activity/status fields are designed_not_executed; measured_ic50_count=0; no selectivity, efficacy or animal-dose claim is made.",
             "Public listings are observed list prices, not quotes or verified purchasing availability; institutional purchaser/COA/quote confirmation is required.",
             "BACE2 kit AS-72225 contains NO enzyme; R&D Systems 4097-ASB-020 is mandatory in addition.",
-            "Nominal top 10 uM is gated on solubility and stock/DMSO feasibility; final DMSO is constant and <=1%.",
-            "Kit reference inhibitor quantity for a full curve requires vendor/TDS confirmation; do not assume sufficient material.",
+            "Test-compound pilot uses 8-point 5-fold broad-range 10 uM -> 0.128 nM then 8-point 3-fold narrow refinement around any interpretable transition; nominal top 10 uM is gated on solubility and stock/DMSO feasibility; final DMSO is constant and <=1%.",
+            "Reference inhibitor feasibility is established now from target-specific TDS supplied amounts and conservative max 100 uL/well arithmetic (BACE2 <=0.55 nmol of 0.75 nmol; BACE1 <=0.275 nmol of 2.5 nmol); actual TDS/kit volume controls if lower.",
+            "AnaSpec AS-71144 and AS-72225 do not supply plates; design requires black, flat-bottom, non-binding-surface 96-well assay plates sourced separately.",
             "The lower-cost BPS 71656 BACE1 kit is a non-matched Ex/Em 320/405 alternative and is not included in matched-readout subtotals.",
             "One 20 ug R&D BACE2 vial is nominally only 9.6 ug per 96-well plate at 100 ng/well before dead volume; repeat/expansion quantities are not in the catalog subtotal.",
         ],
@@ -548,7 +679,9 @@ def build_assay_design(
             "curve_wells_per_plate_pilot": 64,
             "curve_wells_per_plate_expansion": 64,
             "control_wells_per_plate": 32,
-            "dilution_points": int(policy["dilution"]["points"]),
+            "dilution_points": int(policy["dilution"]["test_compound_pilot"]["points"]),
+            "pilot_dilution_fold": float(policy["dilution"]["test_compound_pilot"]["fold"]),
+            "narrow_refinement_fold": float(policy["dilution"]["narrow_refinement"]["fold"]),
             "replicate_wells": int(policy["dilution"]["replicates"]),
             "stages_required": len([stage for stage in stages if stage["required"]]),
         },
@@ -860,7 +993,7 @@ def build_budget(policy: dict[str, Any], compounds_by_key: dict[str, dict[str, A
         "excluded_and_unknown": list(policy["budget"]["excluded_and_unknown"]),
         "all_in_delivered_total_usd": None,
         "all_in_delivered_total_note": policy["budget"]["all_in_delivered_total_note"],
-        "separate_subtotal_only_warning": "Do not sum separate subtotals as an all-in delivered total; reagent shipping, tax/duty, consumables, repeats, interference/orthogonal stages, CRO setup and labor are excluded/unknown.",
+        "separate_subtotal_only_warning": "Do not sum separate subtotals as an all-in delivered total; reagent shipping, tax/duty, black flat-bottom non-binding-surface 96-well plates (not supplied by AnaSpec), other consumables, repeats, refinement/interference/orthogonal stages, CRO setup and labor are excluded/unknown.",
         "committed_spend_usd": 0,
         "quotes_sent": 0,
         "quotes_received": 0,
@@ -1015,7 +1148,10 @@ def build_readiness_packet(
     c6 = budget["compound6_expansion"]
     fallback = budget["fallback_three_compound_chemical"]
     alt = budget["non_matched_readout_alternative"]
-    series = design["dilution_series"]["concentrations_uM"]
+    test_series = design["dilution_design"]["test_compound_pilot"]["concentrations_uM"]
+    narrow = design["dilution_design"]["narrow_refinement"]
+    ref_design = design["reference_inhibitor_design"]
+    plate_spec = design["plate_specification"]
     lines: list[str] = []
     lines.append("# Wave 23 BACE assay readiness packet — 2026-12-22")
     lines.append("")
@@ -1111,23 +1247,37 @@ def build_readiness_packet(
     lines.append("- **BACE2 enzyme is mandatory:** AnaSpec AS-72225 contains NO enzyme; R&D Systems 4097-ASB-020 recombinant human BACE2 (20 ug, $527, NS0-derived, >=95%, stated 70 pmol/min/ug, carrier free) is mandatory in addition.")
     lines.append("- AS-72225 TDS names R&D4097-AS-020 at 100 ng/well; loading is provisional pending enzyme-linearity confirmation.")
     lines.append("- BACE1 AS-71144 and BACE2 AS-72225 are the matched Ex/Em 490/520 readout pair; DMSO <=1%. BPS 71656 is a lower-cost non-matched-readout alternative.")
-    lines.append("- If supplied reference inhibitor quantity is insufficient for an 8-point duplicate curve or fixed control, require vendor/TDS confirmation rather than assuming.")
+    lines.append("- **Plates are not supplied by AnaSpec:** specify black, flat-bottom, non-binding-surface 96-well assay plates, sourced separately; plates are included in unknown/excluded consumable costs and sourcing requirements.")
+    lines.append("")
+    lines.append("### Reference inhibitor feasibility (target-specific TDS; established now, not deferred)")
+    lines.append("")
+    for target in ("BACE2", "BACE1"):
+        ref = ref_design[target]
+        lines.append(
+            f"- **{target} — {ref['inhibitor']}:** TDS supplies {ref['stock_concentration_uM']:g} uM x {ref['supplied_volume_uL']:g} uL = {ref['supplied_nmol']:g} nmol; TDS control, reference curve top and 8 fixed controls all use {ref['tds_control_uM']:g} uM. "
+            f"Duplicate 8-point 3-fold curve ({', '.join(str(v) for v in ref['curve_concentrations_uM'])} uM) + 8 fixed controls at conservative max {ref['conservative_max_well_volume_uL']:g} uL/well requires {ref['required_nmol_conservative']:.6f} nmol (bound <= {ref['required_nmol_conservative_bound']:g} nmol), within {ref['supplied_nmol']:g} nmol supplied (headroom {ref['headroom_nmol']:.6f} nmol). "
+            f"Reference stock DMSO at {ref['curve_top_uM']:g} uM from {ref['stock_concentration_uM']:g} uM DMSO stock = {ref['dmso_from_stock_at_curve_top_percent']:g}% (top-up {ref['dmso_topup_percent']:g}% to constant {ref['final_dmso_percent']:g}%). Feasible: `{ref['status']}`; actual TDS/kit volume controls if lower."
+        )
     lines.append("")
     lines.append("## Assay design: 96-well maps and controls")
     lines.append("")
-    lines.append("- Pilot: 3 compounds (NB360, CNP520, verubecestat) + kit-reference curve = 64 curve wells; 32 control wells; BACE2 and BACE1 plates.")
-    lines.append("- Later compound6 expansion: 4 compound curves (adds compound6) = 64 curve wells; 32 control wells; BACE2 and BACE1 plates; gated on compound6 identity/COA/purity/availability/solubility.")
-    lines.append("- Dilution series: 8-point 3-fold, duplicate wells, nominal top 10 uM only after solubility and stock/DMSO feasibility (1 mM stock needed for 10 uM at 1% DMSO). Constant final DMSO 1.0% in all wells; never >1%. Actual enzyme/substrate concentrations controlled by kit instructions and enzyme linearity.")
-    lines.append("- Series (uM): " + ", ".join(str(value) for value in series) + ".")
-    lines.append("- Controls per plate (columns 9-12): vehicle 8, no-enzyme 8, substrate blank 8, fixed kit-reference/assay control 8.")
-    lines.append("- Raw data schema requires: reader files, per-well CSV, plate map, enzyme/substrate/reagent lots, buffer/pH, DMSO, time/temp logs and fit/QC table (see assay_design.json).")
+    lines.append("- Plate specification: **black, flat-bottom, non-binding-surface 96-well assay plates**; AnaSpec kits do not supply plates; source separately (unknown/excluded consumable cost).")
+    lines.append("- Pilot: 3 test compounds (NB360, CNP520, verubecestat) + target-specific kit-reference curve = 64 curve wells; 32 control wells; BACE2 and BACE1 plates.")
+    lines.append("- Later compound6 expansion: 4 test-compound curves (adds compound6) = 64 curve wells; 32 control wells; BACE2 and BACE1 plates; gated on compound6 identity/COA/purity/availability/solubility.")
+    lines.append(f"- Test-compound pilot dilution: 8-point {design['dilution_design']['test_compound_pilot']['fold']:g}-fold broad-range series {design['dilution_design']['test_compound_pilot']['top_nominal_uM']:g} uM -> {design['dilution_design']['test_compound_pilot']['bottom_nominal_uM']:g} uM ({design['dilution_design']['test_compound_pilot']['bottom_nominal_nM']:g} nM), duplicate wells; nominal top 10 uM only after solubility and stock/DMSO feasibility (1 mM stock needed for 10 uM at 1% DMSO). Constant final DMSO 1.0% in all wells; never >1%. Actual enzyme/substrate concentrations controlled by kit instructions and enzyme linearity.")
+    lines.append(f"- Narrow refinement: {narrow['points']}-point {narrow['fold']:g}-fold refinement around any interpretable pilot transition (`{narrow['status']}`) before IC50/selectivity claims.")
+    lines.append("- Test-compound pilot series (uM): " + ", ".join(str(value) for value in test_series) + ".")
+    lines.append(f"- Reference curves (pilot columns 7-8): target-specific 8-point 3-fold top 0.5 uM BACE2 beta-secretase inhibitor IV / 0.25 uM BACE1 LY2886721; fixed reference controls use the same target-specific concentration (0.5 uM BACE2 / 0.25 uM BACE1).")
+    lines.append("- Controls per plate (columns 9-12): vehicle 8, no-enzyme 8, substrate blank 8, target-specific fixed kit-reference/assay control 8.")
+    lines.append("- Raw data schema requires: reader files, per-well CSV, plate map, enzyme/substrate/reagent lots, buffer/pH, DMSO, time/temp logs, plate type and fit/QC table (see assay_design.json).")
     lines.append("")
     for plate in design["plates"]:
+        ref = plate["reference_feasibility"]
         lines.append(f"### Plate `{plate['plate_id']}` — {plate['target']} ({plate['stage']})")
         lines.append("")
-        lines.append(f"Kit: {plate['assay_kit']['vendor']} {plate['assay_kit']['catalog_number']}; enzyme source: " +
+        lines.append(f"Plate type: {plate['plate_specification']['description']} (not supplied by AnaSpec). Kit: {plate['assay_kit']['vendor']} {plate['assay_kit']['catalog_number']}; enzyme source: " +
                      (f"{plate['enzyme_source']['vendor']} {plate['enzyme_source']['catalog_number']} (mandatory add-on)" if plate['enzyme_source']['mandatory_addon'] else f"included in {plate['assay_kit']['catalog_number']} kit") +
-                     f"; reference inhibitor: {plate['reference_inhibitor']['name']}; readout Ex/Em {plate['readout']['excitation_nm']}/{plate['readout']['emission_nm']} nm; DMSO {plate['dmso']['final_dmso_percent']}%.")
+                     f"; reference inhibitor: {plate['reference_inhibitor']['name']} ({ref['tds_control_uM']:g} uM TDS control; supplied {ref['supplied_nmol']:g} nmol; required <= {ref['required_nmol_conservative_bound']:g} nmol); readout Ex/Em {plate['readout']['excitation_nm']}/{plate['readout']['emission_nm']} nm; DMSO {plate['dmso']['final_dmso_percent']}%.")
         lines.append("")
         lines.append("| Row | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |")
         lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
@@ -1144,11 +1294,13 @@ def build_readiness_packet(
             f"{'; '.join(stage['reagents_needed'])} | {'; '.join(stage['not_supplied_by_bace_kits']) if stage['not_supplied_by_bace_kits'] else 'none'} |"
         )
     lines.append("")
-    lines.append("**Do not claim one kit supports the full program.** Interference controls (compound-only autofluorescence, free-fluorophore quench/inner-filter, absorbance pre-read), +/-0.01% Triton X-100 aggregation sensitivity, time-dependence, cathepsin D counter-screen and orthogonal LC-MS/absorbance follow-up are separate required stages.")
+    lines.append("**Do not claim one kit supports the full program.** Narrow 3-fold refinement, interference controls (compound-only autofluorescence, free-fluorophore quench/inner-filter, absorbance pre-read), +/-0.01% Triton X-100 aggregation sensitivity, time-dependence, cathepsin D counter-screen and orthogonal LC-MS/absorbance follow-up are separate required stages; AnaSpec kits do not supply assay plates.")
     lines.append("")
     lines.append("## Acceptance and QC gates")
     lines.append("")
     criteria = design["acceptance_criteria"]
+    lines.append(f"- Dilution/refinement: {criteria['pilot_test_compound_series']}; followed by {criteria['narrow_refinement_series']} before IC50/selectivity claims.")
+    lines.append(f"- Plate type: {criteria['plate_specification']}.")
     lines.append(f"- Z' >= {criteria['z_prime_min']}; S/B >= {criteria['signal_to_background_min']}.")
     lines.append(f"- Replicate CV: duplicate wells <= {criteria['duplicate_well_cv_max_percent']}%; control wells <= {criteria['control_well_cv_max_percent']}%.")
     lines.append(f"- Fit: 4PL with {criteria['ic50_ci_level_percent']}% CI for IC50 and Hill slope; R^2 >= {criteria['fit_r_squared_min']}; at least {criteria['fit_min_valid_concentrations']} valid concentrations.")
@@ -1201,7 +1353,8 @@ def build_readiness_packet(
     lines.append("Please quote a BACE2 biochemical assay for 3-4 compounds with matched BACE1 counter-screen follow-up.")
     lines.append("Required method and data terms:")
     lines.append("- Recombinant human BACE2 enzyme source/catalog/lot, substrate, buffer identity, buffer pH, DMSO <=1% constant, time/temp.")
-    lines.append("- 8-point 3-fold dilution series in duplicate; top nominal 10 uM only after solubility/stock feasibility; vehicle, no-enzyme, substrate blank and reference inhibitor controls.")
+    lines.append("- 8-point 5-fold broad-range pilot dilution series (10 uM -> 0.128 nM) in duplicate, followed by 8-point 3-fold narrow refinement around any interpretable transition; top nominal 10 uM only after solubility/stock feasibility; vehicle, no-enzyme, substrate blank and target-specific reference inhibitor controls (0.5 uM BACE2 / 0.25 uM BACE1 TDS concentrations).")
+    lines.append("- Black, flat-bottom, non-binding-surface 96-well assay plates (not supplied by AnaSpec).")
     lines.append("- QC/acceptance: Z' >= 0.5, S/B >= 3, predefined replicate CV thresholds, 4PL with 95% CI and Hill slope; no IC50 reported when max inhibition <50%.")
     lines.append("- Interference/aggregation controls: compound-only autofluorescence, free-fluorophore quench/inner-filter, absorbance pre-read, +/-0.01% Triton X-100 aggregation sensitivity, time-dependence.")
     lines.append("- Cathepsin D counter-screen and orthogonal LC-MS or absorbance confirmation options/prices.")
@@ -1324,7 +1477,13 @@ def build_receipt(
             "curve_wells_per_plate_pilot": 64,
             "control_wells_per_plate": 32,
             "dilution_points": 8,
+            "pilot_dilution_fold": 5,
+            "pilot_dilution_bottom_nM": 0.128,
+            "narrow_refinement_fold": 3,
             "replicate_wells": 2,
+            "reference_inhibitor_feasibility_confirmed": True,
+            "reference_curve_top_uM_by_target": {"BACE2": 0.5, "BACE1": 0.25},
+            "plate_specification": "black, flat-bottom, non-binding-surface 96-well assay plates (not supplied by AnaSpec)",
             "stages_required": design["counts"]["stages_required"],
             "new_assays_executed": 0,
             "measured_ic50_count": 0,

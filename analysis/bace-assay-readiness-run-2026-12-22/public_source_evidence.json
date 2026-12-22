@@ -77,9 +77,9 @@
       "commercial_availability_verified": false,
       "compound_key": "CNP520",
       "currency": "USD",
-      "direct_url": "https://www.glbpio.com/umibecestat.html",
+      "direct_url": "https://www.glpbio.com/umibecestat.html",
       "evidence_id": "EV003",
-      "notes": "Selected initial umibecestat/CNP520 free-base offer; stated >99% purity is not a numeric lot specification; request COA.",
+      "notes": "Selected initial umibecestat/CNP520 free-base offer; stated >99% purity is not a numeric lot specification; request COA. Listing URL corrected to glpbio.com.",
       "observed": {
         "coa_required": true,
         "formal_quote_required": true,
@@ -318,7 +318,7 @@
       "currency": "USD",
       "direct_url": "https://www.anaspec.com/en/catalog/sensolyte-520-%C3%9F-secretase-bace1-activity-assay-kit-fluorimetric-1-kit~c4c8e303-8bbe-489c-a4ab-626d5bba2edf",
       "evidence_id": "EV011",
-      "notes": "Required in addition to AS-72225 + R&D BACE2 for matched BACE1+BACE2 readout subtotal; supplied reference inhibitor quantity for a full curve must be confirmed with vendor/TDS.",
+      "notes": "Required for matched BACE1 readout. Reference feasibility confirmed from TDS: duplicate 8-point 3-fold curve + 8 fixed controls at 0.25 uM requires <=0.275 nmol at max 100 uL/well, within 2.5 nmol supplied; actual TDS volume controls if lower. Plates supplied separately (black, flat-bottom, non-binding-surface).",
       "observed": {
         "description": "SensoLyte 520 BACE1 activity assay kit, fluorimetric",
         "dmso_max_percent": 1.0,
@@ -332,7 +332,7 @@
         "readout_emission_nm": 520,
         "readout_excitation_nm": 490,
         "required_level": "mandatory_for_matched_bace1_readout",
-        "specification": "Includes BACE1 enzyme, substrate, LY2886721 reference inhibitor and HiLyte488 reference; Ex/Em 490/520 nm; DMSO<=1%.",
+        "specification": "Includes BACE1 enzyme, substrate, LY2886721 reference inhibitor (TDS: 250 uM x 10 uL = 2.5 nmol; TDS control 0.25 uM) and HiLyte488 reference; Ex/Em 490/520 nm; DMSO<=1%; does NOT supply black flat-bottom non-binding-surface 96-well assay plates.",
         "supplier_reference": "AS-71144 TDS"
       },
       "quote_sent": false,
@@ -348,7 +348,7 @@
       "currency": "USD",
       "direct_url": "https://www.anaspec.com/en/catalog/sensolyte-520-bace2-activity-assay-kit-fluorimetric-1-kit~ecc498a1-3877-4639-96dd-1cd1e8950fbe",
       "evidence_id": "EV012",
-      "notes": "Contains NO enzyme: R&D Systems 4097-ASB-020 is mandatory in addition. Supplied reference inhibitor quantity for a full curve must be confirmed with vendor/TDS.",
+      "notes": "Contains NO enzyme: R&D Systems 4097-ASB-020 is mandatory in addition. Reference feasibility confirmed from TDS: duplicate 8-point 3-fold curve + 8 fixed controls at 0.5 uM requires <=0.55 nmol at max 100 uL/well, within 0.75 nmol supplied; 0.5 uM from 50 uM DMSO stock is 1.0% DMSO; actual TDS volume controls if lower. Plates supplied separately (black, flat-bottom, non-binding-surface).",
       "observed": {
         "description": "SensoLyte 520 BACE2 activity assay kit, fluorimetric",
         "dmso_max_percent": 1.0,
@@ -362,7 +362,7 @@
         "readout_emission_nm": 520,
         "readout_excitation_nm": 490,
         "required_level": "mandatory_primary_bace2_kit",
-        "specification": "Includes substrate, buffer, beta-secretase inhibitor IV reference inhibitor and HiLyte488 reference; NO BACE2 enzyme; TDS names R&D4097-AS-020 at 100 ng/well; DMSO<=1%; Ex/Em 490/520 nm.",
+        "specification": "Includes substrate, buffer, beta-secretase inhibitor IV reference inhibitor (TDS: 50 uM x 15 uL = 0.75 nmol; TDS control 0.5 uM) and HiLyte488 reference; NO BACE2 enzyme; TDS names R&D4097-AS-020 at 100 ng/well; DMSO<=1%; Ex/Em 490/520 nm; does NOT supply black flat-bottom non-binding-surface 96-well assay plates.",
         "supplier_reference": "AS-72225 TDS; R&D4097-AS-020 100 ng/well"
       },
       "quote_sent": false,

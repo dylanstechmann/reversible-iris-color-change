@@ -111,7 +111,7 @@ ADDITIVE_WAVE23_ASSAY_READINESS_SPECS = (
         "name": "bace_assay_readiness",
         "run": "bace-assay-readiness-run-2026-12-22",
         "verifier": "verify_bace_assay_readiness.py",
-        "receipt_sha256": "2ef15625f9487078af52d94d9d126ed2d51752c60390cfcc7c039e1dcac2fcd3",
+        "receipt_sha256": "2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b",
     },
 )
 

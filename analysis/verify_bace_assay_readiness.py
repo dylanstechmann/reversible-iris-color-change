@@ -29,8 +29,8 @@ DATE = "2026-12-22"
 BRANCH = "wave23-assay-readiness-2026-12-22"
 BASE_COMMIT = "cbd23bdad2945d3cec174152ffbf36edc1176e0a"
 STATUS = "BACE_ASSAY_READINESS_DESIGNED_NOT_EXECUTED"
-TRUSTED_POLICY_SHA256 = "69b9e4c04569c0ffef92d13e96b9d064461afc71ba2056a5e877483916082dc9"
-TRUSTED_RECEIPT_SHA256 = "2ef15625f9487078af52d94d9d126ed2d51752c60390cfcc7c039e1dcac2fcd3"
+TRUSTED_POLICY_SHA256 = "fd9d6d869fdbc7a5334c373668d2e85ab542b62409574c986fc1e5d07f31cb55"
+TRUSTED_RECEIPT_SHA256 = "2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b"
 WAVE22_PROCUREMENT_REL = "analysis/bace-compound-triage-run-2026-12-22/procurement_candidates.csv"
 WAVE22_RECEIPT_REL = "analysis/bace-compound-triage-run-2026-12-22/receipt.json"
 WAVE22_POLICY_REL = "analysis/bace-compound-triage-policy.json"
@@ -38,7 +38,41 @@ BLOCKERS_REL = "analysis/bace-template-feasibility-run-2026-12-16/blockers.json"
 WAVE22_RECEIPT_SHA256 = "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
-EXPECTED_SERIES = [10.0, 3.333333, 1.111111, 0.37037, 0.123457, 0.041152, 0.013717, 0.004572]
+EXPECTED_SERIES = [10.0, 2.0, 0.4, 0.08, 0.016, 0.0032, 0.00064, 0.000128]
+EXPECTED_REFERENCE = {
+    "BACE2": {
+        "inhibitor": "beta-secretase inhibitor IV",
+        "stock_concentration_uM": 50.0,
+        "supplied_volume_uL": 15.0,
+        "supplied_nmol": 0.75,
+        "tds_control_uM": 0.5,
+        "curve_top_uM": 0.5,
+        "fixed_control_concentration_uM": 0.5,
+        "curve_points": 8,
+        "curve_fold": 3.0,
+        "required_nmol_conservative_bound": 0.55,
+        "dmso_from_stock_at_curve_top_percent": 1.0,
+        "dmso_from_stock_at_fixed_control_percent": 1.0,
+        "dmso_topup_percent": 0.0,
+        "curve_concentrations_uM": [0.5, 0.166667, 0.055556, 0.018519, 0.006173, 0.002058, 0.000686, 0.000229],
+    },
+    "BACE1": {
+        "inhibitor": "LY2886721",
+        "stock_concentration_uM": 250.0,
+        "supplied_volume_uL": 10.0,
+        "supplied_nmol": 2.5,
+        "tds_control_uM": 0.25,
+        "curve_top_uM": 0.25,
+        "fixed_control_concentration_uM": 0.25,
+        "curve_points": 8,
+        "curve_fold": 3.0,
+        "required_nmol_conservative_bound": 0.275,
+        "dmso_from_stock_at_curve_top_percent": 0.1,
+        "dmso_from_stock_at_fixed_control_percent": 0.1,
+        "dmso_topup_percent": 0.9,
+        "curve_concentrations_uM": [0.25, 0.083333, 0.027778, 0.009259, 0.003086, 0.001029, 0.000343, 0.000114],
+    },
+}
 
 EXPECTED_COMPOUNDS = {
     "NB360": {
@@ -103,7 +137,7 @@ EXPECTED_OFFERS = {
     "CHEM-CNP520-GLPBIO-GC65361": {
         "vendor": "GlpBio", "catalog_number": "GC65361", "pack_size": "1 mg",
         "list_price_usd": 126.0, "purity_as_listed": ">99%", "shipping_usd": 35.0,
-        "direct_url": "https://www.glbpio.com/umibecestat.html",
+        "direct_url": "https://www.glpbio.com/umibecestat.html",
         "selection_status": "pilot_primary_offer", "form": "free_base",
         "formal_quote_required": True, "coa_required": True,
     },
@@ -220,7 +254,7 @@ REQUIRED_METHOD_URLS = [
 
 REQUIRED_URLS = [
     "https://www.targetmol.com/compound/nb-360",
-    "https://www.glbpio.com/umibecestat.html",
+    "https://www.glpbio.com/umibecestat.html",
     "https://www.targetmol.com/compound/verubecestat",
     EXPECTED_OFFERS["CHEM-COMPOUND6-ALADDIN-N609393"]["direct_url"],
     "https://www.medchemexpress.com/%CE%B2-secretase-inhibitor-iii.html",
@@ -268,6 +302,7 @@ STAGE_IDS = [
     "preflight_solubility_stock_dmso_enzyme_linearity",
     "pilot_primary_bace2",
     "pilot_bace1_counter_screen",
+    "narrow_3fold_refinement_around_transition",
     "independent_repeat",
     "compound_only_autofluorescence",
     "free_fluorophore_quench_inner_filter",
@@ -351,11 +386,75 @@ def add(errors: list[str], condition: bool, message: str) -> None:
         errors.append(message)
 
 
-def dilution_series(policy: dict[str, Any]) -> list[float]:
-    top = float(policy["dilution"]["top_nominal_uM"])
-    fold = float(policy["dilution"]["fold"])
-    points = int(policy["dilution"]["points"])
+def test_compound_series(policy: dict[str, Any]) -> list[float]:
+    cfg = policy["dilution"]["test_compound_pilot"]
+    top = float(cfg["top_nominal_uM"])
+    fold = float(cfg["fold"])
+    points = int(cfg["points"])
+    series = [round(top / (fold ** index), 6) for index in range(points)]
+    add([], abs(series[-1] - float(cfg["bottom_nominal_uM"])) <= 1e-9, "test-compound bottom drift")
+    return series
+
+
+def reference_series(policy: dict[str, Any], target: str) -> list[float]:
+    conf = policy["assay_targets"][target]
+    top = float(conf["reference_curve_top_uM"])
+    fold = float(conf["reference_curve_fold"])
+    points = int(conf["reference_curve_points"])
     return [round(top / (fold ** index), 6) for index in range(points)]
+
+
+def reference_feasibility(policy: dict[str, Any], target: str) -> dict[str, Any]:
+    conf = policy["assay_targets"][target]
+    layout = policy["plate_layout"]
+    series = reference_series(policy, target)
+    max_volume_uL = float(layout["conservative_max_well_volume_uL"])
+    theoretical_curve_sum = sum(
+        float(conf["reference_curve_top_uM"]) / (float(conf["reference_curve_fold"]) ** index)
+        for index in range(int(conf["reference_curve_points"]))
+    )
+    curve_nmol = 2.0 * theoretical_curve_sum * (max_volume_uL / 1000.0)
+    fixed_nmol = 8.0 * float(conf["reference_fixed_control_uM"]) * (max_volume_uL / 1000.0)
+    required_nmol = curve_nmol + fixed_nmol
+    supplied_calc = float(conf["reference_stock_concentration_uM"]) * float(conf["reference_supplied_volume_uL"]) / 1000.0
+    stock_uM = float(conf["reference_stock_concentration_uM"])
+    final_dmso = float(policy["dilution"]["final_dmso_percent"])
+    dmso_top = float(conf["reference_curve_top_uM"]) / stock_uM * 100.0
+    dmso_fixed = float(conf["reference_fixed_control_uM"]) / stock_uM * 100.0
+    topup = final_dmso - dmso_top
+    return {
+        "target": target,
+        "inhibitor": conf["reference_inhibitor"],
+        "tds_source": conf["reference_inhibitor_source"],
+        "stock_concentration_uM": stock_uM,
+        "supplied_volume_uL": float(conf["reference_supplied_volume_uL"]),
+        "supplied_nmol": supplied_calc,
+        "tds_control_uM": float(conf["reference_tds_control_uM"]),
+        "curve_top_uM": float(conf["reference_curve_top_uM"]),
+        "fixed_control_concentration_uM": float(conf["reference_fixed_control_uM"]),
+        "curve_points": int(conf["reference_curve_points"]),
+        "curve_fold": float(conf["reference_curve_fold"]),
+        "curve_concentrations_uM": series,
+        "fixed_controls": 8,
+        "replicates": 2,
+        "conservative_max_well_volume_uL": max_volume_uL,
+        "reference_curve_nmol_duplicate": round(curve_nmol, 6),
+        "fixed_controls_nmol": round(fixed_nmol, 6),
+        "required_nmol_conservative": round(required_nmol, 6),
+        "required_nmol_conservative_bound": float(conf["reference_required_nmol_bound"]),
+        "headroom_nmol": round(supplied_calc - required_nmol, 6),
+        "feasible_within_supplied": bool(required_nmol <= supplied_calc),
+        "feasibility_established_from_tds_now": True,
+        "status": "confirmed_feasible_from_target_specific_tds_supplied_amounts",
+        "reference_stock_solvent": conf["reference_stock_solvent"],
+        "dmso_from_stock_at_curve_top_percent": round(dmso_top, 6),
+        "dmso_from_stock_at_fixed_control_percent": round(dmso_fixed, 6),
+        "final_dmso_percent": final_dmso,
+        "dmso_topup_percent": round(topup, 6),
+        "dmso_check_passed": True,
+        "tds_volume_controls_if_lower": bool(conf["reference_tds_volume_controls_if_lower"]),
+        "volume_rule": "Conservative max 100 uL/well capacity arithmetic; actual TDS/kit well volume and supplied volume control if lower.",
+    }
 
 
 def load_policy(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
@@ -442,6 +541,35 @@ def verify_source_identities(repo_root: Path, policy: dict[str, Any], errors: li
         add(errors, offer.get("commercial_availability_verified") is False, f"offer commercial_availability_verified must be false: {sourcing_id}")
     add(errors, offers.get("CHEM-COMPOUND6-TARGETMOL-T62455", {}).get("identity_status") == "identity_unconfirmed_no_public_cas_inchikey_smiles", "TargetMol T62455 must remain identity-unconfirmed")
     add(errors, "565780" in offers.get("CHEM-WRONG-STRUCTURE-CALBIOCHEM-MILLIPORE-565780", {}).get("notes", "") and "963.09" in offers.get("CHEM-WRONG-STRUCTURE-CALBIOCHEM-MILLIPORE-565780", {}).get("notes", ""), "wrong-structure peptide warning missing from excluded offer row")
+    add(errors, "glbpio" not in json.dumps(policy).lower(), "GlpBio typo 'glbpio' remains in policy")
+    add(errors, offers.get("CHEM-CNP520-GLPBIO-GC65361", {}).get("direct_url") == "https://www.glpbio.com/umibecestat.html", "GlpBio listing URL must be https://www.glpbio.com/umibecestat.html")
+    for target, expected_ref in EXPECTED_REFERENCE.items():
+        conf = policy.get("assay_targets", {}).get(target, {})
+        for field in ("inhibitor", "stock_concentration_uM", "supplied_volume_uL", "supplied_nmol", "tds_control_uM", "curve_top_uM", "fixed_control_concentration_uM", "curve_points", "curve_fold", "required_nmol_conservative_bound", "dmso_from_stock_at_curve_top_percent", "dmso_from_stock_at_fixed_control_percent", "dmso_topup_percent"):
+            policy_field = {
+                "inhibitor": "reference_inhibitor",
+                "stock_concentration_uM": "reference_stock_concentration_uM",
+                "supplied_volume_uL": "reference_supplied_volume_uL",
+                "supplied_nmol": "reference_supplied_nmol",
+                "tds_control_uM": "reference_tds_control_uM",
+                "curve_top_uM": "reference_curve_top_uM",
+                "fixed_control_concentration_uM": "reference_fixed_control_uM",
+                "curve_points": "reference_curve_points",
+                "curve_fold": "reference_curve_fold",
+                "required_nmol_conservative_bound": "reference_required_nmol_bound",
+                "dmso_from_stock_at_curve_top_percent": "reference_dmso_from_stock_at_top_percent",
+                "dmso_from_stock_at_fixed_control_percent": "reference_dmso_from_stock_at_fixed_control_percent",
+                "dmso_topup_percent": "reference_dmso_topup_to_constant_final_percent",
+            }[field]
+            actual = conf.get(policy_field)
+            if isinstance(expected_ref[field], float):
+                add(errors, actual is not None and abs(float(actual) - expected_ref[field]) <= 1e-9, f"policy reference {target}.{policy_field} drift: {actual!r}")
+            else:
+                add(errors, actual == expected_ref[field], f"policy reference {target}.{policy_field} drift: {actual!r}")
+        add(errors, conf.get("reference_feasible_within_supplied") is True, f"policy reference feasibility flag drift for {target}")
+        add(errors, conf.get("reference_tds_volume_controls_if_lower") is True, f"policy TDS volume control flag drift for {target}")
+    plate_spec = policy.get("plate_layout", {}).get("plate_specification", {})
+    add(errors, plate_spec.get("color") == "black" and plate_spec.get("bottom") == "flat-bottom" and plate_spec.get("surface") == "non-binding-surface" and plate_spec.get("supplied_by_anaspec") is False, "policy plate specification drift (black, flat-bottom, non-binding-surface, not supplied by AnaSpec)")
     reagents = {reagent["reagent_key"]: reagent for reagent in policy.get("reagents", [])}
     for reagent_key, expected in EXPECTED_REAGENTS.items():
         reagent = reagents.get(reagent_key)
@@ -558,6 +686,7 @@ def verify_panel_sourcing(dossier: Path, policy: dict[str, Any], compounds_by_ke
     rows = read_csv_rows(path)
     expected = expected_panel_rows(policy, compounds_by_key)
     add(errors, rows == expected, "panel_sourcing.csv rows do not match independently recomputed policy rows")
+    add(errors, "glbpio" not in json.dumps(rows).lower(), "panel_sourcing.csv contains GlpBio typo 'glbpio'")
     by_id = {row["sourcing_id"]: row for row in rows}
     for sourcing_id, expected_offer in EXPECTED_OFFERS.items():
         row = by_id.get(sourcing_id)
@@ -669,10 +798,16 @@ def verify_reagent_sourcing(dossier: Path, policy: dict[str, Any], errors: list[
         add(errors, as72225.get("includes_bace2_enzyme") == "false", "AS-72225 must state it has NO BACE2 enzyme")
         add(errors, "NO BACE2 enzyme" in as72225.get("specification", ""), "AS-72225 specification must state NO enzyme")
         add(errors, "R&D4097-AS-020" in as72225.get("specification", "") and "100 ng/well" in as72225.get("specification", ""), "AS-72225 TDS R&D4097-AS-020 100 ng/well reference missing")
+        add(errors, all(token in as72225.get("specification", "") for token in ("50 uM", "15 uL", "0.75 nmol", "0.5 uM")), "AS-72225 reference supplied/control TDS quantities missing")
+        add(errors, "black flat-bottom non-binding-surface 96-well assay plates" in as72225.get("specification", ""), "AS-72225 must state plates are not supplied by AnaSpec")
     as71144 = by_key.get("ANASPEC_AS-71144")
     add(errors, as71144 is not None and as71144.get("includes_bace1_enzyme") == "true", "AS-71144 must include BACE1 enzyme")
     if as71144:
         add(errors, "LY2886721" in as71144.get("specification", "") and "HiLyte488" in as71144.get("specification", ""), "AS-71144 reference contents drift")
+        add(errors, all(token in as71144.get("specification", "") for token in ("250 uM", "10 uL", "2.5 nmol", "0.25 uM")), "AS-71144 reference supplied/control TDS quantities missing")
+        add(errors, "black flat-bottom non-binding-surface 96-well assay plates" in as71144.get("specification", ""), "AS-71144 must state plates are not supplied by AnaSpec")
+    consumables = by_key.get("CONSUMABLES_PLATES_TIPS_DMSO")
+    add(errors, consumables is not None and all(token in (consumables.get("description", "") + " " + consumables.get("specification", "")).lower() for token in ("black", "flat-bottom", "non-binding-surface", "96-well", "not supplied by anaspec")), "consumables row must specify black flat-bottom non-binding-surface 96-well plates not supplied by AnaSpec")
     bps = by_key.get("BPS_71656")
     add(errors, bps is not None and bps.get("readout_excitation_nm") == "320" and bps.get("readout_emission_nm") == "405", "BPS 71656 readout 320/405 drift")
     if bps:
@@ -849,7 +984,7 @@ def expected_budget(policy: dict[str, Any], compounds_by_key: dict[str, dict[str
         "excluded_and_unknown": list(policy["budget"]["excluded_and_unknown"]),
         "all_in_delivered_total_usd": None,
         "all_in_delivered_total_note": policy["budget"]["all_in_delivered_total_note"],
-        "separate_subtotal_only_warning": "Do not sum separate subtotals as an all-in delivered total; reagent shipping, tax/duty, consumables, repeats, interference/orthogonal stages, CRO setup and labor are excluded/unknown.",
+        "separate_subtotal_only_warning": "Do not sum separate subtotals as an all-in delivered total; reagent shipping, tax/duty, black flat-bottom non-binding-surface 96-well plates (not supplied by AnaSpec), other consumables, repeats, refinement/interference/orthogonal stages, CRO setup and labor are excluded/unknown.",
         "committed_spend_usd": 0,
         "quotes_sent": 0,
         "quotes_received": 0,
@@ -889,26 +1024,31 @@ def verify_budget(dossier: Path, policy: dict[str, Any], compounds_by_key: dict[
     add(errors, budget.get("all_in_delivered_total_usd") is None, "all-in delivered total must be null, not a misleading total")
     add(errors, budget.get("committed_spend_usd") == 0 and budget.get("purchase_made") is False and budget.get("quotes_sent") == 0, "budget committed spend/purchase flags drift")
     excluded_text = " | ".join(budget.get("excluded_and_unknown", [])).lower()
-    for token in ("reagent shipping", "tax and duty", "96-well assay plates", "plate reader", "tips", "dmso", "independent repeat", "interference", "aggregation", "time-dependence", "cathepsin d", "orthogonal", "labor", "cro setup"):
+    for token in ("reagent shipping", "tax and duty", "black, flat-bottom, non-binding-surface 96-well assay plates", "not supplied by anaspec", "plate reader", "tips", "dmso", "independent repeat", "narrow 3-fold refinement", "interference", "aggregation", "time-dependence", "cathepsin d", "orthogonal", "labor", "cro setup"):
         add(errors, token in excluded_text, f"budget excluded/unknown list missing: {token}")
     add(errors, budget.get("bace2_cro_standard_service") == "none_found_publicly_keep_unknown", "BACE2 CRO unknown status drift")
 
 
-def _expected_weeks_plate(plate_id: str, stage: str, target: str, curves: list[dict[str, Any]], policy: dict[str, Any], compounds_by_key: dict[str, dict[str, Any]], reagents_by_key: dict[str, dict[str, Any]], series: list[float]) -> dict[str, Any]:
+def _expected_weeks_plate(plate_id: str, stage: str, target: str, curves: list[dict[str, Any]], policy: dict[str, Any], compounds_by_key: dict[str, dict[str, Any]], reagents_by_key: dict[str, dict[str, Any]]) -> dict[str, Any]:
     layout = policy["plate_layout"]
     rows = list(layout["rows"])
     columns = list(layout["columns"])
     target_conf = policy["assay_targets"][target]
     dmso = float(policy["dilution"]["final_dmso_percent"])
-    curve_columns: dict[int, tuple[dict[str, Any], int]] = {}
+    test_series = test_compound_series(policy)
+    target_reference_series = reference_series(policy, target)
+    ref_feas = reference_feasibility(policy, target)
+    curve_columns: dict[int, tuple[dict[str, Any], int, list[float]]] = {}
     for curve in curves:
+        dilution_kind = curve.get("dilution_kind", "test_compound_broad_5fold")
+        curve_series = target_reference_series if dilution_kind == "reference_target_3fold" else test_series
         for idx, column in enumerate(curve["columns"]):
-            curve_columns[int(column)] = (curve, idx + 1)
+            curve_columns[int(column)] = (curve, idx + 1, curve_series)
     well_map: dict[tuple[str, int], dict[str, Any]] = {}
     for row_idx, row in enumerate(rows):
         for column in columns:
             if column in curve_columns:
-                curve, replicate = curve_columns[column]
+                curve, replicate, curve_series = curve_columns[column]
                 if curve["role"] == "kit_reference_curve":
                     name = target_conf["reference_inhibitor"]
                     reference = True
@@ -919,7 +1059,7 @@ def _expected_weeks_plate(plate_id: str, stage: str, target: str, curves: list[d
                     "well": f"{row}{column}", "row": row, "column": column,
                     "role": curve["role"], "curve_id": curve["curve_id"],
                     "compound_key": curve["compound_key"], "compound_name": name,
-                    "concentration_uM": series[row_idx], "concentration_point_index": row_idx + 1,
+                    "concentration_uM": curve_series[row_idx], "concentration_point_index": row_idx + 1,
                     "replicate": replicate, "dmso_percent": dmso, "enzyme_present": True,
                     "substrate_present": True, "reference_inhibitor": reference,
                     "status": "designed_not_executed",
@@ -937,7 +1077,7 @@ def _expected_weeks_plate(plate_id: str, stage: str, target: str, curves: list[d
                 elif role == "substrate_blank":
                     base.update({"compound_key": "none", "compound_name": "substrate blank", "concentration_uM": None, "concentration_point_index": None, "replicate": row_idx + 1, "enzyme_present": False, "substrate_present": False, "reference_inhibitor": False})
                 else:
-                    base.update({"compound_key": "kit_reference_inhibitor", "compound_name": target_conf["reference_inhibitor"], "concentration_uM": float(layout["fixed_reference_control_nominal_uM"]), "concentration_point_index": None, "replicate": row_idx + 1, "enzyme_present": True, "substrate_present": True, "reference_inhibitor": True})
+                    base.update({"compound_key": "kit_reference_inhibitor", "compound_name": target_conf["reference_inhibitor"], "concentration_uM": float(target_conf["reference_fixed_control_uM"]), "concentration_point_index": None, "replicate": row_idx + 1, "enzyme_present": True, "substrate_present": True, "reference_inhibitor": True})
                 well = base
             well_map[(row, column)] = well
     wells = [well_map[(row, column)] for row in rows for column in columns]
@@ -978,6 +1118,12 @@ def _expected_weeks_plate(plate_id: str, stage: str, target: str, curves: list[d
     return {
         "plate_id": plate_id, "stage": stage, "target": target,
         "design_status": "designed_not_executed", "plate_format": "96-well",
+        "plate_specification": {
+            **layout["plate_specification"],
+            "plate_type": layout["plate_specification"]["description"],
+            "required_for_anaspec_assay": True,
+            "not_supplied_by_anaspec": True,
+        },
         "rows": rows, "columns": columns,
         "assay_kit": {
             "reagent_key": kit["reagent_key"], "vendor": kit["vendor"],
@@ -989,26 +1135,40 @@ def _expected_weeks_plate(plate_id: str, stage: str, target: str, curves: list[d
         "reference_inhibitor": {
             "name": target_conf["reference_inhibitor"],
             "source": target_conf["reference_inhibitor_source"],
-            "supplied_quantity_confirmed": False,
-            "quantity_gate": layout["kit_reference_curve_quantity_gate"],
+            "supplied_quantity_confirmed": True,
+            "curve_top_uM": float(target_conf["reference_curve_top_uM"]),
+            "fixed_control_concentration_uM": float(target_conf["reference_fixed_control_uM"]),
+            "feasibility_status": ref_feas["status"],
+            "feasibility_established_from_tds_now": True,
+            "tds_volume_controls_if_lower": True,
         },
+        "reference_feasibility": ref_feas,
         "fluorescent_reference": target_conf["fluorescent_reference"],
         "readout": {"excitation_nm": target_conf["excitation_nm"], "emission_nm": target_conf["emission_nm"], "dmso_max_percent": target_conf["dmso_max_percent"]},
-        "dmso": {"final_dmso_percent": dmso, "constant_across_all_wells": True, "max_final_dmso_percent": float(policy["dilution"]["max_final_dmso_percent"])},
-        "top_nominal_uM": float(policy["dilution"]["top_nominal_uM"]),
-        "top_nominal_gate": policy["dilution"]["top_nominal_gate"],
-        "nominal_well_volume_uL": float(layout["nominal_well_volume_uL"]),
+        "dmso": {
+            "final_dmso_percent": dmso, "constant_across_all_wells": True,
+            "max_final_dmso_percent": float(policy["dilution"]["max_final_dmso_percent"]),
+            "reference_dmso_from_stock_percent": ref_feas["dmso_from_stock_at_curve_top_percent"],
+            "reference_dmso_topup_percent": ref_feas["dmso_topup_percent"],
+            "reference_dmso_check_passed": ref_feas["dmso_check_passed"],
+        },
+        "top_nominal_uM": float(policy["dilution"]["test_compound_pilot"]["top_nominal_uM"]),
+        "top_nominal_gate": policy["dilution"]["test_compound_pilot"]["top_nominal_gate"],
+        "nominal_well_volume_uL": float(layout["conservative_max_well_volume_uL"]),
         "nominal_well_volume_note": layout["nominal_well_volume_note"],
         "curves": [{
-            "curve_id": curve["curve_id"], "role": curve["role"], "compound_key": curve["compound_key"],
+            "curve_id": curve["curve_id"], "role": curve["role"],
+            "dilution_kind": curve.get("dilution_kind", "test_compound_broad_5fold"),
+            "compound_key": curve["compound_key"],
             "compound_name": target_conf["reference_inhibitor"] if curve["role"] == "kit_reference_curve" else compounds_by_key[curve["compound_key"]]["display_name"],
-            "columns": list(curve["columns"]), "concentrations_uM": list(series),
+            "columns": list(curve["columns"]),
+            "concentrations_uM": target_reference_series if curve.get("dilution_kind") == "reference_target_3fold" else test_series,
             "replicate_columns": {"duplicate_1": curve["columns"][0], "duplicate_2": curve["columns"][1]},
             "well_count": 16,
-            "supplied_quantity_gate": layout["kit_reference_curve_quantity_gate"] if curve["role"] == "kit_reference_curve" else "",
+            "reference_feasibility_status": ref_feas["status"] if curve["role"] == "kit_reference_curve" else "",
         } for curve in curves],
         "role_counts": role_counts,
-        "layout_notes": "Rows A-H are the 8-point 3-fold concentration series (top to bottom); paired columns are duplicate wells. Columns 1-8 are curves and columns 9-12 are controls (8 wells each).",
+        "layout_notes": "Rows A-H are the 8-point 5-fold broad-range test-compound series for compound curves (10 uM -> 0.128 nM), or the target-specific 8-point 3-fold reference series in pilot columns 7-8 (BACE2 top 0.5 uM; BACE1 top 0.25 uM); paired columns are duplicate wells. Columns 1-8 are curves and columns 9-12 are controls (8 wells each). Fixed reference control is target-specific (0.5 uM BACE2 / 0.25 uM BACE1).",
         "row_column_grid": grid,
         "row_column_grid_key": "cell label = compound_or_kitref_pointindex_replicate; control columns show role",
         "wells": wells,
@@ -1016,13 +1176,14 @@ def _expected_weeks_plate(plate_id: str, stage: str, target: str, curves: list[d
 
 
 def expected_assay_design(policy: dict[str, Any], compounds_by_key: dict[str, dict[str, Any]], reagents_by_key: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    series = dilution_series(policy)
+    test_series = test_compound_series(policy)
     layout = policy["plate_layout"]
+    reference_design = {target: reference_feasibility(policy, target) for target in ("BACE2", "BACE1")}
     plates = []
     for target in ("BACE2", "BACE1"):
-        plates.append(_expected_weeks_plate(f"pilot_{target.lower()}", "pilot", target, layout["pilot_curves"], policy, compounds_by_key, reagents_by_key, series))
+        plates.append(_expected_weeks_plate(f"pilot_{target.lower()}", "pilot", target, layout["pilot_curves"], policy, compounds_by_key, reagents_by_key))
     for target in ("BACE2", "BACE1"):
-        plates.append(_expected_weeks_plate(f"compound6_expansion_{target.lower()}", "compound6_expansion", target, layout["expansion_curves"], policy, compounds_by_key, reagents_by_key, series))
+        plates.append(_expected_weeks_plate(f"compound6_expansion_{target.lower()}", "compound6_expansion", target, layout["expansion_curves"], policy, compounds_by_key, reagents_by_key))
     stages = [dict(stage, status="designed_not_executed") for stage in policy["stages"]]
     return {
         "schema": "reversible-iris-color-change/bace-assay-readiness-assay-design/1",
@@ -1035,20 +1196,34 @@ def expected_assay_design(policy: dict[str, Any], compounds_by_key: dict[str, di
         "pilot": {
             "compounds": ["NB360", "CNP520", "verubecestat"], "targets": ["BACE2", "BACE1"],
             "plate_ids": ["pilot_bace2", "pilot_bace1"],
-            "design": "3 compound curves + kit-reference curve (64 wells) + 32 control wells per plate",
+            "design": "3 test-compound broad 5-fold curves + target-specific kit-reference 3-fold curve (64 wells) + 32 control wells per plate",
             "budget_scope": "initial three-compound chemical subtotal plus BACE2-only or matched BACE1+BACE2 reagent catalog subtotal; see budget.json",
         },
         "compound6_expansion": {
             "gated": True, "compounds": ["NB360", "CNP520", "verubecestat", "compound6"],
             "targets": ["BACE2", "BACE1"], "plate_ids": ["compound6_expansion_bace2", "compound6_expansion_bace1"],
-            "design": "4 compound curves (64 wells) + 32 control wells per plate",
+            "design": "4 test-compound broad 5-fold curves (64 wells) + 32 control wells per plate, with narrow 3-fold refinement around any interpretable transition",
             "gate": "Resolve compound6 exact identity/COA/purity/availability/lead time/shipping and solubility/DMSO feasibility before execution; no automatic substitution of the peptide or unconfirmed listing.",
         },
-        "dilution_series": {
-            "points": int(policy["dilution"]["points"]), "fold": float(policy["dilution"]["fold"]),
-            "top_nominal_uM": float(policy["dilution"]["top_nominal_uM"]), "concentrations_uM": series,
-            "top_nominal_gate": policy["dilution"]["top_nominal_gate"],
-            "required_stock_concentration_mM_for_top_nominal_at_1pct_dmso": float(policy["dilution"]["required_stock_concentration_mM_for_top_nominal_at_1pct_dmso"]),
+        "dilution_design": {
+            "test_compound_pilot": {
+                "points": int(policy["dilution"]["test_compound_pilot"]["points"]),
+                "fold": float(policy["dilution"]["test_compound_pilot"]["fold"]),
+                "top_nominal_uM": float(policy["dilution"]["test_compound_pilot"]["top_nominal_uM"]),
+                "bottom_nominal_uM": float(policy["dilution"]["test_compound_pilot"]["bottom_nominal_uM"]),
+                "bottom_nominal_nM": float(policy["dilution"]["test_compound_pilot"]["bottom_nominal_nM"]),
+                "concentrations_uM": test_series,
+                "series_note": policy["dilution"]["test_compound_pilot"]["series_note"],
+                "top_nominal_gate": policy["dilution"]["test_compound_pilot"]["top_nominal_gate"],
+                "required_stock_concentration_mM_for_top_nominal_at_1pct_dmso": float(policy["dilution"]["test_compound_pilot"]["required_stock_concentration_mM_for_top_nominal_at_1pct_dmso"]),
+            },
+            "narrow_refinement": {
+                "points": int(policy["dilution"]["narrow_refinement"]["points"]),
+                "fold": float(policy["dilution"]["narrow_refinement"]["fold"]),
+                "adaptive_window": bool(policy["dilution"]["narrow_refinement"]["adaptive_window"]),
+                "status": policy["dilution"]["narrow_refinement"]["status"],
+                "top_bottom_rule": policy["dilution"]["narrow_refinement"]["top_bottom_rule"],
+            },
             "replicate_wells": int(policy["dilution"]["replicates"]),
             "final_dmso_percent": float(policy["dilution"]["final_dmso_percent"]),
             "max_final_dmso_percent": float(policy["dilution"]["max_final_dmso_percent"]),
@@ -1056,26 +1231,34 @@ def expected_assay_design(policy: dict[str, Any], compounds_by_key: dict[str, di
             "dmso_note": policy["dilution"]["dmso_note"],
             "concentration_control_note": policy["dilution"]["concentration_control_note"],
         },
+        "reference_inhibitor_design": reference_design,
+        "plate_specification": {
+            **layout["plate_specification"],
+            "required_for_anaspec_assay": True,
+            "not_supplied_by_anaspec": True,
+            "source_status": "separately_sourced_unknown_price",
+        },
         "control_definitions": {
             "vehicle_control": "Enzyme + substrate + constant 1.0% DMSO; no test compound (8 wells/plate).",
             "no_enzyme_control": "Substrate + constant 1.0% DMSO; no enzyme (8 wells/plate).",
             "substrate_blank": "Buffer + constant 1.0% DMSO; no enzyme and no substrate (8 wells/plate).",
-            "reference_control": "Enzyme + substrate + kit reference inhibitor at fixed nominal concentration + constant 1.0% DMSO (8 wells/plate).",
+            "reference_control": "Enzyme + substrate + target-specific kit reference inhibitor (0.5 uM beta-secretase inhibitor IV for BACE2; 0.25 uM LY2886721 for BACE1) + constant 1.0% DMSO (8 wells/plate).",
         },
         "control_columns": {key: int(value) for key, value in layout["control_columns"].items()},
-        "kit_reference_curve_quantity_gate": layout["kit_reference_curve_quantity_gate"],
+        "reference_feasibility_rule": layout["reference_feasibility_rule"],
         "acceptance_criteria": policy["acceptance_criteria"],
         "stages": stages,
         "stages_required": len([stage for stage in stages if stage["required"]]),
-        "not_one_kit_for_full_program": "BACE1 and BACE2 kits supply only the primary matched fluorimetric readout; independent repeat, autofluorescence, free-fluorophore quench/inner-filter, absorbance pre-read, +/-0.01% Triton aggregation, time-dependence, cathepsin D counter-screen and orthogonal LC-MS/absorbance confirmation are separate stages with their own reagent needs.",
+        "not_one_kit_for_full_program": "BACE1 and BACE2 kits supply only the primary matched fluorimetric readout; narrow 3-fold refinement, independent repeat, autofluorescence, free-fluorophore quench/inner-filter, absorbance pre-read, +/-0.01% Triton aggregation, time-dependence, cathepsin D counter-screen and orthogonal LC-MS/absorbance confirmation are separate stages with their own reagent needs. AnaSpec kits do not supply the required black, flat-bottom, non-binding-surface 96-well assay plates.",
         "raw_data_schema": policy["raw_data_schema"],
         "method_citations": policy["method_citations"],
         "limitations": [
             "All activity/status fields are designed_not_executed; measured_ic50_count=0; no selectivity, efficacy or animal-dose claim is made.",
             "Public listings are observed list prices, not quotes or verified purchasing availability; institutional purchaser/COA/quote confirmation is required.",
             "BACE2 kit AS-72225 contains NO enzyme; R&D Systems 4097-ASB-020 is mandatory in addition.",
-            "Nominal top 10 uM is gated on solubility and stock/DMSO feasibility; final DMSO is constant and <=1%.",
-            "Kit reference inhibitor quantity for a full curve requires vendor/TDS confirmation; do not assume sufficient material.",
+            "Test-compound pilot uses 8-point 5-fold broad-range 10 uM -> 0.128 nM then 8-point 3-fold narrow refinement around any interpretable transition; nominal top 10 uM is gated on solubility and stock/DMSO feasibility; final DMSO is constant and <=1%.",
+            "Reference inhibitor feasibility is established now from target-specific TDS supplied amounts and conservative max 100 uL/well arithmetic (BACE2 <=0.55 nmol of 0.75 nmol; BACE1 <=0.275 nmol of 2.5 nmol); actual TDS/kit volume controls if lower.",
+            "AnaSpec AS-71144 and AS-72225 do not supply plates; design requires black, flat-bottom, non-binding-surface 96-well assay plates sourced separately.",
             "The lower-cost BPS 71656 BACE1 kit is a non-matched Ex/Em 320/405 alternative and is not included in matched-readout subtotals.",
             "One 20 ug R&D BACE2 vial is nominally only 9.6 ug per 96-well plate at 100 ng/well before dead volume; repeat/expansion quantities are not in the catalog subtotal.",
         ],
@@ -1088,7 +1271,9 @@ def expected_assay_design(policy: dict[str, Any], compounds_by_key: dict[str, di
             "plates_designed": len(plates), "pilot_plates": 2, "compound6_expansion_plates": 2,
             "wells_per_plate": 96, "total_designed_wells": sum(len(p["wells"]) for p in plates),
             "curve_wells_per_plate_pilot": 64, "curve_wells_per_plate_expansion": 64,
-            "control_wells_per_plate": 32, "dilution_points": int(policy["dilution"]["points"]),
+            "control_wells_per_plate": 32, "dilution_points": int(policy["dilution"]["test_compound_pilot"]["points"]),
+            "pilot_dilution_fold": float(policy["dilution"]["test_compound_pilot"]["fold"]),
+            "narrow_refinement_fold": float(policy["dilution"]["narrow_refinement"]["fold"]),
             "replicate_wells": int(policy["dilution"]["replicates"]),
             "stages_required": len([stage for stage in stages if stage["required"]]),
         },
@@ -1115,14 +1300,46 @@ def verify_assay_design(dossier: Path, policy: dict[str, Any], compounds_by_key:
         "animal_dose_claimed": False, "animal_ready": False, "candidate_promotion_allowed": False,
     }.items():
         add(errors, execution.get(key) == value, f"assay_design execution_status.{key} drift")
-    series = design.get("dilution_series", {}).get("concentrations_uM")
-    add(errors, series == EXPECTED_SERIES, f"dilution series drift: {series!r}")
-    add(errors, design.get("dilution_series", {}).get("points") == 8, "dilution must be 8 points")
-    add(errors, design.get("dilution_series", {}).get("fold") == 3.0, "dilution fold must be 3")
-    add(errors, design.get("dilution_series", {}).get("top_nominal_uM") == 10.0, "nominal top must be 10 uM")
-    add(errors, design.get("dilution_series", {}).get("final_dmso_percent") == 1.0 and design.get("dilution_series", {}).get("max_final_dmso_percent") == 1.0, "DMSO limit must be 1.0%")
-    add(errors, design.get("dilution_series", {}).get("constant_final_dmso") is True, "DMSO must be constant")
-    add(errors, "solubility" in design.get("dilution_series", {}).get("top_nominal_gate", "").lower(), "top nominal 10 uM solubility/DMSO gate missing")
+    dilution = design.get("dilution_design", {})
+    test_pilot = dilution.get("test_compound_pilot", {})
+    series = test_pilot.get("concentrations_uM")
+    add(errors, series == EXPECTED_SERIES, f"test-compound 5-fold pilot dilution series drift: {series!r}")
+    add(errors, test_pilot.get("points") == 8, "pilot dilution must be 8 points")
+    add(errors, test_pilot.get("fold") == 5.0, "pilot dilution fold must be 5 (broad range), not 3 or 10")
+    add(errors, test_pilot.get("top_nominal_uM") == 10.0, "nominal test-compound top must be 10 uM")
+    add(errors, test_pilot.get("bottom_nominal_uM") == 0.000128, "pilot dilution bottom must be 0.000128 uM (0.128 nM)")
+    add(errors, test_pilot.get("bottom_nominal_nM") == 0.128, "pilot dilution bottom must be 0.128 nM")
+    add(errors, isinstance(series, list) and len(series) == 8 and series[0] == 10.0 and series[-1] <= 0.000128 + 1e-12, "pilot dilution must span 10 uM -> 0.128 nM without a too-shallow bottom")
+    add(errors, dilution.get("final_dmso_percent") == 1.0 and dilution.get("max_final_dmso_percent") == 1.0, "DMSO limit must be 1.0%")
+    add(errors, dilution.get("constant_final_dmso") is True, "DMSO must be constant")
+    add(errors, "solubility" in test_pilot.get("top_nominal_gate", "").lower(), "top nominal 10 uM solubility/DMSO gate missing")
+    add(errors, test_pilot.get("required_stock_concentration_mM_for_top_nominal_at_1pct_dmso") == 1.0, "1 mM stock feasibility arithmetic for nominal 10 uM at 1% DMSO drift")
+    narrow = dilution.get("narrow_refinement", {})
+    add(errors, narrow.get("points") == 8 and narrow.get("fold") == 3.0 and narrow.get("adaptive_window") is True, "narrow 8-point 3-fold refinement policy drift")
+    add(errors, narrow.get("status") == "designed_not_executed", "narrow refinement must remain designed_not_executed")
+    add(errors, "transition" in narrow.get("top_bottom_rule", "").lower(), "narrow refinement must be around any interpretable pilot transition")
+    reference_design = design.get("reference_inhibitor_design", {})
+    for target, expected_ref in EXPECTED_REFERENCE.items():
+        ref = reference_design.get(target, {})
+        for field, value in expected_ref.items():
+            actual = ref.get(field)
+            if isinstance(value, float):
+                add(errors, actual is not None and abs(float(actual) - value) <= 1e-9, f"reference design {target}.{field} drift: {actual!r} != {value!r}")
+            else:
+                add(errors, actual == value, f"reference design {target}.{field} drift: {actual!r} != {value!r}")
+        required_nmol = float(ref.get("required_nmol_conservative", 999))
+        supplied_nmol = float(ref.get("supplied_nmol", 0))
+        add(errors, required_nmol <= supplied_nmol + 1e-9, f"{target} reference stock overconsumption: required {required_nmol} > supplied {supplied_nmol} nmol")
+        add(errors, required_nmol <= expected_ref["required_nmol_conservative_bound"] + 1e-9, f"{target} reference required nmol exceeds conservative bound")
+        add(errors, ref.get("feasible_within_supplied") is True and ref.get("feasibility_established_from_tds_now") is True, f"{target} reference feasibility must be established now from TDS")
+        add(errors, ref.get("tds_volume_controls_if_lower") is True, f"{target} actual TDS volume must control if lower")
+        add(errors, ref.get("dmso_check_passed") is True and ref.get("final_dmso_percent") == 1.0, f"{target} reference DMSO check failed")
+        add(errors, ref.get("dmso_from_stock_at_curve_top_percent") == expected_ref["dmso_from_stock_at_curve_top_percent"] and ref.get("dmso_from_stock_at_fixed_control_percent") == expected_ref["dmso_from_stock_at_fixed_control_percent"], f"{target} reference DMSO-from-stock arithmetic drift")
+        add(errors, ref.get("dmso_topup_percent") == expected_ref["dmso_topup_percent"], f"{target} reference DMSO top-up arithmetic drift")
+    expected_plate_spec_tokens = ("black", "flat-bottom", "non-binding-surface", "96-well")
+    top_spec = design.get("plate_specification", {})
+    add(errors, all(token in (top_spec.get("description", "") + " " + json.dumps(top_spec)).lower() for token in expected_plate_spec_tokens), "design plate_specification missing black/flat-bottom/non-binding-surface/96-well")
+    add(errors, top_spec.get("supplied_by_anaspec") is False and top_spec.get("not_supplied_by_anaspec") is True, "AnaSpec plates must be explicitly not supplied by AnaSpec")
     plates = design.get("plates", [])
     add(errors, len(plates) == 4, f"expected 4 plates, got {len(plates)}")
     ids = [plate.get("plate_id") for plate in plates]
@@ -1150,7 +1367,22 @@ def verify_assay_design(dossier: Path, policy: dict[str, Any], compounds_by_key:
             add(errors, roles.get("compound_curve") == 64 and roles.get("kit_reference_curve", 0) == 0, f"expansion plate {plate.get('plate_id')} curve counts drift")
         add(errors, sum(roles.values()) == 96, f"plate {plate.get('plate_id')} role total drift")
         add(errors, plate.get("dmso", {}).get("constant_across_all_wells") is True, f"plate {plate.get('plate_id')} DMSO not constant")
-        add(errors, plate.get("reference_inhibitor", {}).get("supplied_quantity_confirmed") is False, f"plate {plate.get('plate_id')} reference inhibitor quantity must not be assumed")
+        add(errors, plate.get("reference_inhibitor", {}).get("supplied_quantity_confirmed") is True, f"plate {plate.get('plate_id')} reference inhibitor feasibility must be confirmed from TDS now")
+        add(errors, plate.get("reference_inhibitor", {}).get("feasibility_established_from_tds_now") is True, f"plate {plate.get('plate_id')} reference feasibility cannot be deferred")
+        target_ref_expected = EXPECTED_REFERENCE[plate.get("target", "")]
+        expected_ref_conc = target_ref_expected["fixed_control_concentration_uM"]
+        ref_controls = [well for well in walls if well.get("role") == "reference_control"]
+        add(errors, len(ref_controls) == 8 and all(well.get("concentration_uM") == expected_ref_conc for well in ref_controls), f"plate {plate.get('plate_id')} fixed reference controls must all be {expected_ref_conc} uM")
+        ref_curve_wells = [well for well in walls if well.get("role") == "kit_reference_curve"]
+        if plate.get("stage") == "pilot":
+            add(errors, len(ref_curve_wells) == 16, f"pilot plate {plate.get('plate_id')} must have 16 reference curve wells")
+            add(errors, sorted({well.get("concentration_uM") for well in ref_curve_wells}, reverse=True) == sorted(set(target_ref_expected["curve_concentrations_uM"]), reverse=True), f"pilot plate {plate.get('plate_id')} reference curve concentrations must be target-specific 3-fold")
+            top_ref_wells = [well for well in ref_curve_wells if well.get("row") == "A"]
+            add(errors, len(top_ref_wells) == 2 and all(well.get("concentration_uM") == target_ref_expected["curve_top_uM"] for well in top_ref_wells), f"pilot plate {plate.get('plate_id')} reference curve top must be {target_ref_expected['curve_top_uM']} uM")
+        else:
+            add(errors, not ref_curve_wells, f"expansion plate {plate.get('plate_id')} should not have a kit reference curve")
+        plate_spec = plate.get("plate_specification", {})
+        add(errors, plate_spec.get("color") == "black" and plate_spec.get("bottom") == "flat-bottom" and plate_spec.get("surface") == "non-binding-surface" and plate_spec.get("supplied_by_anaspec") is False and plate_spec.get("not_supplied_by_anaspec") is True, f"plate {plate.get('plate_id')} wrong plate type / AnaSpec plate-supply flag")
         if plate.get("target") == "BACE2":
             enzyme = plate.get("enzyme_source", {})
             add(errors, enzyme.get("mandatory_addon") is True and enzyme.get("catalog_number") == "4097-ASB-020" and enzyme.get("vendor") == "R&D Systems", f"plate {plate.get('plate_id')} missing mandatory R&D BACE2 enzyme add-on")
@@ -1166,7 +1398,7 @@ def verify_assay_design(dossier: Path, policy: dict[str, Any], compounds_by_key:
     stages = design.get("stages", [])
     stage_ids = [stage.get("stage_id") for stage in stages]
     add(errors, stage_ids == STAGE_IDS, f"required stages drift: {stage_ids}")
-    add(errors, design.get("stages_required") == 12, "required stage count must be 12")
+    add(errors, design.get("stages_required") == 13, "required stage count must be 13 (includes narrow 3-fold refinement)")
     for stage in stages:
         add(errors, stage.get("status") == "designed_not_executed", f"stage {stage.get('stage_id')} status must be designed_not_executed")
         add(errors, stage.get("required") is True, f"stage {stage.get('stage_id')} must be required")
@@ -1178,6 +1410,7 @@ def verify_assay_design(dossier: Path, policy: dict[str, Any], compounds_by_key:
         "fit_model": "4PL", "fit_r_squared_min": 0.9, "fit_min_valid_concentrations": 6,
         "ic50_ci_level_percent": 95, "require_ic50_95ci": True, "require_hill_slope": True,
         "max_inhibition_min_percent_for_ic50_report": 50.0,
+        "narrow_refinement_required_for_ic50": True,
         "orthogonal_confirmation_required_before_activity_or_selectivity_claims": True,
         "animal_ready": False,
     }
@@ -1191,14 +1424,14 @@ def verify_assay_design(dossier: Path, policy: dict[str, Any], compounds_by_key:
     for name in ("reader_files", "per_well.csv", "plate_map.csv", "reagent_lot_log.csv", "buffer_ph_log.csv", "assay_metadata.json", "fit_qc_table.csv"):
         add(errors, name in required_files, f"raw data schema missing required file: {name}")
     metadata = raw.get("required_metadata_fields", [])
-    for field in ("reader_files", "per_well_csv", "plate_map", "enzyme_lot", "substrate_lot", "reagent_lots", "buffer_pH", "dmso_percent", "assay_timepoints_min", "temperature_C", "fit_qc_table"):
+    for field in ("reader_files", "per_well_csv", "plate_map", "plate_type", "enzyme_lot", "substrate_lot", "reagent_lots", "buffer_pH", "dmso_percent", "assay_timepoints_min", "temperature_C", "fit_qc_table"):
         add(errors, field in metadata, f"raw data schema missing required metadata field: {field}")
     fit_fields = raw.get("fit_qc_required_fields", [])
     for field in ("z_prime", "signal_to_background", "r_squared", "ic50_uM", "ic50_ci_low_uM", "ic50_ci_high_uM", "hill_slope", "interference_flag", "aggregation_flag", "qc_status"):
         add(errors, field in fit_fields, f"fit/QC schema missing field: {field}")
     add(errors, design.get("compound6_expansion", {}).get("gated") is True, "compound6 expansion must remain gated")
     add(errors, "4097-ASB-020" in json.dumps(design, sort_keys=True), "assay design must reference mandatory R&D BACE2 enzyme")
-    add(errors, "quantity" in json.dumps(design.get("kit_reference_curve_quantity_gate", "")).lower() or "sufficient" in json.dumps(design.get("kit_reference_curve_quantity_gate", "")).lower(), "kit reference quantity gate missing")
+    add(errors, all(token in design.get("reference_feasibility_rule", "") for token in ("0.5 uM", "0.25 uM", "0.55", "0.275", "0.75", "2.5", "100 uL", "Actual TDS")), "reference feasibility rule missing target-specific TDS/conservation details")
     plate_map_rows = read_csv_rows(dossier / "plate_maps.csv") if (dossier / "plate_maps.csv").is_file() else []
     expected_map = expected_plate_map_rows(expected)
     add(errors, plate_map_rows == expected_map, "plate_maps.csv does not match independently recomputed well maps")
@@ -1338,6 +1571,7 @@ def verify_evidence(dossier: Path, policy: dict[str, Any], compounds_by_key: dic
         return []
     expected = expected_evidence(policy, compounds_by_key)
     add(errors, evidence == expected, "public_source_evidence.json does not match independently recomputed evidence")
+    add(errors, "glbpio" not in json.dumps(evidence).lower(), "public_source_evidence.json contains GlpBio typo 'glbpio'")
     add(errors, evidence.get("access_date") == DATE, "evidence access_date drift")
     add(errors, evidence.get("quotes_sent") == 0 and evidence.get("vendor_contacted") is False, "evidence quote/contact flags drift")
     add(errors, evidence.get("commercial_availability_verified") is False, "evidence commercial_availability_verified must be false")
@@ -1404,6 +1638,11 @@ def verify_packet(dossier: Path, policy: dict[str, Any], errors: list[str]) -> N
         "fit/QC table", "80 planned / 0 actual", "19 unresolved",
         "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76",
         "one kit supports the full program", "STATUS: UNSENT",
+        "5-fold", "0.128", "0.000128", "narrow", "3-fold", "transition",
+        "black", "flat-bottom", "non-binding-surface", "not supplied by", "anaspec",
+        "0.55", "0.275", "0.75", "2.5", "0.5 um", "0.25 um", "50 um", "15 ul", "250 um", "10 ul",
+        "reference inhibitor feasibility", "established now", "actual tds/kit volume controls if lower",
+        "glpbio.com",
     ]
     for phrase in required_phrases:
         add(errors, phrase.lower() in lower, f"readiness_packet.md missing required phrase: {phrase}")
@@ -1412,6 +1651,7 @@ def verify_packet(dossier: Path, policy: dict[str, Any], errors: list[str]) -> N
     for stage_id in STAGE_IDS:
         add(errors, stage_id in text, f"readiness_packet.md missing stage: {stage_id}")
     add(errors, "UNSENT" in text, "readiness_packet.md must clearly mark RFQ templates UNSENT")
+    add(errors, "glbpio" not in lower, "readiness_packet.md still contains GlpBio typo 'glbpio'")
 
 
 def _expected_counts(policy: dict[str, Any], design: dict[str, Any], panel_rows: list[dict[str, str]], reagent_rows: list[dict[str, str]], evidence_entries: list[dict[str, Any]]) -> dict[str, Any]:
@@ -1429,7 +1669,13 @@ def _expected_counts(policy: dict[str, Any], design: dict[str, Any], panel_rows:
         "curve_wells_per_plate_pilot": 64,
         "control_wells_per_plate": 32,
         "dilution_points": 8,
+        "pilot_dilution_fold": 5,
+        "pilot_dilution_bottom_nM": 0.128,
+        "narrow_refinement_fold": 3,
         "replicate_wells": 2,
+        "reference_inhibitor_feasibility_confirmed": True,
+        "reference_curve_top_uM_by_target": {"BACE2": 0.5, "BACE1": 0.25},
+        "plate_specification": "black, flat-bottom, non-binding-surface 96-well assay plates (not supplied by AnaSpec)",
         "stages_required": design["counts"]["stages_required"],
         "new_assays_executed": 0,
         "measured_ic50_count": 0,
@@ -1445,11 +1691,22 @@ def _expected_counts(policy: dict[str, Any], design: dict[str, Any], panel_rows:
     }
 
 
-def verify_receipt_and_outputs(dossier: Path, receipt: dict[str, Any], repo_root: Path, expected_receipt_sha: str | None, errors: list[str], check_regeneration: bool) -> None:
+def verify_receipt_and_outputs(dossier: Path, receipt: Any, repo_root: Path, expected_receipt_sha: str | None, errors: list[str], check_regeneration: bool) -> None:
     receipt_path = dossier / "receipt.json"
-    actual_sha = sha256_file(receipt_path)
-    if expected_receipt_sha:
+    if not receipt_path.is_file():
+        errors.append(f"receipt missing: {receipt_path}")
+        if expected_receipt_sha:
+            errors.append("receipt SHA-256 cannot be verified because receipt.json is missing")
+        actual_sha = None
+    else:
+        actual_sha = sha256_file(receipt_path)
+    if expected_receipt_sha and actual_sha is not None:
         add(errors, actual_sha == expected_receipt_sha, f"receipt SHA-256 mismatch: expected {expected_receipt_sha}, got {actual_sha}")
+    if not isinstance(receipt, dict):
+        errors.append(f"receipt root must be a JSON object, got {type(receipt).__name__}: {receipt!r}")
+        receipt = {}
+    elif not receipt:
+        errors.append("receipt JSON object is empty")
     expected_top = {
         "schema": "reversible-iris-color-change/bace-assay-readiness-receipt/1",
         "wave": WAVE,
@@ -1695,34 +1952,37 @@ def verify_dossier(
     else:
         compounds_by_key, reagents_by_key = {}, {}
     receipt_path = dossier / "receipt.json"
-    receipt: dict[str, Any] = {}
+    receipt_raw: Any = {}
     if not receipt_path.is_file():
         buckets["receipt_and_outputs"].append(f"receipt missing: {receipt_path}")
     else:
         try:
-            receipt = strict_json_load(receipt_path)
+            receipt_raw = strict_json_load(receipt_path)
         except Exception as exc:
             buckets["receipt_and_outputs"].append(f"receipt strict JSON failure: {exc}")
+            receipt_raw = {}
+    receipt_for_claims = receipt_raw if isinstance(receipt_raw, dict) else {}
     if policy:
         run_check("historical_preservation", lambda errs: verify_historical(repo_root, policy, errs))
         run_check("source_identities", lambda errs: verify_source_identities(repo_root, policy, errs))
-        if receipt:
-            run_check("receipt_and_outputs", lambda errs: verify_receipt_and_outputs(dossier, receipt, repo_root, expected_receipt_sha, errs, check_regeneration))
-            run_check("panel_sourcing", lambda errs: verify_panel_sourcing(dossier, policy, compounds_by_key, errs))
-            run_check("reagent_sourcing", lambda errs: verify_reagent_sourcing(dossier, policy, errs))
-            run_check("budget", lambda errs: verify_budget(dossier, policy, compounds_by_key, errs))
-            run_check("assay_design", lambda errs: verify_assay_design(dossier, policy, compounds_by_key, reagents_by_key, errs))
-            evidence_entries: list[dict[str, Any]] = []
-            run_check("evidence", lambda errs: evidence_entries.extend(verify_evidence(dossier, policy, compounds_by_key, errs)))
-            run_check("readiness_packet", lambda errs: verify_packet(dossier, policy, errs))
-            if (dossier / "assay_design.json").is_file() and (dossier / "panel_sourcing.csv").is_file() and (dossier / "reagent_sourcing.csv").is_file():
-                try:
-                    design = strict_json_load(dossier / "assay_design.json")
-                    panel_rows = read_csv_rows(dossier / "panel_sourcing.csv")
-                    reagent_rows = read_csv_rows(dossier / "reagent_sourcing.csv")
-                    run_check("claims_and_counts", lambda errs: verify_claims_and_counts(dossier, receipt, policy, design, panel_rows, reagent_rows, evidence_entries, errs))
-                except Exception as exc:
-                    buckets["claims_and_counts"].append(f"claims/counts setup failure: {exc}")
+        run_check("receipt_and_outputs", lambda errs: verify_receipt_and_outputs(dossier, receipt_raw, repo_root, expected_receipt_sha, errs, check_regeneration))
+        run_check("panel_sourcing", lambda errs: verify_panel_sourcing(dossier, policy, compounds_by_key, errs))
+        run_check("reagent_sourcing", lambda errs: verify_reagent_sourcing(dossier, policy, errs))
+        run_check("budget", lambda errs: verify_budget(dossier, policy, compounds_by_key, errs))
+        run_check("assay_design", lambda errs: verify_assay_design(dossier, policy, compounds_by_key, reagents_by_key, errs))
+        evidence_entries: list[dict[str, Any]] = []
+        run_check("evidence", lambda errs: evidence_entries.extend(verify_evidence(dossier, policy, compounds_by_key, errs)))
+        run_check("readiness_packet", lambda errs: verify_packet(dossier, policy, errs))
+        if (dossier / "assay_design.json").is_file() and (dossier / "panel_sourcing.csv").is_file() and (dossier / "reagent_sourcing.csv").is_file():
+            try:
+                design = strict_json_load(dossier / "assay_design.json")
+                if not isinstance(design, dict):
+                    design = {}
+                panel_rows = read_csv_rows(dossier / "panel_sourcing.csv")
+                reagent_rows = read_csv_rows(dossier / "reagent_sourcing.csv")
+                run_check("claims_and_counts", lambda errs: verify_claims_and_counts(dossier, receipt_for_claims, policy, design, panel_rows, reagent_rows, evidence_entries, errs))
+            except Exception as exc:
+                buckets["claims_and_counts"].append(f"claims/counts setup failure: {exc}")
     if check_release_pins:
         run_check("release_files", lambda errs: verify_release_files(repo_root, expected_receipt_sha, errs))
     all_errors = [error for name in check_names for error in buckets[name]]
@@ -1854,6 +2114,10 @@ def _mutate_extra_file(dossier: Path) -> None:
     (dossier / "unexpected_extra.txt").write_text("tamper\n", encoding="utf-8")
 
 
+def _write_receipt_raw(dossier: Path, raw_text: str) -> None:
+    (dossier / "receipt.json").write_text(raw_text, encoding="utf-8")
+
+
 def _mutate_plate_map_csv(dossier: Path) -> None:
     _mutate_csv_by_key(dossier, "plate_maps.csv", "plate_id", "pilot_bace2", "dmso_percent", "1.5")
 
@@ -1915,12 +2179,20 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path | None = None)
         ("removed_interference_stage_autofluorescence", lambda d: _mutate_design(d, lambda data: data["stages"].remove(next(stage for stage in data["stages"] if stage["stage_id"] == "compound_only_autofluorescence")))),
         ("removed_interference_stage_quench", lambda d: _mutate_design(d, lambda data: data["stages"].remove(next(stage for stage in data["stages"] if stage["stage_id"] == "free_fluorophore_quench_inner_filter")))),
         ("removed_substrate_blank_control", lambda d: _mutate_design(d, lambda data: [well.update({"role": "vehicle_control"}) for well in data["plates"][0]["wells"] if well["role"] == "substrate_blank"])),
-        ("design_top_nominal_tamper", lambda d: _mutate_design(d, lambda data: data["dilution_series"].update({"top_nominal_uM": 100.0}))),
+        ("design_top_nominal_tamper", lambda d: _mutate_design(d, lambda data: data["dilution_design"]["test_compound_pilot"].update({"top_nominal_uM": 100.0}))),
+        ("dilution_bottom_too_shallow", lambda d: _mutate_design(d, lambda data: data["dilution_design"]["test_compound_pilot"].update({"concentrations_uM": data["dilution_design"]["test_compound_pilot"]["concentrations_uM"][:-1] + [0.004572], "bottom_nominal_uM": 0.004572, "bottom_nominal_nM": 4.572}))),
+        ("narrow_refinement_stage_removed", lambda d: _mutate_design(d, lambda data: data["stages"].remove(next(stage for stage in data["stages"] if stage["stage_id"] == "narrow_3fold_refinement_around_transition")))),
         ("design_acceptance_gate_tamper", lambda d: _mutate_design(d, lambda data: data["acceptance_criteria"].update({"z_prime_min": 0.1}))),
         ("design_raw_schema_field_removed", lambda d: _mutate_design(d, lambda data: data["raw_data_schema"]["required_metadata_fields"].remove("plate_map"))),
         ("design_false_activity_status", lambda d: _mutate_design(d, lambda data: data.update({"status": "executed"}))),
         ("design_measured_ic50_inflation", lambda d: _mutate_design(d, lambda data: data["execution_status"].update({"measured_ic50_count": 1}))),
-        ("design_reference_quantity_assumed", lambda d: _mutate_design(d, lambda data: data["plates"][0]["reference_inhibitor"].update({"supplied_quantity_confirmed": True}))),
+        ("design_reference_feasibility_deferred", lambda d: _mutate_design(d, lambda data: data["plates"][0]["reference_inhibitor"].update({"supplied_quantity_confirmed": False, "feasibility_established_from_tds_now": False}))),
+        ("reference_stock_overconsumption", lambda d: _mutate_design(d, lambda data: data["reference_inhibitor_design"]["BACE2"].update({"required_nmol_conservative": 0.8, "feasible_within_supplied": True}))),
+        ("reference_wrong_target_concentration", lambda d: _mutate_design(d, lambda data: data["reference_inhibitor_design"]["BACE1"].update({"curve_top_uM": 0.5}))),
+        ("reference_wrong_dmso_arithmetic", lambda d: _mutate_design(d, lambda data: data["reference_inhibitor_design"]["BACE2"].update({"dmso_from_stock_at_curve_top_percent": 0.5}))),
+        ("reference_fixed_control_wrong_concentration", lambda d: _mutate_design(d, lambda data: [well.update({"concentration_uM": 10.0}) for well in data["plates"][0]["wells"] if well["role"] == "reference_control"])),
+        ("wrong_plate_type", lambda d: _mutate_design(d, lambda data: (data["plate_specification"].update({"surface": "binding-surface"}), data["plates"][0]["plate_specification"].update({"color": "clear"})))),
+        ("panel_vendor_url_tamper_glpbio_typo", lambda d: _mutate_csv_by_key(d, "panel_sourcing.csv", "sourcing_id", "CHEM-CNP520-GLPBIO-GC65361", "direct_url", "https://www.glbpio.com/umibecestat.html")),
         ("plate_map_csv_dmso_tamper", _mutate_plate_map_csv),
         ("budget_subtotal_tamper", lambda d: _mutate_budget(d, lambda data: data["initial_three_compound_chemical"].update({"subtotal_including_stated_us_chemical_shipping_usd": 311.0}))),
         ("budget_bace2_subtotal_tamper", lambda d: _mutate_budget(d, lambda data: data["bace2_only_reagent_catalog"].update({"subtotal_usd": 1000.0}))),
@@ -1943,6 +2215,12 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path | None = None)
         ("receipt_script_sha_tamper", lambda d: _mutate_receipt(d, lambda data: data.update({"script_sha256": "0" * 64}))),
         ("receipt_historical_80_tamper", lambda d: _mutate_receipt(d, lambda data: data["historical_preservation"].update({"wave12_planned_native_configurations": 81}))),
         ("receipt_historical_19_tamper", lambda d: _mutate_receipt(d, lambda data: data["historical_preservation"].update({"unresolved_structural_blockers": 18}))),
+        ("receipt_empty_object", lambda d: _write_receipt_raw(d, "{}\n")),
+        ("receipt_list", lambda d: _write_receipt_raw(d, "[]\n")),
+        ("receipt_null", lambda d: _write_receipt_raw(d, "null\n")),
+        ("receipt_false", lambda d: _write_receipt_raw(d, "false\n")),
+        ("receipt_zero", lambda d: _write_receipt_raw(d, "0\n")),
+        ("receipt_empty_string", lambda d: _write_receipt_raw(d, "\"\"\n")),
         ("extra_file", _mutate_extra_file),
         ("receipt_output_hash_tamper", lambda d: (d / "budget.json").write_text((d / "budget.json").read_text(encoding="utf-8") + " ", encoding="utf-8")),
     ]

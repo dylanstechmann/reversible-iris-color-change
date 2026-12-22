@@ -2,8 +2,8 @@
   "access_date": "2026-12-22",
   "activity_status": "designed_not_executed",
   "analysis_sources": {
-    "analysis/bace-assay-readiness-policy.json": "69b9e4c04569c0ffef92d13e96b9d064461afc71ba2056a5e877483916082dc9",
-    "analysis/run_bace_assay_readiness.py": "9951b89912c8ad48d642860f09eda3c8cb880ef499914dc9844a2ddf9bbe45db"
+    "analysis/bace-assay-readiness-policy.json": "fd9d6d869fdbc7a5334c373668d2e85ab542b62409574c986fc1e5d07f31cb55",
+    "analysis/run_bace_assay_readiness.py": "e9cad2360c0a4efe0367abd1ec0773c59c7f4ca1be141bcf7ecfadddc0a024b9"
   },
   "animal_ready": false,
   "animal_work": false,
@@ -63,14 +63,23 @@
     "excluded_wrong_structure_warning_rows": 1,
     "fallback_offer_rows": 3,
     "measured_ic50_count": 0,
+    "narrow_refinement_fold": 3,
     "new_assays_executed": 0,
+    "pilot_dilution_bottom_nM": 0.128,
+    "pilot_dilution_fold": 5,
+    "plate_specification": "black, flat-bottom, non-binding-surface 96-well assay plates (not supplied by AnaSpec)",
     "plates_designed": 4,
     "purchase_made": false,
     "quotes_received": 0,
     "quotes_sent": 0,
     "reagent_sourcing_rows": 11,
+    "reference_curve_top_uM_by_target": {
+      "BACE1": 0.25,
+      "BACE2": 0.5
+    },
+    "reference_inhibitor_feasibility_confirmed": true,
     "replicate_wells": 2,
-    "stages_required": 12,
+    "stages_required": 13,
     "total_designed_wells": 384,
     "vendor_compound_offers": 10,
     "wells_per_plate": 96
@@ -80,7 +89,7 @@
     "canonical_serialization": "JSON indent=2 sort_keys=True UTF-8 newline; CSV lineterminator=\\n",
     "enabled": true,
     "no_wall_clock_or_environment_fields": true,
-    "output_manifest_sha256": "98c66025944d7e9d87206a277b3734c67115f382ffdbae4801760ce970598fa6",
+    "output_manifest_sha256": "79fa4d7e55d656d32b83a60ae071245514a30c74229aa21f155749ea7e3670fa",
     "regenerate_command": "python3 analysis/run_bace_assay_readiness.py --execute",
     "verified_by": "python3 analysis/verify_bace_assay_readiness.py --offline --receipt-sha256 <pinned> --mutation-tests --json"
   },
@@ -107,42 +116,42 @@
   "measured_ic50_count": 0,
   "outputs": {
     "assay_design.json": {
-      "bytes": 264272,
-      "sha256": "0cf8d43e43220875389d40d5182726659fffa7331401b54f565736926ae47ada"
+      "bytes": 283292,
+      "sha256": "06443122a77ec0d583873bfbc75b931ef84fe7ef589b80e5f8cb1bfc7c36488f"
     },
     "budget.json": {
-      "bytes": 11864,
-      "sha256": "f472d56ed152d37c978f79815307edf273a51e13ace0588648a02cdb7dcc0225"
+      "bytes": 12068,
+      "sha256": "e2d7c04918f9a67e9aee0a12548af1337067d54e585d75daad7120bb69331311"
     },
     "panel_sourcing.csv": {
-      "bytes": 8363,
-      "sha256": "bf13580518503b766a2f0d6213a08a6bdd50a39dff97a2bbe738f7b3f5bbd958"
+      "bytes": 8400,
+      "sha256": "925ab424abf5b77655341b98054401c04fcc055f4c6fca07c3886b1fca3a8087"
     },
     "plate_maps.csv": {
-      "bytes": 56612,
-      "sha256": "f9971c06828a98368e31d49476063947acaf107473ca39db85e832afc085030d"
+      "bytes": 56066,
+      "sha256": "9f3b81267d11c36ffb8989c14437357060cf3dd45bdb7fca329c21fa16e96059"
     },
     "public_source_evidence.json": {
-      "bytes": 25176,
-      "sha256": "e95e960bf780c8da05741d744aaddb92c3f7a4401732b034b7d14df2939ee6d9"
+      "bytes": 25839,
+      "sha256": "1ec59561479ff4b20c0e75a764a55042cb7764bc23cae684685d8030deb9399f"
     },
     "readiness_packet.md": {
-      "bytes": 30612,
-      "sha256": "f9b1a49eaaa9b057972bad6d30704fecb5c33bbc99211726327081a21439e274"
+      "bytes": 35953,
+      "sha256": "c1705c4a1de8469f13e643cbd830e1a98cc5cb2fa7bcdeca95c3d749a3d1b57e"
     },
     "reagent_sourcing.csv": {
-      "bytes": 7998,
-      "sha256": "d318c3b9aecea43f6a33edc3476f4c214cc0586e86942a1e17f0cf111f0b57e3"
+      "bytes": 8850,
+      "sha256": "18d91c1168ecb094f5ef791c804d20ee889152fb8bd6309fadb55d03a42f212b"
     }
   },
   "policy": "analysis/bace-assay-readiness-policy.json",
-  "policy_sha256": "69b9e4c04569c0ffef92d13e96b9d064461afc71ba2056a5e877483916082dc9",
+  "policy_sha256": "fd9d6d869fdbc7a5334c373668d2e85ab542b62409574c986fc1e5d07f31cb55",
   "purchase_made": false,
   "quotes_received": 0,
   "quotes_sent": 0,
   "schema": "reversible-iris-color-change/bace-assay-readiness-receipt/1",
   "script": "analysis/run_bace_assay_readiness.py",
-  "script_sha256": "9951b89912c8ad48d642860f09eda3c8cb880ef499914dc9844a2ddf9bbe45db",
+  "script_sha256": "e9cad2360c0a4efe0367abd1ec0773c59c7f4ca1be141bcf7ecfadddc0a024b9",
   "source_hashes": {
     "analysis/bace-compound-triage-policy.json": "c328f0552348f37aa0b2f4e201f0403494a571f658901c1a5ed951d2ae169fe5",
     "analysis/bace-compound-triage-run-2026-12-22/procurement_candidates.csv": "31d130fedbbf564e241593ecaaf9201cac688860f234b1e820967ad18344c9fb",

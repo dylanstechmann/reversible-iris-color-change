@@ -33,8 +33,8 @@
 | AdooQ fallback (if TargetMol institutional ordering blocked) | 320.00 | 3 compounds + $35 shared US shipping; purity not shown; COA required; not in initial subtotal |
 | Compound6 gated expansion minimum observed exact-list price | 1142.90 | Aladdin N609393 5 mg; availability/purity/shipping unresolved; not in initial subtotal |
 
-- **All-in delivered total: not computed (`null`).** Do not sum separate subtotals as an all-in delivered total; reagent shipping, tax/duty, consumables, repeats, interference/orthogonal stages, CRO setup and labor are excluded/unknown.
-- Excluded/unknown: reagent shipping; tax and duty; 96-well assay plates; plate reader access; tips; DMSO; compound6 purchase; independent repeat kits/enzyme; interference assays: compound-only autofluorescence, free-fluorophore quench/inner-filter, absorbance pre-read; aggregation sensitivity: +/-0.01% Triton X-100; time-dependence and enzyme-linearity pilot; cathepsin D counter-screen; orthogonal LC-MS or absorbance follow-up; labor; CRO setup.
+- **All-in delivered total: not computed (`null`).** Do not sum separate subtotals as an all-in delivered total; reagent shipping, tax/duty, black flat-bottom non-binding-surface 96-well plates (not supplied by AnaSpec), other consumables, repeats, refinement/interference/orthogonal stages, CRO setup and labor are excluded/unknown.
+- Excluded/unknown: reagent shipping; tax and duty; black, flat-bottom, non-binding-surface 96-well assay plates (not supplied by AnaSpec); plate reader access; tips; DMSO; compound6 purchase; independent repeat kits/enzyme; narrow 3-fold refinement reagents; interference assays: compound-only autofluorescence, free-fluorophore quench/inner-filter, absorbance pre-read; aggregation sensitivity: +/-0.01% Triton X-100; time-dependence and enzyme-linearity pilot; cathepsin D counter-screen; orthogonal LC-MS or absorbance follow-up; labor; CRO setup.
 - Lower-cost alternative not in matched subtotal: BPS 71656 BACE1 kit $555.00/96 reactions, Ex/Em 320/405 (non-matched readout).
 - CRO options are quote-only: Reaction Biology public BACE1 IC50 service/custom BACE2 inquiry; BPS protease screening. No public BACE2 CRO price/standard service found; keep unknown.
 
@@ -44,7 +44,7 @@
 |---|---|---|---:|---|---|---|---|
 | NB-360 (NB360) | TargetMol T12188 | 1 mg | $67.00 | 99.72% | TargetMol inhibitor shipping $50; no sales to individuals; institutional purchaser required.; Not separately stated; tax/duty excluded.; No sales to individuals; institutional purchaser required. | quote+COA required | https://www.targetmol.com/compound/nb-360 |
 | NB-360 (NB360) | AdooQ A78233 | 1 mg | $90.00 | not shown | AdooQ $35 US shipping; shared once per order if all three fallback compounds are ordered together. | quote+COA required | https://www.adooq.com/nb-360.html |
-| umibecestat (CNP520) free base (CNP520) | GlpBio GC65361 | 1 mg | $126.00 | >99% | US shipping $35; tax/duty extra.; Tax/duty extra (excluded from subtotal). | quote+COA required | https://www.glbpio.com/umibecestat.html |
+| umibecestat (CNP520) free base (CNP520) | GlpBio GC65361 | 1 mg | $126.00 | >99% | US shipping $35; tax/duty extra.; Tax/duty extra (excluded from subtotal). | quote+COA required | https://www.glpbio.com/umibecestat.html |
 | umibecestat (CNP520) free base (CNP520) | AdooQ A18987 | 1 mg | $170.00 | not shown | AdooQ $35 US shipping; shared once per order if all three fallback compounds are ordered together. | quote+COA required | https://www.adooq.com/umibecestat-cnp520.html |
 | verubecestat free base (verubecestat) | TargetMol T7011 | 2 mg | $34.00 | 99.55% | TargetMol inhibitor shipping $50; no sales to individuals; institutional purchaser required.; Not separately stated; tax/duty excluded.; No sales to individuals; institutional purchaser required. | quote+COA required | https://www.targetmol.com/compound/verubecestat |
 | verubecestat free base (verubecestat) | AdooQ A16113 | 2 mg | $25.00 | not shown | AdooQ $35 US shipping; shared once per order if all three fallback compounds are ordered together. | quote+COA required | https://www.adooq.com/verubecestat.html |
@@ -67,8 +67,8 @@
 
 | Reagent key | Vendor catalog | Description | Pack | List price | Key specification | URL |
 |---|---|---|---|---:|---|---|
-| ANASPEC_AS-71144 | AnaSpec AS-71144 | SensoLyte 520 BACE1 activity assay kit, fluorimetric | 100 assays | $612.00 | Includes BACE1 enzyme, substrate, LY2886721 reference inhibitor and HiLyte488 reference; Ex/Em 490/520 nm; DMSO<=1%. | https://www.anaspec.com/en/catalog/sensolyte-520-%C3%9F-secretase-bace1-activity-assay-kit-fluorimetric-1-kit~c4c8e303-8bbe-489c-a4ab-626d5bba2edf |
-| ANASPEC_AS-72225 | AnaSpec AS-72225 | SensoLyte 520 BACE2 activity assay kit, fluorimetric | 100 assays | $611.00 | Includes substrate, buffer, beta-secretase inhibitor IV reference inhibitor and HiLyte488 reference; NO BACE2 enzyme; TDS names R&D4097-AS-020 at 100 ng/well; DMSO<=1%; Ex/Em 490/520 nm. | https://www.anaspec.com/en/catalog/sensolyte-520-bace2-activity-assay-kit-fluorimetric-1-kit~ecc498a1-3877-4639-96dd-1cd1e8950fbe |
+| ANASPEC_AS-71144 | AnaSpec AS-71144 | SensoLyte 520 BACE1 activity assay kit, fluorimetric | 100 assays | $612.00 | Includes BACE1 enzyme, substrate, LY2886721 reference inhibitor (TDS: 250 uM x 10 uL = 2.5 nmol; TDS control 0.25 uM) and HiLyte488 reference; Ex/Em 490/520 nm; DMSO<=1%; does NOT supply black flat-bottom non-binding-surface 96-well assay plates. | https://www.anaspec.com/en/catalog/sensolyte-520-%C3%9F-secretase-bace1-activity-assay-kit-fluorimetric-1-kit~c4c8e303-8bbe-489c-a4ab-626d5bba2edf |
+| ANASPEC_AS-72225 | AnaSpec AS-72225 | SensoLyte 520 BACE2 activity assay kit, fluorimetric | 100 assays | $611.00 | Includes substrate, buffer, beta-secretase inhibitor IV reference inhibitor (TDS: 50 uM x 15 uL = 0.75 nmol; TDS control 0.5 uM) and HiLyte488 reference; NO BACE2 enzyme; TDS names R&D4097-AS-020 at 100 ng/well; DMSO<=1%; Ex/Em 490/520 nm; does NOT supply black flat-bottom non-binding-surface 96-well assay plates. | https://www.anaspec.com/en/catalog/sensolyte-520-bace2-activity-assay-kit-fluorimetric-1-kit~ecc498a1-3877-4639-96dd-1cd1e8950fbe |
 | RND_4097-ASB-020 | R&D Systems 4097-ASB-020 | Recombinant human BACE2 protein, CF | 20 ug | $527.00 | Carrier free; stated 70 pmol/min/ug specific activity; 20 ug pack. | https://www.rndsystems.com/products/recombinant-human-bace-2-protein-cf_4097-asb |
 | BPS_71656 | BPS Bioscience 71656 | BACE1 assay kit | 96 reactions | $555.00 | Includes BACE1 enzyme and plate; Ex/Em 320/405 nm (non-matched readout vs AnaSpec 490/520). | https://bpsbioscience.com/bace1-assay-kit-71656 |
 | CRO_REACTION_BIOLOGY_BACE1 | Reaction Biology  | Public BACE1 IC50 service; custom BACE2 inquiry | service | quote/unknown | Public BACE1 IC50 service; BACE2 is custom inquiry only; no public BACE2 CRO price/standard service found. | https://www.reactionbiology.com/datasheet/bace1-_protea_malvern/ |
@@ -76,26 +76,34 @@
 | CATHEPSIN_D_COUNTERSCREEN_REAGENTS | not yet sourced  | Cathepsin D enzyme, fluorogenic substrate, matched buffer and inhibitor control | not quoted | quote/unknown | Separate enzyme/substrate/buffer system; NOT supplied by BACE1/BACE2 kits. | (not yet sourced) |
 | ORTHOGONAL_LCMS_ABSORBANCE | not yet sourced  | LC-MS method/access or orthogonal absorbance assay reagents and standards | not quoted | quote/unknown | Orthogonal LC-MS substrate/product detection or absorbance-based assay; NOT supplied by BACE kits. | (not yet sourced) |
 | TRITON_X100 | not yet sourced  | Triton X-100 detergent for +/-0.01% aggregation sensitivity | not quoted | quote/unknown | Detergent-sensitivity control at 0.01% Triton X-100; NOT supplied by BACE kits. | (not yet sourced) |
-| CONSUMABLES_PLATES_TIPS_DMSO | not yet sourced  | 96-well assay plates, tips and DMSO | not quoted | quote/unknown | Plates, tips, DMSO and general consumables; check which kit formats supply plates (BPS 71656 includes plate; AnaSpec kit plate inclusion not stated). | (not yet sourced) |
+| CONSUMABLES_PLATES_TIPS_DMSO | not yet sourced  | Black, flat-bottom, non-binding-surface 96-well assay plates, tips and DMSO | not quoted | quote/unknown | AnaSpec kits do not supply assay plates (plates not supplied by AnaSpec): specify black, flat-bottom, non-binding-surface 96-well plates; also tips and DMSO. Plate vendor/catalog/price not yet quoted; BPS 71656 alternative is the only listed kit that includes a plate. | (not yet sourced) |
 | FREE_FLUOROPHORE_QUENCH_REAGENTS | kit HiLyte488 reference quantity to confirm; additional free fluorophore/plates not yet sourced  | Free HiLyte488 or equivalent free fluorophore, black plates and buffer for quench/inner-filter testing | not quoted | quote/unknown | Free fluorophore for compound quench/inner-filter control; do not assume kit HiLyte488 reference quantity supports this panel. | (not yet sourced) |
 
 - **BACE2 enzyme is mandatory:** AnaSpec AS-72225 contains NO enzyme; R&D Systems 4097-ASB-020 recombinant human BACE2 (20 ug, $527, NS0-derived, >=95%, stated 70 pmol/min/ug, carrier free) is mandatory in addition.
 - AS-72225 TDS names R&D4097-AS-020 at 100 ng/well; loading is provisional pending enzyme-linearity confirmation.
 - BACE1 AS-71144 and BACE2 AS-72225 are the matched Ex/Em 490/520 readout pair; DMSO <=1%. BPS 71656 is a lower-cost non-matched-readout alternative.
-- If supplied reference inhibitor quantity is insufficient for an 8-point duplicate curve or fixed control, require vendor/TDS confirmation rather than assuming.
+- **Plates are not supplied by AnaSpec:** specify black, flat-bottom, non-binding-surface 96-well assay plates, sourced separately; plates are included in unknown/excluded consumable costs and sourcing requirements.
+
+### Reference inhibitor feasibility (target-specific TDS; established now, not deferred)
+
+- **BACE2 — beta-secretase inhibitor IV:** TDS supplies 50 uM x 15 uL = 0.75 nmol; TDS control, reference curve top and 8 fixed controls all use 0.5 uM. Duplicate 8-point 3-fold curve (0.5, 0.166667, 0.055556, 0.018519, 0.006173, 0.002058, 0.000686, 0.000229 uM) + 8 fixed controls at conservative max 100 uL/well requires 0.549977 nmol (bound <= 0.55 nmol), within 0.75 nmol supplied (headroom 0.200023 nmol). Reference stock DMSO at 0.5 uM from 50 uM DMSO stock = 1% (top-up 0% to constant 1%). Feasible: `confirmed_feasible_from_target_specific_tds_supplied_amounts`; actual TDS/kit volume controls if lower.
+- **BACE1 — LY2886721:** TDS supplies 250 uM x 10 uL = 2.5 nmol; TDS control, reference curve top and 8 fixed controls all use 0.25 uM. Duplicate 8-point 3-fold curve (0.25, 0.083333, 0.027778, 0.009259, 0.003086, 0.001029, 0.000343, 0.000114 uM) + 8 fixed controls at conservative max 100 uL/well requires 0.274989 nmol (bound <= 0.275 nmol), within 2.5 nmol supplied (headroom 2.225011 nmol). Reference stock DMSO at 0.25 uM from 250 uM DMSO stock = 0.1% (top-up 0.9% to constant 1%). Feasible: `confirmed_feasible_from_target_specific_tds_supplied_amounts`; actual TDS/kit volume controls if lower.
 
 ## Assay design: 96-well maps and controls
 
-- Pilot: 3 compounds (NB360, CNP520, verubecestat) + kit-reference curve = 64 curve wells; 32 control wells; BACE2 and BACE1 plates.
-- Later compound6 expansion: 4 compound curves (adds compound6) = 64 curve wells; 32 control wells; BACE2 and BACE1 plates; gated on compound6 identity/COA/purity/availability/solubility.
-- Dilution series: 8-point 3-fold, duplicate wells, nominal top 10 uM only after solubility and stock/DMSO feasibility (1 mM stock needed for 10 uM at 1% DMSO). Constant final DMSO 1.0% in all wells; never >1%. Actual enzyme/substrate concentrations controlled by kit instructions and enzyme linearity.
-- Series (uM): 10.0, 3.333333, 1.111111, 0.37037, 0.123457, 0.041152, 0.013717, 0.004572.
-- Controls per plate (columns 9-12): vehicle 8, no-enzyme 8, substrate blank 8, fixed kit-reference/assay control 8.
-- Raw data schema requires: reader files, per-well CSV, plate map, enzyme/substrate/reagent lots, buffer/pH, DMSO, time/temp logs and fit/QC table (see assay_design.json).
+- Plate specification: **black, flat-bottom, non-binding-surface 96-well assay plates**; AnaSpec kits do not supply plates; source separately (unknown/excluded consumable cost).
+- Pilot: 3 test compounds (NB360, CNP520, verubecestat) + target-specific kit-reference curve = 64 curve wells; 32 control wells; BACE2 and BACE1 plates.
+- Later compound6 expansion: 4 test-compound curves (adds compound6) = 64 curve wells; 32 control wells; BACE2 and BACE1 plates; gated on compound6 identity/COA/purity/availability/solubility.
+- Test-compound pilot dilution: 8-point 5-fold broad-range series 10 uM -> 0.000128 uM (0.128 nM), duplicate wells; nominal top 10 uM only after solubility and stock/DMSO feasibility (1 mM stock needed for 10 uM at 1% DMSO). Constant final DMSO 1.0% in all wells; never >1%. Actual enzyme/substrate concentrations controlled by kit instructions and enzyme linearity.
+- Narrow refinement: 8-point 3-fold refinement around any interpretable pilot transition (`designed_not_executed`) before IC50/selectivity claims.
+- Test-compound pilot series (uM): 10.0, 2.0, 0.4, 0.08, 0.016, 0.0032, 0.00064, 0.000128.
+- Reference curves (pilot columns 7-8): target-specific 8-point 3-fold top 0.5 uM BACE2 beta-secretase inhibitor IV / 0.25 uM BACE1 LY2886721; fixed reference controls use the same target-specific concentration (0.5 uM BACE2 / 0.25 uM BACE1).
+- Controls per plate (columns 9-12): vehicle 8, no-enzyme 8, substrate blank 8, target-specific fixed kit-reference/assay control 8.
+- Raw data schema requires: reader files, per-well CSV, plate map, enzyme/substrate/reagent lots, buffer/pH, DMSO, time/temp logs, plate type and fit/QC table (see assay_design.json).
 
 ### Plate `pilot_bace2` — BACE2 (pilot)
 
-Kit: AnaSpec AS-72225; enzyme source: R&D Systems 4097-ASB-020 (mandatory add-on); reference inhibitor: beta-secretase inhibitor IV; readout Ex/Em 490/520 nm; DMSO 1.0%.
+Plate type: black, flat-bottom, non-binding-surface 96-well assay plates (not supplied by AnaSpec). Kit: AnaSpec AS-72225; enzyme source: R&D Systems 4097-ASB-020 (mandatory add-on); reference inhibitor: beta-secretase inhibitor IV (0.5 uM TDS control; supplied 0.75 nmol; required <= 0.55 nmol); readout Ex/Em 490/520 nm; DMSO 1.0%.
 
 | Row | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -110,7 +118,7 @@ Kit: AnaSpec AS-72225; enzyme source: R&D Systems 4097-ASB-020 (mandatory add-on
 
 ### Plate `pilot_bace1` — BACE1 (pilot)
 
-Kit: AnaSpec AS-71144; enzyme source: included in AS-71144 kit; reference inhibitor: LY2886721; readout Ex/Em 490/520 nm; DMSO 1.0%.
+Plate type: black, flat-bottom, non-binding-surface 96-well assay plates (not supplied by AnaSpec). Kit: AnaSpec AS-71144; enzyme source: included in AS-71144 kit; reference inhibitor: LY2886721 (0.25 uM TDS control; supplied 2.5 nmol; required <= 0.275 nmol); readout Ex/Em 490/520 nm; DMSO 1.0%.
 
 | Row | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -125,7 +133,7 @@ Kit: AnaSpec AS-71144; enzyme source: included in AS-71144 kit; reference inhibi
 
 ### Plate `compound6_expansion_bace2` — BACE2 (compound6_expansion)
 
-Kit: AnaSpec AS-72225; enzyme source: R&D Systems 4097-ASB-020 (mandatory add-on); reference inhibitor: beta-secretase inhibitor IV; readout Ex/Em 490/520 nm; DMSO 1.0%.
+Plate type: black, flat-bottom, non-binding-surface 96-well assay plates (not supplied by AnaSpec). Kit: AnaSpec AS-72225; enzyme source: R&D Systems 4097-ASB-020 (mandatory add-on); reference inhibitor: beta-secretase inhibitor IV (0.5 uM TDS control; supplied 0.75 nmol; required <= 0.55 nmol); readout Ex/Em 490/520 nm; DMSO 1.0%.
 
 | Row | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -140,7 +148,7 @@ Kit: AnaSpec AS-72225; enzyme source: R&D Systems 4097-ASB-020 (mandatory add-on
 
 ### Plate `compound6_expansion_bace1` — BACE1 (compound6_expansion)
 
-Kit: AnaSpec AS-71144; enzyme source: included in AS-71144 kit; reference inhibitor: LY2886721; readout Ex/Em 490/520 nm; DMSO 1.0%.
+Plate type: black, flat-bottom, non-binding-surface 96-well assay plates (not supplied by AnaSpec). Kit: AnaSpec AS-71144; enzyme source: included in AS-71144 kit; reference inhibitor: LY2886721 (0.25 uM TDS control; supplied 2.5 nmol; required <= 0.275 nmol); readout Ex/Em 490/520 nm; DMSO 1.0%.
 
 | Row | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -157,23 +165,26 @@ Kit: AnaSpec AS-71144; enzyme source: included in AS-71144 kit; reference inhibi
 
 | # | Stage | Status | Reagents needed | Not supplied by BACE kits |
 |---:|---|---|---|---|
-| 1 | `preflight_solubility_stock_dmso_enzyme_linearity` | `designed_not_executed` | pilot compounds NB360/CNP520/verubecestat (identity/COA verified); DMSO; assay buffer; BACE2 kit AS-72225 + R&D 4097-ASB-020; BACE1 kit AS-71144; assay plates | compound solubility measurement capability; DMSO stock preparation/QC |
-| 2 | `pilot_primary_bace2` | `designed_not_executed` | AnaSpec AS-72225 BACE2 kit; R&D Systems 4097-ASB-020 BACE2 enzyme (mandatory add-on); pilot compounds; 96-well plates | none |
-| 3 | `pilot_bace1_counter_screen` | `designed_not_executed` | AnaSpec AS-71144 BACE1 kit (includes BACE1 enzyme); pilot compounds; 96-well plates | none |
-| 4 | `independent_repeat` | `designed_not_executed` | additional AS-72225 kits; additional R&D 4097-ASB-020 enzyme; additional AS-71144 kits; fresh assay plates; fresh DMSO/substrate/enzyme lots | additional kits/enzyme beyond initial catalog subtotal |
-| 5 | `compound_only_autofluorescence` | `designed_not_executed` | pilot compounds; assay buffer; black 96-well plates; DMSO | black plates; compound-only assay buffer plates (no enzyme/substrate) |
-| 6 | `free_fluorophore_quench_inner_filter` | `designed_not_executed` | free HiLyte488 or equivalent fluorophore (confirm kit reference quantity); pilot compounds; assay buffer; black plates | quantity of free fluorophore sufficient for a full quench panel must be confirmed/sourced |
-| 7 | `absorbance_pre_read` | `designed_not_executed` | pilot compounds; assay buffer; 96-well plates; plate reader absorbance optics | absorbance reader/access |
-| 8 | `triton_aggregation_sensitivity` | `designed_not_executed` | pilot compounds; Triton X-100; extra AS-72225/AS-71144 kits or matching enzyme/substrate; R&D 4097-ASB-020 enzyme; extra plates | Triton X-100; extra enzyme/substrate/plates |
-| 9 | `time_dependence` | `designed_not_executed` | BACE2 AS-72225 + R&D enzyme; BACE1 AS-71144; pilot compounds; kinetic reader access; extra plates | kinetic reader access |
-| 10 | `cathepsin_d_counter_screen` | `designed_not_executed` | cathepsin D enzyme; cathepsin D fluorogenic substrate; matched cathepsin D buffer; reference inhibitor; plates | cathepsin D enzyme; cathepsin D substrate; matched buffer |
-| 11 | `orthogonal_lcms_absorbance_confirmation` | `designed_not_executed` | LC-MS method/instrument access or orthogonal absorbance assay; substrate/product standards; compounds; reagents for orthogonal method | LC-MS access/standards or orthogonal absorbance assay |
-| 12 | `compound6_expansion_bace2_bace1` | `designed_not_executed` | compound6 exact identity lot with COA; additional AS-72225 + R&D 4097-ASB-020; additional AS-71144; pilot compounds; fresh plates | compound6; additional kits/enzyme/plates |
+| 1 | `preflight_solubility_stock_dmso_enzyme_linearity` | `designed_not_executed` | pilot compounds NB360/CNP520/verubecestat (identity/COA verified); DMSO; assay buffer; BACE2 kit AS-72225 + R&D 4097-ASB-020; BACE1 kit AS-71144; black, flat-bottom, non-binding-surface 96-well plates (not supplied by AnaSpec) | compound solubility measurement capability; DMSO stock preparation/QC; black, flat-bottom, non-binding-surface 96-well plates |
+| 2 | `pilot_primary_bace2` | `designed_not_executed` | AnaSpec AS-72225 BACE2 kit; R&D Systems 4097-ASB-020 BACE2 enzyme (mandatory add-on); pilot compounds; black, flat-bottom, non-binding-surface 96-well plates (not supplied by AnaSpec) | black, flat-bottom, non-binding-surface 96-well plates |
+| 3 | `pilot_bace1_counter_screen` | `designed_not_executed` | AnaSpec AS-71144 BACE1 kit (includes BACE1 enzyme); pilot compounds; black, flat-bottom, non-binding-surface 96-well plates (not supplied by AnaSpec) | black, flat-bottom, non-binding-surface 96-well plates |
+| 4 | `narrow_3fold_refinement_around_transition` | `designed_not_executed` | pilot compounds; additional AS-72225 + R&D 4097-ASB-020; additional AS-71144; black, flat-bottom, non-binding-surface 96-well plates; DMSO/assay buffer | additional kits/enzyme; black, flat-bottom, non-binding-surface 96-well plates |
+| 5 | `independent_repeat` | `designed_not_executed` | additional AS-72225 kits; additional R&D 4097-ASB-020 enzyme; additional AS-71144 kits; fresh black, flat-bottom, non-binding-surface 96-well plates; fresh DMSO/substrate/enzyme lots | additional kits/enzyme beyond initial catalog subtotal; black, flat-bottom, non-binding-surface 96-well plates |
+| 6 | `compound_only_autofluorescence` | `designed_not_executed` | pilot compounds; assay buffer; black 96-well plates; DMSO | black plates; compound-only assay buffer plates (no enzyme/substrate) |
+| 7 | `free_fluorophore_quench_inner_filter` | `designed_not_executed` | free HiLyte488 or equivalent fluorophore; pilot compounds; assay buffer; black plates | quantity of free fluorophore sufficient for a full quench panel must be confirmed/sourced |
+| 8 | `absorbance_pre_read` | `designed_not_executed` | pilot compounds; assay buffer; black, flat-bottom, non-binding-surface 96-well plates; plate reader absorbance optics | absorbance reader/access |
+| 9 | `triton_aggregation_sensitivity` | `designed_not_executed` | pilot compounds; Triton X-100; extra AS-72225/AS-71144 kits or matching enzyme/substrate; R&D 4097-ASB-020 enzyme; extra black, flat-bottom, non-binding-surface 96-well plates | Triton X-100; extra enzyme/substrate/plates |
+| 10 | `time_dependence` | `designed_not_executed` | BACE2 AS-72225 + R&D enzyme; BACE1 AS-71144; pilot compounds; kinetic reader access; extra black, flat-bottom, non-binding-surface 96-well plates | kinetic reader access |
+| 11 | `cathepsin_d_counter_screen` | `designed_not_executed` | cathepsin D enzyme; cathepsin D fluorogenic substrate; matched cathepsin D buffer; reference inhibitor; plates | cathepsin D enzyme; cathepsin D substrate; matched buffer |
+| 12 | `orthogonal_lcms_absorbance_confirmation` | `designed_not_executed` | LC-MS method/instrument access or orthogonal absorbance assay; substrate/product standards; compounds; reagents for orthogonal method | LC-MS access/standards or orthogonal absorbance assay |
+| 13 | `compound6_expansion_bace2_bace1` | `designed_not_executed` | compound6 exact identity lot with COA; additional AS-72225 + R&D 4097-ASB-020; additional AS-71144; pilot compounds; fresh black, flat-bottom, non-binding-surface 96-well plates | compound6; additional kits/enzyme/plates; black, flat-bottom, non-binding-surface 96-well plates |
 
-**Do not claim one kit supports the full program.** Interference controls (compound-only autofluorescence, free-fluorophore quench/inner-filter, absorbance pre-read), +/-0.01% Triton X-100 aggregation sensitivity, time-dependence, cathepsin D counter-screen and orthogonal LC-MS/absorbance follow-up are separate required stages.
+**Do not claim one kit supports the full program.** Narrow 3-fold refinement, interference controls (compound-only autofluorescence, free-fluorophore quench/inner-filter, absorbance pre-read), +/-0.01% Triton X-100 aggregation sensitivity, time-dependence, cathepsin D counter-screen and orthogonal LC-MS/absorbance follow-up are separate required stages; AnaSpec kits do not supply assay plates.
 
 ## Acceptance and QC gates
 
+- Dilution/refinement: 8-point 5-fold broad-range 10 uM -> 0.128 nM; followed by 8-point 3-fold around any interpretable pilot transition before IC50/selectivity claims.
+- Plate type: black, flat-bottom, non-binding-surface 96-well plates (not supplied by AnaSpec).
 - Z' >= 0.5; S/B >= 3.0.
 - Replicate CV: duplicate wells <= 25.0%; control wells <= 20.0%.
 - Fit: 4PL with 95% CI for IC50 and Hill slope; R^2 >= 0.9; at least 6 valid concentrations.
@@ -185,7 +196,7 @@ Kit: AnaSpec AS-71144; enzyme source: included in AS-71144 kit; reference inhibi
 ## Raw data and QC schema requirements
 
 - Required files: reader_files, per_well.csv, plate_map.csv, reagent_lot_log.csv, buffer_ph_log.csv, assay_metadata.json, fit_qc_table.csv.
-- Required metadata fields: reader_files, per_well_csv, plate_map, enzyme_lot, substrate_lot, reagent_lots, buffer_name, buffer_pH, dmso_percent, assay_timepoints_min, temperature_C, fit_qc_table.
+- Required metadata fields: reader_files, per_well_csv, plate_map, enzyme_lot, plate_type, substrate_lot, reagent_lots, buffer_name, buffer_pH, dmso_percent, assay_timepoints_min, temperature_C, fit_qc_table.
 - Fit/QC table fields include IC50, 95% CI, Hill slope, Z', S/B, CV, interference/aggregation/time-dependence flags and QC status.
 
 ## UNSENT RFQ templates
@@ -226,7 +237,8 @@ Subject: UNSENT quote request — BACE2 biochemical assay with method, interfere
 Please quote a BACE2 biochemical assay for 3-4 compounds with matched BACE1 counter-screen follow-up.
 Required method and data terms:
 - Recombinant human BACE2 enzyme source/catalog/lot, substrate, buffer identity, buffer pH, DMSO <=1% constant, time/temp.
-- 8-point 3-fold dilution series in duplicate; top nominal 10 uM only after solubility/stock feasibility; vehicle, no-enzyme, substrate blank and reference inhibitor controls.
+- 8-point 5-fold broad-range pilot dilution series (10 uM -> 0.128 nM) in duplicate, followed by 8-point 3-fold narrow refinement around any interpretable transition; top nominal 10 uM only after solubility/stock feasibility; vehicle, no-enzyme, substrate blank and target-specific reference inhibitor controls (0.5 uM BACE2 / 0.25 uM BACE1 TDS concentrations).
+- Black, flat-bottom, non-binding-surface 96-well assay plates (not supplied by AnaSpec).
 - QC/acceptance: Z' >= 0.5, S/B >= 3, predefined replicate CV thresholds, 4PL with 95% CI and Hill slope; no IC50 reported when max inhibition <50%.
 - Interference/aggregation controls: compound-only autofluorescence, free-fluorophore quench/inner-filter, absorbance pre-read, +/-0.01% Triton X-100 aggregation sensitivity, time-dependence.
 - Cathepsin D counter-screen and orthogonal LC-MS or absorbance confirmation options/prices.
@@ -247,8 +259,9 @@ Required method and data terms:
 - All activity/status fields are designed_not_executed; measured_ic50_count=0; no selectivity, efficacy or animal-dose claim is made.
 - Public listings are observed list prices, not quotes or verified purchasing availability; institutional purchaser/COA/quote confirmation is required.
 - BACE2 kit AS-72225 contains NO enzyme; R&D Systems 4097-ASB-020 is mandatory in addition.
-- Nominal top 10 uM is gated on solubility and stock/DMSO feasibility; final DMSO is constant and <=1%.
-- Kit reference inhibitor quantity for a full curve requires vendor/TDS confirmation; do not assume sufficient material.
+- Test-compound pilot uses 8-point 5-fold broad-range 10 uM -> 0.128 nM then 8-point 3-fold narrow refinement around any interpretable transition; nominal top 10 uM is gated on solubility and stock/DMSO feasibility; final DMSO is constant and <=1%.
+- Reference inhibitor feasibility is established now from target-specific TDS supplied amounts and conservative max 100 uL/well arithmetic (BACE2 <=0.55 nmol of 0.75 nmol; BACE1 <=0.275 nmol of 2.5 nmol); actual TDS/kit volume controls if lower.
+- AnaSpec AS-71144 and AS-72225 do not supply plates; design requires black, flat-bottom, non-binding-surface 96-well assay plates sourced separately.
 - The lower-cost BPS 71656 BACE1 kit is a non-matched Ex/Em 320/405 alternative and is not included in matched-readout subtotals.
 - One 20 ug R&D BACE2 vial is nominally only 9.6 ug per 96-well plate at 100 ng/well before dead volume; repeat/expansion quantities are not in the catalog subtotal.
 

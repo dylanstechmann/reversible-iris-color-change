@@ -25,7 +25,7 @@ DOSSIER = REPO_ROOT / "analysis/bace-assay-readiness-run-2026-12-22"
 RECEIPT_PATH = DOSSIER / "receipt.json"
 WAVE22_RECEIPT = REPO_ROOT / "analysis/bace-compound-triage-run-2026-12-22/receipt.json"
 WAVE22_RECEIPT_SHA256 = "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76"
-WAVE23_RECEIPT_SHA256 = "2ef15625f9487078af52d94d9d126ed2d51752c60390cfcc7c039e1dcac2fcd3"
+WAVE23_RECEIPT_SHA256 = "2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b"
 
 
 def load(path: Path):
@@ -44,7 +44,7 @@ def sha256(path: Path) -> str:
 def required_urls() -> list[str]:
     return [
         "https://www.targetmol.com/compound/nb-360",
-        "https://www.glbpio.com/umibecestat.html",
+        "https://www.glpbio.com/umibecestat.html",
         "https://www.targetmol.com/compound/verubecestat",
         "https://www.aladdinsci.com/us_en/n-3-4r-5r-6r-2-amino-5-fluoro-4-6-dimethyl-5-6-dihydro-4h-1-3-thiazin-4-yl-4-fluorophenyl-2-3-dihydro-1-4-dioxino-2-3-c-pyridine-7-carboxamide-aladdin-scientific-n609393.html",
         "https://www.medchemexpress.com/%CE%B2-secretase-inhibitor-iii.html",
@@ -168,6 +168,8 @@ class PublicObservationSourcingTests(unittest.TestCase):
         self.assertIn("institutional purchaser required", rows["CHEM-NB360-TARGETMOL-T12188"]["purchaser_restriction"].lower())
         self.assertIn("shipping $50", rows["CHEM-NB360-TARGETMOL-T12188"]["shipping_note"].lower())
         self.assertIn("tax/duty extra", rows["CHEM-CNP520-GLPBIO-GC65361"]["tax_duty_note"].lower())
+        self.assertEqual(rows["CHEM-CNP520-GLPBIO-GC65361"]["direct_url"], "https://www.glpbio.com/umibecestat.html")
+        self.assertNotIn("glbpio", json.dumps(rows).lower())
         self.assertEqual(rows["CHEM-COMPOUND6-TARGETMOL-T62455"]["identity_status"], "identity_unconfirmed_no_public_cas_inchikey_smiles")
         self.assertEqual(rows["CHEM-COMPOUND6-TARGETMOL-T62455"]["lead_time"], "10-14 weeks")
         self.assertEqual(rows["CHEM-COMPOUND6-MCE-HY-139720"]["price_status"], "quote_required")
@@ -192,12 +194,20 @@ class PublicObservationSourcingTests(unittest.TestCase):
         self.assertIn("NO BACE2 enzyme", bace2_kit["specification"])
         self.assertIn("R&D4097-AS-020", bace2_kit["specification"])
         self.assertIn("100 ng/well", bace2_kit["specification"])
+        for token in ("50 uM", "15 uL", "0.75 nmol", "0.5 uM", "black flat-bottom non-binding-surface 96-well assay plates"):
+            self.assertIn(token, bace2_kit["specification"])
         self.assertEqual((bace2_kit["readout_excitation_nm"], bace2_kit["readout_emission_nm"]), ("490", "520"))
         self.assertEqual(bace2_kit["dmso_max_percent"], "1.0")
         self.assertEqual(bace1_kit["list_price_usd"], "612.00")
         self.assertEqual(bace1_kit["includes_bace1_enzyme"], "true")
         self.assertIn("LY2886721", bace1_kit["specification"])
         self.assertIn("HiLyte488", bace1_kit["specification"])
+        for token in ("250 uM", "10 uL", "2.5 nmol", "0.25 uM", "black flat-bottom non-binding-surface 96-well assay plates"):
+            self.assertIn(token, bace1_kit["specification"])
+        consumables = rows["CONSUMABLES_PLATES_TIPS_DMSO"]
+        self.assertIn("Black, flat-bottom, non-binding-surface 96-well assay plates", consumables["description"])
+        self.assertIn("black, flat-bottom, non-binding-surface 96-well plates", consumables["specification"])
+        self.assertIn("not supplied by AnaSpec", consumables["specification"])
         self.assertEqual(rnd["list_price_usd"], "527.00")
         self.assertEqual(rnd["pack_size"], "20 ug")
         self.assertEqual(rnd["includes_bace2_enzyme"], "true")
@@ -254,7 +264,7 @@ class PublicObservationSourcingTests(unittest.TestCase):
         self.assertEqual(budget["committed_spend_usd"], 0)
         self.assertFalse(budget["purchase_made"])
         excluded = " | ".join(budget["excluded_and_unknown"]).lower()
-        for token in ("reagent shipping", "tax and duty", "96-well assay plates", "plate reader", "tips", "dmso", "independent repeat", "interference", "aggregation", "time-dependence", "cathepsin d", "orthogonal", "labor", "cro setup"):
+        for token in ("reagent shipping", "tax and duty", "black, flat-bottom, non-binding-surface 96-well assay plates", "not supplied by", "anaspec", "plate reader", "tips", "dmso", "independent repeat", "narrow 3-fold refinement", "interference", "aggregation", "time-dependence", "cathepsin d", "orthogonal", "labor", "cro setup"):
             self.assertIn(token, excluded)
         self.assertEqual(budget["bace2_cro_standard_service"], "none_found_publicly_keep_unknown")
 
@@ -290,7 +300,43 @@ class AssayDesignTests(unittest.TestCase):
             self.assertTrue(all(well["dmso_percent"] == 1.0 for well in wells))
             self.assertTrue(all(well["status"] == "designed_not_executed" for well in wells))
             self.assertTrue(plate["dmso"]["constant_across_all_wells"])
-            self.assertEqual(plate["reference_inhibitor"]["supplied_quantity_confirmed"], False)
+            self.assertEqual(plate["reference_inhibitor"]["supplied_quantity_confirmed"], True)
+            self.assertTrue(plate["reference_inhibitor"]["feasibility_established_from_tds_now"])
+            self.assertTrue(plate["reference_inhibitor"]["tds_volume_controls_if_lower"])
+            plate_spec = plate["plate_specification"]
+            self.assertEqual((plate_spec["color"], plate_spec["bottom"], plate_spec["surface"]), ("black", "flat-bottom", "non-binding-surface"))
+            self.assertFalse(plate_spec["supplied_by_anaspec"])
+            self.assertTrue(plate_spec["not_supplied_by_anaspec"])
+            expected_ref = {
+                "BACE2": {"inhibitor": "beta-secretase inhibitor IV", "top": 0.5, "fixed": 0.5, "supplied": 0.75, "bound": 0.55, "dmso": 1.0, "topup": 0.0},
+                "BACE1": {"inhibitor": "LY2886721", "top": 0.25, "fixed": 0.25, "supplied": 2.5, "bound": 0.275, "dmso": 0.1, "topup": 0.9},
+            }[plate["target"]]
+            ref = plate["reference_feasibility"]
+            self.assertEqual(ref["inhibitor"], expected_ref["inhibitor"])
+            self.assertEqual(ref["tds_control_uM"], expected_ref["top"])
+            self.assertEqual(ref["curve_top_uM"], expected_ref["top"])
+            self.assertEqual(ref["fixed_control_concentration_uM"], expected_ref["fixed"])
+            self.assertEqual(ref["supplied_nmol"], expected_ref["supplied"])
+            self.assertLessEqual(ref["required_nmol_conservative"], expected_ref["bound"])
+            self.assertLessEqual(ref["required_nmol_conservative"], ref["supplied_nmol"])
+            self.assertTrue(ref["feasible_within_supplied"])
+            self.assertTrue(ref["feasibility_established_from_tds_now"])
+            self.assertEqual(ref["dmso_from_stock_at_curve_top_percent"], expected_ref["dmso"])
+            self.assertEqual(ref["dmso_topup_percent"], expected_ref["topup"])
+            self.assertEqual(ref["curve_concentrations_uM"][0], expected_ref["top"])
+            self.assertEqual(ref["curve_fold"], 3.0)
+            self.assertEqual(len(ref["curve_concentrations_uM"]), 8)
+            ref_controls = [well for well in wells if well["role"] == "reference_control"]
+            self.assertTrue(all(well["concentration_uM"] == expected_ref["fixed"] for well in ref_controls))
+            if plate["stage"] == "pilot":
+                ref_curve = [well for well in wells if well["role"] == "kit_reference_curve"]
+                top_ref_curve = [well for well in ref_curve if well["row"] == "A"]
+                self.assertEqual(len(top_ref_curve), 2)
+                self.assertTrue(all(well["concentration_uM"] == expected_ref["top"] for well in top_ref_curve))
+                self.assertEqual(sorted({well["concentration_uM"] for well in ref_curve}), sorted(set(ref["curve_concentrations_uM"])))
+            self.assertEqual(plate["dmso"]["reference_dmso_from_stock_percent"], expected_ref["dmso"])
+            self.assertEqual(plate["dmso"]["reference_dmso_topup_percent"], expected_ref["topup"])
+            self.assertTrue(plate["dmso"]["reference_dmso_check_passed"])
             if plate["target"] == "BACE2":
                 self.assertTrue(plate["enzyme_source"]["mandatory_addon"])
                 self.assertEqual(plate["enzyme_source"]["catalog_number"], "4097-ASB-020")
@@ -306,22 +352,64 @@ class AssayDesignTests(unittest.TestCase):
 
     def test_dilution_stages_acceptance_and_raw_data_schema(self) -> None:
         design = load(DOSSIER / "assay_design.json")
-        series = design["dilution_series"]
+        dilution = design["dilution_design"]
+        series = dilution["test_compound_pilot"]
         self.assertEqual(series["points"], 8)
-        self.assertEqual(series["fold"], 3.0)
+        self.assertEqual(series["fold"], 5.0)
         self.assertEqual(series["top_nominal_uM"], 10.0)
-        self.assertEqual(series["concentrations_uM"], [10.0, 3.333333, 1.111111, 0.37037, 0.123457, 0.041152, 0.013717, 0.004572])
-        self.assertEqual(series["replicate_wells"], 2)
-        self.assertEqual(series["final_dmso_percent"], 1.0)
-        self.assertEqual(series["max_final_dmso_percent"], 1.0)
-        self.assertTrue(series["constant_final_dmso"])
+        self.assertEqual(series["bottom_nominal_uM"], 0.000128)
+        self.assertEqual(series["bottom_nominal_nM"], 0.128)
+        self.assertEqual(series["concentrations_uM"], [10.0, 2.0, 0.4, 0.08, 0.016, 0.0032, 0.00064, 0.000128])
+        self.assertEqual(series["concentrations_uM"][-1], 0.000128)
+        self.assertEqual(dilution["replicate_wells"], 2)
+        self.assertEqual(dilution["final_dmso_percent"], 1.0)
+        self.assertEqual(dilution["max_final_dmso_percent"], 1.0)
+        self.assertTrue(dilution["constant_final_dmso"])
         self.assertIn("solubility", series["top_nominal_gate"].lower())
         self.assertEqual(series["required_stock_concentration_mM_for_top_nominal_at_1pct_dmso"], 1.0)
+        narrow = dilution["narrow_refinement"]
+        self.assertEqual(narrow["points"], 8)
+        self.assertEqual(narrow["fold"], 3.0)
+        self.assertTrue(narrow["adaptive_window"])
+        self.assertEqual(narrow["status"], "designed_not_executed")
+        self.assertIn("transition", narrow["top_bottom_rule"].lower())
+        expected_refs = {
+            "BACE2": {"inhibitor": "beta-secretase inhibitor IV", "stock": 50.0, "vol": 15.0, "supplied": 0.75, "control": 0.5, "bound": 0.55, "dmso": 1.0, "topup": 0.0, "series": [0.5, 0.166667, 0.055556, 0.018519, 0.006173, 0.002058, 0.000686, 0.000229]},
+            "BACE1": {"inhibitor": "LY2886721", "stock": 250.0, "vol": 10.0, "supplied": 2.5, "control": 0.25, "bound": 0.275, "dmso": 0.1, "topup": 0.9, "series": [0.25, 0.083333, 0.027778, 0.009259, 0.003086, 0.001029, 0.000343, 0.000114]},
+        }
+        for target, expected in expected_refs.items():
+            ref = design["reference_inhibitor_design"][target]
+            self.assertEqual(ref["inhibitor"], expected["inhibitor"])
+            self.assertEqual(ref["stock_concentration_uM"], expected["stock"])
+            self.assertEqual(ref["supplied_volume_uL"], expected["vol"])
+            self.assertEqual(ref["supplied_nmol"], expected["supplied"])
+            self.assertEqual(ref["tds_control_uM"], expected["control"])
+            self.assertEqual(ref["curve_top_uM"], expected["control"])
+            self.assertEqual(ref["fixed_control_concentration_uM"], expected["control"])
+            self.assertLessEqual(ref["required_nmol_conservative"], expected["bound"])
+            self.assertLessEqual(ref["required_nmol_conservative"], expected["supplied"])
+            self.assertEqual(ref["required_nmol_conservative_bound"], expected["bound"])
+            self.assertEqual(ref["conservative_max_well_volume_uL"], 100.0)
+            self.assertTrue(ref["feasible_within_supplied"])
+            self.assertTrue(ref["feasibility_established_from_tds_now"])
+            self.assertTrue(ref["tds_volume_controls_if_lower"])
+            self.assertEqual(ref["dmso_from_stock_at_curve_top_percent"], expected["dmso"])
+            self.assertEqual(ref["dmso_from_stock_at_fixed_control_percent"], expected["dmso"])
+            self.assertEqual(ref["dmso_topup_percent"], expected["topup"])
+            self.assertTrue(ref["dmso_check_passed"])
+            self.assertEqual(ref["curve_concentrations_uM"], expected["series"])
+        self.assertEqual(design["reference_inhibitor_design"]["BACE2"]["required_nmol_conservative"], 0.549977)
+        self.assertEqual(design["reference_inhibitor_design"]["BACE1"]["required_nmol_conservative"], 0.274989)
+        plate_spec = design["plate_specification"]
+        self.assertEqual((plate_spec["format"], plate_spec["color"], plate_spec["bottom"], plate_spec["surface"]), ("96-well", "black", "flat-bottom", "non-binding-surface"))
+        self.assertFalse(plate_spec["supplied_by_anaspec"])
+        self.assertTrue(plate_spec["not_supplied_by_anaspec"])
         stage_ids = [stage["stage_id"] for stage in design["stages"]]
         expected_stage_ids = [
             "preflight_solubility_stock_dmso_enzyme_linearity",
             "pilot_primary_bace2",
             "pilot_bace1_counter_screen",
+            "narrow_3fold_refinement_around_transition",
             "independent_repeat",
             "compound_only_autofluorescence",
             "free_fluorophore_quench_inner_filter",
@@ -333,6 +421,7 @@ class AssayDesignTests(unittest.TestCase):
             "compound6_expansion_bace2_bace1",
         ]
         self.assertEqual(stage_ids, expected_stage_ids)
+        self.assertEqual(design["stages_required"], 13)
         for stage in design["stages"]:
             self.assertEqual(stage["status"], "designed_not_executed")
             self.assertTrue(stage["required"])
@@ -353,13 +442,16 @@ class AssayDesignTests(unittest.TestCase):
         self.assertTrue(criteria["require_hill_slope"])
         self.assertEqual(criteria["max_inhibition_min_percent_for_ic50_report"], 50.0)
         self.assertIn("<50%", criteria["max_inhibition_rule"])
+        self.assertTrue(criteria["narrow_refinement_required_for_ic50"])
+        self.assertEqual(criteria["pilot_test_compound_series"], "8-point 5-fold broad-range 10 uM -> 0.128 nM")
+        self.assertIn("3-fold", criteria["narrow_refinement_series"])
         self.assertTrue(criteria["orthogonal_confirmation_required_before_activity_or_selectivity_claims"])
         self.assertFalse(criteria["animal_ready"])
         raw = design["raw_data_schema"]
         required_files = [item["name"] for item in raw["required_files"]]
         for name in ("reader_files", "per_well.csv", "plate_map.csv", "reagent_lot_log.csv", "buffer_ph_log.csv", "assay_metadata.json", "fit_qc_table.csv"):
             self.assertIn(name, required_files)
-        for field in ("reader_files", "per_well_csv", "plate_map", "enzyme_lot", "substrate_lot", "reagent_lots", "buffer_pH", "dmso_percent", "assay_timepoints_min", "temperature_C", "fit_qc_table"):
+        for field in ("reader_files", "per_well_csv", "plate_map", "plate_type", "enzyme_lot", "substrate_lot", "reagent_lots", "buffer_pH", "dmso_percent", "assay_timepoints_min", "temperature_C", "fit_qc_table"):
             self.assertIn(field, raw["required_metadata_fields"])
         for field in ("z_prime", "signal_to_background", "r_squared", "ic50_uM", "ic50_ci_low_uM", "ic50_ci_high_uM", "hill_slope", "interference_flag", "aggregation_flag", "qc_status"):
             self.assertIn(field, raw["fit_qc_required_fields"])
@@ -412,8 +504,9 @@ class EvidencePacketReceiptTests(unittest.TestCase):
             "| `activity_status` | `designed_not_executed` |",
         ):
             self.assertIn(line, text)
-        for phrase in ("312.00", "1138.00", "1750.00", "1142.90", "320.00", "555.00", "AS-72225", "AS-71144", "4097-ASB-020", "4097-AS-020", "NO enzyme", "Ex/Em 490/520", "Ex/Em 320/405", "LQVIUEMPEFSVOL-CPRIZNHFSA-N", "2760674-85-7", "162366968", "0QQ", "565780", "963.09", "Never silently substitute salt forms", "Z' >= 0.5", "S/B >= 3", "95% CI", "Hill slope", "max inhibition <50%", "autofluorescence", "quench", "inner-filter", "absorbance pre-read", "Triton X-100", "+/-0.01%", "time-dependence", "cathepsin d", "LC-MS", "orthogonal", "reader files", "per-well csv", "plate map", "buffer/ph", "fit/qc table", "80 planned / 0 actual", "19 unresolved"):
+        for phrase in ("312.00", "1138.00", "1750.00", "1142.90", "320.00", "555.00", "AS-72225", "AS-71144", "4097-ASB-020", "4097-AS-020", "NO enzyme", "Ex/Em 490/520", "Ex/Em 320/405", "LQVIUEMPEFSVOL-CPRIZNHFSA-N", "2760674-85-7", "162366968", "0QQ", "565780", "963.09", "Never silently substitute salt forms", "Z' >= 0.5", "S/B >= 3", "95% CI", "Hill slope", "max inhibition <50%", "autofluorescence", "quench", "inner-filter", "absorbance pre-read", "Triton X-100", "+/-0.01%", "time-dependence", "cathepsin d", "LC-MS", "orthogonal", "reader files", "per-well csv", "plate map", "buffer/ph", "fit/qc table", "80 planned / 0 actual", "19 unresolved", "5-fold", "0.128", "0.000128", "narrow", "3-fold", "transition", "black", "flat-bottom", "non-binding-surface", "not supplied by", "anaspec", "0.55", "0.275", "0.75", "2.5", "0.5 um", "0.25 um", "50 um", "15 ul", "250 um", "10 ul", "reference inhibitor feasibility", "established now", "actual tds/kit volume controls if lower", "glpbio.com"):
             self.assertIn(phrase.lower(), lower, msg=phrase)
+        self.assertNotIn("glbpio", lower)
         for url in required_urls():
             self.assertIn(url, text)
         self.assertIn("one kit supports the full program", lower)
@@ -467,7 +560,13 @@ class EvidencePacketReceiptTests(unittest.TestCase):
         self.assertEqual(receipt["counts"]["curve_wells_per_plate_pilot"], 64)
         self.assertEqual(receipt["counts"]["control_wells_per_plate"], 32)
         self.assertEqual(receipt["counts"]["measured_ic50_count"], 0)
-        self.assertEqual(receipt["counts"]["stages_required"], 12)
+        self.assertEqual(receipt["counts"]["stages_required"], 13)
+        self.assertEqual(receipt["counts"]["pilot_dilution_fold"], 5)
+        self.assertEqual(receipt["counts"]["pilot_dilution_bottom_nM"], 0.128)
+        self.assertEqual(receipt["counts"]["narrow_refinement_fold"], 3)
+        self.assertTrue(receipt["counts"]["reference_inhibitor_feasibility_confirmed"])
+        self.assertEqual(receipt["counts"]["reference_curve_top_uM_by_target"], {"BACE2": 0.5, "BACE1": 0.25})
+        self.assertIn("black, flat-bottom, non-binding-surface", receipt["counts"]["plate_specification"])
         self.assertEqual(receipt["expected_file_inventory"], sorted(receipt["outputs"]))
         for rel, entry in receipt["outputs"].items():
             target = DOSSIER / rel
@@ -528,7 +627,7 @@ class IndependentVerifierAndMutationTests(unittest.TestCase):
         self.assertTrue(mutations["all_passed"], msg=[c for c in mutations["cases"] if not c["passed"]])
         self.assertGreaterEqual(mutations["case_count"], 45)
         names = {case["case"] for case in mutations["cases"]}
-        for required in ("panel_price_tamper", "panel_identity_inchikey_tamper", "missing_bace2_enzyme", "plate_well_duplicate", "dmso_over_one", "removed_interference_stage_autofluorescence", "readiness_unsent_removed", "receipt_assay_executed_true", "receipt_purchase_made_true", "receipt_output_hash_tamper", "receipt_source_hash_tamper", "deterministic_regeneration_drift"):
+        for required in ("panel_price_tamper", "panel_identity_inchikey_tamper", "missing_bace2_enzyme", "plate_well_duplicate", "dmso_over_one", "removed_interference_stage_autofluorescence", "readiness_unsent_removed", "receipt_assay_executed_true", "receipt_purchase_made_true", "receipt_output_hash_tamper", "receipt_source_hash_tamper", "deterministic_regeneration_drift", "reference_stock_overconsumption", "reference_wrong_target_concentration", "reference_wrong_dmso_arithmetic", "reference_fixed_control_wrong_concentration", "dilution_bottom_too_shallow", "wrong_plate_type", "panel_vendor_url_tamper_glpbio_typo", "narrow_refinement_stage_removed", "receipt_empty_object", "receipt_null"):
             self.assertIn(required, names)
 
     def _mutate(self, mutation) -> dict:
@@ -546,6 +645,14 @@ class IndependentVerifierAndMutationTests(unittest.TestCase):
             ("well_duplicate", lambda d: verifier._mutate_design(d, lambda data: data["plates"][0]["wells"][1].update({"well": "A1", "row": "A", "column": 1})), "assay_design"),
             ("dmso_over_one", lambda d: verifier._mutate_design(d, lambda data: data["plates"][0]["wells"][0].update({"dmso_percent": 1.5})), "assay_design"),
             ("removed_interference_controls", lambda d: verifier._mutate_design(d, lambda data: [data["stages"].remove(next(stage for stage in data["stages"] if stage["stage_id"] == stage_id)) for stage_id in ("compound_only_autofluorescence", "free_fluorophore_quench_inner_filter")]), "assay_design"),
+            ("reference_stock_overconsumption", lambda d: verifier._mutate_design(d, lambda data: data["reference_inhibitor_design"]["BACE2"].update({"required_nmol_conservative": 0.8, "feasible_within_supplied": True})), "assay_design"),
+            ("reference_wrong_target_concentration", lambda d: verifier._mutate_design(d, lambda data: data["reference_inhibitor_design"]["BACE1"].update({"curve_top_uM": 0.5})), "assay_design"),
+            ("reference_wrong_dmso", lambda d: verifier._mutate_design(d, lambda data: data["reference_inhibitor_design"]["BACE2"].update({"dmso_from_stock_at_curve_top_percent": 0.5})), "assay_design"),
+            ("reference_control_wrong_concentration", lambda d: verifier._mutate_design(d, lambda data: [well.update({"concentration_uM": 10.0}) for well in data["plates"][0]["wells"] if well["role"] == "reference_control"]), "assay_design"),
+            ("dilution_bottom_too_shallow", lambda d: verifier._mutate_design(d, lambda data: data["dilution_design"]["test_compound_pilot"].update({"concentrations_uM": data["dilution_design"]["test_compound_pilot"]["concentrations_uM"][:-1] + [0.004572], "bottom_nominal_uM": 0.004572, "bottom_nominal_nM": 4.572})), "assay_design"),
+            ("wrong_plate_type", lambda d: verifier._mutate_design(d, lambda data: (data["plate_specification"].update({"surface": "binding-surface"}), data["plates"][0]["plate_specification"].update({"color": "clear"}))), "assay_design"),
+            ("broken_vendor_url", lambda d: verifier._mutate_csv_by_key(d, "panel_sourcing.csv", "sourcing_id", "CHEM-CNP520-GLPBIO-GC65361", "direct_url", "https://www.glbpio.com/umibecestat.html"), "panel_sourcing"),
+            ("narrow_refinement_removed", lambda d: verifier._mutate_design(d, lambda data: data["stages"].remove(next(stage for stage in data["stages"] if stage["stage_id"] == "narrow_3fold_refinement_around_transition"))), "assay_design"),
             ("false_assay_flag", lambda d: verifier._mutate_receipt(d, lambda data: data.update({"assay_executed": True})), "claims_and_counts"),
             ("false_purchase_flag", lambda d: verifier._mutate_receipt(d, lambda data: data.update({"purchase_made": True})), "claims_and_counts"),
             ("receipt_output_hash", lambda d: (d / "budget.json").write_text((d / "budget.json").read_text(encoding="utf-8") + " ", encoding="utf-8"), "receipt_and_outputs"),
@@ -558,6 +665,42 @@ class IndependentVerifierAndMutationTests(unittest.TestCase):
                 self.assertFalse(result["checks"][bucket], msg=f"{name}: {result['errors'][:3]}")
                 if name == "missing_bace2_enzyme":
                     self.assertTrue(any("MISSING BACE2 ENZYME" in error for error in result["check_errors"]["reagent_sourcing"]))
+
+    def test_falsy_and_non_dict_receipts_fail_closed_without_crashing(self) -> None:
+        raw_receipts = [
+            ("empty_object", "{}\n"),
+            ("list", "[]\n"),
+            ("null", "null\n"),
+            ("false", "false\n"),
+            ("zero", "0\n"),
+            ("empty_string", "\"\"\n"),
+        ]
+        for label, raw in raw_receipts:
+            with self.subTest(label=label):
+                with tempfile.TemporaryDirectory(prefix=f"wave23-falsy-{label}-") as temporary:
+                    target = Path(temporary) / "dossier"
+                    shutil.copytree(DOSSIER, target)
+                    (target / "receipt.json").write_text(raw, encoding="utf-8")
+                    actual_sha = sha256(target / "receipt.json")
+                    # Pinned SHA matches the falsy file, yet content/artifact checks must still fail.
+                    result = verifier.verify_dossier(REPO_ROOT, target, expected_receipt_sha=actual_sha, check_release_pins=False, check_regeneration=False)
+                    self.assertFalse(result["ok"])
+                    self.assertFalse(result["checks"]["receipt_and_outputs"])
+                    self.assertTrue(result["errors"], msg="falsy receipt must produce controlled errors")
+                    self.assertTrue(any("receipt" in error.lower() for error in result["errors"]))
+                    # Artifact checks must not be skipped: independent outputs remain valid, but receipt checks fail.
+                    self.assertTrue(result["checks"]["assay_design"])
+                    self.assertTrue(result["checks"]["panel_sourcing"])
+                    # Pinned SHA verification is independent of truthiness.
+                    mismatch = verifier.verify_dossier(REPO_ROOT, target, expected_receipt_sha="0" * 64, check_release_pins=False, check_regeneration=False)
+                    self.assertFalse(mismatch["ok"])
+                    self.assertTrue(any("receipt SHA-256 mismatch" in error for error in mismatch["errors"]))
+        # {} and null must also be detected through the built-in mutation path.
+        mutations = {case["case"]: case for case in self.mutation_result()["cases"]}
+        self.assertTrue(mutations["receipt_empty_object"]["detected"])
+        self.assertTrue(mutations["receipt_null"]["detected"])
+        self.assertIn("receipt_and_outputs", mutations["receipt_empty_object"]["failed_checks"])
+        self.assertIn("receipt_and_outputs", mutations["receipt_null"]["failed_checks"])
 
     def test_verifier_detects_deterministic_regeneration_drift(self) -> None:
         with tempfile.TemporaryDirectory(prefix="wave23-regen-tamper-") as temporary:

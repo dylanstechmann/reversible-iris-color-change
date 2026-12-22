@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify pinned Wave 23 assay readiness offline with mutation tests
-        run: python -B analysis/verify_bace_assay_readiness.py --offline --receipt-sha256 2ef15625f9487078af52d94d9d126ed2d51752c60390cfcc7c039e1dcac2fcd3 --mutation-tests --json
+        run: python -B analysis/verify_bace_assay_readiness.py --offline --receipt-sha256 2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b --mutation-tests --json
 
   test-bace-assay-readiness:
     runs-on: ubuntu-24.04
