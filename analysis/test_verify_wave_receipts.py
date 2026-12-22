@@ -20,6 +20,7 @@ if str(ANALYSIS_DIR) not in sys.path:
 import verify_wave_receipts as mod
 
 WAVE20_RECEIPT_SHA256 = "16b9a3fd2d19e329c80cbef95d4a33e49d7701fa7931efde930521682352cc26"
+WAVE22_RECEIPT_SHA256 = "9674f9fe94743d98323a01fbb25f6db4bda4a99ca5a3df470c458309402d1326"
 
 
 def _write_synthetic_run(
@@ -403,6 +404,41 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         bad_specs[0]["receipt_sha256"] = "0" * 64
         with mock.patch.object(mod, "ADDITIVE_WAVE20_EXPERIMENTAL_STATE_GEOMETRY_SPECS", tuple(bad_specs)):
             bad = mod.verify_additive_wave20_experimental_state_geometry(ANALYSIS_DIR, REPO_ROOT)
+        self.assertFalse(bad["ok"])
+        self.assertFalse(bad["dossiers"][0]["hash_matches"])
+        self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
+
+    def test_additive_wave22_compound_triage_lane_and_counts(self) -> None:
+        spec = mod.ADDITIVE_WAVE22_COMPOUND_TRIAGE_SPECS[0]
+        self.assertEqual(spec["name"], "bace_compound_triage")
+        self.assertEqual(spec["run"], "bace-compound-triage-run-2026-12-22")
+        self.assertEqual(spec["verifier"], "verify_bace_compound_triage.py")
+        self.assertEqual(spec["receipt_sha256"], WAVE22_RECEIPT_SHA256)
+        receipt_path = ANALYSIS_DIR / spec["run"] / "receipt.json"
+        self.assertEqual(hashlib.sha256(receipt_path.read_bytes()).hexdigest(), spec["receipt_sha256"])
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt["counts"]["unique_valid_structures"], 93)
+        self.assertEqual(receipt["counts"]["docking_eligible_structures"], 72)
+        self.assertEqual(receipt["docking"]["new_proxy_actual_docking_runs"], 64)
+        self.assertEqual(receipt["historical_wave12"]["planned_native_configurations"], 80)
+        self.assertEqual(receipt["historical_wave12"]["actual_native_runs"], 0)
+        self.assertFalse(receipt["docking"]["native_gate_cleared"])
+        result = self.committed_success()
+        self.assertTrue(result["ok"], msg=result["errors"])
+        self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
+        self.assertIn("bace-compound-triage-run-2026-12-22", result["historical_count_exclusion"]["excluded_from_historical_counts"])
+        self.assertEqual(result["historical_count_exclusion"]["additive_wave22_compound_triage_receipts"], ["analysis/bace-compound-triage-run-2026-12-22/receipt.json"])
+        self.assertEqual(result["historical_wave22_compound_triage_excluded_from_legacy_counters"], ["bace-compound-triage-run-2026-12-22"])
+        lane = result["additive_wave22_compound_triage"]
+        self.assertTrue(lane["ok"], msg=lane["errors"])
+        self.assertEqual(len(lane["dossiers"]), 1)
+        self.assertTrue(lane["dossiers"][0]["hash_matches"])
+        self.assertTrue(lane["dossiers"][0]["verifier_ok"])
+        self.assertEqual(lane["dossiers"][0]["verifier_returncode"], 0)
+        bad_specs = copy.deepcopy(mod.ADDITIVE_WAVE22_COMPOUND_TRIAGE_SPECS)
+        bad_specs[0]["receipt_sha256"] = "0" * 64
+        with mock.patch.object(mod, "ADDITIVE_WAVE22_COMPOUND_TRIAGE_SPECS", tuple(bad_specs)):
+            bad = mod.verify_additive_wave22_compound_triage(ANALYSIS_DIR, REPO_ROOT)
         self.assertFalse(bad["ok"])
         self.assertFalse(bad["dossiers"][0]["hash_matches"])
         self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))

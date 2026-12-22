@@ -1,0 +1,54 @@
+{
+  "actual_state": {
+    "biohub_cellxgene_expression": {
+      "claim": "transcript detection summary only; no protein, enzyme function, efficacy, or safety claim",
+      "new_query_executed": false,
+      "path": "analysis/bace-human-iris-expression-run-2026-12-17",
+      "receipt_sha256": "95b357d190561deee7625a24cd004072c393445e6472ac3aa9521e94290e6432",
+      "status": "reused_committed_expression_evidence_only"
+    },
+    "biohub_esmfold2_hypotheses": {
+      "claim": "predicted structural hypotheses only; confidence is not accuracy and no predicted model is treated as an experimental receptor",
+      "docking_eligible_states": 0,
+      "models_available": 4,
+      "new_inference_executed": false,
+      "path": "analysis/bace-esmfold2-hypotheses-run-2026-12-17",
+      "planned_slots": 6,
+      "receipt_sha256": "bedc4fec1162d00866fa0f0ffca5b37b3575d663e231af3e0b07f18a46609384",
+      "status": "reused_unvalidated_structural_hypotheses_only"
+    },
+    "hosted_inference_executed_in_this_wave": false,
+    "nvidia_boltz2": {
+      "credentials_required_for_core_pipeline": false,
+      "executed_by_this_wave": false,
+      "saved_live_inference_for_this_campaign": false,
+      "sibling_files_copied_into_repo": false,
+      "status": "adapter_exists_in_sibling_repo_no_saved_live_inference_for_this_campaign_not_executed"
+    },
+    "omtx": {
+      "credentials_required_for_core_pipeline": false,
+      "executed_by_this_wave": false,
+      "saved_live_inference_for_this_campaign": false,
+      "sibling_files_copied_into_repo": false,
+      "status": "adapter_exists_in_sibling_repo_no_saved_live_inference_for_this_campaign_not_executed"
+    },
+    "predicted_affinity_is_measured_affinity": false
+  },
+  "claim_flags": {
+    "biohub_esmfold2_hypotheses_are_unvalidated": true,
+    "credentials_or_repo_secrets_required": false,
+    "hosted_inference_executed_in_this_wave": false,
+    "predicted_affinity_is_measured_affinity": false,
+    "sibling_repo_files_copied": false
+  },
+  "date": "2026-12-22",
+  "optional_colab_intake_export": {
+    "automatic_retries": false,
+    "manual_opt_in": true,
+    "nvidia_boltz2": "optional external output intake only; no saved live inference for this campaign; not executed by this wave",
+    "omtx": "optional external output intake only; no saved live inference for this campaign; not executed by this wave",
+    "unexpected_cost_guard": "user-triggered cells only; no paid endpoints are called by the committed pipeline"
+  },
+  "schema": "reversible-iris-color-change/bace-compound-triage-external-resources/1",
+  "wave": 22
+}

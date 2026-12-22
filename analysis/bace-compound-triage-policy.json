@@ -1,0 +1,433 @@
+{
+  "claim_flags": {
+    "animal_dosing_readiness_claimed": false,
+    "animal_use_claim": false,
+    "bace_inhibition_measured": false,
+    "bace_selectivity_claimed": false,
+    "biological_efficacy_claimed": false,
+    "clinical_claim": false,
+    "docking_score_is_experimental_affinity": false,
+    "human_use_claim": false,
+    "iris_claim": false,
+    "native_gate_cleared": false,
+    "pigmentation_claim": false,
+    "pmel_claim": false,
+    "proxy_redocking_is_validated_native_redocking": false,
+    "reversibility_claim": false,
+    "safety_claim": false,
+    "vina_score_is_measured_affinity": false
+  },
+  "date": "2026-12-22",
+  "deduplication": {
+    "duplicate_audit_file": "duplicates_excluded.csv",
+    "duplicate_rows_are_not_silently_merged_for_activity": true,
+    "first_occurrence_wins": true,
+    "full_inchikey_pattern": "27-character standard InChIKey (14-10-1), uppercased",
+    "invalid_or_missing_rows": "each source row with missing or invalid SMILES becomes its own non-docking library entry with empty full_inchikey and explicit parse_status; never deduplicated into a valid structure",
+    "key": "full_inchikey",
+    "source_order": [
+      "bace_pair_ligand_identities",
+      "systemic_neighbor_inventory",
+      "ocular_prodrug_library",
+      "melanin_inhibition_candidates"
+    ],
+    "within_source_order": "ascending CSV data-row order (header excluded)"
+  },
+  "descriptor_policy": {
+    "alert_catalogs": [
+      "PAINS",
+      "BRENK"
+    ],
+    "bace_reference_similarity": {
+      "fingerprint": "Morgan radius 2, 2048 bits",
+      "metric": "Tanimoto similarity",
+      "reference_identities": [
+        "verubecestat",
+        "compound22",
+        "compound7",
+        "compound6",
+        "NB-360",
+        "AM-6494",
+        "CNP520"
+      ],
+      "semantics": "structural-context heuristic only; similarity does not inherit biological activity"
+    },
+    "basic_amine_smarts": "[NX3;H2,H1,H0;!$(NC=O);!$(NC=S);!$(NS=O);!$(N=*);!$([n]);!$(Nc);!$(NC(=N)N)]",
+    "descriptors": [
+      "mw",
+      "clogp",
+      "tpsa",
+      "hbd",
+      "hba",
+      "rotatable_bonds",
+      "fsp3",
+      "qed",
+      "heavy_atom_count",
+      "aromatic_ring_count",
+      "ring_count",
+      "formal_charge",
+      "charged_atom_count",
+      "basic_amines",
+      "free_phenolic_oh",
+      "pains_alerts",
+      "pains_reasons",
+      "brenk_alerts",
+      "brenk_reasons",
+      "ophthalmic_envelope_dist",
+      "ophthalmic_ester_envelope_like",
+      "span_3d_A",
+      "rg_3d_A",
+      "bace_ref_max_tanimoto",
+      "bace_ref_nearest"
+    ],
+    "ophthalmic_envelope_dist_formula": "sqrt(((mw - 392.0)/80.0)^2 + ((clogp - 3.5)/1.0)^2 + ((tpsa - 86.0)/25.0)^2)",
+    "ophthalmic_ester_envelope_like_rule": "mw <= 460 and 2.0 <= clogp <= 4.3 and tpsa <= 115 and hbd <= 3 and pains_alerts == 0 and basic_amines == 0; property flag only, not a Gate G0b decision",
+    "phenolic_oh_smarts": "[c][OX2H1]",
+    "shape_protocol": "ETKDGv3 single conformer with fixed seed; MMFF94s up to 400 iterations; 3D span and radius of gyration computed after optimization; embedding failure recorded, never fabricated",
+    "shape_seed": 20261222,
+    "tool": "RDKit 2026.9.3"
+  },
+  "docking_eligibility": {
+    "exclusion_reasons": {
+      "inchikey_unavailable": "full InChIKey could not be generated",
+      "invalid_smiles": "RDKit could not parse the preserved source SMILES",
+      "missing_structure": "empty or whitespace-only SMILES",
+      "multicomponent_salt_no_silent_desalting": "disconnected fragments/counterions present; original salt is preserved, never silently desalted",
+      "too_few_heavy_atoms": "fewer than 5 heavy atoms",
+      "unspecified_stereochemistry": "potential stereocenter/bond is explicitly Unspecified"
+    },
+    "requires": [
+      "valid_smiles_and_inchikey",
+      "single_covalent_component",
+      "no_unspecified_stereochemistry",
+      "heavy_atom_count_at_least_5"
+    ]
+  },
+  "external_model_status": {
+    "biohub_cellxgene_expression": {
+      "claim": "transcript detection summary only; no protein, enzyme function, efficacy, or safety claim",
+      "new_query_executed": false,
+      "path": "analysis/bace-human-iris-expression-run-2026-12-17",
+      "receipt_sha256": "95b357d190561deee7625a24cd004072c393445e6472ac3aa9521e94290e6432",
+      "status": "reused_committed_expression_evidence_only"
+    },
+    "biohub_esmfold2_hypotheses": {
+      "claim": "predicted structural hypotheses only; confidence is not accuracy and no predicted model is treated as an experimental receptor",
+      "docking_eligible_states": 0,
+      "models_available": 4,
+      "new_inference_executed": false,
+      "path": "analysis/bace-esmfold2-hypotheses-run-2026-12-17",
+      "planned_slots": 6,
+      "receipt_sha256": "bedc4fec1162d00866fa0f0ffca5b37b3575d663e231af3e0b07f18a46609384",
+      "status": "reused_unvalidated_structural_hypotheses_only"
+    },
+    "hosted_inference_executed_in_this_wave": false,
+    "nvidia_boltz2": {
+      "credentials_required_for_core_pipeline": false,
+      "executed_by_this_wave": false,
+      "saved_live_inference_for_this_campaign": false,
+      "sibling_files_copied_into_repo": false,
+      "status": "adapter_exists_in_sibling_repo_no_saved_live_inference_for_this_campaign_not_executed"
+    },
+    "omtx": {
+      "credentials_required_for_core_pipeline": false,
+      "executed_by_this_wave": false,
+      "saved_live_inference_for_this_campaign": false,
+      "sibling_files_copied_into_repo": false,
+      "status": "adapter_exists_in_sibling_repo_no_saved_live_inference_for_this_campaign_not_executed"
+    },
+    "predicted_affinity_is_measured_affinity": false
+  },
+  "historical_preservation": {
+    "historical_receipts": {
+      "pair_readiness": {
+        "path": "analysis/bace-pair-readiness-run-2026-12-15/receipt.json",
+        "sha256": "030036b46a87025b8144088ac8054b55462a17f2d423f8ba39a1e4832f1428ab"
+      },
+      "wave12_verubecestat_redocking": {
+        "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/receipt.json",
+        "sha256": "b27ccfde8c95f3d277d51b572943e37423a5041118a332d3c7d361be5728f237"
+      },
+      "wave13_receptor_state_policy": {
+        "path": "analysis/bace-receptor-state-policy-run-2026-12-16/receipt.json",
+        "sha256": "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe"
+      },
+      "wave14_template_feasibility": {
+        "path": "analysis/bace-template-feasibility-run-2026-12-16/receipt.json",
+        "sha256": "1dd55035fcc2039378de45c08c77f0bd65d803433b95e664e9b5a8240b2dc6c5"
+      },
+      "wave15_expanded_donor": {
+        "path": "analysis/bace-expanded-donor-run-2026-12-16/receipt.json",
+        "sha256": "5f747f44c789636ffbd2c8b930d38d6f1bdc9918ff0844413e4a67d052eabfd5"
+      },
+      "wave15_human_iris_expression": {
+        "path": "analysis/bace-human-iris-expression-run-2026-12-17/receipt.json",
+        "sha256": "95b357d190561deee7625a24cd004072c393445e6472ac3aa9521e94290e6432"
+      },
+      "wave16_esmfold2_hypotheses": {
+        "path": "analysis/bace-esmfold2-hypotheses-run-2026-12-17/receipt.json",
+        "sha256": "bedc4fec1162d00866fa0f0ffca5b37b3575d663e231af3e0b07f18a46609384"
+      },
+      "wave16_esmfold2_refinement": {
+        "path": "analysis/bace-esmfold2-refinement-run-2026-12-17/receipt.json",
+        "sha256": "92f3fbaf8b02cf045db85461e31f6cdf59f9a881f92b68192391852fb7f9d68a"
+      },
+      "wave17_bace2_donor_census": {
+        "path": "analysis/bace2-donor-census-run-2026-12-18/receipt.json",
+        "sha256": "7b1bc4d384cdf96b5b98ba007cb1e68e02966e841e24dd5114432777943882dc"
+      },
+      "wave18_missing_segment_envelope": {
+        "path": "analysis/bace-missing-segment-envelope-run-2026-12-18/receipt.json",
+        "sha256": "1616791f83feb373285ea9afa74f284062f193766e9794dce5f49994f74f350e"
+      },
+      "wave19_bace2_raw_state_audit": {
+        "path": "analysis/bace2-raw-state-audit-run-2026-12-19/receipt.json",
+        "sha256": "a0913d137b466e37c332b576f36ac77612da57cada692058111b43c7aca55088"
+      },
+      "wave20_bace2_experimental_state_geometry": {
+        "path": "analysis/bace2-experimental-state-geometry-run-2026-12-21/receipt.json",
+        "sha256": "16b9a3fd2d19e329c80cbef95d4a33e49d7701fa7931efde930521682352cc26"
+      }
+    },
+    "new_receipt_is_additive": true,
+    "unified_historical_counts": {
+      "outputs": 85,
+      "runs": 14,
+      "tracked_input_pins": 21
+    }
+  },
+  "output_stage_handoff": [
+    "Stage 1: commercial purchase hypotheses only (small molecules; not animal-ready).",
+    "Stage 2: recombinant BACE2 concentration-response assay with BACE1 counter-screen plus interference/aggregation controls.",
+    "Stage 3: adult human iris melanocyte assays (PMEL/pigment/viability/washout) only after biochemical signal.",
+    "Stage 4: only then species-appropriate ex vivo/in vivo ocular studies with formulation, exposure, ocular toxicity, IACUC/ethics, and ARRIVE/3Rs; no direct animal dosing from computation."
+  ],
+  "policy_version": 1,
+  "predeclared_before_docking_outcomes": true,
+  "protonation_policy": {
+    "assay_ph_protonation_resolved": false,
+    "no_neutralization_or_ph_protonation": true,
+    "recorded_fields": [
+      "formal_charge",
+      "charged_atom_count"
+    ],
+    "status": "source_form_preserved_no_ph_correction"
+  },
+  "proxy_docking": {
+    "box_definitions_sha256": "043961d946738bba688aefa2e2854728bd6547ce9ce915ab0a4740f1d9d8c335",
+    "boxes_source": "analysis/bace-verubecestat-redocking-run-2026-12-15/box_definitions.json",
+    "claim_flags": {
+      "animal_dosing_readiness_claimed": false,
+      "bace_inhibition_measured": false,
+      "bace_selectivity_claimed": false,
+      "biological_efficacy_claimed": false,
+      "clinical_claim": false,
+      "docking_score_alone_promotes_candidate": false,
+      "docking_score_is_experimental_affinity": false,
+      "iris_claim": false,
+      "native_gate_cleared": false,
+      "pigmentation_claim": false,
+      "pmel_claim": false,
+      "proxy_redocking_is_validated_native_redocking": false,
+      "reversibility_claim": false,
+      "safety_claim": false,
+      "vina_score_is_measured_affinity": false
+    },
+    "confirmation": {
+      "cpu_per_run": 1,
+      "exhaustiveness": 16,
+      "min_rmsd": 1.0,
+      "n_poses": 20,
+      "procurement_priority_score_formula": "property_triage_score + 0.30*((median_bace2_vina_score_kcal_per_mol + 12.0)/2.0) + 0.15*max(0.0, median_bace2_vina_score_kcal_per_mol - median_bace1_vina_score_kcal_per_mol) + 0.10*(max_bace2_seed_best_score - min_bace2_seed_best_score)",
+      "procurement_selection": "up to procurement_cap confirmed compounds sorted by procurement_priority_score ascending, then property_triage_score ascending, then full_inchikey ascending; if proxy docking is unavailable or fails closed, property-only shortlist uses first procurement_cap docking_eligible structures in property-triage order and is labeled property_only_lower_confidence",
+      "seeds": [
+        20261215,
+        20261216,
+        20261217,
+        20261218
+      ]
+    },
+    "explicit_label": "proxy_redocking",
+    "lane_name": "exploratory_proxy_docking_not_validated_native_redocking",
+    "native_gate_status_preserved": "BACE2_EXPERIMENTAL_STATE_GEOMETRY_COMPLETE_PREPARATION_BLOCKED; all 19 blockers remain unresolved; 0 eligible native states; native gate not cleared",
+    "native_ligand_pdbqt": {
+      "7D2V": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D2V_66F_native.pdbqt",
+      "7D5B": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D5B_66F_native.pdbqt"
+    },
+    "native_ligand_pdbqt_sha256": {
+      "7D2V": "156c6cbc6b67eebd49e66cbd4a3e4fb778c30ba951d2635e8fcd82e64f030314",
+      "7D5B": "5eefe48709126e69eb5fb9ddcc49531e337a5f80ac582c9a0941b08d5ceb0560"
+    },
+    "native_redocking": {
+      "acceptance_label_if_true": "proxy_redocking_acceptance_under_existing_criteria_not_validated_native_redocking",
+      "acceptance_rule": "for each target, every one of the four seeds must have at least one retained mode with same-frame symmetry-aware heavy-atom RMSD <= 2.0 A and all 6 required catalytic contacts <= 4.0 A",
+      "all_modes_retained": true,
+      "cpu_per_run": 1,
+      "exhaustiveness": 32,
+      "full_native_contact_recovery_cutoff_angstrom": 4.5,
+      "min_rmsd": 1.0,
+      "n_poses": 40,
+      "native_gate_cleared_if_true": false,
+      "required_catalytic_contacts_per_target": 6,
+      "required_contact_recovery_cutoff_angstrom": 4.0,
+      "same_frame_symmetry_aware_heavy_atom_rmsd_max_angstrom": 2.0,
+      "seeds": [
+        20261215,
+        20261216,
+        20261217,
+        20261218
+      ]
+    },
+    "proxy_repairs": {
+      "altloc_rule": "keep blank altloc atoms; where complete A/B altlocs exist, select altloc A (7D5B 15 residues) and drop B; this is a proxy selection, not an owner-approved native-state resolution",
+      "gaps": "unmodelled internal gaps remain gaps; no loop modeling",
+      "ligand_and_heteroatoms": "excluded (66F, ions, glycerol/EDO, chain-D Xaperone, all waters)",
+      "sidechain_repair": "PDB2PQR 3.8.0 at pH 7.0 with PARSE force field may rebuild missing heavy atoms and add hydrogens/OXT; every rebuilt atom is recorded; these are proxy repairs only",
+      "waters": "excluded from the proxy Vina receptor; water-mediated contacts are not evaluated in the proxy lane"
+    },
+    "receptor_preparation": {
+      "meeko_receptor_command": "mk_prepare_receptor.py --read_pdb <hydrogenated_pdb> -o <proxy_receptor_prefix> -p",
+      "pdb2pqr_arguments": [
+        "--ff=PARSE",
+        "--with-ph=7.0",
+        "--keep-chain",
+        "--pdb-output",
+        "<hydrogenated_pdb>",
+        "<proxy_input_pdb>",
+        "<proxy_pqr>"
+      ],
+      "tool_versions_expected": {
+        "AutoDock Vina": "1.2.7",
+        "Meeko": "0.8.0",
+        "PDB2PQR": "3.8.0",
+        "RDKit": "2026.9.3"
+      }
+    },
+    "receptor_scope": "Chain-A polymer only from raw deposited 7D2V/7D5B mmCIF model 1; explicitly labeled repaired/proxy state; never an accepted native receptor",
+    "score_semantics": "Vina scoring-function value in kcal/mol from the proxy lane; not measured affinity, not an experimental binding constant, and never used alone for promotion",
+    "screening": {
+      "candidate_input_conformer": "ETKDGv3 seed 20261222, MMFF94s max 400 iterations, single conformer from the preserved source structure; no tautomer/protonation changes; Meeko ligand PDBQT round-trip identity checked",
+      "candidate_ligand_prep_command": "mk_prepare_ligand.py -i <ligand_sdf> -o <ligand_pdbqt>",
+      "confirmation_priority_score_formula": "property_triage_score + 0.30*((best_bace2_vina_score_kcal_per_mol + 12.0)/2.0) + 0.15*max(0.0, best_bace2_vina_score_kcal_per_mol - best_bace1_vina_score_kcal_per_mol)",
+      "confirmation_selection": "first confirmation_cap eligible screened compounds sorted by confirmation_priority_score ascending, then property_triage_score ascending, then full_inchikey ascending",
+      "cpu_per_run": 1,
+      "exhaustiveness": 8,
+      "min_rmsd": 1.0,
+      "n_poses": 9,
+      "proceed_rule": "only if receptor preparation succeeded and native-ligand redocking yielded at least one completed pose on each target; otherwise fail closed and keep the property-only shortlist labeled lower confidence",
+      "seed": 20261222,
+      "targets": [
+        "7D2V_BACE1_proxy",
+        "7D5B_BACE2_proxy"
+      ]
+    }
+  },
+  "ranking_policy": {
+    "confirmation_cap": 4,
+    "invalid_or_missing_rows_last": true,
+    "lipinski_veber_like_pass_rule": "mw <= 500 and clogp <= 5 and tpsa <= 140 and hbd <= 5 and hba <= 10 and rotatable_bonds <= 10",
+    "no_post_hoc_threshold_changes": true,
+    "no_scores_alone_for_promotion": true,
+    "procurement_cap": 4,
+    "procurement_requires_docking_eligible": true,
+    "procurement_requires_pains_alerts_zero": true,
+    "property_triage_score_formula": "round(pains_alerts*1.0 + brenk_alerts*0.25 + (1.0 - bace_ref_max_tanimoto)*0.75 + ophthalmic_envelope_dist*0.20 + (0.0 if lipinski_veber_like_pass else 1.0)*0.15 + max(0, rotatable_bonds - 8)*0.10 + max(0, heavy_atom_count - 35)*0.05 + abs(formal_charge)*0.10, 6)",
+    "screening_cap": 12,
+    "screening_selection": "first screening_cap docking_eligible structures in property-triage order; ineligible structures are skipped and never silently repaired",
+    "tie_breaking": [
+      "property_triage_score ascending",
+      "full_inchikey ASCII ascending",
+      "registry_id ASCII ascending"
+    ]
+  },
+  "schema": "reversible-iris-color-change/bace-compound-triage-policy/1",
+  "scope": {
+    "allowed_purchase_scope": "Biochemical assay purchase hypotheses only; never animal-ready and never a dosing or efficacy claim.",
+    "historical_wave12_actual_run_count": 0,
+    "historical_wave12_planned_run_count": 80,
+    "historical_wave12_planned_run_count_preserved_unchanged": true,
+    "historical_wave12_runs_meaning": "80 configurations for verubecestat alone: 2 targets x 5 protonation states x 2 water variants x 4 seeds; not 80 compounds.",
+    "new_proxy_docking_runs_are_separate_from_historical_80": true,
+    "not_claimed": [
+      "biological efficacy",
+      "animal dosing readiness",
+      "measured binding affinity",
+      "BACE selectivity",
+      "PMEL/pigmentation/iris activity",
+      "reversibility",
+      "safety",
+      "clinical use"
+    ],
+    "purpose": "Deterministic offline triage of existing SMILES-bearing inventories toward a small biochemical-assay purchase shortlist, with a separately named exploratory/proxy docking lane."
+  },
+  "source_inventories": [
+    {
+      "key": "bace_pair_ligand_identities",
+      "name_column": "ligand_name",
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/ligand_identities.csv",
+      "role": "BACE native-reference and identity/neighbor panel",
+      "row_count": 14,
+      "sha256": "ff68a42f4bf807894b251568231ea70837eba011238e087deed1d0bad43dc458",
+      "smiles_column": "isomeric_smiles"
+    },
+    {
+      "key": "systemic_neighbor_inventory",
+      "name_column": "name",
+      "path": "research/systemic-candidate-scout-2026-12-15/neighbor_inventory.csv",
+      "role": "Systemic-candidate Research Desk neighbor inventory",
+      "row_count": 38,
+      "sha256": "f462f58cf5265f12007eaef2102c789ac886c8acbcd3e1a99eb2178f761c7bbe",
+      "smiles_column": "canonical_smiles"
+    },
+    {
+      "key": "ocular_prodrug_library",
+      "name_column": "id",
+      "path": "analysis/ocular-prodrug-library-2026-12-06/prodrug_library.csv",
+      "role": "In-silico ocular prodrug/design library",
+      "row_count": 29,
+      "sha256": "800defcb617c3322311fdee61b2e9684e07d2098b524004a2d2274436b66b51d",
+      "smiles_column": "canonical_smiles"
+    },
+    {
+      "key": "melanin_inhibition_candidates",
+      "name_column": "id",
+      "path": "research/melanin-inhibition-theory-2026-12-06/candidates.csv",
+      "role": "Melanin-inhibition theory candidates/controls",
+      "row_count": 19,
+      "sha256": "138df9bfa32249cff50546f83b5af787049e7ada4f99d178211dac5dfc98ab40",
+      "smiles_column": "smiles"
+    }
+  ],
+  "source_preservation": {
+    "no_activity_inheritance_between_structural_neighbors": true,
+    "no_protonation_or_tautomer_modification": true,
+    "no_silent_desalting": true,
+    "original_source_files_modified": false,
+    "preserve_original_smiles": true,
+    "preserve_source_inventory_path": true,
+    "preserve_source_name": true,
+    "preserve_source_row_number": true,
+    "source_hashes_must_match_policy": true
+  },
+  "status": "PREDECLARED_BEFORE_DOCKING_OUTCOMES",
+  "stereochemistry_policy": {
+    "exclusion_reason": "unspecified_stereochemistry",
+    "no_enantiomer_enumeration": true,
+    "no_stereo_assignment_or_inversion": true,
+    "perception": "RDKit Chem.FindPotentialStereo on the preserved source structure",
+    "status_vocabulary": [
+      "no_potential_stereocenters",
+      "fully_specified",
+      "unspecified_present"
+    ],
+    "unspecified_policy": "Any potential tetrahedral atom or double-bond stereocenter reported Unspecified excludes the structure from docking."
+  },
+  "tautomer_policy": {
+    "no_tautomer_enumeration_or_equivalence_claim": true,
+    "recorded_fields": [
+      "tautomer_status"
+    ],
+    "status": "source_form_preserved_no_tautomer_enumeration"
+  },
+  "wave": 22
+}
