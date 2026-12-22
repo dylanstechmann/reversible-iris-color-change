@@ -2157,10 +2157,26 @@ def _deterministic_regeneration_case(repo_root: Path, dossier: Path) -> dict[str
         }
 
 
+def _mutation_skip_result(base: dict[str, Any] | None = None, reason: str | None = None) -> dict[str, Any]:
+    return {
+        "schema": "reversible-iris-color-change/bace-assay-readiness-mutation-results/1",
+        "baseline_verification_ok": False,
+        "baseline_status": base.get("status") if isinstance(base, dict) else None,
+        "skipped_due_to_baseline_failure": True,
+        "skip_reason": reason or "Baseline verification failed; mutation cases were not executed.",
+        "case_count": 0,
+        "passed_count": 0,
+        "all_passed": False,
+        "cases": [],
+    }
+
+
 def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path | None = None) -> dict[str, Any]:
     repo_root = Path(repo_root).resolve()
     dossier = Path(dossier).resolve() if dossier is not None else repo_root / OUT_REL
     base = verify_dossier(repo_root, dossier, expected_receipt_sha=None, check_release_pins=False, check_regeneration=True)
+    if not base.get("ok"):
+        return _mutation_skip_result(base)
     mutations = [
         ("panel_price_tamper", lambda d: _mutate_csv_by_key(d, "panel_sourcing.csv", "sourcing_id", "CHEM-NB360-TARGETMOL-T12188", "list_price_usd", "1.00")),
         ("panel_identity_inchikey_tamper", lambda d: _mutate_csv_by_key(d, "panel_sourcing.csv", "sourcing_id", "CHEM-NB360-TARGETMOL-T12188", "full_inchikey", "AAAAAAAAAAAAAA-BBBBBBBBBB-N")),
@@ -2233,6 +2249,8 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path | None = None)
     return {
         "schema": "reversible-iris-color-change/bace-assay-readiness-mutation-results/1",
         "baseline_verification_ok": base["ok"],
+        "skipped_due_to_baseline_failure": False,
+        "skip_reason": None,
         "case_count": len(cases),
         "passed_count": sum(1 for case in cases if case["passed"]),
         "all_passed": all_passed,
@@ -2260,8 +2278,25 @@ def main(argv: list[str] | None = None) -> int:
         check_regeneration=not args.skip_regeneration,
     )
     if args.mutation_tests:
-        result["mutation_results"] = run_mutation_tests(args.repo_root, args.dossier)
-        result["ok"] = bool(result["ok"] and result["mutation_results"]["all_passed"])
+        if result["ok"]:
+            try:
+                mutation_results = run_mutation_tests(args.repo_root, args.dossier)
+            except Exception as exc:  # never crash mutation mode; fail closed with structured JSON
+                mutation_results = {
+                    "schema": "reversible-iris-color-change/bace-assay-readiness-mutation-results/1",
+                    "baseline_verification_ok": False,
+                    "baseline_status": result.get("status"),
+                    "skipped_due_to_baseline_failure": True,
+                    "skip_reason": f"mutation runner exception: {type(exc).__name__}: {exc}",
+                    "case_count": 0,
+                    "passed_count": 0,
+                    "all_passed": False,
+                    "cases": [],
+                }
+        else:
+            mutation_results = _mutation_skip_result(result)
+        result["mutation_results"] = mutation_results
+        result["ok"] = bool(result["ok"] and mutation_results["all_passed"])
         result["status"] = "BACE_ASSAY_READINESS_VERIFIED_WITH_MUTATIONS" if result["ok"] else "BACE_ASSAY_READINESS_VERIFICATION_FAILED"
     if args.as_json:
         print(json.dumps(result, indent=2, sort_keys=True))

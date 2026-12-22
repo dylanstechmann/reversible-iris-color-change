@@ -702,6 +702,39 @@ class IndependentVerifierAndMutationTests(unittest.TestCase):
         self.assertIn("receipt_and_outputs", mutations["receipt_empty_object"]["failed_checks"])
         self.assertIn("receipt_and_outputs", mutations["receipt_null"]["failed_checks"])
 
+    def test_cli_mutation_mode_fails_closed_for_empty_and_null_receipts(self) -> None:
+        for label, raw in (("empty_object", "{}\n"), ("null", "null\n")):
+            with self.subTest(label=label):
+                with tempfile.TemporaryDirectory(prefix=f"wave23-cli-mut-{label}-") as temporary:
+                    target = Path(temporary) / "dossier"
+                    shutil.copytree(DOSSIER, target)
+                    (target / "receipt.json").write_text(raw, encoding="utf-8")
+                    actual_sha = sha256(target / "receipt.json")
+                    proc = subprocess.run(
+                        [
+                            sys.executable, "-B", str(ANALYSIS / "verify_bace_assay_readiness.py"),
+                            "--offline", "--skip-release-pins", "--receipt-sha256", actual_sha,
+                            "--mutation-tests", "--json", "--repo-root", str(REPO_ROOT),
+                            "--dossier", str(target),
+                        ],
+                        capture_output=True, text=True, check=False, timeout=180,
+                    )
+                    self.assertEqual(proc.returncode, 1, msg=proc.stdout + proc.stderr)
+                    combined = proc.stdout + proc.stderr
+                    self.assertNotIn("Traceback", combined)
+                    payload = json.loads(proc.stdout)
+                    self.assertFalse(payload["ok"])
+                    self.assertEqual(payload["status"], "BACE_ASSAY_READINESS_VERIFICATION_FAILED")
+                    self.assertFalse(payload["checks"]["receipt_and_outputs"])
+                    mutation_results = payload["mutation_results"]
+                    self.assertTrue(mutation_results["skipped_due_to_baseline_failure"])
+                    self.assertFalse(mutation_results["all_passed"])
+                    self.assertEqual(mutation_results["case_count"], 0)
+                    self.assertEqual(mutation_results["passed_count"], 0)
+                    self.assertEqual(mutation_results["cases"], [])
+                    self.assertEqual(mutation_results["baseline_status"], "BACE_ASSAY_READINESS_VERIFICATION_FAILED")
+                    self.assertTrue(mutation_results["skip_reason"])
+
     def test_verifier_detects_deterministic_regeneration_drift(self) -> None:
         with tempfile.TemporaryDirectory(prefix="wave23-regen-tamper-") as temporary:
             target = Path(temporary) / "dossier"
