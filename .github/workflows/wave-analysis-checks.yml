@@ -2,8 +2,9 @@ name: Wave analysis & artifact checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, wave21-wave20-review-remediation-2026-12-21]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
