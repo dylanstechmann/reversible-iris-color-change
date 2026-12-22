@@ -1,0 +1,300 @@
+{
+  "access_date": "2026-12-22",
+  "all_in_delivered_total_note": "Not computed; separate subtotals are not an all-in delivered program total.",
+  "all_in_delivered_total_usd": null,
+  "bace2_cro_standard_service": "none_found_publicly_keep_unknown",
+  "bace2_only_reagent_catalog": {
+    "bace2_kit_reagent_key": "ANASPEC_AS-72225",
+    "enzyme_addon_reagent_key": "RND_4097-ASB-020",
+    "includes_mandatory_bace2_enzyme_addon": true,
+    "items": [
+      {
+        "amount_usd": 611.0,
+        "catalog_number": "AS-72225",
+        "description": "SensoLyte 520 BACE2 activity assay kit, fluorimetric",
+        "pack_size": "100 assays",
+        "reagent_key": "ANASPEC_AS-72225",
+        "vendor": "AnaSpec"
+      },
+      {
+        "amount_usd": 527.0,
+        "catalog_number": "4097-ASB-020",
+        "description": "Recombinant human BACE2 protein, CF",
+        "pack_size": "20 ug",
+        "reagent_key": "RND_4097-ASB-020",
+        "vendor": "R&D Systems"
+      }
+    ],
+    "observed_list_prices_not_quotes": true,
+    "plates_included": false,
+    "readout_emission_nm": 520,
+    "readout_excitation_nm": 490,
+    "shipping_included": false,
+    "subtotal_usd": 1138.0,
+    "tax_duty_included": false
+  },
+  "committed_spend_usd": 0,
+  "compound6_expansion": {
+    "boc_quote_status": "price_inquiry",
+    "boc_quote_unknown": true,
+    "gated": true,
+    "included_in_initial_chemical_subtotal": false,
+    "mce_moq": "MOQ 100 mg",
+    "mce_quote_status": "quote_required",
+    "mce_quote_unknown": true,
+    "mce_stated_purity": "99.98%",
+    "minimum_observed_exact_list_price_usd": 1142.9,
+    "minimum_observed_offer": {
+      "availability_lead_shipping_status": "unresolved",
+      "catalog_number": "N609393",
+      "direct_url": "https://www.aladdinsci.com/us_en/n-3-4r-5r-6r-2-amino-5-fluoro-4-6-dimethyl-5-6-dihydro-4h-1-3-thiazin-4-yl-4-fluorophenyl-2-3-dihydro-1-4-dioxino-2-3-c-pyridine-7-carboxamide-aladdin-scientific-n609393.html",
+      "list_price_usd": 1142.9,
+      "pack_size": "5 mg",
+      "purity_as_listed": "not stated",
+      "shipping_scope": "unresolved",
+      "vendor": "Aladdin"
+    },
+    "offers": [
+      {
+        "catalog_number": "N609393",
+        "direct_url": "https://www.aladdinsci.com/us_en/n-3-4r-5r-6r-2-amino-5-fluoro-4-6-dimethyl-5-6-dihydro-4h-1-3-thiazin-4-yl-4-fluorophenyl-2-3-dihydro-1-4-dioxino-2-3-c-pyridine-7-carboxamide-aladdin-scientific-n609393.html",
+        "identity_status": "exact_inchikey_listed_pending_order_confirmation",
+        "lead_time": "unresolved",
+        "list_price_usd": 1142.9,
+        "pack_size": "5 mg",
+        "price_status": "observed_list_price",
+        "purity_as_listed": "not stated",
+        "shipping_scope": "unresolved",
+        "vendor": "Aladdin"
+      },
+      {
+        "catalog_number": "HY-139720",
+        "direct_url": "https://www.medchemexpress.com/%CE%B2-secretase-inhibitor-iii.html",
+        "identity_status": "exact_structure_listed_pending_order_confirmation",
+        "lead_time": "quote required",
+        "list_price_usd": null,
+        "pack_size": "MOQ 100 mg",
+        "price_status": "quote_required",
+        "purity_as_listed": "99.98%",
+        "shipping_scope": "unresolved",
+        "vendor": "MCE"
+      },
+      {
+        "catalog_number": "380221",
+        "direct_url": "https://www.bocsci.com/product/secretase-inhibitor-iii-380221.html",
+        "identity_status": "exact_inchikey_listed_pending_order_confirmation",
+        "lead_time": "price inquiry",
+        "list_price_usd": null,
+        "pack_size": "not stated",
+        "price_status": "price_inquiry",
+        "purity_as_listed": "not stated",
+        "shipping_scope": "unresolved",
+        "vendor": "BOC Sciences"
+      },
+      {
+        "catalog_number": "T62455",
+        "direct_url": "https://www.targetmol.com/compound/%ce%b2-secretase_inhibitor_iii",
+        "identity_status": "identity_unconfirmed_no_public_cas_inchikey_smiles",
+        "lead_time": "10-14 weeks",
+        "list_price_usd": 1520.0,
+        "pack_size": "25 mg",
+        "price_status": "observed_list_price",
+        "purity_as_listed": "not stated",
+        "shipping_scope": "unresolved",
+        "vendor": "TargetMol"
+      }
+    ],
+    "purity_availability_shipping": "unresolved for exact-price offers; quote/COA required",
+    "targetmol_identity_unconfirmed": true,
+    "targetmol_lead_time": "10-14 weeks",
+    "targetmol_list_price_usd": 1520.0,
+    "warning": "Do NOT confuse the exact small-molecule beta-Secretase Inhibitor III (compound6; InChIKey LQVIUEMPEFSVOL-CPRIZNHFSA-N, CAS 2760674-85-7, PubChem CID 162366968, PDB ligand 0QQ, MW 434.468) with the Calbiochem/Millipore 565780 peptide (MW 963.09). Verify exact InChIKey/structure and COA before any substitution."
+  },
+  "cro_quote_only": [
+    {
+      "description": "Public BACE1 IC50 service; custom BACE2 inquiry",
+      "direct_url": "https://www.reactionbiology.com/datasheet/bace1-_protea_malvern/",
+      "list_price_usd": null,
+      "price_status": "quote_only",
+      "reagent_key": "CRO_REACTION_BIOLOGY_BACE1",
+      "vendor": "Reaction Biology"
+    },
+    {
+      "description": "Protease screening and profiling services",
+      "direct_url": "https://bpsbioscience.com/screening-profiling-services/protease",
+      "list_price_usd": null,
+      "price_status": "quote_only",
+      "reagent_key": "CRO_BPS_PROTEASE_SCREENING",
+      "vendor": "BPS Bioscience"
+    }
+  ],
+  "currency": "USD",
+  "date": "2026-12-22",
+  "excluded_and_unknown": [
+    "reagent shipping",
+    "tax and duty",
+    "96-well assay plates",
+    "plate reader access",
+    "tips",
+    "DMSO",
+    "compound6 purchase",
+    "independent repeat kits/enzyme",
+    "interference assays: compound-only autofluorescence, free-fluorophore quench/inner-filter, absorbance pre-read",
+    "aggregation sensitivity: +/-0.01% Triton X-100",
+    "time-dependence and enzyme-linearity pilot",
+    "cathepsin D counter-screen",
+    "orthogonal LC-MS or absorbance follow-up",
+    "labor",
+    "CRO setup"
+  ],
+  "fallback_three_compound_chemical": {
+    "coa_required_before_substitution": true,
+    "compounds": [
+      "NB360",
+      "CNP520",
+      "verubecestat"
+    ],
+    "condition": "Only if institutional TargetMol ordering is blocked; require COA before substitution; never silently substitute salt forms.",
+    "included_in_initial_chemical_subtotal": false,
+    "line_items": [
+      {
+        "amount_usd": 90.0,
+        "description": "NB-360 1 mg (AdooQ A78233)",
+        "line_id": "CHEM-NB360-ADOOQ-A78233_product",
+        "line_type": "product",
+        "sourcing_id": "CHEM-NB360-ADOOQ-A78233"
+      },
+      {
+        "amount_usd": 35.0,
+        "description": "AdooQ stated US shipping (one charge per order): AdooQ $35 US shipping; shared once per order if all three fallback compounds are ordered together.",
+        "line_id": "shipping_adooq",
+        "line_type": "stated_us_shipping_per_order",
+        "sourcing_id": "SHIPPING-AdooQ"
+      },
+      {
+        "amount_usd": 170.0,
+        "description": "umibecestat (CNP520) free base 1 mg (AdooQ A18987)",
+        "line_id": "CHEM-CNP520-ADOOQ-A18987_product",
+        "line_type": "product",
+        "sourcing_id": "CHEM-CNP520-ADOOQ-A18987"
+      },
+      {
+        "amount_usd": 25.0,
+        "description": "verubecestat free base 2 mg (AdooQ A16113)",
+        "line_id": "CHEM-VERUBECESTAT-ADOOQ-A16113_product",
+        "line_type": "product",
+        "sourcing_id": "CHEM-VERUBECESTAT-ADOOQ-A16113"
+      }
+    ],
+    "numeric_purity_shown": false,
+    "subtotal_if_all_three_fallbacks_including_stated_us_shipping_usd": 320.0,
+    "vendor": "AdooQ"
+  },
+  "initial_three_compound_chemical": {
+    "compound6_included": false,
+    "compounds": [
+      "NB360",
+      "CNP520",
+      "verubecestat"
+    ],
+    "line_items": [
+      {
+        "amount_usd": 67.0,
+        "description": "NB-360 1 mg (TargetMol T12188)",
+        "line_id": "CHEM-NB360-TARGETMOL-T12188_product",
+        "line_type": "product",
+        "sourcing_id": "CHEM-NB360-TARGETMOL-T12188"
+      },
+      {
+        "amount_usd": 50.0,
+        "description": "TargetMol stated US shipping (one charge per order): TargetMol inhibitor shipping $50; no sales to individuals; institutional purchaser required.",
+        "line_id": "shipping_targetmol",
+        "line_type": "stated_us_shipping_per_order",
+        "sourcing_id": "SHIPPING-TargetMol"
+      },
+      {
+        "amount_usd": 126.0,
+        "description": "umibecestat (CNP520) free base 1 mg (GlpBio GC65361)",
+        "line_id": "CHEM-CNP520-GLPBIO-GC65361_product",
+        "line_type": "product",
+        "sourcing_id": "CHEM-CNP520-GLPBIO-GC65361"
+      },
+      {
+        "amount_usd": 35.0,
+        "description": "GlpBio stated US shipping (one charge per order): US shipping $35; tax/duty extra.",
+        "line_id": "shipping_glpbio",
+        "line_type": "stated_us_shipping_per_order",
+        "sourcing_id": "SHIPPING-GlpBio"
+      },
+      {
+        "amount_usd": 34.0,
+        "description": "verubecestat free base 2 mg (TargetMol T7011)",
+        "line_id": "CHEM-VERUBECESTAT-TARGETMOL-T7011_product",
+        "line_type": "product",
+        "sourcing_id": "CHEM-VERUBECESTAT-TARGETMOL-T7011"
+      }
+    ],
+    "observed_list_prices_not_quotes": true,
+    "purchase_committed": false,
+    "reagent_shipping_included": false,
+    "subtotal_including_stated_us_chemical_shipping_usd": 312.0,
+    "tax_duty_included": false,
+    "tax_duty_note": "GlpBio tax/duty extra; TargetMol tax/duty not separately stated; excluded."
+  },
+  "matched_bace1_bace2_reagent_catalog": {
+    "bace1_kit_reagent_key": "ANASPEC_AS-71144",
+    "bace2_enzyme_reagent_key": "RND_4097-ASB-020",
+    "bace2_kit_reagent_key": "ANASPEC_AS-72225",
+    "includes_mandatory_bace2_enzyme_addon": true,
+    "incremental_bace1_kit_usd": 612.0,
+    "items": [
+      {
+        "amount_usd": 612.0,
+        "catalog_number": "AS-71144",
+        "description": "SensoLyte 520 BACE1 activity assay kit, fluorimetric",
+        "pack_size": "100 assays",
+        "reagent_key": "ANASPEC_AS-71144",
+        "vendor": "AnaSpec"
+      },
+      {
+        "amount_usd": 611.0,
+        "catalog_number": "AS-72225",
+        "description": "SensoLyte 520 BACE2 activity assay kit, fluorimetric",
+        "pack_size": "100 assays",
+        "reagent_key": "ANASPEC_AS-72225",
+        "vendor": "AnaSpec"
+      },
+      {
+        "amount_usd": 527.0,
+        "catalog_number": "4097-ASB-020",
+        "description": "Recombinant human BACE2 protein, CF",
+        "pack_size": "20 ug",
+        "reagent_key": "RND_4097-ASB-020",
+        "vendor": "R&D Systems"
+      }
+    ],
+    "observed_list_prices_not_quotes": true,
+    "plates_included": false,
+    "readout_matched": "AnaSpec SensoLyte 520 BACE1 and BACE2 kits, Ex/Em 490/520 nm, DMSO<=1%",
+    "shipping_included": false,
+    "subtotal_usd": 1750.0,
+    "tax_duty_included": false
+  },
+  "non_matched_readout_alternative": {
+    "catalog_number": "71656",
+    "included_in_matched_subtotal": false,
+    "list_price_usd": 555.0,
+    "note": "Lower-cost BACE1 kit with non-matched Ex/Em 320/405 readout; listed separately, not included in subtotals.",
+    "readout_emission_nm": 405,
+    "readout_excitation_nm": 320,
+    "reagent_key": "BPS_71656",
+    "vendor": "BPS Bioscience"
+  },
+  "price_basis": "observed public list prices accessed 2026-12-22; listings are not quotes or verified purchasing availability",
+  "purchase_made": false,
+  "quotes_received": 0,
+  "quotes_sent": 0,
+  "schema": "reversible-iris-color-change/bace-assay-readiness-budget/1",
+  "separate_subtotal_only_warning": "Do not sum separate subtotals as an all-in delivered total; reagent shipping, tax/duty, consumables, repeats, interference/orthogonal stages, CRO setup and labor are excluded/unknown.",
+  "wave": 23
+}

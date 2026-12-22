@@ -21,6 +21,7 @@ import verify_wave_receipts as mod
 
 WAVE20_RECEIPT_SHA256 = "16b9a3fd2d19e329c80cbef95d4a33e49d7701fa7931efde930521682352cc26"
 WAVE22_RECEIPT_SHA256 = "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76"
+WAVE23_RECEIPT_SHA256 = "2ef15625f9487078af52d94d9d126ed2d51752c60390cfcc7c039e1dcac2fcd3"
 
 
 def _write_synthetic_run(
@@ -451,6 +452,58 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         bad_specs[0]["receipt_sha256"] = "0" * 64
         with mock.patch.object(mod, "ADDITIVE_WAVE22_COMPOUND_TRIAGE_SPECS", tuple(bad_specs)):
             bad = mod.verify_additive_wave22_compound_triage(ANALYSIS_DIR, REPO_ROOT)
+        self.assertFalse(bad["ok"])
+        self.assertFalse(bad["dossiers"][0]["hash_matches"])
+        self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
+
+    def test_additive_wave23_assay_readiness_lane_and_counts(self) -> None:
+        spec = mod.ADDITIVE_WAVE23_ASSAY_READINESS_SPECS[0]
+        self.assertEqual(spec["name"], "bace_assay_readiness")
+        self.assertEqual(spec["run"], "bace-assay-readiness-run-2026-12-22")
+        self.assertEqual(spec["verifier"], "verify_bace_assay_readiness.py")
+        self.assertEqual(spec["receipt_sha256"], WAVE23_RECEIPT_SHA256)
+        receipt_path = ANALYSIS_DIR / spec["run"] / "receipt.json"
+        self.assertEqual(hashlib.sha256(receipt_path.read_bytes()).hexdigest(), spec["receipt_sha256"])
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt["status"], "BACE_ASSAY_READINESS_DESIGNED_NOT_EXECUTED")
+        self.assertEqual(receipt["quotes_sent"], 0)
+        self.assertFalse(receipt["vendor_contacted"])
+        self.assertFalse(receipt["purchase_made"])
+        self.assertEqual(receipt["committed_spend_usd"], 0)
+        self.assertFalse(receipt["assay_executed"])
+        self.assertEqual(receipt["measured_ic50_count"], 0)
+        self.assertFalse(receipt["animal_work"])
+        self.assertFalse(receipt["animal_ready"])
+        self.assertFalse(receipt["candidate_promotion_allowed"])
+        self.assertEqual(receipt["historical_preservation"]["wave12_planned_native_configurations"], 80)
+        self.assertEqual(receipt["historical_preservation"]["wave12_actual_native_runs"], 0)
+        self.assertEqual(receipt["historical_preservation"]["unresolved_structural_blockers"], 19)
+        self.assertEqual(receipt["budget"]["initial_three_compound_chemical_subtotal_including_stated_us_chemical_shipping_usd"], 312.0)
+        self.assertEqual(receipt["budget"]["bace2_only_reagent_catalog_subtotal_usd"], 1138.0)
+        self.assertEqual(receipt["budget"]["matched_bace1_bace2_reagent_catalog_subtotal_usd"], 1750.0)
+        self.assertEqual(receipt["budget"]["compound6_minimum_observed_exact_list_price_usd"], 1142.9)
+        self.assertIsNone(receipt["budget"]["all_in_delivered_total_usd"])
+        self.assertEqual(hashlib.sha256((ANALYSIS_DIR / "bace-compound-triage-run-2026-12-22" / "receipt.json").read_bytes()).hexdigest(), WAVE22_RECEIPT_SHA256)
+        wave_text = (REPO_ROOT / ".github/workflows/wave-analysis-checks.yml").read_text(encoding="utf-8")
+        self.assertIn("wave23-assay-readiness-2026-12-22", wave_text)
+        workflow_text = (REPO_ROOT / ".github/workflows/bace-assay-readiness.yml").read_text(encoding="utf-8")
+        self.assertIn("fetch-depth: 0", workflow_text)
+        result = self.committed_success()
+        self.assertTrue(result["ok"], msg=result["errors"])
+        self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
+        self.assertIn("bace-assay-readiness-run-2026-12-22", result["historical_count_exclusion"]["excluded_from_historical_counts"])
+        self.assertEqual(result["historical_count_exclusion"]["additive_wave23_assay_readiness_receipts"], ["analysis/bace-assay-readiness-run-2026-12-22/receipt.json"])
+        self.assertEqual(result["historical_wave23_assay_readiness_excluded_from_legacy_counters"], ["bace-assay-readiness-run-2026-12-22"])
+        lane = result["additive_wave23_assay_readiness"]
+        self.assertTrue(lane["ok"], msg=lane["errors"])
+        self.assertEqual(len(lane["dossiers"]), 1)
+        self.assertTrue(lane["dossiers"][0]["hash_matches"])
+        self.assertTrue(lane["dossiers"][0]["verifier_ok"])
+        self.assertEqual(lane["dossiers"][0]["verifier_returncode"], 0)
+        bad_specs = copy.deepcopy(mod.ADDITIVE_WAVE23_ASSAY_READINESS_SPECS)
+        bad_specs[0]["receipt_sha256"] = "0" * 64
+        with mock.patch.object(mod, "ADDITIVE_WAVE23_ASSAY_READINESS_SPECS", tuple(bad_specs)):
+            bad = mod.verify_additive_wave23_assay_readiness(ANALYSIS_DIR, REPO_ROOT)
         self.assertFalse(bad["ok"])
         self.assertFalse(bad["dossiers"][0]["hash_matches"])
         self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))

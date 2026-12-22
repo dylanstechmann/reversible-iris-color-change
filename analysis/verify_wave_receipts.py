@@ -106,6 +106,15 @@ ADDITIVE_WAVE22_COMPOUND_TRIAGE_SPECS = (
     },
 )
 
+ADDITIVE_WAVE23_ASSAY_READINESS_SPECS = (
+    {
+        "name": "bace_assay_readiness",
+        "run": "bace-assay-readiness-run-2026-12-22",
+        "verifier": "verify_bace_assay_readiness.py",
+        "receipt_sha256": "2ef15625f9487078af52d94d9d126ed2d51752c60390cfcc7c039e1dcac2fcd3",
+    },
+)
+
 ESMFOLD_VERIFIER_WRAPPER = """
 import sys
 from pathlib import Path
@@ -918,6 +927,73 @@ def verify_additive_wave22_compound_triage(
     }
 
 
+def verify_additive_wave23_assay_readiness(
+    analysis_dir: Path,
+    repo_root: Path,
+    *,
+    timeout_seconds: int = 900,
+) -> dict[str, Any]:
+    analysis_dir, repo_root = analysis_dir.resolve(), repo_root.resolve()
+    errors: list[str] = []
+    dossiers: list[dict[str, Any]] = []
+    receipt_hashes: dict[str, str] = {}
+    for spec in ADDITIVE_WAVE23_ASSAY_READINESS_SPECS:
+        name = spec["name"]
+        receipt_path = analysis_dir / spec["run"] / "receipt.json"
+        verifier_path = analysis_dir / spec["verifier"]
+        expected = spec["receipt_sha256"]
+        item: dict[str, Any] = {
+            "name": name, "run": spec["run"],
+            "receipt": f"analysis/{spec['run']}/receipt.json",
+            "verifier": f"analysis/{spec['verifier']}",
+            "expected_receipt_sha256": expected, "receipt_sha256": None,
+            "hash_matches": False, "verifier_returncode": None,
+            "verifier_ok": False, "verifier_status": None, "ok": False,
+        }
+        if not receipt_path.is_file():
+            errors.append(f"additive Wave23 assay-readiness receipt missing: {name}: {receipt_path}")
+            dossiers.append(item)
+            continue
+        actual = sha256_file(receipt_path)
+        item["receipt_sha256"] = actual
+        receipt_hashes[name] = actual
+        item["hash_matches"] = actual == expected
+        if not item["hash_matches"]:
+            errors.append(f"additive Wave23 assay-readiness receipt SHA-256 mismatch: {name} (expected {expected}, got {actual})")
+        if not verifier_path.is_file():
+            errors.append(f"additive Wave23 assay-readiness standalone verifier missing: {name}: {verifier_path}")
+            dossiers.append(item)
+            continue
+        command = [sys.executable, "-B", str(verifier_path), "--repo-root", str(repo_root), "--dossier", str(receipt_path.parent.resolve()),
+                   "--offline", "--receipt-sha256", expected, "--json"]
+        try:
+            proc = subprocess.run(command, cwd=repo_root, capture_output=True, text=True, timeout=timeout_seconds, check=False)
+        except subprocess.TimeoutExpired:
+            errors.append(f"additive Wave23 assay-readiness standalone verifier timed out: {name}")
+            dossiers.append(item)
+            continue
+        item["verifier_returncode"] = proc.returncode
+        payload: Any = None
+        try:
+            payload = json.loads(proc.stdout)
+        except (ValueError, json.JSONDecodeError) as exc:
+            errors.append(f"additive Wave23 assay-readiness standalone verifier JSON parse failure: {name}: {exc}")
+        if isinstance(payload, dict):
+            item["verifier_ok"] = payload.get("ok") is True
+            item["verifier_status"] = payload.get("status")
+            item["verifier_result"] = payload
+        if proc.returncode != 0 or not item["verifier_ok"]:
+            detail = proc.stderr.strip() or proc.stdout.strip()
+            errors.append(f"additive Wave23 assay-readiness standalone verifier failed: {name} (returncode {proc.returncode}): {detail}")
+        item["ok"] = item["hash_matches"] and proc.returncode == 0 and item["verifier_ok"]
+        dossiers.append(item)
+    return {
+        "schema": "reversible-iris-color-change/wave-receipt-additive-assay-readiness-verification/1",
+        "ok": len(errors) == 0, "dossiers": dossiers,
+        "receipt_hashes": receipt_hashes, "errors": errors,
+    }
+
+
 def verify_all_wave_receipts(
     analysis_dir: Path = DEFAULT_ANALYSIS_DIR,
     repo_root: Path = REPO_ROOT,
@@ -930,8 +1006,8 @@ def verify_all_wave_receipts(
     # Explicitly exclude additive dossiers from the historical Wave 1-9 counts
     # (14 runs / 85 outputs / 21 tracked input pins). These dossiers have their
     # own standalone verifiers and receipts and are verified separately in the
-    # additive Wave15-22 lanes below.
-    additive_receipts_outside_unified = {'bace-pair-readiness-run-2026-12-15', 'bace-verubecestat-redocking-run-2026-12-15', 'bace-receptor-state-policy-run-2026-12-16', 'bace-template-feasibility-run-2026-12-16', 'bace-expanded-donor-run-2026-12-16', 'bace-human-iris-expression-run-2026-12-17', 'bace-esmfold2-hypotheses-run-2026-12-17', 'bace-esmfold2-refinement-run-2026-12-17', 'bace2-donor-census-run-2026-12-18', 'bace-missing-segment-envelope-run-2026-12-18', 'bace2-raw-state-audit-run-2026-12-19', 'bace2-experimental-state-geometry-run-2026-12-21', 'bace-compound-triage-run-2026-12-22'}
+    # additive Wave15-23 lanes below.
+    additive_receipts_outside_unified = {'bace-pair-readiness-run-2026-12-15', 'bace-verubecestat-redocking-run-2026-12-15', 'bace-receptor-state-policy-run-2026-12-16', 'bace-template-feasibility-run-2026-12-16', 'bace-expanded-donor-run-2026-12-16', 'bace-human-iris-expression-run-2026-12-17', 'bace-esmfold2-hypotheses-run-2026-12-17', 'bace-esmfold2-refinement-run-2026-12-17', 'bace2-donor-census-run-2026-12-18', 'bace-missing-segment-envelope-run-2026-12-18', 'bace2-raw-state-audit-run-2026-12-19', 'bace2-experimental-state-geometry-run-2026-12-21', 'bace-compound-triage-run-2026-12-22', 'bace-assay-readiness-run-2026-12-22'}
     receipt_paths = sorted(path for path in analysis_dir.glob(glob_pattern) if path.parent.name not in additive_receipts_outside_unified)
     errors: list[str] = []
     if len(receipt_paths) < min_runs:
@@ -972,6 +1048,8 @@ def verify_all_wave_receipts(
                    for spec in ADDITIVE_WAVE20_EXPERIMENTAL_STATE_GEOMETRY_SPECS)
             or any((analysis_dir / spec["run"] / "receipt.json").is_file()
                    for spec in ADDITIVE_WAVE22_COMPOUND_TRIAGE_SPECS)
+            or any((analysis_dir / spec["run"] / "receipt.json").is_file()
+                   for spec in ADDITIVE_WAVE23_ASSAY_READINESS_SPECS)
         )
     additive_report: dict[str, Any] | None = None
     additive_wave16_report: dict[str, Any] | None = None
@@ -980,6 +1058,7 @@ def verify_all_wave_receipts(
     additive_wave19_report: dict[str, Any] | None = None
     additive_wave20_report: dict[str, Any] | None = None
     additive_wave22_report: dict[str, Any] | None = None
+    additive_wave23_report: dict[str, Any] | None = None
     if verify_additive:
         additive_report = verify_additive_wave15(analysis_dir, repo_root)
         errors.extend(additive_report["errors"])
@@ -995,6 +1074,8 @@ def verify_all_wave_receipts(
         errors.extend(additive_wave20_report["errors"])
         additive_wave22_report = verify_additive_wave22_compound_triage(analysis_dir, repo_root)
         errors.extend(additive_wave22_report["errors"])
+        additive_wave23_report = verify_additive_wave23_assay_readiness(analysis_dir, repo_root)
+        errors.extend(additive_wave23_report["errors"])
 
     return {
         "schema": "reversible-iris-color-change/wave-receipt-verification/1",
@@ -1013,12 +1094,16 @@ def verify_all_wave_receipts(
             "additive_wave19_raw_state_audit_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE19_RAW_STATE_AUDIT_SPECS],
             "additive_wave20_experimental_state_geometry_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE20_EXPERIMENTAL_STATE_GEOMETRY_SPECS],
             "additive_wave22_compound_triage_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE22_COMPOUND_TRIAGE_SPECS],
+            "additive_wave23_assay_readiness_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE23_ASSAY_READINESS_SPECS],
         },
         "historical_wave20_experimental_state_geometry_excluded_from_legacy_counters": [
             spec["run"] for spec in ADDITIVE_WAVE20_EXPERIMENTAL_STATE_GEOMETRY_SPECS
         ],
         "historical_wave22_compound_triage_excluded_from_legacy_counters": [
             spec["run"] for spec in ADDITIVE_WAVE22_COMPOUND_TRIAGE_SPECS
+        ],
+        "historical_wave23_assay_readiness_excluded_from_legacy_counters": [
+            spec["run"] for spec in ADDITIVE_WAVE23_ASSAY_READINESS_SPECS
         ],
         "runs": runs,
         "additive_wave15": additive_report,
@@ -1028,6 +1113,7 @@ def verify_all_wave_receipts(
         "additive_wave19_raw_state_audit": additive_wave19_report,
         "additive_wave20_experimental_state_geometry": additive_wave20_report,
         "additive_wave22_compound_triage": additive_wave22_report,
+        "additive_wave23_assay_readiness": additive_wave23_report,
         "explorer": explorer_report,
         "errors": errors,
     }
@@ -1041,7 +1127,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--min-runs", type=int, default=14)
     parser.add_argument("--check-explorer", action="store_true")
     parser.add_argument("--skip-additive", "--skip-additive-wave15", dest="skip_additive", action="store_true",
-                        help="Skip all additive Wave15-22 lanes; --skip-additive-wave15 is retained as a compatibility alias.")
+                        help="Skip all additive Wave15-23 lanes; --skip-additive-wave15 is retained as a compatibility alias.")
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args(argv)
 

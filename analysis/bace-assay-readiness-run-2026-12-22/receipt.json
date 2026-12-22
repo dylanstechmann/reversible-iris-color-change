@@ -1,0 +1,166 @@
+{
+  "access_date": "2026-12-22",
+  "activity_status": "designed_not_executed",
+  "analysis_sources": {
+    "analysis/bace-assay-readiness-policy.json": "69b9e4c04569c0ffef92d13e96b9d064461afc71ba2056a5e877483916082dc9",
+    "analysis/run_bace_assay_readiness.py": "9951b89912c8ad48d642860f09eda3c8cb880ef499914dc9844a2ddf9bbe45db"
+  },
+  "animal_ready": false,
+  "animal_work": false,
+  "assay_executed": false,
+  "base_commit": "cbd23bdad2945d3cec174152ffbf36edc1176e0a",
+  "branch": "wave23-assay-readiness-2026-12-22",
+  "budget": {
+    "adooq_fallback_subtotal_including_stated_us_shipping_usd": 320.0,
+    "all_in_delivered_total_usd": null,
+    "bace2_only_reagent_catalog_subtotal_usd": 1138.0,
+    "committed_spend_usd": 0,
+    "compound6_minimum_observed_exact_list_price_usd": 1142.9,
+    "currency": "USD",
+    "initial_three_compound_chemical_subtotal_including_stated_us_chemical_shipping_usd": 312.0,
+    "matched_bace1_bace2_reagent_catalog_subtotal_usd": 1750.0
+  },
+  "candidate_promotion_allowed": false,
+  "claim_flags": {
+    "activity_status_designed_not_executed": true,
+    "animal_dose_claimed": false,
+    "animal_ready_false": true,
+    "animal_work_false": true,
+    "assay_executed_false": true,
+    "bace_inhibition_measured": false,
+    "bace_selectivity_claimed": false,
+    "biological_efficacy_claimed": false,
+    "candidate_promotion_allowed_false": true,
+    "clinical_claim": false,
+    "commercial_availability_verified_false": true,
+    "committed_spend_zero": true,
+    "efficacy_claim": false,
+    "human_use_claim": false,
+    "measured_ic50_count_zero": true,
+    "pigmentation_claim": false,
+    "purchase_made_false": true,
+    "quotes_sent_zero": true,
+    "reversibility_claim": false,
+    "safety_claim": false,
+    "selectivity_claim": false,
+    "vendor_contacted_false": true
+  },
+  "commercial_availability_verified": false,
+  "committed_spend_usd": 0,
+  "counts": {
+    "activity_status": "designed_not_executed",
+    "animal_ready": false,
+    "animal_work": false,
+    "candidate_promotion_allowed": false,
+    "commercial_availability_verified": false,
+    "compound_sourcing_rows": 11,
+    "compounds_compound6_expansion": 4,
+    "compounds_pilot": 3,
+    "control_wells_per_plate": 32,
+    "curve_wells_per_plate_pilot": 64,
+    "dilution_points": 8,
+    "evidence_entries": 21,
+    "excluded_wrong_structure_warning_rows": 1,
+    "fallback_offer_rows": 3,
+    "measured_ic50_count": 0,
+    "new_assays_executed": 0,
+    "plates_designed": 4,
+    "purchase_made": false,
+    "quotes_received": 0,
+    "quotes_sent": 0,
+    "reagent_sourcing_rows": 11,
+    "replicate_wells": 2,
+    "stages_required": 12,
+    "total_designed_wells": 384,
+    "vendor_compound_offers": 10,
+    "wells_per_plate": 96
+  },
+  "date": "2026-12-22",
+  "deterministic_regeneration": {
+    "canonical_serialization": "JSON indent=2 sort_keys=True UTF-8 newline; CSV lineterminator=\\n",
+    "enabled": true,
+    "no_wall_clock_or_environment_fields": true,
+    "output_manifest_sha256": "98c66025944d7e9d87206a277b3734c67115f382ffdbae4801760ce970598fa6",
+    "regenerate_command": "python3 analysis/run_bace_assay_readiness.py --execute",
+    "verified_by": "python3 analysis/verify_bace_assay_readiness.py --offline --receipt-sha256 <pinned> --mutation-tests --json"
+  },
+  "expected_file_inventory": [
+    "assay_design.json",
+    "budget.json",
+    "panel_sourcing.csv",
+    "plate_maps.csv",
+    "public_source_evidence.json",
+    "readiness_packet.md",
+    "reagent_sourcing.csv"
+  ],
+  "historical_preservation": {
+    "all_19_blockers_independently_unresolved": true,
+    "preserved_unchanged": true,
+    "unresolved_structural_blockers": 19,
+    "wave12_actual_native_runs": 0,
+    "wave12_planned_native_configurations": 80,
+    "wave22_prior_counts_unchanged": true,
+    "wave22_prior_flags_unchanged": true,
+    "wave22_receipt_sha256": "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76",
+    "wave22_receipt_unchanged": true
+  },
+  "measured_ic50_count": 0,
+  "outputs": {
+    "assay_design.json": {
+      "bytes": 264272,
+      "sha256": "0cf8d43e43220875389d40d5182726659fffa7331401b54f565736926ae47ada"
+    },
+    "budget.json": {
+      "bytes": 11864,
+      "sha256": "f472d56ed152d37c978f79815307edf273a51e13ace0588648a02cdb7dcc0225"
+    },
+    "panel_sourcing.csv": {
+      "bytes": 8363,
+      "sha256": "bf13580518503b766a2f0d6213a08a6bdd50a39dff97a2bbe738f7b3f5bbd958"
+    },
+    "plate_maps.csv": {
+      "bytes": 56612,
+      "sha256": "f9971c06828a98368e31d49476063947acaf107473ca39db85e832afc085030d"
+    },
+    "public_source_evidence.json": {
+      "bytes": 25176,
+      "sha256": "e95e960bf780c8da05741d744aaddb92c3f7a4401732b034b7d14df2939ee6d9"
+    },
+    "readiness_packet.md": {
+      "bytes": 30612,
+      "sha256": "f9b1a49eaaa9b057972bad6d30704fecb5c33bbc99211726327081a21439e274"
+    },
+    "reagent_sourcing.csv": {
+      "bytes": 7998,
+      "sha256": "d318c3b9aecea43f6a33edc3476f4c214cc0586e86942a1e17f0cf111f0b57e3"
+    }
+  },
+  "policy": "analysis/bace-assay-readiness-policy.json",
+  "policy_sha256": "69b9e4c04569c0ffef92d13e96b9d064461afc71ba2056a5e877483916082dc9",
+  "purchase_made": false,
+  "quotes_received": 0,
+  "quotes_sent": 0,
+  "schema": "reversible-iris-color-change/bace-assay-readiness-receipt/1",
+  "script": "analysis/run_bace_assay_readiness.py",
+  "script_sha256": "9951b89912c8ad48d642860f09eda3c8cb880ef499914dc9844a2ddf9bbe45db",
+  "source_hashes": {
+    "analysis/bace-compound-triage-policy.json": "c328f0552348f37aa0b2f4e201f0403494a571f658901c1a5ed951d2ae169fe5",
+    "analysis/bace-compound-triage-run-2026-12-22/procurement_candidates.csv": "31d130fedbbf564e241593ecaaf9201cac688860f234b1e820967ad18344c9fb",
+    "analysis/bace-compound-triage-run-2026-12-22/receipt.json": "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76",
+    "analysis/bace-template-feasibility-run-2026-12-16/blockers.json": "386a22535366b0445f43f014d820ada43f97fb075e5f5fbc95ad0c95d2c1f79b"
+  },
+  "status": "BACE_ASSAY_READINESS_DESIGNED_NOT_EXECUTED",
+  "unified_wave_accounting": {
+    "additive_assay_readiness_receipt": true,
+    "existing_unified_counts_expected": {
+      "outputs": 85,
+      "runs": 14,
+      "tracked_input_pins": 21
+    },
+    "included_in_unified_numerical_wave_count": false,
+    "unified_wave_receipt_counts_modified": false
+  },
+  "vendor_contacted": false,
+  "wave": 23,
+  "wet_lab_executed": false
+}
