@@ -1,0 +1,221 @@
+{
+  "analysis_sources": {
+    "analysis/build_iris_reversal_power.py": "9fb61ea4b3a9b05afc9604dc2688a6e8911bda876b5f627ed1447fa04e9d777a",
+    "analysis/iris_reversal_power.py": "d773bdb1139f33d1c693fffd199c7eaae6993887e23781fa03685fb666fd5be5",
+    "analysis/iris_reversal_power_policy.json": "871864304bffe7b1c5a52ce55ec84b15e0911981f612b912be3fb2ba7d6e5a01"
+  },
+  "base_commit": "5bfd7c6ace936003b30d41be2999cfb0e957ba39",
+  "branch": "wave25-iris-reversal-power-2026-12-23",
+  "claim_flag_definitions": {
+    "animal_ready": "No animal protocol is ready or authorized.",
+    "animal_work": "No animal work was performed in this Wave25 methods analysis.",
+    "clinical_claim": "No clinical claim is made.",
+    "empirical_adult_human_iris_melanin_variance": "No retrieved study supplies adult human iris within-donor melanin-mass SD/SE, so empirical adult-human iris melanin variance is not established.",
+    "empirical_sample_size_estimable": "No empirical adult-human iris melanin-mass variance anchor exists, so no empirical adult-human iris sample size is currently estimable; sensitivity grids are assumption-only.",
+    "hosted_model_inference": "No hosted model inference was run; all power, sensitivity, and decision-rule computations are local deterministic code.",
+    "new_experiments": "No new experiments were performed in this Wave25 methods analysis.",
+    "purchases": "No purchases were made in this Wave25 methods analysis.",
+    "vendor_contact": "No vendor or facility was contacted in this Wave25 methods analysis."
+  },
+  "claim_flags": {
+    "animal_ready": false,
+    "animal_work": 0,
+    "clinical_claim": false,
+    "empirical_adult_human_iris_melanin_variance": false,
+    "empirical_sample_size_estimable": false,
+    "hosted_model_inference": 0,
+    "new_experiments": 0,
+    "purchases": 0,
+    "vendor_contact": 0
+  },
+  "date": "2026-12-23",
+  "decision_rule_summary": {
+    "categories": [
+      "attenuation_only",
+      "reversible_net_reduction",
+      "partially_reversible_net_reduction",
+      "persistent_net_reduction",
+      "indeterminate"
+    ],
+    "mislabeling_correction": "Full return to baseline after a demonstrated end-of-exposure net reduction is `reversible_net_reduction`, NOT `attenuation_only`.",
+    "owner_thresholds_required": true,
+    "p_value_nonsignificance_is_not_recovery": true,
+    "required_gates": [
+      "positive_control",
+      "viability",
+      "loq",
+      "assay"
+    ],
+    "threshold_slots": [
+      "eot_meaningful_reduction",
+      "washout_meaningful_reduction",
+      "eot_no_reduction_equivalence_margin",
+      "washout_equivalence_margin",
+      "recovery_meaningful_threshold",
+      "synthesis_meaningful_lower"
+    ]
+  },
+  "deterministic_regeneration": {
+    "canonical_serialization": "JSON indent=2 sort_keys=True UTF-8 newline; Markdown UTF-8 newline",
+    "command": "python3 -B analysis/build_iris_reversal_power.py --out-dir analysis/iris-reversal-power-run-2026-12-23",
+    "enabled": true,
+    "no_wall_clock_or_environment_fields": true,
+    "output_manifest_sha256": "3348eb4ee54e88dc11bc8045e5786f36dd54dae17bf53b1ae68b53a56d9c5667",
+    "verified_by": "python3 -B analysis/verify_iris_reversal_power.py --offline --receipt-sha256 <pinned> --mutation-tests --json"
+  },
+  "empirical_anchor_summary": {
+    "adult_human_iris_melanin_variance": "not_estimable",
+    "anchor_count": 10,
+    "empirical_sample_size_estimable": false,
+    "explicit_statement": "NO retrieved study supplies adult human iris within-donor melanin-mass SD/SE and therefore no empirical adult-human iris sample size is currently estimable.",
+    "usable_for_adult_human_iris_melanin_power_count": 0
+  },
+  "expected_file_inventory": [
+    "REVERSAL_POWER_PROTOCOL.md",
+    "analysis_plan.json",
+    "decision_rule.json",
+    "empirical_anchors.json",
+    "raw_data_schema.json",
+    "receipt.json",
+    "sensitivity_grid.json"
+  ],
+  "historical_preservation": {
+    "no_prior_receipt_modified": true,
+    "prior_receipts_and_packets_unchanged": true,
+    "unified_historical_counts_unchanged": {
+      "outputs": 85,
+      "runs": 14,
+      "tracked_input_pins": 21
+    },
+    "wave23_readiness_packet": {
+      "path": "analysis/bace-assay-readiness-run-2026-12-22/readiness_packet.md",
+      "sha256": "c1705c4a1de8469f13e643cbd830e1a98cc5cb2fa7bcdeca95c3d749a3d1b57e"
+    },
+    "wave23_receipt": {
+      "path": "analysis/bace-assay-readiness-run-2026-12-22/receipt.json",
+      "sha256": "2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b"
+    },
+    "wave24_receipt": {
+      "path": "research/bace2-pmel-prior-art-2026-12-22/receipt.json",
+      "sha256": "5033ce94482ba827e2eec72bcec400e7ba15a1926dc9815656978b843c73a91b"
+    },
+    "wave24_review": {
+      "path": "research/bace2-pmel-prior-art-2026-12-22/PRIOR_ART_REVIEW.md",
+      "sha256": "1410f529aeffe529f59638f96bad70748a751178d67e74337a891e21d4c59f92"
+    }
+  },
+  "limitations": [
+    "No empirical adult human iris within-donor melanin-mass SD/SE was retrieved; all sample-size and MDE grid outputs are assumption-only planning sensitivity results.",
+    "Exact noncentral-t results are available only when SciPy is present; normal approximations are always labeled and no dependency was added.",
+    "TOST recovery planning is a normal approximation with explicit assumptions and is not empirical recovery evidence.",
+    "All decision thresholds and viability margins remain owner/protocol inputs and are not chosen by this artifact.",
+    "No experiments, purchases, vendor contact, animal work, or hosted model inference occurred; no clinical claim is made."
+  ],
+  "linked_prior_artifacts": {
+    "wave23_readiness_packet": {
+      "path": "analysis/bace-assay-readiness-run-2026-12-22/readiness_packet.md",
+      "sha256": "c1705c4a1de8469f13e643cbd830e1a98cc5cb2fa7bcdeca95c3d749a3d1b57e"
+    },
+    "wave23_receipt": {
+      "path": "analysis/bace-assay-readiness-run-2026-12-22/receipt.json",
+      "sha256": "2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b"
+    },
+    "wave24_receipt": {
+      "path": "research/bace2-pmel-prior-art-2026-12-22/receipt.json",
+      "sha256": "5033ce94482ba827e2eec72bcec400e7ba15a1926dc9815656978b843c73a91b"
+    },
+    "wave24_review": {
+      "path": "research/bace2-pmel-prior-art-2026-12-22/PRIOR_ART_REVIEW.md",
+      "sha256": "1410f529aeffe529f59638f96bad70748a751178d67e74337a891e21d4c59f92"
+    }
+  },
+  "methods_search_accounting": {
+    "all_reviewed_slots_validated_sources": false,
+    "exa_research_subagents": 2,
+    "note": "This Wave25 methods search reviewed 421 assay/measurement result slots plus 95 statistical result slots = 516 total across two Exa research subagents. These are search-result slots reviewed, not all validated sources; only the explicit anchor rows listed in empirical_anchors.json are used.",
+    "reviewed_assay_measurement_result_slots": 421,
+    "reviewed_statistical_result_slots": 95,
+    "total_reviewed_result_slots": 516
+  },
+  "module": "analysis/iris_reversal_power.py",
+  "module_sha256": "d773bdb1139f33d1c693fffd199c7eaae6993887e23781fa03685fb666fd5be5",
+  "numerical_environment": {
+    "numpy_versions_tested": [
+      "1.26.4",
+      "2.5.4"
+    ],
+    "published_float_decimals": 4,
+    "published_float_tolerance": "0.5e-4 rounding quantum; semantic comparisons require exact fixed-precision equality after rounding",
+    "regeneration_requirement": "byte-identical outputs under both tested interpreter environments",
+    "runtime_versions_embedded_in_outputs": false,
+    "runtime_versions_embedded_reason": "Embedding runtime versions would break byte-reproducible regeneration; tested version envelopes are recorded instead.",
+    "scipy_versions_tested": [
+      "1.11.4",
+      "1.18.1"
+    ]
+  },
+  "outputs": {
+    "REVERSAL_POWER_PROTOCOL.md": {
+      "bytes": 14270,
+      "sha256": "1dec3f4a46eb024c8ea20a0ee8cc01ef5d1e575dbe5c2f40f07a88f524d2a9e3"
+    },
+    "analysis_plan.json": {
+      "bytes": 6596,
+      "sha256": "0d867a16379ca6624e3849147c208b9787947ce36b027498c843e68d770eeb1b"
+    },
+    "decision_rule.json": {
+      "bytes": 6680,
+      "sha256": "2e88e054c94d25cc776cfb6853d3dbea2ad27340c78993fa1c031519c5483db8"
+    },
+    "empirical_anchors.json": {
+      "bytes": 12851,
+      "sha256": "237d949346bfe40d001d93a2b6878fa5c5a70ea9e44130993293bd548cb65d8d"
+    },
+    "raw_data_schema.json": {
+      "bytes": 13031,
+      "sha256": "ce4272216d7311374a684fc64b2d15fe72f88317016d22fcb5570be64d00b41b"
+    },
+    "sensitivity_grid.json": {
+      "bytes": 27750,
+      "sha256": "2ead4c192d6ed9e42f67e583ed27352767d39704065015f663dafe27b39461fa"
+    }
+  },
+  "policy": "analysis/iris_reversal_power_policy.json",
+  "policy_sha256": "871864304bffe7b1c5a52ce55ec84b15e0911981f612b912be3fb2ba7d6e5a01",
+  "schema": "reversible-iris-color-change/iris-reversal-power-receipt/1",
+  "script": "analysis/build_iris_reversal_power.py",
+  "script_sha256": "9fb61ea4b3a9b05afc9604dc2688a6e8911bda876b5f627ed1447fa04e9d777a",
+  "sensitivity_summary": {
+    "assumption_only": true,
+    "donors": [
+      3,
+      5,
+      8,
+      10,
+      15,
+      20,
+      30
+    ],
+    "empirical_power": false,
+    "exact_noncentral_t_available": true,
+    "grid_rows": 35,
+    "method_label": "normal_approximation_and_exact_noncentral_t",
+    "not_empirical_power": true,
+    "p_value_nonsignificance_is_not_recovery": true,
+    "paired_sds": [
+      5,
+      10,
+      20,
+      30,
+      50
+    ],
+    "published_float_decimals": 4,
+    "published_float_tolerance": 5e-05,
+    "scipy_available": true,
+    "tost_planning_rows": 6,
+    "worked_example_conventional_reduction_percent": 8.4783,
+    "worked_example_normal_mde": 8.8594
+  },
+  "status": "REVERSAL_POWER_METHODS_AND_FAIL_CLOSED_DECISION_RULE_NO_NEW_EXPERIMENTS",
+  "wave": 25
+}

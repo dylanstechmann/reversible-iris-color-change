@@ -30,6 +30,10 @@ jobs:
         run: python -B analysis/verify_artifacts.py
       - name: Verify Wave 1-9 SHA-256 receipts and explorer determinism
         run: python -B analysis/verify_wave_receipts.py --check-explorer
+      - name: Verify Wave 25 iris reversal power standalone with mutation tests
+        run: python -B analysis/verify_iris_reversal_power.py --offline --receipt-sha256 bc06eae9b39e47a037f0102207b936bd50b99319c32d4116f700be1dcefbde1b --mutation-tests --json
+      - name: Run Wave 25 iris reversal power focused tests
+        run: python -B -m unittest analysis.test_iris_reversal_power -v
       - name: Verify Wave 9 synthetic washout-identifiability receipt independently
         run: |
           python -B analysis/verify_washout_identifiability.py \
