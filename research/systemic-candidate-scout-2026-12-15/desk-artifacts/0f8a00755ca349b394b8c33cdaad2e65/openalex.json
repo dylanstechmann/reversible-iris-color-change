@@ -1,0 +1,2942 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. The mailto parameter doesn't raise this limit. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 2,
+    "db_response_time_ms": 242,
+    "page": 1,
+    "per_page": 10,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works with (bis 4-hydroxybenzyl sulfide T1 tyrosinase zebrafish route toxicity) in the title, abstract, or full text",
+      "x_new_oql": "get works with (bis 4-hydroxybenzyl sulfide T1 tyrosinase zebrafish route toxicity) in the title, abstract, or full text",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "fulltext.search",
+            "value": "bis(4-hydroxybenzyl)sulfide T1 tyrosinase zebrafish route toxicity",
+            "operator": "has"
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:bis%284-hydroxybenzyl%29sulfide T1 tyrosinase zebrafish route toxicity&per_page=10",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W2805034668",
+      "doi": "https://doi.org/10.3390/medicina54030035",
+      "title": "A Zebrafish Embryo as an Animal Model for the Treatment of Hyperpigmentation in Cosmetic Dermatology Medicine",
+      "display_name": "A Zebrafish Embryo as an Animal Model for the Treatment of Hyperpigmentation in Cosmetic Dermatology Medicine",
+      "alternate_titles": [],
+      "relevance_score": 32.86096,
+      "publication_year": 2018,
+      "publication_date": "2018-05-25",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W2805034668",
+        "doi": "https://doi.org/10.3390/medicina54030035",
+        "mag": "2805034668",
+        "pmid": "https://pubmed.ncbi.nlm.nih.gov/30344266",
+        "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/6122095"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.3390/medicina54030035",
+        "doi": "https://doi.org/10.3390/medicina54030035",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.3390/medicina54030035",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S1008817457",
+          "display_name": "Medicina",
+          "issn_l": "1010-660X",
+          "issn": [
+            "1010-660X",
+            "1648-9144"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "doaj",
+            "medline",
+            "norway-1",
+            "poland-40",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310310987",
+          "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310310987"
+          ],
+          "host_organization_lineage_names": [
+            "Multidisciplinary Digital Publishing Institute"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Medicina",
+        "raw_type": "journal-article"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W2805034668"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "review",
+      "is_traditional": true,
+      "indexed_in": [
+        "crossref",
+        "pubmed"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://doi.org/10.3390/medicina54030035",
+        "any_repository_has_fulltext": true
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5043417288",
+            "display_name": "Ahmad Firdaus B. Lajis",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2766-8986",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2766-8986"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I130343225",
+              "display_name": "Universiti Putra Malaysia",
+              "ror": "https://ror.org/02e91jd64",
+              "country_code": "MY",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I130343225"
+              ]
+            }
+          ],
+          "countries": [
+            "MY"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Ahmad Firdaus B. Lajis",
+          "raw_affiliation_strings": [
+            "Bioprocessing and Biomanufacturing Research Center, Faculty of Biotechnology and Biomolecular Sciences, University Putra Malaysia, 43400 UPM Serdang, Selangor, Malaysia",
+            "Department of Bioprocess Technology, Faculty of Biotechnology and Biomolecular Sciences, University Putra Malaysia, 43400 UPM Serdang, Selangor, Malaysia",
+            "Laboratory of Molecular Medicine, Institute of Bioscience, University Putra Malaysia, 43400 UPM Serdang, Selangor, Malaysia"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-2766-8986",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Bioprocessing and Biomanufacturing Research Center, Faculty of Biotechnology and Biomolecular Sciences, University Putra Malaysia, 43400 UPM Serdang, Selangor, Malaysia",
+              "institution_ids": [
+                "https://openalex.org/I130343225"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Department of Bioprocess Technology, Faculty of Biotechnology and Biomolecular Sciences, University Putra Malaysia, 43400 UPM Serdang, Selangor, Malaysia",
+              "institution_ids": [
+                "https://openalex.org/I130343225"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Laboratory of Molecular Medicine, Institute of Bioscience, University Putra Malaysia, 43400 UPM Serdang, Selangor, Malaysia",
+              "institution_ids": [
+                "https://openalex.org/I130343225"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 1,
+      "corresponding_author_ids": [
+        "https://openalex.org/A5043417288"
+      ],
+      "corresponding_institution_ids": [
+        "https://openalex.org/I130343225"
+      ],
+      "apc_list": {
+        "value": 2200,
+        "currency": "CHF",
+        "value_usd": 2654
+      },
+      "apc_paid": {
+        "value": 2200,
+        "currency": "CHF",
+        "value_usd": 2654
+      },
+      "fwci": 0.4176,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 63,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.37936508,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": false
+      },
+      "cited_by_percentile_year": {
+        "min": 95,
+        "max": 96
+      },
+      "biblio": {
+        "volume": "54",
+        "issue": "3",
+        "first_page": "35",
+        "last_page": null
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "has_ai_disclosure": false,
+      "ai_disclosure": null,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T11144",
+        "display_name": "melanin and skin pigmentation",
+        "score": 0.9804999828338623,
+        "subfield": {
+          "id": "https://openalex.org/subfields/1307",
+          "display_name": "Cell Biology"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/13",
+          "display_name": "Biochemistry, Genetics and Molecular Biology"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/1",
+          "display_name": "Life Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T11144",
+          "display_name": "melanin and skin pigmentation",
+          "score": 0.9804999828338623,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1307",
+            "display_name": "Cell Biology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11685",
+          "display_name": "Zebrafish Biomedical Research Applications",
+          "score": 0.01769999973475933,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1307",
+            "display_name": "Cell Biology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11172",
+          "display_name": "Dermatologic Treatments and Research",
+          "score": 0.00019999999494757503,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2708",
+            "display_name": "Dermatology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/zebrafish-embryos",
+          "display_name": "zebrafish embryos",
+          "score": 0.9340000152587891
+        },
+        {
+          "id": "https://openalex.org/keywords/hyperpigmentation",
+          "display_name": "hyperpigmentation",
+          "score": 0.9269999861717224
+        },
+        {
+          "id": "https://openalex.org/keywords/depigmenting-agents",
+          "display_name": "depigmenting agents",
+          "score": 0.9929999709129333
+        },
+        {
+          "id": "https://openalex.org/keywords/anti-melanogenic-activity",
+          "display_name": "anti-melanogenic activity",
+          "score": 0.9559999704360962
+        },
+        {
+          "id": "https://openalex.org/keywords/bioactive-compounds",
+          "display_name": "bioactive compounds",
+          "score": 0.6800000071525574
+        },
+        {
+          "id": "https://openalex.org/keywords/melanin-content",
+          "display_name": "melanin content",
+          "score": 0.5879999995231628
+        },
+        {
+          "id": "https://openalex.org/keywords/tyrosinase-inhibition",
+          "display_name": "tyrosinase inhibition",
+          "score": 0.9900000095367432
+        },
+        {
+          "id": "https://openalex.org/keywords/phenotypic-screening",
+          "display_name": "phenotypic screening",
+          "score": 0.7670000195503235
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C2776878037",
+          "wikidata": "https://www.wikidata.org/wiki/Q169444",
+          "display_name": "Zebrafish",
+          "level": 3,
+          "score": 0.8141486644744873
+        },
+        {
+          "id": "https://openalex.org/C2776728111",
+          "wikidata": "https://www.wikidata.org/wiki/Q1641068",
+          "display_name": "Hyperpigmentation",
+          "level": 2,
+          "score": 0.5947390794754028
+        },
+        {
+          "id": "https://openalex.org/C70721500",
+          "wikidata": "https://www.wikidata.org/wiki/Q177005",
+          "display_name": "Computational biology",
+          "level": 1,
+          "score": 0.47576063871383667
+        },
+        {
+          "id": "https://openalex.org/C2778117688",
+          "wikidata": "https://www.wikidata.org/wiki/Q264024",
+          "display_name": "Animal model",
+          "level": 2,
+          "score": 0.46633005142211914
+        },
+        {
+          "id": "https://openalex.org/C87554066",
+          "wikidata": "https://www.wikidata.org/wiki/Q85942926",
+          "display_name": "Tyrosinase",
+          "level": 3,
+          "score": 0.4639439582824707
+        },
+        {
+          "id": "https://openalex.org/C107538193",
+          "wikidata": "https://www.wikidata.org/wiki/Q187526",
+          "display_name": "Melanin",
+          "level": 2,
+          "score": 0.43663308024406433
+        },
+        {
+          "id": "https://openalex.org/C86803240",
+          "wikidata": "https://www.wikidata.org/wiki/Q420",
+          "display_name": "Biology",
+          "level": 0,
+          "score": 0.3894290626049042
+        },
+        {
+          "id": "https://openalex.org/C98274493",
+          "wikidata": "https://www.wikidata.org/wiki/Q128406",
+          "display_name": "Pharmacology",
+          "level": 1,
+          "score": 0.3271695375442505
+        },
+        {
+          "id": "https://openalex.org/C71924100",
+          "wikidata": "https://www.wikidata.org/wiki/Q11190",
+          "display_name": "Medicine",
+          "level": 0,
+          "score": 0.3174463212490082
+        },
+        {
+          "id": "https://openalex.org/C16005928",
+          "wikidata": "https://www.wikidata.org/wiki/Q171171",
+          "display_name": "Dermatology",
+          "level": 1,
+          "score": 0.26513099670410156
+        },
+        {
+          "id": "https://openalex.org/C104317684",
+          "wikidata": "https://www.wikidata.org/wiki/Q7187",
+          "display_name": "Gene",
+          "level": 2,
+          "score": 0.18966349959373474
+        },
+        {
+          "id": "https://openalex.org/C55493867",
+          "wikidata": "https://www.wikidata.org/wiki/Q7094",
+          "display_name": "Biochemistry",
+          "level": 1,
+          "score": 0.14491304755210876
+        },
+        {
+          "id": "https://openalex.org/C126322002",
+          "wikidata": "https://www.wikidata.org/wiki/Q11180",
+          "display_name": "Internal medicine",
+          "level": 1,
+          "score": 0.09366527199745178
+        },
+        {
+          "id": "https://openalex.org/C181199279",
+          "wikidata": "https://www.wikidata.org/wiki/Q8047",
+          "display_name": "Enzyme",
+          "level": 2,
+          "score": 0.0
+        }
+      ],
+      "mesh": [
+        {
+          "descriptor_ui": "D000818",
+          "descriptor_name": "Animals",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D003880",
+          "descriptor_name": "Dermatology",
+          "qualifier_ui": "Q000379",
+          "qualifier_name": "methods",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D004195",
+          "descriptor_name": "Disease Models, Animal",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D015027",
+          "descriptor_name": "Zebrafish",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D017495",
+          "descriptor_name": "Hyperpigmentation",
+          "qualifier_ui": "Q000188",
+          "qualifier_name": "drug therapy",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D033041",
+          "descriptor_name": "Embryo Research",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D062327",
+          "descriptor_name": "Skin Lightening Preparations",
+          "qualifier_ui": "Q000494",
+          "qualifier_name": "pharmacology",
+          "is_major_topic": true
+        }
+      ],
+      "locations_count": 3,
+      "locations": [
+        {
+          "id": "doi:10.3390/medicina54030035",
+          "doi": "https://doi.org/10.3390/medicina54030035",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.3390/medicina54030035",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S1008817457",
+            "display_name": "Medicina",
+            "issn_l": "1010-660X",
+            "issn": [
+              "1010-660X",
+              "1648-9144"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "cwts-core",
+              "doaj",
+              "medline",
+              "norway-1",
+              "poland-40",
+              "russia-white-list-1",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/P4310310987",
+            "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310310987"
+            ],
+            "host_organization_lineage_names": [
+              "Multidisciplinary Digital Publishing Institute"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Medicina",
+          "raw_type": "journal-article"
+        },
+        {
+          "id": "pmh:oai:pubmedcentral.nih.gov:6122095",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6122095/",
+          "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6122095/pdf/",
+          "source": {
+            "id": "https://openalex.org/S2764455111",
+            "display_name": "PubMed Central",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Medicina (Kaunas)",
+          "raw_type": "Text"
+        },
+        {
+          "id": "pmid:30344266",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/30344266",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306525036",
+            "display_name": "PubMed",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Medicina (Kaunas, Lithuania)",
+          "raw_type": "Journal Article"
+        }
+      ],
+      "best_oa_location": {
+        "id": "doi:10.3390/medicina54030035",
+        "doi": "https://doi.org/10.3390/medicina54030035",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.3390/medicina54030035",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S1008817457",
+          "display_name": "Medicina",
+          "issn_l": "1010-660X",
+          "issn": [
+            "1010-660X",
+            "1648-9144"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "doaj",
+            "medline",
+            "norway-1",
+            "poland-40",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310310987",
+          "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310310987"
+          ],
+          "host_organization_lineage_names": [
+            "Multidisciplinary Digital Publishing Institute"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Medicina",
+        "raw_type": "journal-article"
+      },
+      "sustainable_development_goals": [
+        {
+          "id": "https://metadata.un.org/sdg/3",
+          "score": 0.8048999905586243,
+          "display_name": "Good health and well-being"
+        }
+      ],
+      "study_designs": [],
+      "awards": [],
+      "funders": [],
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W2805034668.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W2805034668.grobid-xml"
+      },
+      "referenced_works_count": 107,
+      "referenced_works": [
+        "https://openalex.org/W146945413",
+        "https://openalex.org/W1482317614",
+        "https://openalex.org/W1517407269",
+        "https://openalex.org/W1586490018",
+        "https://openalex.org/W1597543017",
+        "https://openalex.org/W1640382611",
+        "https://openalex.org/W1709473088",
+        "https://openalex.org/W1780796506",
+        "https://openalex.org/W1819524894",
+        "https://openalex.org/W1883029646",
+        "https://openalex.org/W1966995323",
+        "https://openalex.org/W1969999847",
+        "https://openalex.org/W1974607230",
+        "https://openalex.org/W1976415589",
+        "https://openalex.org/W1983009742",
+        "https://openalex.org/W1987948820",
+        "https://openalex.org/W1988908127",
+        "https://openalex.org/W2001632031",
+        "https://openalex.org/W2005983240",
+        "https://openalex.org/W2011503047",
+        "https://openalex.org/W2013795422",
+        "https://openalex.org/W2015783212",
+        "https://openalex.org/W2023349789",
+        "https://openalex.org/W2024114735",
+        "https://openalex.org/W2029729041",
+        "https://openalex.org/W2029912972",
+        "https://openalex.org/W2032133061",
+        "https://openalex.org/W2033052131",
+        "https://openalex.org/W2035249417",
+        "https://openalex.org/W2038082544",
+        "https://openalex.org/W2042243317",
+        "https://openalex.org/W2043584813",
+        "https://openalex.org/W2044513098",
+        "https://openalex.org/W2051446665",
+        "https://openalex.org/W2051988666",
+        "https://openalex.org/W2053778343",
+        "https://openalex.org/W2056573049",
+        "https://openalex.org/W2067285199",
+        "https://openalex.org/W2068755144",
+        "https://openalex.org/W2071367674",
+        "https://openalex.org/W2071805371",
+        "https://openalex.org/W2078711980",
+        "https://openalex.org/W2087537136",
+        "https://openalex.org/W2094523867",
+        "https://openalex.org/W2094632077",
+        "https://openalex.org/W2096070694",
+        "https://openalex.org/W2097653039",
+        "https://openalex.org/W2102026630",
+        "https://openalex.org/W2118289296",
+        "https://openalex.org/W2131088438",
+        "https://openalex.org/W2137233414",
+        "https://openalex.org/W2137948164",
+        "https://openalex.org/W2138986328",
+        "https://openalex.org/W2149650827",
+        "https://openalex.org/W2152327803",
+        "https://openalex.org/W2154387759",
+        "https://openalex.org/W2163670870",
+        "https://openalex.org/W2165389148",
+        "https://openalex.org/W2167875183",
+        "https://openalex.org/W2169285568",
+        "https://openalex.org/W2169944276",
+        "https://openalex.org/W2170002125",
+        "https://openalex.org/W2172229734",
+        "https://openalex.org/W2195966649",
+        "https://openalex.org/W2211478793",
+        "https://openalex.org/W2293922268",
+        "https://openalex.org/W2325863384",
+        "https://openalex.org/W2346847055",
+        "https://openalex.org/W2397008951",
+        "https://openalex.org/W2419215579",
+        "https://openalex.org/W2471321097",
+        "https://openalex.org/W2471917114",
+        "https://openalex.org/W2472222970",
+        "https://openalex.org/W2486215435",
+        "https://openalex.org/W2506163709",
+        "https://openalex.org/W2507728303",
+        "https://openalex.org/W2521637773",
+        "https://openalex.org/W2538481586",
+        "https://openalex.org/W2552855287",
+        "https://openalex.org/W2562420363",
+        "https://openalex.org/W2577030492",
+        "https://openalex.org/W2586357858",
+        "https://openalex.org/W2589989652",
+        "https://openalex.org/W2592875818",
+        "https://openalex.org/W2602074525",
+        "https://openalex.org/W2602846841",
+        "https://openalex.org/W2605468274",
+        "https://openalex.org/W2609522315",
+        "https://openalex.org/W2612768098",
+        "https://openalex.org/W2618500652",
+        "https://openalex.org/W2619328782",
+        "https://openalex.org/W2623137972",
+        "https://openalex.org/W2623180405",
+        "https://openalex.org/W2728336424",
+        "https://openalex.org/W2730514399",
+        "https://openalex.org/W2730743038",
+        "https://openalex.org/W2754717724",
+        "https://openalex.org/W2755667809",
+        "https://openalex.org/W2759661123",
+        "https://openalex.org/W2782061002",
+        "https://openalex.org/W2782804955",
+        "https://openalex.org/W2786103317",
+        "https://openalex.org/W2788491563",
+        "https://openalex.org/W2791294509",
+        "https://openalex.org/W2791420060",
+        "https://openalex.org/W2922516542",
+        "https://openalex.org/W3008155018"
+      ],
+      "related_works": [
+        "https://openalex.org/W2029912972",
+        "https://openalex.org/W4317535333",
+        "https://openalex.org/W3173343370",
+        "https://openalex.org/W4388941549",
+        "https://openalex.org/W4312912244",
+        "https://openalex.org/W4409718480",
+        "https://openalex.org/W2768850784",
+        "https://openalex.org/W3008155018",
+        "https://openalex.org/W4379260294",
+        "https://openalex.org/W2755667809"
+      ],
+      "abstract_inverted_index": {
+        "For": [
+          0
+        ],
+        "years,": [
+          1
+        ],
+        "clinical": [
+          2
+        ],
+        "studies": [
+          3,
+          94
+        ],
+        "involving": [
+          4,
+          45
+        ],
+        "human": [
+          5
+        ],
+        "volunteers": [
+          6
+        ],
+        "and": [
+          7,
+          61,
+          70,
+          88,
+          123,
+          132,
+          162,
+          188,
+          228
+        ],
+        "several": [
+          8,
+          42,
+          170,
+          229
+        ],
+        "known": [
+          9
+        ],
+        "pre-clinical": [
+          10
+        ],
+        "in": [
+          11,
+          22,
+          84,
+          112,
+          147,
+          182,
+          208
+        ],
+        "vivo": [
+          12
+        ],
+        "models": [
+          13,
+          34
+        ],
+        "(i.e.,": [
+          14
+        ],
+        "mice,": [
+          15
+        ],
+        "guinea": [
+          16
+        ],
+        "pigs)": [
+          17
+        ],
+        "have": [
+          18,
+          35,
+          98,
+          174
+        ],
+        "demonstrated": [
+          19
+        ],
+        "their": [
+          20,
+          185
+        ],
+        "reliability": [
+          21,
+          125
+        ],
+        "evaluating": [
+          23
+        ],
+        "the": [
+          24,
+          72,
+          90,
+          106,
+          117,
+          130,
+          141,
+          200,
+          219
+        ],
+        "effectiveness": [
+          25
+        ],
+        "of": [
+          26,
+          29,
+          65,
+          75,
+          109,
+          120,
+          134,
+          144,
+          169,
+          184,
+          191,
+          202,
+          214,
+          221,
+          235
+        ],
+        "a": [
+          27,
+          52,
+          127,
+          205
+        ],
+        "number": [
+          28
+        ],
+        "depigmenting": [
+          30,
+          54,
+          73,
+          135,
+          206
+        ],
+        "agents.": [
+          31,
+          136
+        ],
+        "Although": [
+          32
+        ],
+        "these": [
+          33
+        ],
+        "great": [
+          36,
+          82
+        ],
+        "advantages,": [
+          37
+        ],
+        "they": [
+          38
+        ],
+        "also": [
+          39
+        ],
+        "suffer": [
+          40
+        ],
+        "from": [
+          41
+        ],
+        "drawbacks,": [
+          43
+        ],
+        "especially": [
+          44
+        ],
+        "ethical": [
+          46
+        ],
+        "issues": [
+          47
+        ],
+        "regarding": [
+          48
+        ],
+        "experimentation.": [
+          49
+        ],
+        "At": [
+          50,
+          218
+        ],
+        "present,": [
+          51
+        ],
+        "new": [
+          53
+        ],
+        "model": [
+          55,
+          67,
+          97,
+          128,
+          179
+        ],
+        "using": [
+          56,
+          95
+        ],
+        "zebrafish": [
+          57,
+          121,
+          203
+        ],
+        "has": [
+          58,
+          79
+        ],
+        "been": [
+          59,
+          80,
+          99,
+          175
+        ],
+        "proposed": [
+          60
+        ],
+        "demonstrated.": [
+          62
+        ],
+        "The": [
+          63
+        ],
+        "application": [
+          64,
+          201
+        ],
+        "this": [
+          66,
+          96,
+          148,
+          178,
+          222
+        ],
+        "for": [
+          68,
+          129,
+          233
+        ],
+        "screening": [
+          69,
+          131
+        ],
+        "studying": [
+          71
+        ],
+        "activity": [
+          74,
+          108,
+          143,
+          168
+        ],
+        "many": [
+          76
+        ],
+        "bioactive": [
+          77,
+          110,
+          145,
+          171
+        ],
+        "compounds": [
+          78,
+          111,
+          146,
+          172
+        ],
+        "given": [
+          81
+        ],
+        "attention": [
+          83
+        ],
+        "genetics,": [
+          85
+        ],
+        "medicinal": [
+          86
+        ],
+        "chemistry": [
+          87
+        ],
+        "even": [
+          89
+        ],
+        "cosmetic": [
+          91
+        ],
+        "industry.": [
+          92
+        ],
+        "Depigmenting": [
+          93,
+          167
+        ],
+        "recognized": [
+          100
+        ],
+        "as": [
+          101,
+          126,
+          151,
+          204
+        ],
+        "noteworthy": [
+          102
+        ],
+        "approaches": [
+          103
+        ],
+        "to": [
+          104,
+          139,
+          199,
+          210
+        ],
+        "investigating": [
+          105
+        ],
+        "antimelanogenic": [
+          107,
+          142
+        ],
+        "vivo.": [
+          113
+        ],
+        "This": [
+          114,
+          193
+        ],
+        "article": [
+          115
+        ],
+        "details": [
+          116
+        ],
+        "current": [
+          118
+        ],
+        "knowledge": [
+          119
+        ],
+        "pigmentation": [
+          122
+        ],
+        "its": [
+          124,
+          215
+        ],
+        "development": [
+          133
+        ],
+        "Several": [
+          137
+        ],
+        "methods": [
+          138
+        ],
+        "quantify": [
+          140
+        ],
+        "model,": [
+          149,
+          207
+        ],
+        "such": [
+          150
+        ],
+        "phenotype-based": [
+          152
+        ],
+        "screening,": [
+          153
+        ],
+        "melanin": [
+          154
+        ],
+        "content,": [
+          155
+        ],
+        "tyrosinase": [
+          156
+        ],
+        "inhibitory": [
+          157
+        ],
+        "activity,": [
+          158
+        ],
+        "other": [
+          159
+        ],
+        "related": [
+          160
+        ],
+        "proteins": [
+          161
+        ],
+        "transcription": [
+          163
+        ],
+        "genes,": [
+          164
+        ],
+        "are": [
+          165,
+          180,
+          226,
+          231
+        ],
+        "reviewed.": [
+          166
+        ],
+        "which": [
+          173
+        ],
+        "reported": [
+          176
+        ],
+        "towards": [
+          177
+        ],
+        "compared": [
+          181
+        ],
+        "terms": [
+          183
+        ],
+        "molecular": [
+          186
+        ],
+        "structure": [
+          187
+        ],
+        "possible": [
+          189
+        ],
+        "mode": [
+          190
+        ],
+        "actions.": [
+          192
+        ],
+        "includes": [
+          194
+        ],
+        "patented": [
+          195
+        ],
+        "materials": [
+          196
+        ],
+        "with": [
+          197
+        ],
+        "regard": [
+          198
+        ],
+        "order": [
+          209
+        ],
+        "give": [
+          211
+        ],
+        "an": [
+          212
+        ],
+        "insight": [
+          213
+        ],
+        "intellectual": [
+          216
+        ],
+        "value.": [
+          217
+        ],
+        "end": [
+          220
+        ],
+        "article,": [
+          223
+        ],
+        "some": [
+          224
+        ],
+        "limitations": [
+          225
+        ],
+        "highlighted": [
+          227
+        ],
+        "recommendations": [
+          230
+        ],
+        "suggested": [
+          232
+        ],
+        "improvement": [
+          234
+        ],
+        "future": [
+          236
+        ],
+        "studies.": [
+          237
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2805034668",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 11
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 10
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 8
+        },
+        {
+          "year": 2023,
+          "cited_by_count": 10
+        },
+        {
+          "year": 2022,
+          "cited_by_count": 6
+        },
+        {
+          "year": 2021,
+          "cited_by_count": 11
+        },
+        {
+          "year": 2020,
+          "cited_by_count": 2
+        },
+        {
+          "year": 2019,
+          "cited_by_count": 5
+        }
+      ],
+      "updated_date": "2026-12-08T11:01:30.141942",
+      "created_date": "2018-06-01T00:00:00"
+    },
+    {
+      "id": "https://openalex.org/W4416736452",
+      "doi": "https://doi.org/10.1080/09546634.2025.2591502",
+      "title": "Emerging topical therapies for melasma: a comparative analysis of efficacy and safety",
+      "display_name": "Emerging topical therapies for melasma: a comparative analysis of efficacy and safety",
+      "alternate_titles": [],
+      "relevance_score": 9.125631,
+      "publication_year": 2025,
+      "publication_date": "2025-11-27",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W4416736452",
+        "doi": "https://doi.org/10.1080/09546634.2025.2591502",
+        "pmid": "https://pubmed.ncbi.nlm.nih.gov/41307217"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.1080/09546634.2025.2591502",
+        "doi": "https://doi.org/10.1080/09546634.2025.2591502",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1080/09546634.2025.2591502",
+        "pdf_url": "https://www.tandfonline.com/doi/pdf/10.1080/09546634.2025.2591502",
+        "source": {
+          "id": "https://openalex.org/S21432770",
+          "display_name": "Journal of Dermatological Treatment",
+          "issn_l": "0954-6634",
+          "issn": [
+            "0954-6634",
+            "1471-1753"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "doaj",
+            "dongbi-c",
+            "jufo-1",
+            "ki-jl-1",
+            "medline",
+            "norway-1",
+            "oarl",
+            "poland-70",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310320449",
+          "host_organization_name": "Informa",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320449"
+          ],
+          "host_organization_lineage_names": [
+            "Informa"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc",
+        "license_id": "https://openalex.org/licenses/cc-by-nc",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Journal of Dermatological Treatment",
+        "raw_type": "journal-article"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W4416736452"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "article",
+      "is_traditional": true,
+      "indexed_in": [
+        "crossref",
+        "doaj",
+        "pubmed"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://www.tandfonline.com/doi/pdf/10.1080/09546634.2025.2591502",
+        "any_repository_has_fulltext": false
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5029701651",
+            "display_name": "Rasha Saad Suliman",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-6323-0781",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-6323-0781"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4405291629",
+              "display_name": "Fatima College of Health Sciences",
+              "ror": "https://ror.org/044k6x812",
+              "country_code": "AE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4405291629"
+              ]
+            }
+          ],
+          "countries": [
+            "AE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Rasha Saad Suliman",
+          "raw_affiliation_strings": [
+            "Department of Pharmacy, Fatima College of Health Sciences, Abu Dhabi, United Arab Emirates"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Pharmacy, Fatima College of Health Sciences, Abu Dhabi, United Arab Emirates",
+              "institution_ids": [
+                "https://openalex.org/I4405291629"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5120432871",
+            "display_name": "Jinan Alhuwayshil",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I185203018",
+              "display_name": "King Saud bin Abdulaziz University for Health Sciences",
+              "ror": "https://ror.org/0149jvn88",
+              "country_code": "SA",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I185203018"
+              ]
+            }
+          ],
+          "countries": [
+            "SA"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jinan Alhuwayshil",
+          "raw_affiliation_strings": [
+            "Department of Pharmaceutical Sciences, College of Pharmacy, King Saud Bin Abdulaziz University for Health Sciences, Riyadh, Saudi Arabia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Pharmaceutical Sciences, College of Pharmacy, King Saud Bin Abdulaziz University for Health Sciences, Riyadh, Saudi Arabia",
+              "institution_ids": [
+                "https://openalex.org/I185203018"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5120567958",
+            "display_name": "Amal Ahmed Almuflehi",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4405291629",
+              "display_name": "Fatima College of Health Sciences",
+              "ror": "https://ror.org/044k6x812",
+              "country_code": "AE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4405291629"
+              ]
+            }
+          ],
+          "countries": [
+            "AE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Amal Ahmed Almuflehi",
+          "raw_affiliation_strings": [
+            "Department of Pharmacy, Fatima College of Health Sciences, Abu Dhabi, United Arab Emirates"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Pharmacy, Fatima College of Health Sciences, Abu Dhabi, United Arab Emirates",
+              "institution_ids": [
+                "https://openalex.org/I4405291629"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5120567959",
+            "display_name": "Aya Khaldoon Al Zaghir",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4405291629",
+              "display_name": "Fatima College of Health Sciences",
+              "ror": "https://ror.org/044k6x812",
+              "country_code": "AE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4405291629"
+              ]
+            }
+          ],
+          "countries": [
+            "AE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Aya Khaldoon Al Zaghir",
+          "raw_affiliation_strings": [
+            "Department of Pharmacy, Fatima College of Health Sciences, Abu Dhabi, United Arab Emirates"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Pharmacy, Fatima College of Health Sciences, Abu Dhabi, United Arab Emirates",
+              "institution_ids": [
+                "https://openalex.org/I4405291629"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5120668044",
+            "display_name": "Hanan Awadh Alateqi",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4405291629",
+              "display_name": "Fatima College of Health Sciences",
+              "ror": "https://ror.org/044k6x812",
+              "country_code": "AE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4405291629"
+              ]
+            }
+          ],
+          "countries": [
+            "AE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Hanan Awadh Alateqi",
+          "raw_affiliation_strings": [
+            "Department of Pharmacy, Fatima College of Health Sciences, Abu Dhabi, United Arab Emirates"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Pharmacy, Fatima College of Health Sciences, Abu Dhabi, United Arab Emirates",
+              "institution_ids": [
+                "https://openalex.org/I4405291629"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5120668045",
+            "display_name": "Hiba Elamin Mohamedin",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4405291629",
+              "display_name": "Fatima College of Health Sciences",
+              "ror": "https://ror.org/044k6x812",
+              "country_code": "AE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4405291629"
+              ]
+            }
+          ],
+          "countries": [
+            "AE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Hiba Elamin Mohamedin",
+          "raw_affiliation_strings": [
+            "Department of Pharmacy, Fatima College of Health Sciences, Abu Dhabi, United Arab Emirates"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Pharmacy, Fatima College of Health Sciences, Abu Dhabi, United Arab Emirates",
+              "institution_ids": [
+                "https://openalex.org/I4405291629"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5005525869",
+            "display_name": "Afrah Eltayeb Mohammed",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3294-8560",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3294-8560"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I106778892",
+              "display_name": "Princess Nourah bint Abdulrahman University",
+              "ror": "https://ror.org/05b0cyh02",
+              "country_code": "SA",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I106778892"
+              ]
+            }
+          ],
+          "countries": [
+            "SA"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Afrah E. Mohammed",
+          "raw_affiliation_strings": [
+            "Department of Biology, College of Science, Princess Nourah bint Abdulrahman University, Riyadh, Saudi Arabia",
+            "Microbiology and Immunology Unit, Natural and Health Sciences Research Center, Princess Nourah bint Abdulrahman University, Riyadh, Saudi Arabia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Biology, College of Science, Princess Nourah bint Abdulrahman University, Riyadh, Saudi Arabia",
+              "institution_ids": [
+                "https://openalex.org/I106778892"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Microbiology and Immunology Unit, Natural and Health Sciences Research Center, Princess Nourah bint Abdulrahman University, Riyadh, Saudi Arabia",
+              "institution_ids": [
+                "https://openalex.org/I106778892"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5050298886",
+            "display_name": "Sahar S. Alghamdi",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-2770-218X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2770-218X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I185203018",
+              "display_name": "King Saud bin Abdulaziz University for Health Sciences",
+              "ror": "https://ror.org/0149jvn88",
+              "country_code": "SA",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I185203018"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210095597",
+              "display_name": "King Abdullah International Medical Research Center",
+              "ror": "https://ror.org/009p8zv69",
+              "country_code": "SA",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I4210095597"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4517696",
+              "display_name": "National Guard Health Affairs",
+              "ror": "https://ror.org/02pecpe58",
+              "country_code": "SA",
+              "type": "healthcare",
+              "lineage": [
+                "https://openalex.org/I4517696"
+              ]
+            }
+          ],
+          "countries": [
+            "SA"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Sahar S. Alghamdi",
+          "raw_affiliation_strings": [
+            "Department of Pharmaceutical Sciences, College of Pharmacy, King Saud Bin Abdulaziz University for Health Sciences, Riyadh, Saudi Arabia",
+            "Medical Research Core Facility and Platforms Department, King Abdullah International Medical Research Center (KAIMRC), Ministry of National Guard Health Affairs, Riyadh, Saudi Arabia",
+            "National Guard Hospital, Riyadh, Saudi Arabia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Pharmaceutical Sciences, College of Pharmacy, King Saud Bin Abdulaziz University for Health Sciences, Riyadh, Saudi Arabia",
+              "institution_ids": [
+                "https://openalex.org/I185203018"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Medical Research Core Facility and Platforms Department, King Abdullah International Medical Research Center (KAIMRC), Ministry of National Guard Health Affairs, Riyadh, Saudi Arabia",
+              "institution_ids": [
+                "https://openalex.org/I4210095597",
+                "https://openalex.org/I4517696"
+              ]
+            },
+            {
+              "raw_affiliation_string": "National Guard Hospital, Riyadh, Saudi Arabia",
+              "institution_ids": [
+                "https://openalex.org/I4517696"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 2,
+      "institutions_distinct_count": 5,
+      "corresponding_author_ids": [
+        "https://openalex.org/A5050298886"
+      ],
+      "corresponding_institution_ids": [
+        "https://openalex.org/I185203018",
+        "https://openalex.org/I4210095597",
+        "https://openalex.org/I4517696"
+      ],
+      "apc_list": {
+        "value": 5570,
+        "currency": "AUD",
+        "value_usd": 4000
+      },
+      "apc_paid": {
+        "value": 5570,
+        "currency": "AUD",
+        "value_usd": 4000
+      },
+      "fwci": 4.034,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 7,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.93146619,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": true
+      },
+      "cited_by_percentile_year": {
+        "min": 92,
+        "max": 93
+      },
+      "biblio": {
+        "volume": "36",
+        "issue": "1",
+        "first_page": "2591502",
+        "last_page": "2591502"
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "has_ai_disclosure": false,
+      "ai_disclosure": null,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T11172",
+        "display_name": "Dermatologic Treatments and Research",
+        "score": 0.9804999828338623,
+        "subfield": {
+          "id": "https://openalex.org/subfields/2708",
+          "display_name": "Dermatology"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/27",
+          "display_name": "Medicine"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/4",
+          "display_name": "Health Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T11172",
+          "display_name": "Dermatologic Treatments and Research",
+          "score": 0.9804999828338623,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2708",
+            "display_name": "Dermatology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11144",
+          "display_name": "melanin and skin pigmentation",
+          "score": 0.01889999955892563,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1307",
+            "display_name": "Cell Biology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T10392",
+          "display_name": "Cutaneous Melanoma Detection and Management",
+          "score": 9.999999747378752e-05,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2730",
+            "display_name": "Oncology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/melasma",
+          "display_name": "melasma",
+          "score": 0.9990000128746033
+        },
+        {
+          "id": "https://openalex.org/keywords/topical-therapy",
+          "display_name": "topical treatment",
+          "score": 0.6100000143051147
+        },
+        {
+          "id": "https://openalex.org/keywords/hyperpigmentation",
+          "display_name": "hyperpigmentation",
+          "score": 0.8059999942779541
+        },
+        {
+          "id": "https://openalex.org/keywords/hydroquinone",
+          "display_name": "hydroquinone",
+          "score": 0.7829999923706055
+        },
+        {
+          "id": "https://openalex.org/keywords/tranexamic-acid",
+          "display_name": "tranexamic acid",
+          "score": 0.9879999756813049
+        },
+        {
+          "id": "https://openalex.org/keywords/metformin",
+          "display_name": "metformin",
+          "score": 0.9990000128746033
+        },
+        {
+          "id": "https://openalex.org/keywords/nicotinamide",
+          "display_name": "nicotinamide",
+          "score": 0.9390000104904175
+        },
+        {
+          "id": "https://openalex.org/keywords/kojic-acid",
+          "display_name": "kojic acid",
+          "score": 1.0
+        },
+        {
+          "id": "https://openalex.org/keywords/vitamin-c",
+          "display_name": "vitamin C",
+          "score": 0.9959999918937683
+        },
+        {
+          "id": "https://openalex.org/keywords/melasma-area-and-severity-index",
+          "display_name": "Melasma Area and Severity Index",
+          "score": 0.9739999771118164
+        },
+        {
+          "id": "https://openalex.org/keywords/treatment-safety",
+          "display_name": "treatment safety",
+          "score": 0.7459999918937683
+        },
+        {
+          "id": "https://openalex.org/keywords/treatment-efficacy",
+          "display_name": "treatment efficacy",
+          "score": 0.7039999961853027
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C71924100",
+          "wikidata": "https://www.wikidata.org/wiki/Q11190",
+          "display_name": "Medicine",
+          "level": 0,
+          "score": 0.9463000297546387
+        },
+        {
+          "id": "https://openalex.org/C177713679",
+          "wikidata": "https://www.wikidata.org/wiki/Q679690",
+          "display_name": "Intensive care medicine",
+          "level": 1,
+          "score": 0.6741999983787537
+        },
+        {
+          "id": "https://openalex.org/C535046627",
+          "wikidata": "https://www.wikidata.org/wiki/Q30612",
+          "display_name": "Clinical trial",
+          "level": 2,
+          "score": 0.5077000260353088
+        },
+        {
+          "id": "https://openalex.org/C2776916960",
+          "wikidata": "https://www.wikidata.org/wiki/Q637156",
+          "display_name": "Warrant",
+          "level": 2,
+          "score": 0.39820000529289246
+        },
+        {
+          "id": "https://openalex.org/C2779473830",
+          "wikidata": "https://www.wikidata.org/wiki/Q1540899",
+          "display_name": "MEDLINE",
+          "level": 2,
+          "score": 0.35370001196861267
+        },
+        {
+          "id": "https://openalex.org/C197934379",
+          "wikidata": "https://www.wikidata.org/wiki/Q2047938",
+          "display_name": "Adverse effect",
+          "level": 2,
+          "score": 0.32179999351501465
+        },
+        {
+          "id": "https://openalex.org/C3018359032",
+          "wikidata": "https://www.wikidata.org/wiki/Q1550789",
+          "display_name": "Safety profile",
+          "level": 3,
+          "score": 0.32089999318122864
+        },
+        {
+          "id": "https://openalex.org/C16005928",
+          "wikidata": "https://www.wikidata.org/wiki/Q171171",
+          "display_name": "Dermatology",
+          "level": 1,
+          "score": 0.30730000138282776
+        },
+        {
+          "id": "https://openalex.org/C2909719004",
+          "wikidata": "https://www.wikidata.org/wiki/Q420054",
+          "display_name": "Topical agents",
+          "level": 2,
+          "score": 0.29789999127388
+        },
+        {
+          "id": "https://openalex.org/C168563851",
+          "wikidata": "https://www.wikidata.org/wiki/Q1436668",
+          "display_name": "Randomized controlled trial",
+          "level": 2,
+          "score": 0.27230000495910645
+        },
+        {
+          "id": "https://openalex.org/C2992293740",
+          "wikidata": "https://www.wikidata.org/wiki/Q4781752",
+          "display_name": "Drug approval",
+          "level": 3,
+          "score": 0.2597000002861023
+        }
+      ],
+      "mesh": [
+        {
+          "descriptor_ui": "D000279",
+          "descriptor_name": "Administration, Cutaneous",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D003879",
+          "descriptor_name": "Dermatologic Agents",
+          "qualifier_ui": "Q000008",
+          "qualifier_name": "administration & dosage",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D003879",
+          "descriptor_name": "Dermatologic Agents",
+          "qualifier_ui": "Q000009",
+          "qualifier_name": "adverse effects",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D003879",
+          "descriptor_name": "Dermatologic Agents",
+          "qualifier_ui": "Q000627",
+          "qualifier_name": "therapeutic use",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D006801",
+          "descriptor_name": "Humans",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D006873",
+          "descriptor_name": "Hydroquinones",
+          "qualifier_ui": "Q000008",
+          "qualifier_name": "administration & dosage",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D006873",
+          "descriptor_name": "Hydroquinones",
+          "qualifier_ui": "Q000009",
+          "qualifier_name": "adverse effects",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D006873",
+          "descriptor_name": "Hydroquinones",
+          "qualifier_ui": "Q000627",
+          "qualifier_name": "therapeutic use",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D008548",
+          "descriptor_name": "Melanosis",
+          "qualifier_ui": "Q000175",
+          "qualifier_name": "diagnosis",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D008548",
+          "descriptor_name": "Melanosis",
+          "qualifier_ui": "Q000188",
+          "qualifier_name": "drug therapy",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D008548",
+          "descriptor_name": "Melanosis",
+          "qualifier_ui": "Q000628",
+          "qualifier_name": "therapy",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D012720",
+          "descriptor_name": "Severity of Illness Index",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D014148",
+          "descriptor_name": "Tranexamic Acid",
+          "qualifier_ui": "Q000008",
+          "qualifier_name": "administration & dosage",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D014148",
+          "descriptor_name": "Tranexamic Acid",
+          "qualifier_ui": "Q000009",
+          "qualifier_name": "adverse effects",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D016032",
+          "descriptor_name": "Randomized Controlled Trials as Topic",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D016896",
+          "descriptor_name": "Treatment Outcome",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        }
+      ],
+      "locations_count": 3,
+      "locations": [
+        {
+          "id": "doi:10.1080/09546634.2025.2591502",
+          "doi": "https://doi.org/10.1080/09546634.2025.2591502",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1080/09546634.2025.2591502",
+          "pdf_url": "https://www.tandfonline.com/doi/pdf/10.1080/09546634.2025.2591502",
+          "source": {
+            "id": "https://openalex.org/S21432770",
+            "display_name": "Journal of Dermatological Treatment",
+            "issn_l": "0954-6634",
+            "issn": [
+              "0954-6634",
+              "1471-1753"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "cwts-core",
+              "doaj",
+              "dongbi-c",
+              "jufo-1",
+              "ki-jl-1",
+              "medline",
+              "norway-1",
+              "oarl",
+              "poland-70",
+              "russia-white-list-1"
+            ],
+            "host_organization": "https://openalex.org/P4310320449",
+            "host_organization_name": "Informa",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310320449"
+            ],
+            "host_organization_lineage_names": [
+              "Informa"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by-nc",
+          "license_id": "https://openalex.org/licenses/cc-by-nc",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Journal of Dermatological Treatment",
+          "raw_type": "journal-article"
+        },
+        {
+          "id": "pmid:41307217",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/41307217",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306525036",
+            "display_name": "PubMed",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "The Journal of dermatological treatment",
+          "raw_type": "Journal Article"
+        },
+        {
+          "id": "pmh:oai:doaj.org/article:977edd556f1141d3b6bac8db922a5fa9",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://doaj.org/article/977edd556f1141d3b6bac8db922a5fa9",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306401280",
+            "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Journal of Dermatological Treatment, Vol 36, Iss 1 (2025)",
+          "raw_type": "article"
+        }
+      ],
+      "best_oa_location": {
+        "id": "doi:10.1080/09546634.2025.2591502",
+        "doi": "https://doi.org/10.1080/09546634.2025.2591502",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1080/09546634.2025.2591502",
+        "pdf_url": "https://www.tandfonline.com/doi/pdf/10.1080/09546634.2025.2591502",
+        "source": {
+          "id": "https://openalex.org/S21432770",
+          "display_name": "Journal of Dermatological Treatment",
+          "issn_l": "0954-6634",
+          "issn": [
+            "0954-6634",
+            "1471-1753"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "doaj",
+            "dongbi-c",
+            "jufo-1",
+            "ki-jl-1",
+            "medline",
+            "norway-1",
+            "oarl",
+            "poland-70",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310320449",
+          "host_organization_name": "Informa",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320449"
+          ],
+          "host_organization_lineage_names": [
+            "Informa"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc",
+        "license_id": "https://openalex.org/licenses/cc-by-nc",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Journal of Dermatological Treatment",
+        "raw_type": "journal-article"
+      },
+      "sustainable_development_goals": [
+        {
+          "id": "https://metadata.un.org/sdg/3",
+          "score": 1.0,
+          "display_name": "Good health and well-being"
+        }
+      ],
+      "study_designs": [],
+      "awards": [],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4320330814",
+          "display_name": "King Saud bin Abdulaziz University for Health Science",
+          "ror": "https://ror.org/0149jvn88"
+        }
+      ],
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W4416736452.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W4416736452.grobid-xml"
+      },
+      "referenced_works_count": 54,
+      "referenced_works": [
+        "https://openalex.org/W84587087",
+        "https://openalex.org/W108818380",
+        "https://openalex.org/W1481792414",
+        "https://openalex.org/W1934858129",
+        "https://openalex.org/W1978057501",
+        "https://openalex.org/W1988908127",
+        "https://openalex.org/W2014115466",
+        "https://openalex.org/W2139901484",
+        "https://openalex.org/W2167019776",
+        "https://openalex.org/W2232959661",
+        "https://openalex.org/W2332926516",
+        "https://openalex.org/W2461382761",
+        "https://openalex.org/W2492810672",
+        "https://openalex.org/W2501552897",
+        "https://openalex.org/W2551384011",
+        "https://openalex.org/W2737395571",
+        "https://openalex.org/W2754717724",
+        "https://openalex.org/W2768850784",
+        "https://openalex.org/W2789879823",
+        "https://openalex.org/W2806655963",
+        "https://openalex.org/W2884871574",
+        "https://openalex.org/W2901321309",
+        "https://openalex.org/W2916881945",
+        "https://openalex.org/W2935827248",
+        "https://openalex.org/W2941918596",
+        "https://openalex.org/W2944936621",
+        "https://openalex.org/W2948971479",
+        "https://openalex.org/W2973199360",
+        "https://openalex.org/W2973215156",
+        "https://openalex.org/W2982701779",
+        "https://openalex.org/W2990581950",
+        "https://openalex.org/W3045012109",
+        "https://openalex.org/W3074161354",
+        "https://openalex.org/W3088070633",
+        "https://openalex.org/W3132362809",
+        "https://openalex.org/W3158588323",
+        "https://openalex.org/W3160894884",
+        "https://openalex.org/W3160982785",
+        "https://openalex.org/W3162161596",
+        "https://openalex.org/W3184548250",
+        "https://openalex.org/W3197156031",
+        "https://openalex.org/W3202985800",
+        "https://openalex.org/W3207842551",
+        "https://openalex.org/W3215748865",
+        "https://openalex.org/W3215797843",
+        "https://openalex.org/W4211255935",
+        "https://openalex.org/W4220930307",
+        "https://openalex.org/W4221166299",
+        "https://openalex.org/W4282923749",
+        "https://openalex.org/W4283524247",
+        "https://openalex.org/W4288702709",
+        "https://openalex.org/W4312140909",
+        "https://openalex.org/W4402790154",
+        "https://openalex.org/W4403947580"
+      ],
+      "related_works": [
+        "https://openalex.org/W4312140909",
+        "https://openalex.org/W4390355926",
+        "https://openalex.org/W4282923749",
+        "https://openalex.org/W2998356784",
+        "https://openalex.org/W7165116094",
+        "https://openalex.org/W2146652970",
+        "https://openalex.org/W4295037928",
+        "https://openalex.org/W7217265164",
+        "https://openalex.org/W4293013122",
+        "https://openalex.org/W2087058454"
+      ],
+      "abstract_inverted_index": {
+        "PURPOSE:": [
+          0
+        ],
+        "Melasma,": [
+          1
+        ],
+        "a": [
+          2,
+          25,
+          117
+        ],
+        "prevalent": [
+          3
+        ],
+        "acquired": [
+          4
+        ],
+        "hypermelanosis,": [
+          5
+        ],
+        "significantly": [
+          6
+        ],
+        "impacts": [
+          7
+        ],
+        "psychological": [
+          8
+        ],
+        "well-being.": [
+          9
+        ],
+        "It": [
+          10
+        ],
+        "presents": [
+          11
+        ],
+        "as": [
+          12,
+          48,
+          97,
+          144
+        ],
+        "irregular,": [
+          13
+        ],
+        "bilateral": [
+          14
+        ],
+        "patches": [
+          15
+        ],
+        "of": [
+          16,
+          77
+        ],
+        "brown": [
+          17
+        ],
+        "or": [
+          18
+        ],
+        "gray": [
+          19
+        ],
+        "skin": [
+          20
+        ],
+        "discoloration": [
+          21
+        ],
+        "and": [
+          22,
+          34,
+          41,
+          44,
+          52,
+          65,
+          71,
+          75,
+          85,
+          91,
+          127,
+          148,
+          185,
+          197
+        ],
+        "currently": [
+          23
+        ],
+        "lacks": [
+          24
+        ],
+        "curative": [
+          26
+        ],
+        "treatment.": [
+          27
+        ],
+        "Management": [
+          28
+        ],
+        "focuses": [
+          29
+        ],
+        "on": [
+          30
+        ],
+        "controlling": [
+          31
+        ],
+        "disease": [
+          32
+        ],
+        "progression": [
+          33
+        ],
+        "preventing": [
+          35
+        ],
+        "further": [
+          36,
+          187
+        ],
+        "hyperpigmentation": [
+          37
+        ],
+        "through": [
+          38
+        ],
+        "photoprotection,": [
+          39
+        ],
+        "topical": [
+          40,
+          78,
+          171,
+          181
+        ],
+        "oral": [
+          42
+        ],
+        "medications,": [
+          43
+        ],
+        "dermatological": [
+          45
+        ],
+        "procedures": [
+          46
+        ],
+        "such": [
+          47,
+          143
+        ],
+        "chemical": [
+          49,
+          108
+        ],
+        "peels,": [
+          50
+        ],
+        "lasers,": [
+          51
+        ],
+        "microneedling.": [
+          53
+        ],
+        "MATERIALS": [
+          54
+        ],
+        "AND": [
+          55
+        ],
+        "METHODS:": [
+          56
+        ],
+        "This": [
+          57
+        ],
+        "review": [
+          58
+        ],
+        "draws": [
+          59
+        ],
+        "upon": [
+          60
+        ],
+        "extensive": [
+          61
+        ],
+        "literature": [
+          62
+        ],
+        "from": [
+          63
+        ],
+        "PubMed": [
+          64
+        ],
+        "Google": [
+          66
+        ],
+        "Scholar": [
+          67
+        ],
+        "to": [
+          68,
+          102,
+          114,
+          134,
+          192
+        ],
+        "critically": [
+          69
+        ],
+        "evaluate": [
+          70
+        ],
+        "compare": [
+          72
+        ],
+        "the": [
+          73,
+          98,
+          169
+        ],
+        "safety": [
+          74,
+          158,
+          196
+        ],
+        "efficacy": [
+          76,
+          113
+        ],
+        "treatments": [
+          79
+        ],
+        "for": [
+          80
+        ],
+        "melasma,": [
+          81
+        ],
+        "highlighting": [
+          82
+        ],
+        "both": [
+          83
+        ],
+        "established": [
+          84
+        ],
+        "emerging": [
+          86
+        ],
+        "agents.": [
+          87
+        ],
+        "The": [
+          88
+        ],
+        "Melasma": [
+          89
+        ],
+        "Area": [
+          90
+        ],
+        "Severity": [
+          92
+        ],
+        "Index": [
+          93
+        ],
+        "(MASI)": [
+          94
+        ],
+        "was": [
+          95
+        ],
+        "used": [
+          96
+        ],
+        "primary": [
+          99
+        ],
+        "outcome": [
+          100
+        ],
+        "measure": [
+          101
+        ],
+        "assess": [
+          103
+        ],
+        "treatment": [
+          104,
+          172
+        ],
+        "effectiveness.": [
+          105
+        ],
+        "RESULTS:": [
+          106
+        ],
+        "Among": [
+          107
+        ],
+        "agents,": [
+          109
+        ],
+        "thiamidol": [
+          110
+        ],
+        "demonstrated": [
+          111,
+          152
+        ],
+        "comparable": [
+          112
+        ],
+        "hydroquinone": [
+          115
+        ],
+        "with": [
+          116,
+          137,
+          156
+        ],
+        "better": [
+          118
+        ],
+        "tolerability": [
+          119
+        ],
+        "profile": [
+          120
+        ],
+        "in": [
+          121,
+          164
+        ],
+        "multiple": [
+          122
+        ],
+        "randomized": [
+          123
+        ],
+        "studies.": [
+          124
+        ],
+        "Tranexamic": [
+          125
+        ],
+        "acid": [
+          126,
+          150
+        ],
+        "metformin": [
+          128
+        ],
+        "showed": [
+          129
+        ],
+        "similar": [
+          130
+        ],
+        "MASI": [
+          131
+        ],
+        "score": [
+          132
+        ],
+        "improvements": [
+          133
+        ],
+        "triple-combination": [
+          135
+        ],
+        "therapy": [
+          136
+        ],
+        "fewer": [
+          138
+        ],
+        "adverse": [
+          139
+        ],
+        "effects.": [
+          140,
+          177
+        ],
+        "Natural": [
+          141
+        ],
+        "agents": [
+          142,
+          182
+        ],
+        "niacinamide,": [
+          145
+        ],
+        "kojic": [
+          146
+        ],
+        "acid,": [
+          147
+        ],
+        "ascorbic": [
+          149
+        ],
+        "also": [
+          151
+        ],
+        "meaningful": [
+          153
+        ],
+        "pigment": [
+          154
+        ],
+        "reduction": [
+          155
+        ],
+        "superior": [
+          157
+        ],
+        "profiles,": [
+          159
+        ],
+        "supporting": [
+          160
+        ],
+        "their": [
+          161,
+          194
+        ],
+        "potential": [
+          162
+        ],
+        "role": [
+          163
+        ],
+        "maintenance": [
+          165
+        ],
+        "therapy.": [
+          166
+        ],
+        "Hydroquinone": [
+          167
+        ],
+        "remains": [
+          168
+        ],
+        "gold-standard": [
+          170
+        ],
+        "despite": [
+          173
+        ],
+        "its": [
+          174
+        ],
+        "known": [
+          175
+        ],
+        "side": [
+          176
+        ],
+        "CONCLUSIONS:": [
+          178
+        ],
+        "Several": [
+          179
+        ],
+        "alternative": [
+          180
+        ],
+        "show": [
+          183
+        ],
+        "promise": [
+          184
+        ],
+        "warrant": [
+          186
+        ],
+        "rigorous,": [
+          188
+        ],
+        "large-scale": [
+          189
+        ],
+        "clinical": [
+          190
+        ],
+        "trials": [
+          191
+        ],
+        "establish": [
+          193
+        ],
+        "long-term": [
+          195
+        ],
+        "efficacy.": [
+          198
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4416736452",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 7
+        }
+      ],
+      "updated_date": "2026-12-11T08:11:17.765722",
+      "created_date": "2025-11-28T00:00:00"
+    }
+  ],
+  "group_by": []
+}

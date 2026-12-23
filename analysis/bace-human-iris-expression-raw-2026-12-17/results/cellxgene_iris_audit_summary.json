@@ -1,0 +1,246 @@
+{
+  "assay": "10x 3' v3",
+  "clump_melanophage_limitation": "No separate clump or melanophage annotation is present; only Macrophage is quantified.",
+  "collection_id": "63d03351-06be-478e-a0db-f7a653b6b19b",
+  "dataset_id": "9a281de7-cee5-4e80-8584-1929f46f152f",
+  "dataset_version_id": "172f5704-8ec1-4f79-bf2c-88fdd19338eb",
+  "detection": "raw gene count > 0; zeros include sampling/dropout and cannot establish absence of biology",
+  "disease": "normal",
+  "donor_label_cell_counts": {
+    "pooled [sanes2022_Hu0216,sanes2022_Hu0218]": 11917,
+    "pooled [sanes2022_Hu0220,sanes2022_Hu0235]": 13664,
+    "sanes2022_Hu0216": 7898,
+    "sanes2022_Hu0218": 2450,
+    "sanes2022_Hu0220": 6821,
+    "sanes2022_Hu0235": 14672
+  },
+  "download_url": "https://datasets.cellxgene.cziscience.com/172f5704-8ec1-4f79-bf2c-88fdd19338eb.h5ad",
+  "feature_mapping": {
+    "BACE1": "ENSG00000186318",
+    "BACE2": "ENSG00000182240",
+    "DCT": "ENSG00000080166",
+    "MITF": "ENSG00000187098",
+    "MLANA": "ENSG00000120215",
+    "OCA2": "ENSG00000104044",
+    "PMEL": "ENSG00000185664",
+    "RAB27A": "ENSG00000069974",
+    "SLC24A5": "ENSG00000188467",
+    "SLC45A2": "ENSG00000164175",
+    "TYR": "ENSG00000077498",
+    "TYRP1": "ENSG00000107165"
+  },
+  "individual_donor_labels": [
+    "sanes2022_Hu0235",
+    "sanes2022_Hu0220",
+    "sanes2022_Hu0218",
+    "sanes2022_Hu0216"
+  ],
+  "n_cells": 57422,
+  "n_individual_donors": 4,
+  "normalization": "CP10K_gene = raw_gene_count / sum(raw_counts_all_59413_features) * 10000; log1p(CP10K) uses natural log",
+  "organism": "Homo sapiens",
+  "outputs": [
+    "cellxgene_population_gene_stats.csv",
+    "cellxgene_donor_population_gene_stats.csv"
+  ],
+  "pooled_donor_labels": [
+    "pooled [sanes2022_Hu0216,sanes2022_Hu0218]",
+    "pooled [sanes2022_Hu0220,sanes2022_Hu0235]"
+  ],
+  "population_cell_counts": {
+    "Iris_APE": 9417,
+    "Iris_Fibro": 11909,
+    "Iris_PPE": 15583,
+    "Iris_Sphincter": 1286,
+    "Lymphocyte": 140,
+    "Macrophage": 600,
+    "Schwann": 619,
+    "Uveal_Melanocyte": 17811,
+    "Vasc_Endo": 57
+  },
+  "source": "CELLxGENE normal human iris",
+  "source_url": "https://cellxgene.cziscience.com/collections/63d03351-06be-478e-a0db-f7a653b6b19b",
+  "suspension_type": "nucleus",
+  "uveal_melanocyte_donor_heterogeneity": {
+    "BACE1": {
+      "detection_fraction_max": 0.1384180790960452,
+      "detection_fraction_min": 0.06528018486424032,
+      "detection_fraction_range": 0.07313789423180488,
+      "donor_cell_counts": {
+        "sanes2022_Hu0216": 2814,
+        "sanes2022_Hu0218": 354,
+        "sanes2022_Hu0220": 1731,
+        "sanes2022_Hu0235": 4140
+      },
+      "donors_with_any_detection": 4,
+      "mean_log1p_cp10k_max": 0.15033811251543072,
+      "mean_log1p_cp10k_min": 0.07177162912701401,
+      "n_individual_donors": 4
+    },
+    "BACE2": {
+      "detection_fraction_max": 0.7062146892655368,
+      "detection_fraction_min": 0.5931058990760484,
+      "detection_fraction_range": 0.11310879018948838,
+      "donor_cell_counts": {
+        "sanes2022_Hu0216": 2814,
+        "sanes2022_Hu0218": 354,
+        "sanes2022_Hu0220": 1731,
+        "sanes2022_Hu0235": 4140
+      },
+      "donors_with_any_detection": 4,
+      "mean_log1p_cp10k_max": 1.296004973923692,
+      "mean_log1p_cp10k_min": 1.021779148536516,
+      "n_individual_donors": 4
+    },
+    "DCT": {
+      "detection_fraction_max": 0.8417099942229925,
+      "detection_fraction_min": 0.5855072463768116,
+      "detection_fraction_range": 0.2562027478461809,
+      "donor_cell_counts": {
+        "sanes2022_Hu0216": 2814,
+        "sanes2022_Hu0218": 354,
+        "sanes2022_Hu0220": 1731,
+        "sanes2022_Hu0235": 4140
+      },
+      "donors_with_any_detection": 4,
+      "mean_log1p_cp10k_max": 1.6933612881700482,
+      "mean_log1p_cp10k_min": 0.9842773964248345,
+      "n_individual_donors": 4
+    },
+    "MITF": {
+      "detection_fraction_max": 0.9599033816425121,
+      "detection_fraction_min": 0.8041933191186923,
+      "detection_fraction_range": 0.1557100625238198,
+      "donor_cell_counts": {
+        "sanes2022_Hu0216": 2814,
+        "sanes2022_Hu0218": 354,
+        "sanes2022_Hu0220": 1731,
+        "sanes2022_Hu0235": 4140
+      },
+      "donors_with_any_detection": 4,
+      "mean_log1p_cp10k_max": 3.3957961148674944,
+      "mean_log1p_cp10k_min": 1.68185887649287,
+      "n_individual_donors": 4
+    },
+    "MLANA": {
+      "detection_fraction_max": 0.903523974581167,
+      "detection_fraction_min": 0.7270788912579957,
+      "detection_fraction_range": 0.17644508332317121,
+      "donor_cell_counts": {
+        "sanes2022_Hu0216": 2814,
+        "sanes2022_Hu0218": 354,
+        "sanes2022_Hu0220": 1731,
+        "sanes2022_Hu0235": 4140
+      },
+      "donors_with_any_detection": 4,
+      "mean_log1p_cp10k_max": 2.001659193121873,
+      "mean_log1p_cp10k_min": 1.4555386595282847,
+      "n_individual_donors": 4
+    },
+    "OCA2": {
+      "detection_fraction_max": 0.8333333333333334,
+      "detection_fraction_min": 0.08137882018479034,
+      "detection_fraction_range": 0.751954513148543,
+      "donor_cell_counts": {
+        "sanes2022_Hu0216": 2814,
+        "sanes2022_Hu0218": 354,
+        "sanes2022_Hu0220": 1731,
+        "sanes2022_Hu0235": 4140
+      },
+      "donors_with_any_detection": 4,
+      "mean_log1p_cp10k_max": 2.223571816703165,
+      "mean_log1p_cp10k_min": 0.11180222235604985,
+      "n_individual_donors": 4
+    },
+    "PMEL": {
+      "detection_fraction_max": 0.97631426920855,
+      "detection_fraction_min": 0.7181947405828003,
+      "detection_fraction_range": 0.2581195286257497,
+      "donor_cell_counts": {
+        "sanes2022_Hu0216": 2814,
+        "sanes2022_Hu0218": 354,
+        "sanes2022_Hu0220": 1731,
+        "sanes2022_Hu0235": 4140
+      },
+      "donors_with_any_detection": 4,
+      "mean_log1p_cp10k_max": 3.2195541343311738,
+      "mean_log1p_cp10k_min": 1.7073693770220522,
+      "n_individual_donors": 4
+    },
+    "RAB27A": {
+      "detection_fraction_max": 0.7627118644067796,
+      "detection_fraction_min": 0.5917874396135265,
+      "detection_fraction_range": 0.1709244247932531,
+      "donor_cell_counts": {
+        "sanes2022_Hu0216": 2814,
+        "sanes2022_Hu0218": 354,
+        "sanes2022_Hu0220": 1731,
+        "sanes2022_Hu0235": 4140
+      },
+      "donors_with_any_detection": 4,
+      "mean_log1p_cp10k_max": 1.306091028402706,
+      "mean_log1p_cp10k_min": 1.0433882524655247,
+      "n_individual_donors": 4
+    },
+    "SLC24A5": {
+      "detection_fraction_max": 0.341998844598498,
+      "detection_fraction_min": 0.19541062801932368,
+      "detection_fraction_range": 0.1465882165791743,
+      "donor_cell_counts": {
+        "sanes2022_Hu0216": 2814,
+        "sanes2022_Hu0218": 354,
+        "sanes2022_Hu0220": 1731,
+        "sanes2022_Hu0235": 4140
+      },
+      "donors_with_any_detection": 4,
+      "mean_log1p_cp10k_max": 0.44659433422449746,
+      "mean_log1p_cp10k_min": 0.2695887050278385,
+      "n_individual_donors": 4
+    },
+    "SLC45A2": {
+      "detection_fraction_max": 0.3292894280762565,
+      "detection_fraction_min": 0.0867093105899076,
+      "detection_fraction_range": 0.2425801174863489,
+      "donor_cell_counts": {
+        "sanes2022_Hu0216": 2814,
+        "sanes2022_Hu0218": 354,
+        "sanes2022_Hu0220": 1731,
+        "sanes2022_Hu0235": 4140
+      },
+      "donors_with_any_detection": 4,
+      "mean_log1p_cp10k_max": 0.407001452146523,
+      "mean_log1p_cp10k_min": 0.10922774231103635,
+      "n_individual_donors": 4
+    },
+    "TYR": {
+      "detection_fraction_max": 0.9815135759676488,
+      "detection_fraction_min": 0.845771144278607,
+      "detection_fraction_range": 0.13574243168904176,
+      "donor_cell_counts": {
+        "sanes2022_Hu0216": 2814,
+        "sanes2022_Hu0218": 354,
+        "sanes2022_Hu0220": 1731,
+        "sanes2022_Hu0235": 4140
+      },
+      "donors_with_any_detection": 4,
+      "mean_log1p_cp10k_max": 3.0925455895051694,
+      "mean_log1p_cp10k_min": 2.1808168625903406,
+      "n_individual_donors": 4
+    },
+    "TYRP1": {
+      "detection_fraction_max": 0.8134026574234546,
+      "detection_fraction_min": 0.5167022032693674,
+      "detection_fraction_range": 0.2967004541540872,
+      "donor_cell_counts": {
+        "sanes2022_Hu0216": 2814,
+        "sanes2022_Hu0218": 354,
+        "sanes2022_Hu0220": 1731,
+        "sanes2022_Hu0235": 4140
+      },
+      "donors_with_any_detection": 4,
+      "mean_log1p_cp10k_max": 1.724884858749881,
+      "mean_log1p_cp10k_min": 0.9399691097214732,
+      "n_individual_donors": 4
+    }
+  }
+}

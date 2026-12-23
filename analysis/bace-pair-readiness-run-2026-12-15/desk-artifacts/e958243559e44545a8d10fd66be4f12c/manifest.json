@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T07:51:36.790596+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "BACE1 BACE2 redocking validation native ligand RMSD",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "df20a3fa73413effb2f0b9c326a133e93e35ac0882903daf389eaa88c1f498b7",
+      "bytes": 4559
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "384459eea572c4eec7cee73957a64915d41d677ab0fea4dc5ad99cd3c6d06326",
+      "bytes": 273
+    },
+    "europepmc.json": {
+      "sha256": "a9bb801dda154b3dcd274adbf694c3b2387449da057bfc1e59375d0b2bc96edc",
+      "bytes": 280
+    },
+    "openalex.json": {
+      "sha256": "d94e5d1c3b56b5c7561919c55e0372c1e0144c9ab725448fc227e7099e3486df",
+      "bytes": 208196
+    },
+    "parameters.json": {
+      "sha256": "a1369caa98fa17f61b41f84196ea40acce221de31683bfb2baf33888bac117b7",
+      "bytes": 279
+    },
+    "pubmed.json": {
+      "sha256": "d9b7ad9a82d40bddd0bb47727ebcc6891a143cbde939c1aac2f2e5fd5a4f019c",
+      "bytes": 2898
+    },
+    "result.json": {
+      "sha256": "4a771ffdc0c17e6248a7c6a2aa410165d68efcf738f94dccea78d2ce262ea49a",
+      "bytes": 3766
+    },
+    "submission.json": {
+      "sha256": "df20a3fa73413effb2f0b9c326a133e93e35ac0882903daf389eaa88c1f498b7",
+      "bytes": 4559
+    }
+  }
+}

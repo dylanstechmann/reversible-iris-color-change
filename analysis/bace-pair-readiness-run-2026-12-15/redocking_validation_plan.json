@@ -1,0 +1,92 @@
+{
+  "schema": "reversible-iris-color-change/bace-redocking-validation-plan/1",
+  "docking_executed": false,
+  "docking_ready": false,
+  "candidate_promotion_allowed": false,
+  "synthetic_criterion_owner_approved": false,
+  "order": [
+    "verubecestat_7D2V_7D5B",
+    "compound22_6JSN_6JSZ",
+    "compound7_7D5A_7D5U",
+    "compound6_7F1D_7F1G"
+  ],
+  "pair_controls": [
+    {
+      "pair_id": "verubecestat_7D2V_7D5B",
+      "mechanism": "nonselective_native_redocking_reference",
+      "control_label": "exact same-ligand nonselective native-redocking reference; separate BACE1 and BACE2 native-pose controls",
+      "required_preparation_implications": "preferred first exact nonselective native-pose control; catalytic-Asp protonation and water variants; no selectivity-score interpretation",
+      "explicit_water_variants": "deposited-water retention variant plus documented target-only displacement sensitivity"
+    },
+    {
+      "pair_id": "compound22_6JSN_6JSZ",
+      "mechanism": "flap",
+      "control_label": "exact same-ligand flap mechanism controls; separate BACE1 and BACE2 native-pose controls",
+      "required_preparation_implications": "retain and compare deposited flap conformations and missing/altloc flap residues; require native flap-contact recovery on both targets",
+      "explicit_water_variants": "deposited-water retention variant plus documented target-only displacement sensitivity"
+    },
+    {
+      "pair_id": "compound7_7D5A_7D5U",
+      "mechanism": "S2prime-water",
+      "control_label": "exact same-ligand S2prime-water mechanism controls; separate BACE1 and BACE2 native-pose controls",
+      "required_preparation_implications": "explicit deposited S2prime-water retention and defined displacement variants; record water identities/contacts; require equivalent boxes and native water-network recovery",
+      "explicit_water_variants": "deposited-water retention and defined displacement required"
+    },
+    {
+      "pair_id": "compound6_7F1D_7F1G",
+      "mechanism": "10s-loop",
+      "control_label": "exact same-ligand 10s-loop mechanism controls; separate BACE1 and BACE2 native-pose controls",
+      "required_preparation_implications": "review 10s-loop completeness, altlocs and B-factors; retain loop conformation; require 10s-loop contact recovery and do not infer dynamics from a rigid score",
+      "explicit_water_variants": "deposited-water retention variant plus documented target-only displacement sensitivity"
+    }
+  ],
+  "execution_rule": "run verubecestat first; proceed to the three mechanism pairs only if verubecestat passes on BOTH targets",
+  "seeds": [
+    20261215,
+    20261216,
+    20261217,
+    20261218
+  ],
+  "exhaustiveness": 32,
+  "num_modes": 40,
+  "all_mode_retention": true,
+  "pdbqt_tool": {
+    "name": "Meeko",
+    "version": "0.8.0",
+    "status": "proposed_not_installed_or_executed"
+  },
+  "same_frame_pose_identity": "compare in the deposited receptor frame without aligning the ligand away from the receptor; exact atom mapping and isomeric InChIKey required",
+  "rmsd": {
+    "metric": "symmetry-aware native heavy-atom RMSD",
+    "maximum_angstrom": 2.0,
+    "criterion_status": "predeclared synthetic validation criterion; not owner-approved",
+    "required_on": [
+      "BACE1",
+      "BACE2"
+    ]
+  },
+  "required_contact_recovery": [
+    "catalytic-Asp geometry",
+    "flap contacts for 6JSN/6JSZ",
+    "S2prime water/displacement contacts for 7D5A/7D5U",
+    "10s-loop contacts for 7F1D/7F1G"
+  ],
+  "required_variants": [
+    "catalytic-Asp protonation variants",
+    "deposited-water retention",
+    "defined water displacement",
+    "Xaperone-present audit and target-only preparation where applicable"
+  ],
+  "acceptance": "every seed must have a passing mode and contact recovery on BOTH targets; retain all modes and failures; either-side failure stops the wave",
+  "failure_action": "stop; do not interpret candidate poses or scores and do not promote candidates",
+  "separate_control_labels": {
+    "BACE1": "BACE1 native-pose control",
+    "BACE2": "BACE2 native-pose control",
+    "paired": "exact same-ligand paired control"
+  },
+  "future_property_matched_decoys": {
+    "generated_now": false,
+    "requirements": "match ionization/basicity, MW +/-10%, cLogP +/-0.5, TPSA +/-15 A^2, HBD/HBA +/-1, rotatable bonds +/-2, aromatic-ring count, Fsp3 +/-0.1 and complexity; exclude known BACE ligands, close analogs and pigment-annotated compounds; at least 20 per reference; exact identity/stereo pins"
+  },
+  "claim_boundary": "redocking can validate pose/contact recovery only; not affinity, selectivity, PMEL, pigmentation, iris, safety, oral activity, dosing, or human use"
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "reversible-iris-color-change/wave18-cross-altloc-and-verifier-correction/1",
+  "date": "2026-12-18",
+  "superseded_commit": "1825a385127f15fd5799f90924c7ce60e2c4d6bf",
+  "superseded_receipt_sha256": "284829dbbc92fb165869cfcc90c5147fdac4363e3e535f247d18c7fa9d8a0ff3",
+  "preserved_implementation": "analysis/wave18-review-history-2026-12-18/pre-cross-altloc-review",
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "finding": "Only matching N/C altloc labels were admitted; unmatched anchors were left outside coherent-state classification",
+      "correction": "Use the full Cartesian product of admitted positive-occupancy N-anchor states and C-anchor states with unique N:/C: pair identities; require every pair to clear every atom"
+    },
+    {
+      "severity": "LOW",
+      "finding": "The broken-recomputation regression could pass through downstream gap-evidence drift when the primary analysis comparison was removed",
+      "correction": "Execute a verifier-source mutation that disables the primary analysis_results comparison and require the semantic regression to fail instead of relying on downstream drift"
+    }
+  ],
+  "scientific_outcomes_unchanged": {
+    "A176-182": "UNKNOWN",
+    "A286-287": "UNKNOWN",
+    "A323-329": "UNKNOWN",
+    "derivative_blocker_count": 19,
+    "certified_gap_count": 0
+  },
+  "current_blank_anchor_pair": "N:blank|C:blank",
+  "model_or_docking_action": false
+}

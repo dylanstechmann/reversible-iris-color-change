@@ -1,0 +1,11 @@
+{
+  "schema": "reversible-iris-color-change/bace-wave19-commands/1",
+  "scientific_driver": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -S analysis/run_bace2_raw_state_audit.py --execute",
+  "receipt_regeneration": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -S analysis/run_bace2_raw_state_audit.py --finalize",
+  "offline_verifier": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/verify_bace2_raw_state_audit.py --offline --receipt-sha256 <release-receipt-sha256> --mutation-tests --json",
+  "focused_tests": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -m unittest analysis.test_bace2_raw_state_audit -v",
+  "mutation_tests": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/verify_bace2_raw_state_audit.py --offline --receipt-sha256 <release-receipt-sha256> --mutation-tests --json",
+  "unified_receipt_verifier": "python -B analysis/verify_wave_receipts.py --check-explorer --json",
+  "external_pin": ".github/workflows/bace2-raw-state-audit.yml contains the final literal receipt SHA-256",
+  "online_policy": "offline-only; committed raw sources are sufficient and no network is necessary"
+}

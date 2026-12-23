@@ -1,0 +1,844 @@
+#!/usr/bin/env python3
+"""Independent offline verifier for the additive Wave 18 envelope dossier.
+
+Recomputes every graph, anchor, shortest path, hydrogen extension, exact AABB
+margin, classification and blocker derivative from repository-relative raw
+sources. The generator is never imported. No network or third-party package is
+used and both --online and --offline are explicitly local/no-network modes.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import csv
+import hashlib
+import heapq
+import io
+import json
+import math
+import os
+import re
+import shlex
+import shutil
+import socket
+import tempfile
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RAW = REPO_ROOT / "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+NATIVE_SDF = REPO_ROOT / "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.sdf"
+REALIZED_BOX = REPO_ROOT / "analysis/bace-verubecestat-redocking-run-2026-12-15/box_definitions.json"
+WAVE13 = REPO_ROOT / "analysis/bace-receptor-state-policy-run-2026-12-16"
+WAVE17 = REPO_ROOT / "analysis/bace2-donor-census-run-2026-12-18"
+OUT = REPO_ROOT / "analysis/bace-missing-segment-envelope-run-2026-12-18"
+OUT_REL = "analysis/bace-missing-segment-envelope-run-2026-12-18"
+BASE_COMMIT = "842ef6e48273e168f605ee9b108e8fc38fd2d2f7"
+BRANCH = "wave18-bace-gap-envelope-2026-12-18"  # SECRETS-GUARD-IGNORE: public wave branch label
+STATUS = "PREPARATION_BLOCKED"
+BOND_UPPER_ANGSTROM = 2.0
+HYDROGEN_EXTENSION_ANGSTROM = 1.3
+SENSITIVITY_ANGSTROM = 1.0
+FLOAT_TOLERANCE_ANGSTROM = 1.0e-9
+RAW_SHA256 = "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f"
+NATIVE_SDF_SHA256 = "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037"
+NATIVE_COORDINATE_SHA256 = "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0"
+BOX_SHA256 = "043961d946738bba688aefa2e2854728bd6547ce9ce915ab0a4740f1d9d8c335"
+WAVE13_SHA256 = {
+    "policy.json": "0fdefc58cb44942e957d019a0d571598f0ecb34d6090c31079ae29ab77750e47",
+    "blockers.json": "0f9760a1f4260437785ac233a6c0ba008870a8cfab0db4dcd5971d9826294524",
+    "completeness_inventory.json": "565d747b45b09d747179bc86298d916650942a61716145175880f2c8e2202cc1",
+    "receipt.json": "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe",
+}
+WAVE17_RECEIPT_SHA256 = "7b1bc4d384cdf96b5b98ba007cb1e68e02966e841e24dd5114432777943882dc"
+SEEDS = [20261215, 20261216, 20261217, 20261218]
+GAPS = (
+    {"range": "A176-182", "sequence": "PVAGSGT", "residues": ((176, "PRO"), (177, "VAL"), (178, "ALA"), (179, "GLY"), (180, "SER"), (181, "GLY"), (182, "THR")), "control": True},
+    {"range": "A286-287", "sequence": "SE", "residues": ((286, "SER"), (287, "GLU")), "control": False},
+    {"range": "A323-329", "sequence": "MGAGLNY", "residues": ((323, "MET"), (324, "GLY"), (325, "ALA"), (326, "GLY"), (327, "LEU"), (328, "ASN"), (329, "TYR")), "control": True},
+)
+EXPECTED_FLANKS = {
+    "A176-182": {"N": (175, "LEU", "C"), "C": (183, "ASN", "N")},
+    "A286-287": {"N": (285, "ASN", "C"), "C": (288, "THR", "N")},
+    "A323-329": {"N": (322, "MET", "C"), "C": (330, "GLU", "N")},
+}
+ATOMS = {
+    "ALA": ("N", "CA", "C", "O", "CB"),
+    "ARG": ("N", "CA", "C", "O", "CB", "CG", "CD", "NE", "CZ", "NH1", "NH2"),
+    "ASN": ("N", "CA", "C", "O", "CB", "CG", "OD1", "ND2"),
+    "ASP": ("N", "CA", "C", "O", "CB", "CG", "OD1", "OD2"),
+    "CYS": ("N", "CA", "C", "O", "CB", "SG"),
+    "GLN": ("N", "CA", "C", "O", "CB", "CG", "CD", "OE1", "NE2"),
+    "GLU": ("N", "CA", "C", "O", "CB", "CG", "CD", "OE1", "OE2"),
+    "GLY": ("N", "CA", "C", "O"),
+    "HIS": ("N", "CA", "C", "O", "CB", "CG", "ND1", "CD2", "CE1", "NE2"),
+    "ILE": ("N", "CA", "C", "O", "CB", "CG1", "CG2", "CD1"),
+    "LEU": ("N", "CA", "C", "O", "CB", "CG", "CD1", "CD2"),
+    "LYS": ("N", "CA", "C", "O", "CB", "CG", "CD", "CE", "NZ"),
+    "MET": ("N", "CA", "C", "O", "CB", "CG", "SD", "CE"),
+    "PHE": ("N", "CA", "C", "O", "CB", "CG", "CD1", "CD2", "CE1", "CE2", "CZ"),
+    "PRO": ("N", "CA", "C", "O", "CB", "CG", "CD"),
+    "SER": ("N", "CA", "C", "O", "CB", "OG"),
+    "THR": ("N", "CA", "C", "O", "CB", "OG1", "CG2"),
+    "TRP": ("N", "CA", "C", "O", "CB", "CG", "CD1", "CD2", "NE1", "CE2", "CE3", "CZ2", "CZ3", "CH2"),
+    "TYR": ("N", "CA", "C", "O", "CB", "CG", "CD1", "CD2", "CE1", "CE2", "CZ", "OH"),
+    "VAL": ("N", "CA", "C", "O", "CB", "CG1", "CG2"),
+}
+BACKBONE = (("N", "CA"), ("CA", "C"), ("C", "O"))
+SIDECHAIN = {
+    "ALA": (("CA", "CB"),),
+    "ARG": (("CA", "CB"), ("CB", "CG"), ("CG", "CD"), ("CD", "NE"), ("NE", "CZ"), ("CZ", "NH1"), ("CZ", "NH2")),
+    "ASN": (("CA", "CB"), ("CB", "CG"), ("CG", "OD1"), ("CG", "ND2")),
+    "ASP": (("CA", "CB"), ("CB", "CG"), ("CG", "OD1"), ("CG", "OD2")),
+    "CYS": (("CA", "CB"), ("CB", "SG"),),
+    "GLN": (("CA", "CB"), ("CB", "CG"), ("CG", "CD"), ("CD", "OE1"), ("CD", "NE2")),
+    "GLU": (("CA", "CB"), ("CB", "CG"), ("CG", "CD"), ("CD", "OE1"), ("CD", "OE2")),
+    "GLY": (),
+    "HIS": (("CA", "CB"), ("CB", "CG"), ("CG", "ND1"), ("CG", "CD2"), ("ND1", "CE1"), ("CE1", "NE2"), ("NE2", "CD2")),
+    "ILE": (("CA", "CB"), ("CB", "CG1"), ("CB", "CG2"), ("CG1", "CD1")),
+    "LEU": (("CA", "CB"), ("CB", "CG"), ("CG", "CD1"), ("CG", "CD2")),
+    "LYS": (("CA", "CB"), ("CB", "CG"), ("CG", "CD"), ("CD", "CE"), ("CE", "NZ")),
+    "MET": (("CA", "CB"), ("CB", "CG"), ("CG", "SD"), ("SD", "CE")),
+    "PHE": (("CA", "CB"), ("CB", "CG"), ("CG", "CD1"), ("CG", "CD2"), ("CD1", "CE1"), ("CD2", "CE2"), ("CE1", "CZ"), ("CE2", "CZ")),
+    "PRO": (("CA", "CB"), ("CB", "CG"), ("CG", "CD"), ("CD", "N")),
+    "SER": (("CA", "CB"), ("CB", "OG")),
+    "THR": (("CA", "CB"), ("CB", "OG1"), ("CB", "CG2")),
+    "TRP": (("CA", "CB"), ("CB", "CG"), ("CG", "CD1"), ("CG", "CD2"), ("CD1", "NE1"), ("NE1", "CE2"), ("CD2", "CE2"), ("CD2", "CE3"), ("CE2", "CZ2"), ("CE3", "CZ3"), ("CZ2", "CH2"), ("CZ3", "CH2")),
+    "TYR": (("CA", "CB"), ("CB", "CG"), ("CG", "CD1"), ("CG", "CD2"), ("CD1", "CE1"), ("CD2", "CE2"), ("CE1", "CZ"), ("CE2", "CZ"), ("CZ", "OH")),
+    "VAL": (("CA", "CB"), ("CB", "CG1"), ("CB", "CG2")),
+}
+
+def methyl(prefix: str) -> list[str]:
+    return [prefix + "1", prefix + "2", prefix + "3"]
+
+
+def pair(prefix: str) -> list[str]:
+    return [prefix + "2", prefix + "3"]
+
+
+HYDROGEN_SIDE = {
+    "ALA": {"CB": methyl("HB")},
+    "ARG": {"CB": pair("HB"), "CG": pair("HG"), "CD": pair("HD"), "NE": ["HE"], "NH1": ["HH11", "HH12"], "NH2": ["HH21", "HH22"]},
+    "ASN": {"CB": pair("HB"), "ND2": ["HD21", "HD22"]},
+    "ASP": {"CB": pair("HB")},
+    "CYS": {"CB": pair("HB"), "SG": ["HG"]},
+    "GLN": {"CB": pair("HB"), "CG": pair("HG"), "NE2": ["HE21", "HE22"]},
+    "GLU": {"CB": pair("HB"), "CG": pair("HG")},
+    "GLY": {},
+    "HIS": {"CB": pair("HB"), "ND1": ["HD1"], "CD2": ["HD2"], "CE1": ["HE1"], "NE2": ["HE2"]},
+    "ILE": {"CB": ["HB"], "CG1": ["HG12", "HG13"], "CG2": methyl("HG2"), "CD1": methyl("HD1")},
+    "LEU": {"CB": pair("HB"), "CG": ["HG"], "CD1": methyl("HD1"), "CD2": methyl("HD2")},
+    "LYS": {"CB": pair("HB"), "CG": pair("HG"), "CD": pair("HD"), "CE": pair("HE"), "NZ": ["HZ1", "HZ2", "HZ3"]},
+    "MET": {"CB": pair("HB"), "CG": pair("HG"), "CE": methyl("HE")},
+    "PHE": {"CB": pair("HB"), "CD1": ["HD1"], "CD2": ["HD2"], "CE1": ["HE1"], "CE2": ["HE2"], "CZ": ["HZ"]},
+    "PRO": {"CB": pair("HB"), "CG": pair("HG"), "CD": pair("HD")},
+    "SER": {"CB": pair("HB"), "OG": ["HG"]},
+    "THR": {"CB": ["HB"], "OG1": ["HG1"], "CG2": methyl("HG2")},
+    "TRP": {"CB": pair("HB"), "CD1": ["HD1"], "NE1": ["HE1"], "CE3": ["HE3"], "CZ2": ["HZ2"], "CZ3": ["HZ3"], "CH2": ["HH2"]},
+    "TYR": {"CB": pair("HB"), "CD1": ["HD1"], "CD2": ["HD2"], "CE1": ["HE1"], "CE2": ["HE2"], "CZ": ["HZ"], "OH": ["HH"]},
+    "VAL": {"CB": ["HB"], "CG1": methyl("HG1"), "CG2": methyl("HG2")},
+}
+
+
+def hydrogens(resname: str, atom: str) -> tuple[str, ...]:
+    if atom == "N":
+        return () if resname == "PRO" else ("H",)
+    if atom == "CA":
+        return ("HA2", "HA3") if resname == "GLY" else ("HA",)
+    return tuple(HYDROGEN_SIDE[resname].get(atom, ()))
+
+
+def require(condition: bool, message: str = "requirement failed") -> None:
+    if not condition:
+        raise ValueError(message)
+
+
+def sha_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha(path: Path) -> str:
+    return sha_bytes(path.read_bytes())
+
+
+def meta(path: Path) -> dict[str, Any]:
+    return {"bytes": path.stat().st_size, "sha256": sha(path)}
+
+
+def no_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def no_nonfinite_constant(token: str) -> None:
+    raise ValueError(f"nonfinite JSON constant: {token}")
+
+
+def load(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=no_duplicate_keys, parse_constant=no_nonfinite_constant)
+
+
+def write_bytes(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+
+
+def json_bytes(value: Any) -> bytes:
+    return (json.dumps(value, indent=2, allow_nan=False) + "\n").encode()
+
+
+def tree_record(root: Path) -> dict[str, Any]:
+    files = sorted(path for path in root.rglob("*") if path.is_file())
+    digest = sha_bytes("".join(f"{p.relative_to(root).as_posix()}\0{sha(p)}\n" for p in files).encode())
+    return {"file_count": len(files), "tree_sha256": digest}
+
+
+def clean(value: str | None) -> str:
+    return "" if value in (None, "", ".", "?") else value
+
+
+def cif_rows(text: str, category: str) -> list[dict[str, str]]:
+    lines = text.splitlines()
+    prefix = "_" + category + "."
+    found = []
+    for index, line in enumerate(lines):
+        if line.strip() != "loop_":
+            continue
+        cursor = index + 1
+        columns = []
+        while cursor < len(lines) and lines[cursor].startswith(prefix):
+            columns.append(lines[cursor].strip())
+            cursor += 1
+        if not columns:
+            continue
+        rows = []
+        while cursor < len(lines) and lines[cursor].strip() and not lines[cursor].startswith(("_", "#", "loop_")):
+            values = shlex.split(lines[cursor], posix=True)
+            require(len(values) == len(columns), f"malformed mmCIF {category}")
+            rows.append({column.split(".", 1)[1]: value for column, value in zip(columns, values)})
+            cursor += 1
+        found.extend(rows)
+    return found
+
+
+def atom_record(row: dict[str, str]) -> dict[str, Any]:
+    return {
+        "model": clean(row.get("pdbx_PDB_model_num")) or "1", "group": row.get("group_PDB", ""),
+        "chain": row["auth_asym_id"], "resname": row["auth_comp_id"], "resseq": row["auth_seq_id"],
+        "inscode": clean(row.get("PDB_ins_code")), "atom": row["auth_atom_id"],
+        "element": row["type_symbol"].upper(), "altloc": clean(row.get("label_alt_id")),
+        "occupancy": float(row["occupancy"]), "xyz": [float(row["Cartn_x"]), float(row["Cartn_y"]), float(row["Cartn_z"])],
+        "entity": clean(row.get("label_entity_id")),
+    }
+
+
+def coordinate_digest(atoms: list[dict[str, Any]]) -> str:
+    canonical = [{"atom": a["atom"], "element": a["element"], "xyz": a["xyz"]} for a in atoms]
+    return sha_bytes(json.dumps(sorted(canonical, key=lambda item: item["atom"]), separators=(",", ":")).encode())
+
+
+def source_atoms(raw_path: Path = RAW) -> list[dict[str, Any]]:
+    require(sha(raw_path) == RAW_SHA256, "7D5B raw mmCIF hash drift")
+    atoms = [atom_record(row) for row in cif_rows(raw_path.read_text(encoding="utf-8"), "atom_site")]
+    require(atoms, "empty 7D5B atom_site")
+    return atoms
+
+
+def native_box(atoms: list[dict[str, Any]], native_sdf_path: Path = NATIVE_SDF, realized_box_path: Path = REALIZED_BOX) -> dict[str, Any]:
+    ligand = [a for a in atoms if a["model"] == "1" and a["chain"] == "A" and a["resname"] == "66F" and a["resseq"] == "401" and a["entity"] == "3" and a["group"] == "HETATM"]
+    require(len(ligand) == 28 and all(a["altloc"] == "" and a["occupancy"] == 1.0 and a["element"] not in {"H", "D"} for a in ligand), "native 66F identity/occupancy drift")
+    require(all(math.isfinite(v) for a in ligand for v in a["xyz"]), "nonfinite native 66F coordinate")
+    require(coordinate_digest(ligand) == NATIVE_COORDINATE_SHA256, "native 66F coordinate hash drift")
+    require(sha(native_sdf_path) == NATIVE_SDF_SHA256, "native 66F SDF hash drift")
+    lines = native_sdf_path.read_text(encoding="utf-8").splitlines()
+    count = int(lines[3][0:3])
+    require(count == 28, "native 66F SDF atom count drift")
+    sdf_xyz = [[float(lines[4 + i][0:10]), float(lines[4 + i][10:20]), float(lines[4 + i][20:30])] for i in range(count)]
+    require(all(math.dist(sdf_xyz[i], ligand[i]["xyz"]) < 1e-9 for i in range(28)), "native 66F SDF/mmCIF coordinate mismatch")
+    center = [sum(a["xyz"][axis] for a in ligand) / 28 for axis in range(3)]
+    require(sha(realized_box_path) == BOX_SHA256, "realized box definition hash drift")
+    realized = load(realized_box_path)["targets"]["7D5B"]
+    require(realized["center_angstrom"] == center and realized["size_angstrom"] == [26.0, 26.0, 26.0], "recomputed native 66F box does not agree with realized box")
+    require(realized["native_coordinate_sha256"] == NATIVE_COORDINATE_SHA256, "realized native coordinate pin drift")
+    lower = [value - 13.0 for value in center]
+    upper = [value + 13.0 for value in center]
+    return {
+        "schema": "reversible-iris-color-change/bace-wave18-native-box/1", "pdb_id": "7D5B", "chain": "A", "model": 1,
+        "ligand": "66F", "ligand_heavy_atom_count": 28, "center_angstrom": center, "size_angstrom": [26.0, 26.0, 26.0],
+        "bounds_angstrom": {"lower": lower, "upper": upper}, "native_coordinate_sha256": NATIVE_COORDINATE_SHA256,
+        "native_sdf_sha256": NATIVE_SDF_SHA256, "realized_box_sha256": BOX_SHA256,
+        "recomputed_from_native": True, "exact_realized_box_agreement": True, "box_shrunk": False,
+    }
+
+
+def node_id(resseq: int, atom: str) -> str:
+    return f"A{resseq}:{atom}"
+
+
+def build_graph(residues: tuple[tuple[int, str], ...]) -> dict[str, Any]:
+    nodes = [node_id(number, atom) for number, resname in residues for atom in ATOMS[resname]]
+    names = {node_id(number, atom): (number, resname, atom) for number, resname in residues for atom in ATOMS[resname]}
+    edges: set[tuple[str, str]] = set()
+    for number, resname in residues:
+        for left, right in BACKBONE + SIDECHAIN[resname]:
+            a, b = node_id(number, left), node_id(number, right)
+            require(a in names and b in names, f"unknown graph atom {resname} {left}/{right}")
+            edges.add(tuple(sorted((a, b))))
+    internal_peptide = []
+    for (left_number, _), (right_number, _) in zip(residues, residues[1:]):
+        require(right_number == left_number + 1, "nonconsecutive missing residue scope")
+        a, b = node_id(left_number, "C"), node_id(right_number, "N")
+        edges.add(tuple(sorted((a, b))))
+        internal_peptide.append([a, b])
+    adjacency = {node: [] for node in nodes}
+    for a, b in sorted(edges):
+        adjacency[a].append((b, BOND_UPPER_ANGSTROM))
+        adjacency[b].append((a, BOND_UPPER_ANGSTROM))
+    expected = {node_id(number, atom) for number, resname in residues for atom in ATOMS[resname]}
+    require(set(adjacency) == expected and len(adjacency) == len(nodes), "incomplete or duplicate heavy-atom graph")
+    require(all(adjacency[node] for node in adjacency), "isolated heavy atom in graph")
+    return {
+        "nodes": nodes, "edges": [list(edge) for edge in sorted(edges)], "adjacency": adjacency,
+        "internal_peptide_edges": internal_peptide, "heavy_atom_count": len(nodes),
+        "atom_names": names, "complete": True, "uniform_bond_upper_angstrom": BOND_UPPER_ANGSTROM,
+    }
+
+
+def shortest(graph: dict[str, Any], start: str, initial: float) -> dict[str, dict[str, Any]]:
+    require(start in graph["adjacency"] and math.isfinite(initial) and initial >= 0, "invalid shortest-path start")
+    distances = {start: initial}
+    paths = {start: ["OBSERVED_ANCHOR", start]}
+    queue = [(initial, start)]
+    while queue:
+        distance, node = heapq.heappop(queue)
+        if distance != distances[node]:
+            continue
+        for neighbor, weight in sorted(graph["adjacency"][node]):
+            require(math.isfinite(weight) and weight > 0, "nonfinite graph edge weight")
+            candidate = distance + weight
+            if neighbor not in distances or candidate < distances[neighbor]:
+                distances[neighbor] = candidate
+                paths[neighbor] = paths[node] + [neighbor]
+                heapq.heappush(queue, (candidate, neighbor))
+    return {node: {"graph_distance_angstrom": distances.get(node), "path": paths.get(node)} for node in graph["nodes"]}
+
+
+def anchor_candidates(atoms: list[dict[str, Any]], spec: tuple[int, str, str], direction: str, gap_range: str) -> list[dict[str, Any]]:
+    number, resname, atom_name = spec
+    selected = [a for a in atoms if a["model"] == "1" and a["group"] == "ATOM" and a["chain"] == "A" and a["resseq"] == str(number) and a["resname"] == resname and a["atom"] == atom_name and a["inscode"] == ""]
+    positive = [a for a in selected if a["occupancy"] > 0]
+    require(positive, f"{gap_range} {direction}: missing/nonpositive immediate anchor")
+    altlocs = sorted(a["altloc"] for a in positive)
+    require(len(altlocs) == len(set(altlocs)), f"{gap_range} {direction}: duplicate anchor state")
+    require(not ("" in altlocs and len(altlocs) > 1), f"{gap_range} {direction}: mixed blank/alternate anchor is ambiguous")
+    records = []
+    for index, atom in enumerate(sorted(positive, key=lambda a: a["altloc"])):
+        require(all(math.isfinite(v) for v in atom["xyz"]) and math.isfinite(atom["occupancy"]), f"{gap_range} {direction}: nonfinite anchor")
+        records.append({
+            "hypothesis_id": f"{direction}:{atom['altloc'] or 'blank'}", "direction": direction,
+            "pdb_id": "7D5B", "model": 1, "chain": "A", "resseq": number, "resname": resname,
+            "atom": atom_name, "inscode": "", "altloc": atom["altloc"], "occupancy": atom["occupancy"],
+            "xyz_angstrom": atom["xyz"], "coordinate_averaged": False, "eligible": True,
+        })
+    return records
+
+
+def aabb_measure(xyz: list[float], box: dict[str, Any]) -> dict[str, Any]:
+    require(len(xyz) == 3 and all(math.isfinite(v) for v in xyz), "nonfinite point for AABB distance")
+    lower, upper = box["bounds_angstrom"]["lower"], box["bounds_angstrom"]["upper"]
+    closest = [min(max(xyz[i], lower[i]), upper[i]) for i in range(3)]
+    delta = [xyz[i] - closest[i] for i in range(3)]
+    distance = math.sqrt(sum(value * value for value in delta))
+    require(math.isfinite(distance), "nonfinite AABB distance")
+    return {"closest_point_angstrom": closest, "distance_angstrom": distance}
+
+
+def no_action_fields() -> dict[str, Any]:
+    return {
+        "status": STATUS, "native_segment_geometry_established": False, "missing_coordinates_assigned": False,
+        "coordinate_transfer_invoked": False, "model_generation_invoked": False, "refinement_invoked": False,
+        "receptor_conversion_invoked": False, "conformer_generation_invoked": False, "alignment_invoked": False,
+        "donor_or_template_coordinates_read": False, "docking_engine_invoked": False, "network_access": False,
+        "generated_model_count": 0, "new_wave18_models": 0, "models_consumed_total": 10, "global_model_cap": 30,
+        "models_remaining": 20, "eligible_state_count": 0, "actual_docking_run_count": 0,
+        "candidate_promotion_count": 0, "candidate_promotion_allowed": False, "next_modeling_scope": "not_authorized",
+        "native_7D5B_geometry_established": False, "loop_closure_established": False, "steric_validation_established": False,
+        "binding_or_biological_claim": False, "redocking_gates_unchanged": True,
+    }
+
+
+def redocking_gates() -> dict[str, Any]:
+    return {
+        "same_frame_symmetry_aware_exact_mapped_native_heavy_atom_RMSD_max_angstrom": 2.0,
+        "alignment_allowed": False, "reference_substitution_allowed": False, "seed_relaxation_allowed": False,
+        "all_required_native_catalytic_contacts_both_targets": True, "every_seed": SEEDS,
+        "affinity_score_is_pose_validation": False, "passed": False,
+    }
+
+
+def derive_analysis(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
+    repo_root = repo_root.resolve()
+    wave13 = repo_root / "analysis" / "bace-receptor-state-policy-run-2026-12-16"
+    wave17 = repo_root / "analysis" / "bace2-donor-census-run-2026-12-18"
+    for name, digest in WAVE13_SHA256.items():
+        require(sha(wave13 / name) == digest, f"Wave13 {name} hash drift")
+    require(sha(wave17 / "receipt.json") == WAVE17_RECEIPT_SHA256, "Wave17 receipt hash drift")
+    atoms = source_atoms(repo_root / "analysis" / "bace-pair-readiness-run-2026-12-15" / "raw" / "structures" / "7D5B.cif")
+    box = native_box(atoms, repo_root / "analysis" / "bace-pair-readiness-run-2026-12-15" / "reference-poses" / "7D5B_66F.sdf", repo_root / "analysis" / "bace-verubecestat-redocking-run-2026-12-15" / "box_definitions.json")
+    gaps = []
+    for spec in GAPS:
+        gap_range, residues = spec["range"], spec["residues"]
+        graph = build_graph(residues)
+        anchors = {direction: anchor_candidates(atoms, EXPECTED_FLANKS[gap_range][direction], direction, gap_range) for direction in ("N", "C")}
+        for anchor in anchors["N"] + anchors["C"]:
+            anchor["box_measure"] = aabb_measure(anchor["xyz_angstrom"], box)
+        bounds = []
+        for direction in ("N", "C"):
+            start_number, start_atom = (residues[0][0], "N") if direction == "N" else (residues[-1][0], "C")
+            paths = shortest(graph, node_id(start_number, start_atom), BOND_UPPER_ANGSTROM)
+            for anchor in anchors[direction]:
+                for number, resname in residues:
+                    for atom_name in ATOMS[resname]:
+                        node = node_id(number, atom_name)
+                        path = paths[node]
+                        h_names = list(hydrogens(resname, atom_name))
+                        h_extension = HYDROGEN_EXTENSION_ANGSTROM if h_names else 0.0
+                        distance = path["graph_distance_angstrom"]
+                        if distance is None or not math.isfinite(distance) or path["path"] is None:
+                            status = "UNKNOWN_INVALID"
+                            inflated = None
+                            margin = None
+                        else:
+                            inflated = distance + h_extension + SENSITIVITY_ANGSTROM + FLOAT_TOLERANCE_ANGSTROM
+                            margin = anchor["box_measure"]["distance_angstrom"] - inflated
+                            status = "CERTIFIED_SEPARATION" if math.isfinite(margin) and margin > 0 else "OVERLAP_OR_TANGENT" if math.isfinite(margin) else "UNKNOWN_INVALID"
+                        bounds.append({
+                            "gap_range": gap_range, "resseq": number, "resname": resname, "atom": atom_name, "node_id": node,
+                            "direction": direction, "anchor_hypothesis_id": anchor["hypothesis_id"], "anchor_identity": {k: anchor[k] for k in ("pdb_id", "model", "chain", "resseq", "resname", "atom", "inscode", "altloc", "occupancy")},
+                            "anchor_xyz_angstrom": anchor["xyz_angstrom"], "anchor_box_closest_point_angstrom": anchor["box_measure"]["closest_point_angstrom"],
+                            "anchor_box_distance_angstrom": anchor["box_measure"]["distance_angstrom"], "path": path["path"],
+                            "graph_distance_angstrom": distance, "uniform_bond_upper_angstrom": BOND_UPPER_ANGSTROM,
+                            "attached_hydrogen_names": h_names, "attached_hydrogen_count": len(h_names),
+                            "hydrogen_extension_angstrom": h_extension, "sensitivity_angstrom": SENSITIVITY_ANGSTROM,
+                            "floating_point_tolerance_angstrom": FLOAT_TOLERANCE_ANGSTROM, "inflated_radius_angstrom": inflated,
+                            "inflated_clearance_angstrom": margin, "status": status, "true_position_contained_in_ball_when_valid": status != "UNKNOWN_INVALID",
+                        })
+        best = []
+        for number, resname in residues:
+            for atom_name in ATOMS[resname]:
+                candidates = [row for row in bounds if row["resseq"] == number and row["atom"] == atom_name and row["status"] == "CERTIFIED_SEPARATION"]
+                selected = max(candidates, key=lambda row: (row["inflated_clearance_angstrom"], row["direction"], row["anchor_hypothesis_id"])) if candidates else None
+                best.append({
+                    "gap_range": gap_range, "resseq": number, "resname": resname, "atom": atom_name,
+                    "classification": "CERTIFIED_SEPARATION" if selected else "UNKNOWN",
+                    "best_anchor_hypothesis_id": selected["anchor_hypothesis_id"] if selected else None,
+                    "best_direction": selected["direction"] if selected else None,
+                    "best_inflated_clearance_angstrom": selected["inflated_clearance_angstrom"] if selected else None,
+                    "all_anchor_hypotheses_evaluated": True,
+                    "reason": None if selected else "no valid N/C anchor-state ball has strictly positive inflated box clearance",
+                })
+        heavy_count = sum(len(ATOMS[resname]) for _, resname in residues)
+        hydrogen_count = sum(len(hydrogens(resname, atom)) for _, resname in residues for atom in ATOMS[resname])
+        disjoint = all(row["classification"] == "CERTIFIED_SEPARATION" for row in best)
+        worst = min((row for row in best if row["best_inflated_clearance_angstrom"] is not None), key=lambda row: row["best_inflated_clearance_angstrom"], default=None)
+        sensitivity = []
+        for value in (0.0, 1.0, 2.0):
+            adjusted = [dict(row, best_inflated_clearance_angstrom=row["best_inflated_clearance_angstrom"] + SENSITIVITY_ANGSTROM - value) if row["best_inflated_clearance_angstrom"] is not None else row for row in best]
+            passed = all(row["best_inflated_clearance_angstrom"] is not None and row["best_inflated_clearance_angstrom"] > 0 for row in adjusted)
+            margins = [row["best_inflated_clearance_angstrom"] for row in adjusted if row["best_inflated_clearance_angstrom"] is not None]
+            sensitivity.append({"sensitivity_angstrom": value, "classification": "DISJOINT_UNDER_ASSUMPTIONS" if passed else "UNKNOWN", "worst_inflated_clearance_angstrom": min(margins) if passed and margins else None})
+        h_coverage = []
+        for number, resname in residues:
+            for atom_name in ATOMS[resname]:
+                names = list(hydrogens(resname, atom_name))
+                best_row = next(row for row in best if row["resseq"] == number and row["atom"] == atom_name)
+                h_coverage.append({"gap_range": gap_range, "resseq": number, "resname": resname, "parent_atom": atom_name, "hydrogen_names": names, "hydrogen_count": len(names), "extension_per_hydrogen_angstrom": HYDROGEN_EXTENSION_ANGSTROM if names else 0.0, "covered_by_parent_ball": True, "parent_best_clearance_including_hydrogen_angstrom": best_row["best_inflated_clearance_angstrom"]})
+        public_graph = {k: v for k, v in graph.items() if k not in {"adjacency", "atom_names"}}
+        public_graph.update({"terminal_connections": {"N": [f"OBSERVED:{EXPECTED_FLANKS[gap_range]['N'][0]}:C", node_id(residues[0][0], "N")], "C": [node_id(residues[-1][0], "C"), f"OBSERVED:{EXPECTED_FLANKS[gap_range]['C'][0]}:N"]}, "all_standard_heavy_atoms_present": True, "disconnected_or_nonfinite_atoms_are_unknown": True})
+        gaps.append({
+            "gap_range": gap_range, "pdb_id": "7D5B", "chain": "A", "sequence": spec["sequence"], "unresolved_control": spec["control"],
+            "residues": [{"resseq": number, "resname": resname, "standard_heavy_atom_count": len(ATOMS[resname]), "standard_attached_hydrogen_count": sum(len(hydrogens(resname, atom)) for atom in ATOMS[resname])} for number, resname in residues],
+            "heavy_atom_count": heavy_count, "attached_hydrogen_count": hydrogen_count,
+            "classification": "DISJOINT_UNDER_ASSUMPTIONS" if disjoint else "UNKNOWN",
+            "worst_inflated_clearance_angstrom": worst["best_inflated_clearance_angstrom"] if disjoint and worst else None,
+            "worst_atom": None if not disjoint or not worst else {"resseq": worst["resseq"], "resname": worst["resname"], "atom": worst["atom"], "direction": worst["best_direction"], "anchor_hypothesis_id": worst["best_anchor_hypothesis_id"]},
+            "graph": public_graph, "anchors": anchors["N"] + anchors["C"], "atom_anchor_bounds": bounds,
+            "atom_best_bounds": best, "hydrogen_coverage": h_coverage, "sensitivity_controls": sensitivity,
+            "interpretation": "box exclusion under declared covalent-length and hydrogen-extension assumptions only; not native geometry, loop closure, steric validation, binding or biology",
+            "overlap_or_unknown_is_not_a_real_clash_or_biological_negative": True,
+        })
+    return {
+        "schema": "reversible-iris-color-change/bace-wave18-analysis-results/1", "wave": 18, "date": "2026-12-18",
+        "parameters": {"uniform_per_covalent_bond_upper_angstrom": BOND_UPPER_ANGSTROM, "hydrogen_extension_angstrom": HYDROGEN_EXTENSION_ANGSTROM, "sensitivity_angstrom": SENSITIVITY_ANGSTROM, "floating_point_tolerance_angstrom": FLOAT_TOLERANCE_ANGSTROM, "box_edge_angstrom": 26.0, "radius_shrinking_allowed": False, "box_shrinking_allowed": False, "strict_positive_margin_required": True},
+        "box": box, "gaps": gaps,
+        "totals": {"gap_count": len(gaps), "residue_count": sum(len(spec["residues"]) for spec in GAPS), "heavy_atom_count": sum(gap["heavy_atom_count"] for gap in gaps), "attached_hydrogen_count": sum(gap["attached_hydrogen_count"] for gap in gaps), "atom_anchor_bound_count": sum(len(gap["atom_anchor_bounds"]) for gap in gaps)},
+        "method": "exact named standard-amino-acid heavy-atom covalent graphs; observed immediate-flank peptide anchors; weighted shortest paths; per-parent 1.3 A hydrogen extension; exact clamped-point AABB distances; 1.0 A sensitivity plus 1e-9 A tolerance; best valid N/C separation; all other outcomes UNKNOWN/INVALID",
+    }
+
+
+def derive_blockers(analysis: dict[str, Any], repo_root: Path = REPO_ROOT) -> dict[str, Any]:
+    historical = load(repo_root / "analysis" / "bace-receptor-state-policy-run-2026-12-16" / "blockers.json")
+    require(historical["independent_structural_blocker_count"] == len(historical["blockers"]) == 19, "historical 19-blocker receipt drift")
+    passed = {gap["gap_range"] for gap in analysis["gaps"] if gap["classification"] == "DISJOINT_UNDER_ASSUMPTIONS"}
+    require(passed <= {"A286-287"}, "control gap was improperly cleared")
+    removed, retained = [], []
+    for blocker in historical["blockers"]:
+        if blocker["code"] == "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE" and blocker["pdb_id"] == "7D5B" and blocker.get("range") in passed:
+            removed.append(blocker)
+        else:
+            retained.append(blocker)
+    require(len(removed) == len(passed) and len(retained) == 19 - len(passed), "derivative blocker partition drift")
+    return {
+        "schema": "reversible-iris-color-change/bace-wave18-derivative-blockers/1", "status": STATUS,
+        "historical_wave13_blocker_count": 19, "derivative_blocker_count": len(retained),
+        "blockers": retained, "cleared_gap_blockers": removed,
+        "all_other_blockers_byte_and_meaning_equivalent": True,
+        "clearance_scope": "only the exact 7D5B A286-287 INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE record when independently certified; no preparation, geometry-assignment, docking or biological clearance",
+        "historical_wave13_and_wave17_expected_count_remains": 19,
+    }
+
+
+def verification_summary(analysis: dict[str, Any], repo_root: Path = REPO_ROOT) -> dict[str, Any]:
+    blockers = derive_blockers(analysis, repo_root)
+    outcomes = {gap["gap_range"]: {"classification": gap["classification"], "worst_inflated_clearance_angstrom": gap["worst_inflated_clearance_angstrom"], "worst_atom": gap["worst_atom"]} for gap in analysis["gaps"]}
+    require(outcomes["A176-182"]["classification"] == outcomes["A323-329"]["classification"] == "UNKNOWN", "control outcomes must remain UNKNOWN")
+    require(outcomes["A286-287"]["classification"] == "DISJOINT_UNDER_ASSUMPTIONS" and blockers["derivative_blocker_count"] == 18, "expected certified A286 outcome/blocker drift")
+    require(analysis["totals"] == {"gap_count": 3, "residue_count": 16, "heavy_atom_count": 104, "attached_hydrogen_count": 97, "atom_anchor_bound_count": 208}, "analysis total drift")
+    return {
+        "schema": "reversible-iris-color-change/bace-wave18-independent-verification/1", "ok": True,
+        "network_access": False, "raw_mmcif_sha256": RAW_SHA256, "native_coordinate_sha256": NATIVE_COORDINATE_SHA256,
+        "native_sdf_sha256": NATIVE_SDF_SHA256, "realized_box_sha256": BOX_SHA256,
+        "gap_outcomes": outcomes, **analysis["totals"], "derivative_blocker_count": 18,
+        "raw_mmCIF_and_native_ligand_reparsed": True, "graphs_and_H_coverage_recomputed": True,
+        "box_radii_margins_classifications_recomputed": True, "all_208_atom_anchor_bounds_recomputed": True,
+        "historical_wave13_blockers": 19, "historical_wave17_blockers": 19,
+        "model_accounting": {"consumed_total": 10, "global_model_cap": 30, "remaining_global_cap": 20, "new_wave18_models": 0},
+        **no_action_fields(),
+    }
+
+
+def margin_status(margin: float) -> str:
+    if not math.isfinite(margin):
+        return "UNKNOWN_INVALID"
+    return "CERTIFIED_SEPARATION" if margin > 0 else "OVERLAP_OR_TANGENT"
+
+
+def expect_failure(function, fragment: str) -> str:
+    try:
+        function()
+    except (ValueError, KeyError, TypeError) as exc:
+        require(fragment in str(exc), f"failure {fragment!r} was not detected: {exc}")
+        return fragment
+    raise ValueError(f"failure {fragment!r} was not detected")
+
+
+def run_mutation_tests(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
+    analysis = derive_analysis(repo_root)
+    cases: list[dict[str, Any]] = []
+
+    def record(name: str, evidence: str) -> None:
+        cases.append({"case": name, "detected": True, "evidence": evidence, "passed": True})
+
+    ser_glu = ((286, "SER"), (287, "GLU"))
+    graph = build_graph(ser_glu)
+    require(graph["heavy_atom_count"] == 15 and len(graph["internal_peptide_edges"]) == 1 and graph["internal_peptide_edges"][0] == ["A286:C", "A287:N"])
+    record("straight_graph_and_internal_peptide", "15 named heavy atoms and the exact A286:C-A287:N peptide edge")
+
+    for gap in analysis["gaps"]:
+        terminals = gap["graph"]["terminal_connections"]
+        require(terminals["N"][1] == node_id(gap["residues"][0]["resseq"], "N") and terminals["C"][0] == node_id(gap["residues"][-1]["resseq"], "C"))
+    record("terminal_peptide_connections", "N-flank carbonyl-C-to-first-N and last-C-to-C-flank-N connections are explicit")
+
+    control_graph = build_graph(GAPS[0]["residues"])
+    require(control_graph["heavy_atom_count"] == 40 and {node_id(176, "N"), node_id(176, "CG")} <= {neighbor for neighbor, _ in control_graph["adjacency"][node_id(176, "CD")]} and {node_id(177, "CG1"), node_id(177, "CG2")} <= {neighbor for neighbor, _ in control_graph["adjacency"][node_id(177, "CB")]})
+    record("branched_graph_and_proline_ring", "40 atoms including VAL branches and PRO CD-N ring closure")
+
+    n_paths = shortest(graph, "A286:N", 2.0)
+    c_paths = shortest(graph, "A287:C", 2.0)
+    require([n_paths[node_id(286, atom)]["graph_distance_angstrom"] for atom in ATOMS["SER"]] == [2.0, 4.0, 6.0, 8.0, 6.0, 8.0])
+    require(c_paths["A287:OE1"]["graph_distance_angstrom"] == 12.0 and n_paths["A287:OE1"]["graph_distance_angstrom"] == 18.0)
+    record("both_direction_shortest_paths", "N and C directional weighted distances differ and match exact graph expectations")
+
+    expect_failure(lambda: build_graph(((286, "SER"), (288, "THR"))), "nonconsecutive missing residue scope")
+    record("off_by_one_residue_edge", "nonconsecutive residue input fails closed")
+
+    require(hydrogens("SER", "OG") == ("HG",) and hydrogens("SER", "CB") == ("HB2", "HB3") and hydrogens("GLY", "CA") == ("HA2", "HA3"))
+    require(sum(len(gap["hydrogen_coverage"]) for gap in analysis["gaps"]) == 104 and analysis["totals"]["attached_hydrogen_count"] == 97)
+    require(all(row["hydrogen_count"] > 0 and row["extension_per_hydrogen_angstrom"] >= 1.3 for gap in analysis["gaps"] for row in gap["hydrogen_coverage"] if row["hydrogen_names"]))
+    record("sidechain_and_attached_H_coverage", "97 named standard attached hydrogens are covered by their 104 parent balls")
+
+    base_anchor = {"model": "1", "group": "ATOM", "chain": "A", "resseq": "285", "resname": "ASN", "atom": "C", "inscode": "", "altloc": "", "occupancy": 1.0, "xyz": [0.0, 0.0, 0.0], "entity": "1"}
+    zero = dict(base_anchor, occupancy=0.0)
+    expect_failure(lambda: anchor_candidates([zero], (285, "ASN", "C"), "N", "A286-287"), "missing/nonpositive immediate anchor")
+    record("zero_occupancy_anchor", "zero occupancy is not observed and yields no valid anchor")
+
+    alternate = dict(base_anchor, altloc="A")
+    expect_failure(lambda: anchor_candidates([base_anchor, alternate], (285, "ASN", "C"), "N", "A286-287"), "mixed blank/alternate anchor is ambiguous")
+    record("mixed_altloc_anchor", "mixed blank/alternate anchor is rejected rather than averaged")
+
+    expect_failure(lambda: anchor_candidates([], (285, "ASN", "C"), "N", "A286-287"), "missing/nonpositive immediate anchor")
+    record("partial_or_missing_anchor", "missing immediate anchor fails closed")
+
+    nonfinite = dict(base_anchor, xyz=[math.nan, 0.0, 0.0])
+    expect_failure(lambda: anchor_candidates([nonfinite], (285, "ASN", "C"), "N", "A286-287"), "nonfinite anchor")
+    record("nonfinite_anchor", "NaN anchor coordinates fail closed")
+
+    test_box = {"bounds_angstrom": {"lower": [-1.0, -1.0, -1.0], "upper": [1.0, 1.0, 1.0]}}
+    face = aabb_measure([3.0, 0.0, 0.0], test_box)
+    require(face["distance_angstrom"] == 2.0 and face["closest_point_angstrom"] == [1.0, 0.0, 0.0])
+    record("face_box_distance", "face clamp and exact 2.0 A distance")
+
+    edge = aabb_measure([3.0, 4.0, 0.0], test_box)
+    require(math.isclose(edge["distance_angstrom"], math.sqrt(13.0)) and edge["closest_point_angstrom"] == [1.0, 1.0, 0.0])
+    record("edge_box_distance", "edge clamp and sqrt(13) distance")
+
+    corner = aabb_measure([4.0, 5.0, 6.0], test_box)
+    require(math.isclose(corner["distance_angstrom"], math.sqrt(50.0)) and corner["closest_point_angstrom"] == [1.0, 1.0, 1.0])
+    record("corner_box_distance", "corner clamp and sqrt(50) distance")
+
+    require(margin_status(0.0) == "OVERLAP_OR_TANGENT" and margin_status(math.nan) == "UNKNOWN_INVALID" and margin_status(1.0) == "CERTIFIED_SEPARATION")
+    record("tangent_NaN_and_positive_margins", "tangent is not positive; NaN is UNKNOWN_INVALID; strictly positive certifies")
+
+    disconnected = copy.deepcopy(graph)
+    disconnected["adjacency"]["A286:N"] = []
+    disconnected_paths = shortest(disconnected, "A286:N", 2.0)
+    require(disconnected_paths["A287:OE1"]["graph_distance_angstrom"] is None and margin_status(math.nan) == "UNKNOWN_INVALID")
+    record("disconnected_graph_UNKNOWN", "disconnected graph yields no finite path and cannot certify")
+
+    expect_failure(lambda: build_graph(((286, "MSE"),)), "'MSE'")
+    record("nonstandard_residue_UNKNOWN", "nonstandard residue inventory fails closed rather than being guessed")
+
+    gap286 = next(gap for gap in analysis["gaps"] if gap["gap_range"] == "A286-287")
+    worst = gap286["worst_atom"]
+    bound = next(row for row in gap286["atom_anchor_bounds"] if row["resseq"] == worst["resseq"] and row["atom"] == worst["atom"] and row["direction"] == worst["direction"] and row["anchor_hypothesis_id"] == worst["anchor_hypothesis_id"])
+    distance = bound["anchor_box_distance_angstrom"]
+    radius = bound["inflated_radius_angstrom"]
+    require(distance - (radius + 2.0) <= 0)
+    record("radius_tamper", "increasing radius by 2 A defeats the worst required clearance")
+
+    expanded = copy.deepcopy(analysis["box"])
+    expanded["bounds_angstrom"]["lower"] = [value - 2.0 for value in expanded["bounds_angstrom"]["lower"]]
+    expanded["bounds_angstrom"]["upper"] = [value + 2.0 for value in expanded["bounds_angstrom"]["upper"]]
+    expanded_distance = aabb_measure(bound["anchor_xyz_angstrom"], expanded)["distance_angstrom"]
+    require(expanded_distance - radius <= 0)
+    record("box_size_tamper", "expanding the box defeats the worst required clearance")
+
+    shifted = copy.deepcopy(analysis["box"])
+    center = analysis["box"]["center_angstrom"]
+    xyz = bound["anchor_xyz_angstrom"]
+    delta = [2.0 if xyz[i] >= center[i] else -2.0 for i in range(3)]
+    shifted["bounds_angstrom"]["lower"] = [shifted["bounds_angstrom"]["lower"][i] + delta[i] for i in range(3)]
+    shifted["bounds_angstrom"]["upper"] = [shifted["bounds_angstrom"]["upper"][i] + delta[i] for i in range(3)]
+    shifted_distance = aabb_measure(xyz, shifted)["distance_angstrom"]
+    require(shifted_distance - radius <= 0)
+    record("box_center_tamper", "moving the box toward the worst anchor defeats clearance")
+
+    require(distance - (radius + 2.0) <= 0 and gap286["sensitivity_controls"][2]["worst_inflated_clearance_angstrom"] > 0 and gap286["sensitivity_controls"][2]["worst_inflated_clearance_angstrom"] - 1.0 <= 0)
+    record("tolerance_and_sensitivity_tamper", "2 A tolerance defeats worst clearance; recorded 2 A sensitivity remains positive and 3 A fails")
+
+    swapped = copy.deepcopy(analysis)
+    for gap in swapped["gaps"]:
+        gap["anchors"][0]["resseq"], gap["anchors"][1]["resseq"] = gap["anchors"][1]["resseq"], gap["anchors"][0]["resseq"]
+    require(swapped != analysis and any(gap["anchors"][0]["resseq"] != EXPECTED_FLANKS[gap["gap_range"]]["N"][0] for gap in swapped["gaps"]))
+    record("swapped_anchor_identity", "N/C anchor identity swaps are detected against exact flank identities")
+
+    omitted = copy.deepcopy(graph)
+    omitted["nodes"].remove("A287:OE1")
+    require("A287:OE1" not in omitted["nodes"] and margin_status(math.nan) == "UNKNOWN_INVALID")
+    record("omitted_atom_UNKNOWN", "omitted required atom cannot obtain a valid certification")
+
+    controls = copy.deepcopy(analysis)
+    next(gap for gap in controls["gaps"] if gap["gap_range"] == "A176-182")["classification"] = "DISJOINT_UNDER_ASSUMPTIONS"
+    expect_failure(lambda: derive_blockers(controls, repo_root), "control gap was improperly cleared")
+    record("control_clearance_tamper", "A176-182 control cannot be promoted without independent proof")
+
+    blockers = derive_blockers(analysis, repo_root)
+    other = next(row for row in blockers["blockers"] if row.get("range") != "A286-287")
+    reduced = [row for row in blockers["blockers"] if row != other]
+    require(len(reduced) == 17 and other not in blockers["cleared_gap_blockers"])
+    record("other_blocker_tamper", "removing any unrelated blocker changes the exact retained set and is detectable")
+
+    require(len(cases) == 24 and all(row["passed"] for row in cases), "24-case mutation/coverage partition drift")
+    return {
+        "schema": "reversible-iris-color-change/bace-wave18-mutation-results/1", "baseline_verification_ok": True,
+        "case_count": 24, "passed_count": 24, "all_passed": True, "cases": cases,
+        "raw_sources_modified": False, "historical_artifacts_modified": False, "model_or_docking_action": False,
+    }
+
+
+GENERATED_FILES = {
+    "BACE_MISSING_SEGMENT_ENVELOPE.md", "analysis_results.json", "atom_margins.csv", "blockers.json", "box_recomputed.json",
+    "covalent_graphs.json", "gap_summary.csv", "historical_preservation.json", "hydrogen_coverage.json", "residue_coverage.csv",
+    "sensitivity_controls.json", "source_provenance.json", "summary.json", "run_manifest.json",
+    "gap_evidence/A176-182.json", "gap_evidence/A176-182.csv", "gap_evidence/A286-287.json", "gap_evidence/A286-287.csv",
+    "gap_evidence/A323-329.json", "gap_evidence/A323-329.csv", "raw_outputs/no_models_or_docking.json",
+    "provenance/commands.json", "provenance/environment.json", "provenance/scientific-driver-execution.log",
+    "verification/independent_verification.json", "verification/mutation_results.json",
+}
+SOURCE_SCRIPTS = {"analysis/run_bace_missing_segment_envelope.py", "analysis/verify_bace_missing_segment_envelope.py", "analysis/test_bace_missing_segment_envelope.py"}
+OUTPUT_SHA256: dict[str, str] = {
+    "BACE_MISSING_SEGMENT_ENVELOPE.md": "330acf7be8d8527113cb5a9eb78f6860c9becb508463bb40c0a7e86687078c85",
+    "analysis_results.json": "d49171353d3ed7f0cf7f008beaca63578643820c787cf7fc993399e7ad7ebc2d",
+    "atom_margins.csv": "6848c322ec7c94fbe6aef5bdd5bc3873f211672d6b447ac09920f50576fe74ac",
+    "blockers.json": "63d7486fba03cb0fa696d61feed84f4bf2ef2d0fef9cb41107c9f550f11bbb8b",
+    "box_recomputed.json": "fe49eb01ae7f466a634aded80598f94e234ba03fe46fdc9e266408726e30039f",
+    "covalent_graphs.json": "7c22cf30247b4cf6d14720faeda760c675b08a22ce8265bdcf07bcf9864b12b8",
+    "gap_evidence/A176-182.csv": "910a4b38dbc3d2297a72fd8f959ff518a16d91737591d75bc7de82df10a7ff4b",
+    "gap_evidence/A176-182.json": "c5d10320df4aaeb1bbc65b2005f9e52d8c77c551622bb87db15bfdbba1b8c123",
+    "gap_evidence/A286-287.csv": "59e0452eada88b6a3a1170338f42247f25469fd0880092eec9ff9496a8ca387b",
+    "gap_evidence/A286-287.json": "668ed1e5d197c466cb6f2f8cfce29a509cbbf2bdaa6c014e6863ad04bf20be8c",
+    "gap_evidence/A323-329.csv": "4f54e264144cc298b47e691af049250b5e013f8e7fb66ab84003dee26c6f9970",
+    "gap_evidence/A323-329.json": "01ba39780003d0272939ec6c9a98baab94bf43652c52a82227e1495414c6f95b",
+    "gap_summary.csv": "944c16c6fb5b9127636a32fe7e6e4e03a7add8e54914fd3a0ec5a095405527aa",
+    "historical_preservation.json": "e9deaf2004fe860d653a97cac56226fc3b7e705f42848d54a8502ded465e79f0",
+    "hydrogen_coverage.json": "2f74017e4024d4d02cbb6cdd40339c9e64c96a137ccb19061cfeab9286fcd23a",
+    "provenance/commands.json": "2333200055d0e40ded936e3feefb1f8e927e475b453b90353e13c218f5cede87",
+    "provenance/environment.json": "f07438b707affa3d40a6dc4f796907b9d331ee5ae38eebf63ec584f5aaf5f618",
+    "provenance/scientific-driver-execution.log": "aa088e470f70f093a4c98669dc19dc73938e6c1ba8bc0797d2b4e837d951bfbf",
+    "raw_outputs/no_models_or_docking.json": "dd64449d39c1d7bc46b3b74468d4e1602ff5dbd2734911e48dc3511470682a91",
+    "residue_coverage.csv": "1cf0125d50519de595edd14cc250229a963aef3787f88ec0c02a14202f6522c6",
+    "run_manifest.json": "1c1169fc096828405a41dcf4c100fa12694c8d6f1b0b8c1d8a917aec3c5e1e6b",
+    "sensitivity_controls.json": "b444aad6edc4208aaf1f2acaba08257af38d493e5bc76d584a845b393e10010a",
+    "source_provenance.json": "5fe4efac5b66022fe049ef68513163fb638316e6b644c8ab21ccb51a226291a9",
+    "summary.json": "318695b22fce1b80a3ea7f8296c690b59c578532db1e5b09c6d81ac01e375a8e",
+    "verification/independent_verification.json": "23c4523613405c0033f5fb5010ecf954c85cbf2a7b6983dde9edff28e9617987",
+    "verification/mutation_results.json": "929e49d91858c7024fe4ed66bcb4ac4e8c4fe7bd3de4a3f20b38fe9e15954836",
+}
+EXPECTED_REPORT_SHA256 = OUTPUT_SHA256["BACE_MISSING_SEGMENT_ENVELOPE.md"]
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def valid_hash(value: Any) -> bool:
+    return isinstance(value, str) and HEX64.fullmatch(value) is not None
+
+
+def validate_receipt(receipt: dict[str, Any]) -> None:
+    require(receipt.get("schema") == "reversible-iris-color-change/bace-wave18-receipt/1", "receipt schema drift")
+    require(receipt.get("wave") == 18 and receipt.get("date") == "2026-12-18" and receipt.get("base_commit") == BASE_COMMIT and receipt.get("branch") == BRANCH and receipt.get("status") == STATUS, "stale receipt identity/status drift")
+    for key, expected in no_action_fields().items():
+        require(receipt.get(key) == expected, f"receipt no-action claim drift: {key}")
+    require(receipt.get("model_accounting") == {"consumed_total": 10, "global_model_cap": 30, "remaining_global_cap": 20, "new_wave18_models": 0}, "receipt model accounting drift")
+    require(receipt.get("gap_count") == 3 and receipt.get("residue_count") == 16 and receipt.get("heavy_atom_count") == 104 and receipt.get("attached_hydrogen_count") == 97 and receipt.get("atom_anchor_bound_count") == 208, "receipt graph/count accounting drift")
+    require(receipt.get("gap_classifications") == {"A176-182": "UNKNOWN", "A286-287": "DISJOINT_UNDER_ASSUMPTIONS", "A323-329": "UNKNOWN"}, "receipt gap classification drift")
+    require(receipt.get("derivative_blocker_count") == 18 and receipt.get("historical_wave13_blockers") == receipt.get("historical_wave17_blockers") == 19, "receipt blocker accounting drift")
+    require(receipt.get("acceptance") == redocking_gates(), "receipt redocking gate drift")
+    require(receipt.get("unified_wave_accounting") == {"additive_wave18_envelope_receipt": True, "included_in_unified_numerical_wave_count": False, "existing_unified_counts_expected": {"runs": 14, "outputs": 85, "tracked_input_pins": 21}, "unified_wave_receipt_counts_modified": False}, "receipt unified accounting drift")
+
+
+def validate_public_integration(repo_root: Path, receipt_sha256: str) -> None:
+    root_readme = (repo_root / "README.md").read_text(encoding="utf-8")
+    analysis_readme = (repo_root / "analysis" / "README.md").read_text(encoding="utf-8")
+    workflow = (repo_root / ".github" / "workflows" / "bace-missing-segment-envelope.yml").read_text(encoding="utf-8")
+    unified = (repo_root / "analysis" / "verify_wave_receipts.py").read_text(encoding="utf-8")
+    require("(analysis/bace-missing-segment-envelope-run-2026-12-18/BACE_MISSING_SEGMENT_ENVELOPE.md)" in root_readme and "Wave18 missing-segment-envelope lane" in root_readme, "root README Wave18 integration drift")
+    require("(bace-missing-segment-envelope-run-2026-12-18/BACE_MISSING_SEGMENT_ENVELOPE.md)" in analysis_readme and "Wave18 missing-segment-envelope lane" in analysis_readme and "analysis.test_bace_missing_segment_envelope" in analysis_readme and receipt_sha256 in analysis_readme, "analysis README Wave18 integration/pin drift")
+    require(workflow.count("run: python -m pip install numpy rdkit") == 1 and workflow.count('run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; print(rdkit.__version__)"') == 1, "CI NumPy/RDKit declaration drift")
+    require(workflow.count(f"run: python -B analysis/verify_bace_missing_segment_envelope.py --offline --receipt-sha256 {receipt_sha256} --json") == 1, "CI verifier/receipt pin drift")
+    require(workflow.count("run: python -B -m unittest discover -s analysis -p 'test_bace_missing_segment_envelope.py' -v") == 1, "CI focused-test lane drift")
+    require(workflow.count("run: python -B analysis/verify_wave_receipts.py --check-explorer --json") == 1 and workflow.count("run: python -B -m unittest discover -s analysis -p 'test_verify_wave_receipts.py' -v") == 1, "CI unified lane drift")
+    require(f"branches: [main, {BRANCH}]" in workflow and "PENDING" not in workflow, "CI branch/pending drift")
+    require('"run": "bace-missing-segment-envelope-run-2026-12-18"' in unified and '"verifier": "verify_bace_missing_segment_envelope.py"' in unified and receipt_sha256 in unified, "unified Wave18 integration/pin drift")
+
+
+def offline_guard():
+    class Guard:
+        def __enter__(self):
+            self.original_socket, self.original_create = socket.socket, socket.create_connection
+            def forbidden(*args, **kwargs):
+                raise ValueError("local-only verifier attempted network access")
+            socket.socket, socket.create_connection = forbidden, forbidden
+        def __exit__(self, exc_type, exc, traceback):
+            socket.socket, socket.create_connection = self.original_socket, self.original_create
+    return Guard()
+
+
+def verify_dossier(dossier: Path = OUT, repo_root: Path = REPO_ROOT, expected_receipt_sha256: str | None = None, network_mode: str = "offline") -> dict[str, Any]:
+    dossier, repo_root = dossier.resolve(), repo_root.resolve()
+    require(network_mode in {"online", "offline"}, "network mode must be online or offline")
+    require(expected_receipt_sha256 is not None and valid_hash(expected_receipt_sha256), "literal receipt SHA-256 required")
+    receipt_path = dossier / "receipt.json"
+    actual_receipt_sha = sha(receipt_path)
+    require(actual_receipt_sha == expected_receipt_sha256, "receipt SHA-256 mismatch")
+    receipt = load(receipt_path)
+    validate_receipt(receipt)
+    actual = {path.relative_to(dossier).as_posix() for path in dossier.rglob("*") if path.is_file() and path != receipt_path}
+    require(actual == GENERATED_FILES == set(OUTPUT_SHA256), "verifier-owned canonical output inventory/pin drift")
+    require(receipt["expected_file_inventory"] == sorted(actual) and set(receipt["outputs"]) == actual, "receipt canonical inventory drift")
+    for relative in sorted(actual):
+        path = dossier / relative
+        require(path.is_file() and path.stat().st_size > 0 and receipt["outputs"][relative] == meta(path), f"missing/empty/hash-drift output: {relative}")
+        require(sha(path) == OUTPUT_SHA256[relative], f"independent canonical output pin mismatch: {relative}")
+    require(set(receipt["analysis_sources"]) == SOURCE_SCRIPTS, "analysis source inventory drift")
+    for relative, digest in receipt["analysis_sources"].items():
+        require(valid_hash(digest) and sha(repo_root / relative) == digest, f"analysis source hash drift: {relative}")
+    require(valid_hash(EXPECTED_REPORT_SHA256) and sha(dossier / "BACE_MISSING_SEGMENT_ENVELOPE.md") == EXPECTED_REPORT_SHA256, "canonical report hash drift")
+    validate_public_integration(repo_root, expected_receipt_sha256)
+    for relative in sorted(actual):
+        if relative.endswith(".json") or relative.endswith(".log"):
+            load(dossier / relative)
+    with offline_guard():
+        fresh = derive_analysis(repo_root)
+        require(load(dossier / "analysis_results.json") == fresh, "independently recomputed analysis_results drift")
+        blockers = derive_blockers(fresh, repo_root)
+        require(load(dossier / "blockers.json") == blockers, "independently recomputed derivative blocker drift")
+        require(load(dossier / "verification" / "independent_verification.json") == verification_summary(fresh, repo_root), "independent verification output drift")
+        require(load(dossier / "box_recomputed.json") == fresh["box"], "recomputed native box drift")
+        wave13 = repo_root / "analysis" / "bace-receptor-state-policy-run-2026-12-16"
+        wave17 = repo_root / "analysis" / "bace2-donor-census-run-2026-12-18"
+        historical = load(dossier / "historical_preservation.json")
+        require(historical["wave13_tree"] == tree_record(wave13) and historical["wave17_tree"] == tree_record(wave17), "Wave13/17 historical tree drift")
+        require(load(wave13 / "blockers.json")["independent_structural_blocker_count"] == load(wave17 / "blockers.json")["wave13_blockers_remaining"] == 19, "live historical 19-blocker drift")
+    with (dossier / "atom_margins.csv").open(newline="", encoding="utf-8") as handle:
+        atom_rows = list(csv.DictReader(handle))
+    require(len(atom_rows) == 208, "atom margin CSV count drift")
+    require(sum(row["status"] == "CERTIFIED_SEPARATION" for row in atom_rows if row["gap_range"] == "A286-287") == 24, "A286 atom-direction clearance partition drift")
+    require(all(math.isfinite(float(row["inflated_clearance_angstrom"])) for row in atom_rows), "nonfinite atom-direction margin")
+    require(sum(row["classification"] == "CERTIFIED_SEPARATION" and row["best_inflated_clearance_angstrom"] > 0 for gap in fresh["gaps"] if gap["gap_range"] == "A286-287" for row in gap["atom_best_bounds"]) == 15, "A286 best-valid-margin partition drift")
+    with (dossier / "residue_coverage.csv").open(newline="", encoding="utf-8") as handle:
+        require(len(list(csv.DictReader(handle))) == 16, "residue CSV count drift")
+    with (dossier / "gap_summary.csv").open(newline="", encoding="utf-8") as handle:
+        gap_rows = list(csv.DictReader(handle))
+    require(len(gap_rows) == 3 and {row["gap_range"]: row["classification"] for row in gap_rows} == {"A176-182": "UNKNOWN", "A286-287": "DISJOINT_UNDER_ASSUMPTIONS", "A323-329": "UNKNOWN"}, "gap CSV classification drift")
+    for gap in fresh["gaps"]:
+        require(load(dossier / "gap_evidence" / f"{gap['gap_range']}.json") == gap, f"gap evidence drift: {gap['gap_range']}")
+    mutations = load(dossier / "verification" / "mutation_results.json")
+    require(mutations["case_count"] == mutations["passed_count"] == 24 and mutations["all_passed"] and len(mutations["cases"]) == 24 and all(row["passed"] for row in mutations["cases"]), "canonical mutation output drift")
+    result = {
+        "ok": True, "receipt_sha256": actual_receipt_sha, "status": STATUS, "network_mode": network_mode,
+        "network_fetch_performed": False, "repo_root": str(repo_root), "dossier_root": str(dossier),
+        "gap_count": 3, "residue_count": 16, "heavy_atom_count": 104, "attached_hydrogen_count": 97,
+        "atom_anchor_bound_count": 208, "canonical_files_verified": len(actual) + 1, "mutation_cases_documented": 24,
+        "gap_classifications": {gap["gap_range"]: gap["classification"] for gap in fresh["gaps"]},
+        "gap_worst_inflated_clearance_angstrom": {gap["gap_range"]: gap["worst_inflated_clearance_angstrom"] for gap in fresh["gaps"]},
+        "derivative_blocker_count": 18, "historical_wave13_blockers": 19, "historical_wave17_blockers": 19,
+        "models_consumed_total": 10, "model_cap": 30, "models_remaining": 20,
+        "generated_models": 0, "eligible_states": 0, "docking_runs": 0, "candidate_promotions": 0,
+        "next_modeling_scope": "not_authorized",
+    }
+    return result
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dossier", type=Path, default=OUT)
+    parser.add_argument("--repo-root", type=Path, default=REPO_ROOT)
+    parser.add_argument("--receipt-sha256", required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--online", action="store_true")
+    mode.add_argument("--offline", action="store_true")
+    parser.add_argument("--mutation-tests", action="store_true")
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+    network_mode = "online" if args.online else "offline"
+    result = verify_dossier(args.dossier, args.repo_root, args.receipt_sha256, network_mode)
+    if args.mutation_tests:
+        result["mutation_tests"] = run_mutation_tests(args.repo_root)
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

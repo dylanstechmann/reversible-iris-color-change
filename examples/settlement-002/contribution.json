@@ -1,0 +1,611 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Canonical settlement-002 7-site scenario contract (settlement-scenario/2), contribution validator (settlement_multisite.py), and planned life-support utility coordination across modeled sites (deep-space-ship deferred, BG-001..015 unresolved, sustainability not_assessed)."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Research Desk downstream consumer (evidence_desk) indexing examples/settlement-002/desk-handoff.json (settlement-desk-handoff/1) and iris-color-without-contacts desk provenance receipts."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Downstream inert-lab-custody scope recorded in desk receipts (evidence_and_inert_barcode_logistics_only; no wet-lab, ocular-delivery, or clinical authorization across any site)."
+    }
+  ],
+  "gates": [
+    "AI-assisted personal hobby and learning prototype; all settlement-002 7-site entries, Research Desk handoff metadata, and iris washout/strata fixtures are synthetic and illustrative.",
+    "Non-clinical ocular pharmacology evidence auditing only: no clinical, medical, ocular-delivery, or therapeutic claims; human_intervention_authorized=false; confirmatory_claim_allowed=false.",
+    "All owner wet-lab, facility-quote, optics-calibration, sourcing, and feasibility-verdict gates (G1-G5, G7; M1-M6) remain pending (owner_wet_lab_gates_pending=true; scientific_review=not_established_by_this_tool in desk receipts and unrecorded_in_catalog in Research Desk handoffs).",
+    "Mandatory isotope old/new readout (old_fraction) must be retained in every candidate design; strata and paired-washout counts remain descriptive per scenario only (no cross-scenario pooling, no Wilson intervals, missing strata never coerced to zero).",
+    "Site-specific ocular lighting, UV, and radiation evidence boundaries remain unmodeled across all 7 sites: artificial subsurface/subsea LED spectra deviate from CIE D65 (earth-subsurface, earth-underwater; optics gate G3 unevaluated), UV/cosmic-radiation ocular-melanin photophysics and altered-gravity kinetics are unmodeled on moon-subsurface, mars-subsurface, orbital-station, and sky-island, uncrewed satellite-platform is not_applicable, and integrated deep-space-ship remains deferred.",
+    "Robot custody scope remains restricted to evidence_and_inert_barcode_logistics_only; all 9 physical settlement resources remain honestly not_assessed (null, never imputed) across all 7 sites (evidence_or_dimensionless_only by design).",
+    "BG-001..015 remain UNRESOLVED and sustainability remains not_assessed across settlement-002.",
+    "Read-only provenance pins verified without mutation: research/evidence-gap-matrix.md (sha256=c69398676b73286b799e742c7e756ffc0ce9928d62334f5f735edffebad8775e), analysis/washout-paired-design-simulation-run-2026-11-15/receipt.json (sha256=1d148ac8e49a084824f42fedce94dfd74e1d621ce5d569e12329999ada575082), analysis/strata-reporting-fixture.json (sha256=c4571e17852ba2775b478118ab6b42440d6c17e6c7a6cf7e5e3e01a59e2aa974), analysis/melanin-spectra/sarna_swartz_1988_eumelanin.csv (sha256=103a08947ae68d86fd013abbe5e7d443f2ab3fc45d8953110c340ddaec110e63), analysis/melanin-spectra/sarna_swartz_1988_pheomelanin.csv (sha256=7cbd64699fef8e319d1503fd8651f954ba6886ffe6e4d7d8623ab37726488df5), and examples/settlement-002/scenario.json (sha256=6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea)."
+  ],
+  "generated_by": "python3 -B analysis/settlement_multisite.py --scenario examples/settlement-002/scenario.json --out examples/settlement-002/contribution.json --desk-handoff-out examples/settlement-002/desk-handoff.json",
+  "repo": "iris-color-without-contacts",
+  "scenario_id": "settlement-002",
+  "scenario_sha256": "6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea",
+  "schema": "settlement-contribution/2",
+  "services": [
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Non-clinical 7-site ocular pharmacology and lighting/UV/radiation evidence boundary auditing, read-only paired-washout verification (4 scenarios, 2 outputs, 4 sources, mandatory old_fraction readout, declared-vs-reported coverage verified), measured Sarna & Swartz (1988) melanin-spectrum SHA-256 pinning, descriptive per-scenario strata auditing (3 scenarios: kt939_thiamidol_ratio_1_50_boundary: 3 evaluable / 1 unevaluable / 2 missing; tpc2_a1_p_ladder_1_05_to_105uM_exploratory: 2 evaluable / 2 unevaluable / 1 missing; paired_washout_qc_and_uncollected_controls: 1 evaluable / 2 unevaluable / 1 missing; no scenario pooling, no Wilson intervals), and Research Desk handoff packet (examples/settlement-002/desk-handoff.json). Synthetic software auditing only; no clinical, ocular-delivery, or therapeutic claims.",
+      "direction": "provides",
+      "service_id": "ocular_pharmacology_evidence",
+      "status": "evidence_only"
+    },
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Requires Research Desk cross-study provenance publishing and SHA-256 artifact indexing (regen-workbench) for examples/settlement-002/desk-handoff.json (settlement-desk-handoff/1) and deterministic desk-receipt/1 exports (human_intervention_authorized=false, confirmatory_claim_allowed=false, scientific_review=unrecorded_in_catalog).",
+      "direction": "needs",
+      "service_id": "evidence_desk",
+      "status": "evidence_only"
+    },
+    {
+      "counterpart_zone": "life-support",
+      "description": "Planned multi-site habitat utility coordination with life-support for any future owner-authorized study infrastructure on crewed sites; no physical wet-lab or clinical utility demand is currently assessed or authorized, and uncrewed satellite-platform is not_applicable.",
+      "direction": "needs",
+      "service_id": "power_and_water_utilities",
+      "status": "planned"
+    }
+  ],
+  "site_profiles": [
+    {
+      "applicability": "applicable",
+      "applicability_note": "Non-clinical ocular pharmacology evidence auditing applies directly at this 1.0 g terrestrial subsurface site under controlled indoor/LED illumination shielded from outdoor solar UV, anchoring the pinned paired-washout, mandatory old_fraction strata-audit, and CIE D65 optics boundaries; artificial LED spectra versus CIE D65 (gate G3) and all owner wet-lab gates (G1-G5, G7; M1-M6) remain unevaluated/pending, human_intervention_authorized=false, and all 9 physical resources remain not_assessed by design.",
+      "resources": [
+        {
+          "basis": "At earth-subsurface, this computational ocular-pharmacology and synthetic strata-audit repository models or authorizes no habitat or wet-lab electrical load (all owner wet-lab gates G1-G5/G7 and M1-M6 remain pending; not imputed).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-subsurface, no wet-lab, cell-culture, or habitat water demand is modeled; all Phase-1/2 facility quotes and experiments remain unauthorized and unstarted (not imputed).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-subsurface, no dedicated laboratory or clinical floor-area allocation is modeled; automated donor-eye notes are non-binding planning concepts only (not imputed).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "research/automated-lab-operating-model.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-subsurface, milestone review cadence is qualitative (roughly weekly during active phases, monthly between phases) with no quantitative daily crew-hour schedule modeled (not imputed).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-subsurface, desk receipts restrict robot custody scope to evidence_and_inert_barcode_logistics_only and note robotic dissection is not an assumed capability; no daily robot hours are modeled (not imputed).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "analysis/export_desk_receipt.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-subsurface, repository scope covers ocular pigmentation literature synthesis, synthetic washout simulations, and artifact auditing only; aerial drone operations are out of scope (not imputed).",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-subsurface, no resident metabolic or wet-lab gas oxygen consumption is modeled in this non-clinical evidence repository (not imputed).",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-subsurface, no chemical reagents, donor tissue, or labware masses are procured or modeled; the quote-and-spend log is empty and all owner wet-lab gates remain pending (not imputed).",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-subsurface, repository does not model resident caloric demand or food production (not imputed).",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "earth-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Limited non-clinical ocular evidence envelope: this 1.0 g pressurized subsea habitat relies on controlled enclosed LED illumination with attenuated ambient UV and interruptible surface umbilicals; descriptive washout/strata auditing remains non-clinical and off-line, while non-D65 subsea LED colorimetry (G3) and hyperbaric/enclosed subsea ocular-pigmentation kinetics are unmodeled, human_intervention_authorized=false, and all 9 physical resources remain not_assessed by design.",
+      "resources": [
+        {
+          "basis": "At earth-underwater, this computational ocular-pharmacology and synthetic strata-audit repository models or authorizes no habitat or wet-lab electrical load (all owner wet-lab gates G1-G5/G7 and M1-M6 remain pending; not imputed).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-underwater, no wet-lab, cell-culture, or habitat water demand is modeled; all Phase-1/2 facility quotes and experiments remain unauthorized and unstarted (not imputed).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-underwater, no dedicated laboratory or clinical floor-area allocation is modeled; automated donor-eye notes are non-binding planning concepts only (not imputed).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "research/automated-lab-operating-model.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-underwater, milestone review cadence is qualitative (roughly weekly during active phases, monthly between phases) with no quantitative daily crew-hour schedule modeled (not imputed).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-underwater, desk receipts restrict robot custody scope to evidence_and_inert_barcode_logistics_only and note robotic dissection is not an assumed capability; no daily robot hours are modeled (not imputed).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "analysis/export_desk_receipt.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-underwater, repository scope covers ocular pigmentation literature synthesis, synthetic washout simulations, and artifact auditing only; aerial drone operations are out of scope (not imputed).",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-underwater, no resident metabolic or wet-lab gas oxygen consumption is modeled in this non-clinical evidence repository (not imputed).",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-underwater, no chemical reagents, donor tissue, or labware masses are procured or modeled; the quote-and-spend log is empty and all owner wet-lab gates remain pending (not imputed).",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At earth-underwater, repository does not model resident caloric demand or food production (not imputed).",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "earth-underwater"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Limited non-clinical ocular evidence envelope: pressurized Martian subsurface operations (0.38 g, thin CO2 exterior, infrequent transfer windows) combine artificial subsurface lighting with elevated external Martian UV and galactic cosmic radiation; ocular-melanin UV/cosmic-radiation photophysics (beyond 550-nm-normalized Sarna & Swartz visible extinction shapes), 0.38 g ocular tissue kinetics, and non-D65 LED optics calibration (G3) remain unmodeled, human_intervention_authorized=false, and all 9 physical resources remain not_assessed by design.",
+      "resources": [
+        {
+          "basis": "At mars-subsurface, this computational ocular-pharmacology and synthetic strata-audit repository models or authorizes no habitat or wet-lab electrical load (all owner wet-lab gates G1-G5/G7 and M1-M6 remain pending; not imputed).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At mars-subsurface, no wet-lab, cell-culture, or habitat water demand is modeled; all Phase-1/2 facility quotes and experiments remain unauthorized and unstarted (not imputed).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At mars-subsurface, no dedicated laboratory or clinical floor-area allocation is modeled; automated donor-eye notes are non-binding planning concepts only (not imputed).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "research/automated-lab-operating-model.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At mars-subsurface, milestone review cadence is qualitative (roughly weekly during active phases, monthly between phases) with no quantitative daily crew-hour schedule modeled (not imputed).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At mars-subsurface, desk receipts restrict robot custody scope to evidence_and_inert_barcode_logistics_only and note robotic dissection is not an assumed capability; no daily robot hours are modeled (not imputed).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "analysis/export_desk_receipt.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At mars-subsurface, repository scope covers ocular pigmentation literature synthesis, synthetic washout simulations, and artifact auditing only; aerial drone operations are out of scope (not imputed).",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At mars-subsurface, no resident metabolic or wet-lab gas oxygen consumption is modeled in this non-clinical evidence repository (not imputed).",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At mars-subsurface, no chemical reagents, donor tissue, or labware masses are procured or modeled; the quote-and-spend log is empty and all owner wet-lab gates remain pending (not imputed).",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At mars-subsurface, repository does not model resident caloric demand or food production (not imputed).",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "mars-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Limited non-clinical ocular evidence envelope: pressurized lunar subsurface operations (0.165 g, vacuum exterior, periodic orbital resupply) pair enclosed subsurface LED lighting with unattenuated external solar UV and cosmic-radiation hazards; ocular-melanin UV/cosmic-radiation photochemistry (beyond 550-nm-normalized Sarna & Swartz visible extinction shapes), 0.165 g ocular physiology, and non-D65 LED optics calibration (G3) remain unmodeled, human_intervention_authorized=false, and all 9 physical resources remain not_assessed by design.",
+      "resources": [
+        {
+          "basis": "At moon-subsurface, this computational ocular-pharmacology and synthetic strata-audit repository models or authorizes no habitat or wet-lab electrical load (all owner wet-lab gates G1-G5/G7 and M1-M6 remain pending; not imputed).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At moon-subsurface, no wet-lab, cell-culture, or habitat water demand is modeled; all Phase-1/2 facility quotes and experiments remain unauthorized and unstarted (not imputed).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At moon-subsurface, no dedicated laboratory or clinical floor-area allocation is modeled; automated donor-eye notes are non-binding planning concepts only (not imputed).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "research/automated-lab-operating-model.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At moon-subsurface, milestone review cadence is qualitative (roughly weekly during active phases, monthly between phases) with no quantitative daily crew-hour schedule modeled (not imputed).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At moon-subsurface, desk receipts restrict robot custody scope to evidence_and_inert_barcode_logistics_only and note robotic dissection is not an assumed capability; no daily robot hours are modeled (not imputed).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "analysis/export_desk_receipt.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At moon-subsurface, repository scope covers ocular pigmentation literature synthesis, synthetic washout simulations, and artifact auditing only; aerial drone operations are out of scope (not imputed).",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At moon-subsurface, no resident metabolic or wet-lab gas oxygen consumption is modeled in this non-clinical evidence repository (not imputed).",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At moon-subsurface, no chemical reagents, donor tissue, or labware masses are procured or modeled; the quote-and-spend log is empty and all owner wet-lab gates remain pending (not imputed).",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At moon-subsurface, repository does not model resident caloric demand or food production (not imputed).",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "moon-subsurface"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Limited non-clinical ocular evidence envelope: crewed ISS-like orbital station operations (0.0 g microgravity, periodic cargo resupply) involve artificial cabin LED lighting alongside elevated orbital UV and space-radiation exposure; microgravity ocular-physiology changes, orbital UV/cosmic-radiation ocular-melanin photophysics, and non-D65 cabin LED optics calibration (G3) remain unmodeled, human_intervention_authorized=false, and all 9 physical resources remain not_assessed by design.",
+      "resources": [
+        {
+          "basis": "At orbital-station, this computational ocular-pharmacology and synthetic strata-audit repository models or authorizes no habitat or wet-lab electrical load (all owner wet-lab gates G1-G5/G7 and M1-M6 remain pending; not imputed).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At orbital-station, no wet-lab, cell-culture, or habitat water demand is modeled; all Phase-1/2 facility quotes and experiments remain unauthorized and unstarted (not imputed).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At orbital-station, no dedicated laboratory or clinical floor-area allocation is modeled; automated donor-eye notes are non-binding planning concepts only (not imputed).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "research/automated-lab-operating-model.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At orbital-station, milestone review cadence is qualitative (roughly weekly during active phases, monthly between phases) with no quantitative daily crew-hour schedule modeled (not imputed).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At orbital-station, desk receipts restrict robot custody scope to evidence_and_inert_barcode_logistics_only and note robotic dissection is not an assumed capability; no daily robot hours are modeled (not imputed).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "analysis/export_desk_receipt.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At orbital-station, repository scope covers ocular pigmentation literature synthesis, synthetic washout simulations, and artifact auditing only; aerial drone operations are out of scope (not imputed).",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At orbital-station, no resident metabolic or wet-lab gas oxygen consumption is modeled in this non-clinical evidence repository (not imputed).",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At orbital-station, no chemical reagents, donor tissue, or labware masses are procured or modeled; the quote-and-spend log is empty and all owner wet-lab gates remain pending (not imputed).",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At orbital-station, repository does not model resident caloric demand or food production (not imputed).",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "orbital-station"
+    },
+    {
+      "applicability": "not_applicable",
+      "applicability_note": "Not applicable: uncrewed or briefly tended microgravity (0.0 g) satellite platform operating on eclipse-cycling power windows with zero resident population; no human-resident ocular-pigmentation or non-clinical human-iris evidence-auditing scope applies on platform (human_intervention_authorized=false; all 9 physical resources remain not_assessed by design).",
+      "resources": [
+        {
+          "basis": "Site satellite-platform is uncrewed and marked not_applicable for human-resident ocular-pharmacology evidence auditing; this computational ocular-pharmacology and synthetic strata-audit repository models or authorizes no habitat or wet-lab electrical load (all owner wet-lab gates G1-G5/G7 and M1-M6 remain pending; not imputed).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Site satellite-platform is uncrewed and marked not_applicable for human-resident ocular-pharmacology evidence auditing; no wet-lab, cell-culture, or habitat water demand is modeled; all Phase-1/2 facility quotes and experiments remain unauthorized and unstarted (not imputed).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Site satellite-platform is uncrewed and marked not_applicable for human-resident ocular-pharmacology evidence auditing; no dedicated laboratory or clinical floor-area allocation is modeled; automated donor-eye notes are non-binding planning concepts only (not imputed).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "research/automated-lab-operating-model.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Site satellite-platform is uncrewed and marked not_applicable for human-resident ocular-pharmacology evidence auditing; milestone review cadence is qualitative (roughly weekly during active phases, monthly between phases) with no quantitative daily crew-hour schedule modeled (not imputed).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Site satellite-platform is uncrewed and marked not_applicable for human-resident ocular-pharmacology evidence auditing; desk receipts restrict robot custody scope to evidence_and_inert_barcode_logistics_only and note robotic dissection is not an assumed capability; no daily robot hours are modeled (not imputed).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "analysis/export_desk_receipt.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Site satellite-platform is uncrewed and marked not_applicable for human-resident ocular-pharmacology evidence auditing; repository scope covers ocular pigmentation literature synthesis, synthetic washout simulations, and artifact auditing only; aerial drone operations are out of scope (not imputed).",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Site satellite-platform is uncrewed and marked not_applicable for human-resident ocular-pharmacology evidence auditing; no resident metabolic or wet-lab gas oxygen consumption is modeled in this non-clinical evidence repository (not imputed).",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Site satellite-platform is uncrewed and marked not_applicable for human-resident ocular-pharmacology evidence auditing; no chemical reagents, donor tissue, or labware masses are procured or modeled; the quote-and-spend log is empty and all owner wet-lab gates remain pending (not imputed).",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "Site satellite-platform is uncrewed and marked not_applicable for human-resident ocular-pharmacology evidence auditing; repository does not model resident caloric demand or food production (not imputed).",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "satellite-platform"
+    },
+    {
+      "applicability": "limited_envelope",
+      "applicability_note": "Limited non-clinical ocular evidence envelope: high-altitude 1.0 g sky-island habitat (intermittent wind and condensation resupply) faces elevated high-altitude solar UV irradiance and variable ambient daylight spectra alongside indoor LED lighting; elevated-UV ocular-melanin photophysics and non-D65 ambient-spectrum optics calibration (G3) remain unmodeled, human_intervention_authorized=false, and all 9 physical resources remain not_assessed by design.",
+      "resources": [
+        {
+          "basis": "At sky-island, this computational ocular-pharmacology and synthetic strata-audit repository models or authorizes no habitat or wet-lab electrical load (all owner wet-lab gates G1-G5/G7 and M1-M6 remain pending; not imputed).",
+          "direction": "demand",
+          "resource": "electricity_kwh_per_day",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At sky-island, no wet-lab, cell-culture, or habitat water demand is modeled; all Phase-1/2 facility quotes and experiments remain unauthorized and unstarted (not imputed).",
+          "direction": "demand",
+          "resource": "water_l_per_day",
+          "source_ref": "research/evidence-gap-matrix.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At sky-island, no dedicated laboratory or clinical floor-area allocation is modeled; automated donor-eye notes are non-binding planning concepts only (not imputed).",
+          "direction": "demand",
+          "resource": "floor_area_m2",
+          "source_ref": "research/automated-lab-operating-model.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At sky-island, milestone review cadence is qualitative (roughly weekly during active phases, monthly between phases) with no quantitative daily crew-hour schedule modeled (not imputed).",
+          "direction": "demand",
+          "resource": "crew_hours_per_day",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At sky-island, desk receipts restrict robot custody scope to evidence_and_inert_barcode_logistics_only and note robotic dissection is not an assumed capability; no daily robot hours are modeled (not imputed).",
+          "direction": "demand",
+          "resource": "robot_hours_per_day",
+          "source_ref": "analysis/export_desk_receipt.py",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At sky-island, repository scope covers ocular pigmentation literature synthesis, synthetic washout simulations, and artifact auditing only; aerial drone operations are out of scope (not imputed).",
+          "direction": "demand",
+          "resource": "drone_flight_minutes_per_day",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At sky-island, no resident metabolic or wet-lab gas oxygen consumption is modeled in this non-clinical evidence repository (not imputed).",
+          "direction": "demand",
+          "resource": "oxygen_kg_per_day",
+          "source_ref": "METHODS.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At sky-island, no chemical reagents, donor tissue, or labware masses are procured or modeled; the quote-and-spend log is empty and all owner wet-lab gates remain pending (not imputed).",
+          "direction": "demand",
+          "resource": "consumables_kg_per_day",
+          "source_ref": "research/milestone-budget-ledger.md",
+          "status": "not_assessed",
+          "value": null
+        },
+        {
+          "basis": "At sky-island, repository does not model resident caloric demand or food production (not imputed).",
+          "direction": "demand",
+          "resource": "food_kcal_per_day",
+          "source_ref": "README.md",
+          "status": "not_assessed",
+          "value": null
+        }
+      ],
+      "site_id": "sky-island"
+    }
+  ],
+  "synthetic": true,
+  "zone_id": "medical-research"
+}

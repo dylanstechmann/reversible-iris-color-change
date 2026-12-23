@@ -1,0 +1,127 @@
+{
+  "base_commit": "0ac1467eef599c3c87950d2140e2248f5b0f7d44",
+  "branch": "wave20-bace2-experimental-state-geometry-2026-12-21",
+  "coordinate_alignment_or_frame_change": false,
+  "credentials_or_research_desk_used": false,
+  "date": "2026-12-21",
+  "downloads_invoked": false,
+  "historical_artifacts_modified": false,
+  "historical_receipts": {
+    "pair_readiness": {
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/receipt.json",
+      "sha256": "030036b46a87025b8144088ac8054b55462a17f2d423f8ba39a1e4832f1428ab"
+    },
+    "wave12": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/receipt.json",
+      "sha256": "b27ccfde8c95f3d277d51b572943e37423a5041118a332d3c7d361be5728f237"
+    },
+    "wave13": {
+      "path": "analysis/bace-receptor-state-policy-run-2026-12-16/receipt.json",
+      "sha256": "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe"
+    },
+    "wave14": {
+      "path": "analysis/bace-template-feasibility-run-2026-12-16/receipt.json",
+      "sha256": "1dd55035fcc2039378de45c08c77f0bd65d803433b95e664e9b5a8240b2dc6c5"
+    },
+    "wave15": {
+      "path": "analysis/bace-expanded-donor-run-2026-12-16/receipt.json",
+      "sha256": "5f747f44c789636ffbd2c8b930d38d6f1bdc9918ff0844413e4a67d052eabfd5"
+    },
+    "wave16_hypotheses": {
+      "path": "analysis/bace-esmfold2-hypotheses-run-2026-12-17/receipt.json",
+      "sha256": "bedc4fec1162d00866fa0f0ffca5b37b3575d663e231af3e0b07f18a46609384"
+    },
+    "wave16_refinement": {
+      "path": "analysis/bace-esmfold2-refinement-run-2026-12-17/receipt.json",
+      "sha256": "92f3fbaf8b02cf045db85461e31f6cdf59f9a881f92b68192391852fb7f9d68a"
+    },
+    "wave17": {
+      "path": "analysis/bace2-donor-census-run-2026-12-18/receipt.json",
+      "sha256": "7b1bc4d384cdf96b5b98ba007cb1e68e02966e841e24dd5114432777943882dc"
+    },
+    "wave18": {
+      "path": "analysis/bace-missing-segment-envelope-run-2026-12-18/receipt.json",
+      "sha256": "1616791f83feb373285ea9afa74f284062f193766e9794dce5f49994f74f350e"
+    },
+    "wave19": {
+      "path": "analysis/bace2-raw-state-audit-run-2026-12-19/receipt.json",
+      "sha256": "a0913d137b466e37c332b576f36ac77612da57cada692058111b43c7aca55088"
+    }
+  },
+  "historical_trees": {
+    "pair_readiness": {
+      "file_count": 203,
+      "tree_sha256": "9d7ba9a30a2ad352303cc697260fed1ea346148ab54f8f4b847f8c73c0c9c913"
+    },
+    "wave12": {
+      "file_count": 43,
+      "tree_sha256": "d85345f9dcb16218aba04dc0763ec58ee8ab16db0f7fcd1263ae841c5f3a2843"
+    },
+    "wave13": {
+      "file_count": 20,
+      "tree_sha256": "b9637b5a7d992fc6fe394facc45674fedb531e72a6d01f7fd4d481718f95073c"
+    },
+    "wave14": {
+      "file_count": 16,
+      "tree_sha256": "4716777fab79a4ddca3b5fa58c8a175f5ee9d635d1134f31d37d6109b6afed29"
+    },
+    "wave15": {
+      "file_count": 13,
+      "tree_sha256": "724ab8a5e669151f9722aa2261754f56e1a5bdc27d458e344d8519c17ae77ba3"
+    },
+    "wave16_hypotheses": {
+      "file_count": 7,
+      "tree_sha256": "07f39400f6dbc5bbd986c43660bf7a5c6c85f2eb67e1c1e1285d00f931e96d9a"
+    },
+    "wave16_refinement": {
+      "file_count": 8,
+      "tree_sha256": "f1f40f0a0e09b654987a4dc12f7ff045b61f2a2eb7379efaa61d64417899e669"
+    },
+    "wave17": {
+      "file_count": 18,
+      "tree_sha256": "6eb9aec4943f5f622bfa2f407366a1aa7f5d7f366b7fac50e5ccf109033f8ae1"
+    },
+    "wave18": {
+      "file_count": 28,
+      "tree_sha256": "15c21bfdd0e475a924232be84cf19ff77690d5d1d3fc1a21c32b5848c50697d2"
+    },
+    "wave19": {
+      "file_count": 17,
+      "tree_sha256": "40302966a5499f222a4e7784abbd2fcc77cddcec44f4b4cc14a10bd268d428d2"
+    }
+  },
+  "network_access": false,
+  "raw_structure_modifications": false,
+  "reference_pose_modifications": false,
+  "schema": "reversible-iris-color-change/bace-wave20-source-provenance/2",
+  "status": "BACE2_EXPERIMENTAL_STATE_GEOMETRY_COMPLETE_PREPARATION_BLOCKED",
+  "structures": {
+    "7D2V": {
+      "bytes": 393421,
+      "frame": "deposited",
+      "model": 1,
+      "native_coordinate_sha256": "ccb76b72647a403120a8f5ed3266d7599ad3588bdbeef8da36557e7848cdbd88",
+      "native_reference_sdf": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D2V_66F.sdf",
+      "native_reference_sdf_bytes": 2447,
+      "native_reference_sdf_sha256": "ff026450faa07cba75e3541347a2061e70ca757ec009939c1e5ed33dee3dc946",
+      "preparation_performed": false,
+      "raw_mmcif": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif",
+      "role": "BACE1 blank-altloc native control only",
+      "sha256": "2ae0b06b2f2f787eb5e6e1c1daea7b858e239c47c68c5179e345d6b17ae9735c"
+    },
+    "7D5B": {
+      "bytes": 522054,
+      "frame": "deposited",
+      "model": 1,
+      "native_coordinate_sha256": "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0",
+      "native_reference_sdf": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.sdf",
+      "native_reference_sdf_bytes": 2447,
+      "native_reference_sdf_sha256": "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037",
+      "preparation_performed": false,
+      "raw_mmcif": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif",
+      "role": "BACE2 target",
+      "sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f"
+    }
+  },
+  "wave": 20
+}

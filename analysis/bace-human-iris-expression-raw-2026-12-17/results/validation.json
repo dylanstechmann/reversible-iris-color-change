@@ -1,0 +1,65 @@
+{
+  "download_integrity": {
+    "downloads/GSE297613_CombinedIris.rds": {
+      "bytes": 697502367,
+      "sha256": "eb4fcbe742aa413250e2153e2ab2c6569b892dd6f9cb817c194d59f874d2c404",
+      "valid": true
+    },
+    "downloads/GSE297613_RAW.tar": {
+      "bytes": 327731200,
+      "sha256": "2bb6eee7da899bfadfbd0dcede80419f58a823a343252ed46a95fe8c6728c490",
+      "valid": true
+    },
+    "downloads/cellxgene_iris_172f5704-8ec1-4f79-bf2c-88fdd19338eb.h5ad": {
+      "bytes": 704151872,
+      "sha256": "dc50696b177eb47b5bc5160df69a3ab74aba60dc6a402ad6ebca0e5057c5ec4c",
+      "valid": true
+    }
+  },
+  "feature_mapping_identical_across_tracks": true,
+  "geo_annotations": {
+    "population_counts": {
+      "IrisMus": 125,
+      "M-Str": 3803,
+      "Marco": 81,
+      "NM-Str": 536,
+      "Vessel": 45
+    },
+    "rows": 4590,
+    "unique_barcodes": 4590,
+    "valid": true
+  },
+  "status": "PASS",
+  "tables": {
+    "cellxgene": {
+      "complete_12_gene_groups": 62,
+      "donor_rows": 636,
+      "population_cell_counts": {
+        "Iris_APE": 9417,
+        "Iris_Fibro": 11909,
+        "Iris_PPE": 15583,
+        "Iris_Sphincter": 1286,
+        "Lymphocyte": 140,
+        "Macrophage": 600,
+        "Schwann": 619,
+        "Uveal_Melanocyte": 17811,
+        "Vasc_Endo": 57
+      },
+      "population_rows": 108,
+      "valid": true
+    },
+    "geo": {
+      "complete_12_gene_groups": 20,
+      "donor_rows": 180,
+      "population_cell_counts": {
+        "IrisMus": 125,
+        "M-Str": 3803,
+        "Marco": 81,
+        "NM-Str": 536,
+        "Vessel": 45
+      },
+      "population_rows": 60,
+      "valid": true
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "molecules": [
+    {
+      "label": "Liensinine",
+      "cid": 160644,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/160644",
+      "smiles": "COc1cc2c(cc1OC)[C@@H](Cc1ccc(O)c(Oc3cc4c(cc3OC)CCN(C)[C@@H]4Cc3ccc(O)cc3)c1)N(C)CC2",
+      "record": {
+        "CID": 160644,
+        "MolecularWeight": "610.7",
+        "SMILES": "CN1CCC2=CC(=C(C=C2[C@H]1CC3=CC=C(C=C3)O)OC4=C(C=CC(=C4)C[C@@H]5C6=CC(=C(C=C6CCN5C)OC)OC)O)OC",
+        "ConnectivitySMILES": "CN1CCC2=CC(=C(C=C2C1CC3=CC=C(C=C3)O)OC4=C(C=CC(=C4)CC5C6=CC(=C(C=C6CCN5C)OC)OC)O)OC",
+        "InChIKey": "XCUCMLUTCAKSOZ-FIRIVFDPSA-N",
+        "IUPACName": "4-[[(1R)-6,7-dimethoxy-2-methyl-3,4-dihydro-1H-isoquinolin-1-yl]methyl]-2-[[(1R)-1-[(4-hydroxyphenyl)methyl]-6-methoxy-2-methyl-3,4-dihydro-1H-isoquinolin-7-yl]oxy]phenol",
+        "Title": "Liensinine"
+      },
+      "status": "computed descriptors",
+      "mw": 610.751,
+      "logp": 6.459,
+      "tpsa": 83.86,
+      "hbd": 2,
+      "hba": 8,
+      "rotatable": 9,
+      "pains": [],
+      "unspecified_stereo": 0,
+      "similarity": 1.0,
+      "image": "/api/artifact/a3891fc0c618425bb4489102c42ca411/pubchem-160644.png"
+    }
+  ],
+  "snapshots": [
+    {
+      "file": "pubchem-reference.json",
+      "sha256": "930d8edad6f46e5019a3a8825323e16edcf20f1305604f23fc86152a60000590",
+      "receipt": "1797306653143037860_desk-fetch.json"
+    }
+  ],
+  "rdkit_version": "2026.09.3",
+  "identity_note": "",
+  "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+}

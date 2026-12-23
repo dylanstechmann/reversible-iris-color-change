@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:05:09.493341+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "neferine liensinine melanophagy pigmentation",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "1e2554695b0f6e87c399e5373f91f782feb134cefd8bf4165e0922dfa67865d6",
+      "bytes": 4182
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "f0ab82bdaa2d415d6908a3e481d0a2cd8061b07f24166e7abe7c2fb12568511d",
+      "bytes": 273
+    },
+    "europepmc.json": {
+      "sha256": "f4be98bb055ab1b3f2ea883e2807ac7b853704c2e1255ea2bb8d26c2e37a75db",
+      "bytes": 25160
+    },
+    "openalex.json": {
+      "sha256": "767fe4dbc10e0dfdcb7d3ff8209f98e09814f786f3262e5e4c0db85fffe57455",
+      "bytes": 130512
+    },
+    "parameters.json": {
+      "sha256": "4829e85fe8c8147ac67fcf9037287343c2cd3480443db3128dfa6b8931b0f432",
+      "bytes": 272
+    },
+    "pubmed.json": {
+      "sha256": "ca9b0757df44093e7f193240faba47b405c5181bef828efe340d222e7789ab66",
+      "bytes": 1509
+    },
+    "result.json": {
+      "sha256": "3918d3702335f3a118427f9a40a2afdffba0197e9625452fd48eada60c954ff3",
+      "bytes": 6678
+    },
+    "submission.json": {
+      "sha256": "1e2554695b0f6e87c399e5373f91f782feb134cefd8bf4165e0922dfa67865d6",
+      "bytes": 4182
+    }
+  }
+}

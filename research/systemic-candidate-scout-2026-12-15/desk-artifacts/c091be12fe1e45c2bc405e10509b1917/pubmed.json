@@ -1,0 +1,45 @@
+{
+  "search": {
+    "header": {
+      "type": "esearch",
+      "version": "0.3"
+    },
+    "esearchresult": {
+      "count": "0",
+      "retmax": "0",
+      "retstart": "0",
+      "idlist": [],
+      "translationset": [
+        {
+          "from": "AZD3293",
+          "to": "\"lanabecestat\"[Supplementary Concept] OR \"lanabecestat\"[All Fields] OR \"azd3293\"[All Fields]"
+        },
+        {
+          "from": "human",
+          "to": "\"human's\"[All Fields] OR \"humans\"[MeSH Terms] OR \"humans\"[All Fields] OR \"human\"[All Fields]"
+        },
+        {
+          "from": "oral",
+          "to": "\"mouth\"[MeSH Terms] OR \"mouth\"[All Fields] OR \"oral\"[All Fields]"
+        },
+        {
+          "from": "safety",
+          "to": "\"safety\"[MeSH Terms] OR \"safety\"[All Fields] OR \"safeties\"[All Fields]"
+        },
+        {
+          "from": "exposure",
+          "to": "\"exposure\"[All Fields] OR \"exposure's\"[All Fields] OR \"exposured\"[All Fields] OR \"exposures\"[All Fields] OR \"exposuring\"[All Fields]"
+        }
+      ],
+      "querytranslation": "(\"lanabecestat\"[Supplementary Concept] OR \"lanabecestat\"[All Fields] OR \"azd3293\"[All Fields]) AND (\"human s\"[All Fields] OR \"humans\"[MeSH Terms] OR \"humans\"[All Fields] OR \"human\"[All Fields]) AND (\"mouth\"[MeSH Terms] OR \"mouth\"[All Fields] OR \"oral\"[All Fields]) AND (\"safety\"[MeSH Terms] OR \"safety\"[All Fields] OR \"safeties\"[All Fields]) AND (\"exposure\"[All Fields] OR \"exposure s\"[All Fields] OR \"exposured\"[All Fields] OR \"exposures\"[All Fields] OR \"exposuring\"[All Fields])",
+      "warninglist": {
+        "phrasesignored": [],
+        "quotedphrasesnotfound": [],
+        "outputmessages": [
+          "No items found."
+        ]
+      }
+    }
+  },
+  "summaries": {}
+}

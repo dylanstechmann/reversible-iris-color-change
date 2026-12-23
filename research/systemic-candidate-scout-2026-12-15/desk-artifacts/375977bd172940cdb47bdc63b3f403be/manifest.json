@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:06:12.554450+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "zinc sulfate iris pigmentation systemic exposure",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "0ac5f1f81377d18c49e53663966d48725357241bef43b521762e001399aa3e77",
+      "bytes": 4186
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "da647243fd17483b2da353331aa048992baea29dc15f4bcf5927e84efc6db071",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "1a21f3d37ae195599c8f57345c02b0030ec503cb2f7bdd00fcdff7f8d1f4e81f",
+      "bytes": 102765
+    },
+    "openalex.json": {
+      "sha256": "bedd8a21ee9e2de84341603ec8886ab4a398cd6faee66ab332cc87201c4b0169",
+      "bytes": 335486
+    },
+    "parameters.json": {
+      "sha256": "9f4e988954ba8d8586df5cb132a85eafa1f9f4a44029ca857699909db1bfbf9a",
+      "bytes": 276
+    },
+    "pubmed.json": {
+      "sha256": "0ed1c270622bec31b472c3cd5dd44f56e7cdbac93817142598590d114b611986",
+      "bytes": 2005
+    },
+    "result.json": {
+      "sha256": "91bb101b49b0e062ff0f10af4ce14ae8d6a8209f0d594e5e881c491bffab5a78",
+      "bytes": 29552
+    },
+    "submission.json": {
+      "sha256": "0ac5f1f81377d18c49e53663966d48725357241bef43b521762e001399aa3e77",
+      "bytes": 4186
+    }
+  }
+}

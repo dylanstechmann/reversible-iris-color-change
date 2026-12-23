@@ -1,0 +1,3471 @@
+{
+  "schema": "reversible-iris-color-change/bace-all-altloc-inventory/1",
+  "targets": {
+    "7D2V": {
+      "pdb_id": "7D2V",
+      "target": "BACE1",
+      "residue_count": 0,
+      "heavy_atom_records_per_uniform_state": 0,
+      "residues": []
+    },
+    "7D5B": {
+      "pdb_id": "7D5B",
+      "target": "BACE2",
+      "residue_count": 15,
+      "heavy_atom_records_per_uniform_state": 117,
+      "residues": [
+        {
+          "chain": "A",
+          "resname": "GLU",
+          "resseq": "33",
+          "residue_id": "A:GLU:33",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "non_native_contact_altloc_audited_not_irrelevant",
+          "observed_atoms_in_26A_control_box": [],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 9,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "CD",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "CG",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "OE1",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "OE2",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            },
+            "B": {
+              "heavy_atom_records": 9,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "CD",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "CG",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "OE1",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "33",
+                  "inscode": "",
+                  "atom": "OE2",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            }
+          }
+        },
+        {
+          "chain": "A",
+          "resname": "ILE",
+          "resseq": "36",
+          "residue_id": "A:ILE:36",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "non_native_contact_altloc_audited_not_irrelevant",
+          "observed_atoms_in_26A_control_box": [],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 8,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "CD1",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "CG1",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "CG2",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            },
+            "B": {
+              "heavy_atom_records": 8,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "CD1",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "CG1",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "CG2",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "36",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            }
+          }
+        },
+        {
+          "chain": "A",
+          "resname": "GLN",
+          "resseq": "44",
+          "residue_id": "A:GLN:44",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "non_native_contact_altloc_audited_not_irrelevant",
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "44",
+              "inscode": "",
+              "atom": "N",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "44",
+              "inscode": "",
+              "atom": "N",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "44",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "44",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "44",
+              "inscode": "",
+              "atom": "C",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "44",
+              "inscode": "",
+              "atom": "C",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "44",
+              "inscode": "",
+              "atom": "O",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "44",
+              "inscode": "",
+              "atom": "O",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "44",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "44",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "44",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "44",
+              "inscode": "",
+              "atom": "OE1",
+              "altloc": "A"
+            }
+          ],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 9,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "CD",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "CG",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "NE2",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "OE1",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            },
+            "B": {
+              "heavy_atom_records": 9,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "CD",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "CG",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "NE2",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "44",
+                  "inscode": "",
+                  "atom": "OE1",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            }
+          }
+        },
+        {
+          "chain": "A",
+          "resname": "VAL",
+          "resseq": "101",
+          "residue_id": "A:VAL:101",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "non_native_contact_altloc_audited_not_irrelevant",
+          "observed_atoms_in_26A_control_box": [],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 7,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "VAL",
+                  "resseq": "101",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "VAL",
+                  "resseq": "101",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "VAL",
+                  "resseq": "101",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "VAL",
+                  "resseq": "101",
+                  "inscode": "",
+                  "atom": "CG1",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "VAL",
+                  "resseq": "101",
+                  "inscode": "",
+                  "atom": "CG2",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "VAL",
+                  "resseq": "101",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "VAL",
+                  "resseq": "101",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            },
+            "B": {
+              "heavy_atom_records": 7,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "VAL",
+                  "resseq": "101",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "VAL",
+                  "resseq": "101",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "VAL",
+                  "resseq": "101",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "VAL",
+                  "resseq": "101",
+                  "inscode": "",
+                  "atom": "CG1",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "VAL",
+                  "resseq": "101",
+                  "inscode": "",
+                  "atom": "CG2",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "VAL",
+                  "resseq": "101",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "VAL",
+                  "resseq": "101",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            }
+          }
+        },
+        {
+          "chain": "A",
+          "resname": "SER",
+          "resseq": "110",
+          "residue_id": "A:SER:110",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "non_native_contact_altloc_audited_not_irrelevant",
+          "observed_atoms_in_26A_control_box": [],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 6,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "110",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "110",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "110",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "110",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "110",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "110",
+                  "inscode": "",
+                  "atom": "OG",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            },
+            "B": {
+              "heavy_atom_records": 6,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "110",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "110",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "110",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "110",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "110",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "110",
+                  "inscode": "",
+                  "atom": "OG",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            }
+          }
+        },
+        {
+          "chain": "A",
+          "resname": "ILE",
+          "resseq": "134",
+          "residue_id": "A:ILE:134",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "native_contact_altloc",
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "N",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "N",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "C",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "C",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "O",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "O",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "CG1",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "CG1",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "CG2",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "CG2",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "CD1",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "ILE",
+              "resseq": "134",
+              "inscode": "",
+              "atom": "CD1",
+              "altloc": "B"
+            }
+          ],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 8,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "CD1",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "CG1",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "CG2",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": [
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "ILE",
+                    "resseq": "134",
+                    "inscode": "",
+                    "atom": "CD1",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C1",
+                  "distance_angstrom": 4.043044521149873
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "ILE",
+                    "resseq": "134",
+                    "inscode": "",
+                    "atom": "CD1",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C13",
+                  "distance_angstrom": 4.407381535560544
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "ILE",
+                    "resseq": "134",
+                    "inscode": "",
+                    "atom": "CD1",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C16",
+                  "distance_angstrom": 4.204750408763877
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "ILE",
+                    "resseq": "134",
+                    "inscode": "",
+                    "atom": "CD1",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C17",
+                  "distance_angstrom": 3.9259773305509538
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "ILE",
+                    "resseq": "134",
+                    "inscode": "",
+                    "atom": "CD1",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C2",
+                  "distance_angstrom": 4.497880056204257
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "ILE",
+                    "resseq": "134",
+                    "inscode": "",
+                    "atom": "CD1",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C3",
+                  "distance_angstrom": 3.6605537832410016
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "ILE",
+                    "resseq": "134",
+                    "inscode": "",
+                    "atom": "CD1",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "F18",
+                  "distance_angstrom": 4.221933324911704
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "ILE",
+                    "resseq": "134",
+                    "inscode": "",
+                    "atom": "CG2",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C3",
+                  "distance_angstrom": 4.461876735186663
+                }
+              ]
+            },
+            "B": {
+              "heavy_atom_records": 8,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "CD1",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "CG1",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "CG2",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ILE",
+                  "resseq": "134",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": [
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "ILE",
+                    "resseq": "134",
+                    "inscode": "",
+                    "atom": "CD1",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "C3",
+                  "distance_angstrom": 3.7172071505365425
+                }
+              ]
+            }
+          }
+        },
+        {
+          "chain": "A",
+          "resname": "THR",
+          "resseq": "141",
+          "residue_id": "A:THR:141",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "non_native_contact_altloc_audited_not_irrelevant",
+          "observed_atoms_in_26A_control_box": [],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 7,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "141",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "141",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "141",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "141",
+                  "inscode": "",
+                  "atom": "CG2",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "141",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "141",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "141",
+                  "inscode": "",
+                  "atom": "OG1",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            },
+            "B": {
+              "heavy_atom_records": 7,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "141",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "141",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "141",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "141",
+                  "inscode": "",
+                  "atom": "CG2",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "141",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "141",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "141",
+                  "inscode": "",
+                  "atom": "OG1",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            }
+          }
+        },
+        {
+          "chain": "A",
+          "resname": "SER",
+          "resseq": "148",
+          "residue_id": "A:SER:148",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "non_native_contact_altloc_audited_not_irrelevant",
+          "observed_atoms_in_26A_control_box": [],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 6,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "148",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "148",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "148",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "148",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "148",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "148",
+                  "inscode": "",
+                  "atom": "OG",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            },
+            "B": {
+              "heavy_atom_records": 6,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "148",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "148",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "148",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "148",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "148",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "148",
+                  "inscode": "",
+                  "atom": "OG",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            }
+          }
+        },
+        {
+          "chain": "A",
+          "resname": "THR",
+          "resseq": "158",
+          "residue_id": "A:THR:158",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "non_native_contact_altloc_audited_not_irrelevant",
+          "observed_atoms_in_26A_control_box": [],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 7,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "158",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "158",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "158",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "158",
+                  "inscode": "",
+                  "atom": "CG2",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "158",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "158",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "158",
+                  "inscode": "",
+                  "atom": "OG1",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            },
+            "B": {
+              "heavy_atom_records": 7,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "158",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "158",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "158",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "158",
+                  "inscode": "",
+                  "atom": "CG2",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "158",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "158",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "158",
+                  "inscode": "",
+                  "atom": "OG1",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            }
+          }
+        },
+        {
+          "chain": "A",
+          "resname": "MET",
+          "resseq": "168",
+          "residue_id": "A:MET:168",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "non_native_contact_altloc_audited_not_irrelevant",
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "MET",
+              "resseq": "168",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "MET",
+              "resseq": "168",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "MET",
+              "resseq": "168",
+              "inscode": "",
+              "atom": "C",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "MET",
+              "resseq": "168",
+              "inscode": "",
+              "atom": "C",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "MET",
+              "resseq": "168",
+              "inscode": "",
+              "atom": "O",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "MET",
+              "resseq": "168",
+              "inscode": "",
+              "atom": "O",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "MET",
+              "resseq": "168",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "MET",
+              "resseq": "168",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "MET",
+              "resseq": "168",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "MET",
+              "resseq": "168",
+              "inscode": "",
+              "atom": "CG",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "MET",
+              "resseq": "168",
+              "inscode": "",
+              "atom": "SD",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "MET",
+              "resseq": "168",
+              "inscode": "",
+              "atom": "SD",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "MET",
+              "resseq": "168",
+              "inscode": "",
+              "atom": "CE",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "MET",
+              "resseq": "168",
+              "inscode": "",
+              "atom": "CE",
+              "altloc": "B"
+            }
+          ],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 8,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "CE",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "CG",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "SD",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            },
+            "B": {
+              "heavy_atom_records": 8,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "CE",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "CG",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "MET",
+                  "resseq": "168",
+                  "inscode": "",
+                  "atom": "SD",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            }
+          }
+        },
+        {
+          "chain": "A",
+          "resname": "THR",
+          "resseq": "245",
+          "residue_id": "A:THR:245",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "native_contact_altloc",
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "245",
+              "inscode": "",
+              "atom": "N",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "245",
+              "inscode": "",
+              "atom": "N",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "245",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "245",
+              "inscode": "",
+              "atom": "CA",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "245",
+              "inscode": "",
+              "atom": "C",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "245",
+              "inscode": "",
+              "atom": "C",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "245",
+              "inscode": "",
+              "atom": "O",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "245",
+              "inscode": "",
+              "atom": "O",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "245",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "245",
+              "inscode": "",
+              "atom": "CB",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "245",
+              "inscode": "",
+              "atom": "OG1",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "245",
+              "inscode": "",
+              "atom": "OG1",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "245",
+              "inscode": "",
+              "atom": "CG2",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "THR",
+              "resseq": "245",
+              "inscode": "",
+              "atom": "CG2",
+              "altloc": "B"
+            }
+          ],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 7,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "245",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "245",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "245",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "245",
+                  "inscode": "",
+                  "atom": "CG2",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "245",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "245",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "245",
+                  "inscode": "",
+                  "atom": "OG1",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": [
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CA",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C21",
+                  "distance_angstrom": 4.14573576099587
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CA",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C22",
+                  "distance_angstrom": 4.411648558078942
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CA",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "F28",
+                  "distance_angstrom": 4.059850366700724
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CB",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C20",
+                  "distance_angstrom": 4.478435217796504
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CB",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C21",
+                  "distance_angstrom": 4.46934961711433
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CG2",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C20",
+                  "distance_angstrom": 3.3141059126105192
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CG2",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C21",
+                  "distance_angstrom": 3.644611090363415
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CG2",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C22",
+                  "distance_angstrom": 4.19541750008268
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CG2",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C24",
+                  "distance_angstrom": 4.155210824976273
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CG2",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C25",
+                  "distance_angstrom": 3.5852287235265754
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CG2",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "F28",
+                  "distance_angstrom": 4.113133841731872
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CG2",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "N23",
+                  "distance_angstrom": 4.402288722925838
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "N",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C21",
+                  "distance_angstrom": 4.341651644247841
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "N",
+                    "altloc": "A"
+                  },
+                  "ligand_atom": "C22",
+                  "distance_angstrom": 4.145924384259797
+                }
+              ]
+            },
+            "B": {
+              "heavy_atom_records": 7,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "245",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "245",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "245",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "245",
+                  "inscode": "",
+                  "atom": "CG2",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "245",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "245",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "THR",
+                  "resseq": "245",
+                  "inscode": "",
+                  "atom": "OG1",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": [
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CA",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "C21",
+                  "distance_angstrom": 4.155586240231335
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CA",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "C22",
+                  "distance_angstrom": 4.41097234178588
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CA",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "F28",
+                  "distance_angstrom": 4.08162920902916
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CB",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "C20",
+                  "distance_angstrom": 4.488734454164113
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "CB",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "C21",
+                  "distance_angstrom": 4.479129714576259
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "N",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "C21",
+                  "distance_angstrom": 4.376030735723872
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "N",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "C22",
+                  "distance_angstrom": 4.175204306378313
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "OG1",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "C20",
+                  "distance_angstrom": 3.472276774682572
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "OG1",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "C21",
+                  "distance_angstrom": 3.7519853411227504
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "OG1",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "C22",
+                  "distance_angstrom": 4.191856629227675
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "OG1",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "C24",
+                  "distance_angstrom": 4.117902985744077
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "OG1",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "C25",
+                  "distance_angstrom": 3.656852608459902
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "OG1",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "F28",
+                  "distance_angstrom": 4.266580129330751
+                },
+                {
+                  "receptor": {
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "245",
+                    "inscode": "",
+                    "atom": "OG1",
+                    "altloc": "B"
+                  },
+                  "ligand_atom": "N23",
+                  "distance_angstrom": 4.339292338619282
+                }
+              ]
+            }
+          }
+        },
+        {
+          "chain": "A",
+          "resname": "SER",
+          "resseq": "265",
+          "residue_id": "A:SER:265",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "non_native_contact_altloc_audited_not_irrelevant",
+          "observed_atoms_in_26A_control_box": [],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 6,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "265",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "265",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "265",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "265",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "265",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "265",
+                  "inscode": "",
+                  "atom": "OG",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            },
+            "B": {
+              "heavy_atom_records": 6,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "265",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "265",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "265",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "265",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "265",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "SER",
+                  "resseq": "265",
+                  "inscode": "",
+                  "atom": "OG",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            }
+          }
+        },
+        {
+          "chain": "A",
+          "resname": "ARG",
+          "resseq": "307",
+          "residue_id": "A:ARG:307",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "non_native_contact_altloc_audited_not_irrelevant",
+          "observed_atoms_in_26A_control_box": [],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 11,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "CD",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "CG",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "CZ",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "NE",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "NH1",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "NH2",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            },
+            "B": {
+              "heavy_atom_records": 11,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "CD",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "CG",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "CZ",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "NE",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "NH1",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "NH2",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "ARG",
+                  "resseq": "307",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            }
+          }
+        },
+        {
+          "chain": "A",
+          "resname": "GLN",
+          "resseq": "320",
+          "residue_id": "A:GLN:320",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "non_native_contact_altloc_audited_not_irrelevant",
+          "observed_atoms_in_26A_control_box": [
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "320",
+              "inscode": "",
+              "atom": "CD",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "320",
+              "inscode": "",
+              "atom": "CD",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "320",
+              "inscode": "",
+              "atom": "OE1",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "320",
+              "inscode": "",
+              "atom": "OE1",
+              "altloc": "B"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "320",
+              "inscode": "",
+              "atom": "NE2",
+              "altloc": "A"
+            },
+            {
+              "chain": "A",
+              "resname": "GLN",
+              "resseq": "320",
+              "inscode": "",
+              "atom": "NE2",
+              "altloc": "B"
+            }
+          ],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 9,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "CD",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "CG",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "NE2",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "OE1",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            },
+            "B": {
+              "heavy_atom_records": 9,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "CD",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "CG",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "NE2",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLN",
+                  "resseq": "320",
+                  "inscode": "",
+                  "atom": "OE1",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            }
+          }
+        },
+        {
+          "chain": "A",
+          "resname": "GLU",
+          "resseq": "373",
+          "residue_id": "A:GLU:373",
+          "altlocs": [
+            "A",
+            "B"
+          ],
+          "shared_blank_altloc_heavy_atom_keys": [],
+          "coordinate_processing": "separate_deposited_coordinates_no_averaging",
+          "selection_rule": "no_alphabetical_A_promotion_no_occupancy_promotion",
+          "global_conformer_inference": "not_inferred_from_matching_altloc_letters",
+          "complete_positive_inventory_each_state": true,
+          "classification": "non_native_contact_altloc_audited_not_irrelevant",
+          "observed_atoms_in_26A_control_box": [],
+          "state_admission": "blocked_unresolved_local_geometry_and_global_coherence",
+          "altloc_states": {
+            "A": {
+              "heavy_atom_records": 9,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "CD",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "CG",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "OE1",
+                  "altloc": "A"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "OE2",
+                  "altloc": "A"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            },
+            "B": {
+              "heavy_atom_records": 9,
+              "atom_keys": [
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "C",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "CA",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "CB",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "CD",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "CG",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "N",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "O",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "OE1",
+                  "altloc": "B"
+                },
+                {
+                  "chain": "A",
+                  "resname": "GLU",
+                  "resseq": "373",
+                  "inscode": "",
+                  "atom": "OE2",
+                  "altloc": "B"
+                }
+              ],
+              "occupancies": [
+                0.5
+              ],
+              "complete_expected_heavy_atoms": true,
+              "all_occupancies_positive": true,
+              "native_contact_pairs": []
+            }
+          }
+        }
+      ]
+    }
+  }
+}

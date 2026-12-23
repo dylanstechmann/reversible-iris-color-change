@@ -1,0 +1,2524 @@
+{
+  "schema": "reversible-iris-color-change/bace-pair-desk-run-index/1",
+  "campaign_id": "347ec4c4709c4541adba587da4e78375",
+  "blueprint_id": "e76067b152af423186516d038575e59b",
+  "workbench_source_commit": "6b53ce26f09ffa2bb0719815104c24ed3e2c95d1",
+  "summary": {
+    "total_runs": 31,
+    "search_runs": 22,
+    "search_complete": 19,
+    "search_partial": 3,
+    "compound_runs": 9,
+    "compound_complete": 9
+  },
+  "runs": [
+    {
+      "run_id": "0475f6964ac847598f0aa9c7f49404d6",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "compound",
+      "status": "complete",
+      "created_utc": "2026-12-15T08:07:15.348532+00:00",
+      "exact_query_or_name": "verubecestat",
+      "providers": [],
+      "provider_outcomes": [],
+      "summary": "1 database structures",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 2216,
+          "sha256": "e3dcc211acdca6a9cd8afa6d37d047af3297852bc534d32c478fb45b6f5abab4"
+        },
+        "parameters.json": {
+          "bytes": 177,
+          "sha256": "89b7ffe3303d696d07901d0e5dcb03fab5e57e1fc11f4fa20531bcf6df0d9356"
+        },
+        "result.json": {
+          "bytes": 1483,
+          "sha256": "b17a41537d4fefa26ef5bb072613b8f660e3bcc041d7d5abbd57075d41caed2d"
+        },
+        "manifest.json": {
+          "bytes": 1577,
+          "sha256": "99f95388f8e2ee447878f0e5b0b818f03ac3df7fa1938fc203d434ad4ffce1e3"
+        },
+        "pubchem-reference.json": {
+          "bytes": 537,
+          "sha256": "a6f92a6156f3c08147bb468215773fb104bea50016e162999d13bb0f69a8fd5f"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "bbe55fd57546eb4bbefcebf576d91212efcd54db7381d9fb7bef077c6633e13a",
+          "bytes": 255
+        },
+        "parameters.json": {
+          "sha256": "89b7ffe3303d696d07901d0e5dcb03fab5e57e1fc11f4fa20531bcf6df0d9356",
+          "bytes": 177
+        },
+        "pubchem-51352361.png": {
+          "sha256": "9d2eff045ed3b701aaa91ec7c812e118a998b43d3e42927a83b29ad6581b70a1",
+          "bytes": 17012
+        },
+        "pubchem-reference.json": {
+          "sha256": "a6f92a6156f3c08147bb468215773fb104bea50016e162999d13bb0f69a8fd5f",
+          "bytes": 537
+        },
+        "result.json": {
+          "sha256": "b17a41537d4fefa26ef5bb072613b8f660e3bcc041d7d5abbd57075d41caed2d",
+          "bytes": 1483
+        },
+        "submission.json": {
+          "sha256": "594e3707add1ed219c17a6671540e6480ff187b3692d19c02a0a60bf0f0087f3",
+          "bytes": 4479
+        }
+      }
+    },
+    {
+      "run_id": "0bc205e0e24e4dfbabeebee40e78d713",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:51:12.140229+00:00",
+      "exact_query_or_name": "BACE2 inhibitor PDB ligand human memapsin",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "730c8c6ad0e26257a72eee03acc59e4f2a431e47be88c1634ee3430909d293e5",
+          "receipt": "1797321072528932716_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 10,
+          "file": "europepmc.json",
+          "sha256": "ccc356a44e66d1daa73a5bb6cff194d910ac3d517b70a2b57b15e3a16bbce8e5",
+          "receipt": "1797321086709402511_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "b60c670879fa1bc171c691b62c2b1ec41647f79a2cc1a3374804e7c12154a922",
+          "receipt": "1797321087261113000_desk-fetch.json"
+        }
+      ],
+      "summary": "20 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 27030,
+          "sha256": "b535c80f14598139dac57a7e614f5591305d7c226802d527d851b0944f8505b5"
+        },
+        "parameters.json": {
+          "bytes": 269,
+          "sha256": "2ff2e9c3909f16ed9ec6052c75a9140958e474a3b618dc5d3d3fb2a9bd56da65"
+        },
+        "result.json": {
+          "bytes": 25544,
+          "sha256": "6e5718adaf19f884ec28e8a5dc3fdf368b7d6d081445e79c4fbd82eaddba4789"
+        },
+        "manifest.json": {
+          "bytes": 1813,
+          "sha256": "49976be721f13c62c08e46f3c7117492c8aceea58b2baf05b52d7cce46ad384a"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "29c4ac4b51c896251ad534b515470ab95067e7fbac78d9d40fbd8d7e692c7c71",
+          "bytes": 274
+        },
+        "europepmc.json": {
+          "sha256": "ccc356a44e66d1daa73a5bb6cff194d910ac3d517b70a2b57b15e3a16bbce8e5",
+          "bytes": 115455
+        },
+        "openalex.json": {
+          "sha256": "b60c670879fa1bc171c691b62c2b1ec41647f79a2cc1a3374804e7c12154a922",
+          "bytes": 420582
+        },
+        "parameters.json": {
+          "sha256": "2ff2e9c3909f16ed9ec6052c75a9140958e474a3b618dc5d3d3fb2a9bd56da65",
+          "bytes": 269
+        },
+        "pubmed.json": {
+          "sha256": "730c8c6ad0e26257a72eee03acc59e4f2a431e47be88c1634ee3430909d293e5",
+          "bytes": 1841
+        },
+        "result.json": {
+          "sha256": "6e5718adaf19f884ec28e8a5dc3fdf368b7d6d081445e79c4fbd82eaddba4789",
+          "bytes": 25544
+        },
+        "submission.json": {
+          "sha256": "a1a6e12731ec9acdf3a81e3b2a67e6e1964f8fb0efe6feb45b1e660ff8dde786",
+          "bytes": 4549
+        }
+      }
+    },
+    {
+      "run_id": "0f97ba4299b8464c8b3aad6985f9e915",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:54:32.599264+00:00",
+      "exact_query_or_name": "BACE1 BACE2 10s loop flap S1 pocket selectivity",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "7d94f5accb35ceb4a0d6fdb3e1cb969ce4cc77d5e35440d5cebe2c714bbdec10",
+          "receipt": "1797321272854314569_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 10,
+          "file": "europepmc.json",
+          "sha256": "cf744a77cf304534ebb570e41518369888e320fb2ef82afb3e7d04578f37e290",
+          "receipt": "1797321293033484987_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "efe65542c4c207d657b15edc508af34b35924e66ec812df99a1d41b9f40fa149",
+          "receipt": "1797321293693262865_desk-fetch.json"
+        }
+      ],
+      "summary": "20 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 28167,
+          "sha256": "0c0dd3fe1a28a037872f87a53f697856632392bfd1c3419a32ba2e20ff473faa"
+        },
+        "parameters.json": {
+          "bytes": 275,
+          "sha256": "0d0dd22b02c312a87c552e4681b5f70d74f9264661342cd0fbb1c5ffb2c08c97"
+        },
+        "result.json": {
+          "bytes": 26683,
+          "sha256": "13c15ea2dd52774c3bb16a82615d945b437e2bd33ff63eb8c9f5ac8743a4b4e3"
+        },
+        "manifest.json": {
+          "bytes": 1819,
+          "sha256": "ff09023353968be21b6e1bbf1fb0862dc08f29a9e5f233f8a9dc1bca024702e3"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "3122a7d2eb621c3a5fbe82bfff19b45916d2864d2312ec1d0f73759aefc758d4",
+          "bytes": 274
+        },
+        "europepmc.json": {
+          "sha256": "cf744a77cf304534ebb570e41518369888e320fb2ef82afb3e7d04578f37e290",
+          "bytes": 103503
+        },
+        "openalex.json": {
+          "sha256": "efe65542c4c207d657b15edc508af34b35924e66ec812df99a1d41b9f40fa149",
+          "bytes": 487826
+        },
+        "parameters.json": {
+          "sha256": "0d0dd22b02c312a87c552e4681b5f70d74f9264661342cd0fbb1c5ffb2c08c97",
+          "bytes": 275
+        },
+        "pubmed.json": {
+          "sha256": "7d94f5accb35ceb4a0d6fdb3e1cb969ce4cc77d5e35440d5cebe2c714bbdec10",
+          "bytes": 2726
+        },
+        "result.json": {
+          "sha256": "13c15ea2dd52774c3bb16a82615d945b437e2bd33ff63eb8c9f5ac8743a4b4e3",
+          "bytes": 26683
+        },
+        "submission.json": {
+          "sha256": "90bcc121d5c9d271699fc31b65a7ff70466aca17853305b9ac67f4d18b06d934",
+          "bytes": 4555
+        }
+      }
+    },
+    {
+      "run_id": "131c47df02784a9589613d644d3a9c58",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "partial",
+      "created_utc": "2026-12-15T07:46:18.456235+00:00",
+      "exact_query_or_name": "human BACE2 ligand bound crystal structure inhibitor",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "e46c6003cc531ef55d0ec031706ce8b8bf3265ba8af3a8d1792d6c8d8ec67d03",
+          "receipt": "1797320778747700833_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "error",
+          "error": "HTTP 503; provider did not return usable data"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "27bc1cf3a0e60bb2e182b196b94823ba2e85c6986ffc19991c1d448c957b6ebc",
+          "receipt": "1797320818627607854_desk-fetch.json"
+        }
+      ],
+      "summary": "10 source records; 2/3 providers succeeded",
+      "error": "HTTP 503; provider did not return usable data",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 7493,
+          "sha256": "862ef0e2256ab485e84e7cc955f13b249e4ef9404bbd662823f4ee0db6e90c1d"
+        },
+        "parameters.json": {
+          "bytes": 280,
+          "sha256": "f901dbb168dd0496e1e5cd888ea875b244df651d9910919d6d2048d4535ca4aa"
+        },
+        "result.json": {
+          "bytes": 6375,
+          "sha256": "c53f915c1484ba10e5e5ffdafe0959ddcde4c47c34570f3bb9359d3650c857c2"
+        },
+        "manifest.json": {
+          "bytes": 1686,
+          "sha256": "4ee54d79ca657825f927ccf078ed5453b14dd81444b5838137e514d136ae4cf5"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "552c35645a7261110ad3313bed19eaa669b67c15a7678cac2b8d6dc13e02cb0a",
+          "bytes": 273
+        },
+        "openalex.json": {
+          "sha256": "27bc1cf3a0e60bb2e182b196b94823ba2e85c6986ffc19991c1d448c957b6ebc",
+          "bytes": 492009
+        },
+        "parameters.json": {
+          "sha256": "f901dbb168dd0496e1e5cd888ea875b244df651d9910919d6d2048d4535ca4aa",
+          "bytes": 280
+        },
+        "pubmed.json": {
+          "sha256": "e46c6003cc531ef55d0ec031706ce8b8bf3265ba8af3a8d1792d6c8d8ec67d03",
+          "bytes": 4112
+        },
+        "result.json": {
+          "sha256": "c53f915c1484ba10e5e5ffdafe0959ddcde4c47c34570f3bb9359d3650c857c2",
+          "bytes": 6375
+        },
+        "submission.json": {
+          "sha256": "ef1c2051197c999c57af7775e2ef17c02a065bac8aae06b3e60167107faa29a0",
+          "bytes": 4560
+        }
+      }
+    },
+    {
+      "run_id": "1657e10825df4d76b134c40d81a2138e",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "compound",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:54:59.162939+00:00",
+      "exact_query_or_name": "NB-360",
+      "providers": [],
+      "provider_outcomes": [],
+      "summary": "1 database structures",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 2241,
+          "sha256": "84a51de6072bc6f0ba0ecb4217e709d36078bf080b85ee22ba882f0fe88d206d"
+        },
+        "parameters.json": {
+          "bytes": 171,
+          "sha256": "935a911b805bff412a0092dd23667eb7b59250e1d5148dad10c16f94005e3ec9"
+        },
+        "result.json": {
+          "bytes": 1514,
+          "sha256": "5e35aefbac80ba3658c82d44a2ad442e07704f88abd4c48351ee149ffafb97de"
+        },
+        "manifest.json": {
+          "bytes": 1571,
+          "sha256": "28a165a1e45d353ede9f3d57bc1eac49a658aad7472f1bef975429b11fe66aec"
+        },
+        "pubchem-reference.json": {
+          "bytes": 561,
+          "sha256": "76037850a0b673a4fe83ed379572424bd99a9cbf39e351d3122e4a6a635c738d"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "6541b33ae6eba618c097e7a56874b6a443584732c3a1904791c045aca0577e15",
+          "bytes": 255
+        },
+        "parameters.json": {
+          "sha256": "935a911b805bff412a0092dd23667eb7b59250e1d5148dad10c16f94005e3ec9",
+          "bytes": 171
+        },
+        "pubchem-66665322.png": {
+          "sha256": "d1e7d4f49a910857d3a5327f976a2439d530ee0262513f87960bf239d5313d16",
+          "bytes": 17086
+        },
+        "pubchem-reference.json": {
+          "sha256": "76037850a0b673a4fe83ed379572424bd99a9cbf39e351d3122e4a6a635c738d",
+          "bytes": 561
+        },
+        "result.json": {
+          "sha256": "5e35aefbac80ba3658c82d44a2ad442e07704f88abd4c48351ee149ffafb97de",
+          "bytes": 1514
+        },
+        "submission.json": {
+          "sha256": "1defc658b70bab95da3de4fb92db590900644af858ebd01094acc75440b02338",
+          "bytes": 4473
+        }
+      }
+    },
+    {
+      "run_id": "363a36ee33e345a79109c8f6d346395f",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:51:46.621310+00:00",
+      "exact_query_or_name": "BACE2 catalytic site flap residues selectivity mutagenesis",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "0dc1eaadba5466bb014ed39961859e8f39b8eed93c8566c9e945e390d34b2d84",
+          "receipt": "1797321106877388759_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 8,
+          "file": "europepmc.json",
+          "sha256": "e32eff3e28ac2319610540f16070132db03d8f482e7e62aa7005481935caf84e",
+          "receipt": "1797321113804286645_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "e03d76c274391a599a2c8c49298fd3948ec6501ddfa61b44e4549160a8dbff37",
+          "receipt": "1797321114295625552_desk-fetch.json"
+        }
+      ],
+      "summary": "18 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 18412,
+          "sha256": "1cda543d32990ead5ffa496f4416685e1ba6aa81f79981b3c94c76f6a7347ffd"
+        },
+        "parameters.json": {
+          "bytes": 286,
+          "sha256": "353edf833a4930e73b5571ff699384f73c4b7a5bec4ee2f455afe08709172078"
+        },
+        "result.json": {
+          "bytes": 16999,
+          "sha256": "f6314fbd2d72e6ee987e6e34441eccb2d37549b6acbabb6760e3bb03d3741a11"
+        },
+        "manifest.json": {
+          "bytes": 1829,
+          "sha256": "57953135cb7493b5f8f180bec7510c11bf24b7d4791980c8b6abff5ab1fe9bdb"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "1e26efa203eb43c240c0e37ca8c15e7718f538e66e8ba5d6e37e34698336a31f",
+          "bytes": 274
+        },
+        "europepmc.json": {
+          "sha256": "e32eff3e28ac2319610540f16070132db03d8f482e7e62aa7005481935caf84e",
+          "bytes": 64655
+        },
+        "openalex.json": {
+          "sha256": "e03d76c274391a599a2c8c49298fd3948ec6501ddfa61b44e4549160a8dbff37",
+          "bytes": 464800
+        },
+        "parameters.json": {
+          "sha256": "353edf833a4930e73b5571ff699384f73c4b7a5bec4ee2f455afe08709172078",
+          "bytes": 286
+        },
+        "pubmed.json": {
+          "sha256": "0dc1eaadba5466bb014ed39961859e8f39b8eed93c8566c9e945e390d34b2d84",
+          "bytes": 3081
+        },
+        "result.json": {
+          "sha256": "f6314fbd2d72e6ee987e6e34441eccb2d37549b6acbabb6760e3bb03d3741a11",
+          "bytes": 16999
+        },
+        "submission.json": {
+          "sha256": "90da1679f1cb85ba893c63ddaa01ad4e5b87117ce55cf06bb5559e258b4868a2",
+          "bytes": 4566
+        }
+      }
+    },
+    {
+      "run_id": "3d559c995df745279412ac5ad5b6ff71",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:47:51.727029+00:00",
+      "exact_query_or_name": "BACE2 selective inhibitor structure based design",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 10,
+          "file": "pubmed.json",
+          "sha256": "89c916edb03458bf787c02556ed2feb24760e621046a41b47d07c9637a9f1170",
+          "receipt": "1797320876508868115_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 10,
+          "file": "europepmc.json",
+          "sha256": "c183e06939ebd82aa1f0882387831e2b2945f11e43f688cae172a5a23f30a8da",
+          "receipt": "1797320908022552739_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "cbb0965311a8ae4ca18e7ef022062288460d168f3feb674284e215591d06e0ce",
+          "receipt": "1797320908473859321_desk-fetch.json"
+        }
+      ],
+      "summary": "30 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 43575,
+          "sha256": "91c79d4871fc14c4fe41f37904319ccf46643306844380a2041baf4e374f46c6"
+        },
+        "parameters.json": {
+          "bytes": 276,
+          "sha256": "b429b22a7e58f185764b1ba247d32280685714041f07aae66a12e3b9d375ebc2"
+        },
+        "result.json": {
+          "bytes": 41886,
+          "sha256": "9df76b6583a1069fc259fec203220c9843351e5ec1c017e2a5b6d7cd9fbea44b"
+        },
+        "manifest.json": {
+          "bytes": 1821,
+          "sha256": "05bd6c4bb6b3da33125d8efbd421823fbd434a826988f147e8069ff9dcc4a7f0"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "af710a256ac5de1f816e9818a440633318dfc376ed1a7e110cf9071ce3b48ce1",
+          "bytes": 274
+        },
+        "europepmc.json": {
+          "sha256": "c183e06939ebd82aa1f0882387831e2b2945f11e43f688cae172a5a23f30a8da",
+          "bytes": 130474
+        },
+        "openalex.json": {
+          "sha256": "cbb0965311a8ae4ca18e7ef022062288460d168f3feb674284e215591d06e0ce",
+          "bytes": 436303
+        },
+        "parameters.json": {
+          "sha256": "b429b22a7e58f185764b1ba247d32280685714041f07aae66a12e3b9d375ebc2",
+          "bytes": 276
+        },
+        "pubmed.json": {
+          "sha256": "89c916edb03458bf787c02556ed2feb24760e621046a41b47d07c9637a9f1170",
+          "bytes": 43726
+        },
+        "result.json": {
+          "sha256": "9df76b6583a1069fc259fec203220c9843351e5ec1c017e2a5b6d7cd9fbea44b",
+          "bytes": 41886
+        },
+        "submission.json": {
+          "sha256": "4a9191d62ff5477dbe66dc50a5c7eba3ac90902375c62d54c2517403c599ad58",
+          "bytes": 4556
+        }
+      }
+    },
+    {
+      "run_id": "422bd821e44b4ac8bec56e6d712a1b0b",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "compound",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:55:01.254762+00:00",
+      "exact_query_or_name": "PF-06751979",
+      "providers": [],
+      "provider_outcomes": [],
+      "summary": "1 database structures",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 2261,
+          "sha256": "78742875b433dedc87767c0cde3d8771ee298dd4472302bc5356b3540dbabc42"
+        },
+        "parameters.json": {
+          "bytes": 176,
+          "sha256": "bb2f9d1a3f752f81615647c563a55e995648b8d051b3f2fad1c2111ba75456ff"
+        },
+        "result.json": {
+          "bytes": 1529,
+          "sha256": "95c0ddf9983bb1d4f8cfdcf721bf237d52a724d5ebfc22b5c298fbbab1d73f21"
+        },
+        "manifest.json": {
+          "bytes": 1577,
+          "sha256": "d47bf14133a0dc7dacc314889ce534810562c3e869191643b402623b251c7567"
+        },
+        "pubchem-reference.json": {
+          "bytes": 572,
+          "sha256": "33f95043f62d402139bce33e147b3b7ee5f5b3f65fdaba5b749fefafec0199cc"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "540f3be1c99fa166237dfec0550e25566f07b547a3f78071044a51c939f19e50",
+          "bytes": 255
+        },
+        "parameters.json": {
+          "sha256": "bb2f9d1a3f752f81615647c563a55e995648b8d051b3f2fad1c2111ba75456ff",
+          "bytes": 176
+        },
+        "pubchem-118435360.png": {
+          "sha256": "c29936b9e7a190e5118ed9ba6de7cba7cccf6eb1256536b9d8288361805125cf",
+          "bytes": 17206
+        },
+        "pubchem-reference.json": {
+          "sha256": "33f95043f62d402139bce33e147b3b7ee5f5b3f65fdaba5b749fefafec0199cc",
+          "bytes": 572
+        },
+        "result.json": {
+          "sha256": "95c0ddf9983bb1d4f8cfdcf721bf237d52a724d5ebfc22b5c298fbbab1d73f21",
+          "bytes": 1529
+        },
+        "submission.json": {
+          "sha256": "035072556835efc30229872413dbc64b0ec9a88ddb8835dbab15e138171c3130",
+          "bytes": 4478
+        }
+      }
+    },
+    {
+      "run_id": "4675b01e6ea1485cbbf9e88cdae8640f",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:51:37.467061+00:00",
+      "exact_query_or_name": "BACE2 PMEL pigmentation lanabecestat NB-360 primary study",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "8c58a004749ef5425b93ea1aaefbf8933ba20e7bcd86828319442a27d8199526",
+          "receipt": "1797321097720564150_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 1,
+          "file": "europepmc.json",
+          "sha256": "5e0d9bb2d0a3fa1ff63682249600bf560c245bb796a27e2e624f5781d0ab25b1",
+          "receipt": "1797321099812168617_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 2,
+          "file": "openalex.json",
+          "sha256": "2b8e5edc81603867ebdd3361bd351866db109f812cb86cf74d5f1bad5c4d9fbb",
+          "receipt": "1797321100347637457_desk-fetch.json"
+        }
+      ],
+      "summary": "3 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 4724,
+          "sha256": "25d67668ba7d9d228212fa24fa4c8b94ecfa4b05a38fe43af28b768b90f6ca84"
+        },
+        "parameters.json": {
+          "bytes": 285,
+          "sha256": "9ac7a1628495c02760f37f773fb5fb41a7bcbaa23835ee3a72734ae532ab86c9"
+        },
+        "result.json": {
+          "bytes": 3781,
+          "sha256": "311eb5d9848a7300a00d0a5ceebacb35463c8436e7d0934c5c4f341b4d98b1c3"
+        },
+        "manifest.json": {
+          "bytes": 1827,
+          "sha256": "701ceaf55df41e236b4f43401b9d7b0d9706c5e849b30e73b67d17cafb3869ac"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "eb0e7e8acc1b1d8895d24c93b1eeb78679043e0d4b679e641be021ca9708ea56",
+          "bytes": 273
+        },
+        "europepmc.json": {
+          "sha256": "5e0d9bb2d0a3fa1ff63682249600bf560c245bb796a27e2e624f5781d0ab25b1",
+          "bytes": 30306
+        },
+        "openalex.json": {
+          "sha256": "2b8e5edc81603867ebdd3361bd351866db109f812cb86cf74d5f1bad5c4d9fbb",
+          "bytes": 143339
+        },
+        "parameters.json": {
+          "sha256": "9ac7a1628495c02760f37f773fb5fb41a7bcbaa23835ee3a72734ae532ab86c9",
+          "bytes": 285
+        },
+        "pubmed.json": {
+          "sha256": "8c58a004749ef5425b93ea1aaefbf8933ba20e7bcd86828319442a27d8199526",
+          "bytes": 2356
+        },
+        "result.json": {
+          "sha256": "311eb5d9848a7300a00d0a5ceebacb35463c8436e7d0934c5c4f341b4d98b1c3",
+          "bytes": 3781
+        },
+        "submission.json": {
+          "sha256": "4d414aba4257a4b6424f24ac93e2f80e9feabd8735be518aff9a80094d58d36c",
+          "bytes": 4565
+        }
+      }
+    },
+    {
+      "run_id": "4a82ef65f2ed47c9884e87a7a2af69a0",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "compound",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:55:02.298825+00:00",
+      "exact_query_or_name": "CNP520",
+      "providers": [],
+      "provider_outcomes": [],
+      "summary": "1 database structures",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 2289,
+          "sha256": "1814caace6fea12fffc34f2f74174aeed480767ab709ec5d56e44a7b85cc196f"
+        },
+        "parameters.json": {
+          "bytes": 171,
+          "sha256": "3c87458b802717aa55a276ac67841bc5668f430caed079c7d5ef5051dd6eb50d"
+        },
+        "result.json": {
+          "bytes": 1562,
+          "sha256": "db2746f65179b60204a407338be39017ef544fa7004c38c52699a6f70f5e44e1"
+        },
+        "manifest.json": {
+          "bytes": 1571,
+          "sha256": "ffbb6ff464691e3df252974a52c0036c6d5d96b220ffb540536353a6289d6820"
+        },
+        "pubchem-reference.json": {
+          "bytes": 599,
+          "sha256": "f176829178602d91439785ff692c333049e510020b073fc51454763c1c2af0bc"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "e41bf9daee2f0c86a4de056a8464a91ce1eecf12c8003bd4aa14dd6e3daf3452",
+          "bytes": 255
+        },
+        "parameters.json": {
+          "sha256": "3c87458b802717aa55a276ac67841bc5668f430caed079c7d5ef5051dd6eb50d",
+          "bytes": 171
+        },
+        "pubchem-88602735.png": {
+          "sha256": "8fb72020d6cfad162544ea36719c2cd906668482655819da1d2e1e02278d8dba",
+          "bytes": 17825
+        },
+        "pubchem-reference.json": {
+          "sha256": "f176829178602d91439785ff692c333049e510020b073fc51454763c1c2af0bc",
+          "bytes": 599
+        },
+        "result.json": {
+          "sha256": "db2746f65179b60204a407338be39017ef544fa7004c38c52699a6f70f5e44e1",
+          "bytes": 1562
+        },
+        "submission.json": {
+          "sha256": "4fee7890d395834ab1e6de6adec618793dc63e7b6916b14affd0c23ae7ef849b",
+          "bytes": 4473
+        }
+      }
+    },
+    {
+      "run_id": "4c1805fabf4d420380fd42c86900c1f3",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:51:41.534328+00:00",
+      "exact_query_or_name": "BACE1 selective inhibitor hypopigmentation PF-06751979 CNP520",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "06d932c9165d53d67f2cba8021334e564e350403fcfeb14867f19ed7ac215993",
+          "receipt": "1797321101766394082_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 2,
+          "file": "europepmc.json",
+          "sha256": "35d105d07de3472c55337a0920c7270a7bb3a23dbbc6439f3252e81ed72e9ccc",
+          "receipt": "1797321105170282732_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 5,
+          "file": "openalex.json",
+          "sha256": "cbce8e22ed2b3387828ba34d39914b348c9404e66b1e5be924221d55a5c9f5f0",
+          "receipt": "1797321105647514004_desk-fetch.json"
+        }
+      ],
+      "summary": "7 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 9022,
+          "sha256": "f6605fdf466ab4df337bf2b3c47dc44cd9780a424485a758c01a668ae8574018"
+        },
+        "parameters.json": {
+          "bytes": 289,
+          "sha256": "8148cc4c87d64876269cd1cb056399aabd72fbbeefc867f2349f4505b3921ee8"
+        },
+        "result.json": {
+          "bytes": 7953,
+          "sha256": "6b60e4b687ff72c06122aa44821fb60842c57067c1b38770b2920c3fb1450e54"
+        },
+        "manifest.json": {
+          "bytes": 1831,
+          "sha256": "adabf0d17c6a0a8e6c33eba49b1d64062dec4ec9c6b9087d7ec90f39e4515795"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "c98943c79e07736ef1ffd5d0599f1e9ac4033ff297c7996dae121200a484a6ff",
+          "bytes": 273
+        },
+        "europepmc.json": {
+          "sha256": "35d105d07de3472c55337a0920c7270a7bb3a23dbbc6439f3252e81ed72e9ccc",
+          "bytes": 27518
+        },
+        "openalex.json": {
+          "sha256": "cbce8e22ed2b3387828ba34d39914b348c9404e66b1e5be924221d55a5c9f5f0",
+          "bytes": 215538
+        },
+        "parameters.json": {
+          "sha256": "8148cc4c87d64876269cd1cb056399aabd72fbbeefc867f2349f4505b3921ee8",
+          "bytes": 289
+        },
+        "pubmed.json": {
+          "sha256": "06d932c9165d53d67f2cba8021334e564e350403fcfeb14867f19ed7ac215993",
+          "bytes": 3633
+        },
+        "result.json": {
+          "sha256": "6b60e4b687ff72c06122aa44821fb60842c57067c1b38770b2920c3fb1450e54",
+          "bytes": 7953
+        },
+        "submission.json": {
+          "sha256": "2ac3c2e24b35302bdd4e320b8d24c050a9c202d2bd2a6eb344cb717d1ee94dc7",
+          "bytes": 4569
+        }
+      }
+    },
+    {
+      "run_id": "527026f741614254842321a6c0725be2",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:48:29.156020+00:00",
+      "exact_query_or_name": "BACE1 BACE2 structural differences catalytic site flap selectivity",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "e7a6f2fb84d27ebbd994f84d2cb3d4199ae1539b4631779f5dd53e8d223b254a",
+          "receipt": "1797320909421140243_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 10,
+          "file": "europepmc.json",
+          "sha256": "85ba644896d3c8f8e2a950c3f8155927d87ae67f71696defe28a050133da199b",
+          "receipt": "1797320953419738888_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "be271806708ac28f908889cab762117021cbe7fbd607a5843517a2db3cd74af3",
+          "receipt": "1797320954556330379_desk-fetch.json"
+        }
+      ],
+      "summary": "20 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 28053,
+          "sha256": "532c1626b095f3b8e905ec394a6b5164b7fde7d74b771d81151538986c050ad2"
+        },
+        "parameters.json": {
+          "bytes": 294,
+          "sha256": "d8f8ba2f846ca5877f04b1946937e38ebce33c744ae34316d5613687a4bd28eb"
+        },
+        "result.json": {
+          "bytes": 26558,
+          "sha256": "4eea858d676b87c957b14e0e61cad5f4ba947f0c6926af6e8f4c0e02931a6d24"
+        },
+        "manifest.json": {
+          "bytes": 1838,
+          "sha256": "ec2e1e193004efc4edc7d65dc9984bd0c2ed7ad3cf895c138fe1c4d95c7cfe02"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "da098f3b0c23569c79201cd8cf88b8e091c6560c5c9e3f3e7d8017f130815713",
+          "bytes": 274
+        },
+        "europepmc.json": {
+          "sha256": "85ba644896d3c8f8e2a950c3f8155927d87ae67f71696defe28a050133da199b",
+          "bytes": 119702
+        },
+        "openalex.json": {
+          "sha256": "be271806708ac28f908889cab762117021cbe7fbd607a5843517a2db3cd74af3",
+          "bytes": 465802
+        },
+        "parameters.json": {
+          "sha256": "d8f8ba2f846ca5877f04b1946937e38ebce33c744ae34316d5613687a4bd28eb",
+          "bytes": 294
+        },
+        "pubmed.json": {
+          "sha256": "e7a6f2fb84d27ebbd994f84d2cb3d4199ae1539b4631779f5dd53e8d223b254a",
+          "bytes": 4233
+        },
+        "result.json": {
+          "sha256": "4eea858d676b87c957b14e0e61cad5f4ba947f0c6926af6e8f4c0e02931a6d24",
+          "bytes": 26558
+        },
+        "submission.json": {
+          "sha256": "85e765e5b31d1b910ed32a3d1877959153e0817e3aaafc6e9014552f48e7922d",
+          "bytes": 4574
+        }
+      }
+    },
+    {
+      "run_id": "62738f2dc59e4ecfa8590d7f9e3637ec",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "compound",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:55:00.209237+00:00",
+      "exact_query_or_name": "AM-6494",
+      "providers": [],
+      "provider_outcomes": [],
+      "summary": "1 database structures",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 2275,
+          "sha256": "97bc34589e4cb8ee1ca261e7cab85e4f02df532c953aeba7fc39f8e97a7e24b5"
+        },
+        "parameters.json": {
+          "bytes": 172,
+          "sha256": "37ff535f0b1bd8896e2acb98026cef0f3afaf3ce2549518ffed7629dc49c7c10"
+        },
+        "result.json": {
+          "bytes": 1547,
+          "sha256": "14c868788fb0d392be8c5c2ba50cc3db77fb6db002359e93210198e89502be99"
+        },
+        "manifest.json": {
+          "bytes": 1573,
+          "sha256": "5e40f0fa6f0eeba7446420ef15e87d848b4917fa8dda2c8185c5cec3fb2cba9f"
+        },
+        "pubchem-reference.json": {
+          "bytes": 586,
+          "sha256": "45cc6fa8fe600f8a07cdc8f19ec22c1fe70991f0aaaf50c1ef8fe96f295baf76"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "51d946f792c2b3314d542f7beb99e392982de9eff04d333dcf4bd70f021c72a5",
+          "bytes": 255
+        },
+        "parameters.json": {
+          "sha256": "37ff535f0b1bd8896e2acb98026cef0f3afaf3ce2549518ffed7629dc49c7c10",
+          "bytes": 172
+        },
+        "pubchem-118866105.png": {
+          "sha256": "b1e49fc76282fc154434f4ca6e425cb46b52d7a91b931b5196db53b4f5330a08",
+          "bytes": 16934
+        },
+        "pubchem-reference.json": {
+          "sha256": "45cc6fa8fe600f8a07cdc8f19ec22c1fe70991f0aaaf50c1ef8fe96f295baf76",
+          "bytes": 586
+        },
+        "result.json": {
+          "sha256": "14c868788fb0d392be8c5c2ba50cc3db77fb6db002359e93210198e89502be99",
+          "bytes": 1547
+        },
+        "submission.json": {
+          "sha256": "a589cfed708d05c2f06899b1c287d18d729c787986fbff7e53f483592a44424b",
+          "bytes": 4474
+        }
+      }
+    },
+    {
+      "run_id": "6f5b5428341c44c795debc29889f791b",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:52:06.887187+00:00",
+      "exact_query_or_name": "BACE1 BACE2 paired docking selectivity controls decoys",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "88d4581b7a94eeda7b7cc93826f22309f4996fbf98984153f3bead7cce6bc979",
+          "receipt": "1797321127137704459_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 1,
+          "file": "europepmc.json",
+          "sha256": "05a5da93d072af399211699a1687439c0bf5e7f9beb6bbc6850673d437f78a79",
+          "receipt": "1797321168605008359_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 7,
+          "file": "openalex.json",
+          "sha256": "de75676d4cd4492fbecb4dc2398fb0d1bbf26f1c930776bb82fad65e9f69e36e",
+          "receipt": "1797321169087493187_desk-fetch.json"
+        }
+      ],
+      "summary": "8 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 6333,
+          "sha256": "8948b62811a5cdfbd58b4ac03617c58adbf343dbdde6c373597b380b31ad66fc"
+        },
+        "parameters.json": {
+          "bytes": 282,
+          "sha256": "9c97f87671953a170d81bfaf300bfaba5d9c8ad5334f4f9f6ae7ccef02e1ee9d"
+        },
+        "result.json": {
+          "bytes": 5259,
+          "sha256": "e38959852d3c0052191a5de6fe68d0a16bb2c1518a9162fb13150706774a59d3"
+        },
+        "manifest.json": {
+          "bytes": 1823,
+          "sha256": "3d3bcc52087426a34e506e0caa168fabff24f7a027ea1b3ba2994d3aaf5c775f"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "22dc8e5542f1f29f353f4dd95f708eda11cbff2d80962a08deacb13d6db47be4",
+          "bytes": 273
+        },
+        "europepmc.json": {
+          "sha256": "05a5da93d072af399211699a1687439c0bf5e7f9beb6bbc6850673d437f78a79",
+          "bytes": 3528
+        },
+        "openalex.json": {
+          "sha256": "de75676d4cd4492fbecb4dc2398fb0d1bbf26f1c930776bb82fad65e9f69e36e",
+          "bytes": 270245
+        },
+        "parameters.json": {
+          "sha256": "9c97f87671953a170d81bfaf300bfaba5d9c8ad5334f4f9f6ae7ccef02e1ee9d",
+          "bytes": 282
+        },
+        "pubmed.json": {
+          "sha256": "88d4581b7a94eeda7b7cc93826f22309f4996fbf98984153f3bead7cce6bc979",
+          "bytes": 4012
+        },
+        "result.json": {
+          "sha256": "e38959852d3c0052191a5de6fe68d0a16bb2c1518a9162fb13150706774a59d3",
+          "bytes": 5259
+        },
+        "submission.json": {
+          "sha256": "2e27de04015e19819736acdf218749d0a54c4ef0f475771ac0321a74926e01d1",
+          "bytes": 4562
+        }
+      }
+    },
+    {
+      "run_id": "76d83045421943248605a4777c7fcc0f",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:52:49.370924+00:00",
+      "exact_query_or_name": "BACE1 validated redocking protocol native ligand RMSD",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "2780254121fe8bb6af40f8b21ccedf3b36ce54f05b47ca947472ba02ecf6e87d",
+          "receipt": "1797321169589384967_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 10,
+          "file": "europepmc.json",
+          "sha256": "7a9ac2fd5433f8aaf57c39f63cc603bb04bfc15b8bd97fc2402b5020495a7de0",
+          "receipt": "1797321191347038892_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "a0bfdc01f18a9526a73b3fe146960eaef796255837cfdece41af4666949cef01",
+          "receipt": "1797321191824817049_desk-fetch.json"
+        }
+      ],
+      "summary": "20 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 32828,
+          "sha256": "2bb94eefc8488da2447bb838e65121329661bebb791becd22051fac70b765ace"
+        },
+        "parameters.json": {
+          "bytes": 281,
+          "sha256": "4a4a8bfe18b9b57fe0b9b9fdb8c332e243339343763979bbd00b3ba82feb9313"
+        },
+        "result.json": {
+          "bytes": 31358,
+          "sha256": "92a43a93359c1a61909989eba9aa5f8ee87db550dddf50c4efe9ed7cfdcf9fd8"
+        },
+        "manifest.json": {
+          "bytes": 1825,
+          "sha256": "4aea2e6574c72b13bf307afcabb2f4a047f42d6608dd8d06dd07e7d8d8e71f12"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "9fcda880d99e62a96e02d966b27a197cbed2141fe61ec00dbac09ae753a1954e",
+          "bytes": 274
+        },
+        "europepmc.json": {
+          "sha256": "7a9ac2fd5433f8aaf57c39f63cc603bb04bfc15b8bd97fc2402b5020495a7de0",
+          "bytes": 128298
+        },
+        "openalex.json": {
+          "sha256": "a0bfdc01f18a9526a73b3fe146960eaef796255837cfdece41af4666949cef01",
+          "bytes": 409507
+        },
+        "parameters.json": {
+          "sha256": "4a4a8bfe18b9b57fe0b9b9fdb8c332e243339343763979bbd00b3ba82feb9313",
+          "bytes": 281
+        },
+        "pubmed.json": {
+          "sha256": "2780254121fe8bb6af40f8b21ccedf3b36ce54f05b47ca947472ba02ecf6e87d",
+          "bytes": 3178
+        },
+        "result.json": {
+          "sha256": "92a43a93359c1a61909989eba9aa5f8ee87db550dddf50c4efe9ed7cfdcf9fd8",
+          "bytes": 31358
+        },
+        "submission.json": {
+          "sha256": "ef901bb2fe784d13daadc70571638fc0c02b5f97d3fe371b8d83eaaa597d354a",
+          "bytes": 4561
+        }
+      }
+    },
+    {
+      "run_id": "7a15f8e90822450d94530eb47aec7ec9",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:50:08.372824+00:00",
+      "exact_query_or_name": "PF-06751979 BACE1 crystal structure",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "a0325c98c11be91cf8f9c3fb1dd8c577f8d67b9e4e20319ee68c6c34b18fc34c",
+          "receipt": "1797321008617612091_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 4,
+          "file": "europepmc.json",
+          "sha256": "24ee2993fbb5ff0bcd1982cac6b86f242ce99b4188297b7884f9438bbac4f38b",
+          "receipt": "1797321032861796213_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 6,
+          "file": "openalex.json",
+          "sha256": "17b10d27312a9f0e9aa34db5ec9bd20e083d36f6fb329c96a003ed662a715bef",
+          "receipt": "1797321033353965824_desk-fetch.json"
+        }
+      ],
+      "summary": "10 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 14279,
+          "sha256": "bf8ee4187dd6623c04c7eb8d8a112269025992d85f81599b4938dea90de7dadd"
+        },
+        "parameters.json": {
+          "bytes": 263,
+          "sha256": "060d1d407afef5460008044d7a73928df949aad38641110a15d9cbf21aaffa5f"
+        },
+        "result.json": {
+          "bytes": 13145,
+          "sha256": "2d140d26d40761f7c98a0e0b53041a48d788b49ca5990598c0f4d189cdcf4f68"
+        },
+        "manifest.json": {
+          "bytes": 1806,
+          "sha256": "44e55e8ffe35dee688ef8d6c6d2b62763ca9ddf4953823d01b64e191dfe4da03"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "5ee68fd49f11b31503aa0af22f76d7d574334f09adc7fa30f9a2976243c0d02c",
+          "bytes": 274
+        },
+        "europepmc.json": {
+          "sha256": "24ee2993fbb5ff0bcd1982cac6b86f242ce99b4188297b7884f9438bbac4f38b",
+          "bytes": 50816
+        },
+        "openalex.json": {
+          "sha256": "17b10d27312a9f0e9aa34db5ec9bd20e083d36f6fb329c96a003ed662a715bef",
+          "bytes": 273420
+        },
+        "parameters.json": {
+          "sha256": "060d1d407afef5460008044d7a73928df949aad38641110a15d9cbf21aaffa5f",
+          "bytes": 263
+        },
+        "pubmed.json": {
+          "sha256": "a0325c98c11be91cf8f9c3fb1dd8c577f8d67b9e4e20319ee68c6c34b18fc34c",
+          "bytes": 3070
+        },
+        "result.json": {
+          "sha256": "2d140d26d40761f7c98a0e0b53041a48d788b49ca5990598c0f4d189cdcf4f68",
+          "bytes": 13145
+        },
+        "submission.json": {
+          "sha256": "7bf7f6a46f76b5c66a4a50d002c5c4e39281691801adf80c504cf4dd50da6897",
+          "bytes": 4543
+        }
+      }
+    },
+    {
+      "run_id": "80b8cae008bf4c93a3403b3404e88b50",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:53:12.653353+00:00",
+      "exact_query_or_name": "BACE2 PMEL human melanocyte depigmentation recovery",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 1,
+          "file": "pubmed.json",
+          "sha256": "718d680ff049d3d49fa630c27d62474866440526bb8d009ec359b42905139cf7",
+          "receipt": "1797321193078811461_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 2,
+          "file": "europepmc.json",
+          "sha256": "bc1689cceb55609c59ed26abebc96f709868f79a9ba0ba06cfd2d073e61a64e9",
+          "receipt": "1797321229073831078_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 5,
+          "file": "openalex.json",
+          "sha256": "91ed7789aedf4c43151d5037a516a42870ca239595ffe7821310d254f1a82e07",
+          "receipt": "1797321229572497554_desk-fetch.json"
+        }
+      ],
+      "summary": "8 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 12561,
+          "sha256": "75ccf1e1f67178e841b69211030a2c4e1b685b829849f796e92b92c93f0172c6"
+        },
+        "parameters.json": {
+          "bytes": 279,
+          "sha256": "da60524396915c8006aad743fcec1696493647522cb620e2746eac9ae8070d71"
+        },
+        "result.json": {
+          "bytes": 11490,
+          "sha256": "4c113c4803d362a497a049185cdf14853a554f2910f120649418654c5a571a8c"
+        },
+        "manifest.json": {
+          "bytes": 1822,
+          "sha256": "db5fdade4dd8ba9a3bcf5b421ccfd726b946ea82916f2073101a3c881a83437e"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "91fb31d11b6038a5f81654cfe1f81322460e6866697615df4df2f85a30a5c2f1",
+          "bytes": 273
+        },
+        "europepmc.json": {
+          "sha256": "bc1689cceb55609c59ed26abebc96f709868f79a9ba0ba06cfd2d073e61a64e9",
+          "bytes": 35545
+        },
+        "openalex.json": {
+          "sha256": "91ed7789aedf4c43151d5037a516a42870ca239595ffe7821310d254f1a82e07",
+          "bytes": 223082
+        },
+        "parameters.json": {
+          "sha256": "da60524396915c8006aad743fcec1696493647522cb620e2746eac9ae8070d71",
+          "bytes": 279
+        },
+        "pubmed.json": {
+          "sha256": "718d680ff049d3d49fa630c27d62474866440526bb8d009ec359b42905139cf7",
+          "bytes": 5452
+        },
+        "result.json": {
+          "sha256": "4c113c4803d362a497a049185cdf14853a554f2910f120649418654c5a571a8c",
+          "bytes": 11490
+        },
+        "submission.json": {
+          "sha256": "7f1b548b2e26ca62a8f5ab80689607d82bf95ca3134c14d5468d154137b50cd1",
+          "bytes": 4559
+        }
+      }
+    },
+    {
+      "run_id": "833532f5e6b841a6908825efe575cada",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:51:54.734990+00:00",
+      "exact_query_or_name": "BACE1 closed open flap BACE2 selectivity inhibitor",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "0309c36879a5b265f25fbf096ccca9aa8c7be475ddaa47b9f18743f3adff6004",
+          "receipt": "1797321114995435745_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 10,
+          "file": "europepmc.json",
+          "sha256": "c8052ca25574e8f9872eb4e5b5a4dc3c270bd5928f48b8884361a67a8bdd0031",
+          "receipt": "1797321125204494082_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "1023159b53199433a76a1ce6b65ddbd6453e62f5aacadb91e993062951396083",
+          "receipt": "1797321125751836375_desk-fetch.json"
+        }
+      ],
+      "summary": "20 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 26473,
+          "sha256": "3718b17a737f96729a6e9a59efd5e0f94837a4a3b53eb3721607bb9292ba112c"
+        },
+        "parameters.json": {
+          "bytes": 278,
+          "sha256": "66ab2c2784ac98a5f93d008da865a340766d25d21adac3107dd361781a4ed977"
+        },
+        "result.json": {
+          "bytes": 24990,
+          "sha256": "746401b7747dc21f04beaf635192145a14310d884f853af193e44e4febaae382"
+        },
+        "manifest.json": {
+          "bytes": 1822,
+          "sha256": "a24d57e050e10ad146f53a5d3646ff1d7e924c5a669ae673ac537c0d295982f5"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "c636a52943955bc793b74c872316c1e0a3bb0a637eb9f290c982a47ae819248f",
+          "bytes": 274
+        },
+        "europepmc.json": {
+          "sha256": "c8052ca25574e8f9872eb4e5b5a4dc3c270bd5928f48b8884361a67a8bdd0031",
+          "bytes": 104279
+        },
+        "openalex.json": {
+          "sha256": "1023159b53199433a76a1ce6b65ddbd6453e62f5aacadb91e993062951396083",
+          "bytes": 395753
+        },
+        "parameters.json": {
+          "sha256": "66ab2c2784ac98a5f93d008da865a340766d25d21adac3107dd361781a4ed977",
+          "bytes": 278
+        },
+        "pubmed.json": {
+          "sha256": "0309c36879a5b265f25fbf096ccca9aa8c7be475ddaa47b9f18743f3adff6004",
+          "bytes": 3580
+        },
+        "result.json": {
+          "sha256": "746401b7747dc21f04beaf635192145a14310d884f853af193e44e4febaae382",
+          "bytes": 24990
+        },
+        "submission.json": {
+          "sha256": "b4d4add58698d0f825772f1c6d7334164b5a8aa88944fb1c9badf14422c03ba5",
+          "bytes": 4558
+        }
+      }
+    },
+    {
+      "run_id": "8ebc3017d27d4d6c855c6aaf15947c2d",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:54:08.293130+00:00",
+      "exact_query_or_name": "BACE2 selective inhibitor co-crystal structure analog",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "f8cf58eeece7f35a9eff015b0ccce74103114b04898a029539c4edc4f787da97",
+          "receipt": "1797321248541445854_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 10,
+          "file": "europepmc.json",
+          "sha256": "0f1a03b264d6a4ff920d7ab92d5e244a7b2a38d123657a135dfd4f8f98b45371",
+          "receipt": "1797321271554291094_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "2d4860642dfb87779aadcb93b08578195f0ab096015e4e2a1979280ef2308fab",
+          "receipt": "1797321272174101886_desk-fetch.json"
+        }
+      ],
+      "summary": "20 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 27506,
+          "sha256": "9a855be9de30a26f3ed7fd8e451ab950f05209d7fa77f73cc8cad8220bf06d88"
+        },
+        "parameters.json": {
+          "bytes": 281,
+          "sha256": "dae8617ee3c00a03a8e2fe10fbf5003925211a30c1fa2b68e9bef37f0d851c90"
+        },
+        "result.json": {
+          "bytes": 26026,
+          "sha256": "ed4c5794f16067a10a3228f6371802cfbe83534ac8019715ba632e677f882630"
+        },
+        "manifest.json": {
+          "bytes": 1825,
+          "sha256": "83e9830a8676dbefb10a3e85913e5a33e7ae873c9872f7c15d5c66762f367f35"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "55a324869f064b69a5b03898085997f31dc5571f6358a078796b8ce2fd193015",
+          "bytes": 274
+        },
+        "europepmc.json": {
+          "sha256": "0f1a03b264d6a4ff920d7ab92d5e244a7b2a38d123657a135dfd4f8f98b45371",
+          "bytes": 167907
+        },
+        "openalex.json": {
+          "sha256": "2d4860642dfb87779aadcb93b08578195f0ab096015e4e2a1979280ef2308fab",
+          "bytes": 425402
+        },
+        "parameters.json": {
+          "sha256": "dae8617ee3c00a03a8e2fe10fbf5003925211a30c1fa2b68e9bef37f0d851c90",
+          "bytes": 281
+        },
+        "pubmed.json": {
+          "sha256": "f8cf58eeece7f35a9eff015b0ccce74103114b04898a029539c4edc4f787da97",
+          "bytes": 3693
+        },
+        "result.json": {
+          "sha256": "ed4c5794f16067a10a3228f6371802cfbe83534ac8019715ba632e677f882630",
+          "bytes": 26026
+        },
+        "submission.json": {
+          "sha256": "fc9bcf97c8da8827678add1718e55285e6ada71e457193313f20c9aad30c4df2",
+          "bytes": 4561
+        }
+      }
+    },
+    {
+      "run_id": "934810e778dc4951ba83f9301028f45f",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:49:35.962120+00:00",
+      "exact_query_or_name": "NB-360 BACE1 BACE2 crystal structure",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "3a95fa6c8eff42f71a3ed8376f62a9aa7c465e6604bb0ad92bbe1583482ee0c3",
+          "receipt": "1797320976195761016_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 6,
+          "file": "europepmc.json",
+          "sha256": "bfbb807ca5399c0c6405bd52079e33cfb88aa14b228b6a7df76cf8f509c6ba31",
+          "receipt": "1797320989198363743_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "732bf0cdb86f511c24defe88b8be11ce04468de15f4ec9c919700e528f3350d0",
+          "receipt": "1797320989653270945_desk-fetch.json"
+        }
+      ],
+      "summary": "16 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 17950,
+          "sha256": "f35a5eab2fd5d6b73355fba0acd5921505d609625e1a237cb5a8e566b36b4ae6"
+        },
+        "parameters.json": {
+          "bytes": 264,
+          "sha256": "54f7cd796ad1381cb4f7db2e97be283387f34595e3899b9ac146b2efaa6a08eb"
+        },
+        "result.json": {
+          "bytes": 16627,
+          "sha256": "7b332434f0b6de6151ffd5fc388e1415d850ef20830b65806ccf47eb0f479866"
+        },
+        "manifest.json": {
+          "bytes": 1807,
+          "sha256": "16de7948e0e58140bc2cafddf3390d23beb0a530cb08ebeb39c7f8da542c599d"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "2e8f83ce81d98b38fe26d6978828e290d37e936fa7df415cfe6b69145290cd63",
+          "bytes": 274
+        },
+        "europepmc.json": {
+          "sha256": "bfbb807ca5399c0c6405bd52079e33cfb88aa14b228b6a7df76cf8f509c6ba31",
+          "bytes": 90435
+        },
+        "openalex.json": {
+          "sha256": "732bf0cdb86f511c24defe88b8be11ce04468de15f4ec9c919700e528f3350d0",
+          "bytes": 424283
+        },
+        "parameters.json": {
+          "sha256": "54f7cd796ad1381cb4f7db2e97be283387f34595e3899b9ac146b2efaa6a08eb",
+          "bytes": 264
+        },
+        "pubmed.json": {
+          "sha256": "3a95fa6c8eff42f71a3ed8376f62a9aa7c465e6604bb0ad92bbe1583482ee0c3",
+          "bytes": 3061
+        },
+        "result.json": {
+          "sha256": "7b332434f0b6de6151ffd5fc388e1415d850ef20830b65806ccf47eb0f479866",
+          "bytes": 16627
+        },
+        "submission.json": {
+          "sha256": "bb09fb7d387f8d59f6ab99990e45bbf16e8577adf6b1079c2d16020edd12f078",
+          "bytes": 4544
+        }
+      }
+    },
+    {
+      "run_id": "967c45e19afe48b9af2032a2b114dedb",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:49:50.143747+00:00",
+      "exact_query_or_name": "AM-6494 BACE1 crystal structure",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "844b669358d5b930ead8ef8330512212743148c5824e93f9a02be1ae24837c60",
+          "receipt": "1797320990346557315_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 4,
+          "file": "europepmc.json",
+          "sha256": "834e0e5a570080323036d8bbf282e579c31aaf77008e24a18f8ad779a1e65578",
+          "receipt": "1797321007563579419_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "f7cd61e21f0d3df5ee2e372e2331d43fbf2928689924342a21792f9f48f64007",
+          "receipt": "1797321008081940911_desk-fetch.json"
+        }
+      ],
+      "summary": "14 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 15031,
+          "sha256": "299f53f1fd434e435ba01aca5546134dff52cbc9f30507bf6ed650044e730996"
+        },
+        "parameters.json": {
+          "bytes": 259,
+          "sha256": "95bc18f1444e04e78669456ecb2a8aaa53a0fbc5f78f1c7212ce5fbdcbbf9e8d"
+        },
+        "result.json": {
+          "bytes": 13785,
+          "sha256": "6dfcf75c7a07414f75eeb945ce8649d333a0306145aca93d8e0c964d338e4a30"
+        },
+        "manifest.json": {
+          "bytes": 1802,
+          "sha256": "010c13de5eb17470ec623336b61ed3cb24db8e9ca9e91bd75adc38a6762b842c"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "86560d1e24f3db8c0670519005f3d4999fbeb9b2f0c1189aa0ba68fc31dba0f2",
+          "bytes": 274
+        },
+        "europepmc.json": {
+          "sha256": "834e0e5a570080323036d8bbf282e579c31aaf77008e24a18f8ad779a1e65578",
+          "bytes": 32186
+        },
+        "openalex.json": {
+          "sha256": "f7cd61e21f0d3df5ee2e372e2331d43fbf2928689924342a21792f9f48f64007",
+          "bytes": 416389
+        },
+        "parameters.json": {
+          "sha256": "95bc18f1444e04e78669456ecb2a8aaa53a0fbc5f78f1c7212ce5fbdcbbf9e8d",
+          "bytes": 259
+        },
+        "pubmed.json": {
+          "sha256": "844b669358d5b930ead8ef8330512212743148c5824e93f9a02be1ae24837c60",
+          "bytes": 2818
+        },
+        "result.json": {
+          "sha256": "6dfcf75c7a07414f75eeb945ce8649d333a0306145aca93d8e0c964d338e4a30",
+          "bytes": 13785
+        },
+        "submission.json": {
+          "sha256": "c8c7d267d993c069f91e23ea6db81c2f765e8d5e3f0ae35c4f8dac744d603489",
+          "bytes": 4539
+        }
+      }
+    },
+    {
+      "run_id": "aa9637f7f6604e67910206a975a04077",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "compound",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:54:54.858705+00:00",
+      "exact_query_or_name": "lanabecestat",
+      "providers": [],
+      "provider_outcomes": [],
+      "summary": "1 database structures",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 2082,
+          "sha256": "f284cb396eb9d1f8fecce8ae909cef8ea1461db4030cf9629d7caee25498e14c"
+        },
+        "parameters.json": {
+          "bytes": 177,
+          "sha256": "a4725b877d9c4683e7c76b3b54cd8aaf8abe55901d4805b890b8c81dcd2b5307"
+        },
+        "result.json": {
+          "bytes": 1351,
+          "sha256": "26314cb9aa88bdec6967bb4ea8e8abbe0410bf0bf24cf5d42d30ceba977b8b99"
+        },
+        "manifest.json": {
+          "bytes": 1577,
+          "sha256": "840b91078cb372e18b90df611e707bf2c5116a551c335963f6a378cb130f6ce9"
+        },
+        "pubchem-reference.json": {
+          "bytes": 398,
+          "sha256": "12c6f28b23fbc459911a4f746d125d0c0791d69578d98c01d93b515ab9a5d5f6"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "720857fbb42fbcb3d7c1bd08f1ca160c1743f938841c4438081dd85e49acf7db",
+          "bytes": 255
+        },
+        "parameters.json": {
+          "sha256": "a4725b877d9c4683e7c76b3b54cd8aaf8abe55901d4805b890b8c81dcd2b5307",
+          "bytes": 177
+        },
+        "pubchem-67979346.png": {
+          "sha256": "b3dbf97c568c1c2cf2ee24ce8226db5e21fb571485e40bb05f13493f1de3d93b",
+          "bytes": 15677
+        },
+        "pubchem-reference.json": {
+          "sha256": "12c6f28b23fbc459911a4f746d125d0c0791d69578d98c01d93b515ab9a5d5f6",
+          "bytes": 398
+        },
+        "result.json": {
+          "sha256": "26314cb9aa88bdec6967bb4ea8e8abbe0410bf0bf24cf5d42d30ceba977b8b99",
+          "bytes": 1351
+        },
+        "submission.json": {
+          "sha256": "40807f619a95e29c469ea6765f3da7d3b0c229305f1b2bedae2aa434fd3ce473",
+          "bytes": 4479
+        }
+      }
+    },
+    {
+      "run_id": "aad38d93f9e7473dbdea0ebd2f4b090d",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "partial",
+      "created_utc": "2026-12-15T07:50:33.682178+00:00",
+      "exact_query_or_name": "CNP520 umibecestat BACE1 crystal structure",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "83af7f382be7b1e66656550d185d5011555ea03d791067a53b470b4575465d28",
+          "receipt": "1797321033965035823_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "error",
+          "error": "Network timeout or connection failure"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "35fb8985c3b4545f12cf1173450ee471da8f554588a0a01729a60cef90e3ead9",
+          "receipt": "1797321071411193812_desk-fetch.json"
+        }
+      ],
+      "summary": "10 source records; 2/3 providers succeeded",
+      "error": "Network timeout or connection failure",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 7430,
+          "sha256": "4f21007d9d46f43391cbefa69ecd92845b15d6e460a05d345ca4245d20ecd136"
+        },
+        "parameters.json": {
+          "bytes": 270,
+          "sha256": "a7f8e065d44b244d76e027bc3839198fc49d1d6fae91e7141e8cc77a3c3f37c5"
+        },
+        "result.json": {
+          "bytes": 6322,
+          "sha256": "45acfc829007e37c7196591ebe0620c80bc2289100ec5dd47461348f2fa308ea"
+        },
+        "manifest.json": {
+          "bytes": 1676,
+          "sha256": "cfe087812cef8556d289ff01b6d7bbfc70aaba68139a2b889fa869e453b424e3"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "b079e28622839477b2ff5da6122067b94a56e3b6f73e53cbf3d8b754c8a440c6",
+          "bytes": 273
+        },
+        "openalex.json": {
+          "sha256": "35fb8985c3b4545f12cf1173450ee471da8f554588a0a01729a60cef90e3ead9",
+          "bytes": 406677
+        },
+        "parameters.json": {
+          "sha256": "a7f8e065d44b244d76e027bc3839198fc49d1d6fae91e7141e8cc77a3c3f37c5",
+          "bytes": 270
+        },
+        "pubmed.json": {
+          "sha256": "83af7f382be7b1e66656550d185d5011555ea03d791067a53b470b4575465d28",
+          "bytes": 3273
+        },
+        "result.json": {
+          "sha256": "45acfc829007e37c7196591ebe0620c80bc2289100ec5dd47461348f2fa308ea",
+          "bytes": 6322
+        },
+        "submission.json": {
+          "sha256": "09093084f6249120cc6159832106ef83a93ecf984dad7166cde417d911ebf991",
+          "bytes": 4550
+        }
+      }
+    },
+    {
+      "run_id": "b84d86afb849450c9121704ad0cbb16b",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "compound",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:57:48.487208+00:00",
+      "exact_query_or_name": "N-{3-[(2S,5R)-6-amino-2-(fluoromethyl)-5-(methanesulfonyl)-5-methyl-2,3,4,5-tetrahydropyridin-2-yl]-4-fluorophenyl}-6-methoxypyrimidine-4-carboxamide",
+      "providers": [],
+      "provider_outcomes": [],
+      "summary": "1 database structures",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 2682,
+          "sha256": "5108462cf1fbb988efb5a9afaf0af4d9156a0e2b1d7a98e6ce531b89f73e1fa5"
+        },
+        "parameters.json": {
+          "bytes": 314,
+          "sha256": "f9ff98439cf39ff715c6f11d8d5a5a3fb0c73327e55d5d0a1ca241d6cba42096"
+        },
+        "result.json": {
+          "bytes": 1812,
+          "sha256": "18507938b394b61725cebe9cdf5d28ad6359bd52ce2206c618d64edaa96d19a7"
+        },
+        "manifest.json": {
+          "bytes": 1715,
+          "sha256": "dea8a7e5aec25a043b2d38218958a1c608be993a61017490743f744769874aef"
+        },
+        "pubchem-reference.json": {
+          "bytes": 712,
+          "sha256": "fc9407b23b714ac3a1b25bc4600a2f29ece31765e78744857e3a06fbf24abec7"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "e2a35749d3d9659a2dd820bbf315b718dd8acc1d348111835e9d52457f1b9611",
+          "bytes": 255
+        },
+        "parameters.json": {
+          "sha256": "f9ff98439cf39ff715c6f11d8d5a5a3fb0c73327e55d5d0a1ca241d6cba42096",
+          "bytes": 314
+        },
+        "pubchem-156612913.png": {
+          "sha256": "367547a874c24888eb6c9a9a27f6f71aa1d4f4417729a2bd42b1f1f55976c979",
+          "bytes": 21476
+        },
+        "pubchem-reference.json": {
+          "sha256": "fc9407b23b714ac3a1b25bc4600a2f29ece31765e78744857e3a06fbf24abec7",
+          "bytes": 712
+        },
+        "result.json": {
+          "sha256": "18507938b394b61725cebe9cdf5d28ad6359bd52ce2206c618d64edaa96d19a7",
+          "bytes": 1812
+        },
+        "submission.json": {
+          "sha256": "f7d5fc9cc19536215f8a5a7871482ac3257312782caf55e3eb22c3c570760e9c",
+          "bytes": 4616
+        }
+      }
+    },
+    {
+      "run_id": "d685c15189354d8889ca948020ad28fa",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "partial",
+      "created_utc": "2026-12-15T07:46:58.928502+00:00",
+      "exact_query_or_name": "BACE2 memapsin 1 X-ray structure inhibitor flap",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "db6a85a2011df13e5b8879132366fbbe0962ca88fcd90fcfca2ee1cc6fd4de68",
+          "receipt": "1797320819194759878_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "error",
+          "error": "Network timeout or connection failure"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "9a3521ab8aff847eb472f737f3c9b36f9786ae311ba0c2861a21c12bf64dbc48",
+          "receipt": "1797320870528873239_desk-fetch.json"
+        }
+      ],
+      "summary": "10 source records; 2/3 providers succeeded",
+      "error": "Network timeout or connection failure",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 7740,
+          "sha256": "9ba0dbb6232a07fe904f42581851d289da6dca709efa0e095e2ee00b4aff3ed3"
+        },
+        "parameters.json": {
+          "bytes": 275,
+          "sha256": "a65e570049b080933f8a9e2dc1b153f28a435432247f5a1c86a636dd050dc158"
+        },
+        "result.json": {
+          "bytes": 6627,
+          "sha256": "cc104f118cc00a70268c3102f3a9d4b97c9fbbcc9ad42e1c8556c0e3e3442a25"
+        },
+        "manifest.json": {
+          "bytes": 1681,
+          "sha256": "3c2340cff493244ef8752428a4a16c4737dfbaf510f38cadc62e48d365db9103"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "1dc871a283e71f8bccc5c92562e8be4f486fba221e5878b9fc660ddb5a177294",
+          "bytes": 273
+        },
+        "openalex.json": {
+          "sha256": "9a3521ab8aff847eb472f737f3c9b36f9786ae311ba0c2861a21c12bf64dbc48",
+          "bytes": 479685
+        },
+        "parameters.json": {
+          "sha256": "a65e570049b080933f8a9e2dc1b153f28a435432247f5a1c86a636dd050dc158",
+          "bytes": 275
+        },
+        "pubmed.json": {
+          "sha256": "db6a85a2011df13e5b8879132366fbbe0962ca88fcd90fcfca2ee1cc6fd4de68",
+          "bytes": 2642
+        },
+        "result.json": {
+          "sha256": "cc104f118cc00a70268c3102f3a9d4b97c9fbbcc9ad42e1c8556c0e3e3442a25",
+          "bytes": 6627
+        },
+        "submission.json": {
+          "sha256": "b5993197f7a7b1883022a45e39728327d844dc8ae42e7a86e8e37b44f49a25b8",
+          "bytes": 4555
+        }
+      }
+    },
+    {
+      "run_id": "dca885c0b4c240e7b3fecc45ecebec7b",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:49:15.689842+00:00",
+      "exact_query_or_name": "lanabecestat AZD3293 crystal structure BACE1 PDB",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "d10b2191875608c7453b8476388f926401b8e9df11d465dded5ca4bb6d354da1",
+          "receipt": "1797320958039050855_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 7,
+          "file": "europepmc.json",
+          "sha256": "d5295c3d0a8f7fb77e613629c0c19a83f358b4af112155345a0bd7d88bb31b3b",
+          "receipt": "1797320963886293283_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "012df23196b50ec7bda9901cf01ddd2b7d3f8dba3a289e9a70678ad842eb11d3",
+          "receipt": "1797320964376421647_desk-fetch.json"
+        }
+      ],
+      "summary": "17 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 22157,
+          "sha256": "de768ce0373a8f58438098d38a0f924e8aefafd9e16c660e0f7d23e8fbf2edec"
+        },
+        "parameters.json": {
+          "bytes": 276,
+          "sha256": "d4d4f63296a0d11b01adac36ea4e96fb55b796c4abff9ef04771d79968a56eaa"
+        },
+        "result.json": {
+          "bytes": 20786,
+          "sha256": "7578499084eebb072ebdf21235a34b8ab7a642fed0bb463956581d2cb7c00b88"
+        },
+        "manifest.json": {
+          "bytes": 1819,
+          "sha256": "ae1616e64178e672e89d5ada1e6705ec1be5231a7365c49aa895511b3f2dda86"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "486b2c14ef3a41897e998e219d9f8da60889a7bc4e817c988ca495b9169da678",
+          "bytes": 274
+        },
+        "europepmc.json": {
+          "sha256": "d5295c3d0a8f7fb77e613629c0c19a83f358b4af112155345a0bd7d88bb31b3b",
+          "bytes": 79743
+        },
+        "openalex.json": {
+          "sha256": "012df23196b50ec7bda9901cf01ddd2b7d3f8dba3a289e9a70678ad842eb11d3",
+          "bytes": 381786
+        },
+        "parameters.json": {
+          "sha256": "d4d4f63296a0d11b01adac36ea4e96fb55b796c4abff9ef04771d79968a56eaa",
+          "bytes": 276
+        },
+        "pubmed.json": {
+          "sha256": "d10b2191875608c7453b8476388f926401b8e9df11d465dded5ca4bb6d354da1",
+          "bytes": 3309
+        },
+        "result.json": {
+          "sha256": "7578499084eebb072ebdf21235a34b8ab7a642fed0bb463956581d2cb7c00b88",
+          "bytes": 20786
+        },
+        "submission.json": {
+          "sha256": "79eacad6b5b2cea08bc75b01c9698cfc7612959982b36423aa52644cd478e6b1",
+          "bytes": 4556
+        }
+      }
+    },
+    {
+      "run_id": "e958243559e44545a8d10fd66be4f12c",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:51:28.337330+00:00",
+      "exact_query_or_name": "BACE1 BACE2 redocking validation native ligand RMSD",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "d9b7ad9a82d40bddd0bb47727ebcc6891a143cbde939c1aac2f2e5fd5a4f019c",
+          "receipt": "1797321088572286434_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 0,
+          "file": "europepmc.json",
+          "sha256": "a9bb801dda154b3dcd274adbf694c3b2387449da057bfc1e59375d0b2bc96edc",
+          "receipt": "1797321096237785013_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 5,
+          "file": "openalex.json",
+          "sha256": "d94e5d1c3b56b5c7561919c55e0372c1e0144c9ab725448fc227e7099e3486df",
+          "receipt": "1797321096711276263_desk-fetch.json"
+        }
+      ],
+      "summary": "5 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 4749,
+          "sha256": "595390b418c13e489baf2c6d9adb86e355d1c3c6959e848574c8390d5182e59a"
+        },
+        "parameters.json": {
+          "bytes": 279,
+          "sha256": "a1369caa98fa17f61b41f84196ea40acce221de31683bfb2baf33888bac117b7"
+        },
+        "result.json": {
+          "bytes": 3766,
+          "sha256": "4a771ffdc0c17e6248a7c6a2aa410165d68efcf738f94dccea78d2ce262ea49a"
+        },
+        "manifest.json": {
+          "bytes": 1819,
+          "sha256": "57f42a4f447ba180ea9ee74f5bd33d537f3aff564c45483fc0b141e3ab13a462"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "384459eea572c4eec7cee73957a64915d41d677ab0fea4dc5ad99cd3c6d06326",
+          "bytes": 273
+        },
+        "europepmc.json": {
+          "sha256": "a9bb801dda154b3dcd274adbf694c3b2387449da057bfc1e59375d0b2bc96edc",
+          "bytes": 280
+        },
+        "openalex.json": {
+          "sha256": "d94e5d1c3b56b5c7561919c55e0372c1e0144c9ab725448fc227e7099e3486df",
+          "bytes": 208196
+        },
+        "parameters.json": {
+          "sha256": "a1369caa98fa17f61b41f84196ea40acce221de31683bfb2baf33888bac117b7",
+          "bytes": 279
+        },
+        "pubmed.json": {
+          "sha256": "d9b7ad9a82d40bddd0bb47727ebcc6891a143cbde939c1aac2f2e5fd5a4f019c",
+          "bytes": 2898
+        },
+        "result.json": {
+          "sha256": "4a771ffdc0c17e6248a7c6a2aa410165d68efcf738f94dccea78d2ce262ea49a",
+          "bytes": 3766
+        },
+        "submission.json": {
+          "sha256": "df20a3fa73413effb2f0b9c326a133e93e35ac0882903daf389eaa88c1f498b7",
+          "bytes": 4559
+        }
+      }
+    },
+    {
+      "run_id": "eaf6c25f672346e39860105290038541",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:49:24.814077+00:00",
+      "exact_query_or_name": "lanabecestat AZD3293 BACE2 crystal structure",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "505f3296d7d01636f790fb262d690d693c8535077ed166931c077dd761f8c846",
+          "receipt": "1797320965073064692_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 7,
+          "file": "europepmc.json",
+          "sha256": "fa71c2db26da249017ee1764d82c91a731c58f9c0b72479a2d3f50375f410a86",
+          "receipt": "1797320974984904764_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "7f159be159784f240360fa70d03bbb657bcfff8e4461f540ead956a15c67dfa1",
+          "receipt": "1797320975477216712_desk-fetch.json"
+        }
+      ],
+      "summary": "17 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 21810,
+          "sha256": "65a4452889bed924fc76bc92d43685ea2a968be147b2df14a89d40d691728f9e"
+        },
+        "parameters.json": {
+          "bytes": 272,
+          "sha256": "f1cfdfd12407d6687a4b51aa42e954ba5ce9a1055a17f0fdb54e851b6b361658"
+        },
+        "result.json": {
+          "bytes": 20443,
+          "sha256": "3089ab367685b2c16b595aa16fd443a990f4c5da3505ed8a344959f29b1a06dc"
+        },
+        "manifest.json": {
+          "bytes": 1815,
+          "sha256": "9952f56a3898c79aff8c290e793a95cfaa4f5554c67dab8963750cb590747ffa"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "b9e843eaa7ff561ba859beb8771d872b7da72b3279dcb6d9976dddd3dc42525a",
+          "bytes": 274
+        },
+        "europepmc.json": {
+          "sha256": "fa71c2db26da249017ee1764d82c91a731c58f9c0b72479a2d3f50375f410a86",
+          "bytes": 94060
+        },
+        "openalex.json": {
+          "sha256": "7f159be159784f240360fa70d03bbb657bcfff8e4461f540ead956a15c67dfa1",
+          "bytes": 499297
+        },
+        "parameters.json": {
+          "sha256": "f1cfdfd12407d6687a4b51aa42e954ba5ce9a1055a17f0fdb54e851b6b361658",
+          "bytes": 272
+        },
+        "pubmed.json": {
+          "sha256": "505f3296d7d01636f790fb262d690d693c8535077ed166931c077dd761f8c846",
+          "bytes": 3015
+        },
+        "result.json": {
+          "sha256": "3089ab367685b2c16b595aa16fd443a990f4c5da3505ed8a344959f29b1a06dc",
+          "bytes": 20443
+        },
+        "submission.json": {
+          "sha256": "1a4d803d6c6d8c7416362c854f88825ad79f7584e81aaf35b563ce1d7f24d685",
+          "bytes": 4552
+        }
+      }
+    },
+    {
+      "run_id": "f265c816de1344999f3729404b8e5a70",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "compound",
+      "status": "complete",
+      "created_utc": "2026-12-15T08:05:31.781817+00:00",
+      "exact_query_or_name": "JNJ-67569762",
+      "providers": [],
+      "provider_outcomes": [],
+      "summary": "1 database structures",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 2636,
+          "sha256": "0fc2920d84b44d5634fe946cb53190642555e5b8e9412217e5e791382bddda40"
+        },
+        "parameters.json": {
+          "bytes": 177,
+          "sha256": "b6be072e85546bef10a1e928b1805af72593b84ecdc675981ad039076b92261a"
+        },
+        "result.json": {
+          "bytes": 1903,
+          "sha256": "01bd1f0ad5f57b70ccdecb7d0393320703fa2e71d529b959bd454e8297448e0d"
+        },
+        "manifest.json": {
+          "bytes": 1578,
+          "sha256": "9b071ba9c7c8a45068cf680525d1a44031efcce497e09671c7eba3caa7760351"
+        },
+        "pubchem-reference.json": {
+          "bytes": 776,
+          "sha256": "99b9659fe4cb8d494be752a0c055af2cd45b4689ce7c47d590b67125dff35c31"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "64244b1ff36848a3b9c246090da488c1330b90567e9c0d53a1488be3e83cd17f",
+          "bytes": 255
+        },
+        "parameters.json": {
+          "sha256": "b6be072e85546bef10a1e928b1805af72593b84ecdc675981ad039076b92261a",
+          "bytes": 177
+        },
+        "pubchem-156612914.png": {
+          "sha256": "9a83f4252b7b67b18d63484b48b49df5be832d9b480a773d4e29a5ddbd79eb0d",
+          "bytes": 17744
+        },
+        "pubchem-reference.json": {
+          "sha256": "99b9659fe4cb8d494be752a0c055af2cd45b4689ce7c47d590b67125dff35c31",
+          "bytes": 776
+        },
+        "result.json": {
+          "sha256": "01bd1f0ad5f57b70ccdecb7d0393320703fa2e71d529b959bd454e8297448e0d",
+          "bytes": 1903
+        },
+        "submission.json": {
+          "sha256": "1731e42da807ef5d686703a67870ae57f8afe01f95c9367fe0f261d851c84456",
+          "bytes": 4479
+        }
+      }
+    },
+    {
+      "run_id": "f9ed4dc766cc459ca0f7ae0b2071112e",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "compound",
+      "status": "complete",
+      "created_utc": "2026-12-15T08:01:12.942770+00:00",
+      "exact_query_or_name": "BACE2-IN-1",
+      "providers": [],
+      "provider_outcomes": [],
+      "summary": "1 database structures",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 2350,
+          "sha256": "978a3716dae21026b21ef48857d08cbba456716e1ec3a10dbbda8400a224f37f"
+        },
+        "parameters.json": {
+          "bytes": 175,
+          "sha256": "d5f2a6125c7ce6680a9af09433f668a84d9b70db50b17ea41a3c29c6a04d2cec"
+        },
+        "result.json": {
+          "bytes": 1619,
+          "sha256": "bc83bb0c1d196dab783bd783e14550df3c48d8775a4f26936893232027f3663f"
+        },
+        "manifest.json": {
+          "bytes": 1576,
+          "sha256": "a4861c54b18266f215b1c09609d2fed87c6fc9e16fa53a0deb9b2ddbffbb98e5"
+        },
+        "pubchem-reference.json": {
+          "bytes": 637,
+          "sha256": "cbcc9d9f6f89768378ccb0fa97bf8388940ff4c76c9f2e341589842b4b7d9b9d"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "376d70cce0631abaf8e9a373eb523d722f4dd7ca9897f466787db56b20ff0d82",
+          "bytes": 255
+        },
+        "parameters.json": {
+          "sha256": "d5f2a6125c7ce6680a9af09433f668a84d9b70db50b17ea41a3c29c6a04d2cec",
+          "bytes": 175
+        },
+        "pubchem-117961403.png": {
+          "sha256": "f766e0d2d37be5dce5ad7e6ffc11a6dc0bc651355672e4636f174149dd95bae3",
+          "bytes": 21563
+        },
+        "pubchem-reference.json": {
+          "sha256": "cbcc9d9f6f89768378ccb0fa97bf8388940ff4c76c9f2e341589842b4b7d9b9d",
+          "bytes": 637
+        },
+        "result.json": {
+          "sha256": "bc83bb0c1d196dab783bd783e14550df3c48d8775a4f26936893232027f3663f",
+          "bytes": 1619
+        },
+        "submission.json": {
+          "sha256": "911a4e748ee85ebbcb7d372fbfad72c6ec0b22e64f4c1b635d66e475702e6c62",
+          "bytes": 4477
+        }
+      }
+    },
+    {
+      "run_id": "ff8dfc777e364809afe3a8e03522c6d0",
+      "campaign_id": "347ec4c4709c4541adba587da4e78375",
+      "blueprint_id": "e76067b152af423186516d038575e59b",
+      "kind": "search",
+      "status": "complete",
+      "created_utc": "2026-12-15T07:53:50.068653+00:00",
+      "exact_query_or_name": "BACE1 BACE2 ligand co-crystal structures review",
+      "providers": [
+        "pubmed",
+        "europepmc",
+        "openalex"
+      ],
+      "provider_outcomes": [
+        {
+          "provider": "pubmed",
+          "status": "ok",
+          "count": 0,
+          "file": "pubmed.json",
+          "sha256": "a41862ec2c90df28626dbc041359c8441c1b8b5e776be1bfbbb8691d4413511b",
+          "receipt": "1797321230312900612_desk-fetch.json"
+        },
+        {
+          "provider": "europepmc",
+          "status": "ok",
+          "count": 10,
+          "file": "europepmc.json",
+          "sha256": "b1f295dc8d3cc32cff2542af92477b9a7f62746edfbdc39e4aa2a2a968a5e46e",
+          "receipt": "1797321247188764348_desk-fetch.json"
+        },
+        {
+          "provider": "openalex",
+          "status": "ok",
+          "count": 10,
+          "file": "openalex.json",
+          "sha256": "26891c5b19bc7294038126eb80a43422cbff3dfb8d4d468cabb131945c656297",
+          "receipt": "1797321247734724173_desk-fetch.json"
+        }
+      ],
+      "summary": "20 source records; 3/3 providers succeeded",
+      "error": "",
+      "source_artifacts": {
+        "run.json": {
+          "bytes": 31583,
+          "sha256": "ca81c2c4ca5796e0f4ce7ae058c1077386fddfade32be1bbbf16ba0a6cfdfeb5"
+        },
+        "parameters.json": {
+          "bytes": 275,
+          "sha256": "1d6b1b8c0b885e725e9a6f67beb33217e380ee76bfe0f810d85c816717432f18"
+        },
+        "result.json": {
+          "bytes": 30115,
+          "sha256": "93bbe47ed189838afb6af91376c835f32335e0929af3c55ab38266f19184cfe1"
+        },
+        "manifest.json": {
+          "bytes": 1819,
+          "sha256": "49d9d465e1cba6e1ef94bb78fa1051828fa950867507e9daa1d83ddbb6ac6f88"
+        }
+      },
+      "output_artifacts": {
+        "completion.json": {
+          "sha256": "afa8257211fba608729f7bd6f5a1548412c6708e66a2d9ec7885b3a2b71a60ac",
+          "bytes": 274
+        },
+        "europepmc.json": {
+          "sha256": "b1f295dc8d3cc32cff2542af92477b9a7f62746edfbdc39e4aa2a2a968a5e46e",
+          "bytes": 118732
+        },
+        "openalex.json": {
+          "sha256": "26891c5b19bc7294038126eb80a43422cbff3dfb8d4d468cabb131945c656297",
+          "bytes": 428830
+        },
+        "parameters.json": {
+          "sha256": "1d6b1b8c0b885e725e9a6f67beb33217e380ee76bfe0f810d85c816717432f18",
+          "bytes": 275
+        },
+        "pubmed.json": {
+          "sha256": "a41862ec2c90df28626dbc041359c8441c1b8b5e776be1bfbbb8691d4413511b",
+          "bytes": 2242
+        },
+        "result.json": {
+          "sha256": "93bbe47ed189838afb6af91376c835f32335e0929af3c55ab38266f19184cfe1",
+          "bytes": 30115
+        },
+        "submission.json": {
+          "sha256": "6bdd288d888497876e70ae2407d876efdf13d917bfa14b0d8f6f6ebc8d40ac35",
+          "bytes": 4555
+        }
+      }
+    }
+  ]
+}

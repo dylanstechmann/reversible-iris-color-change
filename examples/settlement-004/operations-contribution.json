@@ -1,0 +1,107 @@
+{
+  "capabilities": [],
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Canonical settlement-004 9-site / 20-repo operations scenario contract (settlement-operations-scenario/2), vendored validator (settlement_004_contract.py), and crew capacity baselines across the 6 enclosed habitats plus deep-space-ship (comparative_transit_ledger via 5/5 synthetic ledgers; BG-001..015 unresolved, sustainability not_assessed, physical_flight_ready=false, habitability_assessed=false)."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Downstream inert-lab-custody scope recorded in desk receipts (evidence_and_inert_barcode_logistics_only; no wet-lab, ocular-delivery, or clinical authorization)."
+    },
+    {
+      "on_repo": "regen-benchmark-kit",
+      "reason": "Shared medical-research grouped-split and leakage-audit discipline (keeping related donors, plates, and batches together with byte-hashed inputs and non-pooled evaluation), informing non-clinical ocular washout/strata audit hygiene without claiming biological validation or aging-hallmark links."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Research Desk evidence desk and software-agent provenance indexing for medical-research receipts (desk-receipt/1) and settlement-002/003/004 handoffs (scientific_review=unrecorded_in_catalog, confirmatory_claim_allowed=false)."
+    }
+  ],
+  "disclaimer": "AI-assisted personal hobby and learning prototype (agent-run; owner review pending) for non-clinical cosmetic ocular-pigmentation and washout evidence auditing only. All settlement-004 weekly task hours, paired-washout simulations, and strata reporting fixtures are synthetic and illustrative (declared_assumption), including offline archive and washout verification bookkeeping on deep-space-ship (comparative_transit_ledger). Makes no biological aging-hallmark, anti-aging, longevity-intervention, clinical, medical, ocular-delivery, therapeutic, wet-lab, flight, or habitation readiness claim. human_intervention_authorized=false, confirmatory_claim_allowed=false, BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, physical_flight_ready remains false, and habitability_assessed remains false.",
+  "gates": [
+    "AI-assisted personal hobby and learning prototype (agent-run; owner review pending); all settlement-004 weekly task hours, paired-washout simulations, and strata reporting fixtures are synthetic and illustrative.",
+    "Non-clinical cosmetic ocular-pigmentation and washout evidence auditing only: makes no biological aging-hallmark, anti-aging, longevity-intervention, clinical, medical, ocular-delivery, or therapeutic claim (human_intervention_authorized=false; confirmatory_claim_allowed=false; longevity_links=[] with no evidence_depth grade claimed).",
+    "All owner wet-lab, facility-quote, optics-calibration, sourcing, and feasibility-verdict gates (G1-G5, G7; M1-M6) remain pending (owner_wet_lab_gates_pending=true; scientific_review=not_established_by_this_tool in desk receipts and unrecorded_in_catalog in Research Desk handoffs).",
+    "Mandatory isotope old/new readout (old_fraction) must be retained in every candidate washout design; paired-washout and strata counts remain descriptive per scenario only (no cross-scenario pooling, no Wilson intervals, missing strata never coerced to zero).",
+    "Non-clinical ocular evidence tasks apply across the 6 enclosed crewed habitats (earth-subsurface, earth-underwater, mars-subsurface, moon-subsurface, orbital-station, sky-island) plus deep-space-ship (comparative_transit_ledger, for offline archive and washout verification only, with physical_flight_ready=false and habitability_assessed=false); uncrewed satellite-platform and terrestrial farm field site earth-surface-rural-florida remain excluded.",
+    "BG-001..015 remain UNRESOLVED (human authority required; constructionBlocked=true, nonHabitable=true), sustainability remains not_assessed, physical_flight_ready remains false, and habitability_assessed remains false across all 9 settlement-004 sites.",
+    "Read-only provenance pins verified without mutation: examples/settlement-004/scenario.json (sha256=a6294aebab8d506ac3039c3cfb3256060952581cf8ce54d9908264246b12846b), research/evidence-gap-matrix.md (sha256=c69398676b73286b799e742c7e756ffc0ce9928d62334f5f735edffebad8775e), analysis/washout-paired-design-simulation-run-2026-11-15/receipt.json (sha256=1d148ac8e49a084824f42fedce94dfd74e1d621ce5d569e12329999ada575082), analysis/strata-reporting-fixture.json (sha256=c4571e17852ba2775b478118ab6b42440d6c17e6c7a6cf7e5e3e01a59e2aa974), analysis/melanin-spectra/sarna_swartz_1988_eumelanin.csv (sha256=103a08947ae68d86fd013abbe5e7d443f2ab3fc45d8953110c340ddaec110e63), and analysis/melanin-spectra/sarna_swartz_1988_pheomelanin.csv (sha256=7cbd64699fef8e319d1503fd8651f954ba6886ffe6e4d7d8623ab37726488df5)."
+  ],
+  "generated_by": "python3 -B analysis/settlement_004_contribution.py emit-settlement-004 --scenario examples/settlement-004/scenario.json --out examples/settlement-004/operations-contribution.json",
+  "longevity_links": [],
+  "longevity_note": "iris-color-without-contacts studies non-clinical cosmetic iris-pigmentation and washout evidence auditing only (reversible melanin production, turnover, and optical color modeling) and makes no biological aging-hallmark, anti-aging, or longevity-intervention claim. All tasks declare empty longevity_hallmarks and longevity_links remains intentionally empty (no evidence_depth grade is claimed for biological aging hallmarks).",
+  "repo": "iris-color-without-contacts",
+  "scenario_id": "settlement-004",
+  "scenario_sha256": "a6294aebab8d506ac3039c3cfb3256060952581cf8ce54d9908264246b12846b",
+  "schema": "operations-contribution/2",
+  "tasks": [
+    {
+      "hours_per_week": "0.5",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S0_software_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "analysis/export_desk_receipt.py",
+      "status": "declared_assumption",
+      "task_id": "iris-color-without-contacts:automated-strata-and-desk-provenance-audit",
+      "title": "Automated synthetic strata reporting and Research Desk receipt provenance audit",
+      "zone_id": "medical-research"
+    },
+    {
+      "hours_per_week": "0.5",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S0_software_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "analysis/verify_artifacts.py",
+      "status": "declared_assumption",
+      "task_id": "iris-color-without-contacts:automated-washout-artifact-verification",
+      "title": "Automated ocular pharmacology and paired-washout artifact verification",
+      "zone_id": "medical-research"
+    },
+    {
+      "hours_per_week": "1",
+      "longevity_hallmarks": [],
+      "required_skills": [
+        "data_review_evidence"
+      ],
+      "safety_class": "S3_crew_judgement_only",
+      "site_ids": [
+        "deep-space-ship",
+        "earth-subsurface",
+        "earth-underwater",
+        "mars-subsurface",
+        "moon-subsurface",
+        "orbital-station",
+        "sky-island"
+      ],
+      "source_ref": "research/evidence-gap-matrix.md",
+      "status": "declared_assumption",
+      "task_id": "iris-color-without-contacts:human-nonclinical-ocular-evidence-review",
+      "title": "Human non-clinical cosmetic iris-pigmentation evidence and gate-matrix review",
+      "zone_id": "medical-research"
+    }
+  ],
+  "zone_id": "medical-research"
+}

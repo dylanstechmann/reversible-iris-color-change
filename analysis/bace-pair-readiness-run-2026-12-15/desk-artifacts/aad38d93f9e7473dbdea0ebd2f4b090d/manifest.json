@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T07:51:11.481920+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "CNP520 umibecestat BACE1 crystal structure",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "09093084f6249120cc6159832106ef83a93ecf984dad7166cde417d911ebf991",
+      "bytes": 4550
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "b079e28622839477b2ff5da6122067b94a56e3b6f73e53cbf3d8b754c8a440c6",
+      "bytes": 273
+    },
+    "openalex.json": {
+      "sha256": "35fb8985c3b4545f12cf1173450ee471da8f554588a0a01729a60cef90e3ead9",
+      "bytes": 406677
+    },
+    "parameters.json": {
+      "sha256": "a7f8e065d44b244d76e027bc3839198fc49d1d6fae91e7141e8cc77a3c3f37c5",
+      "bytes": 270
+    },
+    "pubmed.json": {
+      "sha256": "83af7f382be7b1e66656550d185d5011555ea03d791067a53b470b4575465d28",
+      "bytes": 3273
+    },
+    "result.json": {
+      "sha256": "45acfc829007e37c7196591ebe0620c80bc2289100ec5dd47461348f2fa308ea",
+      "bytes": 6322
+    },
+    "submission.json": {
+      "sha256": "09093084f6249120cc6159832106ef83a93ecf984dad7166cde417d911ebf991",
+      "bytes": 4550
+    }
+  }
+}

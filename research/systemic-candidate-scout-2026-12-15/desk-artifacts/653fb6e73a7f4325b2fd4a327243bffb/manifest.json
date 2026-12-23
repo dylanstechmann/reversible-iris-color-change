@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:15:51.215843+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "ML233 apelin systemic pharmacokinetics exposure",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "a3e1f6571e1fa31b2dafdbdaf135bc5023460c6255b822a3c6580d7775ded806",
+      "bytes": 4185
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "bbec743a377f57adafb682f0751630c5fe926b619c4a6cde64125cc5b2edbe84",
+      "bytes": 273
+    },
+    "europepmc.json": {
+      "sha256": "fe2b8d565c5f9b77e56f6ba24fd138413415b4a14e0b3e2bd169d0223653bf3c",
+      "bytes": 16380
+    },
+    "openalex.json": {
+      "sha256": "8581ca0b67a835d0b156d9953cbd73765553ad8e8da890c2e6e2b0709d856e19",
+      "bytes": 194738
+    },
+    "parameters.json": {
+      "sha256": "0b9bfad3c0edb9a8e796e496a3a4921cf54e61d81275229c64fb5175bee4274f",
+      "bytes": 275
+    },
+    "pubmed.json": {
+      "sha256": "2e8f5d73704af55695bcdd325daa606621b053535d6b071e1ffa441d6f64903e",
+      "bytes": 2077
+    },
+    "result.json": {
+      "sha256": "f235be21e4aa205995747ab8fa9fbbeae524750679e5fdb861a29fb0b00b8990",
+      "bytes": 6033
+    },
+    "submission.json": {
+      "sha256": "a3e1f6571e1fa31b2dafdbdaf135bc5023460c6255b822a3c6580d7775ded806",
+      "bytes": 4185
+    }
+  }
+}

@@ -1,0 +1,34 @@
+name: Wave 17 BACE2 donor-census checks
+
+on:
+  push:
+    branches: [main, wave17-bace2-donor-census-2026-12-18]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-bace2-donor-census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Install verification dependencies
+        run: python -m pip install numpy rdkit
+      - name: Assert mandatory RDKit availability
+        run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; print(rdkit.__version__)"
+      - name: Verify pinned additive Wave 17 donor census offline
+        run: python -B analysis/verify_bace2_donor_census.py --offline --receipt-sha256 7b1bc4d384cdf96b5b98ba007cb1e68e02966e841e24dd5114432777943882dc --json
+      - name: Run Wave 17 focused scientific and mutation tests
+        run: python -B -m unittest discover -s analysis -p 'test_bace2_donor_census.py' -v
+      - name: Verify historical receipts and every additive lane including Wave 17
+        run: python -B analysis/verify_wave_receipts.py --check-explorer --json
+      - name: Run unified receipt verifier tests
+        run: python -B -m unittest discover -s analysis -p 'test_verify_wave_receipts.py' -v

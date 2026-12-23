@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T07:49:24.449047+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "lanabecestat AZD3293 crystal structure BACE1 PDB",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "79eacad6b5b2cea08bc75b01c9698cfc7612959982b36423aa52644cd478e6b1",
+      "bytes": 4556
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "486b2c14ef3a41897e998e219d9f8da60889a7bc4e817c988ca495b9169da678",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "d5295c3d0a8f7fb77e613629c0c19a83f358b4af112155345a0bd7d88bb31b3b",
+      "bytes": 79743
+    },
+    "openalex.json": {
+      "sha256": "012df23196b50ec7bda9901cf01ddd2b7d3f8dba3a289e9a70678ad842eb11d3",
+      "bytes": 381786
+    },
+    "parameters.json": {
+      "sha256": "d4d4f63296a0d11b01adac36ea4e96fb55b796c4abff9ef04771d79968a56eaa",
+      "bytes": 276
+    },
+    "pubmed.json": {
+      "sha256": "d10b2191875608c7453b8476388f926401b8e9df11d465dded5ca4bb6d354da1",
+      "bytes": 3309
+    },
+    "result.json": {
+      "sha256": "7578499084eebb072ebdf21235a34b8ab7a642fed0bb463956581d2cb7c00b88",
+      "bytes": 20786
+    },
+    "submission.json": {
+      "sha256": "79eacad6b5b2cea08bc75b01c9698cfc7612959982b36423aa52644cd478e6b1",
+      "bytes": 4556
+    }
+  }
+}

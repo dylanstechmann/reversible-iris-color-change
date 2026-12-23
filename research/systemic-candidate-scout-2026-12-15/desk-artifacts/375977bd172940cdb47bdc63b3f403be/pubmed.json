@@ -1,0 +1,41 @@
+{
+  "search": {
+    "header": {
+      "type": "esearch",
+      "version": "0.3"
+    },
+    "esearchresult": {
+      "count": "0",
+      "retmax": "0",
+      "retstart": "0",
+      "idlist": [],
+      "translationset": [
+        {
+          "from": "zinc sulfate",
+          "to": "\"zinc sulphate\"[All Fields] OR \"zinc sulfate\"[Supplementary Concept] OR \"zinc sulfate\"[All Fields] OR \"zinc sulfate\"[MeSH Terms] OR (\"zinc\"[All Fields] AND \"sulfate\"[All Fields])"
+        },
+        {
+          "from": "iris pigmentation",
+          "to": "\"eye color\"[MeSH Terms] OR (\"eye\"[All Fields] AND \"color\"[All Fields]) OR \"eye color\"[All Fields] OR (\"iris\"[All Fields] AND \"pigmentation\"[All Fields]) OR \"iris pigmentation\"[All Fields]"
+        },
+        {
+          "from": "systemic",
+          "to": "\"systemic\"[All Fields] OR \"systemically\"[All Fields] OR \"systemics\"[All Fields]"
+        },
+        {
+          "from": "exposure",
+          "to": "\"exposure\"[All Fields] OR \"exposure's\"[All Fields] OR \"exposured\"[All Fields] OR \"exposures\"[All Fields] OR \"exposuring\"[All Fields]"
+        }
+      ],
+      "querytranslation": "(\"zinc sulphate\"[All Fields] OR \"zinc sulfate\"[Supplementary Concept] OR \"zinc sulfate\"[All Fields] OR \"zinc sulfate\"[MeSH Terms] OR (\"zinc\"[All Fields] AND \"sulfate\"[All Fields])) AND (\"eye color\"[MeSH Terms] OR (\"eye\"[All Fields] AND \"color\"[All Fields]) OR \"eye color\"[All Fields] OR (\"iris\"[All Fields] AND \"pigmentation\"[All Fields]) OR \"iris pigmentation\"[All Fields]) AND (\"systemic\"[All Fields] OR \"systemically\"[All Fields] OR \"systemics\"[All Fields]) AND (\"exposure\"[All Fields] OR \"exposure s\"[All Fields] OR \"exposured\"[All Fields] OR \"exposures\"[All Fields] OR \"exposuring\"[All Fields])",
+      "warninglist": {
+        "phrasesignored": [],
+        "quotedphrasesnotfound": [],
+        "outputmessages": [
+          "No items found."
+        ]
+      }
+    }
+  },
+  "summaries": {}
+}

@@ -1,0 +1,40 @@
+{
+  "molecules": [
+    {
+      "label": "Methimazole",
+      "cid": 1349907,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1349907",
+      "smiles": "Cn1cc[nH]c1=S",
+      "record": {
+        "CID": 1349907,
+        "MolecularWeight": "114.17",
+        "SMILES": "CN1C=CNC1=S",
+        "ConnectivitySMILES": "CN1C=CNC1=S",
+        "InChIKey": "PMRYVIKBURPHAH-UHFFFAOYSA-N",
+        "IUPACName": "3-methyl-1H-imidazole-2-thione",
+        "Title": "Methimazole"
+      },
+      "status": "computed descriptors",
+      "mw": 114.173,
+      "logp": 1.083,
+      "tpsa": 20.72,
+      "hbd": 1,
+      "hba": 1,
+      "rotatable": 0,
+      "pains": [],
+      "unspecified_stereo": 0,
+      "similarity": 1.0,
+      "image": "/api/artifact/61fecc7450054f7cbdb1f81cde28cd63/pubchem-1349907.png"
+    }
+  ],
+  "snapshots": [
+    {
+      "file": "pubchem-reference.json",
+      "sha256": "c0d746406b4595da3d65f7b1d514b60fce8796b78e62884415ca354b8004a8fc",
+      "receipt": "1797306654093221305_desk-fetch.json"
+    }
+  ],
+  "rdkit_version": "2026.09.3",
+  "identity_note": "",
+  "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+}

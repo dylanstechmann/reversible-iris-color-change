@@ -1,0 +1,41 @@
+{
+  "schema": "reversible-iris-color-change/chemistry-comparator-reconciliation-receipt/1",
+  "activity": "wave7-corrected-chemistry-comparators",
+  "script": "analysis/reconcile_chemistry_comparators.py",
+  "script_sha256": "7cfd2b113965dba38520080bc24ad7d4d8a4c7b18d134799d419b42cec57ab30",
+  "assumptions_file": "analysis/chemistry_comparator_reconciliation_assumptions.json",
+  "assumptions_sha256": "63e71691323b609e03c037b5d4e84c2be8eb9bab12fed08a4698ea1c9a07e161",
+  "binding_reference_identities_sha256": "ed4b270255e54531f5611298c6e62b56c71484f2f6c9b5a2da27b51435262789",
+  "binding_benchmark_inputs_sha256": "6ad404e887dc120c370e6ddd293978f9f6d4b3930a6a97dbceba8112108eb621",
+  "prodrug_library_csv_sha256": "800defcb617c3322311fdee61b2e9684e07d2098b524004a2d2274436b66b51d",
+  "chemistry_followup_descriptors_sha256": "f6d330b2a488aa083a28e1fe6ef765a87157c41fb904c4d8726bde6e82f1cd5a",
+  "structural_modeling_steric_comparison_sha256": "4821746fbf620d9369565883ed480e94261a391122fdfc08da8ee9569faadc1d",
+  "pinned_kt939_structures_sha256": "dc796cf779bb5d3407d916ace0dbc1b0f084bf5d49d1a33d045f15c8ac146f39",
+  "python": "3.12.16",
+  "rdkit_version": "2026.09.3",
+  "numpy_version": "2.5.4",
+  "seed": 20261206,
+  "affinity_predicted": false,
+  "outputs": {
+    "SUMMARY.md": {
+      "bytes": 3607,
+      "sha256": "0b1449555fd11b5676bca885e59755daa1d93085fe295023e534a37756fec5b2"
+    },
+    "mst_all11_tanimoto.csv": {
+      "bytes": 10928,
+      "sha256": "dbec3fce8ad4fcfae2630971bb2709cdf6bb184aeb7e830a021a56d2d74a1968"
+    },
+    "structural_panel_oxetane.csv": {
+      "bytes": 899,
+      "sha256": "78caaa3994e52c40aa88f7d12784802d0bcfb79462bc43de9a0e4807af3048cd"
+    },
+    "comparison_deltas.csv": {
+      "bytes": 11288,
+      "sha256": "847349f85621b79686efd3d91e91f5852d51239127dca2e42cdae07e42cd5f7e"
+    },
+    "summary.json": {
+      "bytes": 4161,
+      "sha256": "6425583c5d26690d089c267a6980e91590c81a776c8820a93fbf71739a94184d"
+    }
+  }
+}

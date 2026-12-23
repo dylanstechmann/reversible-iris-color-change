@@ -1,0 +1,127 @@
+{
+  "constraint_counts": {
+    "ligand_heavy": 28,
+    "protein_backbone": 1544,
+    "unresolved_heavy": 109
+  },
+  "coordinate_constraint_weight": 1.0,
+  "disulfide_coordinate_shift_angstrom": 0.0,
+  "disulfides": [
+    {
+      "is_disulfide_bond": true,
+      "label_pair": [
+        159,
+        359
+      ],
+      "partner_verified": true
+    },
+    {
+      "is_disulfide_bond": true,
+      "label_pair": [
+        218,
+        383
+      ],
+      "partner_verified": true
+    },
+    {
+      "is_disulfide_bond": true,
+      "label_pair": [
+        270,
+        319
+      ],
+      "partner_verified": true
+    }
+  ],
+  "drift": {
+    "input_vs_refined_heavy_atom_max_angstrom": 2.572170095464138,
+    "input_vs_refined_heavy_atom_mean_angstrom": 0.16000944072601808,
+    "ligand_centroid_shift_angstrom": 0.000501273887414728,
+    "ligand_heavy_max_displacement_angstrom": 0.06530696746902309,
+    "ligand_heavy_rmsd_angstrom": 0.025915384289204483,
+    "per_residue_max_angstrom_count": 386,
+    "protein_backbone_max_angstrom": 0.39083244491725555,
+    "protein_backbone_mean_angstrom": 0.07164341882358811,
+    "protein_sidechain_max_angstrom": 2.572170095464138,
+    "protein_sidechain_mean_angstrom": 0.25582203750786625,
+    "unresolved_by_range": {
+      "164-170": {
+        "atom_count": 40,
+        "auth_range": [
+          176,
+          182
+        ],
+        "label_range": [
+          164,
+          170
+        ],
+        "max_angstrom": 0.016763054614240457,
+        "mean_angstrom": 0.008190494023140612,
+        "sequence": "PVAGSGT"
+      },
+      "274-275": {
+        "atom_count": 15,
+        "auth_range": [
+          286,
+          287
+        ],
+        "label_range": [
+          274,
+          275
+        ],
+        "max_angstrom": 0.03330165161069353,
+        "mean_angstrom": 0.011540592657229707,
+        "sequence": "SE"
+      },
+      "311-317": {
+        "atom_count": 49,
+        "auth_range": [
+          323,
+          329
+        ],
+        "label_range": [
+          311,
+          317
+        ],
+        "max_angstrom": 0.17166537216340325,
+        "mean_angstrom": 0.016164307190784835,
+        "sequence": "MGAGLNY"
+      },
+      "386-386": {
+        "atom_count": 5,
+        "auth_range": [
+          398,
+          398
+        ],
+        "label_range": [
+          386,
+          386
+        ],
+        "max_angstrom": 0.02789265136196323,
+        "mean_angstrom": 0.018588362434292478,
+        "sequence": "A"
+      }
+    },
+    "unresolved_heavy_max_angstrom": 0.17166537216340325,
+    "unresolved_heavy_mean_angstrom": 0.012713041424807243
+  },
+  "ligand_atom_inventory_exact": true,
+  "ligand_heavy_atom_count": 28,
+  "ligand_hydrogen_count": 17,
+  "ligand_protomer": "neutral CCD protomer",
+  "minimizer_elapsed_seconds": 45.445193960000324,
+  "pdb_id": "7D5B",
+  "restraint_sd_angstrom": {
+    "ligand_heavy": 0.1,
+    "protein_backbone": 0.5,
+    "unresolved_heavy": 0.05
+  },
+  "schema": "bace-esmfold2-refinement-scores/1",
+  "score_after_minimization": -961.0577141350306,
+  "score_before_minimization": 262.1967256346466,
+  "score_delta": -1223.2544397696772,
+  "scorefunction": "ref2015_cart.wts",
+  "scorefunction_sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097",
+  "seed": 20261222,
+  "slot_id": "7D5B_seed20261221",
+  "target": "BACE2"
+}

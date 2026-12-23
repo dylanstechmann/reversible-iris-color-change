@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T07:54:58.606167+00:00",
+  "parameters": {
+    "kind": "compound",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "lanabecestat",
+    "threshold": 90,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "2026.09.3"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "40807f619a95e29c469ea6765f3da7d3b0c229305f1b2bedae2aa434fd3ce473",
+      "bytes": 4479
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "720857fbb42fbcb3d7c1bd08f1ca160c1743f938841c4438081dd85e49acf7db",
+      "bytes": 255
+    },
+    "parameters.json": {
+      "sha256": "a4725b877d9c4683e7c76b3b54cd8aaf8abe55901d4805b890b8c81dcd2b5307",
+      "bytes": 177
+    },
+    "pubchem-67979346.png": {
+      "sha256": "b3dbf97c568c1c2cf2ee24ce8226db5e21fb571485e40bb05f13493f1de3d93b",
+      "bytes": 15677
+    },
+    "pubchem-reference.json": {
+      "sha256": "12c6f28b23fbc459911a4f746d125d0c0791d69578d98c01d93b515ab9a5d5f6",
+      "bytes": 398
+    },
+    "result.json": {
+      "sha256": "26314cb9aa88bdec6967bb4ea8e8abbe0410bf0bf24cf5d42d30ceba977b8b99",
+      "bytes": 1351
+    },
+    "submission.json": {
+      "sha256": "40807f619a95e29c469ea6765f3da7d3b0c229305f1b2bedae2aa434fd3ce473",
+      "bytes": 4479
+    }
+  }
+}

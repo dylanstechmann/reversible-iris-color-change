@@ -1,0 +1,101 @@
+{
+  "failed_slot_count": 2,
+  "failed_slots": [
+    {
+      "attempt_number": 1,
+      "memory_limit_exceeded": false,
+      "partial_artifacts": {},
+      "pdb_id": "7D2V",
+      "peak_rss_anon_bytes": 17692979200,
+      "peak_vm_rss_bytes": 28980887552,
+      "preserved_raw_files": {
+        "bounded-run.json": {
+          "bytes": 1456,
+          "sha256": "727ef515e8e6d26e7fb000df6e379417151c78b0cdefd5069874b79dea465deb"
+        },
+        "run.log": {
+          "bytes": 7288,
+          "sha256": "76d13df4db0f0875f7d3e626bf71c4d8d3773d9554859c6e988e395516077292"
+        },
+        "slot-status.json": {
+          "bytes": 2005,
+          "sha256": "f82d3b74399352503f8991cf8e8b83f6b5df304dc014d2de715e51f1b458b0fb"
+        }
+      },
+      "reason": "wall_timeout",
+      "returncode": -15,
+      "seed": 20261219,
+      "slot_id": "7D2V_seed20261219",
+      "status": "technical_failure",
+      "target": "BACE1",
+      "technical_failure": true,
+      "terminated_reason": "wall_timeout",
+      "timed_out": true,
+      "wall_seconds": 1846.6197609740193
+    },
+    {
+      "attempt_number": 1,
+      "confidence_array_truncated_not_zip": true,
+      "coordinate_cif_complete_but_unvalidated": true,
+      "inference_stage_passed": true,
+      "memory_limit_exceeded": false,
+      "output_serialization_timed_out": true,
+      "partial_artifacts": {
+        "confidence-arrays.npz": {
+          "bytes": 14543006,
+          "external_path": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D2V_seed20261220/confidence-arrays.npz",
+          "sha256": "1a90758fe7dbd69e4705f1c9de4a20fd9cb0a654b2e1d4c44491c86622cfe265"
+        },
+        "inference.json": {
+          "bytes": 359,
+          "external_path": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D2V_seed20261220/inference.json",
+          "sha256": "109bc4d1e652efa2bc63e0d399a1721a375d643d0097bd0ae41b82593b2e3f32"
+        },
+        "prediction.cif": {
+          "bytes": 282103,
+          "external_path": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D2V_seed20261220/prediction.cif",
+          "sha256": "5e2a73414f0c6bceba5be030b2091e8e2affff55640ac9458c63a8169b971e6c"
+        }
+      },
+      "pdb_id": "7D2V",
+      "peak_rss_anon_bytes": 17242587136,
+      "peak_vm_rss_bytes": 29032583168,
+      "preserved_raw_files": {
+        "bounded-run.json": {
+          "bytes": 1458,
+          "sha256": "28763d9debe305441830fb8b6f39a5734785b4dc73b61bd931298cf690c1f070"
+        },
+        "inference.json": {
+          "bytes": 359,
+          "sha256": "109bc4d1e652efa2bc63e0d399a1721a375d643d0097bd0ae41b82593b2e3f32"
+        },
+        "prediction.cif": {
+          "bytes": 282103,
+          "sha256": "5e2a73414f0c6bceba5be030b2091e8e2affff55640ac9458c63a8169b971e6c"
+        },
+        "run.log": {
+          "bytes": 11312,
+          "sha256": "a686fea7963d5f3c8d00a433263ab605e676e72b31cc74d847a74dc6f4c7fe4a"
+        },
+        "slot-status.json": {
+          "bytes": 2007,
+          "sha256": "03f3af74c7a2ad69a0aca7c16b766d3bef5e6434019ede000ffef54d4144453e"
+        }
+      },
+      "reason": "wall_timeout",
+      "returncode": -15,
+      "seed": 20261220,
+      "slot_id": "7D2V_seed20261220",
+      "status": "technical_failure",
+      "target": "BACE1",
+      "technical_failure": true,
+      "terminated_reason": "wall_timeout",
+      "timed_out": true,
+      "wall_seconds": 1804.0012880709837
+    }
+  ],
+  "oom_count": 0,
+  "policy": "every technical failure is retained; counted separately; no retries; partial artifacts are unvalidated and ineligible unless a complete successful result exists",
+  "retry_count": 0,
+  "schema": "bace-esmfold2-failure-retention/1"
+}

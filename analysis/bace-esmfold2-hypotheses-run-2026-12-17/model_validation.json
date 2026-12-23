@@ -1,0 +1,4545 @@
+{
+  "alignment_frame": "Receptor chain-A C-alpha Kabsch superposition of predicted label_seq 1..N onto deposited observed chain-A C-alpha atoms using the deposited label_seq->auth_seq mapping and highest-occupancy then blank-before-alphabetical altloc selection; the transform is applied to the entire predicted complex before ligand, dyad and native-contact measurements. Primary ligand and native-contact metrics use optimal O11/O12 sulfone-oxygen mapping; same-name ligand RMSD and contact recovery are auxiliary only. Ligand-conformer leakage uses ligand-only Kabsch superposition with optimal O11/O12 mapping. Cross-seed comparisons apply a pairwise receptor C-alpha Kabsch superposition before ligand and loop RMSD; no deposited reference substitution is used.",
+  "chemistry_caveat": {
+    "protomer": "neutral CCD protomer",
+    "protonation_claim": false,
+    "scope": "Chemistry flags prove expected atom-name pairs under the inherited CCD/SDF graph, not independently perceived connectivity or bond orders from experimental density.",
+    "severe_geometry_remains_docking_blocker": true,
+    "tautomer_claim": false
+  },
+  "claim_boundaries": {
+    "all_19_wave13_blockers_unresolved": true,
+    "chemistry_flags_inherited_ccd_graph_only": true,
+    "confidence_is_not_accuracy": true,
+    "coordinate_cif_count": 5,
+    "docking_eligible": false,
+    "eligible_states": 0,
+    "leakage_prone_not_blind_validation": true,
+    "ligand_conformer_leakage_exposed": true,
+    "native_redocking_gates_relaxed": false,
+    "no_affinity_claim": true,
+    "no_dynamics_claim": true,
+    "no_experimental_pose_confirmation": true,
+    "no_protonation_claim": true,
+    "no_selectivity_claim": true,
+    "no_tautomer_claim": true,
+    "same_ligand_66F_homolog_leakage_prone": true,
+    "severe_geometry_remains_docking_blocker": true,
+    "static_structural_hypotheses_only": true,
+    "successful_validated_models": 4,
+    "zero_candidate_promotions": true,
+    "zero_docking_runs": true,
+    "zero_eligible_receptor_states": true
+  },
+  "confidence_interpretation": "pLDDT, pTM, ipTM and PAE are model-derived scores, not accuracy.",
+  "cross_seed": {
+    "7D2V": {
+      "pairwise": [],
+      "seeds": [
+        20261221
+      ],
+      "successful_seed_count": 1
+    },
+    "7D5B": {
+      "pairwise": [
+        {
+          "global_ca_rmsd_after_pair_superposition": 0.2864934975284977,
+          "ligand_primary_method": "pairwise receptor CA Kabsch; optimal O11/O12 mapping by minimum ligand heavy-atom RMSD; primary",
+          "ligand_primary_optimal_sulfone_max_deviation": 0.22671083574533815,
+          "ligand_primary_optimal_sulfone_rmsd": 0.1264978617076919,
+          "ligand_same_name_auxiliary_max_deviation": 2.5448179996525297,
+          "ligand_same_name_auxiliary_rmsd": 0.6768553745813943,
+          "missing_loop_ca_rmsd": {
+            "[164, 170]": 0.9794386663714053,
+            "[274, 275]": 1.478210504260469,
+            "[311, 317]": 0.5055954926509937
+          },
+          "seed_a": 20261219,
+          "seed_b": 20261220,
+          "swap_O11_O12": true
+        },
+        {
+          "global_ca_rmsd_after_pair_superposition": 0.472917398765456,
+          "ligand_primary_method": "pairwise receptor CA Kabsch; optimal O11/O12 mapping by minimum ligand heavy-atom RMSD; primary",
+          "ligand_primary_optimal_sulfone_max_deviation": 0.2790840830825251,
+          "ligand_primary_optimal_sulfone_rmsd": 0.18444388289800204,
+          "ligand_same_name_auxiliary_max_deviation": 2.6401062358110052,
+          "ligand_same_name_auxiliary_rmsd": 0.6919480404810808,
+          "missing_loop_ca_rmsd": {
+            "[164, 170]": 1.0965168427766063,
+            "[274, 275]": 1.20790863017217,
+            "[311, 317]": 1.1400656225947288
+          },
+          "seed_a": 20261219,
+          "seed_b": 20261221,
+          "swap_O11_O12": true
+        },
+        {
+          "global_ca_rmsd_after_pair_superposition": 0.4710370661671781,
+          "ligand_primary_method": "pairwise receptor CA Kabsch; optimal O11/O12 mapping by minimum ligand heavy-atom RMSD; primary",
+          "ligand_primary_optimal_sulfone_max_deviation": 0.28165836748775913,
+          "ligand_primary_optimal_sulfone_rmsd": 0.13251580503336696,
+          "ligand_same_name_auxiliary_max_deviation": 0.28165836748775913,
+          "ligand_same_name_auxiliary_rmsd": 0.13251580503336696,
+          "missing_loop_ca_rmsd": {
+            "[164, 170]": 0.5907466896260994,
+            "[274, 275]": 1.0906831944382331,
+            "[311, 317]": 1.054236272102302
+          },
+          "seed_a": 20261220,
+          "seed_b": 20261221,
+          "swap_O11_O12": false
+        }
+      ],
+      "seeds": [
+        20261219,
+        20261220,
+        20261221
+      ],
+      "successful_seed_count": 3
+    }
+  },
+  "directional_iptm": {
+    "chain_order": [
+      "0=receptor entity 0",
+      "1=ligand 66F entity 1"
+    ],
+    "definition": "ESMFold2 pair_chains_iptm[c1,c2] = max over rows in chain c2 of mean over columns in chain c1; scalar iptm equals max off-diagonal entry [1,0]",
+    "not_accuracy": true,
+    "per_slot": {
+      "7D2V_seed20261221": {
+        "entry_0_0": 0.9359734058380127,
+        "entry_0_1": 0.9039582014083862,
+        "entry_1_0": 0.9926708340644836,
+        "entry_1_1": 0.9951794743537903,
+        "matrix": [
+          [
+            0.9359734058380127,
+            0.9039582014083862
+          ],
+          [
+            0.9926708340644836,
+            0.9951794743537903
+          ]
+        ]
+      },
+      "7D5B_seed20261219": {
+        "entry_0_0": 0.9524596929550171,
+        "entry_0_1": 0.9128187894821167,
+        "entry_1_0": 0.9916998147964478,
+        "entry_1_1": 0.995154082775116,
+        "matrix": [
+          [
+            0.9524596929550171,
+            0.9128187894821167
+          ],
+          [
+            0.9916998147964478,
+            0.995154082775116
+          ]
+        ]
+      },
+      "7D5B_seed20261220": {
+        "entry_0_0": 0.9525496959686279,
+        "entry_0_1": 0.913105309009552,
+        "entry_1_0": 0.9918723702430725,
+        "entry_1_1": 0.9952065348625183,
+        "matrix": [
+          [
+            0.9525496959686279,
+            0.913105309009552
+          ],
+          [
+            0.9918723702430725,
+            0.9952065348625183
+          ]
+        ]
+      },
+      "7D5B_seed20261221": {
+        "entry_0_0": 0.952397346496582,
+        "entry_0_1": 0.9127122759819031,
+        "entry_1_0": 0.9917997717857361,
+        "entry_1_1": 0.9951747059822083,
+        "matrix": [
+          [
+            0.952397346496582,
+            0.9127122759819031
+          ],
+          [
+            0.9917997717857361,
+            0.9951747059822083
+          ]
+        ]
+      }
+    },
+    "ranges": {
+      "pair_chains_iptm_0_0": {
+        "max": 0.9525496959686279,
+        "min": 0.9359734058380127
+      },
+      "pair_chains_iptm_0_1": {
+        "max": 0.913105309009552,
+        "min": 0.9039582014083862
+      },
+      "pair_chains_iptm_1_0": {
+        "max": 0.9926708340644836,
+        "min": 0.9916998147964478
+      },
+      "pair_chains_iptm_1_1": {
+        "max": 0.9952065348625183,
+        "min": 0.995154082775116
+      }
+    }
+  },
+  "ligand_conformer_leakage": {
+    "five_hu1_both_chain_range": {
+      "max": 0.2110044065297028,
+      "min": 0.08390554228672782
+    },
+    "interpretation": "Predicted 66F matches CCD Model 0.10\u20130.21 A, 5HU1 both-chain conformer 0.08\u20130.21 A and own-target native 0.18\u20130.21 A, but the input Computed conformer 2.02\u20132.05 A; leakage-exposed evidence, not independent generation.",
+    "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 mapping; no receptor alignment",
+    "per_model": {
+      "7D2V_seed20261221": {
+        "5HU1_A": {
+          "max_deviation_angstrom": 0.5516591245383159,
+          "rmsd_angstrom": 0.2110044065297028,
+          "swap_O11_O12": true
+        },
+        "5HU1_B": {
+          "max_deviation_angstrom": 0.5511464292273351,
+          "rmsd_angstrom": 0.19502285541669515,
+          "swap_O11_O12": true
+        },
+        "ccd_Computed": {
+          "max_deviation_angstrom": 4.3541886289568215,
+          "rmsd_angstrom": 2.0152436914726684,
+          "swap_O11_O12": true
+        },
+        "ccd_Ideal": {
+          "max_deviation_angstrom": 4.454096110862924,
+          "rmsd_angstrom": 1.4117338378076358,
+          "swap_O11_O12": false
+        },
+        "ccd_Model": {
+          "max_deviation_angstrom": 0.5516594566487797,
+          "rmsd_angstrom": 0.2110045568243346,
+          "swap_O11_O12": true
+        },
+        "other_native": {
+          "max_deviation_angstrom": 0.6317487677203343,
+          "rmsd_angstrom": 0.29052121530958874,
+          "swap_O11_O12": false
+        },
+        "own_native": {
+          "max_deviation_angstrom": 0.49350210842769077,
+          "rmsd_angstrom": 0.19924195638851797,
+          "swap_O11_O12": true
+        }
+      },
+      "7D5B_seed20261219": {
+        "5HU1_A": {
+          "max_deviation_angstrom": 0.19479998403511353,
+          "rmsd_angstrom": 0.0982004347448384,
+          "swap_O11_O12": false
+        },
+        "5HU1_B": {
+          "max_deviation_angstrom": 0.14650318891789427,
+          "rmsd_angstrom": 0.08390554228672782,
+          "swap_O11_O12": false
+        },
+        "ccd_Computed": {
+          "max_deviation_angstrom": 4.445431681253269,
+          "rmsd_angstrom": 2.051469827670015,
+          "swap_O11_O12": false
+        },
+        "ccd_Ideal": {
+          "max_deviation_angstrom": 4.262373618910672,
+          "rmsd_angstrom": 1.3835312774742599,
+          "swap_O11_O12": true
+        },
+        "ccd_Model": {
+          "max_deviation_angstrom": 0.1948001231726344,
+          "rmsd_angstrom": 0.09820050338830152,
+          "swap_O11_O12": false
+        },
+        "other_native": {
+          "max_deviation_angstrom": 0.23096423851372336,
+          "rmsd_angstrom": 0.11110804286697137,
+          "swap_O11_O12": false
+        },
+        "own_native": {
+          "max_deviation_angstrom": 0.32438800879347673,
+          "rmsd_angstrom": 0.1809270060357813,
+          "swap_O11_O12": true
+        }
+      },
+      "7D5B_seed20261220": {
+        "5HU1_A": {
+          "max_deviation_angstrom": 0.32529386243441855,
+          "rmsd_angstrom": 0.12812520973700509,
+          "swap_O11_O12": true
+        },
+        "5HU1_B": {
+          "max_deviation_angstrom": 0.24729147670217563,
+          "rmsd_angstrom": 0.11110772153520217,
+          "swap_O11_O12": true
+        },
+        "ccd_Computed": {
+          "max_deviation_angstrom": 4.44659102137761,
+          "rmsd_angstrom": 2.034556158247841,
+          "swap_O11_O12": true
+        },
+        "ccd_Ideal": {
+          "max_deviation_angstrom": 4.306047314039804,
+          "rmsd_angstrom": 1.3794983905143747,
+          "swap_O11_O12": false
+        },
+        "ccd_Model": {
+          "max_deviation_angstrom": 0.3252941378088248,
+          "rmsd_angstrom": 0.12812528309243804,
+          "swap_O11_O12": true
+        },
+        "other_native": {
+          "max_deviation_angstrom": 0.20040740506907812,
+          "rmsd_angstrom": 0.11923887790637488,
+          "swap_O11_O12": true
+        },
+        "own_native": {
+          "max_deviation_angstrom": 0.3771579136748495,
+          "rmsd_angstrom": 0.20544504011630674,
+          "swap_O11_O12": false
+        }
+      },
+      "7D5B_seed20261221": {
+        "5HU1_A": {
+          "max_deviation_angstrom": 0.2210629008767972,
+          "rmsd_angstrom": 0.10662891856460352,
+          "swap_O11_O12": true
+        },
+        "5HU1_B": {
+          "max_deviation_angstrom": 0.23848684167968925,
+          "rmsd_angstrom": 0.0935302708057791,
+          "swap_O11_O12": true
+        },
+        "ccd_Computed": {
+          "max_deviation_angstrom": 4.415246966177181,
+          "rmsd_angstrom": 2.04072279712425,
+          "swap_O11_O12": true
+        },
+        "ccd_Ideal": {
+          "max_deviation_angstrom": 4.309283498525634,
+          "rmsd_angstrom": 1.3931094408880456,
+          "swap_O11_O12": false
+        },
+        "ccd_Model": {
+          "max_deviation_angstrom": 0.22106385220460809,
+          "rmsd_angstrom": 0.10662902387520871,
+          "swap_O11_O12": true
+        },
+        "other_native": {
+          "max_deviation_angstrom": 0.24597748183189092,
+          "rmsd_angstrom": 0.12255405357861342,
+          "swap_O11_O12": true
+        },
+        "own_native": {
+          "max_deviation_angstrom": 0.35049754287336915,
+          "rmsd_angstrom": 0.18620642778460025,
+          "swap_O11_O12": false
+        }
+      }
+    },
+    "ranges": {
+      "5HU1_A": {
+        "max": 0.2110044065297028,
+        "min": 0.0982004347448384
+      },
+      "5HU1_B": {
+        "max": 0.19502285541669515,
+        "min": 0.08390554228672782
+      },
+      "ccd_Computed": {
+        "max": 2.051469827670015,
+        "min": 2.0152436914726684
+      },
+      "ccd_Ideal": {
+        "max": 1.4117338378076358,
+        "min": 1.3794983905143747
+      },
+      "ccd_Model": {
+        "max": 0.2110045568243346,
+        "min": 0.09820050338830152
+      },
+      "other_native": {
+        "max": 0.29052121530958874,
+        "min": 0.11110804286697137
+      },
+      "own_native": {
+        "max": 0.20544504011630674,
+        "min": 0.1809270060357813
+      }
+    },
+    "reference_checks": {
+      "ccd_computed_vs_5hu1_chain_a_rmsd_angstrom": 2.070163283893239,
+      "ccd_computed_vs_5hu1_chain_b_rmsd_angstrom": 2.0552331130182044,
+      "ccd_computed_vs_native_7d2v_rmsd_angstrom": 2.0362512980729055,
+      "ccd_computed_vs_native_7d5b_rmsd_angstrom": 2.091143356438772,
+      "ccd_ideal_vs_native_7d2v_rmsd_angstrom": 1.348621555988305,
+      "ccd_model_vs_5hu1_chain_a_rmsd_angstrom": 7.969724148659696e-07,
+      "ccd_model_vs_native_7d2v_rmsd_angstrom": 0.12875419407724997,
+      "ccd_model_vs_native_7d5b_rmsd_angstrom": 0.1602283559707402
+    },
+    "reference_sources": {
+      "5hu1": "analysis/bace-expanded-donor-raw-2026-12-16/5HU1.cif chains A and B",
+      "ccd": "ccd.pkl 66F conformers Ideal/Model/Computed (Computed is ETKDGv3 and was the ESMFold2 input)",
+      "native": "deposited 7D2V/7D5B 66F reference coordinates"
+    }
+  },
+  "ligand_primary_symmetry": {
+    "auxiliary_metric": "same-name ligand RMSD and same-name contact recovery are auxiliary only",
+    "primary_metric": "optimal O11/O12 mapping chosen by minimum all-28-heavy-atom RMSD; used for native/cross-seed ligand RMSD, max deviations and native-contact recovery",
+    "scope": "receptor chain-A CA Kabsch frame for native comparisons; pairwise receptor CA Kabsch for BACE2 cross-seed comparisons",
+    "symmetry_equivalence": "O11 and O12 are the two symmetry-equivalent sulfone oxygens on S5",
+    "symmetry_equivalent_atoms": [
+      "O11",
+      "O12"
+    ]
+  },
+  "models": {
+    "7D2V_seed20261221": {
+      "alignment": {
+        "common_residues": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          340,
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350,
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361,
+          362,
+          363,
+          364,
+          365,
+          366,
+          367,
+          368,
+          369,
+          370,
+          371,
+          372,
+          373,
+          374,
+          375,
+          376,
+          377,
+          378,
+          379,
+          380,
+          381,
+          382,
+          383,
+          384,
+          385,
+          386,
+          387,
+          388,
+          389,
+          390,
+          391,
+          392,
+          393,
+          394,
+          395,
+          396,
+          397,
+          398,
+          399,
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          406,
+          407,
+          408
+        ],
+        "kabsch_R": [
+          [
+            -0.4944453203194081,
+            -0.8637874049005425,
+            -0.09692855280784608
+          ],
+          [
+            0.15096069274183052,
+            0.024481178452912332,
+            -0.9882365815676234
+          ],
+          [
+            0.855999237418553,
+            -0.5032613546028971,
+            0.11829334090350732
+          ]
+        ],
+        "kabsch_t": [
+          15.471791242778167,
+          41.373712948276214,
+          0.2706004726724538
+        ],
+        "method": "Kabsch superposition of predicted chain-A C-alpha residues 1..N onto deposited observed chain-A C-alpha atoms (highest occupancy, blank-before-alphabetical altloc); transform applied to entire predicted complex"
+      },
+      "all_coordinates_finite": true,
+      "catalytic_dyad": {
+        "ca_ca": {
+          "dep": 6.642332496947143,
+          "pred": 6.695966621780608
+        },
+        "cg_cg": {
+          "dep": 5.360462480047776,
+          "pred": 5.411556245665381
+        },
+        "max_abs_cg_cg_or_min_coo_difference_angstrom": 0.05109376561760559,
+        "min_coo": {
+          "dep": 3.0401965396993686,
+          "pred": 3.0785457605824216
+        },
+        "residues": [
+          {
+            "auth_seq": "32",
+            "label_seq": 55,
+            "model_residue_index": 55,
+            "name": "ASP32"
+          },
+          {
+            "auth_seq": "228",
+            "label_seq": 251,
+            "model_residue_index": 251,
+            "name": "ASP228"
+          }
+        ]
+      },
+      "cctbx": {
+        "cablam": {
+          "ca_geom_outliers_percentage": 0.48543689320388345,
+          "cablam_disfavored_percentage": 6.553398058252427,
+          "cablam_outliers_percentage": 1.4563106796116505,
+          "num_ca_geom_outliers": 2,
+          "num_cablam_disfavored": 27,
+          "num_cablam_outliers": 6,
+          "num_residues": 412
+        },
+        "cbetadev": {
+          "num_cbeta_residues": 380,
+          "num_outliers": 0,
+          "outlier_goal": 0,
+          "outlier_percentage": 0.0
+        },
+        "chiral_denominators": {
+          "num_chiral_centers": 431,
+          "num_handedness_outliers": 0,
+          "num_outliers": 0,
+          "num_tetrahedral_outliers": 0,
+          "num_total": 495
+        },
+        "chiral_validation": {
+          "num_chiral_centers": 431,
+          "num_handedness_outliers": 0,
+          "num_outliers": 0,
+          "num_pseudochiral_outliers": 0,
+          "num_tetrahedral_outliers": 0,
+          "num_total": 495
+        },
+        "clashscore2": {
+          "clashscore": 4.478072884496603,
+          "num_clashes": 29
+        },
+        "iotbx_parse": {
+          "all_coordinates_finite": true,
+          "atom_count": 3295,
+          "chain_ids": [
+            "A",
+            "L"
+          ],
+          "model_count": 1,
+          "status": "passed"
+        },
+        "mp_geo_outlier_line_count": 99,
+        "omegalyze": {
+          "num_cis_general": 1,
+          "num_cis_proline": 3,
+          "num_general": 392,
+          "num_proline": 23,
+          "num_twisted_general": 0,
+          "num_twisted_proline": 0
+        },
+        "omegalyze_summary": {
+          "num_cis_general": 1,
+          "num_cis_proline": 3,
+          "num_general": 392,
+          "num_proline": 23,
+          "num_twisted_general": 0,
+          "num_twisted_proline": 0
+        },
+        "rama_z": {
+          "helix": {
+            "rama_z": -0.6,
+            "residues": 40,
+            "uncertainty": 0.75
+          },
+          "interpretation": "poor |Rama-Z| > 3; suspicious 2 < |Rama-Z| < 3; good |Rama-Z| < 2",
+          "loop": {
+            "rama_z": 0.29,
+            "residues": 286,
+            "uncertainty": 0.37
+          },
+          "sheet": {
+            "rama_z": 0.07,
+            "residues": 88,
+            "uncertainty": 0.56
+          },
+          "whole": {
+            "rama_z": 0.11,
+            "residues": 414,
+            "uncertainty": 0.41
+          }
+        },
+        "rama_z_returncode": 0,
+        "ramalyze": {
+          "favored_goal": "> 98%",
+          "favored_percentage": 98.30917874396135,
+          "num_allowed": 6,
+          "num_favored": 407,
+          "num_outliers": 1,
+          "num_residues": 414,
+          "outlier_goal": "< 0.2%",
+          "outlier_percentage": 0.24154589371980675
+        },
+        "restraint_outlier_details": {
+          "classes": {
+            "angles": {
+              "max_score": 6.815209317933073,
+              "min_score": 4.013265797878107,
+              "outlier_count": 63,
+              "outlier_percent": 1.367484263077925,
+              "total_count": 4607,
+              "worst": {
+                "atoms": [
+                  {
+                    "atom": "O",
+                    "chain": "A",
+                    "resname": "ILE",
+                    "resseq": "125"
+                  },
+                  {
+                    "atom": "C",
+                    "chain": "A",
+                    "resname": "ILE",
+                    "resseq": "125"
+                  },
+                  {
+                    "atom": "N",
+                    "chain": "A",
+                    "resname": "THR",
+                    "resseq": "126"
+                  }
+                ],
+                "delta": -7.837490715623034,
+                "model": 130.49749071562303,
+                "residual": 46.44707804724178,
+                "score": 6.815209317933073,
+                "sigma": 1.15,
+                "target": 122.66
+              }
+            },
+            "bonds": {
+              "max_score": 12.329147209178112,
+              "min_score": 4.001064623201156,
+              "outlier_count": 160,
+              "outlier_percent": 4.729530002955956,
+              "total_count": 3383,
+              "worst": {
+                "atoms": [
+                  {
+                    "atom": "C",
+                    "chain": "A",
+                    "resname": "PRO",
+                    "resseq": "6"
+                  },
+                  {
+                    "atom": "O",
+                    "chain": "A",
+                    "resname": "PRO",
+                    "resseq": "6"
+                  }
+                ],
+                "delta": 0.16274474316115106,
+                "model": 1.074555256838849,
+                "residual": 152.0078709055844,
+                "score": 12.329147209178112,
+                "sigma": 0.013199999999999998,
+                "target": 1.2373
+              }
+            },
+            "chiralities": {
+              "outlier_count": 0,
+              "outlier_percent": 0.0,
+              "total_count": 495
+            },
+            "dihedrals": {
+              "outlier_count": 7,
+              "outlier_percent": 0.34843205574912894,
+              "total_count": 2009
+            },
+            "planarities": {
+              "outlier_count": 1,
+              "outlier_percent": 0.1669449081803005,
+              "total_count": 599
+            }
+          },
+          "criterion": "CCTBX combined-restraints outlier records with score > 4 sigma (minimum reported score > 4.0 for every bond and angle class)"
+        },
+        "restraints_combined": {
+          "angles": {
+            "ligand_66F_outlier_count": 0,
+            "outlier_count": 63,
+            "summary_results": {
+              "": {
+                "num_outliers": 63,
+                "num_total": 4607
+              }
+            }
+          },
+          "bonds": {
+            "ligand_66F_outlier_count": 1,
+            "outlier_count": 160,
+            "summary_results": {
+              "": {
+                "num_outliers": 160,
+                "num_total": 3383
+              }
+            }
+          },
+          "chiralities": {
+            "ligand_66F_outlier_count": 0,
+            "outlier_count": 0,
+            "summary_results": {
+              "": {
+                "num_chiral_centers": 431,
+                "num_handedness_outliers": 0,
+                "num_outliers": 0,
+                "num_pseudochiral_outliers": 0,
+                "num_tetrahedral_outliers": 0,
+                "num_total": 495
+              }
+            }
+          },
+          "dihedrals": {
+            "ligand_66F_outlier_count": 5,
+            "outlier_count": 7,
+            "summary_results": {
+              "": {
+                "num_outliers": 7,
+                "num_total": 2009
+              }
+            }
+          },
+          "planarities": {
+            "ligand_66F_outlier_count": 0,
+            "outlier_count": 1,
+            "summary_results": {
+              "": {
+                "num_outliers": 1,
+                "num_total": 599
+              }
+            }
+          }
+        },
+        "restraints_combined_status": "passed",
+        "rotalyze": {
+          "favored_goal": "> 98%",
+          "favored_percentage": 96.62921348314607,
+          "num_allowed": 9,
+          "num_favored": 344,
+          "num_outliers": 3,
+          "num_residues": 356,
+          "outlier_goal": "< 0.3%",
+          "outlier_percentage": 0.8426966292134831
+        }
+      },
+      "expected_protein_heavy_atom_count": 3267,
+      "expected_residue_count": 416,
+      "gross_fold": {
+        "chain_break_count_ca_ca_gt_5A": 0,
+        "chain_break_count_ca_ca_lt_2_5A": 0,
+        "deposited_observed_ca_count": 379,
+        "global_ca_rmsd_angstrom": 1.2513223972799419,
+        "global_ca_rmsd_common_residues": 379
+      },
+      "ligand_atom_names_match_reference": true,
+      "ligand_cctbx": {
+        "all_expected_heavy_bonds_present_unique_pairs": true,
+        "atom_count": 28,
+        "atom_names_match_expected": true,
+        "bond_length_max_abs_deviation_angstrom": 0.11208547292370685,
+        "bond_length_mean_abs_deviation_angstrom": 0.03292849131483032,
+        "bonds_over_0.10A": 1,
+        "bonds_over_4esd": 1,
+        "chirality_all_centers_match_deposited": true,
+        "chirality_centers": [
+          {
+            "centre": "C2",
+            "deposited_sign": 1,
+            "expected_sign": "positiv",
+            "n1": "C1",
+            "n2": "C4",
+            "n3": "N8",
+            "predicted_sign": 1,
+            "stereocenter_matches_deposited": true
+          }
+        ],
+        "elements_match_expected": true,
+        "topology_bond_count_evaluated": 30,
+        "topology_bond_count_expected_heavy": 30
+      },
+      "ligand_chirality": {
+        "atom_count": 28,
+        "center": "C2",
+        "deposited_sign": 1,
+        "element_set_matches_deposited": true,
+        "fourth_neighbor_triple_consistent": true,
+        "heavy_bond_count_from_reference_sdf": 30,
+        "matches_deposited": true,
+        "neighbors_sorted": [
+          "C1",
+          "C3",
+          "C4",
+          "N8"
+        ],
+        "ordered_triple": [
+          "C2",
+          "C1",
+          "C3",
+          "C4"
+        ],
+        "predicted_sign": 1
+      },
+      "ligand_conformer_leakage": {
+        "5HU1_A": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.5516591245383159,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.2110044065297028,
+          "swap_O11_O12": true
+        },
+        "5HU1_B": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.5511464292273351,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.19502285541669515,
+          "swap_O11_O12": true
+        },
+        "ccd_Computed": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 4.3541886289568215,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 2.0152436914726684,
+          "swap_O11_O12": true
+        },
+        "ccd_Ideal": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 4.454096110862924,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 1.4117338378076358,
+          "swap_O11_O12": false
+        },
+        "ccd_Model": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.5516594566487797,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.2110045568243346,
+          "swap_O11_O12": true
+        },
+        "native_7D2V": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.49350210842769077,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.19924195638851797,
+          "swap_O11_O12": true
+        },
+        "native_7D5B": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.6317487677203343,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.29052121530958874,
+          "swap_O11_O12": false
+        },
+        "other_native": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.6317487677203343,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.29052121530958874,
+          "swap_O11_O12": false
+        },
+        "own_native": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.49350210842769077,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.19924195638851797,
+          "swap_O11_O12": true
+        }
+      },
+      "ligand_elements_match_reference": true,
+      "ligand_expected_atom_count": 28,
+      "ligand_observed_atom_count": 28,
+      "ligand_primary_optimal_sulfone": {
+        "atom_count": 28,
+        "centroid_distance_angstrom": 0.47807263155183827,
+        "mapping": {
+          "O11": "O12",
+          "O12": "O11"
+        },
+        "max_deviation_angstrom": 0.8230983023318323,
+        "method": "receptor chain-A CA Kabsch alignment; optimal O11/O12 sulfone-oxygen mapping chosen by minimum all-28-heavy-atom RMSD; PRIMARY",
+        "primary": true,
+        "rmsd_angstrom": 0.5406604891154162,
+        "swap_O11_O12": true,
+        "symmetry_equivalence": "O11 and O12 are the two symmetry-equivalent sulfone oxygens on S5"
+      },
+      "ligand_rdkit": {
+        "chiral_centers": [
+          {
+            "chiral_tag": "CHI_TETRAHEDRAL_CCW",
+            "cip": "R",
+            "idx": 1,
+            "name": "C2"
+          }
+        ],
+        "chirality_center_count": 1,
+        "expected_isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "formula": "C17H17F2N5O3S",
+        "isomeric_inchikey_from_predicted_3d": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "isomeric_inchikey_matches_expected": true,
+        "observed_atom_count": 28,
+        "observed_atom_names_match_ccd": true,
+        "smiles_from_predicted_3d": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O"
+      },
+      "ligand_same_frame_auxiliary_only": {
+        "atom_count": 28,
+        "auxiliary_only": true,
+        "centroid_distance_angstrom": 0.47807263155183827,
+        "max_deviation_angstrom": 2.664814851261613,
+        "method": "receptor chain-A CA Kabsch alignment; direct same-atom-name heavy-atom comparison; no symmetry remapping; AUXILIARY ONLY because O11/O12 are symmetry-equivalent sulfone oxygens",
+        "rmsd_angstrom": 0.8380821862998782
+      },
+      "missing_loop_conformations": [
+        {
+          "auth_seq": [
+            157,
+            168
+          ],
+          "descriptive_only_no_deposited_loop_coordinates": true,
+          "end_to_end_ca_angstrom": 12.068553931602576,
+          "label_seq": [
+            180,
+            191
+          ],
+          "min_pred_loop_centroid_to_deposited_nearby_ca_angstrom": 2.37701083446767,
+          "observed_pred_residue_count": 12,
+          "radius_gyration_angstrom": 6.438477115704027,
+          "sequence": "AGFPLNQSEVLA"
+        }
+      ],
+      "missing_residue_count": 0,
+      "native_contact_recovery": {
+        "blank": {
+          "changed_contacts_vs_same_name": [
+            {
+              "native_ligand_atom": "O11",
+              "primary_distance_angstrom": 4.332392179847065,
+              "primary_ligand_atom": "O12",
+              "receptor": "71:TYR:CD1",
+              "same_name_distance_angstrom": 5.736846084740292
+            }
+          ],
+          "contact_cutoff_angstrom": 4.5,
+          "evaluated_pair_count": 172,
+          "native_contact_count": 172,
+          "primary_mapping": "optimal O11/O12",
+          "recovered_count": 157,
+          "recovered_count_same_name_auxiliary": 156,
+          "recovered_fraction": 0.9127906976744186,
+          "recovered_fraction_same_name_auxiliary": 0.9069767441860465
+        }
+      },
+      "pdb_id": "7D2V",
+      "pocket_plausibility": {
+        "predicted_contacting_receptor_residue_count": 19,
+        "predicted_ligand_atom_count": 28,
+        "predicted_ligand_atoms_with_receptor_within_5A": 28,
+        "predicted_min_receptor_ligand_heavy_atom_distance_angstrom": 2.7005492034028924,
+        "predicted_receptor_ligand_atom_pairs_le_4_5A": 174,
+        "predicted_receptor_ligand_clash_pairs_lt_2_2A": 0
+      },
+      "pred_atom_count_total": 3295,
+      "pred_ligand_atom_count": 28,
+      "pred_protein_atom_count": 3267,
+      "predicted_sequence": "GSHMLPRETDEEPEEPGRRGSFVEMVDNLRGKSGQGYYVEMTVGSPPQTLNILVDTGSSNFAVGAAPHPFLHRYYQRQLSSTYRDLRKGVYVPYTQGKWEGELGTDLVSIPHGPNVTVRANIAAITESDKFFINGSNWEGILGLAYAEIARPDDSLEPFFDSLVKQTHVPNLFSLQLCGAGFPLNQSEVLASVGGSMIIGGIDHSLYTGSLWYTPIRREWYYEVIIVRVEINGQDLKMDCKEYNYDKSIVDSGTTNLRLPKKVFEAAVKSIKAASSTEKFPDGFWLGEQLVCWQAGTTPWNIFPVISLYLMGEVTNQSFRITILPQQYLRPVEDVATSQDDCYKFAISQSSTGTVMGAVIMEGFYVVFDRARKRIGFAVSACHVHDEFRTAAVEGPFVTLDMEDCGYNIPQTDEST",
+      "prediction_sha256": "b8bdf68abac70379d2b905fc4b5df0ca0718478c246c16126bc071a7c10644a3",
+      "protein_atom_extra_count": 0,
+      "protein_atom_inventory_exact": true,
+      "protein_atom_missing_count": 0,
+      "protein_residue_count": 416,
+      "protein_residue_problem_count": 0,
+      "required_catalytic_contacts": {
+        "all_recovered": true,
+        "primary_mapping": "optimal O11/O12",
+        "recovered": 6,
+        "total": 6
+      },
+      "sequence_exact_match": true,
+      "slot_id": "7D2V_seed20261221",
+      "target": "BACE1"
+    },
+    "7D5B_seed20261219": {
+      "alignment": {
+        "common_residues": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          340,
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350,
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361,
+          362,
+          363,
+          364,
+          365,
+          366,
+          367,
+          368,
+          369,
+          370,
+          371,
+          372,
+          373,
+          374,
+          375,
+          376,
+          377,
+          378,
+          379,
+          380,
+          381,
+          382,
+          383,
+          384,
+          385
+        ],
+        "kabsch_R": [
+          [
+            -0.8021793327696382,
+            0.570009786513558,
+            0.1777559038570208
+          ],
+          [
+            -0.32069188238195445,
+            -0.16019071568612916,
+            -0.9335393142135392
+          ],
+          [
+            -0.5036516997405818,
+            -0.805870819602456,
+            0.3112991928381584
+          ]
+        ],
+        "kabsch_t": [
+          28.792991245397175,
+          -9.515341657671554,
+          -13.916241879201227
+        ],
+        "method": "Kabsch superposition of predicted chain-A C-alpha residues 1..N onto deposited observed chain-A C-alpha atoms (highest occupancy, blank-before-alphabetical altloc); transform applied to entire predicted complex"
+      },
+      "all_coordinates_finite": true,
+      "catalytic_dyad": {
+        "ca_ca": {
+          "dep": 6.776738596109486,
+          "pred": 6.729844574728304
+        },
+        "cg_cg": {
+          "dep": 5.436327620738103,
+          "pred": 5.4299283604850626
+        },
+        "max_abs_cg_cg_or_min_coo_difference_angstrom": 0.015121012640815223,
+        "min_coo": {
+          "dep": 3.1025155922251213,
+          "pred": 3.1176366048659365
+        },
+        "residues": [
+          {
+            "auth_seq": "48",
+            "label_seq": 36,
+            "model_residue_index": 36,
+            "name": "ASP48"
+          },
+          {
+            "auth_seq": "241",
+            "label_seq": 229,
+            "model_residue_index": 229,
+            "name": "ASP241"
+          }
+        ]
+      },
+      "cctbx": {
+        "cablam": {
+          "ca_geom_outliers_percentage": 0.7853403141361256,
+          "cablam_disfavored_percentage": 6.806282722513089,
+          "cablam_outliers_percentage": 1.832460732984293,
+          "num_ca_geom_outliers": 3,
+          "num_cablam_disfavored": 26,
+          "num_cablam_outliers": 7,
+          "num_residues": 382
+        },
+        "cbetadev": {
+          "num_cbeta_residues": 350,
+          "num_outliers": 0,
+          "outlier_goal": 0,
+          "outlier_percentage": 0.0
+        },
+        "chiral_denominators": {
+          "num_chiral_centers": 404,
+          "num_handedness_outliers": 0,
+          "num_outliers": 0,
+          "num_tetrahedral_outliers": 0,
+          "num_total": 460
+        },
+        "chiral_validation": {
+          "num_chiral_centers": 404,
+          "num_handedness_outliers": 0,
+          "num_outliers": 0,
+          "num_pseudochiral_outliers": 0,
+          "num_tetrahedral_outliers": 0,
+          "num_total": 460
+        },
+        "clashscore2": {
+          "clashscore": 4.577046957111375,
+          "num_clashes": 27
+        },
+        "iotbx_parse": {
+          "all_coordinates_finite": true,
+          "atom_count": 2996,
+          "chain_ids": [
+            "A",
+            "L"
+          ],
+          "model_count": 1,
+          "status": "passed"
+        },
+        "mp_geo_outlier_line_count": 92,
+        "omegalyze": {
+          "num_cis_general": 1,
+          "num_cis_proline": 3,
+          "num_general": 365,
+          "num_proline": 20,
+          "num_twisted_general": 0,
+          "num_twisted_proline": 0
+        },
+        "omegalyze_summary": {
+          "num_cis_general": 1,
+          "num_cis_proline": 3,
+          "num_general": 365,
+          "num_proline": 20,
+          "num_twisted_general": 0,
+          "num_twisted_proline": 0
+        },
+        "rama_z": {
+          "helix": {
+            "rama_z": -0.57,
+            "residues": 31,
+            "uncertainty": 0.81
+          },
+          "interpretation": "poor |Rama-Z| > 3; suspicious 2 < |Rama-Z| < 3; good |Rama-Z| < 2",
+          "loop": {
+            "rama_z": 0.17,
+            "residues": 254,
+            "uncertainty": 0.39
+          },
+          "sheet": {
+            "rama_z": 0.71,
+            "residues": 99,
+            "uncertainty": 0.52
+          },
+          "whole": {
+            "rama_z": 0.3,
+            "residues": 384,
+            "uncertainty": 0.42
+          }
+        },
+        "rama_z_returncode": 0,
+        "ramalyze": {
+          "favored_goal": "> 98%",
+          "favored_percentage": 98.17708333333334,
+          "num_allowed": 6,
+          "num_favored": 377,
+          "num_outliers": 1,
+          "num_residues": 384,
+          "outlier_goal": "< 0.2%",
+          "outlier_percentage": 0.26041666666666663
+        },
+        "restraint_outlier_details": {
+          "classes": {
+            "angles": {
+              "max_score": 6.615226052613931,
+              "min_score": 4.002099102628205,
+              "outlier_count": 81,
+              "outlier_percent": 1.9308700834326578,
+              "total_count": 4195,
+              "worst": {
+                "atoms": [
+                  {
+                    "atom": "O",
+                    "chain": "A",
+                    "resname": "GLU",
+                    "resseq": "247"
+                  },
+                  {
+                    "atom": "C",
+                    "chain": "A",
+                    "resname": "GLU",
+                    "resseq": "247"
+                  },
+                  {
+                    "atom": "N",
+                    "chain": "A",
+                    "resname": "ALA",
+                    "resseq": "248"
+                  }
+                ],
+                "delta": -6.813682834192349,
+                "model": 128.88368283419234,
+                "residual": 43.76121572718209,
+                "score": 6.615226052613931,
+                "sigma": 1.03,
+                "target": 122.07
+              }
+            },
+            "bonds": {
+              "max_score": 9.208394314566862,
+              "min_score": 4.001956774808038,
+              "outlier_count": 168,
+              "outlier_percent": 5.461638491547465,
+              "total_count": 3076,
+              "worst": {
+                "atoms": [
+                  {
+                    "atom": "C",
+                    "chain": "A",
+                    "resname": "PRO",
+                    "resseq": "27"
+                  },
+                  {
+                    "atom": "N",
+                    "chain": "A",
+                    "resname": "PRO",
+                    "resseq": "28"
+                  }
+                ],
+                "delta": -0.11050073177480235,
+                "model": 1.4417007317748023,
+                "residual": 84.79452585254732,
+                "score": 9.208394314566862,
+                "sigma": 0.012,
+                "target": 1.3312
+              }
+            },
+            "chiralities": {
+              "outlier_count": 0,
+              "outlier_percent": 0.0,
+              "total_count": 460
+            },
+            "dihedrals": {
+              "outlier_count": 1,
+              "outlier_percent": 0.05530973451327434,
+              "total_count": 1808
+            },
+            "planarities": {
+              "outlier_count": 1,
+              "outlier_percent": 0.18587360594795538,
+              "total_count": 538
+            }
+          },
+          "criterion": "CCTBX combined-restraints outlier records with score > 4 sigma (minimum reported score > 4.0 for every bond and angle class)"
+        },
+        "restraints_combined": {
+          "angles": {
+            "ligand_66F_outlier_count": 0,
+            "outlier_count": 81,
+            "summary_results": {
+              "": {
+                "num_outliers": 81,
+                "num_total": 4195
+              }
+            }
+          },
+          "bonds": {
+            "ligand_66F_outlier_count": 0,
+            "outlier_count": 168,
+            "summary_results": {
+              "": {
+                "num_outliers": 168,
+                "num_total": 3076
+              }
+            }
+          },
+          "chiralities": {
+            "ligand_66F_outlier_count": 0,
+            "outlier_count": 0,
+            "summary_results": {
+              "": {
+                "num_chiral_centers": 404,
+                "num_handedness_outliers": 0,
+                "num_outliers": 0,
+                "num_pseudochiral_outliers": 0,
+                "num_tetrahedral_outliers": 0,
+                "num_total": 460
+              }
+            }
+          },
+          "dihedrals": {
+            "ligand_66F_outlier_count": 0,
+            "outlier_count": 1,
+            "summary_results": {
+              "": {
+                "num_outliers": 1,
+                "num_total": 1808
+              }
+            }
+          },
+          "planarities": {
+            "ligand_66F_outlier_count": 1,
+            "outlier_count": 1,
+            "summary_results": {
+              "": {
+                "num_outliers": 1,
+                "num_total": 538
+              }
+            }
+          }
+        },
+        "restraints_combined_status": "passed",
+        "rotalyze": {
+          "favored_goal": "> 98%",
+          "favored_percentage": 99.0625,
+          "num_allowed": 3,
+          "num_favored": 317,
+          "num_outliers": 0,
+          "num_residues": 320,
+          "outlier_goal": "< 0.3%",
+          "outlier_percentage": 0.0
+        }
+      },
+      "expected_protein_heavy_atom_count": 2968,
+      "expected_residue_count": 386,
+      "gross_fold": {
+        "chain_break_count_ca_ca_gt_5A": 0,
+        "chain_break_count_ca_ca_lt_2_5A": 0,
+        "deposited_observed_ca_count": 369,
+        "global_ca_rmsd_angstrom": 0.7353930184385098,
+        "global_ca_rmsd_common_residues": 369
+      },
+      "ligand_atom_names_match_reference": true,
+      "ligand_cctbx": {
+        "all_expected_heavy_bonds_present_unique_pairs": true,
+        "atom_count": 28,
+        "atom_names_match_expected": true,
+        "bond_length_max_abs_deviation_angstrom": 0.07941773961721599,
+        "bond_length_mean_abs_deviation_angstrom": 0.03623359905511071,
+        "bonds_over_0.10A": 0,
+        "bonds_over_4esd": 0,
+        "chirality_all_centers_match_deposited": true,
+        "chirality_centers": [
+          {
+            "centre": "C2",
+            "deposited_sign": 1,
+            "expected_sign": "positiv",
+            "n1": "C1",
+            "n2": "C4",
+            "n3": "N8",
+            "predicted_sign": 1,
+            "stereocenter_matches_deposited": true
+          }
+        ],
+        "elements_match_expected": true,
+        "topology_bond_count_evaluated": 30,
+        "topology_bond_count_expected_heavy": 30
+      },
+      "ligand_chirality": {
+        "atom_count": 28,
+        "center": "C2",
+        "deposited_sign": 1,
+        "element_set_matches_deposited": true,
+        "fourth_neighbor_triple_consistent": true,
+        "heavy_bond_count_from_reference_sdf": 30,
+        "matches_deposited": true,
+        "neighbors_sorted": [
+          "C1",
+          "C3",
+          "C4",
+          "N8"
+        ],
+        "ordered_triple": [
+          "C2",
+          "C1",
+          "C3",
+          "C4"
+        ],
+        "predicted_sign": 1
+      },
+      "ligand_conformer_leakage": {
+        "5HU1_A": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.19479998403511353,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.0982004347448384,
+          "swap_O11_O12": false
+        },
+        "5HU1_B": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.14650318891789427,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.08390554228672782,
+          "swap_O11_O12": false
+        },
+        "ccd_Computed": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 4.445431681253269,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 2.051469827670015,
+          "swap_O11_O12": false
+        },
+        "ccd_Ideal": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 4.262373618910672,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 1.3835312774742599,
+          "swap_O11_O12": true
+        },
+        "ccd_Model": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.1948001231726344,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.09820050338830152,
+          "swap_O11_O12": false
+        },
+        "native_7D2V": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.23096423851372336,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.11110804286697137,
+          "swap_O11_O12": false
+        },
+        "native_7D5B": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.32438800879347673,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.1809270060357813,
+          "swap_O11_O12": true
+        },
+        "other_native": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.23096423851372336,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.11110804286697137,
+          "swap_O11_O12": false
+        },
+        "own_native": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.32438800879347673,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.1809270060357813,
+          "swap_O11_O12": true
+        }
+      },
+      "ligand_elements_match_reference": true,
+      "ligand_expected_atom_count": 28,
+      "ligand_observed_atom_count": 28,
+      "ligand_primary_optimal_sulfone": {
+        "atom_count": 28,
+        "centroid_distance_angstrom": 0.26965368805501533,
+        "mapping": {
+          "O11": "O12",
+          "O12": "O11"
+        },
+        "max_deviation_angstrom": 0.584968736313985,
+        "method": "receptor chain-A CA Kabsch alignment; optimal O11/O12 sulfone-oxygen mapping chosen by minimum all-28-heavy-atom RMSD; PRIMARY",
+        "primary": true,
+        "rmsd_angstrom": 0.3280171852362503,
+        "swap_O11_O12": true,
+        "symmetry_equivalence": "O11 and O12 are the two symmetry-equivalent sulfone oxygens on S5"
+      },
+      "ligand_rdkit": {
+        "chiral_centers": [
+          {
+            "chiral_tag": "CHI_TETRAHEDRAL_CCW",
+            "cip": "R",
+            "idx": 1,
+            "name": "C2"
+          }
+        ],
+        "chirality_center_count": 1,
+        "expected_isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "formula": "C17H17F2N5O3S",
+        "isomeric_inchikey_from_predicted_3d": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "isomeric_inchikey_matches_expected": true,
+        "observed_atom_count": 28,
+        "observed_atom_names_match_ccd": true,
+        "smiles_from_predicted_3d": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O"
+      },
+      "ligand_same_frame_auxiliary_only": {
+        "atom_count": 28,
+        "auxiliary_only": true,
+        "centroid_distance_angstrom": 0.26965368805501533,
+        "max_deviation_angstrom": 2.5234819233901877,
+        "method": "receptor chain-A CA Kabsch alignment; direct same-atom-name heavy-atom comparison; no symmetry remapping; AUXILIARY ONLY because O11/O12 are symmetry-equivalent sulfone oxygens",
+        "rmsd_angstrom": 0.7404405209351957
+      },
+      "missing_loop_conformations": [
+        {
+          "auth_seq": [
+            176,
+            182
+          ],
+          "descriptive_only_no_deposited_loop_coordinates": true,
+          "end_to_end_ca_angstrom": 8.637898181849565,
+          "label_seq": [
+            164,
+            170
+          ],
+          "min_pred_loop_centroid_to_deposited_nearby_ca_angstrom": 8.443965479267009,
+          "observed_pred_residue_count": 7,
+          "radius_gyration_angstrom": 4.216555050013686,
+          "sequence": "PVAGSGT"
+        },
+        {
+          "auth_seq": [
+            286,
+            287
+          ],
+          "descriptive_only_no_deposited_loop_coordinates": true,
+          "end_to_end_ca_angstrom": 3.723204533731662,
+          "label_seq": [
+            274,
+            275
+          ],
+          "min_pred_loop_centroid_to_deposited_nearby_ca_angstrom": 2.9925585914482653,
+          "observed_pred_residue_count": 2,
+          "radius_gyration_angstrom": 1.861602266865831,
+          "sequence": "SE"
+        },
+        {
+          "auth_seq": [
+            323,
+            329
+          ],
+          "descriptive_only_no_deposited_loop_coordinates": true,
+          "end_to_end_ca_angstrom": 9.448053450314514,
+          "label_seq": [
+            311,
+            317
+          ],
+          "min_pred_loop_centroid_to_deposited_nearby_ca_angstrom": 4.599703782604334,
+          "observed_pred_residue_count": 7,
+          "radius_gyration_angstrom": 4.53757327933182,
+          "sequence": "MGAGLNY"
+        }
+      ],
+      "missing_residue_count": 0,
+      "native_contact_recovery": {
+        "A": {
+          "changed_contacts_vs_same_name": [
+            {
+              "native_ligand_atom": "O12",
+              "primary_distance_angstrom": 3.9761280160477734,
+              "primary_ligand_atom": "O11",
+              "receptor": "87:TYR:CB",
+              "same_name_distance_angstrom": 5.032540809571247
+            },
+            {
+              "native_ligand_atom": "O12",
+              "primary_distance_angstrom": 4.4648502774449215,
+              "primary_ligand_atom": "O11",
+              "receptor": "87:TYR:CD1",
+              "same_name_distance_angstrom": 5.72486515125029
+            },
+            {
+              "native_ligand_atom": "O12",
+              "primary_distance_angstrom": 4.370750622032789,
+              "primary_ligand_atom": "O11",
+              "receptor": "87:TYR:CG",
+              "same_name_distance_angstrom": 5.246586509341101
+            }
+          ],
+          "contact_cutoff_angstrom": 4.5,
+          "evaluated_pair_count": 186,
+          "native_contact_count": 186,
+          "primary_mapping": "optimal O11/O12",
+          "recovered_count": 160,
+          "recovered_count_same_name_auxiliary": 157,
+          "recovered_fraction": 0.8602150537634409,
+          "recovered_fraction_same_name_auxiliary": 0.8440860215053764
+        },
+        "B": {
+          "changed_contacts_vs_same_name": [
+            {
+              "native_ligand_atom": "O12",
+              "primary_distance_angstrom": 3.9761280160477734,
+              "primary_ligand_atom": "O11",
+              "receptor": "87:TYR:CB",
+              "same_name_distance_angstrom": 5.032540809571247
+            },
+            {
+              "native_ligand_atom": "O12",
+              "primary_distance_angstrom": 4.4648502774449215,
+              "primary_ligand_atom": "O11",
+              "receptor": "87:TYR:CD1",
+              "same_name_distance_angstrom": 5.72486515125029
+            },
+            {
+              "native_ligand_atom": "O12",
+              "primary_distance_angstrom": 4.370750622032789,
+              "primary_ligand_atom": "O11",
+              "receptor": "87:TYR:CG",
+              "same_name_distance_angstrom": 5.246586509341101
+            }
+          ],
+          "contact_cutoff_angstrom": 4.5,
+          "evaluated_pair_count": 179,
+          "native_contact_count": 179,
+          "primary_mapping": "optimal O11/O12",
+          "recovered_count": 161,
+          "recovered_count_same_name_auxiliary": 158,
+          "recovered_fraction": 0.8994413407821229,
+          "recovered_fraction_same_name_auxiliary": 0.88268156424581
+        }
+      },
+      "pdb_id": "7D5B",
+      "pocket_plausibility": {
+        "predicted_contacting_receptor_residue_count": 19,
+        "predicted_ligand_atom_count": 28,
+        "predicted_ligand_atoms_with_receptor_within_5A": 28,
+        "predicted_min_receptor_ligand_heavy_atom_distance_angstrom": 2.754866784438042,
+        "predicted_receptor_ligand_atom_pairs_le_4_5A": 182,
+        "predicted_receptor_ligand_clash_pairs_lt_2_2A": 0
+      },
+      "pred_atom_count_total": 2996,
+      "pred_ligand_atom_count": 28,
+      "pred_protein_atom_count": 2968,
+      "predicted_sequence": "ANFLAMVDNLQGDSGRGYYLEMLIGTPPQKLQILVDTGSSNFAVAGTPHSYIDTYFDTERSSTYRSKGFDVTVKYTQGSWTGFVGEDLVTIPKGFNTSFLVNIATIFESENFFLPGIKWNGILGLAYATLAKPSSSLETFFDSLVTQANIPNVFSMQMCGAGLPVAGSGTNGGSLVLGGIEPSLYKGDIWYTPIKEEWYYQIEILKLEIGGQSLNLDCREYNADKAIVDSGTTLLRLPQKVFDAVVEAVARASLIPEFSDGFWTGSQLACWTNSETPWSYFPKISIYLRDENSSRSFRITILPQLYIQPMMGAGLNYECYRFGISPSTNALVIGATVMEGFYVIFDRAQKRVGFAASPCAEIAGAAVSEISGPFSTEDVASNCVPA",
+      "prediction_sha256": "29ce77edc0fd34ee870c89b088b43e7ba9665d0471453c390a70e1b8facfcfad",
+      "protein_atom_extra_count": 0,
+      "protein_atom_inventory_exact": true,
+      "protein_atom_missing_count": 0,
+      "protein_residue_count": 386,
+      "protein_residue_problem_count": 0,
+      "required_catalytic_contacts": {
+        "all_recovered": true,
+        "primary_mapping": "optimal O11/O12",
+        "recovered": 6,
+        "total": 6
+      },
+      "sequence_exact_match": true,
+      "slot_id": "7D5B_seed20261219",
+      "target": "BACE2"
+    },
+    "7D5B_seed20261220": {
+      "alignment": {
+        "common_residues": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          340,
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350,
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361,
+          362,
+          363,
+          364,
+          365,
+          366,
+          367,
+          368,
+          369,
+          370,
+          371,
+          372,
+          373,
+          374,
+          375,
+          376,
+          377,
+          378,
+          379,
+          380,
+          381,
+          382,
+          383,
+          384,
+          385
+        ],
+        "kabsch_R": [
+          [
+            -0.5979957654685885,
+            -0.6306538186525086,
+            0.494648183561453
+          ],
+          [
+            0.8014696660921883,
+            -0.4652077785090703,
+            0.3758032692097455
+          ],
+          [
+            -0.006887584171052456,
+            0.6211742781487851,
+            0.7836421870666626
+          ]
+        ],
+        "kabsch_t": [
+          28.491697960345405,
+          -8.198986031737693,
+          -13.51018489668938
+        ],
+        "method": "Kabsch superposition of predicted chain-A C-alpha residues 1..N onto deposited observed chain-A C-alpha atoms (highest occupancy, blank-before-alphabetical altloc); transform applied to entire predicted complex"
+      },
+      "all_coordinates_finite": true,
+      "catalytic_dyad": {
+        "ca_ca": {
+          "dep": 6.776738596109486,
+          "pred": 6.722001636417534
+        },
+        "cg_cg": {
+          "dep": 5.436327620738103,
+          "pred": 5.422805915759848
+        },
+        "max_abs_cg_cg_or_min_coo_difference_angstrom": 0.013521704978255222,
+        "min_coo": {
+          "dep": 3.1025155922251213,
+          "pred": 3.1108167737750168
+        },
+        "residues": [
+          {
+            "auth_seq": "48",
+            "label_seq": 36,
+            "model_residue_index": 36,
+            "name": "ASP48"
+          },
+          {
+            "auth_seq": "241",
+            "label_seq": 229,
+            "model_residue_index": 229,
+            "name": "ASP241"
+          }
+        ]
+      },
+      "cctbx": {
+        "cablam": {
+          "ca_geom_outliers_percentage": 0.5235602094240838,
+          "cablam_disfavored_percentage": 7.853403141361256,
+          "cablam_outliers_percentage": 1.832460732984293,
+          "num_ca_geom_outliers": 2,
+          "num_cablam_disfavored": 30,
+          "num_cablam_outliers": 7,
+          "num_residues": 382
+        },
+        "cbetadev": {
+          "num_cbeta_residues": 350,
+          "num_outliers": 1,
+          "outlier_goal": 0,
+          "outlier_percentage": 0.2857142857142857
+        },
+        "chiral_denominators": {
+          "num_chiral_centers": 404,
+          "num_handedness_outliers": 0,
+          "num_outliers": 0,
+          "num_tetrahedral_outliers": 0,
+          "num_total": 460
+        },
+        "chiral_validation": {
+          "num_chiral_centers": 404,
+          "num_handedness_outliers": 0,
+          "num_outliers": 0,
+          "num_pseudochiral_outliers": 0,
+          "num_tetrahedral_outliers": 0,
+          "num_total": 460
+        },
+        "clashscore2": {
+          "clashscore": 4.4075266994405835,
+          "num_clashes": 26
+        },
+        "iotbx_parse": {
+          "all_coordinates_finite": true,
+          "atom_count": 2996,
+          "chain_ids": [
+            "A",
+            "L"
+          ],
+          "model_count": 1,
+          "status": "passed"
+        },
+        "mp_geo_outlier_line_count": 86,
+        "omegalyze": {
+          "num_cis_general": 1,
+          "num_cis_proline": 3,
+          "num_general": 365,
+          "num_proline": 20,
+          "num_twisted_general": 0,
+          "num_twisted_proline": 0
+        },
+        "omegalyze_summary": {
+          "num_cis_general": 1,
+          "num_cis_proline": 3,
+          "num_general": 365,
+          "num_proline": 20,
+          "num_twisted_general": 0,
+          "num_twisted_proline": 0
+        },
+        "rama_z": {
+          "helix": {
+            "rama_z": -0.3,
+            "residues": 32,
+            "uncertainty": 0.8
+          },
+          "interpretation": "poor |Rama-Z| > 3; suspicious 2 < |Rama-Z| < 3; good |Rama-Z| < 2",
+          "loop": {
+            "rama_z": 0.16,
+            "residues": 270,
+            "uncertainty": 0.38
+          },
+          "sheet": {
+            "rama_z": 0.38,
+            "residues": 82,
+            "uncertainty": 0.54
+          },
+          "whole": {
+            "rama_z": 0.17,
+            "residues": 384,
+            "uncertainty": 0.41
+          }
+        },
+        "rama_z_returncode": 0,
+        "ramalyze": {
+          "favored_goal": "> 98%",
+          "favored_percentage": 97.91666666666666,
+          "num_allowed": 8,
+          "num_favored": 376,
+          "num_outliers": 0,
+          "num_residues": 384,
+          "outlier_goal": "< 0.2%",
+          "outlier_percentage": 0.0
+        },
+        "restraint_outlier_details": {
+          "classes": {
+            "angles": {
+              "max_score": 7.083253595112882,
+              "min_score": 4.00481862555,
+              "outlier_count": 51,
+              "outlier_percent": 1.2157330154946364,
+              "total_count": 4195,
+              "worst": {
+                "atoms": [
+                  {
+                    "atom": "CA",
+                    "chain": "A",
+                    "resname": "PHE",
+                    "resseq": "107"
+                  },
+                  {
+                    "atom": "C",
+                    "chain": "A",
+                    "resname": "PHE",
+                    "resseq": "107"
+                  },
+                  {
+                    "atom": "N",
+                    "chain": "A",
+                    "resname": "GLU",
+                    "resseq": "108"
+                  }
+                ],
+                "delta": 9.066564601744489,
+                "model": 109.52343539825551,
+                "residual": 50.172481492679566,
+                "score": 7.083253595112882,
+                "sigma": 1.28,
+                "target": 118.59
+              }
+            },
+            "bonds": {
+              "max_score": 9.891180653924955,
+              "min_score": 4.005722544648292,
+              "outlier_count": 176,
+              "outlier_percent": 5.721716514954486,
+              "total_count": 3076,
+              "worst": {
+                "atoms": [
+                  {
+                    "atom": "C",
+                    "chain": "A",
+                    "resname": "GLY",
+                    "resseq": "68"
+                  },
+                  {
+                    "atom": "N",
+                    "chain": "A",
+                    "resname": "PHE",
+                    "resseq": "69"
+                  }
+                ],
+                "delta": 0.12858534850102443,
+                "model": 1.2026146514989755,
+                "residual": 97.83545472857932,
+                "score": 9.891180653924955,
+                "sigma": 0.013000000000000001,
+                "target": 1.3312
+              }
+            },
+            "chiralities": {
+              "outlier_count": 0,
+              "outlier_percent": 0.0,
+              "total_count": 460
+            },
+            "dihedrals": {
+              "outlier_count": 10,
+              "outlier_percent": 0.5530973451327433,
+              "total_count": 1808
+            },
+            "planarities": {
+              "outlier_count": 1,
+              "outlier_percent": 0.18587360594795538,
+              "total_count": 538
+            }
+          },
+          "criterion": "CCTBX combined-restraints outlier records with score > 4 sigma (minimum reported score > 4.0 for every bond and angle class)"
+        },
+        "restraints_combined": {
+          "angles": {
+            "ligand_66F_outlier_count": 0,
+            "outlier_count": 51,
+            "summary_results": {
+              "": {
+                "num_outliers": 51,
+                "num_total": 4195
+              }
+            }
+          },
+          "bonds": {
+            "ligand_66F_outlier_count": 2,
+            "outlier_count": 176,
+            "summary_results": {
+              "": {
+                "num_outliers": 176,
+                "num_total": 3076
+              }
+            }
+          },
+          "chiralities": {
+            "ligand_66F_outlier_count": 0,
+            "outlier_count": 0,
+            "summary_results": {
+              "": {
+                "num_chiral_centers": 404,
+                "num_handedness_outliers": 0,
+                "num_outliers": 0,
+                "num_pseudochiral_outliers": 0,
+                "num_tetrahedral_outliers": 0,
+                "num_total": 460
+              }
+            }
+          },
+          "dihedrals": {
+            "ligand_66F_outlier_count": 6,
+            "outlier_count": 10,
+            "summary_results": {
+              "": {
+                "num_outliers": 10,
+                "num_total": 1808
+              }
+            }
+          },
+          "planarities": {
+            "ligand_66F_outlier_count": 1,
+            "outlier_count": 1,
+            "summary_results": {
+              "": {
+                "num_outliers": 1,
+                "num_total": 538
+              }
+            }
+          }
+        },
+        "restraints_combined_status": "passed",
+        "rotalyze": {
+          "favored_goal": "> 98%",
+          "favored_percentage": 99.0625,
+          "num_allowed": 3,
+          "num_favored": 317,
+          "num_outliers": 0,
+          "num_residues": 320,
+          "outlier_goal": "< 0.3%",
+          "outlier_percentage": 0.0
+        }
+      },
+      "expected_protein_heavy_atom_count": 2968,
+      "expected_residue_count": 386,
+      "gross_fold": {
+        "chain_break_count_ca_ca_gt_5A": 0,
+        "chain_break_count_ca_ca_lt_2_5A": 0,
+        "deposited_observed_ca_count": 369,
+        "global_ca_rmsd_angstrom": 0.7549538564687477,
+        "global_ca_rmsd_common_residues": 369
+      },
+      "ligand_atom_names_match_reference": true,
+      "ligand_cctbx": {
+        "all_expected_heavy_bonds_present_unique_pairs": true,
+        "atom_count": 28,
+        "atom_names_match_expected": true,
+        "bond_length_max_abs_deviation_angstrom": 0.11457443482130203,
+        "bond_length_mean_abs_deviation_angstrom": 0.03410219955088453,
+        "bonds_over_0.10A": 1,
+        "bonds_over_4esd": 2,
+        "chirality_all_centers_match_deposited": true,
+        "chirality_centers": [
+          {
+            "centre": "C2",
+            "deposited_sign": 1,
+            "expected_sign": "positiv",
+            "n1": "C1",
+            "n2": "C4",
+            "n3": "N8",
+            "predicted_sign": 1,
+            "stereocenter_matches_deposited": true
+          }
+        ],
+        "elements_match_expected": true,
+        "topology_bond_count_evaluated": 30,
+        "topology_bond_count_expected_heavy": 30
+      },
+      "ligand_chirality": {
+        "atom_count": 28,
+        "center": "C2",
+        "deposited_sign": 1,
+        "element_set_matches_deposited": true,
+        "fourth_neighbor_triple_consistent": true,
+        "heavy_bond_count_from_reference_sdf": 30,
+        "matches_deposited": true,
+        "neighbors_sorted": [
+          "C1",
+          "C3",
+          "C4",
+          "N8"
+        ],
+        "ordered_triple": [
+          "C2",
+          "C1",
+          "C3",
+          "C4"
+        ],
+        "predicted_sign": 1
+      },
+      "ligand_conformer_leakage": {
+        "5HU1_A": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.32529386243441855,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.12812520973700509,
+          "swap_O11_O12": true
+        },
+        "5HU1_B": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.24729147670217563,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.11110772153520217,
+          "swap_O11_O12": true
+        },
+        "ccd_Computed": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 4.44659102137761,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 2.034556158247841,
+          "swap_O11_O12": true
+        },
+        "ccd_Ideal": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 4.306047314039804,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 1.3794983905143747,
+          "swap_O11_O12": false
+        },
+        "ccd_Model": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.3252941378088248,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.12812528309243804,
+          "swap_O11_O12": true
+        },
+        "native_7D2V": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.20040740506907812,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.11923887790637488,
+          "swap_O11_O12": true
+        },
+        "native_7D5B": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.3771579136748495,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.20544504011630674,
+          "swap_O11_O12": false
+        },
+        "other_native": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.20040740506907812,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.11923887790637488,
+          "swap_O11_O12": true
+        },
+        "own_native": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.3771579136748495,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.20544504011630674,
+          "swap_O11_O12": false
+        }
+      },
+      "ligand_elements_match_reference": true,
+      "ligand_expected_atom_count": 28,
+      "ligand_observed_atom_count": 28,
+      "ligand_primary_optimal_sulfone": {
+        "atom_count": 28,
+        "centroid_distance_angstrom": 0.23503827821690151,
+        "mapping": {
+          "O11": "O11",
+          "O12": "O12"
+        },
+        "max_deviation_angstrom": 0.5697905918107226,
+        "method": "receptor chain-A CA Kabsch alignment; optimal O11/O12 sulfone-oxygen mapping chosen by minimum all-28-heavy-atom RMSD; PRIMARY",
+        "primary": true,
+        "rmsd_angstrom": 0.3127657272382092,
+        "swap_O11_O12": false,
+        "symmetry_equivalence": "O11 and O12 are the two symmetry-equivalent sulfone oxygens on S5"
+      },
+      "ligand_rdkit": {
+        "chiral_centers": [
+          {
+            "chiral_tag": "CHI_TETRAHEDRAL_CCW",
+            "cip": "R",
+            "idx": 1,
+            "name": "C2"
+          }
+        ],
+        "chirality_center_count": 1,
+        "expected_isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "formula": "C17H17F2N5O3S",
+        "isomeric_inchikey_from_predicted_3d": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "isomeric_inchikey_matches_expected": true,
+        "observed_atom_count": 28,
+        "observed_atom_names_match_ccd": true,
+        "smiles_from_predicted_3d": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O"
+      },
+      "ligand_same_frame_auxiliary_only": {
+        "atom_count": 28,
+        "auxiliary_only": true,
+        "centroid_distance_angstrom": 0.23503827821690151,
+        "max_deviation_angstrom": 0.5697905918107226,
+        "method": "receptor chain-A CA Kabsch alignment; direct same-atom-name heavy-atom comparison; no symmetry remapping; AUXILIARY ONLY because O11/O12 are symmetry-equivalent sulfone oxygens",
+        "rmsd_angstrom": 0.3127657272382092
+      },
+      "missing_loop_conformations": [
+        {
+          "auth_seq": [
+            176,
+            182
+          ],
+          "descriptive_only_no_deposited_loop_coordinates": true,
+          "end_to_end_ca_angstrom": 8.86968054667134,
+          "label_seq": [
+            164,
+            170
+          ],
+          "min_pred_loop_centroid_to_deposited_nearby_ca_angstrom": 8.767188149649334,
+          "observed_pred_residue_count": 7,
+          "radius_gyration_angstrom": 4.338881469706595,
+          "sequence": "PVAGSGT"
+        },
+        {
+          "auth_seq": [
+            286,
+            287
+          ],
+          "descriptive_only_no_deposited_loop_coordinates": true,
+          "end_to_end_ca_angstrom": 3.799869208275464,
+          "label_seq": [
+            274,
+            275
+          ],
+          "min_pred_loop_centroid_to_deposited_nearby_ca_angstrom": 3.068091505139279,
+          "observed_pred_residue_count": 2,
+          "radius_gyration_angstrom": 1.899934604137732,
+          "sequence": "SE"
+        },
+        {
+          "auth_seq": [
+            323,
+            329
+          ],
+          "descriptive_only_no_deposited_loop_coordinates": true,
+          "end_to_end_ca_angstrom": 9.431056197478627,
+          "label_seq": [
+            311,
+            317
+          ],
+          "min_pred_loop_centroid_to_deposited_nearby_ca_angstrom": 4.728085007941457,
+          "observed_pred_residue_count": 7,
+          "radius_gyration_angstrom": 4.577161021900821,
+          "sequence": "MGAGLNY"
+        }
+      ],
+      "missing_residue_count": 0,
+      "native_contact_recovery": {
+        "A": {
+          "changed_contacts_vs_same_name": [],
+          "contact_cutoff_angstrom": 4.5,
+          "evaluated_pair_count": 186,
+          "native_contact_count": 186,
+          "primary_mapping": "optimal O11/O12",
+          "recovered_count": 159,
+          "recovered_count_same_name_auxiliary": 159,
+          "recovered_fraction": 0.8548387096774194,
+          "recovered_fraction_same_name_auxiliary": 0.8548387096774194
+        },
+        "B": {
+          "changed_contacts_vs_same_name": [],
+          "contact_cutoff_angstrom": 4.5,
+          "evaluated_pair_count": 179,
+          "native_contact_count": 179,
+          "primary_mapping": "optimal O11/O12",
+          "recovered_count": 160,
+          "recovered_count_same_name_auxiliary": 160,
+          "recovered_fraction": 0.8938547486033519,
+          "recovered_fraction_same_name_auxiliary": 0.8938547486033519
+        }
+      },
+      "pdb_id": "7D5B",
+      "pocket_plausibility": {
+        "predicted_contacting_receptor_residue_count": 19,
+        "predicted_ligand_atom_count": 28,
+        "predicted_ligand_atoms_with_receptor_within_5A": 28,
+        "predicted_min_receptor_ligand_heavy_atom_distance_angstrom": 2.768610481812131,
+        "predicted_receptor_ligand_atom_pairs_le_4_5A": 183,
+        "predicted_receptor_ligand_clash_pairs_lt_2_2A": 0
+      },
+      "pred_atom_count_total": 2996,
+      "pred_ligand_atom_count": 28,
+      "pred_protein_atom_count": 2968,
+      "predicted_sequence": "ANFLAMVDNLQGDSGRGYYLEMLIGTPPQKLQILVDTGSSNFAVAGTPHSYIDTYFDTERSSTYRSKGFDVTVKYTQGSWTGFVGEDLVTIPKGFNTSFLVNIATIFESENFFLPGIKWNGILGLAYATLAKPSSSLETFFDSLVTQANIPNVFSMQMCGAGLPVAGSGTNGGSLVLGGIEPSLYKGDIWYTPIKEEWYYQIEILKLEIGGQSLNLDCREYNADKAIVDSGTTLLRLPQKVFDAVVEAVARASLIPEFSDGFWTGSQLACWTNSETPWSYFPKISIYLRDENSSRSFRITILPQLYIQPMMGAGLNYECYRFGISPSTNALVIGATVMEGFYVIFDRAQKRVGFAASPCAEIAGAAVSEISGPFSTEDVASNCVPA",
+      "prediction_sha256": "b4a58c3a0fa6c9dab69eef4c1ceb5f0a0588a4079ea8b9674f99d4e5573c238c",
+      "protein_atom_extra_count": 0,
+      "protein_atom_inventory_exact": true,
+      "protein_atom_missing_count": 0,
+      "protein_residue_count": 386,
+      "protein_residue_problem_count": 0,
+      "required_catalytic_contacts": {
+        "all_recovered": true,
+        "primary_mapping": "optimal O11/O12",
+        "recovered": 6,
+        "total": 6
+      },
+      "sequence_exact_match": true,
+      "slot_id": "7D5B_seed20261220",
+      "target": "BACE2"
+    },
+    "7D5B_seed20261221": {
+      "alignment": {
+        "common_residues": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          340,
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350,
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361,
+          362,
+          363,
+          364,
+          365,
+          366,
+          367,
+          368,
+          369,
+          370,
+          371,
+          372,
+          373,
+          374,
+          375,
+          376,
+          377,
+          378,
+          379,
+          380,
+          381,
+          382,
+          383,
+          384,
+          385
+        ],
+        "kabsch_R": [
+          [
+            0.6886145980692185,
+            -0.547236859799454,
+            0.4757538802813925
+          ],
+          [
+            -0.6327793307523568,
+            -0.7739052374811974,
+            0.025709958610842396
+          ],
+          [
+            0.35411898268600056,
+            -0.3187514747824781,
+            -0.8792026179586976
+          ]
+        ],
+        "kabsch_t": [
+          27.52064377909873,
+          -8.998160959736937,
+          -13.666816790698437
+        ],
+        "method": "Kabsch superposition of predicted chain-A C-alpha residues 1..N onto deposited observed chain-A C-alpha atoms (highest occupancy, blank-before-alphabetical altloc); transform applied to entire predicted complex"
+      },
+      "all_coordinates_finite": true,
+      "catalytic_dyad": {
+        "ca_ca": {
+          "dep": 6.776738596109486,
+          "pred": 6.728758800848786
+        },
+        "cg_cg": {
+          "dep": 5.436327620738103,
+          "pred": 5.484427135079835
+        },
+        "max_abs_cg_cg_or_min_coo_difference_angstrom": 0.04809951434173154,
+        "min_coo": {
+          "dep": 3.1025155922251213,
+          "pred": 3.1467534062903626
+        },
+        "residues": [
+          {
+            "auth_seq": "48",
+            "label_seq": 36,
+            "model_residue_index": 36,
+            "name": "ASP48"
+          },
+          {
+            "auth_seq": "241",
+            "label_seq": 229,
+            "model_residue_index": 229,
+            "name": "ASP241"
+          }
+        ]
+      },
+      "cctbx": {
+        "cablam": {
+          "ca_geom_outliers_percentage": 0.2617801047120419,
+          "cablam_disfavored_percentage": 7.329842931937172,
+          "cablam_outliers_percentage": 2.094240837696335,
+          "num_ca_geom_outliers": 1,
+          "num_cablam_disfavored": 28,
+          "num_cablam_outliers": 8,
+          "num_residues": 382
+        },
+        "cbetadev": {
+          "num_cbeta_residues": 350,
+          "num_outliers": 2,
+          "outlier_goal": 0,
+          "outlier_percentage": 0.5714285714285714
+        },
+        "chiral_denominators": {
+          "num_chiral_centers": 404,
+          "num_handedness_outliers": 0,
+          "num_outliers": 0,
+          "num_tetrahedral_outliers": 0,
+          "num_total": 460
+        },
+        "chiral_validation": {
+          "num_chiral_centers": 404,
+          "num_handedness_outliers": 0,
+          "num_outliers": 0,
+          "num_pseudochiral_outliers": 0,
+          "num_tetrahedral_outliers": 0,
+          "num_total": 460
+        },
+        "clashscore2": {
+          "clashscore": 4.916087472452958,
+          "num_clashes": 29
+        },
+        "iotbx_parse": {
+          "all_coordinates_finite": true,
+          "atom_count": 2996,
+          "chain_ids": [
+            "A",
+            "L"
+          ],
+          "model_count": 1,
+          "status": "passed"
+        },
+        "mp_geo_outlier_line_count": 111,
+        "omegalyze": {
+          "num_cis_general": 1,
+          "num_cis_proline": 3,
+          "num_general": 365,
+          "num_proline": 20,
+          "num_twisted_general": 0,
+          "num_twisted_proline": 0
+        },
+        "omegalyze_summary": {
+          "num_cis_general": 1,
+          "num_cis_proline": 3,
+          "num_general": 365,
+          "num_proline": 20,
+          "num_twisted_general": 0,
+          "num_twisted_proline": 0
+        },
+        "rama_z": {
+          "helix": {
+            "rama_z": 0.13,
+            "residues": 31,
+            "uncertainty": 0.74
+          },
+          "interpretation": "poor |Rama-Z| > 3; suspicious 2 < |Rama-Z| < 3; good |Rama-Z| < 2",
+          "loop": {
+            "rama_z": -0.33,
+            "residues": 257,
+            "uncertainty": 0.37
+          },
+          "sheet": {
+            "rama_z": 0.56,
+            "residues": 96,
+            "uncertainty": 0.54
+          },
+          "whole": {
+            "rama_z": -0.12,
+            "residues": 384,
+            "uncertainty": 0.41
+          }
+        },
+        "rama_z_returncode": 0,
+        "ramalyze": {
+          "favored_goal": "> 98%",
+          "favored_percentage": 97.65625,
+          "num_allowed": 6,
+          "num_favored": 375,
+          "num_outliers": 3,
+          "num_residues": 384,
+          "outlier_goal": "< 0.2%",
+          "outlier_percentage": 0.78125
+        },
+        "restraint_outlier_details": {
+          "classes": {
+            "angles": {
+              "max_score": 39.559364427747774,
+              "min_score": 4.011850890061231,
+              "outlier_count": 63,
+              "outlier_percent": 1.501787842669845,
+              "total_count": 4195,
+              "worst": {
+                "atoms": [
+                  {
+                    "atom": "O",
+                    "chain": "A",
+                    "resname": "LEU",
+                    "resseq": "315"
+                  },
+                  {
+                    "atom": "C",
+                    "chain": "A",
+                    "resname": "LEU",
+                    "resseq": "315"
+                  },
+                  {
+                    "atom": "N",
+                    "chain": "A",
+                    "resname": "ASN",
+                    "resseq": "316"
+                  }
+                ],
+                "delta": 46.68005002474237,
+                "model": 75.99994997525764,
+                "residual": 1564.9433139273558,
+                "score": 39.559364427747774,
+                "sigma": 1.18,
+                "target": 122.68
+              }
+            },
+            "bonds": {
+              "max_score": 40.97355140240416,
+              "min_score": 4.001856102684707,
+              "outlier_count": 139,
+              "outlier_percent": 4.518855656697009,
+              "total_count": 3076,
+              "worst": {
+                "atoms": [
+                  {
+                    "atom": "C",
+                    "chain": "A",
+                    "resname": "LEU",
+                    "resseq": "315"
+                  },
+                  {
+                    "atom": "O",
+                    "chain": "A",
+                    "resname": "LEU",
+                    "resseq": "315"
+                  }
+                ],
+                "delta": 0.6432847570177453,
+                "model": 0.5901152429822547,
+                "residual": 1678.8319145254563,
+                "score": 40.97355140240416,
+                "sigma": 0.0157,
+                "target": 1.2334
+              }
+            },
+            "chiralities": {
+              "outlier_count": 0,
+              "outlier_percent": 0.0,
+              "total_count": 460
+            },
+            "dihedrals": {
+              "outlier_count": 7,
+              "outlier_percent": 0.38716814159292035,
+              "total_count": 1808
+            },
+            "planarities": {
+              "outlier_count": 3,
+              "outlier_percent": 0.5576208178438662,
+              "total_count": 538
+            }
+          },
+          "criterion": "CCTBX combined-restraints outlier records with score > 4 sigma (minimum reported score > 4.0 for every bond and angle class)"
+        },
+        "restraints_combined": {
+          "angles": {
+            "ligand_66F_outlier_count": 0,
+            "outlier_count": 63,
+            "summary_results": {
+              "": {
+                "num_outliers": 63,
+                "num_total": 4195
+              }
+            }
+          },
+          "bonds": {
+            "ligand_66F_outlier_count": 1,
+            "outlier_count": 139,
+            "summary_results": {
+              "": {
+                "num_outliers": 139,
+                "num_total": 3076
+              }
+            }
+          },
+          "chiralities": {
+            "ligand_66F_outlier_count": 0,
+            "outlier_count": 0,
+            "summary_results": {
+              "": {
+                "num_chiral_centers": 404,
+                "num_handedness_outliers": 0,
+                "num_outliers": 0,
+                "num_pseudochiral_outliers": 0,
+                "num_tetrahedral_outliers": 0,
+                "num_total": 460
+              }
+            }
+          },
+          "dihedrals": {
+            "ligand_66F_outlier_count": 6,
+            "outlier_count": 7,
+            "summary_results": {
+              "": {
+                "num_outliers": 7,
+                "num_total": 1808
+              }
+            }
+          },
+          "planarities": {
+            "ligand_66F_outlier_count": 1,
+            "outlier_count": 3,
+            "summary_results": {
+              "": {
+                "num_outliers": 3,
+                "num_total": 538
+              }
+            }
+          }
+        },
+        "restraints_combined_status": "passed",
+        "rotalyze": {
+          "favored_goal": "> 98%",
+          "favored_percentage": 97.8125,
+          "num_allowed": 6,
+          "num_favored": 313,
+          "num_outliers": 1,
+          "num_residues": 320,
+          "outlier_goal": "< 0.3%",
+          "outlier_percentage": 0.3125
+        }
+      },
+      "expected_protein_heavy_atom_count": 2968,
+      "expected_residue_count": 386,
+      "gross_fold": {
+        "chain_break_count_ca_ca_gt_5A": 0,
+        "chain_break_count_ca_ca_lt_2_5A": 0,
+        "deposited_observed_ca_count": 369,
+        "global_ca_rmsd_angstrom": 0.8185412300174465,
+        "global_ca_rmsd_common_residues": 369
+      },
+      "ligand_atom_names_match_reference": true,
+      "ligand_cctbx": {
+        "all_expected_heavy_bonds_present_unique_pairs": true,
+        "atom_count": 28,
+        "atom_names_match_expected": true,
+        "bond_length_max_abs_deviation_angstrom": 0.1397822867278551,
+        "bond_length_mean_abs_deviation_angstrom": 0.029419970058083774,
+        "bonds_over_0.10A": 1,
+        "bonds_over_4esd": 1,
+        "chirality_all_centers_match_deposited": true,
+        "chirality_centers": [
+          {
+            "centre": "C2",
+            "deposited_sign": 1,
+            "expected_sign": "positiv",
+            "n1": "C1",
+            "n2": "C4",
+            "n3": "N8",
+            "predicted_sign": 1,
+            "stereocenter_matches_deposited": true
+          }
+        ],
+        "elements_match_expected": true,
+        "topology_bond_count_evaluated": 30,
+        "topology_bond_count_expected_heavy": 30
+      },
+      "ligand_chirality": {
+        "atom_count": 28,
+        "center": "C2",
+        "deposited_sign": 1,
+        "element_set_matches_deposited": true,
+        "fourth_neighbor_triple_consistent": true,
+        "heavy_bond_count_from_reference_sdf": 30,
+        "matches_deposited": true,
+        "neighbors_sorted": [
+          "C1",
+          "C3",
+          "C4",
+          "N8"
+        ],
+        "ordered_triple": [
+          "C2",
+          "C1",
+          "C3",
+          "C4"
+        ],
+        "predicted_sign": 1
+      },
+      "ligand_conformer_leakage": {
+        "5HU1_A": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.2210629008767972,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.10662891856460352,
+          "swap_O11_O12": true
+        },
+        "5HU1_B": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.23848684167968925,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.0935302708057791,
+          "swap_O11_O12": true
+        },
+        "ccd_Computed": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 4.415246966177181,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 2.04072279712425,
+          "swap_O11_O12": true
+        },
+        "ccd_Ideal": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 4.309283498525634,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 1.3931094408880456,
+          "swap_O11_O12": false
+        },
+        "ccd_Model": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.22106385220460809,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.10662902387520871,
+          "swap_O11_O12": true
+        },
+        "native_7D2V": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.24597748183189092,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.12255405357861342,
+          "swap_O11_O12": true
+        },
+        "native_7D5B": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.35049754287336915,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.18620642778460025,
+          "swap_O11_O12": false
+        },
+        "other_native": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.24597748183189092,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.12255405357861342,
+          "swap_O11_O12": true
+        },
+        "own_native": {
+          "atom_count": 28,
+          "max_deviation_angstrom": 0.35049754287336915,
+          "method": "ligand-only Kabsch superposition of 28 heavy atoms with optimal O11/O12 sulfone-oxygen mapping",
+          "rmsd_angstrom": 0.18620642778460025,
+          "swap_O11_O12": false
+        }
+      },
+      "ligand_elements_match_reference": true,
+      "ligand_expected_atom_count": 28,
+      "ligand_observed_atom_count": 28,
+      "ligand_primary_optimal_sulfone": {
+        "atom_count": 28,
+        "centroid_distance_angstrom": 0.1808841532773338,
+        "mapping": {
+          "O11": "O11",
+          "O12": "O12"
+        },
+        "max_deviation_angstrom": 0.542545063250998,
+        "method": "receptor chain-A CA Kabsch alignment; optimal O11/O12 sulfone-oxygen mapping chosen by minimum all-28-heavy-atom RMSD; PRIMARY",
+        "primary": true,
+        "rmsd_angstrom": 0.26115330389330643,
+        "swap_O11_O12": false,
+        "symmetry_equivalence": "O11 and O12 are the two symmetry-equivalent sulfone oxygens on S5"
+      },
+      "ligand_rdkit": {
+        "chiral_centers": [
+          {
+            "chiral_tag": "CHI_TETRAHEDRAL_CCW",
+            "cip": "R",
+            "idx": 1,
+            "name": "C2"
+          }
+        ],
+        "chirality_center_count": 1,
+        "expected_isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "formula": "C17H17F2N5O3S",
+        "isomeric_inchikey_from_predicted_3d": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "isomeric_inchikey_matches_expected": true,
+        "observed_atom_count": 28,
+        "observed_atom_names_match_ccd": true,
+        "smiles_from_predicted_3d": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O"
+      },
+      "ligand_same_frame_auxiliary_only": {
+        "atom_count": 28,
+        "auxiliary_only": true,
+        "centroid_distance_angstrom": 0.1808841532773338,
+        "max_deviation_angstrom": 0.542545063250998,
+        "method": "receptor chain-A CA Kabsch alignment; direct same-atom-name heavy-atom comparison; no symmetry remapping; AUXILIARY ONLY because O11/O12 are symmetry-equivalent sulfone oxygens",
+        "rmsd_angstrom": 0.26115330389330643
+      },
+      "missing_loop_conformations": [
+        {
+          "auth_seq": [
+            176,
+            182
+          ],
+          "descriptive_only_no_deposited_loop_coordinates": true,
+          "end_to_end_ca_angstrom": 9.454319912082518,
+          "label_seq": [
+            164,
+            170
+          ],
+          "min_pred_loop_centroid_to_deposited_nearby_ca_angstrom": 8.681189164941747,
+          "observed_pred_residue_count": 7,
+          "radius_gyration_angstrom": 4.358334614533962,
+          "sequence": "PVAGSGT"
+        },
+        {
+          "auth_seq": [
+            286,
+            287
+          ],
+          "descriptive_only_no_deposited_loop_coordinates": true,
+          "end_to_end_ca_angstrom": 3.777495201850031,
+          "label_seq": [
+            274,
+            275
+          ],
+          "min_pred_loop_centroid_to_deposited_nearby_ca_angstrom": 3.2911544409758977,
+          "observed_pred_residue_count": 2,
+          "radius_gyration_angstrom": 1.8887476009250155,
+          "sequence": "SE"
+        },
+        {
+          "auth_seq": [
+            323,
+            329
+          ],
+          "descriptive_only_no_deposited_loop_coordinates": true,
+          "end_to_end_ca_angstrom": 9.863644661077366,
+          "label_seq": [
+            311,
+            317
+          ],
+          "min_pred_loop_centroid_to_deposited_nearby_ca_angstrom": 4.6565274570757005,
+          "observed_pred_residue_count": 7,
+          "radius_gyration_angstrom": 4.659499614020933,
+          "sequence": "MGAGLNY"
+        }
+      ],
+      "missing_residue_count": 0,
+      "native_contact_recovery": {
+        "A": {
+          "changed_contacts_vs_same_name": [],
+          "contact_cutoff_angstrom": 4.5,
+          "evaluated_pair_count": 186,
+          "native_contact_count": 186,
+          "primary_mapping": "optimal O11/O12",
+          "recovered_count": 159,
+          "recovered_count_same_name_auxiliary": 159,
+          "recovered_fraction": 0.8548387096774194,
+          "recovered_fraction_same_name_auxiliary": 0.8548387096774194
+        },
+        "B": {
+          "changed_contacts_vs_same_name": [],
+          "contact_cutoff_angstrom": 4.5,
+          "evaluated_pair_count": 179,
+          "native_contact_count": 179,
+          "primary_mapping": "optimal O11/O12",
+          "recovered_count": 159,
+          "recovered_count_same_name_auxiliary": 159,
+          "recovered_fraction": 0.888268156424581,
+          "recovered_fraction_same_name_auxiliary": 0.888268156424581
+        }
+      },
+      "pdb_id": "7D5B",
+      "pocket_plausibility": {
+        "predicted_contacting_receptor_residue_count": 19,
+        "predicted_ligand_atom_count": 28,
+        "predicted_ligand_atoms_with_receptor_within_5A": 28,
+        "predicted_min_receptor_ligand_heavy_atom_distance_angstrom": 2.66284115185266,
+        "predicted_receptor_ligand_atom_pairs_le_4_5A": 182,
+        "predicted_receptor_ligand_clash_pairs_lt_2_2A": 0
+      },
+      "pred_atom_count_total": 2996,
+      "pred_ligand_atom_count": 28,
+      "pred_protein_atom_count": 2968,
+      "predicted_sequence": "ANFLAMVDNLQGDSGRGYYLEMLIGTPPQKLQILVDTGSSNFAVAGTPHSYIDTYFDTERSSTYRSKGFDVTVKYTQGSWTGFVGEDLVTIPKGFNTSFLVNIATIFESENFFLPGIKWNGILGLAYATLAKPSSSLETFFDSLVTQANIPNVFSMQMCGAGLPVAGSGTNGGSLVLGGIEPSLYKGDIWYTPIKEEWYYQIEILKLEIGGQSLNLDCREYNADKAIVDSGTTLLRLPQKVFDAVVEAVARASLIPEFSDGFWTGSQLACWTNSETPWSYFPKISIYLRDENSSRSFRITILPQLYIQPMMGAGLNYECYRFGISPSTNALVIGATVMEGFYVIFDRAQKRVGFAASPCAEIAGAAVSEISGPFSTEDVASNCVPA",
+      "prediction_sha256": "8294656072da2ada3b3535fadacdf944d9b7729b66c0d9eb6bb7a902c415b939",
+      "protein_atom_extra_count": 0,
+      "protein_atom_inventory_exact": true,
+      "protein_atom_missing_count": 0,
+      "protein_residue_count": 386,
+      "protein_residue_problem_count": 0,
+      "required_catalytic_contacts": {
+        "all_recovered": true,
+        "primary_mapping": "optimal O11/O12",
+        "recovered": 6,
+        "total": 6
+      },
+      "sequence_exact_match": true,
+      "slot_id": "7D5B_seed20261221",
+      "target": "BACE2"
+    }
+  },
+  "preflight": {
+    "after_load_rss_anon_bytes": 12522360832,
+    "after_load_rss_anon_gib": 11.662357330322266,
+    "after_load_rss_anon_kib": 12228868,
+    "contract_rounded_note": "12.2 GiB",
+    "corrected_statement": "12,228,868 kB = 11.66 GiB (not 12.2 GiB)",
+    "source": "provenance/preflight-load-rss.json"
+  },
+  "ranges": {
+    "BACE2_cross_seed_ca_rmsd_angstrom": {
+      "max": 0.472917398765456,
+      "min": 0.2864934975284977
+    },
+    "BACE2_cross_seed_ligand_primary_max_deviation_angstrom": {
+      "max": 0.28165836748775913,
+      "min": 0.22671083574533815
+    },
+    "BACE2_cross_seed_ligand_primary_rmsd_angstrom": {
+      "max": 0.18444388289800204,
+      "min": 0.1264978617076919
+    },
+    "BACE2_cross_seed_ligand_same_name_auxiliary_rmsd_angstrom": {
+      "max": 0.6919480404810808,
+      "min": 0.13251580503336696
+    },
+    "cablam_outliers": {
+      "max": 8.0,
+      "min": 6.0
+    },
+    "cbeta_outliers": {
+      "max": 2.0,
+      "min": 0.0
+    },
+    "chiral_centers_by_target": {
+      "7D2V": [
+        431
+      ],
+      "7D5B": [
+        404
+      ]
+    },
+    "chiral_outliers": {
+      "max": 0.0,
+      "min": 0.0
+    },
+    "clashscore2": {
+      "max": 4.916087472452958,
+      "min": 4.4075266994405835
+    },
+    "clashscore2_clash_count": {
+      "max": 29.0,
+      "min": 26.0
+    },
+    "combined_restraint_angles_outliers": {
+      "max": 81.0,
+      "min": 51.0
+    },
+    "combined_restraint_bonds_outlier_percent": {
+      "max": 5.721716514954486,
+      "min": 4.518855656697009
+    },
+    "combined_restraint_bonds_outliers": {
+      "max": 176.0,
+      "min": 139.0
+    },
+    "combined_restraint_bonds_totals": {
+      "7D2V": 3383,
+      "7D5B": 3076
+    },
+    "combined_restraint_dihedrals_outliers": {
+      "max": 10.0,
+      "min": 1.0
+    },
+    "combined_restraint_planarities_outliers": {
+      "max": 3.0,
+      "min": 1.0
+    },
+    "complete_but_unvalidated_coordinate_cif_count": 1,
+    "coordinate_cif_count": 5,
+    "directional_iptm_ranges": {
+      "pair_chains_iptm_0_0": {
+        "max": 0.9525496959686279,
+        "min": 0.9359734058380127
+      },
+      "pair_chains_iptm_0_1": {
+        "max": 0.913105309009552,
+        "min": 0.9039582014083862
+      },
+      "pair_chains_iptm_1_0": {
+        "max": 0.9926708340644836,
+        "min": 0.9916998147964478
+      },
+      "pair_chains_iptm_1_1": {
+        "max": 0.9952065348625183,
+        "min": 0.995154082775116
+      }
+    },
+    "dyad_max_abs_distance_difference_angstrom": {
+      "max": 0.05109376561760559,
+      "min": 0.013521704978255222
+    },
+    "global_ca_rmsd_angstrom": {
+      "max": 1.2513223972799419,
+      "min": 0.7353930184385098
+    },
+    "ligand_centroid_distance_angstrom": {
+      "max": 0.47807263155183827,
+      "min": 0.1808841532773338
+    },
+    "ligand_conformer_leakage_rmsd_angstrom": {
+      "5HU1_A": {
+        "max": 0.2110044065297028,
+        "min": 0.0982004347448384
+      },
+      "5HU1_B": {
+        "max": 0.19502285541669515,
+        "min": 0.08390554228672782
+      },
+      "ccd_Computed": {
+        "max": 2.051469827670015,
+        "min": 2.0152436914726684
+      },
+      "ccd_Ideal": {
+        "max": 1.4117338378076358,
+        "min": 1.3794983905143747
+      },
+      "ccd_Model": {
+        "max": 0.2110045568243346,
+        "min": 0.09820050338830152
+      },
+      "other_native": {
+        "max": 0.29052121530958874,
+        "min": 0.11110804286697137
+      },
+      "own_native": {
+        "max": 0.20544504011630674,
+        "min": 0.1809270060357813
+      }
+    },
+    "ligand_primary_optimal_sulfone_max_deviation_angstrom": {
+      "max": 0.8230983023318323,
+      "min": 0.542545063250998
+    },
+    "ligand_primary_optimal_sulfone_rmsd_angstrom": {
+      "max": 0.5406604891154162,
+      "min": 0.26115330389330643
+    },
+    "ligand_same_name_auxiliary_max_deviation_angstrom": {
+      "max": 2.664814851261613,
+      "min": 0.542545063250998
+    },
+    "ligand_same_name_auxiliary_rmsd_angstrom": {
+      "max": 0.8380821862998782,
+      "min": 0.26115330389330643
+    },
+    "mp_geo_outlier_lines": {
+      "max": 111.0,
+      "min": 86.0
+    },
+    "native_4_5A_contact_recovery_fraction_primary": {
+      "max": 0.9127906976744186,
+      "min": 0.8548387096774194
+    },
+    "native_4_5A_contact_recovery_fraction_same_name_auxiliary": {
+      "max": 0.9069767441860465,
+      "min": 0.8440860215053764
+    },
+    "rama_favored_percentage": {
+      "max": 98.30917874396135,
+      "min": 97.65625
+    },
+    "rama_outliers": {
+      "max": 3.0,
+      "min": 0.0
+    },
+    "ramaz_whole": {
+      "max": 0.3,
+      "min": -0.12
+    },
+    "required_catalytic_contacts_recovered_total": 24,
+    "required_catalytic_contacts_total": 24,
+    "rotamer_favored_percentage": {
+      "max": 99.0625,
+      "min": 96.62921348314607
+    },
+    "rotamer_outliers": {
+      "max": 3.0,
+      "min": 0.0
+    },
+    "successful_validated_models": 4,
+    "unvalidated_failed_slot_coordinate_cif_sha256": "5e2a73414f0c6bceba5be030b2091e8e2affff55640ac9458c63a8169b971e6c"
+  },
+  "schema": "reversible-iris-color-change/bace-esmfold2-model-validation/2",
+  "unobserved_ranges": {
+    "7D2V": {
+      "auth_offset_from_label": -23,
+      "internal_ranges": [
+        {
+          "auth_seq": [
+            157,
+            168
+          ],
+          "label_seq": [
+            180,
+            191
+          ],
+          "length": 12,
+          "sequence": "AGFPLNQSEVLA"
+        }
+      ],
+      "observed_label_seq_range": [
+        18,
+        408
+      ],
+      "terminal_ranges": [
+        {
+          "auth_seq": [
+            -22,
+            -6
+          ],
+          "label_seq": [
+            1,
+            17
+          ],
+          "length": 17,
+          "sequence": "GSHMLPRETDEEPEEPG",
+          "terminal": "N"
+        },
+        {
+          "auth_seq": [
+            386,
+            393
+          ],
+          "label_seq": [
+            409,
+            416
+          ],
+          "length": 8,
+          "sequence": "IPQTDEST",
+          "terminal": "C"
+        }
+      ],
+      "total_unobserved_residue_count": 37
+    },
+    "7D5B": {
+      "auth_offset_from_label": 12,
+      "internal_ranges": [
+        {
+          "auth_seq": [
+            176,
+            182
+          ],
+          "label_seq": [
+            164,
+            170
+          ],
+          "length": 7,
+          "sequence": "PVAGSGT"
+        },
+        {
+          "auth_seq": [
+            286,
+            287
+          ],
+          "label_seq": [
+            274,
+            275
+          ],
+          "length": 2,
+          "sequence": "SE"
+        },
+        {
+          "auth_seq": [
+            323,
+            329
+          ],
+          "label_seq": [
+            311,
+            317
+          ],
+          "length": 7,
+          "sequence": "MGAGLNY"
+        }
+      ],
+      "observed_label_seq_range": [
+        1,
+        385
+      ],
+      "terminal_ranges": [
+        {
+          "auth_seq": [
+            398,
+            398
+          ],
+          "label_seq": [
+            386,
+            386
+          ],
+          "length": 1,
+          "sequence": "A",
+          "terminal": "C"
+        }
+      ],
+      "total_unobserved_residue_count": 17
+    }
+  },
+  "unvalidated_failed_slot_coordinate_cif": {
+    "all_coordinates_finite": true,
+    "atom_count_total": 3295,
+    "confidence_array_bytes": 14543006,
+    "confidence_array_error": "BadZipFile: File is not a zip file",
+    "confidence_array_sha256": "1a90758fe7dbd69e4705f1c9de4a20fd9cb0a654b2e1d4c44491c86622cfe265",
+    "confidence_array_truncated": true,
+    "contract_successful": false,
+    "coordinate_cif_bytes": 282103,
+    "coordinate_cif_sha256": "5e2a73414f0c6bceba5be030b2091e8e2affff55640ac9458c63a8169b971e6c",
+    "eligible": false,
+    "expected_protein_heavy_atom_count": 3267,
+    "expected_residue_count": 416,
+    "inference_stage_passed": true,
+    "ligand_atom_count": 28,
+    "ligand_atom_names_match_reference": true,
+    "ligand_chirality_matches_deposited": true,
+    "ligand_elements_match_reference": true,
+    "missing_residue_count": 0,
+    "note": "Complete finite full-inventory coordinate CIF from a contract technical failure; unvalidated and ineligible; not counted among the 4 successful validated models.",
+    "output_serialization_timed_out": true,
+    "pdb_id": "7D2V",
+    "preserved_coordinate_cif": "failures/7D2V_seed20261220/prediction.cif",
+    "protein_atom_count": 3267,
+    "protein_atom_extra_count": 0,
+    "protein_atom_inventory_exact": true,
+    "protein_atom_missing_count": 0,
+    "protein_residue_count": 416,
+    "protein_residue_problem_count": 0,
+    "seed": 20261220,
+    "sequence_exact_match": true,
+    "slot_id": "7D2V_seed20261220",
+    "target": "BACE1",
+    "validated": false
+  }
+}

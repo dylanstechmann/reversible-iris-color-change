@@ -2,8 +2,9 @@ name: Wave analysis & artifact checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, wave21-wave20-review-remediation-2026-12-21, wave22-compound-triage-colab-2026-12-22, wave23-assay-readiness-2026-12-22, wave24-bace2-pmel-prior-art-2026-12-22]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,27 +13,46 @@ jobs:
   verify-waves:
     runs-on: ubuntu-24.04
     container: python:3.12-bookworm
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Mark checkout workspace safe for git verification
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Install offline scientific dependencies
         run: |
-          python -m pip install --only-binary=:all: numpy scipy matplotlib
+          python -m pip install --only-binary=:all: numpy==2.5.4 scipy==1.18.1 matplotlib==3.11.2 rdkit==2026.9.3 pypdf==7.3.1
+      - name: Assert mandatory RDKit and InChI availability
+        run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; assert inchi.INCHI_AVAILABLE; mol=Chem.MolFromSmiles('CC'); assert Chem.MolToInchi(mol) == 'InChI=1S/C2H6/c1-2/h1-2H3'; assert Chem.MolToInchiKey(mol) == 'OTMSDBZUPAUEDD-UHFFFAOYSA-N'; print(rdkit.__version__)"
       - name: Verify pinned artifact SHA-256 receipts
         run: python -B analysis/verify_artifacts.py
-      - name: Verify Wave 1-6 SHA-256 receipts and explorer determinism
+      - name: Verify Wave 1-9 SHA-256 receipts and explorer determinism
         run: python -B analysis/verify_wave_receipts.py --check-explorer
+      - name: Verify Wave 9 synthetic washout-identifiability receipt independently
+        run: |
+          python -B analysis/verify_washout_identifiability.py \
+            --run analysis/washout-identifiability-sweep-run-2026-12-15 \
+            --assumptions analysis/washout_identifiability_assumptions.json \
+            --receipt-sha256 54ec92c8254636523256911e404fab4f7bdd15f6466006b4f58037a8e1f0edd6
+      - name: Verify additive systemic-candidate Research Desk dossier offline
+        run: python -B analysis/verify_systemic_candidate_scout.py --receipt-sha256 93aed8b7e19aa1e5b7c6b62c7082a53619b58e3afb666e7f48c5591f7860f0f2
+      - name: Verify additive zero-docking BACE pair structural readiness offline
+        run: python -B analysis/verify_bace_pair_structural_readiness.py --receipt-sha256 030036b46a87025b8144088ac8054b55462a17f2d423f8ba39a1e4832f1428ab
       - name: Verify settlement gate readiness when present on branch
         run: |
           if [ -f analysis/gate_readiness_summary.py ]; then
             python -B analysis/gate_readiness_summary.py check
           fi
-      - name: Run offline Wave 1-6 receipt, PK, optics, uncertainty, structural stress, HERC2 & explorer tests
+      - name: Run offline Wave 1-9 receipt, PK, MST cross-source, optics, uncertainty, structural stress, HERC2, chemistry reconciliation & explorer tests
         run: |
           python -B -m unittest \
             analysis/test_strata_and_desk_receipt.py \
+            analysis/test_systemic_candidate_scout.py \
+            analysis/test_bace_pair_structural_readiness.py \
+            analysis/test_washout_identifiability.py \
+            analysis/test_verify_washout_identifiability.py \
             analysis/test_prodrug_ocular_pk.py \
             analysis/test_herc2_rs12913832_editing.py \
             analysis/test_coupled_pk_optics.py \
@@ -40,4 +60,6 @@ jobs:
             analysis/test_structural_regimen_stress.py \
             analysis/test_iris_explorer.py \
             analysis/test_verify_wave_receipts.py \
+            analysis/test_reconcile_chemistry_comparators.py \
+            analysis/test_compare_mst_sources_2026.py \
             analysis/test_g0b_gate_criteria.py -v

@@ -1,0 +1,473 @@
+{
+  "status": "Deterministic cross-source transcription, ratio and rank benchmark; no new experiment and no affinity predictor",
+  "created_utc": "2026-12-11T03:43:36Z",
+  "source_2020": {
+    "id": "hellinen2020",
+    "doi": "10.3390/pharmaceutics12060554",
+    "inputs_file": "analysis/binding_benchmark_inputs.json",
+    "input_key": "reference_2020",
+    "table_4_classes_file": "analysis/binding-benchmark-run-2026-10-17/source_table_rows.json",
+    "table_4_classes_locator": "Table 4 column 2 (MST-measured classification); column 3 is the equilibrium-dialysis classification and is retained separately"
+  },
+  "source_2026": {
+    "citation": "Vanhanen P, Reinisalo M, Lajunen T, Kalinin S, Leskinen J, Urtti A. Effective process for screening melanin binding affinity of small molecule drugs and new drug candidates. Int J Pharm 698 (2026) 126964.",
+    "doi": "10.1016/j.ijpharm.2026.126964",
+    "pmid": "42103108",
+    "item_page_url": "https://erepo.uef.fi/items/6d8cd633-a1b0-4aa2-ae24-d14f3d294747",
+    "pdf_url": "https://erepo.uef.fi/bitstreams/6e11299b-c58a-4a77-8720-ec3c66de5dd2/download",
+    "pdf_cache_file": "analysis/mst-cross-source-cache-2026-12-11/vanhanen2026_ijpharm_126964.pdf",
+    "pdf_sha256": "982fa2e8a86085a10985e9e6181406f91c89d66a91389b0691c231b3a7d09d6e",
+    "pdf_bytes": 3933635,
+    "item_page_cache_file": "analysis/mst-cross-source-cache-2026-12-11/erepo_item_page.html",
+    "item_page_sha256": "88bc7c96e5bbe05aa25b03c6fdf7f639f2cf25450a17c9045198b5d5001c1b90",
+    "source_pin_file": "analysis/mst-cross-source-cache-2026-12-11/source_pin.json",
+    "source_pin_sha256": "18c3ecd548c2bed091f188bb804e67208a1316148d142ae30d313883425183da",
+    "retrieved_utc": "2026-12-11T03:43:36Z",
+    "licence": "CC BY 4.0",
+    "licence_evidence": [
+      "eRepo item metadata dc.rights = 'CC BY 4.0'",
+      "PDF page 1 footer: open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/)",
+      "eRepo item metadata dc.rights.license adds a parallel-publication permission note; no conflicting restriction"
+    ],
+    "table_2_locator": "PDF page 6 (printed page 6), Table 2",
+    "table_3_locator": "PDF page 7 (printed page 7), Table 3",
+    "table_2_text_locator": "PDF p. 6, lines under 'Table 2', before the table footnotes",
+    "table_3_text_locator": "PDF p. 7, lines under 'Table 3', before the table footnotes"
+  },
+  "expected": {
+    "probe_ids": [
+      "terazosin",
+      "penicillin_g",
+      "papaverine",
+      "propranolol",
+      "dexmedetomidine",
+      "amitriptyline",
+      "carteolol",
+      "atropine",
+      "methotrexate"
+    ],
+    "probe_count": 9,
+    "shared_ids": [
+      "terazosin",
+      "penicillin_g",
+      "papaverine",
+      "propranolol",
+      "atropine"
+    ],
+    "shared_count": 5,
+    "only_2026_ids": [
+      "dexmedetomidine",
+      "amitriptyline",
+      "carteolol"
+    ],
+    "only_2026_count": 3,
+    "table_2_row_count": 10,
+    "table_3_row_count": 9,
+    "na_ids": [
+      "methotrexate"
+    ],
+    "run_3_excluded_ids": [
+      "penicillin_g"
+    ],
+    "papaverine_modes": [
+      "MST",
+      "IF"
+    ],
+    "table_2": [
+      {
+        "compound": "terazosin",
+        "mode": "MST",
+        "time_window_s": "4.0-5.0",
+        "runs": [
+          [
+            6.48,
+            5.13
+          ],
+          [
+            5.7,
+            4.48
+          ],
+          [
+            12.5,
+            5.22
+          ]
+        ],
+        "run_3_excluded": false,
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "penicillin_g",
+        "mode": "MST",
+        "time_window_s": "0.5-1.5",
+        "runs": [
+          [
+            43.9,
+            23.8
+          ],
+          [
+            22.3,
+            17.9
+          ],
+          null
+        ],
+        "run_3_excluded": true,
+        "na": false,
+        "footnote": "* Penicillin G run 3 was excluded from further data-analysis due to low signal-to- noise ratio."
+      },
+      {
+        "compound": "papaverine",
+        "mode": "MST",
+        "time_window_s": "1.5-2.5",
+        "runs": [
+          [
+            65.5,
+            38.4
+          ],
+          [
+            74.3,
+            34.4
+          ],
+          [
+            41.3,
+            20.5
+          ]
+        ],
+        "run_3_excluded": false,
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "papaverine",
+        "mode": "IF",
+        "time_window_s": "",
+        "runs": [
+          [
+            106,
+            77.3
+          ],
+          [
+            68.9,
+            19.2
+          ],
+          [
+            68.6,
+            32.5
+          ]
+        ],
+        "run_3_excluded": false,
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "propranolol",
+        "mode": "MST",
+        "time_window_s": "0.5-1.5",
+        "runs": [
+          [
+            133,
+            57.0
+          ],
+          [
+            190,
+            48.5
+          ],
+          [
+            159,
+            42.9
+          ]
+        ],
+        "run_3_excluded": false,
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "dexmedetomidine",
+        "mode": "MST",
+        "time_window_s": "1.5-2.5",
+        "runs": [
+          [
+            307,
+            67.0
+          ],
+          [
+            374,
+            62.7
+          ],
+          [
+            318,
+            40.6
+          ]
+        ],
+        "run_3_excluded": false,
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "amitriptyline",
+        "mode": "MST",
+        "time_window_s": "1.5-2.5",
+        "runs": [
+          [
+            398,
+            119
+          ],
+          [
+            433,
+            87.0
+          ],
+          [
+            451,
+            175
+          ]
+        ],
+        "run_3_excluded": false,
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "carteolol",
+        "mode": "MST",
+        "time_window_s": "0.5-1.5",
+        "runs": [
+          [
+            680,
+            355
+          ],
+          [
+            832,
+            223
+          ],
+          [
+            664,
+            191
+          ]
+        ],
+        "run_3_excluded": false,
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "atropine",
+        "mode": "MST",
+        "time_window_s": "0.5-1.5",
+        "runs": [
+          [
+            923,
+            726
+          ],
+          [
+            587,
+            235
+          ],
+          [
+            645,
+            386
+          ]
+        ],
+        "run_3_excluded": false,
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "methotrexate",
+        "mode": "",
+        "time_window_s": "",
+        "runs": [
+          null,
+          null,
+          null
+        ],
+        "run_3_excluded": false,
+        "na": true,
+        "footnote": "** Methotrexate binding could not be quantified due to negligible interaction."
+      }
+    ],
+    "table_3": [
+      {
+        "compound": "terazosin",
+        "kd_uM": 10.17,
+        "p": 0.2522,
+        "classification": "High binder1,2",
+        "references": [
+          1,
+          2
+        ],
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "penicillin_g",
+        "kd_uM": 34.24,
+        "p": 0.6684,
+        "classification": "High binder2",
+        "references": [
+          2
+        ],
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "papaverine",
+        "kd_uM": 53.37,
+        "p": 0.1131,
+        "classification": "High binder2",
+        "references": [
+          2
+        ],
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "propranolol",
+        "kd_uM": 157.9,
+        "p": 0.4362,
+        "classification": "High / intermediate binder3",
+        "references": [
+          3
+        ],
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "dexmedetomidine",
+        "kd_uM": 327.8,
+        "p": 0.4872,
+        "classification": "Intermediate binder**",
+        "references": [],
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "amitriptyline",
+        "kd_uM": 425.5,
+        "p": 0.6637,
+        "classification": "Intermediate binder4",
+        "references": [
+          4
+        ],
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "carteolol",
+        "kd_uM": 653.9,
+        "p": 0.595,
+        "classification": "Intermediate binder1",
+        "references": [
+          1
+        ],
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "atropine",
+        "kd_uM": 742.4,
+        "p": 0.4797,
+        "classification": "Intermediate binder1,2",
+        "references": [
+          1,
+          2
+        ],
+        "na": false,
+        "footnote": ""
+      },
+      {
+        "compound": "methotrexate",
+        "kd_uM": null,
+        "p": null,
+        "classification": "Low / non-binder1,3,5",
+        "references": [
+          1,
+          3,
+          5
+        ],
+        "na": true,
+        "footnote": "*Methotrexate binding could not be quantified due to negligible interaction."
+      }
+    ]
+  },
+  "label_mapping": {
+    "Terazosin": "terazosin",
+    "Penicillin G": "penicillin_g",
+    "Papaverine": "papaverine",
+    "Propranolol": "propranolol",
+    "Dexmedetomidine": "dexmedetomidine",
+    "Amitriptyline": "amitriptyline",
+    "Carteolol": "carteolol",
+    "Atropine": "atropine",
+    "Methotrexate": "methotrexate"
+  },
+  "transcription_protocol": [
+    "Table 2 and Table 3 text are extracted from the pinned PDF page streams with pypdf, collapsed to single spaces, and parsed by the named compound labels in source order; the extracted text is retained as an artifact.",
+    "Exactly 10 Table 2 rows and 9 Table 3 rows must parse; every expected compound, mode, run value, combined Kd, p-value and classification string must match this file, otherwise the run fails closed.",
+    "Penicillin G run 3 is kept explicitly as null/N/A with the source footnote; it is excluded from run-variability summaries and from the shared-pair interval set. Methotrexate is kept as N/A in both tables and excluded from numeric statistics.",
+    "Table footnotes are copied byte-exactly from the collapsed PDF text, including the line-break artefact 'signal-to- noise', and must match this file.",
+    "Papaverine is transcribed twice (MST and IF). Table 3 reports one papaverine combined Kd without naming which mode produced it; both mode rows are preserved and the MST row is primary for the five-compound statistics, with the IF row reported as a mode-sensitivity duplicate.",
+    "Shared compounds are the exact five-ID intersection with reference_2020; the exact three 2026-only IDs must be dexmedetomidine, amitriptyline and carteolol.",
+    "Combined Table 3 Kd values are curve-fit values across three runs, not per-run medians; no combined confidence interval is published.",
+    "Ratios are 2026 combined / 2020 value. 2020 modes are copied unchanged from binding_benchmark_inputs.json and mode changes are flagged.",
+    "Classes are taken only where each source states a class. 2020 uses Table 4 column 2 (MST-measured classification). 2026 uses Table 3 'Previous classification'. Trailing reference superscripts are stripped for the raw class text.",
+    "Class mapping for agreement only: 2020 'extreme' -> 'high' (its own table puts extreme below high at <6.5 uM); 2026 'High / intermediate' -> 'high' (higher first-listed class). Low/non-binder -> low, intermediate -> intermediate, high -> high. Unmapped source text stays in the CSV.",
+    "No class is inferred from a numeric threshold and no Kd is rounded for analysis; source decimals are carried at full transcribed precision."
+  ],
+  "statistics": {
+    "seed": 20261211,
+    "bootstrap_resamples": 10000,
+    "bootstrap_method": "percentile bootstrap over compounds, resampling pairs with replacement, fixed stdlib random.Random(seed); 2.5th and 97.5th percentiles by sorted index",
+    "ci_level": 0.95,
+    "verdict_ratio_threshold": 1.5,
+    "confidence_interval_rule": "A 2020 68% interval [max(0, Kd-conf), Kd+conf] overlaps a 2026 run interval under closed-interval intersection. Because no combined 2026 CI exists, any-overlap and all-overlap across the available per-run intervals are both reported; the shared-pair count uses any-overlap.",
+    "rank_correlation": "Spearman rho with average ranks and Kendall tau-b with tie correction, on the five primary pairs",
+    "bland_altman": "bias = mean(log2 ratio), limits = bias +/- 1.96 sample SD of log2 ratios (n=5)"
+  },
+  "neighbour_sensitivity": {
+    "reference_identities_file": "analysis/binding-benchmark-run-2026-10-17/identities.csv",
+    "reference_role": "reference",
+    "reference_count": 11,
+    "new_pubchem": {
+      "dexmedetomidine": {
+        "cid": 5311068,
+        "cache_file": "analysis/mst-cross-source-cache-2026-12-11/pubchem/dexmedetomidine.pubchem.json",
+        "sha256": "fca5a0a708f5b3d76a906dc0f831697575540adf11d57a145a4963e794de14fc"
+      },
+      "amitriptyline": {
+        "cid": 2160,
+        "cache_file": "analysis/mst-cross-source-cache-2026-12-11/pubchem/amitriptyline.pubchem.json",
+        "sha256": "0fd4e53aa17e291ea56c12d1baec2ee6137d44c3662972eb7d357f6eb93cd72f"
+      },
+      "carteolol": {
+        "cid": 2583,
+        "cache_file": "analysis/mst-cross-source-cache-2026-12-11/pubchem/carteolol.pubchem.json",
+        "sha256": "0a3af3df5b5a63c94b5caec2f3977ec56f5d3fa699d653feb0ebcba367e2c5e1"
+      }
+    },
+    "compound_count": 14,
+    "representation": "Reuse parent_smiles from identities.csv and the 2026 PubChem SMILES after RDKit FragmentParent then Uncharger; preserve returned stereochemistry; binary Morgan radius 2, 2048 bits, chirality false",
+    "near_neighbour_count": 3
+  },
+  "outputs": [
+    "source_table_2.csv",
+    "source_table_3.csv",
+    "source_pdf_table_text.txt",
+    "shared_pairs.csv",
+    "classification_agreement.csv",
+    "run_variability.csv",
+    "nearest_neighbors_14.csv",
+    "summary.json",
+    "REPORT.md",
+    "receipt.json"
+  ],
+  "limits": [
+    "Not an independent method lineage: Hellinen 2020 and Vanhanen 2026 share senior authors, laboratory lineage, synthetic melanin supplier and core MST approach.",
+    "Only five paired compounds; bootstrap intervals are percentile intervals from n=5 and are not calibrated coverage guarantees.",
+    "The 2026 method changes the MNP preparation (TFF 30-50 kDa fraction), uses a different analysis mode for three of the five shared compounds and different time windows for all, so source differences and method differences are confounded.",
+    "Table 3 values are combined three-run curve fits and are not per-run medians; the paper publishes no combined confidence interval.",
+    "2020 confidence values are source-reported 68% confidence values, often wider than the estimate; interval overlap is insensitive to large point shifts.",
+    "The 2026 items are a single developer-affiliated study; no raw traces or per-point data are public (data on request).",
+    "Classification levels are coarse and source-stated; agreement does not validate numeric equality. The extreme->high mapping is imposed for comparability only.",
+    "Structural nearest-neighbour similarity is representation-specific and is not an affinity, exposure or iris prediction.",
+    "No iris tissue, ocular pharmacokinetics, free-drug exposure or recovery/withdrawal endpoint is measured here.",
+    "PubChem resolution is of the named parent, not the purchased salt, stereoisomer mixture or assay-pH species."
+  ]
+}

@@ -1,0 +1,65 @@
+name: Wave 19 BACE2 raw-state-audit checks
+
+on:
+  push:
+    branches: [main, wave19-bace-raw-state-audit-2026-12-19]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-bace2-raw-state-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - &setup-python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - &install-verification-dependencies
+        name: Install verification dependencies
+        run: python -m pip install numpy rdkit
+      - &assert-rdkit
+        name: Assert mandatory RDKit availability
+        run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; print(rdkit.__version__)"
+      - name: Verify pinned additive Wave 19 raw-state audit offline
+        run: python -B analysis/verify_bace2_raw_state_audit.py --offline --receipt-sha256 a0913d137b466e37c332b576f36ac77612da57cada692058111b43c7aca55088 --mutation-tests --json
+
+  test-bace2-raw-state-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - *checkout
+      - *setup-python
+      - *install-verification-dependencies
+      - *assert-rdkit
+      - name: Run Wave 19 focused scientific and mutation tests
+        run: python -B -m unittest discover -s analysis -p 'test_bace2_raw_state_audit.py' -v
+
+  verify-wave-receipts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - *setup-python
+      - *install-verification-dependencies
+      - *assert-rdkit
+      - name: Verify historical receipts and every additive lane including Wave 19
+        run: python -B analysis/verify_wave_receipts.py --check-explorer --json
+
+  test-wave-receipt-verifier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - *checkout
+      - *setup-python
+      - *install-verification-dependencies
+      - *assert-rdkit
+      - name: Run unified receipt verifier tests
+        run: python -B -m unittest discover -s analysis -p 'test_verify_wave_receipts.py' -v

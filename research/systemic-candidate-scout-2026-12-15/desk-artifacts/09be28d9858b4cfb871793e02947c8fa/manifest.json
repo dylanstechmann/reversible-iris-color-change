@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:02:16.400657+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "BACE2 selective inhibitor discovery pigmentation",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "7f8bdbd8ff36793dd7c080aab35e85ce287dcff793c613766b0ffa31cf2b307d",
+      "bytes": 4186
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "149d89dd8cde9b0b1f0273bfa4bb4a1deb118393cc82e8c841ddf7993f4cef43",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "860f317f37c7f652b3a097206e2f71a0d6545c041c480b3f580fde12974faa22",
+      "bytes": 168794
+    },
+    "openalex.json": {
+      "sha256": "c42ce4056ca01d08db9a2fec57c12135e9d67ec2ecd7886405c79411aeaf443a",
+      "bytes": 578575
+    },
+    "parameters.json": {
+      "sha256": "595a608296bee052894e2467105f527e2e924b753c7fd894896b043b0b580d5b",
+      "bytes": 276
+    },
+    "pubmed.json": {
+      "sha256": "1649f70203279946891c705f9dac40baa6f1f6d586c64c15d1e5ad8b4befd215",
+      "bytes": 26205
+    },
+    "result.json": {
+      "sha256": "d22fbe34d9bd9fd3bb41717dbab960f5cdfdbe348fa0f68da9976bc024c2ada6",
+      "bytes": 31289
+    },
+    "submission.json": {
+      "sha256": "7f8bdbd8ff36793dd7c080aab35e85ce287dcff793c613766b0ffa31cf2b307d",
+      "bytes": 4186
+    }
+  }
+}

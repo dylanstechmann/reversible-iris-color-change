@@ -1,0 +1,1416 @@
+{
+  "objects": [
+    {
+      "attributes": {
+        "encoding-type": "csr_matrix",
+        "encoding-version": "0.1.0",
+        "shape": "[57422 59413]"
+      },
+      "kind": "group",
+      "path": "X"
+    },
+    {
+      "attributes": {},
+      "dtype": "float32",
+      "kind": "dataset",
+      "path": "X/data",
+      "shape": [
+        146626711
+      ]
+    },
+    {
+      "attributes": {},
+      "dtype": "int64",
+      "kind": "dataset",
+      "path": "X/indices",
+      "shape": [
+        146626711
+      ]
+    },
+    {
+      "attributes": {},
+      "dtype": "int64",
+      "kind": "dataset",
+      "path": "X/indptr",
+      "shape": [
+        57423
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "dict",
+        "encoding-version": "0.1.0"
+      },
+      "kind": "group",
+      "path": "layers"
+    },
+    {
+      "attributes": {
+        "_index": "_index",
+        "column-order": "['donor_id' 'self_reported_ethnicity_ontology_term_id' 'sample_uuid'\n 'sample_preservation_method' 'tissue_ontology_term_id'\n 'development_stage_ontology_term_id' 'suspension_uuid' 'suspension_type'\n 'library_uuid' 'assay_ontology_term_id' 'mapped_reference_annotation'\n 'is_primary_data' 'cell_type_ontology_term_id' 'author_cell_type'\n 'disease_ontology_term_id' 'sex_ontology_term_id' 'tissue_type'\n 'cell_type' 'assay' 'disease' 'sex' 'tissue' 'self_reported_ethnicity'\n 'development_stage' 'observation_joinid']",
+        "encoding-type": "dataframe",
+        "encoding-version": "0.2.0"
+      },
+      "kind": "group",
+      "path": "obs"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/_index",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/assay"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/assay/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/assay/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/assay_ontology_term_id"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/assay_ontology_term_id/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/assay_ontology_term_id/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/author_cell_type"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/author_cell_type/categories",
+      "shape": [
+        9
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/author_cell_type/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/cell_type"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/cell_type/categories",
+      "shape": [
+        8
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/cell_type/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/cell_type_ontology_term_id"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/cell_type_ontology_term_id/categories",
+      "shape": [
+        8
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/cell_type_ontology_term_id/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/development_stage"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/development_stage/categories",
+      "shape": [
+        5
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/development_stage/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/development_stage_ontology_term_id"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/development_stage_ontology_term_id/categories",
+      "shape": [
+        5
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/development_stage_ontology_term_id/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/disease"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/disease/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/disease/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/disease_ontology_term_id"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/disease_ontology_term_id/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/disease_ontology_term_id/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/donor_id"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/donor_id/categories",
+      "shape": [
+        6
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/donor_id/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "bool",
+      "kind": "dataset",
+      "path": "obs/is_primary_data",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/library_uuid"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/library_uuid/categories",
+      "shape": [
+        10
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/library_uuid/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/mapped_reference_annotation"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/mapped_reference_annotation/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/mapped_reference_annotation/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/observation_joinid",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/sample_preservation_method"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/sample_preservation_method/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/sample_preservation_method/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/sample_uuid"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/sample_uuid/categories",
+      "shape": [
+        9
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/sample_uuid/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/self_reported_ethnicity"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/self_reported_ethnicity/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/self_reported_ethnicity/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/self_reported_ethnicity_ontology_term_id"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/self_reported_ethnicity_ontology_term_id/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/self_reported_ethnicity_ontology_term_id/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/sex"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/sex/categories",
+      "shape": [
+        3
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/sex/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/sex_ontology_term_id"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/sex_ontology_term_id/categories",
+      "shape": [
+        3
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/sex_ontology_term_id/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/suspension_type"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/suspension_type/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/suspension_type/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/suspension_uuid"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/suspension_uuid/categories",
+      "shape": [
+        9
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/suspension_uuid/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/tissue"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/tissue/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/tissue/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/tissue_ontology_term_id"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/tissue_ontology_term_id/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/tissue_ontology_term_id/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "obs/tissue_type"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "obs/tissue_type/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "obs/tissue_type/codes",
+      "shape": [
+        57422
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "dict",
+        "encoding-version": "0.1.0"
+      },
+      "kind": "group",
+      "path": "obsm"
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "float64",
+      "kind": "dataset",
+      "path": "obsm/X_umap",
+      "shape": [
+        57422,
+        2
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "dict",
+        "encoding-version": "0.1.0"
+      },
+      "kind": "group",
+      "path": "obsp"
+    },
+    {
+      "attributes": {
+        "encoding-type": "raw",
+        "encoding-version": "0.1.0"
+      },
+      "kind": "group",
+      "path": "raw"
+    },
+    {
+      "attributes": {
+        "encoding-type": "csr_matrix",
+        "encoding-version": "0.1.0",
+        "shape": "[57422 59413]"
+      },
+      "kind": "group",
+      "path": "raw/X"
+    },
+    {
+      "attributes": {},
+      "dtype": "float32",
+      "kind": "dataset",
+      "path": "raw/X/data",
+      "shape": [
+        146634997
+      ]
+    },
+    {
+      "attributes": {},
+      "dtype": "int64",
+      "kind": "dataset",
+      "path": "raw/X/indices",
+      "shape": [
+        146634997
+      ]
+    },
+    {
+      "attributes": {},
+      "dtype": "int64",
+      "kind": "dataset",
+      "path": "raw/X/indptr",
+      "shape": [
+        57423
+      ]
+    },
+    {
+      "attributes": {
+        "_index": "_index",
+        "column-order": "['feature_name' 'feature_reference' 'feature_biotype' 'feature_length'\n 'feature_type']",
+        "encoding-type": "dataframe",
+        "encoding-version": "0.2.0"
+      },
+      "kind": "group",
+      "path": "raw/var"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "raw/var/_index",
+      "shape": [
+        59413
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "raw/var/feature_biotype"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "raw/var/feature_biotype/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "raw/var/feature_biotype/codes",
+      "shape": [
+        59413
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "raw/var/feature_length"
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int64",
+      "kind": "dataset",
+      "path": "raw/var/feature_length/categories",
+      "shape": [
+        5275
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int16",
+      "kind": "dataset",
+      "path": "raw/var/feature_length/codes",
+      "shape": [
+        59413
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "raw/var/feature_name"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "raw/var/feature_name/categories",
+      "shape": [
+        58203
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int32",
+      "kind": "dataset",
+      "path": "raw/var/feature_name/codes",
+      "shape": [
+        59413
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "raw/var/feature_reference"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "raw/var/feature_reference/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "raw/var/feature_reference/codes",
+      "shape": [
+        59413
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "raw/var/feature_type"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "raw/var/feature_type/categories",
+      "shape": [
+        38
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "raw/var/feature_type/codes",
+      "shape": [
+        59413
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "dict",
+        "encoding-version": "0.1.0"
+      },
+      "kind": "group",
+      "path": "raw/varm"
+    },
+    {
+      "attributes": {
+        "encoding-type": "dict",
+        "encoding-version": "0.1.0"
+      },
+      "kind": "group",
+      "path": "uns"
+    },
+    {
+      "attributes": {},
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "uns/citation",
+      "shape": []
+    },
+    {
+      "attributes": {
+        "encoding-type": "numeric-scalar",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "bool",
+      "kind": "dataset",
+      "path": "uns/is_pre_analysis",
+      "shape": []
+    },
+    {
+      "attributes": {
+        "encoding-type": "string",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "uns/organism",
+      "shape": []
+    },
+    {
+      "attributes": {
+        "encoding-type": "string",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "uns/organism_ontology_term_id",
+      "shape": []
+    },
+    {
+      "attributes": {
+        "encoding-type": "string",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "uns/schema_reference",
+      "shape": []
+    },
+    {
+      "attributes": {
+        "encoding-type": "string",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "uns/schema_version",
+      "shape": []
+    },
+    {
+      "attributes": {
+        "encoding-type": "string",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "uns/title",
+      "shape": []
+    },
+    {
+      "attributes": {
+        "_index": "_index",
+        "column-order": "['feature_is_filtered' 'feature_name' 'feature_reference'\n 'feature_biotype' 'feature_length' 'feature_type']",
+        "encoding-type": "dataframe",
+        "encoding-version": "0.2.0"
+      },
+      "kind": "group",
+      "path": "var"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "var/_index",
+      "shape": [
+        59413
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "var/feature_biotype"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "var/feature_biotype/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "var/feature_biotype/codes",
+      "shape": [
+        59413
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "bool",
+      "kind": "dataset",
+      "path": "var/feature_is_filtered",
+      "shape": [
+        59413
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "var/feature_length"
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int64",
+      "kind": "dataset",
+      "path": "var/feature_length/categories",
+      "shape": [
+        5275
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int16",
+      "kind": "dataset",
+      "path": "var/feature_length/codes",
+      "shape": [
+        59413
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "var/feature_name"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "var/feature_name/categories",
+      "shape": [
+        58203
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int32",
+      "kind": "dataset",
+      "path": "var/feature_name/codes",
+      "shape": [
+        59413
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "var/feature_reference"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "var/feature_reference/categories",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "var/feature_reference/codes",
+      "shape": [
+        59413
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "categorical",
+        "encoding-version": "0.2.0",
+        "ordered": false
+      },
+      "kind": "group",
+      "path": "var/feature_type"
+    },
+    {
+      "attributes": {
+        "encoding-type": "string-array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "object",
+      "kind": "dataset",
+      "path": "var/feature_type/categories",
+      "shape": [
+        38
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "array",
+        "encoding-version": "0.2.0"
+      },
+      "dtype": "int8",
+      "kind": "dataset",
+      "path": "var/feature_type/codes",
+      "shape": [
+        59413
+      ]
+    },
+    {
+      "attributes": {
+        "encoding-type": "dict",
+        "encoding-version": "0.1.0"
+      },
+      "kind": "group",
+      "path": "varm"
+    },
+    {
+      "attributes": {
+        "encoding-type": "dict",
+        "encoding-version": "0.1.0"
+      },
+      "kind": "group",
+      "path": "varp"
+    }
+  ],
+  "root_attributes": {
+    "encoding-type": "anndata",
+    "encoding-version": "0.1.0"
+  },
+  "source": "/tmp/bace-iris-expression-2026-12-17/downloads/cellxgene_iris_172f5704-8ec1-4f79-bf2c-88fdd19338eb.h5ad"
+}

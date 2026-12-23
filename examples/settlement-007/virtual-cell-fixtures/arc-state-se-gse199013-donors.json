@@ -1,0 +1,30 @@
+{
+  "adata_reference": "GSE199013_CZI_9a281de7_57422_adult_iris_nuclei_raw_counts_placeholder.h5ad",
+  "batch_covariates": [
+    "source_donor_label",
+    "pooled_vs_single_donor_flag",
+    "author_cell_type",
+    "development_stage_adult_donor",
+    "suspension_type_nucleus"
+  ],
+  "cell_context": {
+    "cell_type": "Uveal_Melanocyte_Iris_PPE_Iris_APE_Iris_Fibro_and_5_minor_types",
+    "donor_or_line_id": "GSE199013-4-donors-across-6-overlapping-labels-Hu0216-Hu0218-Hu0220-Hu0235",
+    "species": "Homo sapiens",
+    "tissue": "adult_human_iris_57422_nuclei_GSE199013"
+  },
+  "checkpoint": "arcinstitute/SE-600M",
+  "donor_column": "source_donor_label",
+  "embed_dim": 1024,
+  "model": "arc-state-se",
+  "negative_control_panel": [
+    "pooled_label_overlap_guard_Hu0220_Hu0235_and_Hu0216_Hu0218_not_independent_biological_replicates",
+    "linear_PCA_and_HVG_donor_grouped_baseline_on_18_gene_iris_pigment_selectivity_panel",
+    "non_pooling_per_compartment_denominator_audit_Uveal_Melanocyte_vs_Iris_PPE_Iris_APE_Iris_Fibro",
+    "raw_count_detection_only_is_not_protein_activity_pigment_turnover_or_drug_response_guard"
+  ],
+  "notes": "Offline in_silico_or_synthetic_only Arc State SE (state emb / SE-600M) dry-run donor and compartment manifold audit anchored to GSE199013 (57,422 adult iris nuclei; 6 overlapping donor labels: sanes2022_Hu0235=14672, pooled[Hu0220,Hu0235]=13664, pooled[Hu0216,Hu0218]=11917, sanes2022_Hu0216=7898, sanes2022_Hu0220=6821, sanes2022_Hu0218=2450 — must NEVER be treated as 6 independent donors) evaluating anterior Uveal_Melanocyte vs posterior Iris_PPE/Iris_APE and Iris_Fibro separation over TYR/OCA2/SLC45A2/TPCN2/OPTN/RCHY1/TBK1/MLANA/PMEL/MITF/PTK2/ITCH/TYRP1/DCT/HERC2/SLC24A5/PTGFR/EDNRB. Arc Non-Commercial License review required. G0..G7 not_met; human_intervention_authorized=false; confirmatory_claim_allowed=false; old_fraction_isotope_tracking_substituted=false; committed_spend_usd=0; quotes_sent=0.",
+  "request_id": "arc-state-se-gse199013-donors-v1",
+  "schema_version": "arc-state-se-request/1",
+  "target_repo": "iris-color-without-contacts"
+}

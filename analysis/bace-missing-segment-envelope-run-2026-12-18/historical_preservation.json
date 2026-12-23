@@ -1,0 +1,40 @@
+{
+  "schema": "reversible-iris-color-change/bace-wave18-historical-preservation/1",
+  "historical_artifacts_modified": false,
+  "wave13_expected_blockers": 19,
+  "wave17_expected_blockers": 19,
+  "wave13_receipt_sha256": "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe",
+  "wave17_receipt_sha256": "7b1bc4d384cdf96b5b98ba007cb1e68e02966e841e24dd5114432777943882dc",
+  "wave13_tree": {
+    "file_count": 20,
+    "tree_sha256": "b9637b5a7d992fc6fe394facc45674fedb531e72a6d01f7fd4d481718f95073c"
+  },
+  "wave17_tree": {
+    "file_count": 18,
+    "tree_sha256": "6eb9aec4943f5f622bfa2f407366a1aa7f5d7f366b7fac50e5ccf109033f8ae1"
+  },
+  "unified_historical_counts": {
+    "runs": 14,
+    "outputs": 85,
+    "tracked_input_pins": 21
+  },
+  "additive_wave18_receipt": true,
+  "included_in_unified_numerical_wave_count": false,
+  "initial_wave18_review_history": {
+    "commit": "43db68d71bfcae3a779526df8d67915231ba6b8d",
+    "receipt_sha256": "719d77c1086e3f37e63d7d72f1b5d3d209c432eb1ef9f302738dd6f256c0c1e9",
+    "path": "analysis/wave18-review-history-2026-12-18",
+    "initial_A286_clearance_superseded": true,
+    "corrections": [
+      "GLU OE2-HE2 restored from raw chemical template",
+      "nonexistent TYR CZ-HZ removed",
+      "coherent N/C altloc combinations required",
+      "seven semantic mutations execute full offline verification",
+      "full Cartesian N\u00d7C altloc pairs and primary-comparison source mutation recorded in cross-altloc-and-primary-comparison-correction.json",
+      "directional pair membership correction recorded in altloc-pair-membership-correction.json",
+      "actual derive_analysis synthetic-anchor regressions recorded in altloc-derive-level-coverage-correction.json"
+    ]
+  },
+  "origin_main_modified": false,
+  "other_repositories_modified": false
+}

@@ -1,0 +1,4178 @@
+{
+  "schema": "reversible-iris-color-change/bace-template-coverage/1",
+  "completeness_policy": "standard deposited amino-acid heavy atoms; zero occupancy unobserved; each altloc separate; no altloc union, averaging or promotion",
+  "B_factor_policy": "record exact values and flag any B >= 80.0; flag is contextual and not a validation cutoff",
+  "regions": [
+    {
+      "region_id": "7D2V_A157-168",
+      "target_range": "A157-168",
+      "target_pdb_id": "7D2V",
+      "target": "BACE1",
+      "donors": [
+        {
+          "pdb_id": "7D2V",
+          "target": "BACE1",
+          "target_pdb_id": "7D2V",
+          "target_range": "A157-168",
+          "target_residue_count": 12,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "157": {
+              "target_label_seq": 180,
+              "donor_label_seq": 180,
+              "donor_auth_seq": 157,
+              "resname": "ALA"
+            },
+            "158": {
+              "target_label_seq": 181,
+              "donor_label_seq": 181,
+              "donor_auth_seq": 158,
+              "resname": "GLY"
+            },
+            "159": {
+              "target_label_seq": 182,
+              "donor_label_seq": 182,
+              "donor_auth_seq": 159,
+              "resname": "PHE"
+            },
+            "160": {
+              "target_label_seq": 183,
+              "donor_label_seq": 183,
+              "donor_auth_seq": 160,
+              "resname": "PRO"
+            },
+            "161": {
+              "target_label_seq": 184,
+              "donor_label_seq": 184,
+              "donor_auth_seq": 161,
+              "resname": "LEU"
+            },
+            "162": {
+              "target_label_seq": 185,
+              "donor_label_seq": 185,
+              "donor_auth_seq": 162,
+              "resname": "ASN"
+            },
+            "163": {
+              "target_label_seq": 186,
+              "donor_label_seq": 186,
+              "donor_auth_seq": 163,
+              "resname": "GLN"
+            },
+            "164": {
+              "target_label_seq": 187,
+              "donor_label_seq": 187,
+              "donor_auth_seq": 164,
+              "resname": "SER"
+            },
+            "165": {
+              "target_label_seq": 188,
+              "donor_label_seq": 188,
+              "donor_auth_seq": 165,
+              "resname": "GLU"
+            },
+            "166": {
+              "target_label_seq": 189,
+              "donor_label_seq": 189,
+              "donor_auth_seq": 166,
+              "resname": "VAL"
+            },
+            "167": {
+              "target_label_seq": 190,
+              "donor_label_seq": 190,
+              "donor_auth_seq": 167,
+              "resname": "LEU"
+            },
+            "168": {
+              "target_label_seq": 191,
+              "donor_label_seq": 191,
+              "donor_auth_seq": 168,
+              "resname": "ALA"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "157": {},
+            "158": {},
+            "159": {},
+            "160": {},
+            "161": {},
+            "162": {},
+            "163": {},
+            "164": {},
+            "165": {},
+            "166": {},
+            "167": {},
+            "168": {}
+          },
+          "per_residue_quality": {
+            "157": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "158": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "159": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "160": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "161": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "162": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "163": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "164": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "165": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "166": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "167": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "168": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [],
+          "positive_occupancy_fragment_residues": [],
+          "atom_complete_fragment_residues": [],
+          "deposited_fragment_count": 0,
+          "positive_occupancy_fragment_count": 0,
+          "atom_complete_fragment_count": 0,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 0,
+          "positive_occupancy_heavy_atom_count": 0,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": null,
+          "B_factor_max": null,
+          "B_factor_mean": null,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        },
+        {
+          "pdb_id": "7D5A",
+          "target": "BACE1",
+          "target_pdb_id": "7D2V",
+          "target_range": "A157-168",
+          "target_residue_count": 12,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "157": {
+              "target_label_seq": 180,
+              "donor_label_seq": 180,
+              "donor_auth_seq": 157,
+              "resname": "ALA"
+            },
+            "158": {
+              "target_label_seq": 181,
+              "donor_label_seq": 181,
+              "donor_auth_seq": 158,
+              "resname": "GLY"
+            },
+            "159": {
+              "target_label_seq": 182,
+              "donor_label_seq": 182,
+              "donor_auth_seq": 159,
+              "resname": "PHE"
+            },
+            "160": {
+              "target_label_seq": 183,
+              "donor_label_seq": 183,
+              "donor_auth_seq": 160,
+              "resname": "PRO"
+            },
+            "161": {
+              "target_label_seq": 184,
+              "donor_label_seq": 184,
+              "donor_auth_seq": 161,
+              "resname": "LEU"
+            },
+            "162": {
+              "target_label_seq": 185,
+              "donor_label_seq": 185,
+              "donor_auth_seq": 162,
+              "resname": "ASN"
+            },
+            "163": {
+              "target_label_seq": 186,
+              "donor_label_seq": 186,
+              "donor_auth_seq": 163,
+              "resname": "GLN"
+            },
+            "164": {
+              "target_label_seq": 187,
+              "donor_label_seq": 187,
+              "donor_auth_seq": 164,
+              "resname": "SER"
+            },
+            "165": {
+              "target_label_seq": 188,
+              "donor_label_seq": 188,
+              "donor_auth_seq": 165,
+              "resname": "GLU"
+            },
+            "166": {
+              "target_label_seq": 189,
+              "donor_label_seq": 189,
+              "donor_auth_seq": 166,
+              "resname": "VAL"
+            },
+            "167": {
+              "target_label_seq": 190,
+              "donor_label_seq": 190,
+              "donor_auth_seq": 167,
+              "resname": "LEU"
+            },
+            "168": {
+              "target_label_seq": 191,
+              "donor_label_seq": 191,
+              "donor_auth_seq": 168,
+              "resname": "ALA"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "157": {},
+            "158": {},
+            "159": {},
+            "160": {},
+            "161": {},
+            "162": {},
+            "163": {},
+            "164": {},
+            "165": {},
+            "166": {},
+            "167": {},
+            "168": {}
+          },
+          "per_residue_quality": {
+            "157": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "158": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "159": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "160": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "161": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "162": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "163": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "164": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "165": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "166": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "167": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "168": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [],
+          "positive_occupancy_fragment_residues": [],
+          "atom_complete_fragment_residues": [],
+          "deposited_fragment_count": 0,
+          "positive_occupancy_fragment_count": 0,
+          "atom_complete_fragment_count": 0,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 0,
+          "positive_occupancy_heavy_atom_count": 0,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": null,
+          "B_factor_max": null,
+          "B_factor_mean": null,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        },
+        {
+          "pdb_id": "7F1D",
+          "target": "BACE1",
+          "target_pdb_id": "7D2V",
+          "target_range": "A157-168",
+          "target_residue_count": 12,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "157": {
+              "target_label_seq": 180,
+              "donor_label_seq": 180,
+              "donor_auth_seq": 157,
+              "resname": "ALA"
+            },
+            "158": {
+              "target_label_seq": 181,
+              "donor_label_seq": 181,
+              "donor_auth_seq": 158,
+              "resname": "GLY"
+            },
+            "159": {
+              "target_label_seq": 182,
+              "donor_label_seq": 182,
+              "donor_auth_seq": 159,
+              "resname": "PHE"
+            },
+            "160": {
+              "target_label_seq": 183,
+              "donor_label_seq": 183,
+              "donor_auth_seq": 160,
+              "resname": "PRO"
+            },
+            "161": {
+              "target_label_seq": 184,
+              "donor_label_seq": 184,
+              "donor_auth_seq": 161,
+              "resname": "LEU"
+            },
+            "162": {
+              "target_label_seq": 185,
+              "donor_label_seq": 185,
+              "donor_auth_seq": 162,
+              "resname": "ASN"
+            },
+            "163": {
+              "target_label_seq": 186,
+              "donor_label_seq": 186,
+              "donor_auth_seq": 163,
+              "resname": "GLN"
+            },
+            "164": {
+              "target_label_seq": 187,
+              "donor_label_seq": 187,
+              "donor_auth_seq": 164,
+              "resname": "SER"
+            },
+            "165": {
+              "target_label_seq": 188,
+              "donor_label_seq": 188,
+              "donor_auth_seq": 165,
+              "resname": "GLU"
+            },
+            "166": {
+              "target_label_seq": 189,
+              "donor_label_seq": 189,
+              "donor_auth_seq": 166,
+              "resname": "VAL"
+            },
+            "167": {
+              "target_label_seq": 190,
+              "donor_label_seq": 190,
+              "donor_auth_seq": 167,
+              "resname": "LEU"
+            },
+            "168": {
+              "target_label_seq": 191,
+              "donor_label_seq": 191,
+              "donor_auth_seq": 168,
+              "resname": "ALA"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "157": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            },
+            "158": {},
+            "159": {},
+            "160": {},
+            "161": {},
+            "162": {},
+            "163": {},
+            "164": {},
+            "165": {},
+            "166": {},
+            "167": {},
+            "168": {}
+          },
+          "per_residue_quality": {
+            "157": {
+              "deposited_heavy_atom_record_count": 5,
+              "positive_occupancy_heavy_atom_count": 5,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 55.01,
+              "B_factor_max": 64.49,
+              "B_factor_mean": 60.61999999999999,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "158": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "159": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "160": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "161": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "162": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "163": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "164": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "165": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "166": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "167": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "168": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [
+            157
+          ],
+          "positive_occupancy_fragment_residues": [
+            157
+          ],
+          "atom_complete_fragment_residues": [
+            157
+          ],
+          "deposited_fragment_count": 1,
+          "positive_occupancy_fragment_count": 1,
+          "atom_complete_fragment_count": 1,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 5,
+          "positive_occupancy_heavy_atom_count": 5,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": 55.01,
+          "B_factor_max": 64.49,
+          "B_factor_mean": 60.61999999999999,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        },
+        {
+          "pdb_id": "7B1Q",
+          "target": "BACE1",
+          "target_pdb_id": "7D2V",
+          "target_range": "A157-168",
+          "target_residue_count": 12,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "157": {
+              "target_label_seq": 180,
+              "donor_label_seq": 173,
+              "donor_auth_seq": 157,
+              "resname": "ALA"
+            },
+            "158": {
+              "target_label_seq": 181,
+              "donor_label_seq": 174,
+              "donor_auth_seq": 158,
+              "resname": "GLY"
+            },
+            "159": {
+              "target_label_seq": 182,
+              "donor_label_seq": 175,
+              "donor_auth_seq": 159,
+              "resname": "PHE"
+            },
+            "160": {
+              "target_label_seq": 183,
+              "donor_label_seq": 176,
+              "donor_auth_seq": 160,
+              "resname": "PRO"
+            },
+            "161": {
+              "target_label_seq": 184,
+              "donor_label_seq": 177,
+              "donor_auth_seq": 161,
+              "resname": "LEU"
+            },
+            "162": {
+              "target_label_seq": 185,
+              "donor_label_seq": 178,
+              "donor_auth_seq": 162,
+              "resname": "ASN"
+            },
+            "163": {
+              "target_label_seq": 186,
+              "donor_label_seq": 179,
+              "donor_auth_seq": 163,
+              "resname": "GLN"
+            },
+            "164": {
+              "target_label_seq": 187,
+              "donor_label_seq": 180,
+              "donor_auth_seq": 164,
+              "resname": "SER"
+            },
+            "165": {
+              "target_label_seq": 188,
+              "donor_label_seq": 181,
+              "donor_auth_seq": 165,
+              "resname": "GLU"
+            },
+            "166": {
+              "target_label_seq": 189,
+              "donor_label_seq": 182,
+              "donor_auth_seq": 166,
+              "resname": "VAL"
+            },
+            "167": {
+              "target_label_seq": 190,
+              "donor_label_seq": 183,
+              "donor_auth_seq": 167,
+              "resname": "LEU"
+            },
+            "168": {
+              "target_label_seq": 191,
+              "donor_label_seq": 184,
+              "donor_auth_seq": 168,
+              "resname": "ALA"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "157": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            },
+            "158": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            },
+            "159": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CD1",
+                  "CD2",
+                  "CE1",
+                  "CE2",
+                  "CG",
+                  "CZ",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CD1",
+                  "CD2",
+                  "CE1",
+                  "CE2",
+                  "CG",
+                  "CZ",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            },
+            "160": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CD",
+                  "CG",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CD",
+                  "CG",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            },
+            "161": {},
+            "162": {},
+            "163": {},
+            "164": {},
+            "165": {},
+            "166": {},
+            "167": {},
+            "168": {}
+          },
+          "per_residue_quality": {
+            "157": {
+              "deposited_heavy_atom_record_count": 5,
+              "positive_occupancy_heavy_atom_count": 5,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 53.48,
+              "B_factor_max": 58.16,
+              "B_factor_mean": 55.989999999999995,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "158": {
+              "deposited_heavy_atom_record_count": 4,
+              "positive_occupancy_heavy_atom_count": 4,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 57.72,
+              "B_factor_max": 59.98,
+              "B_factor_mean": 59.067499999999995,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "159": {
+              "deposited_heavy_atom_record_count": 11,
+              "positive_occupancy_heavy_atom_count": 11,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 59.91,
+              "B_factor_max": 61.96,
+              "B_factor_mean": 60.46272727272728,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "160": {
+              "deposited_heavy_atom_record_count": 7,
+              "positive_occupancy_heavy_atom_count": 7,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 61.38,
+              "B_factor_max": 62.22,
+              "B_factor_mean": 61.76142857142857,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "161": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "162": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "163": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "164": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "165": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "166": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "167": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "168": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [
+            157,
+            158,
+            159,
+            160
+          ],
+          "positive_occupancy_fragment_residues": [
+            157,
+            158,
+            159,
+            160
+          ],
+          "atom_complete_fragment_residues": [
+            157,
+            158,
+            159,
+            160
+          ],
+          "deposited_fragment_count": 4,
+          "positive_occupancy_fragment_count": 4,
+          "atom_complete_fragment_count": 4,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 27,
+          "positive_occupancy_heavy_atom_count": 27,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": 53.48,
+          "B_factor_max": 62.22,
+          "B_factor_mean": 59.76444444444445,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        },
+        {
+          "pdb_id": "6JSN",
+          "target": "BACE1",
+          "target_pdb_id": "7D2V",
+          "target_range": "A157-168",
+          "target_residue_count": 12,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "157": {
+              "target_label_seq": 180,
+              "donor_label_seq": 180,
+              "donor_auth_seq": 181,
+              "resname": "ALA"
+            },
+            "158": {
+              "target_label_seq": 181,
+              "donor_label_seq": 181,
+              "donor_auth_seq": 182,
+              "resname": "GLY"
+            },
+            "159": {
+              "target_label_seq": 182,
+              "donor_label_seq": 182,
+              "donor_auth_seq": 183,
+              "resname": "PHE"
+            },
+            "160": {
+              "target_label_seq": 183,
+              "donor_label_seq": 183,
+              "donor_auth_seq": 184,
+              "resname": "PRO"
+            },
+            "161": {
+              "target_label_seq": 184,
+              "donor_label_seq": 184,
+              "donor_auth_seq": 185,
+              "resname": "LEU"
+            },
+            "162": {
+              "target_label_seq": 185,
+              "donor_label_seq": 185,
+              "donor_auth_seq": 186,
+              "resname": "ASN"
+            },
+            "163": {
+              "target_label_seq": 186,
+              "donor_label_seq": 186,
+              "donor_auth_seq": 187,
+              "resname": "GLN"
+            },
+            "164": {
+              "target_label_seq": 187,
+              "donor_label_seq": 187,
+              "donor_auth_seq": 188,
+              "resname": "SER"
+            },
+            "165": {
+              "target_label_seq": 188,
+              "donor_label_seq": 188,
+              "donor_auth_seq": 189,
+              "resname": "GLU"
+            },
+            "166": {
+              "target_label_seq": 189,
+              "donor_label_seq": 189,
+              "donor_auth_seq": 190,
+              "resname": "VAL"
+            },
+            "167": {
+              "target_label_seq": 190,
+              "donor_label_seq": 190,
+              "donor_auth_seq": 191,
+              "resname": "LEU"
+            },
+            "168": {
+              "target_label_seq": 191,
+              "donor_label_seq": 191,
+              "donor_auth_seq": 192,
+              "resname": "ALA"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "157": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            },
+            "158": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            },
+            "159": {},
+            "160": {},
+            "161": {},
+            "162": {},
+            "163": {},
+            "164": {},
+            "165": {},
+            "166": {},
+            "167": {},
+            "168": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            }
+          },
+          "per_residue_quality": {
+            "157": {
+              "deposited_heavy_atom_record_count": 5,
+              "positive_occupancy_heavy_atom_count": 5,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 65.9,
+              "B_factor_max": 76.14,
+              "B_factor_mean": 72.45,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "158": {
+              "deposited_heavy_atom_record_count": 4,
+              "positive_occupancy_heavy_atom_count": 4,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 77.68,
+              "B_factor_max": 83.28,
+              "B_factor_mean": 81.6225,
+              "atoms_with_B_ge_80": 3,
+              "very_high_B_factor_flag": true,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "159": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "160": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "161": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "162": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "163": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "164": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "165": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "166": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "167": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "168": {
+              "deposited_heavy_atom_record_count": 5,
+              "positive_occupancy_heavy_atom_count": 5,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 61.44,
+              "B_factor_max": 67.94,
+              "B_factor_mean": 64.75,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [
+            157,
+            158,
+            168
+          ],
+          "positive_occupancy_fragment_residues": [
+            157,
+            158,
+            168
+          ],
+          "atom_complete_fragment_residues": [
+            157,
+            158,
+            168
+          ],
+          "deposited_fragment_count": 3,
+          "positive_occupancy_fragment_count": 3,
+          "atom_complete_fragment_count": 3,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 14,
+          "positive_occupancy_heavy_atom_count": 14,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": 61.44,
+          "B_factor_max": 83.28,
+          "B_factor_mean": 72.32071428571429,
+          "atoms_with_B_ge_80": 3,
+          "very_high_B_factor_flag": true,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        },
+        {
+          "pdb_id": "6PZ4",
+          "target": "BACE1",
+          "target_pdb_id": "7D2V",
+          "target_range": "A157-168",
+          "target_residue_count": 12,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "157": {
+              "target_label_seq": 180,
+              "donor_label_seq": 176,
+              "donor_auth_seq": 218,
+              "resname": "ALA"
+            },
+            "158": {
+              "target_label_seq": 181,
+              "donor_label_seq": 177,
+              "donor_auth_seq": 219,
+              "resname": "GLY"
+            },
+            "159": {
+              "target_label_seq": 182,
+              "donor_label_seq": 178,
+              "donor_auth_seq": 220,
+              "resname": "PHE"
+            },
+            "160": {
+              "target_label_seq": 183,
+              "donor_label_seq": 179,
+              "donor_auth_seq": 221,
+              "resname": "PRO"
+            },
+            "161": {
+              "target_label_seq": 184,
+              "donor_label_seq": 180,
+              "donor_auth_seq": 222,
+              "resname": "LEU"
+            },
+            "162": {
+              "target_label_seq": 185,
+              "donor_label_seq": 181,
+              "donor_auth_seq": 223,
+              "resname": "ASN"
+            },
+            "163": {
+              "target_label_seq": 186,
+              "donor_label_seq": 182,
+              "donor_auth_seq": 224,
+              "resname": "GLN"
+            },
+            "164": {
+              "target_label_seq": 187,
+              "donor_label_seq": 183,
+              "donor_auth_seq": 225,
+              "resname": "SER"
+            },
+            "165": {
+              "target_label_seq": 188,
+              "donor_label_seq": 184,
+              "donor_auth_seq": 226,
+              "resname": "GLU"
+            },
+            "166": {
+              "target_label_seq": 189,
+              "donor_label_seq": 185,
+              "donor_auth_seq": 227,
+              "resname": "VAL"
+            },
+            "167": {
+              "target_label_seq": 190,
+              "donor_label_seq": 186,
+              "donor_auth_seq": 228,
+              "resname": "LEU"
+            },
+            "168": {
+              "target_label_seq": 191,
+              "donor_label_seq": 187,
+              "donor_auth_seq": 229,
+              "resname": "ALA"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "157": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            },
+            "158": {},
+            "159": {},
+            "160": {},
+            "161": {},
+            "162": {},
+            "163": {},
+            "164": {},
+            "165": {},
+            "166": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CG1",
+                  "CG2",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CG1",
+                  "CG2",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            },
+            "167": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CD1",
+                  "CD2",
+                  "CG",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CD1",
+                  "CD2",
+                  "CG",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            },
+            "168": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            }
+          },
+          "per_residue_quality": {
+            "157": {
+              "deposited_heavy_atom_record_count": 5,
+              "positive_occupancy_heavy_atom_count": 5,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 40.63,
+              "B_factor_max": 45.97,
+              "B_factor_mean": 43.094,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "158": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "159": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "160": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "161": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "162": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "163": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "164": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "165": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "166": {
+              "deposited_heavy_atom_record_count": 7,
+              "positive_occupancy_heavy_atom_count": 7,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 54.06,
+              "B_factor_max": 59.47,
+              "B_factor_mean": 56.86714285714286,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "167": {
+              "deposited_heavy_atom_record_count": 8,
+              "positive_occupancy_heavy_atom_count": 8,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 36.68,
+              "B_factor_max": 50.24,
+              "B_factor_mean": 45.46,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "168": {
+              "deposited_heavy_atom_record_count": 5,
+              "positive_occupancy_heavy_atom_count": 5,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 31.09,
+              "B_factor_max": 37.03,
+              "B_factor_mean": 34.642,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [
+            157,
+            166,
+            167,
+            168
+          ],
+          "positive_occupancy_fragment_residues": [
+            157,
+            166,
+            167,
+            168
+          ],
+          "atom_complete_fragment_residues": [
+            157,
+            166,
+            167,
+            168
+          ],
+          "deposited_fragment_count": 4,
+          "positive_occupancy_fragment_count": 4,
+          "atom_complete_fragment_count": 4,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 25,
+          "positive_occupancy_heavy_atom_count": 25,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": 31.09,
+          "B_factor_max": 59.47,
+          "B_factor_mean": 46.0172,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        },
+        {
+          "pdb_id": "6EQM",
+          "target": "BACE1",
+          "target_pdb_id": "7D2V",
+          "target_range": "A157-168",
+          "target_residue_count": 12,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "157": {
+              "target_label_seq": 180,
+              "donor_label_seq": 173,
+              "donor_auth_seq": 157,
+              "resname": "ALA"
+            },
+            "158": {
+              "target_label_seq": 181,
+              "donor_label_seq": 174,
+              "donor_auth_seq": 158,
+              "resname": "GLY"
+            },
+            "159": {
+              "target_label_seq": 182,
+              "donor_label_seq": 175,
+              "donor_auth_seq": 159,
+              "resname": "PHE"
+            },
+            "160": {
+              "target_label_seq": 183,
+              "donor_label_seq": 176,
+              "donor_auth_seq": 160,
+              "resname": "PRO"
+            },
+            "161": {
+              "target_label_seq": 184,
+              "donor_label_seq": 177,
+              "donor_auth_seq": 161,
+              "resname": "LEU"
+            },
+            "162": {
+              "target_label_seq": 185,
+              "donor_label_seq": 178,
+              "donor_auth_seq": 162,
+              "resname": "ASN"
+            },
+            "163": {
+              "target_label_seq": 186,
+              "donor_label_seq": 179,
+              "donor_auth_seq": 163,
+              "resname": "GLN"
+            },
+            "164": {
+              "target_label_seq": 187,
+              "donor_label_seq": 180,
+              "donor_auth_seq": 164,
+              "resname": "SER"
+            },
+            "165": {
+              "target_label_seq": 188,
+              "donor_label_seq": 181,
+              "donor_auth_seq": 165,
+              "resname": "GLU"
+            },
+            "166": {
+              "target_label_seq": 189,
+              "donor_label_seq": 182,
+              "donor_auth_seq": 166,
+              "resname": "VAL"
+            },
+            "167": {
+              "target_label_seq": 190,
+              "donor_label_seq": 183,
+              "donor_auth_seq": 167,
+              "resname": "LEU"
+            },
+            "168": {
+              "target_label_seq": 191,
+              "donor_label_seq": 184,
+              "donor_auth_seq": 168,
+              "resname": "ALA"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "157": {},
+            "158": {},
+            "159": {},
+            "160": {},
+            "161": {},
+            "162": {},
+            "163": {},
+            "164": {},
+            "165": {},
+            "166": {},
+            "167": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CD1",
+                  "CD2",
+                  "CG",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CD1",
+                  "CD2",
+                  "CG",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            },
+            "168": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            }
+          },
+          "per_residue_quality": {
+            "157": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "158": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "159": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "160": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "161": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "162": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "163": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "164": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "165": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "166": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "167": {
+              "deposited_heavy_atom_record_count": 8,
+              "positive_occupancy_heavy_atom_count": 8,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 45.18,
+              "B_factor_max": 56.33,
+              "B_factor_mean": 49.03625,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "168": {
+              "deposited_heavy_atom_record_count": 5,
+              "positive_occupancy_heavy_atom_count": 5,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 38.49,
+              "B_factor_max": 39.57,
+              "B_factor_mean": 39.114,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [
+            167,
+            168
+          ],
+          "positive_occupancy_fragment_residues": [
+            167,
+            168
+          ],
+          "atom_complete_fragment_residues": [
+            167,
+            168
+          ],
+          "deposited_fragment_count": 2,
+          "positive_occupancy_fragment_count": 2,
+          "atom_complete_fragment_count": 2,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 13,
+          "positive_occupancy_heavy_atom_count": 13,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": 38.49,
+          "B_factor_max": 56.33,
+          "B_factor_mean": 45.22,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        }
+      ]
+    },
+    {
+      "region_id": "7D5B_A176-182",
+      "target_range": "A176-182",
+      "target_pdb_id": "7D5B",
+      "target": "BACE2",
+      "donors": [
+        {
+          "pdb_id": "7D5B",
+          "target": "BACE2",
+          "target_pdb_id": "7D5B",
+          "target_range": "A176-182",
+          "target_residue_count": 7,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "176": {
+              "target_label_seq": 164,
+              "donor_label_seq": 164,
+              "donor_auth_seq": 176,
+              "resname": "PRO"
+            },
+            "177": {
+              "target_label_seq": 165,
+              "donor_label_seq": 165,
+              "donor_auth_seq": 177,
+              "resname": "VAL"
+            },
+            "178": {
+              "target_label_seq": 166,
+              "donor_label_seq": 166,
+              "donor_auth_seq": 178,
+              "resname": "ALA"
+            },
+            "179": {
+              "target_label_seq": 167,
+              "donor_label_seq": 167,
+              "donor_auth_seq": 179,
+              "resname": "GLY"
+            },
+            "180": {
+              "target_label_seq": 168,
+              "donor_label_seq": 168,
+              "donor_auth_seq": 180,
+              "resname": "SER"
+            },
+            "181": {
+              "target_label_seq": 169,
+              "donor_label_seq": 169,
+              "donor_auth_seq": 181,
+              "resname": "GLY"
+            },
+            "182": {
+              "target_label_seq": 170,
+              "donor_label_seq": 170,
+              "donor_auth_seq": 182,
+              "resname": "THR"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "176": {},
+            "177": {},
+            "178": {},
+            "179": {},
+            "180": {},
+            "181": {},
+            "182": {}
+          },
+          "per_residue_quality": {
+            "176": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "177": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "178": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "179": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "180": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "181": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "182": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [],
+          "positive_occupancy_fragment_residues": [],
+          "atom_complete_fragment_residues": [],
+          "deposited_fragment_count": 0,
+          "positive_occupancy_fragment_count": 0,
+          "atom_complete_fragment_count": 0,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 0,
+          "positive_occupancy_heavy_atom_count": 0,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": null,
+          "B_factor_max": null,
+          "B_factor_mean": null,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        },
+        {
+          "pdb_id": "6JSZ",
+          "target": "BACE2",
+          "target_pdb_id": "7D5B",
+          "target_range": "A176-182",
+          "target_residue_count": 7,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "176": {
+              "target_label_seq": 164,
+              "donor_label_seq": 164,
+              "donor_auth_seq": 176,
+              "resname": "PRO"
+            },
+            "177": {
+              "target_label_seq": 165,
+              "donor_label_seq": 165,
+              "donor_auth_seq": 177,
+              "resname": "VAL"
+            },
+            "178": {
+              "target_label_seq": 166,
+              "donor_label_seq": 166,
+              "donor_auth_seq": 178,
+              "resname": "ALA"
+            },
+            "179": {
+              "target_label_seq": 167,
+              "donor_label_seq": 167,
+              "donor_auth_seq": 179,
+              "resname": "GLY"
+            },
+            "180": {
+              "target_label_seq": 168,
+              "donor_label_seq": 168,
+              "donor_auth_seq": 180,
+              "resname": "SER"
+            },
+            "181": {
+              "target_label_seq": 169,
+              "donor_label_seq": 169,
+              "donor_auth_seq": 181,
+              "resname": "GLY"
+            },
+            "182": {
+              "target_label_seq": 170,
+              "donor_label_seq": 170,
+              "donor_auth_seq": 182,
+              "resname": "THR"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "176": {},
+            "177": {},
+            "178": {},
+            "179": {},
+            "180": {},
+            "181": {},
+            "182": {}
+          },
+          "per_residue_quality": {
+            "176": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "177": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "178": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "179": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "180": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "181": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "182": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [],
+          "positive_occupancy_fragment_residues": [],
+          "atom_complete_fragment_residues": [],
+          "deposited_fragment_count": 0,
+          "positive_occupancy_fragment_count": 0,
+          "atom_complete_fragment_count": 0,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 0,
+          "positive_occupancy_heavy_atom_count": 0,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": null,
+          "B_factor_max": null,
+          "B_factor_mean": null,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        },
+        {
+          "pdb_id": "7D5U",
+          "target": "BACE2",
+          "target_pdb_id": "7D5B",
+          "target_range": "A176-182",
+          "target_residue_count": 7,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "176": {
+              "target_label_seq": 164,
+              "donor_label_seq": 164,
+              "donor_auth_seq": 176,
+              "resname": "PRO"
+            },
+            "177": {
+              "target_label_seq": 165,
+              "donor_label_seq": 165,
+              "donor_auth_seq": 177,
+              "resname": "VAL"
+            },
+            "178": {
+              "target_label_seq": 166,
+              "donor_label_seq": 166,
+              "donor_auth_seq": 178,
+              "resname": "ALA"
+            },
+            "179": {
+              "target_label_seq": 167,
+              "donor_label_seq": 167,
+              "donor_auth_seq": 179,
+              "resname": "GLY"
+            },
+            "180": {
+              "target_label_seq": 168,
+              "donor_label_seq": 168,
+              "donor_auth_seq": 180,
+              "resname": "SER"
+            },
+            "181": {
+              "target_label_seq": 169,
+              "donor_label_seq": 169,
+              "donor_auth_seq": 181,
+              "resname": "GLY"
+            },
+            "182": {
+              "target_label_seq": 170,
+              "donor_label_seq": 170,
+              "donor_auth_seq": 182,
+              "resname": "THR"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "176": {},
+            "177": {},
+            "178": {},
+            "179": {},
+            "180": {},
+            "181": {},
+            "182": {}
+          },
+          "per_residue_quality": {
+            "176": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "177": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "178": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "179": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "180": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "181": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "182": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [],
+          "positive_occupancy_fragment_residues": [],
+          "atom_complete_fragment_residues": [],
+          "deposited_fragment_count": 0,
+          "positive_occupancy_fragment_count": 0,
+          "atom_complete_fragment_count": 0,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 0,
+          "positive_occupancy_heavy_atom_count": 0,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": null,
+          "B_factor_max": null,
+          "B_factor_mean": null,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        },
+        {
+          "pdb_id": "7F1G",
+          "target": "BACE2",
+          "target_pdb_id": "7D5B",
+          "target_range": "A176-182",
+          "target_residue_count": 7,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "176": {
+              "target_label_seq": 164,
+              "donor_label_seq": 164,
+              "donor_auth_seq": 176,
+              "resname": "PRO"
+            },
+            "177": {
+              "target_label_seq": 165,
+              "donor_label_seq": 165,
+              "donor_auth_seq": 177,
+              "resname": "VAL"
+            },
+            "178": {
+              "target_label_seq": 166,
+              "donor_label_seq": 166,
+              "donor_auth_seq": 178,
+              "resname": "ALA"
+            },
+            "179": {
+              "target_label_seq": 167,
+              "donor_label_seq": 167,
+              "donor_auth_seq": 179,
+              "resname": "GLY"
+            },
+            "180": {
+              "target_label_seq": 168,
+              "donor_label_seq": 168,
+              "donor_auth_seq": 180,
+              "resname": "SER"
+            },
+            "181": {
+              "target_label_seq": 169,
+              "donor_label_seq": 169,
+              "donor_auth_seq": 181,
+              "resname": "GLY"
+            },
+            "182": {
+              "target_label_seq": 170,
+              "donor_label_seq": 170,
+              "donor_auth_seq": 182,
+              "resname": "THR"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "176": {},
+            "177": {},
+            "178": {},
+            "179": {},
+            "180": {},
+            "181": {},
+            "182": {}
+          },
+          "per_residue_quality": {
+            "176": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "177": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "178": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "179": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "180": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "181": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "182": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [],
+          "positive_occupancy_fragment_residues": [],
+          "atom_complete_fragment_residues": [],
+          "deposited_fragment_count": 0,
+          "positive_occupancy_fragment_count": 0,
+          "atom_complete_fragment_count": 0,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 0,
+          "positive_occupancy_heavy_atom_count": 0,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": null,
+          "B_factor_max": null,
+          "B_factor_mean": null,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        }
+      ]
+    },
+    {
+      "region_id": "7D5B_A286-287",
+      "target_range": "A286-287",
+      "target_pdb_id": "7D5B",
+      "target": "BACE2",
+      "donors": [
+        {
+          "pdb_id": "7D5B",
+          "target": "BACE2",
+          "target_pdb_id": "7D5B",
+          "target_range": "A286-287",
+          "target_residue_count": 2,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "286": {
+              "target_label_seq": 274,
+              "donor_label_seq": 274,
+              "donor_auth_seq": 286,
+              "resname": "SER"
+            },
+            "287": {
+              "target_label_seq": 275,
+              "donor_label_seq": 275,
+              "donor_auth_seq": 287,
+              "resname": "GLU"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "286": {},
+            "287": {}
+          },
+          "per_residue_quality": {
+            "286": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "287": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [],
+          "positive_occupancy_fragment_residues": [],
+          "atom_complete_fragment_residues": [],
+          "deposited_fragment_count": 0,
+          "positive_occupancy_fragment_count": 0,
+          "atom_complete_fragment_count": 0,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 0,
+          "positive_occupancy_heavy_atom_count": 0,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": null,
+          "B_factor_max": null,
+          "B_factor_mean": null,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        },
+        {
+          "pdb_id": "6JSZ",
+          "target": "BACE2",
+          "target_pdb_id": "7D5B",
+          "target_range": "A286-287",
+          "target_residue_count": 2,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "286": {
+              "target_label_seq": 274,
+              "donor_label_seq": 274,
+              "donor_auth_seq": 286,
+              "resname": "SER"
+            },
+            "287": {
+              "target_label_seq": 275,
+              "donor_label_seq": 275,
+              "donor_auth_seq": 287,
+              "resname": "GLU"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "286": {},
+            "287": {}
+          },
+          "per_residue_quality": {
+            "286": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "287": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [],
+          "positive_occupancy_fragment_residues": [],
+          "atom_complete_fragment_residues": [],
+          "deposited_fragment_count": 0,
+          "positive_occupancy_fragment_count": 0,
+          "atom_complete_fragment_count": 0,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 0,
+          "positive_occupancy_heavy_atom_count": 0,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": null,
+          "B_factor_max": null,
+          "B_factor_mean": null,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        },
+        {
+          "pdb_id": "7D5U",
+          "target": "BACE2",
+          "target_pdb_id": "7D5B",
+          "target_range": "A286-287",
+          "target_residue_count": 2,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "286": {
+              "target_label_seq": 274,
+              "donor_label_seq": 274,
+              "donor_auth_seq": 286,
+              "resname": "SER"
+            },
+            "287": {
+              "target_label_seq": 275,
+              "donor_label_seq": 275,
+              "donor_auth_seq": 287,
+              "resname": "GLU"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "286": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O",
+                  "OG"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O",
+                  "OG"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            },
+            "287": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CD",
+                  "CG",
+                  "N",
+                  "O",
+                  "OE1",
+                  "OE2"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CD",
+                  "CG",
+                  "N",
+                  "O",
+                  "OE1",
+                  "OE2"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            }
+          },
+          "per_residue_quality": {
+            "286": {
+              "deposited_heavy_atom_record_count": 6,
+              "positive_occupancy_heavy_atom_count": 6,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 120.55,
+              "B_factor_max": 177.44,
+              "B_factor_mean": 140.225,
+              "atoms_with_B_ge_80": 6,
+              "very_high_B_factor_flag": true,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "287": {
+              "deposited_heavy_atom_record_count": 9,
+              "positive_occupancy_heavy_atom_count": 9,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 106.73,
+              "B_factor_max": 164.35,
+              "B_factor_mean": 138.0522222222222,
+              "atoms_with_B_ge_80": 9,
+              "very_high_B_factor_flag": true,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [
+            286,
+            287
+          ],
+          "positive_occupancy_fragment_residues": [
+            286,
+            287
+          ],
+          "atom_complete_fragment_residues": [
+            286,
+            287
+          ],
+          "deposited_fragment_count": 2,
+          "positive_occupancy_fragment_count": 2,
+          "atom_complete_fragment_count": 2,
+          "complete_local_donor_for_full_segment": true,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "atom_complete_segment_candidate_requires_modeling_and_independent_validation",
+          "deposited_heavy_atom_record_count": 15,
+          "positive_occupancy_heavy_atom_count": 15,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": 106.73,
+          "B_factor_max": 177.44,
+          "B_factor_mean": 138.92133333333334,
+          "atoms_with_B_ge_80": 15,
+          "very_high_B_factor_flag": true,
+          "B_factor_flag_is_not_a_validation_cutoff": true,
+          "ligand_water_flank_context": {
+            "ligand": {
+              "ccd_id": "GX6",
+              "resseq": "401",
+              "minimum_segment_distance_angstrom": 25.21051387814219,
+              "segment_contacts_4_5A": 0
+            },
+            "waters": {
+              "minimum_segment_distance_angstrom": 12.41196571861202,
+              "contact_water_ids_4_5A": []
+            },
+            "immediate_flanks": {
+              "before": {
+                "resseq": 285,
+                "deposited": true,
+                "minimum_segment_distance_angstrom": 1.3395682140152456,
+                "segment_contacts_4_5A": 20
+              },
+              "after": {
+                "resseq": 288,
+                "deposited": true,
+                "minimum_segment_distance_angstrom": 1.3399324609845082,
+                "segment_contacts_4_5A": 22
+              }
+            },
+            "context_does_not_validate_donor_geometry": true
+          }
+        },
+        {
+          "pdb_id": "7F1G",
+          "target": "BACE2",
+          "target_pdb_id": "7D5B",
+          "target_range": "A286-287",
+          "target_residue_count": 2,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "286": {
+              "target_label_seq": 274,
+              "donor_label_seq": 274,
+              "donor_auth_seq": 286,
+              "resname": "SER"
+            },
+            "287": {
+              "target_label_seq": 275,
+              "donor_label_seq": 275,
+              "donor_auth_seq": 287,
+              "resname": "GLU"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "286": {},
+            "287": {}
+          },
+          "per_residue_quality": {
+            "286": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "287": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [],
+          "positive_occupancy_fragment_residues": [],
+          "atom_complete_fragment_residues": [],
+          "deposited_fragment_count": 0,
+          "positive_occupancy_fragment_count": 0,
+          "atom_complete_fragment_count": 0,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 0,
+          "positive_occupancy_heavy_atom_count": 0,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": null,
+          "B_factor_max": null,
+          "B_factor_mean": null,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        }
+      ]
+    },
+    {
+      "region_id": "7D5B_A323-329",
+      "target_range": "A323-329",
+      "target_pdb_id": "7D5B",
+      "target": "BACE2",
+      "donors": [
+        {
+          "pdb_id": "7D5B",
+          "target": "BACE2",
+          "target_pdb_id": "7D5B",
+          "target_range": "A323-329",
+          "target_residue_count": 7,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "323": {
+              "target_label_seq": 311,
+              "donor_label_seq": 311,
+              "donor_auth_seq": 323,
+              "resname": "MET"
+            },
+            "324": {
+              "target_label_seq": 312,
+              "donor_label_seq": 312,
+              "donor_auth_seq": 324,
+              "resname": "GLY"
+            },
+            "325": {
+              "target_label_seq": 313,
+              "donor_label_seq": 313,
+              "donor_auth_seq": 325,
+              "resname": "ALA"
+            },
+            "326": {
+              "target_label_seq": 314,
+              "donor_label_seq": 314,
+              "donor_auth_seq": 326,
+              "resname": "GLY"
+            },
+            "327": {
+              "target_label_seq": 315,
+              "donor_label_seq": 315,
+              "donor_auth_seq": 327,
+              "resname": "LEU"
+            },
+            "328": {
+              "target_label_seq": 316,
+              "donor_label_seq": 316,
+              "donor_auth_seq": 328,
+              "resname": "ASN"
+            },
+            "329": {
+              "target_label_seq": 317,
+              "donor_label_seq": 317,
+              "donor_auth_seq": 329,
+              "resname": "TYR"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "323": {},
+            "324": {},
+            "325": {},
+            "326": {},
+            "327": {},
+            "328": {},
+            "329": {}
+          },
+          "per_residue_quality": {
+            "323": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "324": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "325": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "326": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "327": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "328": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "329": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [],
+          "positive_occupancy_fragment_residues": [],
+          "atom_complete_fragment_residues": [],
+          "deposited_fragment_count": 0,
+          "positive_occupancy_fragment_count": 0,
+          "atom_complete_fragment_count": 0,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 0,
+          "positive_occupancy_heavy_atom_count": 0,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": null,
+          "B_factor_max": null,
+          "B_factor_mean": null,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        },
+        {
+          "pdb_id": "6JSZ",
+          "target": "BACE2",
+          "target_pdb_id": "7D5B",
+          "target_range": "A323-329",
+          "target_residue_count": 7,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "323": {
+              "target_label_seq": 311,
+              "donor_label_seq": 311,
+              "donor_auth_seq": 323,
+              "resname": "MET"
+            },
+            "324": {
+              "target_label_seq": 312,
+              "donor_label_seq": 312,
+              "donor_auth_seq": 324,
+              "resname": "GLY"
+            },
+            "325": {
+              "target_label_seq": 313,
+              "donor_label_seq": 313,
+              "donor_auth_seq": 325,
+              "resname": "ALA"
+            },
+            "326": {
+              "target_label_seq": 314,
+              "donor_label_seq": 314,
+              "donor_auth_seq": 326,
+              "resname": "GLY"
+            },
+            "327": {
+              "target_label_seq": 315,
+              "donor_label_seq": 315,
+              "donor_auth_seq": 327,
+              "resname": "LEU"
+            },
+            "328": {
+              "target_label_seq": 316,
+              "donor_label_seq": 316,
+              "donor_auth_seq": 328,
+              "resname": "ASN"
+            },
+            "329": {
+              "target_label_seq": 317,
+              "donor_label_seq": 317,
+              "donor_auth_seq": 329,
+              "resname": "TYR"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "323": {},
+            "324": {},
+            "325": {},
+            "326": {},
+            "327": {},
+            "328": {},
+            "329": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CD1",
+                  "CD2",
+                  "CE1",
+                  "CE2",
+                  "CG",
+                  "CZ",
+                  "N",
+                  "O",
+                  "OH"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CD1",
+                  "CD2",
+                  "CE1",
+                  "CE2",
+                  "CG",
+                  "CZ",
+                  "N",
+                  "O",
+                  "OH"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            }
+          },
+          "per_residue_quality": {
+            "323": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "324": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "325": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "326": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "327": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "328": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "329": {
+              "deposited_heavy_atom_record_count": 12,
+              "positive_occupancy_heavy_atom_count": 12,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 59.76,
+              "B_factor_max": 62.85,
+              "B_factor_mean": 61.32416666666666,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [
+            329
+          ],
+          "positive_occupancy_fragment_residues": [
+            329
+          ],
+          "atom_complete_fragment_residues": [
+            329
+          ],
+          "deposited_fragment_count": 1,
+          "positive_occupancy_fragment_count": 1,
+          "atom_complete_fragment_count": 1,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 12,
+          "positive_occupancy_heavy_atom_count": 12,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": 59.76,
+          "B_factor_max": 62.85,
+          "B_factor_mean": 61.32416666666666,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        },
+        {
+          "pdb_id": "7D5U",
+          "target": "BACE2",
+          "target_pdb_id": "7D5B",
+          "target_range": "A323-329",
+          "target_residue_count": 7,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "323": {
+              "target_label_seq": 311,
+              "donor_label_seq": 311,
+              "donor_auth_seq": 323,
+              "resname": "MET"
+            },
+            "324": {
+              "target_label_seq": 312,
+              "donor_label_seq": 312,
+              "donor_auth_seq": 324,
+              "resname": "GLY"
+            },
+            "325": {
+              "target_label_seq": 313,
+              "donor_label_seq": 313,
+              "donor_auth_seq": 325,
+              "resname": "ALA"
+            },
+            "326": {
+              "target_label_seq": 314,
+              "donor_label_seq": 314,
+              "donor_auth_seq": 326,
+              "resname": "GLY"
+            },
+            "327": {
+              "target_label_seq": 315,
+              "donor_label_seq": 315,
+              "donor_auth_seq": 327,
+              "resname": "LEU"
+            },
+            "328": {
+              "target_label_seq": 316,
+              "donor_label_seq": 316,
+              "donor_auth_seq": 328,
+              "resname": "ASN"
+            },
+            "329": {
+              "target_label_seq": 317,
+              "donor_label_seq": 317,
+              "donor_auth_seq": 329,
+              "resname": "TYR"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "323": {},
+            "324": {},
+            "325": {},
+            "326": {},
+            "327": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [
+                  "CD1",
+                  "CD2",
+                  "CG"
+                ],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": false
+              }
+            },
+            "328": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "N",
+                  "O"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [
+                  "CG",
+                  "ND2",
+                  "OD1"
+                ],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": false
+              }
+            },
+            "329": {
+              "blank": {
+                "deposited_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CD1",
+                  "CD2",
+                  "CE1",
+                  "CE2",
+                  "CG",
+                  "CZ",
+                  "N",
+                  "O",
+                  "OH"
+                ],
+                "positive_occupancy_atom_names": [
+                  "C",
+                  "CA",
+                  "CB",
+                  "CD1",
+                  "CD2",
+                  "CE1",
+                  "CE2",
+                  "CG",
+                  "CZ",
+                  "N",
+                  "O",
+                  "OH"
+                ],
+                "zero_occupancy_atom_names": [],
+                "missing_standard_heavy_atoms": [],
+                "occupancies": [
+                  1.0
+                ],
+                "complete_standard_heavy_atoms": true
+              }
+            }
+          },
+          "per_residue_quality": {
+            "323": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "324": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "325": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "326": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "327": {
+              "deposited_heavy_atom_record_count": 5,
+              "positive_occupancy_heavy_atom_count": 5,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 123.92,
+              "B_factor_max": 175.32,
+              "B_factor_mean": 138.534,
+              "atoms_with_B_ge_80": 5,
+              "very_high_B_factor_flag": true,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "328": {
+              "deposited_heavy_atom_record_count": 5,
+              "positive_occupancy_heavy_atom_count": 5,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 127.51,
+              "B_factor_max": 162.53,
+              "B_factor_mean": 149.542,
+              "atoms_with_B_ge_80": 5,
+              "very_high_B_factor_flag": true,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "329": {
+              "deposited_heavy_atom_record_count": 12,
+              "positive_occupancy_heavy_atom_count": 12,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": 94.76,
+              "B_factor_max": 150.94,
+              "B_factor_mean": 117.29416666666667,
+              "atoms_with_B_ge_80": 12,
+              "very_high_B_factor_flag": true,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [
+            327,
+            328,
+            329
+          ],
+          "positive_occupancy_fragment_residues": [
+            327,
+            328,
+            329
+          ],
+          "atom_complete_fragment_residues": [
+            329
+          ],
+          "deposited_fragment_count": 3,
+          "positive_occupancy_fragment_count": 3,
+          "atom_complete_fragment_count": 1,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 22,
+          "positive_occupancy_heavy_atom_count": 22,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": 94.76,
+          "B_factor_max": 175.32,
+          "B_factor_mean": 129.45045454545453,
+          "atoms_with_B_ge_80": 22,
+          "very_high_B_factor_flag": true,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        },
+        {
+          "pdb_id": "7F1G",
+          "target": "BACE2",
+          "target_pdb_id": "7D5B",
+          "target_range": "A323-329",
+          "target_residue_count": 7,
+          "target_entity_id": "1",
+          "donor_entity_id": "1",
+          "chain": "A",
+          "target_template_residue_map": {
+            "323": {
+              "target_label_seq": 311,
+              "donor_label_seq": 311,
+              "donor_auth_seq": 323,
+              "resname": "MET"
+            },
+            "324": {
+              "target_label_seq": 312,
+              "donor_label_seq": 312,
+              "donor_auth_seq": 324,
+              "resname": "GLY"
+            },
+            "325": {
+              "target_label_seq": 313,
+              "donor_label_seq": 313,
+              "donor_auth_seq": 325,
+              "resname": "ALA"
+            },
+            "326": {
+              "target_label_seq": 314,
+              "donor_label_seq": 314,
+              "donor_auth_seq": 326,
+              "resname": "GLY"
+            },
+            "327": {
+              "target_label_seq": 315,
+              "donor_label_seq": 315,
+              "donor_auth_seq": 327,
+              "resname": "LEU"
+            },
+            "328": {
+              "target_label_seq": 316,
+              "donor_label_seq": 316,
+              "donor_auth_seq": 328,
+              "resname": "ASN"
+            },
+            "329": {
+              "target_label_seq": 317,
+              "donor_label_seq": 317,
+              "donor_auth_seq": 329,
+              "resname": "TYR"
+            }
+          },
+          "per_residue_altloc_completeness": {
+            "323": {},
+            "324": {},
+            "325": {},
+            "326": {},
+            "327": {},
+            "328": {},
+            "329": {}
+          },
+          "per_residue_quality": {
+            "323": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "324": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "325": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "326": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "327": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "328": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            },
+            "329": {
+              "deposited_heavy_atom_record_count": 0,
+              "positive_occupancy_heavy_atom_count": 0,
+              "zero_occupancy_heavy_atom_count": 0,
+              "altlocs": [],
+              "B_factor_min": null,
+              "B_factor_max": null,
+              "B_factor_mean": null,
+              "atoms_with_B_ge_80": 0,
+              "very_high_B_factor_flag": false,
+              "B_factor_flag_is_not_a_validation_cutoff": true
+            }
+          },
+          "deposited_fragment_residues": [],
+          "positive_occupancy_fragment_residues": [],
+          "atom_complete_fragment_residues": [],
+          "deposited_fragment_count": 0,
+          "positive_occupancy_fragment_count": 0,
+          "atom_complete_fragment_count": 0,
+          "complete_local_donor_for_full_segment": false,
+          "native_loop_or_target_segment_claim_allowed": false,
+          "template_coordinates_are_target_native": false,
+          "validation_status": "fragment_only_not_a_native_segment",
+          "deposited_heavy_atom_record_count": 0,
+          "positive_occupancy_heavy_atom_count": 0,
+          "zero_occupancy_heavy_atom_count": 0,
+          "altlocs": [],
+          "B_factor_min": null,
+          "B_factor_max": null,
+          "B_factor_mean": null,
+          "atoms_with_B_ge_80": 0,
+          "very_high_B_factor_flag": false,
+          "B_factor_flag_is_not_a_validation_cutoff": true
+        }
+      ]
+    }
+  ]
+}

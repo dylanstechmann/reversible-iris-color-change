@@ -1,0 +1,102 @@
+{
+  "schema": "reversible-iris-color-change/bace-template-state-references/1",
+  "deposited_ligand": "66F",
+  "deposited_reference_frames": "Wave 11/13 deposited frames only",
+  "wave13_pinned_verification": {
+    "command": "python -B -S analysis/verify_bace_receptor_state_policy.py --receipt-sha256 c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe --json",
+    "receipt_sha256": "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe",
+    "status": "PREPARATION_BLOCKED",
+    "candidate_states": 4,
+    "eligible_states": 0,
+    "actual_runs": 0,
+    "blockers_verified": 19
+  },
+  "state_specific_AA_AB_BA_BB_inventories": {
+    "AA": {
+      "reference_path": "analysis/bace-receptor-state-policy-run-2026-12-16/candidate-states/7D5B__ILE134-A__THR245-A.json",
+      "reference_sha256": "5e3bb1c2562fbcac0a6c51633d6a6f5314e090fd45dab002bf1d5f8ef1b71413",
+      "native_contact_inventory_path": "analysis/bace-receptor-state-policy-run-2026-12-16/native_contact_inventory.json",
+      "native_contact_inventory_sha256": "e920b4bc264bbbf6f0bd7c0cd40fd3ee920481ab60d794ea945ff9b2fb062433",
+      "native_coordinate_sha256": "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0",
+      "modeled_contacts_are_native_recovery": false,
+      "template_waters_target_native": false,
+      "eligible": false
+    },
+    "AB": {
+      "reference_path": "analysis/bace-receptor-state-policy-run-2026-12-16/candidate-states/7D5B__ILE134-A__THR245-B.json",
+      "reference_sha256": "e4affb058fb7b4587291c03797c9d4afd75ee1913454357aab180461ef8cd821",
+      "native_contact_inventory_path": "analysis/bace-receptor-state-policy-run-2026-12-16/native_contact_inventory.json",
+      "native_contact_inventory_sha256": "e920b4bc264bbbf6f0bd7c0cd40fd3ee920481ab60d794ea945ff9b2fb062433",
+      "native_coordinate_sha256": "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0",
+      "modeled_contacts_are_native_recovery": false,
+      "template_waters_target_native": false,
+      "eligible": false
+    },
+    "BA": {
+      "reference_path": "analysis/bace-receptor-state-policy-run-2026-12-16/candidate-states/7D5B__ILE134-B__THR245-A.json",
+      "reference_sha256": "3bb9b5b0357286a5962331a12a0f31854084edee48cbb4bd7ec3e23ce49f1615",
+      "native_contact_inventory_path": "analysis/bace-receptor-state-policy-run-2026-12-16/native_contact_inventory.json",
+      "native_contact_inventory_sha256": "e920b4bc264bbbf6f0bd7c0cd40fd3ee920481ab60d794ea945ff9b2fb062433",
+      "native_coordinate_sha256": "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0",
+      "modeled_contacts_are_native_recovery": false,
+      "template_waters_target_native": false,
+      "eligible": false
+    },
+    "BB": {
+      "reference_path": "analysis/bace-receptor-state-policy-run-2026-12-16/candidate-states/7D5B__ILE134-B__THR245-B.json",
+      "reference_sha256": "e8ca56ca15c754a494fa882a35a6bcc584cd8f38004d684a773c1f2276aac5be",
+      "native_contact_inventory_path": "analysis/bace-receptor-state-policy-run-2026-12-16/native_contact_inventory.json",
+      "native_contact_inventory_sha256": "e920b4bc264bbbf6f0bd7c0cd40fd3ee920481ab60d794ea945ff9b2fb062433",
+      "native_coordinate_sha256": "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0",
+      "modeled_contacts_are_native_recovery": false,
+      "template_waters_target_native": false,
+      "eligible": false
+    }
+  },
+  "other_13_altloc_residues_unresolved": [
+    "A:GLU:33",
+    "A:ILE:36",
+    "A:GLN:44",
+    "A:VAL:101",
+    "A:SER:110",
+    "A:THR:141",
+    "A:SER:148",
+    "A:THR:158",
+    "A:MET:168",
+    "A:SER:265",
+    "A:ARG:307",
+    "A:GLN:320",
+    "A:GLU:373"
+  ],
+  "partial_water_ids_excluded_by_identity": [
+    "501",
+    "636",
+    "684",
+    "702",
+    "756",
+    "779",
+    "798",
+    "800",
+    "801",
+    "807",
+    "821",
+    "850",
+    "854"
+  ],
+  "partial_water_occupancy_promotion_allowed": false,
+  "template_waters_target_native": false,
+  "unchanged_redocking_gates": {
+    "same_frame_symmetry_aware_exact_mapped_native_heavy_atom_RMSD_max_angstrom": 2.0,
+    "alignment_allowed": false,
+    "reference_substitution_allowed": false,
+    "seed_relaxation_allowed": false,
+    "all_required_native_catalytic_contacts_both_targets": true,
+    "every_seed": [
+      20261215,
+      20261216,
+      20261217,
+      20261218
+    ],
+    "affinity_score_is_pose_validation": false
+  }
+}

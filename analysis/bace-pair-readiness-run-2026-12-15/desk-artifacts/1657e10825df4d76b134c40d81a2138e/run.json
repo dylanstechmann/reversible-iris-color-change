@@ -1,0 +1,58 @@
+{
+  "id": "1657e10825df4d76b134c40d81a2138e",
+  "kind": "compound",
+  "blueprint_id": "e76067b152af423186516d038575e59b",
+  "campaign_id": "347ec4c4709c4541adba587da4e78375",
+  "created_utc": "2026-12-15T07:54:59.162939+00:00",
+  "status": "complete",
+  "parameters": {
+    "kind": "compound",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "NB-360",
+    "threshold": 90,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "submission_sha256": "1defc658b70bab95da3de4fb92db590900644af858ebd01094acc75440b02338",
+  "summary": "1 database structures",
+  "result": {
+    "molecules": [
+      {
+        "label": "NB-360",
+        "cid": 66665322,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/66665322",
+        "smiles": "Cc1cc(C#N)cnc1C(=O)Nc1ccc(F)c([C@]2(C)CO[C@@](C)(C(F)(F)F)C(N)=N2)c1",
+        "record": {
+          "CID": 66665322,
+          "MolecularWeight": "449.4",
+          "SMILES": "CC1=CC(=CN=C1C(=O)NC2=CC(=C(C=C2)F)[C@@]3(CO[C@@](C(=N3)N)(C)C(F)(F)F)C)C#N",
+          "ConnectivitySMILES": "CC1=CC(=CN=C1C(=O)NC2=CC(=C(C=C2)F)C3(COC(C(=N3)N)(C)C(F)(F)F)C)C#N",
+          "InChIKey": "BQFHTVUWPJXLOW-VQTJNVASSA-N",
+          "IUPACName": "N-[3-[(3R,6R)-5-amino-3,6-dimethyl-6-(trifluoromethyl)-2H-1,4-oxazin-3-yl]-4-fluorophenyl]-5-cyano-3-methylpyridine-2-carboxamide",
+          "Title": "NB-360"
+        },
+        "status": "computed descriptors",
+        "mw": 449.408,
+        "logp": 3.577,
+        "tpsa": 113.39,
+        "hbd": 2,
+        "hba": 6,
+        "rotatable": 3,
+        "pains": [],
+        "unspecified_stereo": 0,
+        "similarity": 1.0,
+        "image": "/api/artifact/1657e10825df4d76b134c40d81a2138e/pubchem-66665322.png"
+      }
+    ],
+    "snapshots": [
+      {
+        "file": "pubchem-reference.json",
+        "sha256": "76037850a0b673a4fe83ed379572424bd99a9cbf39e351d3122e4a6a635c738d",
+        "receipt": "1797321299576292323_desk-fetch.json"
+      }
+    ],
+    "rdkit_version": "2026.09.3",
+    "identity_note": "",
+    "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+  },
+  "finished_utc": "2026-12-15T07:54:59.647703+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "molecules": [
+    {
+      "label": "alpha-Methyl-p-tyrosine",
+      "cid": 3125,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3125",
+      "smiles": "CC(N)(Cc1ccc(O)cc1)C(=O)O",
+      "record": {
+        "CID": 3125,
+        "MolecularWeight": "195.21",
+        "SMILES": "CC(CC1=CC=C(C=C1)O)(C(=O)O)N",
+        "ConnectivitySMILES": "CC(CC1=CC=C(C=C1)O)(C(=O)O)N",
+        "InChIKey": "NHTGHBARYWONDQ-UHFFFAOYSA-N",
+        "IUPACName": "2-amino-3-(4-hydroxyphenyl)-2-methylpropanoic acid",
+        "Title": "alpha-Methyl-p-tyrosine"
+      },
+      "status": "computed descriptors",
+      "mw": 195.218,
+      "logp": 0.737,
+      "tpsa": 83.55,
+      "hbd": 3,
+      "hba": 3,
+      "rotatable": 3,
+      "pains": [],
+      "unspecified_stereo": 1,
+      "similarity": 1.0,
+      "image": "/api/artifact/2f8c64b146a44a58b6b8350aff5d6f3b/pubchem-3125.png"
+    }
+  ],
+  "snapshots": [
+    {
+      "file": "pubchem-reference.json",
+      "sha256": "f6b14f5e5ca462a934e9398d1355ffeb8fb3ea49091d5f3a9948c17920bb0253",
+      "receipt": "1797307720395864094_desk-fetch.json"
+    }
+  ],
+  "rdkit_version": "2026.09.3",
+  "identity_note": "",
+  "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+}

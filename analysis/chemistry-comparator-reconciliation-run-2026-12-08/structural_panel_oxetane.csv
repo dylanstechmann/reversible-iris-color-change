@@ -1,0 +1,8 @@
+compound,class,canonical_smiles,heavy_atoms,free_phenolic_OH_count,rdkit_3d_max_span_A,rdkit_3d_rg_A,resorcinol_OH_unmasked_for_metal_chelation,span_delta_vs_thiamidol_A
+4_butylresorcinol,parent,CCCCc1ccc(O)cc1O,12,2,8.7832,2.7958,True,-3.6866
+thiamidol,parent,CC(C)C(=O)Nc1nc(-c2ccc(O)cc2O)cs1,19,2,12.4698,3.7844,True,0.0000
+kt939,parent,CC1(C(=O)Nc2nc(-c3ccc(O)cc3O)cs2)COC1,21,2,12.4979,3.9687,True,0.0281
+thiamidol_diacetate,prodrug_diester,CC(C)C(=O)Nc1nc(-c2ccc(OC(C)=O)cc2OC(C)=O)cs1,25,0,14.4628,4.3022,False,1.9930
+kt939_diacetate,prodrug_diester,CC1(C(=O)Nc2nc(-c3ccc(OC(C)=O)cc3OC(C)=O)cs2)COC1,27,0,14.7416,4.6003,False,2.2718
+thiamidol_dipivalate,prodrug_bulky_diester,CC(C)C(=O)Nc1nc(-c2ccc(OC(=O)C(C)(C)C)cc2OC(=O)C(C)(C)C)cs1,31,0,14.7449,4.7082,False,2.2751
+thiamidol_cationic_amide,cationic_depot_probe,CN(C)CCCC(=O)Nc1nc(-c2ccc(O)cc2O)cs1,22,2,14.4348,4.6341,True,1.9650

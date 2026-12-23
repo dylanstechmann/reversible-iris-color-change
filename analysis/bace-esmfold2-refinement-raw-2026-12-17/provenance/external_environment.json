@@ -1,0 +1,125 @@
+{
+  "cctbx_mmtbx": {
+    "cctbx_base_chem_data": "2026.11",
+    "env": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env",
+    "explicit_file": {
+      "bytes": 14120,
+      "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-explicit.txt",
+      "sha256": "1ef8cdbef3b413cf94d8a84736555fca0902fd76ac9cf761058c37d52c8a0b60"
+    },
+    "independent_of_pyrosetta": true,
+    "package_reference_hashes": {
+      "bytes": 1416,
+      "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/package-and-reference-hashes.sha256",
+      "sha256": "50732c055a3e1f7964590f2ab1ea5295c77848e3e5e1378f3d464b7e529aee6a"
+    },
+    "probe2": "4.13.0",
+    "python": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+    "reduce2": "3.25.4",
+    "reduce2_fail_closed": true
+  },
+  "date": "2026-12-17",
+  "external_root": "/tmp/bace-esmfold2-refinement-run-2026-12-17",
+  "ligand_params": {
+    "ccd_atom_table": {
+      "bytes": 8609,
+      "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/chem_data/chemical_components/6/data_66F.cif",
+      "sha256": "abffc71befcfb52db4cdc26381f57b3d42db2e4dcac56a4aa00a562b66d55876"
+    },
+    "expected_heavy_atoms": 28,
+    "expected_hydrogens": 17,
+    "geostd_chemistry": {
+      "bytes": 15773,
+      "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/chem_data/geostd/6/data_66F.cif",
+      "sha256": "340ab63220b4eec4f1bac209f3341cd146c8d2cce3fdc2d62fd5927c9b15eb7b"
+    },
+    "geostd_mol2": {
+      "bytes": 4996,
+      "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/chem_data/geostd/6/66F.mol2",
+      "sha256": "2cd806e964bb54d27e6e76c9ad2e636ba80ef2fa1cc9d4825c54d4b53417c5f5"
+    },
+    "isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+    "neutral_ccd_protomer_only": true,
+    "params_file_external": {
+      "bytes": 5634,
+      "path": "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+      "sha256": "6ab19b6fa46cb7128c549eb831ecb462440ec1c847f538d24eacfbe47d734446"
+    },
+    "params_file_raw": {
+      "bytes": 5634,
+      "path": "preflight/66F.params",
+      "sha256": "6ab19b6fa46cb7128c549eb831ecb462440ec1c847f538d24eacfbe47d734446"
+    },
+    "source_sdf": {
+      "bytes": 3176,
+      "path": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/66F_ideal.sdf",
+      "sha256": "4614289193213b63d06d31ccc99dfb17162622f5c3b27ea00b2e7208801fcd89"
+    }
+  },
+  "prior_external_roots_untouched": [
+    "/tmp/bace-esmfold2-bace-run-2026-12-17",
+    "/tmp/bace-esmfold2-provision-2026-12-17",
+    "/tmp/bace-provisioning-smoke-20261216T2140Z"
+  ],
+  "pyrosetta": {
+    "freeze_file": {
+      "bytes": 435,
+      "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-freeze.txt",
+      "sha256": "b620e39392d25e6c67318c3409926aed07de4db5b5a0ffb5eb834efc1de8c4dd"
+    },
+    "license_copy": {
+      "bytes": 6396,
+      "path": "provenance/LICENSE.PyRosetta.md",
+      "sha256": "41de5b13b7ddb64fab2dda1cb45581b9d4c1ee6be7bd3ad90f562288bcdcffa1"
+    },
+    "license_snapshot": {
+      "bytes": 6396,
+      "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/LICENSE.PyRosetta.md",
+      "sha256": "41de5b13b7ddb64fab2dda1cb45581b9d4c1ee6be7bd3ad90f562288bcdcffa1"
+    },
+    "provisioning_receipt": {
+      "bytes": 14923,
+      "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/PROVISIONING_RECEIPT.md",
+      "sha256": "086db88487a6c093f2b8f4aefde66fd75b9bae6c9ced82e78af3b154e65858a8"
+    },
+    "provisioning_receipt_copy": {
+      "bytes": 14923,
+      "path": "provenance/refinement-provisioning-receipt.md",
+      "sha256": "086db88487a6c093f2b8f4aefde66fd75b9bae6c9ced82e78af3b154e65858a8"
+    },
+    "provisioning_receipt_sha256_file": {
+      "bytes": 90,
+      "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/PROVISIONING_RECEIPT.sha256",
+      "sha256": "43872b56041e3029c73c7f817ec3379bce16ad64faa3af29407005cb363a2dcb"
+    },
+    "python": "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+    "use_boundary": "existing non-commercial research provisioning only; no credentials persisted or exposed",
+    "version": "2026.29+releasequarterly.80a0635615",
+    "wheel": {
+      "bytes": 1665670435,
+      "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-2026.29+releasequarterly.80a0635615-cp312-cp312-linux_x86_64.whl",
+      "sha256": "bf5a3efc48386e644b18ec0a02ed172fde6fa62da0a0c933c6ab61ad34b46aa0"
+    }
+  },
+  "rdkit": {
+    "ccd_pickle": {
+      "bytes": 417306584,
+      "path": "/tmp/bace-esmfold2-provision-2026-12-17/artifacts/ESMFold2-ccd/ccd.pkl",
+      "sha256": "9ff44b1927c6b9198e38ffe0928706827a09a350c15530beeeabebfa88038fc5"
+    },
+    "independent_recomputation_mandatory": true,
+    "python": "/tmp/bace-esmfold2-provision-2026-12-17/env/esmfold2/bin/python",
+    "version": "2026.09.3"
+  },
+  "schema": "bace-esmfold2-refinement-external-environment/1",
+  "scorefunction": {
+    "coordinate_constraint_weight": 1.0,
+    "name": "ref2015_cart.wts",
+    "single_declared_scorefunction_only": true,
+    "weight_file": {
+      "bytes": 1069,
+      "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/lib/python3.12/site-packages/pyrosetta/database/scoring/weights/ref2015_cart.wts",
+      "sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097"
+    }
+  }
+}

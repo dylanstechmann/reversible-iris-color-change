@@ -1,0 +1,26 @@
+{
+  "extension_mapping": {
+    "H": "hydrogen atom added by PyRosetta full-atom residue types; recorded in complete atom-origin ledger against the full-atom trace",
+    "non_input_terminal_atom": "Rosetta terminal OXT atom present only in ros_minimized_full.pdb, not an input ESMFold2 heavy atom and excluded from authoritative refined.cif; recorded explicitly with full-atom-trace coordinates and origin label non_input_terminal_atom.",
+    "predicted_hypothesis": "ESMFold2 prediction heavy atom serving as source coordinate; never observed_deposited",
+    "relaxed": "refined/moved heavy atom in the refined coordinate output whose written coordinate differs from the ESMFold2 starting coordinate"
+  },
+  "extension_revision": 2,
+  "extension_version": "wave16-refinement-origin-extension/2",
+  "moved_rule": "A heavy atom present in both input prediction and refined output is moved (output origin relaxed) iff its 3-decimal coordinates differ; otherwise its output origin is predicted_hypothesis. Every input heavy atom has source_origin predicted_hypothesis.",
+  "never_relabel_observed_deposited": true,
+  "non_input_terminal_oxt_rule": "Explicit terminal OXT atom record (chain, label_seq/auth_seq, resname, atom OXT, element O, full-atom-trace coordinate, origin non_input_terminal_atom, excluded_from_refined_cif=true, in_full_atom_trace=true) in each slot ledger; never included in output_atoms or refined.cif.",
+  "observed_deposited_used_for_prediction_atoms": false,
+  "predecessor_wave14_vocabulary": [
+    "observed_deposited",
+    "observed_deposited_altloc",
+    "unobserved_not_modeled",
+    "modeled_loop",
+    "modeled_sidechain",
+    "template_derived",
+    "relaxed",
+    "synthetic",
+    "H"
+  ],
+  "schema": "bace-esmfold2-refinement-atom-origin-extension/1"
+}

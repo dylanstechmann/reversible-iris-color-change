@@ -1,0 +1,373 @@
+{
+  "id": "833532f5e6b841a6908825efe575cada",
+  "kind": "search",
+  "blueprint_id": "e76067b152af423186516d038575e59b",
+  "campaign_id": "347ec4c4709c4541adba587da4e78375",
+  "created_utc": "2026-12-15T07:51:54.734990+00:00",
+  "status": "complete",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "BACE1 closed open flap BACE2 selectivity inhibitor",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "submission_sha256": "b4d4add58698d0f825772f1c6d7334164b5a8aa88944fb1c9badf14422c03ba5",
+  "result": {
+    "hits": [
+      {
+        "provider": "europepmc",
+        "title": "<i>In Silico</i> Investigation of Amidine-Based BACE-1 Inhibitors Against Alzheimer's Disease: SAR, Pharmacokinetics, Molecular Docking and Dynamic Simulations.",
+        "url": "https://europepmc.org/article/MED/41599607",
+        "date": "2025-12-19",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "41599607",
+        "doi": "10.3390/ph19010005",
+        "abstract": "<b>Background/Objective:</b> Alzheimer's disease (AD) is characterized by the accumulation of amyloid-\u03b2 plaques, derived from the amyloid precursor protein through sequential cleavage by \u03b2-secretase 1 (BACE-1) and \u03b3-secretase. BACE-1 is therefore a key drug target for designing of selective inhibitors to avoid off-target effects associated with BACE-2 inhibition. The objective of this study was to design novel BACE-1 inhibitors using a structure-based drug design approach. <b>Methods:</b> A focused compound library was designed based on the SAR of N-(4-fluorophenyl)formamide derivatives. <i>In silico</i> ADME predictions were performed to assess pharmacokinetic suitability. Compounds showing favorable ADME profiles were subjected to molecular docking against the BACE-1 enzyme. The top-scoring hit, compound <b>9.7</b> (-5.48 (kcal/mol), was further evaluated using a 200 ns MD simulation to assess the stability of its binding interactions with BACE-1. <b>Results:</b> Designed compounds indicated acceptable physicochemical and ADME characteristics. Molecular docking identified compound <b>9.7</b> as exhibiting favorable binding interactions with binding pocket residues of BACE-1. The 200 ns MD simulation further confirmed the stability of the docked complex. MD simulations confirmed that 9.7 forms stable interactions with the catalytic residue ASP32 and key hydrophobic residues TRP115 and PHE108 of BACE-1. These important interactions are absent in the reference compound verubecestat. <b>Conclusions:</b> The multi-step computational analysis suggests that compound <b>9.7</b> is a promising and selective BACE-1 inhibitor. Its favorable ADME profile, favorable docking interactions, and stable MD simulation behavior highlight its potential as a hit compound for further optimization in the development of anti-Alzheimer's agents.",
+        "publication_types": [
+          "research-article",
+          "Journal Article"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.3390/ph19010005",
+        "retrieved_utc": "2026-12-15T07:52:05.211012+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "A Structure-Based Discovery Platform for BACE2 and the Development of Selective BACE Inhibitors.",
+        "url": "https://europepmc.org/article/MED/33544569",
+        "date": "2021-02-05",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "33544569",
+        "doi": "10.1021/acschemneuro.0c00629",
+        "abstract": "The ability to perform routine structure-guided drug design for selective BACE inhibitors has been limited because of the lack of robust platform for BACE2 expression, purification, and crystallization. To overcome this limitation, we developed a platform that produces 2-3 mg of pure BACE2 protein per liter of <i>E. coli</i> culture, and we used this protein to design macrocyclic compounds that potently and selectively inhibit BACE1 over BACE2. Compound <b>2</b> was found to potently inhibit BACE 1 (<i>K</i><sub>i</sub> = 5 nM) with a selectivity of 214-fold over BACE2. The X-ray crystal structures of unbound BACE2 (2.2 \u00c5) and BACE2 bound to compound <b>3</b> (3.0 \u00c5 and <i>K</i><sub>i</sub> = 7 nM) were determined and compared to the X-ray structures of BACE1 revealing the S1-S3 subsite as a selectivity determinant. This platform should enable a more rapid development of new and selective BACE inhibitors for the treatment of Alzheimer's disease or type II diabetes.",
+        "publication_types": [
+          "research-article",
+          "Journal Article",
+          "Research Support, N.I.H., Extramural"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.1021/acschemneuro.0c00629",
+        "retrieved_utc": "2026-12-15T07:52:05.211032+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "BACE1: A Key Regulator in Alzheimer's Disease Progression and Current Development of its Inhibitors.",
+        "url": "https://europepmc.org/article/MED/34852746",
+        "date": "2022-01-01",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "34852746",
+        "doi": "10.2174/1570159x19666211201094031",
+        "abstract": "<h4>Background</h4>Alzheimer's disease (AD) is a chronic neurodegenerative disease with no specific disease-modifying treatment. \u03b2-secretase (BACE1) is considered the potential and rationale target because it is involved in the rate-limiting step, which produces toxic A\u03b2<sub>42</sub> peptides that leads to deposits in the form of amyloid plaques extracellularly, resulting in AD.<h4>Objective</h4>This study aims to discuss the role and implications of BACE1 and its inhibitors in the management of AD.<h4>Methods</h4>We have searched and collected the relevant quality work from PubMed using the following keywords \"BACE1\", BACE2\", \"inhibitors\", and \"Alzheimer's disease\". In addition, we included the work which discusses the role of BACE1 in AD and the recent work on its inhibitors.<h4>Results</h4>In this review, we have discussed the importance of BACE1 in regulating AD progression and the current development of BACE1 inhibitors. However, the development of a BACE1 inhibitor is very challenging due to the large active site of BACE1. Nevertheless, some of the BACE1 inhibitors have managed to enter advanced phases of clinical trials, such as MK-8931 (Verubecestat), E2609 (Elenbecestat), AZD3293 (Lanabecestat), and JNJ-54861911 (Atabecestat). This review also sheds light on the prospect of BACE1 inhibitors as the most effective therapeutic approach in delaying or preventing AD progression.<h4>Conclusion</h4>BACE1 is involved in the progression of AD. The current ongoing or failed clinical trials may help understand the role of BACE1 inhibition in regulating the A\u03b2 load and cognitive status of AD patients.",
+        "publication_types": [
+          "review-article",
+          "Review",
+          "Journal Article"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.2174/1570159x19666211201094031",
+        "retrieved_utc": "2026-12-15T07:52:05.211035+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "Comprehensive investigation of multiple targets in the development of newer drugs for the Alzheimer's disease.",
+        "url": "https://europepmc.org/article/MED/40370532",
+        "date": "2024-11-26",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "40370532",
+        "doi": "10.1016/j.apsb.2024.11.016",
+        "abstract": "Alzheimer's disease, a significant contributor to dementia, is rapidly becoming a serious healthcare concern in the 21st century. The alarming number of patients with Alzheimer's disease is steadily increasing, which is contributed by the dearth of treatment options. The current treatment for Alzheimer's disease is heavily dependent on symptomatic treatment that has failed to cure the disease despite huge investments in the development of drugs. The clinical treatment of Alzheimer's disease with limited drugs is generally targeted towards the inhibition of <i>N</i>-methyl-d-aspartate receptor and acetylcholine esterase, which only elevate cognition levels for a limited period. Beyond the aforementioned molecular targets, <i>\u03b2</i>-amyloid was much explored with little success and thus created a feel and palpable growing emphasis on discovering new putative and novel targets for AD. This has inspired medicinal chemists to explore new targets, including microglia, triggering receptors expressed on myeloid cells 2 (Trem-2), and notum carboxylesterase, to discover new lead compounds. This review explores the functions, pathophysiological roles, and importance of all AD-related targets that address therapeutic and preventive approaches for the treatment and protection of Alzheimer's disease.",
+        "publication_types": [
+          "review-article",
+          "Review",
+          "Journal Article"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.1016/j.apsb.2024.11.016",
+        "retrieved_utc": "2026-12-15T07:52:05.211038+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "Amyloid \u03b2-based therapy for Alzheimer's disease: challenges, successes and future.",
+        "url": "https://europepmc.org/article/MED/37386015",
+        "date": "2023-06-30",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "37386015",
+        "doi": "10.1038/s41392-023-01484-7",
+        "abstract": "Amyloid \u03b2 protein (A\u03b2) is the main component of neuritic plaques in Alzheimer's disease (AD), and its accumulation has been considered as the molecular driver of Alzheimer's pathogenesis and progression. A\u03b2 has been the prime target for the development of AD therapy. However, the repeated failures of A\u03b2-targeted clinical trials have cast considerable doubt on the amyloid cascade hypothesis and whether the development of Alzheimer's drug has followed the correct course. However, the recent successes of A\u03b2 targeted trials have assuaged those doubts. In this review, we discussed the evolution of the amyloid cascade hypothesis over the last 30 years and summarized its application in Alzheimer's diagnosis and modification. In particular, we extensively discussed the pitfalls, promises and important unanswered questions regarding the current anti-A\u03b2 therapy, as well as strategies for further study and development of more feasible A\u03b2-targeted approaches in the optimization of AD prevention and treatment.",
+        "publication_types": [
+          "review-article",
+          "Review",
+          "Journal Article"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.1038/s41392-023-01484-7",
+        "retrieved_utc": "2026-12-15T07:52:05.211040+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "Computer-Aided Drug Design of \u03b2-Secretase, \u03b3-Secretase and Anti-Tau Inhibitors for the Discovery of Novel Alzheimer's Therapeutics.",
+        "url": "https://europepmc.org/article/MED/31973122",
+        "date": "2020-01-21",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "31973122",
+        "doi": "10.3390/ijms21030703",
+        "abstract": "Aging-associated neurodegenerative diseases, which are characterized by progressive neuronal death and synapses loss in human brain, are rapidly growing affecting millions of people globally. Alzheimer's is the most common neurodegenerative disease and it can be caused by genetic and environmental risk factors. This review describes the amyloid-\u03b2 and Tau hypotheses leading to amyloid plaques and neurofibrillary tangles, respectively which are the predominant pathways for the development of anti-Alzheimer's small molecule inhibitors. The function and structure of the druggable targets of these two pathways including \u03b2-secretase, \u03b3-secretase, and Tau are discussed in this review article. Computer-Aided Drug Design including computational structure-based design and ligand-based design have been employed successfully to develop inhibitors for biomolecular targets involved in Alzheimer's. The application of computational molecular modeling for the discovery of small molecule inhibitors and modulators for \u03b2-secretase and \u03b3-secretase is summarized. Examples of computational approaches employed for the development of anti-amyloid aggregation and anti-Tau phosphorylation, proteolysis and aggregation inhibitors are also reported.",
+        "publication_types": [
+          "review-article",
+          "Review",
+          "Journal Article"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.3390/ijms21030703",
+        "retrieved_utc": "2026-12-15T07:52:05.211043+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "BACE1 (\u03b2-secretase) inhibitors for the treatment of Alzheimer's disease.",
+        "url": "https://europepmc.org/article/MED/24691405",
+        "date": "2014-10-01",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "24691405",
+        "doi": "10.1039/c3cs60460h",
+        "abstract": "BACE1 (\u03b2-secretase, memapsin 2, Asp2) has emerged as a promising target for the treatment of Alzheimer's disease. BACE1 is an aspartic protease which functions in the first step of the pathway leading to the production and deposition of amyloid-\u03b2 peptide (A\u03b2). Its gene deletion showed only mild phenotypes. BACE1 inhibition has direct implications in the Alzheimer's disease pathology without largely affecting viability. However, inhibiting BACE1 selectively in vivo has presented many challenges to medicinal chemists. Since its identification in 2000, inhibitors covering many different structural classes have been designed and developed. These inhibitors can be largely classified as either peptidomimetic or non-peptidic inhibitors. Progress in these fields resulted in inhibitors that contain many targeted drug-like characteristics. In this review, we describe structure-based design strategies and evolution of a wide range of BACE1 inhibitors including compounds that have been shown to reduce brain A\u03b2, rescue the cognitive decline in transgenic AD mice and inhibitor drug candidates that are currently in clinical trials.",
+        "publication_types": [
+          "research-article",
+          "Review",
+          "Journal Article",
+          "Research Support, N.I.H., Extramural"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.1039/c3cs60460h",
+        "retrieved_utc": "2026-12-15T07:52:05.211045+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "Discovery of an Orally Available, Brain Penetrant BACE1 Inhibitor that Affords Robust CNS A\u03b2 Reduction.",
+        "url": "https://europepmc.org/article/MED/23412139",
+        "date": "2012-07-12",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "23412139",
+        "doi": "10.1021/ml3001165",
+        "abstract": "Inhibition of BACE1 to prevent brain A\u03b2 peptide formation is a potential disease-modifying approach to the treatment of Alzheimer's disease. Despite over a decade of drug discovery efforts, the identification of brain-penetrant BACE1 inhibitors that substantially lower CNS A\u03b2 levels following systemic administration remains challenging. In this report we describe structure-based optimization of a series of brain-penetrant BACE1 inhibitors derived from an iminopyrimidinone scaffold. Application of structure-based design in tandem with control of physicochemical properties culminated in the discovery of compound 16, which potently reduced cortex and CSF A\u03b240 levels when administered orally to rats.",
+        "publication_types": [
+          "rapid-communication",
+          "Journal Article"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.1021/ml3001165",
+        "retrieved_utc": "2026-12-15T07:52:05.211047+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "Application of computational methods for the design of BACE-1 inhibitors: validation of in silico modelling.",
+        "url": "https://europepmc.org/article/MED/24663084",
+        "date": "2014-03-24",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "24663084",
+        "doi": "10.3390/ijms15035128",
+        "abstract": "\u03b2-Secretase (BACE-1) constitutes an important target for search of anti-Alzheimer's drugs. The first inhibitors of this enzyme were peptidic compounds with high molecular weight and low bioavailability. Therefore, the search for new efficient non-peptidic inhibitors has been undertaken by many scientific groups. We started our work from the development of in silico methodology for the design of novel BACE-1 ligands. It was validated on the basis of crystal structures of complexes with inhibitors, redocking, cross-docking and training/test sets of reference ligands. The presented procedure of assessment of the novel compounds as \u03b2-secretase inhibitors could be widely used in the design process.",
+        "publication_types": [
+          "Research Support, Non-U.S. Gov't",
+          "research-article",
+          "Journal Article"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.3390/ijms15035128",
+        "retrieved_utc": "2026-12-15T07:52:05.211050+00:00"
+      },
+      {
+        "provider": "europepmc",
+        "title": "Understanding BACE1: essential protease for amyloid-beta production in Alzheimer's disease.",
+        "url": "https://europepmc.org/article/MED/18695942",
+        "date": "2008-10-01",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "pmid": "18695942",
+        "doi": "10.1007/s00018-008-8271-3",
+        "abstract": "The identification of the aspartic protease BACE1 (beta-secretase) was a defining event in research aimed at understanding the molecular mechanisms that underlie Alzheimer's disease (AD) pathogenesis. This is because BACE1 catalyses the rate limiting step in the production of amyloid-beta (Abeta) the principal component of plaque pathology in AD, the excessive production of which is believed to be a primary cause of neurodegeneration, and cognitive dysfunction in AD. Subsequent discoveries showed that genetic deletion of BACE1 completely abolishes Abeta production and deposition in vivo, and that BACE1 activity is significantly increased in AD brain. In this review we present current knowledge on BACE1, discussing its structure, function and complex regulation with a view to understanding BACE1 function in the brain, and BACE1 as a target in blocking aberrant Abeta production in AD.",
+        "publication_types": [
+          "Research Support, Non-U.S. Gov't",
+          "review-article",
+          "Review",
+          "Journal Article"
+        ],
+        "is_retracted": "unknown",
+        "duplicate_key": "10.1007/s00018-008-8271-3",
+        "retrieved_utc": "2026-12-15T07:52:05.211052+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Structure-Based \u03b2-Secretase (BACE1) Inhibitors",
+        "url": "https://doi.org/10.2174/13816128113199990607",
+        "date": "2014-05-31",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.2174/13816128113199990607",
+        "publication_types": [
+          "article"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.2174/13816128113199990607",
+        "retrieved_utc": "2026-12-15T07:52:05.759454+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Designing and preparation of new BACE1 inhibitors for Alzheimer's disease treatment",
+        "url": "https://openalex.org/W2965325090",
+        "date": "2019-01-20",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "",
+        "publication_types": [
+          "dissertation"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "designingandpreparationofnewbace1inhibitorsforalzheimersdiseasetreatment",
+        "retrieved_utc": "2026-12-15T07:52:05.759492+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Physicochemical and Structural Determinants of BACE1-Selective Inhibition: An Integrative Modeling Study using A Combined Ligand-and Structure-Based Approach",
+        "url": "https://doi.org/10.26434/chemrxiv.15005662/v2",
+        "date": "2026-07-05",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.26434/chemrxiv.15005662/v2",
+        "publication_types": [
+          "preprint"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.26434/chemrxiv.15005662/v2",
+        "retrieved_utc": "2026-12-15T07:52:05.759495+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Recent insight into BACE1 as a potential target for treatment of Alzheimer's disease",
+        "url": "https://doi.org/10.21608/rpbs.2021.55758.1087",
+        "date": "2021-01-01",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.21608/rpbs.2021.55758.1087",
+        "publication_types": [
+          "article"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.21608/rpbs.2021.55758.1087",
+        "retrieved_utc": "2026-12-15T07:52:05.759498+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Overview of BACE1 structure and effect of genetic polymorphisms and protein isoforms on enzyme activity",
+        "url": "https://doi.org/10.18054/pb.v126i3-4.33903",
+        "date": "2025-09-30",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.18054/pb.v126i3-4.33903",
+        "publication_types": [
+          "article"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.18054/pb.v126i3-4.33903",
+        "retrieved_utc": "2026-12-15T07:52:05.759500+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "BACE1 Inhibitors: Design, Synthesis, Structure\u2013Activity Relationships, and Therapeutic Applications in Alzheimer\u2019s Disease and Beyond \u2013 An Updated Review",
+        "url": "https://doi.org/10.18596/jotcsa.1827742",
+        "date": "2026-05-17",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.18596/jotcsa.1827742",
+        "publication_types": [
+          "review"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.18596/jotcsa.1827742",
+        "retrieved_utc": "2026-12-15T07:52:05.759502+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "The evaluation of novel metal -based compounds as potential BACE1 ligands.",
+        "url": "https://openalex.org/W3014966460",
+        "date": "2018-01-01",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "",
+        "publication_types": [
+          "dissertation"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "theevaluationofnovelmetalbasedcompoundsaspotentialbace1ligands",
+        "retrieved_utc": "2026-12-15T07:52:05.759507+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Selectivity Barriers in the Therapeutic Target Validation of \u03b2-Secretase-1 in the Pathogenesis of Alzheimer's Disease",
+        "url": "https://doi.org/10.69613/jvyw7v28",
+        "date": "2026-06-05",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.69613/jvyw7v28",
+        "publication_types": [
+          "article"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.69613/jvyw7v28",
+        "retrieved_utc": "2026-12-15T07:52:05.759510+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Structure\u2013Activity Relationship Analysis of Flavonoids and Its Inhibitory Activity Against BACE1 Enzyme Toward a Better Therapy for Alzheimer\u2019s Disease",
+        "url": "https://doi.org/10.3389/fchem.2022.874615",
+        "date": "2022-06-27",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.3389/fchem.2022.874615",
+        "publication_types": [
+          "article"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.3389/fchem.2022.874615",
+        "retrieved_utc": "2026-12-15T07:52:05.759512+00:00"
+      },
+      {
+        "provider": "openalex",
+        "title": "Design and synthesis of novel non peptidomimtic beta-secretase inhibitors in the treatment of Alzheimer's disease",
+        "url": "https://doi.org/10.6092/unibo/amsdottorato/1711",
+        "date": "2009-01-01",
+        "evidence_type": "bibliographic record; design not reviewed",
+        "doi": "https://doi.org/10.6092/unibo/amsdottorato/1711",
+        "publication_types": [
+          "dissertation"
+        ],
+        "is_retracted": false,
+        "duplicate_key": "10.6092/unibo/amsdottorato/1711",
+        "retrieved_utc": "2026-12-15T07:52:05.759514+00:00"
+      }
+    ],
+    "providers": [
+      {
+        "provider": "pubmed",
+        "status": "ok",
+        "count": 0,
+        "file": "pubmed.json",
+        "sha256": "0309c36879a5b265f25fbf096ccca9aa8c7be475ddaa47b9f18743f3adff6004",
+        "receipt": "1797321114995435745_desk-fetch.json"
+      },
+      {
+        "provider": "europepmc",
+        "status": "ok",
+        "count": 10,
+        "file": "europepmc.json",
+        "sha256": "c8052ca25574e8f9872eb4e5b5a4dc3c270bd5928f48b8884361a67a8bdd0031",
+        "receipt": "1797321125204494082_desk-fetch.json"
+      },
+      {
+        "provider": "openalex",
+        "status": "ok",
+        "count": 10,
+        "file": "openalex.json",
+        "sha256": "1023159b53199433a76a1ce6b65ddbd6453e62f5aacadb91e993062951396083",
+        "receipt": "1797321125751836375_desk-fetch.json"
+      }
+    ]
+  },
+  "summary": "20 source records; 3/3 providers succeeded",
+  "finished_utc": "2026-12-15T07:52:05.767436+00:00"
+}

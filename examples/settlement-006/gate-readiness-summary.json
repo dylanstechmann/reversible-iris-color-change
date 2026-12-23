@@ -1,0 +1,521 @@
+{
+  "committed_spend_usd": 0,
+  "confirmatory_claim_allowed": false,
+  "contracts_signed": 0,
+  "desk_handoff_scientific_review": "unrecorded_in_catalog",
+  "disclaimer": "AI-assisted personal hobby and learning read-only gate-readiness summary (agent-run; owner review pending) for iris-color-without-contacts under settlement-006. Summarizes G1..G5, G7 and M0..M6 readiness strictly from pinned repository documents and optics/washout fixtures without mutating any input. All wet-lab, optics-calibration, iris-cell sourcing, and feasibility-verdict gates remain not_started, owner_thresholds_confirmed is false, committed_spend_usd is 0, quotes_sent is 0, human_intervention_authorized is false, and confirmatory_claim_allowed is false. Makes zero biological aging-hallmark, anti-aging, longevity, clinical, medical, ocular-delivery, therapeutic, flight, or habitation claims. BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, physical_flight_ready remains false, and habitability_assessed remains false.",
+  "facility_contacts_initiated": 0,
+  "gates": [
+    {
+      "blocking_evidence_gap": "No paired KT-939 vs thiamidol exposure-and-withdrawal dataset in one human pigment-cell system with free-compound accounting and mandatory isotope old_fraction tracking; the Nov 15 run is synthetic only.",
+      "evidence_class_current": "registered",
+      "gate_id": "G1",
+      "milestones_carrying": [
+        "M1",
+        "M2",
+        "M6"
+      ],
+      "owner_action_pending": "Confirm or revise G1 thresholds; authorize any Phase-1/2 facility quote, contact, contract, or spend (0 quotes sent, $0 committed).",
+      "owner_thresholds_confirmed": false,
+      "proposed_thresholds": {
+        "cell_viability_pct_ge": 70.0,
+        "comparative_washout_half_time_difference_pct_lt": 50.0,
+        "day14_free_compound_corrected_synthesis_flux_recovery_pct_ge": 80.0,
+        "min_passing_donors_or_lines": "2_of_3",
+        "status": "PROPOSED_owner_to_confirm"
+      },
+      "source_refs": [
+        "research/evidence-gap-matrix.md",
+        "research/feasibility-verdict-v2.md",
+        "analysis/washout-paired-design-simulation-run-2026-11-15/receipt.json"
+      ],
+      "status": "not_started",
+      "title": "Comparative recovery resolved"
+    },
+    {
+      "blocking_evidence_gap": "Heavy/light melanin isotope-ratio separation not yet experimentally demonstrated in pigmented human melanocytes with stated LOD; old_fraction remains mandatory in every candidate design.",
+      "evidence_class_current": "registered",
+      "gate_id": "G2",
+      "milestones_carrying": [
+        "M1",
+        "M2",
+        "M6"
+      ],
+      "owner_action_pending": "Confirm G2 isotope LOD threshold and authorize Phase-1 Gate 1 method validation if proceeding.",
+      "owner_thresholds_confirmed": false,
+      "proposed_thresholds": {
+        "chemical_melanin_agreement_pct_le": 15.0,
+        "fallback": "melanosome_counting_via_em_pulse_chase_old_pool_unidentified",
+        "mandatory_readout_field": "old_fraction",
+        "old_pool_fraction_lod_fraction_of_total_le": 0.1,
+        "status": "PROPOSED_owner_to_confirm"
+      },
+      "source_refs": [
+        "research/evidence-gap-matrix.md",
+        "research/feasibility-verdict-v2.md",
+        "analysis/gate_criteria.json"
+      ],
+      "status": "not_started",
+      "title": "Old-pigment tracking validated"
+    },
+    {
+      "blocking_evidence_gap": "Forward Beer-Lambert optics v1 with measured Sarna & Swartz (1988) melanin spectra and CIE 1931 2-deg / D65 tables passes internal self-consistency checks, but calibration remains unevaluated pending accessible published iris reflectance spectra.",
+      "calibration_gate_status": "unevaluated — no published iris reflectance spectra obtained for calibration",
+      "evidence_class_current": "none",
+      "gate_id": "G3",
+      "milestones_carrying": [
+        "M4",
+        "M6"
+      ],
+      "owner_action_pending": "Confirm G3 calibration tolerance and select published-spectra data-access route (and optional donor-eye work).",
+      "owner_thresholds_confirmed": false,
+      "proposed_thresholds": {
+        "cielab_delta_e_ab_le": 5.0,
+        "reflectance_rmse_pct_le": 10,
+        "status": "PROPOSED_owner_to_confirm"
+      },
+      "self_consistency_checks": {
+        "monotonic_L_star_with_eu": true,
+        "pigment_free_nonnegative_reflectance": true,
+        "pigment_free_reflectance_leq_one": true
+      },
+      "source_refs": [
+        "research/evidence-gap-matrix.md",
+        "research/feasibility-verdict-v2.md",
+        "analysis/optics-v1-measured-melanin-run-2026-11-09/gate_status.json"
+      ],
+      "status": "not_started",
+      "title": "Appearance relation quantified"
+    },
+    {
+      "blocking_evidence_gap": "Ampyrone has zero washout/withdrawal data and an unresolved TYR catechol-quinone colored-product interference question; TPC2-A1-P upper-end 105 uM concentration remains exploratory pending solubility/cytotoxicity gating.",
+      "evidence_class_current": "registered",
+      "gate_id": "G4",
+      "milestones_carrying": [
+        "M1",
+        "M3",
+        "M6"
+      ],
+      "owner_action_pending": "Confirm G4 thresholds and decide whether/when to stage production-up and TPC2 arms (no contact or spend authorized).",
+      "owner_thresholds_confirmed": false,
+      "proposed_thresholds": {
+        "cell_viability_pct_ge": 70.0,
+        "return_window_days_le": 21,
+        "return_within_baseline_pct_le": 20.0,
+        "status": "PROPOSED_owner_to_confirm"
+      },
+      "source_refs": [
+        "research/evidence-gap-matrix.md",
+        "research/feasibility-verdict-v2.md",
+        "analysis/gate_criteria.json"
+      ],
+      "status": "not_started",
+      "title": "Production-up on/off cycle measured"
+    },
+    {
+      "blocking_evidence_gap": "No commercial human anterior iris stromal melanocyte line exists (vendors supply posterior HIPEpiC, fibroblasts, or skin melanocytes); zero registered studies measure drug washout or OCA2/TPC2 function in iris-derived melanocytes.",
+      "commercial_iris_stromal_melanocyte_lines_available": 0,
+      "evidence_class_current": "registered",
+      "gate_id": "G5",
+      "literature_sweep_recorded": true,
+      "milestones_carrying": [
+        "M5",
+        "M6"
+      ],
+      "owner_action_pending": "Decide between Option A (registered evidence suffices for now, $0) and Option B (academic/eye-bank isolation + OCA2/TPC2/TYR atlas extension, planning estimate $1k-$5k+).",
+      "owner_thresholds_confirmed": false,
+      "proposed_thresholds": {
+        "min_donors_mlana_tyr_positive_and_viable_p3": "2_of_3",
+        "sourced_line_qc_pass_rate_pct_ge": 67.0,
+        "status": "PROPOSED_owner_to_confirm",
+        "viability_pct_ge": 70.0
+      },
+      "registered_primary_iris_studies_count": 7,
+      "source_refs": [
+        "research/evidence-gap-matrix.md",
+        "research/iris-cell-sourcing-note.md",
+        "research/feasibility-verdict-v2.md"
+      ],
+      "status": "not_started",
+      "title": "Human iris-cell foundation"
+    },
+    {
+      "blocking_evidence_gap": "Draft skeleton only; all five branches remain un-reranked pending G1..G5 evidence and owner confirmation of go/no-go thresholds.",
+      "branches_reranked_count": 0,
+      "evidence_class_current": "none",
+      "gate_id": "G7",
+      "milestones_carrying": [
+        "M6"
+      ],
+      "owner_action_pending": "Confirm all G1..G5, G7 thresholds before any M6 review; no go/no-go verdict is recorded.",
+      "owner_thresholds_confirmed": false,
+      "proposed_thresholds": {
+        "branch_traceability_row_compliance_pct": 100.0,
+        "evidence_class_hierarchy": "measured > registered > none",
+        "status": "PROPOSED_owner_to_confirm"
+      },
+      "source_refs": [
+        "research/evidence-gap-matrix.md",
+        "research/feasibility-verdict-v2.md",
+        "research/milestone-budget-ledger.md"
+      ],
+      "status": "not_started",
+      "title": "Integrated verdict",
+      "total_mechanism_branches": 5,
+      "verdicts_recorded": 0
+    }
+  ],
+  "generated_by": "python3 -B analysis/gate_readiness_summary.py emit --out examples/settlement-006/gate-readiness-summary.json",
+  "human_intervention_authorized": false,
+  "longevity_hallmarks": [],
+  "longevity_links": [],
+  "milestones": [
+    {
+      "agent_groundwork_recorded": true,
+      "committed_spend_usd": 0,
+      "gates_linked": [],
+      "milestone_id": "M0",
+      "owner_actions_pending": true,
+      "planning_estimate": "$0-100 (agent/API groundwork only)",
+      "quotes_sent": 0,
+      "status": "in_progress_owner_actions_pending",
+      "title": "Groundwork complete"
+    },
+    {
+      "committed_spend_usd": 0,
+      "gates_linked": [
+        "G1",
+        "G2",
+        "G4"
+      ],
+      "milestone_id": "M1",
+      "planning_estimate": "$8k-30k (Phase 1 feasibility gates; unquoted)",
+      "quotes_sent": 0,
+      "status": "not_started",
+      "title": "Gates decided"
+    },
+    {
+      "committed_spend_usd": 0,
+      "gates_linked": [
+        "G1",
+        "G2"
+      ],
+      "milestone_id": "M2",
+      "planning_estimate": "$20k-75k (Phase 2 paired washout matrix; unquoted)",
+      "quotes_sent": 0,
+      "status": "not_started",
+      "title": "Primary comparison landed"
+    },
+    {
+      "committed_spend_usd": 0,
+      "gates_linked": [
+        "G4"
+      ],
+      "milestone_id": "M3",
+      "planning_estimate": "Included in Phase 2 staged budget range (unquoted)",
+      "quotes_sent": 0,
+      "status": "not_started",
+      "title": "Production-up cycle measured"
+    },
+    {
+      "committed_spend_usd": 0,
+      "gates_linked": [
+        "G3"
+      ],
+      "milestone_id": "M4",
+      "planning_estimate": "$0-500 compute; $5k-20k if optional donor-eye",
+      "quotes_sent": 0,
+      "status": "not_started",
+      "title": "Optics v1 calibrated"
+    },
+    {
+      "committed_spend_usd": 0,
+      "gates_linked": [
+        "G5"
+      ],
+      "literature_sweep_recorded": true,
+      "milestone_id": "M5",
+      "planning_estimate": "$0 Option A (registered) or $1k-5k+ Option B",
+      "quotes_sent": 0,
+      "status": "not_started",
+      "title": "Iris-cell foundation documented"
+    },
+    {
+      "committed_spend_usd": 0,
+      "gates_linked": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ],
+      "milestone_id": "M6",
+      "planning_estimate": "$0 (documentary integration after M1-M5)",
+      "quotes_sent": 0,
+      "status": "not_started",
+      "title": "Integrated verdict v2"
+    }
+  ],
+  "overall_gate_status": "not_started",
+  "owner_thresholds_confirmed": false,
+  "owner_wet_lab_gates_pending": true,
+  "phase_1_contract_gate_criteria": {
+    "confirmed_criteria_count": 8,
+    "data_kind": "predeclared_criteria",
+    "gates": [
+      {
+        "confirmed_criteria_count": 2,
+        "criteria_count": 3,
+        "evaluation_status": "not_started",
+        "facility_data_received": false,
+        "gate_key": "gate_1_old_pigment_labeling",
+        "name": "Gate 1 — Old-pigment pre-labeling",
+        "per_compound": false,
+        "proposed_criteria_count": 1
+      },
+      {
+        "confirmed_criteria_count": 4,
+        "criteria_count": 4,
+        "evaluation_status": "not_started",
+        "facility_data_received": false,
+        "gate_key": "gate_2_free_compound_validation",
+        "name": "Gate 2 — Intracellular free-compound assay validation (per compound)",
+        "per_compound": true,
+        "proposed_criteria_count": 0,
+        "required_compounds": [
+          "KT-939",
+          "Thiamidol",
+          "Ampyrone"
+        ]
+      },
+      {
+        "compound": "Ampyrone",
+        "confirmed_criteria_count": 2,
+        "criteria_count": 3,
+        "evaluation_status": "not_started",
+        "facility_data_received": false,
+        "gate_key": "gate_3_ampyrone_solubility",
+        "name": "Gate 3 — Ampyrone solubility window",
+        "per_compound": false,
+        "proposed_criteria_count": 1
+      }
+    ],
+    "owner_thresholds_confirmed": false,
+    "phase1_gate_count": 3,
+    "proposed_criteria_count": 2,
+    "schema_version": "1.1",
+    "source_path": "analysis/gate_criteria.json",
+    "total_criteria_count": 10
+  },
+  "pinned_artifacts": [
+    {
+      "bytes": 14113,
+      "gates_covered": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ],
+      "path": "research/evidence-gap-matrix.md",
+      "role": "evidence_gap_and_gate_matrix",
+      "sha256": "c69398676b73286b799e742c7e756ffc0ce9928d62334f5f735edffebad8775e"
+    },
+    {
+      "bytes": 8342,
+      "gates_covered": [
+        "M0",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "path": "research/milestone-budget-ledger.md",
+      "role": "milestone_and_budget_ledger",
+      "sha256": "313b615e5bff16c36564cf51faa4cb026d22f93ae70bc4ecaab4168b64f993b8"
+    },
+    {
+      "bytes": 9302,
+      "gates_covered": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G7"
+      ],
+      "path": "research/feasibility-verdict-v2.md",
+      "role": "feasibility_verdict_v2_skeleton",
+      "sha256": "1c66203a4466115d923b07197530836bd82e1130fbf4742484ab0eb596705924"
+    },
+    {
+      "bytes": 8212,
+      "gates_covered": [
+        "G5"
+      ],
+      "path": "research/iris-cell-sourcing-note.md",
+      "role": "g5_iris_cell_sourcing_note",
+      "sha256": "3d9f0ea2e6fc4c06f38434b70210f110f6f45f1434074ec4c9a4a309dacf7166"
+    },
+    {
+      "bytes": 4413,
+      "gates_covered": [
+        "G1",
+        "G2",
+        "G4"
+      ],
+      "path": "analysis/gate_criteria.json",
+      "role": "phase1_feasibility_gate_criteria",
+      "sha256": "ce3c52322065695cc926b78c3cc00901d7a078d1d63c809fb72cb410eb848f96"
+    },
+    {
+      "bytes": 441,
+      "gates_covered": [
+        "G3"
+      ],
+      "path": "analysis/optics-v1-measured-melanin-run-2026-11-09/gate_status.json",
+      "role": "g3_measured_melanin_optics_gate_status",
+      "sha256": "ec7c77b66cd5ea073c1c79883b0f5da58832250ad1dcc7595f6e87de66600580"
+    }
+  ],
+  "pinned_optics_and_washout_reference_artifacts": [
+    {
+      "bytes": 6066,
+      "path": "analysis/washout-paired-design-simulation-run-2026-11-15/receipt.json",
+      "role": "paired_washout_archive_receipt",
+      "sha256": "1d148ac8e49a084824f42fedce94dfd74e1d621ce5d569e12329999ada575082"
+    },
+    {
+      "bytes": 8598,
+      "path": "analysis/strata-reporting-fixture.json",
+      "role": "synthetic_strata_reporting_fixture",
+      "sha256": "c4571e17852ba2775b478118ab6b42440d6c17e6c7a6cf7e5e3e01a59e2aa974"
+    },
+    {
+      "bytes": 1244,
+      "path": "analysis/melanin-spectra/sarna_swartz_1988_eumelanin.csv",
+      "role": "measured_eumelanin_extinction_spectrum",
+      "sha256": "103a08947ae68d86fd013abbe5e7d443f2ab3fc45d8953110c340ddaec110e63"
+    },
+    {
+      "bytes": 1276,
+      "path": "analysis/melanin-spectra/sarna_swartz_1988_pheomelanin.csv",
+      "role": "measured_pheomelanin_extinction_spectrum",
+      "sha256": "7cbd64699fef8e319d1503fd8651f954ba6886ffe6e4d7d8623ab37726488df5"
+    },
+    {
+      "bytes": 24021,
+      "path": "analysis/cie-tables/CIE_xyz_1931_2deg.csv",
+      "role": "cie_1931_2deg_observer_table",
+      "sha256": "fa663e3535a7e0763a745993a1f0a192eb0275ac46ad2d1befd7626841e713c1"
+    },
+    {
+      "bytes": 6820,
+      "path": "analysis/cie-tables/CIE_std_illum_D65.csv",
+      "role": "cie_standard_illuminant_d65_table",
+      "sha256": "e76f210bffff3d552ef7113025da5f325d5dfec200dd4b878b1a2f3a507032cb"
+    }
+  ],
+  "portfolio_boundaries": {
+    "building_gates_status": "BG-001..015 UNRESOLVED",
+    "habitability_assessed": false,
+    "physical_flight_ready": false,
+    "sustainability": "not_assessed"
+  },
+  "quotes_sent": 0,
+  "repo": "iris-color-without-contacts",
+  "reporting_invariants": {
+    "isotope_readout_field": "old_fraction",
+    "isotope_readout_mandatory": true,
+    "missing_strata_never_coerced_to_zero": true,
+    "pooled_statistics_reported": false,
+    "robot_custody_scope": "evidence_and_inert_barcode_logistics_only",
+    "wilson_intervals_reported": false
+  },
+  "scenario_id": "settlement-006",
+  "scenario_sha256": "ede4fbba0218b1fc2a05c4cf329e0730f952c81094161a45395d13ed16e92ff8",
+  "schema": "iris-color-without-contacts/gate-readiness-summary/1",
+  "scientific_review": "not_established_by_this_tool",
+  "virtual_cell_in_silico_triage_hooks": {
+    "confirmatory_claim_allowed": false,
+    "counterpart_repo": "regen-workbench",
+    "evidence_depth": "in_silico_or_synthetic_only",
+    "gates_status": "G0..G7 not_met",
+    "hooks": [
+      {
+        "confirmatory_claim_allowed": false,
+        "evidence_depth": "in_silico_or_synthetic_only",
+        "gate_alignment": [
+          "G5"
+        ],
+        "gates_status": "G0..G7 not_met",
+        "human_intervention_authorized": false,
+        "limits": "In-silico atlas triage only; cannot replace native adult anterior-stromal melanocyte pharmacology or pass G5.",
+        "provider_repo": "regen-workbench",
+        "role": "Exploratory single-cell transcriptomic query and hypothesis triage comparing anterior iris stromal melanocyte versus posterior IPE marker programs (TYR, OCA2, TPCN2, MLANA, MITF) across adult and fetal uveal single-cell atlases prior to any G5 Option A/B sourcing decision.",
+        "tool_id": "cellgemma",
+        "tool_name": "CellGemma",
+        "triage_domain": "anterior_stromal_melanocyte_pigment_pathway_triage"
+      },
+      {
+        "confirmatory_claim_allowed": false,
+        "evidence_depth": "in_silico_or_synthetic_only",
+        "gate_alignment": [
+          "G1",
+          "G4",
+          "G5"
+        ],
+        "gates_status": "G0..G7 not_met",
+        "human_intervention_authorized": false,
+        "limits": "In-silico perturbation embedding only; cannot estimate free-compound-corrected washout half-times, scaffold retention, or old_fraction melanin turnover, and cannot pass G1 or G4.",
+        "provider_repo": "regen-workbench",
+        "role": "Exploratory State Transition (ST) and State Embedding (SE) in-silico perturbation triage for ranking candidate melanogenesis-modulation hypotheses (TYR inhibition, OCA2/TPC2 melanosomal-pH modulation, production-up comparators) before any paired exposure/withdrawal wet-lab assay.",
+        "tool_id": "arc_state_st_se",
+        "tool_name": "Arc State ST/SE",
+        "triage_domain": "anterior_stromal_melanocyte_perturbation_triage"
+      },
+      {
+        "confirmatory_claim_allowed": false,
+        "evidence_depth": "in_silico_or_synthetic_only",
+        "gate_alignment": [
+          "G1",
+          "G4"
+        ],
+        "gates_status": "G0..G7 not_met",
+        "human_intervention_authorized": false,
+        "limits": "In-silico perturbation prior trained predominantly on non-iris cell lines; cannot replace LC-MS/MS free-compound assays, viability measurements, or paired washout kinetics.",
+        "provider_repo": "regen-workbench",
+        "role": "Exploratory single-cell small-molecule perturbation foundation-model triage for dose-context transcriptional pathway and off-target cytotoxicity/viability screening prior to Phase-1 Gate 2/3 solubility and viability measurements.",
+        "tool_id": "tahoe_x1",
+        "tool_name": "Tahoe-x1",
+        "triage_domain": "pigment_pathway_small_molecule_response_triage"
+      },
+      {
+        "confirmatory_claim_allowed": false,
+        "evidence_depth": "in_silico_or_synthetic_only",
+        "gate_alignment": [
+          "G3",
+          "G5"
+        ],
+        "gates_status": "G0..G7 not_met",
+        "human_intervention_authorized": false,
+        "limits": "Exploratory spatial representation triage only; does not supply published iris reflectance spectra or donor-eye calibration measurements, and cannot pass G3 or G5.",
+        "provider_repo": "regen-workbench",
+        "role": "Exploratory spatial tissue-architecture and stromal-layer triage separating anterior iris stromal melanocyte layers, stromal fibroblast co-culture niches, and posterior IPE boundaries to scope G3 compartment optics priors and G5 anterior-stromal cell-identity boundaries.",
+        "tool_id": "luna_epfl_mlbio",
+        "tool_name": "LUNA (EPFL MLBio)",
+        "triage_domain": "spatial_stromal_layer_triage"
+      }
+    ],
+    "human_intervention_authorized": false,
+    "longevity_claim_imported": false,
+    "note": "Link-only exploratory virtual-cell and spatial-transcriptomics triage hooks referencing regen-workbench's CellGemma, Arc State ST/SE, Tahoe-x1, and LUNA (EPFL MLBio) tool catalog for anterior-stromal melanocyte pigment-pathway and spatial stromal-layer hypothesis prioritization under G0..G7 not_met. Strictly in_silico_or_synthetic_only exploratory triage: does NOT pass any gate (G0..G7), does NOT substitute for paired washout measurements, mandatory isotope old_fraction tracking, or native iris stromal melanocyte evidence, authorizes zero spend, facility contact, or human intervention, and imports zero biological aging-hallmark or longevity claims.",
+    "scope": "strictly_exploratory_in_silico_anterior_stromal_melanocyte_triage",
+    "substitutes_for_wet_lab_or_g1_g5_evidence": false
+  },
+  "zone_id": "medical-research"
+}

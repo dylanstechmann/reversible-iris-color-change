@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:03:41.538340+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "AZD3293 human oral safety exposure",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "e95628cee23754397ad2423ff862c762b1744a19744c99c60eab77f3e358090f",
+      "bytes": 4172
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "d516aa48062f5fe99ce3dcda019bc7552b06ebb6594b6a409233976a0871f940",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "ba56be7f977f860d786c10a83d34cb705d693cdc50144f99fb36c70cab7fb34a",
+      "bytes": 104433
+    },
+    "openalex.json": {
+      "sha256": "9a3f680008e2ffb919eb6d10660fc52f2b00406f72c890cb3297140676c546b4",
+      "bytes": 492923
+    },
+    "parameters.json": {
+      "sha256": "900f3ca233f6ef3cc53aff025d93ab58bd34aa6491a48862a37dc942213b407c",
+      "bytes": 262
+    },
+    "pubmed.json": {
+      "sha256": "7c76b4d0376d95af9331aab851fd9fdd22e7b64be27a02fca06b1ffb7b6af20c",
+      "bytes": 1795
+    },
+    "result.json": {
+      "sha256": "c4925e8e9c0236585ee0b90b232a78a65ab8951e497b5b0e4042bc7917fae852",
+      "bytes": 24947
+    },
+    "submission.json": {
+      "sha256": "e95628cee23754397ad2423ff862c762b1744a19744c99c60eab77f3e358090f",
+      "bytes": 4172
+    }
+  }
+}

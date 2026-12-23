@@ -4,8 +4,9 @@
 The no-argument check() path verifies the pinned legacy run receipts and their
 recorded artifact bytes. These tests pin that a duplicate JSON field anywhere in
 a legacy receipt (top level or nested) fails closed instead of being silently
-last-wins parsed, and that the untouched archive still verifies 120 selected
-artifacts with matching analysis-script hashes.
+last-wins parsed, and that the archive remains byte-unchanged while still verifying
+129 selected artifacts with matching analysis-script hashes after the Wave 8
+additive MST cross-source pin checks extend the verifier.
 
 All run data are synthetic. These are software archive-integrity checks, not
 scientific or clinical validation.
@@ -30,7 +31,7 @@ from verify_artifacts import check, load_unique_json  # noqa: E402
 
 LEGACY_RUN = "feasibility-run-2026-10-17"
 LEGACY_RECEIPT = ROOT / LEGACY_RUN / "receipt.json"
-EXPECTED_SELECTED_ARTIFACTS = 120
+EXPECTED_SELECTED_ARTIFACTS = 129
 
 
 class GeneralCheckDuplicateFieldTests(unittest.TestCase):
@@ -67,7 +68,7 @@ class GeneralCheckDuplicateFieldTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate archive JSON field: bytes"):
             load_unique_json(b'{"outer": {"inner": {"bytes": 1, "bytes": 2}}}')
 
-    def test_untouched_archive_still_verifies_120_selected_artifacts(self):
+    def test_untouched_archive_still_verifies_129_selected_artifacts(self):
         output = subprocess.check_output(
             [sys.executable, "-B", str(ROOT / "verify_artifacts.py")],
             cwd=str(ROOT),

@@ -1,0 +1,130 @@
+{
+  "dependencies": [
+    {
+      "on_repo": "habitat-resource-sandbox",
+      "reason": "Canonical settlement-001 scenario contract, contribution validation, and planned life-support utility coordination (BG-001..015 unresolved, sustainability not_assessed)."
+    },
+    {
+      "on_repo": "regen-workbench",
+      "reason": "Research Desk downstream consumer and cross-study evidence catalog indexing iris-color-without-contacts provenance receipts (evidence_desk)."
+    },
+    {
+      "on_repo": "humanoid-robotics",
+      "reason": "Downstream inert-lab-custody scope recorded in desk receipts (evidence_and_inert_barcode_logistics_only; no wet-lab or clinical authorization)."
+    }
+  ],
+  "gates": [
+    "AI-assisted personal hobby and learning prototype; all settlement-001 entries and iris washout/strata fixtures are synthetic and illustrative.",
+    "Non-clinical ocular pharmacology evidence auditing only: no clinical, medical, ocular-delivery, or therapeutic claims; human_intervention_authorized=false.",
+    "All owner wet-lab, facility-quote, sourcing, and feasibility-verdict gates (G1-G5, G7; M1-M6) remain pending (owner_wet_lab_gates_pending=true; scientific_review=not_established_by_this_tool).",
+    "Mandatory isotope old/new readout (old_fraction) must be retained in every candidate design; strata and paired-washout counts remain descriptive per scenario only (no cross-scenario pooling, no Wilson intervals, missing strata never coerced to zero).",
+    "Robot custody scope remains restricted to evidence_and_inert_barcode_logistics_only; all 9 physical settlement resources remain honestly not_assessed (null, never imputed).",
+    "BG-001..015 remain UNRESOLVED and sustainability remains not_assessed across settlement-001.",
+    "Read-only provenance pins verified without mutation: research/evidence-gap-matrix.md (sha256=c69398676b73286b799e742c7e756ffc0ce9928d62334f5f735edffebad8775e), analysis/washout-paired-design-simulation-run-2026-11-15/receipt.json (sha256=1d148ac8e49a084824f42fedce94dfd74e1d621ce5d569e12329999ada575082), and analysis/strata-reporting-fixture.json (sha256=c4571e17852ba2775b478118ab6b42440d6c17e6c7a6cf7e5e3e01a59e2aa974)."
+  ],
+  "generated_by": "python3 -B analysis/settlement_contribution.py --scenario examples/settlement-001/scenario.json --out examples/settlement-001/contribution.json",
+  "repo": "iris-color-without-contacts",
+  "resources": [
+    {
+      "basis": "Computational ocular-pharmacology and synthetic strata-audit repository only; no habitat or wet-lab electrical load is modeled or authorized (all owner wet-lab gates G1-G5/G7 and M1-M6 remain pending; not imputed).",
+      "direction": "demand",
+      "resource": "electricity_kwh_per_day",
+      "source_ref": "research/evidence-gap-matrix.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "No wet-lab, cell-culture, or habitat water demand is modeled; all Phase-1/2 facility quotes and experiments remain unauthorized and unstarted (not imputed).",
+      "direction": "demand",
+      "resource": "water_l_per_day",
+      "source_ref": "research/evidence-gap-matrix.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "No dedicated laboratory or clinical floor-area allocation is modeled; automated donor-eye notes are non-binding planning concepts only (not imputed).",
+      "direction": "demand",
+      "resource": "floor_area_m2",
+      "source_ref": "research/automated-lab-operating-model.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Milestone review cadence is qualitative (roughly weekly during active phases, monthly between phases) with no quantitative daily crew-hour schedule modeled (not imputed).",
+      "direction": "demand",
+      "resource": "crew_hours_per_day",
+      "source_ref": "research/milestone-budget-ledger.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Desk receipt restricts robot custody scope to evidence_and_inert_barcode_logistics_only and notes robotic dissection is not an assumed capability; no daily robot hours are modeled (not imputed).",
+      "direction": "demand",
+      "resource": "robot_hours_per_day",
+      "source_ref": "analysis/export_desk_receipt.py",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Repository covers ocular pigmentation literature synthesis, synthetic washout simulations, and artifact auditing only; aerial drone operations are out of scope (not imputed).",
+      "direction": "demand",
+      "resource": "drone_flight_minutes_per_day",
+      "source_ref": "METHODS.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "No resident metabolic or wet-lab gas oxygen consumption is modeled in this non-clinical evidence repository (not imputed).",
+      "direction": "demand",
+      "resource": "oxygen_kg_per_day",
+      "source_ref": "METHODS.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "No chemical reagents, donor tissue, or labware masses are procured or modeled; the quote-and-spend log is empty and all owner wet-lab gates remain pending (not imputed).",
+      "direction": "demand",
+      "resource": "consumables_kg_per_day",
+      "source_ref": "research/milestone-budget-ledger.md",
+      "status": "not_assessed",
+      "value": null
+    },
+    {
+      "basis": "Repository does not model resident caloric demand or food production (not imputed).",
+      "direction": "demand",
+      "resource": "food_kcal_per_day",
+      "source_ref": "README.md",
+      "status": "not_assessed",
+      "value": null
+    }
+  ],
+  "scenario_id": "settlement-001",
+  "scenario_sha256": "7f0afd3e4553a3ba2560fba8256aba6ba68c4c8fb0c75b495e51cb2317f73e00",
+  "schema": "settlement-contribution/1",
+  "services": [
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Non-clinical ocular pharmacology and iris-pigmentation evidence auditing, pinned paired-washout verification (4 scenarios, 2 outputs, 4 sources, mandatory old_fraction readout, declared-vs-reported coverage verified), and descriptive per-scenario strata auditing (3 scenarios: kt939_thiamidol_ratio_1_50_boundary: 3 evaluable / 1 unevaluable / 2 missing; tpc2_a1_p_ladder_1_05_to_105uM_exploratory: 2 evaluable / 2 unevaluable / 1 missing; paired_washout_qc_and_uncollected_controls: 1 evaluable / 2 unevaluable / 1 missing; no scenario pooling, no Wilson intervals). Synthetic software checks only; no clinical or therapeutic claims.",
+      "direction": "provides",
+      "service_id": "ocular_pharmacology_evidence",
+      "status": "evidence_only"
+    },
+    {
+      "counterpart_zone": "medical-research",
+      "description": "Requires Research Desk cross-study provenance publishing and SHA-256 receipt indexing (regen-workbench) for deterministic iris-color-without-contacts desk receipts (human_intervention_authorized=false, scientific_review=not_established_by_this_tool).",
+      "direction": "needs",
+      "service_id": "evidence_desk",
+      "status": "evidence_only"
+    },
+    {
+      "counterpart_zone": "life-support",
+      "description": "Planned habitat utility coordination with life-support for any future owner-authorized study infrastructure; no physical wet-lab or clinical utility demand is currently assessed or authorized.",
+      "direction": "needs",
+      "service_id": "power_and_water_utilities",
+      "status": "planned"
+    }
+  ],
+  "site": "earth-subsurface",
+  "synthetic": true,
+  "zone_id": "medical-research"
+}

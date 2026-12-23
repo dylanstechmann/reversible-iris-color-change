@@ -1,0 +1,32 @@
+{
+  "adata_reference": "GSE199013_CZI_9a281de7_57422_adult_iris_nuclei_dissociated_placeholder.h5ad",
+  "cell_context": {
+    "cell_type": "Uveal_Melanocyte_Iris_Fibro_Iris_Sphincter_Iris_APE_Iris_PPE",
+    "donor_or_line_id": "GSE199013-57422-nuclei-6-overlapping-donor-labels-no-native-spatial-coords",
+    "species": "Homo sapiens",
+    "tissue": "adult_human_iris_anterior_stroma_to_posterior_IPE_cross_section"
+  },
+  "diffusion_steps": 200,
+  "dimensions": 3,
+  "model": "luna-epfl",
+  "negative_control_panel": [
+    "spatial_coordinate_permutation_null_control",
+    "anterior_Uveal_Melanocyte_vs_posterior_Iris_PPE_Iris_APE_compartment_boundary_leakage_audit",
+    "G3_optics_non_substitution_rule_generative_3D_coords_do_not_supply_published_iris_reflectance_spectra",
+    "G5_histology_non_substitution_rule_dissociated_GSE199013_nuclei_have_spatial_null_metadata"
+  ],
+  "notes": "Offline in_silico_or_synthetic_only LUNA (EPFL MLBio) 3D spatial stromal-layer vs posterior-IPE boundary dry-run fixture anchored to GSE199013 (57,422 dissociated nuclei, spatial=null in source metadata, 6 overlapping donor labels caveat: Uveal_Melanocyte 17,811, Iris_Fibro 11,909, Iris_Sphincter 1,286, Iris_APE 9,417, Iris_PPE 15,583). Verify EPFL LUNA checkpoint weight license card (e.g. CC BY-ND 4.0) before any live run. Does not supply published iris reflectance spectra or pass G3/G5. G0..G7 not_met; human_intervention_authorized=false; confirmatory_claim_allowed=false; old_fraction_isotope_tracking_substituted=false; committed_spend_usd=0; quotes_sent=0.",
+  "request_id": "luna-iris-stroma-ipe-3d-v1",
+  "roi_cell_budget": 5000,
+  "schema_version": "luna-spatial-request/1",
+  "seed": 42,
+  "spatial_prior_reference": "anterior_iris_border_stroma_sphincter_posterior_IPE_histology_prior_placeholder",
+  "target_repo": "iris-color-without-contacts",
+  "tissue_compartments": [
+    "anterior_border_layer_stromal_melanocyte_zone",
+    "anterior_iris_stroma_Uveal_Melanocyte_and_Iris_Fibro_niche",
+    "iris_sphincter_smooth_muscle_DCT_MITF_boundary",
+    "posterior_anterior_pigment_epithelium_Iris_APE_layer",
+    "posterior_pigment_epithelium_Iris_PPE_layer"
+  ]
+}

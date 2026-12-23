@@ -1,0 +1,34 @@
+{
+  "adata_reference": "GSE199013_CZI_9a281de7_57422_adult_iris_nuclei_hvg_placeholder.h5ad",
+  "batch_key": "source_donor_label",
+  "cell_context": {
+    "cell_type": "Uveal_Melanocyte_vs_Iris_PPE_Iris_APE_Iris_Fibro",
+    "donor_or_line_id": "GSE199013-57422-nuclei-6-overlapping-donor-labels-not-independent",
+    "species": "Homo sapiens",
+    "tissue": "adult_human_iris_anterior_stroma_vs_posterior_IPE"
+  },
+  "checkpoint": "arcinstitute/ST-Tahoe",
+  "control_label": "DMSO_vehicle_unperturbed_ctrl",
+  "embed_key": "X_hvg",
+  "model": "arc-state-st",
+  "negative_control_panel": [
+    "DMSO_vehicle_unperturbed_ctrl_baseline_per_iris_compartment",
+    "posterior_IPE_Iris_PPE_76.4pct_TYR_87.4pct_OCA2_and_Iris_APE_shared_machinery_counter_screen",
+    "Iris_Fibro_PTGFR_paracrine_vs_Uveal_Melanocyte_EDNRB_selectivity_control",
+    "linear_PCA_and_HVG_mean_shift_baseline_respecting_overlapping_GSE199013_donor_labels",
+    "mandatory_wet_lab_LC_MS_MS_free_compound_and_old_fraction_isotope_tracking_non_substitution_guard"
+  ],
+  "notes": "Offline in_silico_or_synthetic_only Arc State ST (state tx) selectivity dry-run fixture comparing anterior-stromal Uveal_Melanocyte (17,811 nuclei) against posterior Iris_PPE (15,583), Iris_APE (9,417), and Iris_Fibro (11,909) from GSE199013 (57,422 nuclei; 6 overlapping donor labels caveat) across the 18-gene pigment/lineage panel (TYR, OCA2, SLC45A2, TPCN2, OPTN, RCHY1, TBK1, MLANA, PMEL, MITF, PTK2, ITCH, TYRP1, DCT, HERC2, SLC24A5, PTGFR, EDNRB) and KT-939, Thiamidol, Ampyrone, TPC2-A1-P. Arc Non-Commercial License review required before weights/endpoints. Cannot estimate washout half-times or old_fraction melanin turnover. G0..G7 not_met; human_intervention_authorized=false; confirmatory_claim_allowed=false; committed_spend_usd=0; quotes_sent=0.",
+  "num_hvgs": 2000,
+  "perturbation_key": "candidate_compound_arm",
+  "perturbations": [
+    "KT-939_TYR_production_down_0.036_to_3.6uM",
+    "Thiamidol_TYR_production_down_0.13_to_13uM",
+    "Ampyrone_TYR_production_up_0.67mM_bracket",
+    "TPC2-A1-P_TPCN2_melanosomal_pH_1.05_to_105uM_exploratory",
+    "DMSO_vehicle_unperturbed_ctrl"
+  ],
+  "request_id": "arc-state-st-iris-selectivity-v1",
+  "schema_version": "arc-state-st-request/1",
+  "target_repo": "iris-color-without-contacts"
+}

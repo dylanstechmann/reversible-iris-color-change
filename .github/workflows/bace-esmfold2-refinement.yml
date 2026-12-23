@@ -1,0 +1,34 @@
+name: Wave 16 ESMFold2-to-PyRosetta refinement checks
+
+on:
+  push:
+    branches: [main, wave16-esmfold2-refinement-2026-12-17]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-bace-esmfold2-refinement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Install verification dependencies
+        run: python -m pip install numpy rdkit
+      - name: Assert mandatory RDKit availability
+        run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; print(rdkit.__version__)"
+      - name: Verify pinned additive Wave 16 refinement receipt offline
+        run: python -B analysis/verify_bace_esmfold2_refinement.py --receipt-sha256 92f3fbaf8b02cf045db85461e31f6cdf59f9a881f92b68192391852fb7f9d68a --json
+      - name: Run Wave 16 refinement focused mutation and adversarial tests
+        run: python -B -m unittest discover -s analysis -p 'test_bace_esmfold2_refinement.py' -v
+      - name: Verify unified historical receipts, additive Wave 16 refinement lane and explorer
+        run: python -B analysis/verify_wave_receipts.py --check-explorer --json
+      - name: Run unified receipt verifier tests
+        run: python -B -m unittest discover -s analysis -p 'test_verify_wave_receipts.py' -v

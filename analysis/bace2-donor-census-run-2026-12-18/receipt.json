@@ -1,0 +1,591 @@
+{
+  "schema": "reversible-iris-color-change/bace2-donor-census-receipt/1",
+  "wave": 17,
+  "date": "2026-12-18",
+  "base_commit": "8be72b3e7a3d56197c22050a984e54a8653339ba",
+  "branch": "wave17-bace2-donor-census-2026-12-18",
+  "status": "BACE2_DONOR_CENSUS_COMPLETE_NO_MODELING_OR_DOCKING",
+  "new_experimental_entry_count": 11,
+  "new_receptor_chain_count": 20,
+  "chain_region_record_count": 60,
+  "target_chain_residue_record_count": 440,
+  "combined_experimental_Q9Y5Z0_entity_count": 19,
+  "previous_A175_A183_files_verified": 60,
+  "two_region_additive_files_verified": 39,
+  "original_raw_evidence_files_verified_including_manifests": 101,
+  "additive_rereview_correction_files": 4,
+  "raw_manifest_count_including_manifests": 105,
+  "raw_residue_B_extrema_records_verified": 440,
+  "canonical_residue_B_extrema_records_verified": 440,
+  "mutation_case_count": 13,
+  "generated_model_count": 0,
+  "new_prediction_count": 0,
+  "coordinate_transfer_count": 0,
+  "refinement_count": 0,
+  "model_accounting": {
+    "consumed_total": 10,
+    "global_model_cap": 30,
+    "remaining_global_cap": 20,
+    "new_wave17_models": 0
+  },
+  "eligible_state_count": 0,
+  "executable_planned_docking_run_count": 0,
+  "actual_docking_run_count": 0,
+  "docking_executed": false,
+  "candidate_promotion_count": 0,
+  "candidate_promotion_allowed": false,
+  "donor_atoms_copied_to_target_count": 0,
+  "native_contact_recovery_claimed": false,
+  "acceptance_passed": false,
+  "redocking_gates": {
+    "same_frame_symmetry_aware_exact_mapped_native_heavy_atom_RMSD_max_angstrom": 2.0,
+    "alignment_allowed": false,
+    "reference_substitution_allowed": false,
+    "seed_relaxation_allowed": false,
+    "all_required_native_catalytic_contacts_both_targets": true,
+    "every_seed": [
+      20261215,
+      20261216,
+      20261217,
+      20261218
+    ],
+    "affinity_score_is_pose_validation": false,
+    "passed": false
+  },
+  "wave13_blockers_total": 19,
+  "wave13_blockers_remaining": 19,
+  "next_modeling_scope": "not_authorized",
+  "biological_or_docking_advancement_claimed": false,
+  "historical_preservation": {
+    "schema": "reversible-iris-color-change/bace2-donor-census-historical-preservation/1",
+    "historical_artifacts_modified": false,
+    "previous_A175_A183_file_count": 60,
+    "two_region_additive_source_file_count": 39,
+    "original_raw_file_count_including_manifests": 101,
+    "additive_rereview_correction_file_count": 4,
+    "raw_manifest_count_including_manifests": 105,
+    "previous_A175_A183_manifest_sha256": "e56896304e90a52852bbb39b5dbc605a3b78d1ce6316df2447365ecdbe32c7e9",
+    "two_region_additive_manifest_sha256": "f250f38a5edcb898d322ff4076f894a6cd4a8cd813596a36f8ee7de574ae3a44",
+    "current_manifest_sha256": "43786b302c70d0c6ae90763c43da5ac03608ab336d54ac680d7a0f1fdc9e433c",
+    "correction_record_sha256": "8063014ce83eb54fdaff8bddd38cfbd165664fd7ad3b37469fb4f92f9e8194e8",
+    "superseded_raw_verifier_versions_preserved": 2,
+    "raw_mmcif_byte_preserved": true,
+    "original_scientific_ledgers_byte_preserved": true,
+    "new_raw_tree": {
+      "file_count": 105,
+      "tree_sha256": "c0e3f6b579239b4e6a184a777f75745daf9a38970322fef74e73538901c8b9ae"
+    },
+    "prior_trees": {
+      "wave11": {
+        "file_count": 203,
+        "tree_sha256": "9d7ba9a30a2ad352303cc697260fed1ea346148ab54f8f4b847f8c73c0c9c913"
+      },
+      "wave12": {
+        "file_count": 43,
+        "tree_sha256": "d85345f9dcb16218aba04dc0763ec58ee8ab16db0f7fcd1263ae841c5f3a2843"
+      },
+      "wave13": {
+        "file_count": 20,
+        "tree_sha256": "b9637b5a7d992fc6fe394facc45674fedb531e72a6d01f7fd4d481718f95073c"
+      },
+      "wave14": {
+        "file_count": 16,
+        "tree_sha256": "4716777fab79a4ddca3b5fa58c8a175f5ee9d635d1134f31d37d6109b6afed29"
+      },
+      "wave15": {
+        "file_count": 13,
+        "tree_sha256": "724ab8a5e669151f9722aa2261754f56e1a5bdc27d458e344d8519c17ae77ba3"
+      },
+      "wave15_raw": {
+        "file_count": 8,
+        "tree_sha256": "ab916dd5899630591deb8a09ca30ba95437bf0e3423ffec7066d1130140a9679"
+      },
+      "wave16": {
+        "file_count": 8,
+        "tree_sha256": "f1f40f0a0e09b654987a4dc12f7ff045b61f2a2eb7379efaa61d64417899e669"
+      },
+      "wave16_raw": {
+        "file_count": 288,
+        "tree_sha256": "31ef6e291131708ec19d598d7a958c5af00935fc9fa08f17dc1f4e35529d9dc2"
+      }
+    },
+    "prior_receipt_sha256": {
+      "wave13_receipt": "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe",
+      "wave14_receipt": "1dd55035fcc2039378de45c08c77f0bd65d803433b95e664e9b5a8240b2dc6c5",
+      "wave15_receipt": "5f747f44c789636ffbd2c8b930d38d6f1bdc9918ff0844413e4a67d052eabfd5",
+      "wave16_receipt": "92f3fbaf8b02cf045db85461e31f6cdf59f9a881f92b68192391852fb7f9d68a"
+    },
+    "wave13_blockers": [
+      {
+        "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+        "pdb_id": "7D2V",
+        "target": "BACE1",
+        "chain": "A",
+        "range": "A157-168",
+        "residues": [
+          "A:ALA:157",
+          "A:GLY:158",
+          "A:PHE:159",
+          "A:PRO:160",
+          "A:LEU:161",
+          "A:ASN:162",
+          "A:GLN:163",
+          "A:SER:164",
+          "A:GLU:165",
+          "A:VAL:166",
+          "A:LEU:167",
+          "A:ALA:168"
+        ],
+        "reason": "internal gap lacks deposited segment coordinates, conservative segment-envelope/box analysis and sensitivity control",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif"
+      },
+      {
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D2V",
+        "target": "BACE1",
+        "chain": "A",
+        "residue_id": "A:LYS:9",
+        "missing_heavy_atoms": [
+          "CD",
+          "CE",
+          "CG",
+          "NZ"
+        ],
+        "regions": [
+          "10s_loop",
+          "pocket_observed_8A",
+          "control_box"
+        ],
+        "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif"
+      },
+      {
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D2V",
+        "target": "BACE1",
+        "chain": "A",
+        "residue_id": "A:GLN:73",
+        "missing_heavy_atoms": [
+          "CB",
+          "CD",
+          "CG",
+          "NE2",
+          "OE1"
+        ],
+        "regions": [
+          "flap",
+          "pocket_observed_8A",
+          "control_box"
+        ],
+        "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif"
+      },
+      {
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D2V",
+        "target": "BACE1",
+        "chain": "A",
+        "residue_id": "A:GLU:310",
+        "missing_heavy_atoms": [
+          "CD",
+          "CG",
+          "OE1",
+          "OE2"
+        ],
+        "regions": [
+          "control_box"
+        ],
+        "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif"
+      },
+      {
+        "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "range": "A176-182",
+        "residues": [
+          "A:PRO:176",
+          "A:VAL:177",
+          "A:ALA:178",
+          "A:GLY:179",
+          "A:SER:180",
+          "A:GLY:181",
+          "A:THR:182"
+        ],
+        "reason": "internal gap lacks deposited segment coordinates, conservative segment-envelope/box analysis and sensitivity control",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      },
+      {
+        "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "range": "A286-287",
+        "residues": [
+          "A:SER:286",
+          "A:GLU:287"
+        ],
+        "reason": "internal gap lacks deposited segment coordinates, conservative segment-envelope/box analysis and sensitivity control",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      },
+      {
+        "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "range": "A323-329",
+        "residues": [
+          "A:MET:323",
+          "A:GLY:324",
+          "A:ALA:325",
+          "A:GLY:326",
+          "A:LEU:327",
+          "A:ASN:328",
+          "A:TYR:329"
+        ],
+        "reason": "internal gap lacks deposited segment coordinates, conservative segment-envelope/box analysis and sensitivity control",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      },
+      {
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "residue_id": "A:ARG:28",
+        "missing_heavy_atoms": [
+          "CZ",
+          "NE",
+          "NH1",
+          "NH2"
+        ],
+        "regions": [
+          "10s_loop",
+          "native_contact",
+          "pocket_observed_8A",
+          "control_box"
+        ],
+        "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      },
+      {
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "residue_id": "A:TYR:63",
+        "missing_heavy_atoms": [
+          "CD1",
+          "CD2",
+          "CE1",
+          "CE2",
+          "CG",
+          "CZ",
+          "OH"
+        ],
+        "regions": [
+          "control_box"
+        ],
+        "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      },
+      {
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "residue_id": "A:LYS:86",
+        "missing_heavy_atoms": [
+          "CE",
+          "NZ"
+        ],
+        "regions": [
+          "flap",
+          "pocket_observed_8A",
+          "control_box"
+        ],
+        "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      },
+      {
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "residue_id": "A:GLN:89",
+        "missing_heavy_atoms": [
+          "CD",
+          "CG",
+          "NE2",
+          "OE1"
+        ],
+        "regions": [
+          "flap",
+          "pocket_observed_8A",
+          "control_box"
+        ],
+        "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      },
+      {
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "residue_id": "A:GLU:122",
+        "missing_heavy_atoms": [
+          "CD",
+          "OE1",
+          "OE2"
+        ],
+        "regions": [
+          "pocket_observed_8A",
+          "control_box"
+        ],
+        "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      },
+      {
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "residue_id": "A:LEU:126",
+        "missing_heavy_atoms": [
+          "CD1",
+          "CD2"
+        ],
+        "regions": [
+          "pocket_observed_8A",
+          "control_box"
+        ],
+        "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      },
+      {
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "residue_id": "A:LYS:130",
+        "missing_heavy_atoms": [
+          "NZ"
+        ],
+        "regions": [
+          "control_box"
+        ],
+        "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      },
+      {
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "residue_id": "A:THR:340",
+        "missing_heavy_atoms": [
+          "CG2",
+          "OG1"
+        ],
+        "regions": [
+          "control_box"
+        ],
+        "reason": "observed pocket/flap/10s-loop/native-contact/control-box geometry makes missing deposited atoms preparation-blocking; no model-built repair admitted",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      },
+      {
+        "code": "NATIVE_CONTACT_ALTLOC_STATE_UNRESOLVED",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "residue_id": "A:ILE:134",
+        "altlocs": [
+          "A",
+          "B"
+        ],
+        "reason": "complete 0.5/0.5 A/B states have state-specific native chemistry; no averaging, alphabetical promotion or global-conformer inference",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      },
+      {
+        "code": "NATIVE_CONTACT_ALTLOC_STATE_UNRESOLVED",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "residue_id": "A:THR:245",
+        "altlocs": [
+          "A",
+          "B"
+        ],
+        "reason": "complete 0.5/0.5 A/B states have state-specific native chemistry; no averaging, alphabetical promotion or global-conformer inference",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      },
+      {
+        "code": "OTHER_ALTLOC_COHERENCE_UNRESOLVED",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "residue_ids": [
+          "A:GLU:33",
+          "A:ILE:36",
+          "A:GLN:44",
+          "A:VAL:101",
+          "A:SER:110",
+          "A:THR:141",
+          "A:SER:148",
+          "A:THR:158",
+          "A:MET:168",
+          "A:SER:265",
+          "A:ARG:307",
+          "A:GLN:320",
+          "A:GLU:373"
+        ],
+        "reason": "13 additional complete 0.5/0.5 altloc residues are audited, not declared irrelevant; global coherence and state admission remain unresolved",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      },
+      {
+        "code": "PARTIAL_OCCUPANCY_WATERS_NOT_ADMITTED",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "chain": "A",
+        "water_ids": [
+          "A:HOH:501:O:blank",
+          "A:HOH:636:O:blank",
+          "A:HOH:684:O:blank",
+          "A:HOH:702:O:blank",
+          "A:HOH:756:O:blank",
+          "A:HOH:779:O:blank",
+          "A:HOH:798:O:blank",
+          "A:HOH:800:O:blank",
+          "A:HOH:801:O:blank",
+          "A:HOH:807:O:blank",
+          "A:HOH:821:O:blank",
+          "A:HOH:850:O:blank",
+          "A:HOH:854:O:blank"
+        ],
+        "reason": "13 occupancy-0.5 waters are excluded by full identity in every candidate variant; occupancy is never rewritten to 1.0",
+        "evidence": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+      }
+    ],
+    "all_19_wave13_blockers_unresolved": true,
+    "model_accounting": {
+      "consumed_total": 10,
+      "global_model_cap": 30,
+      "remaining_global_cap": 20,
+      "new_wave17_models": 0
+    },
+    "redocking_gates_unchanged": true,
+    "unified_historical_counts": {
+      "runs": 14,
+      "outputs": 85,
+      "tracked_input_pins": 21
+    }
+  },
+  "raw_tree": {
+    "file_count": 105,
+    "tree_sha256": "c0e3f6b579239b4e6a184a777f75745daf9a38970322fef74e73538901c8b9ae"
+  },
+  "analysis_sources": {
+    "analysis/run_bace2_donor_census.py": "1036241ce2b77a9cc2c1af2ff0b8acc8d322eda4ccdb771d60b42ccfe253f7ca",
+    "analysis/test_bace2_donor_census.py": "fba17244f71cf4637314cc140ac69cdf3a68fa7f930e99808b858c662ed1129a",
+    "analysis/verify_bace2_donor_census.py": "73d03ae856e34cfee1790dd01c31a45ac0ac54e76422c996da3e43ec4d65b45f"
+  },
+  "unified_wave_accounting": {
+    "additive_wave17_donor_census_receipt": true,
+    "included_in_unified_numerical_wave_count": false,
+    "existing_unified_counts_expected": {
+      "runs": 14,
+      "outputs": 85,
+      "tracked_input_pins": 21
+    },
+    "unified_wave_receipt_counts_modified": false
+  },
+  "expected_file_inventory": [
+    "BACE2_DONOR_CENSUS.md",
+    "blockers.json",
+    "census_summary.json",
+    "chain_census.csv",
+    "experimental_entity_census.json",
+    "historical_preservation.json",
+    "model_uncertainty_policy.json",
+    "provenance/commands.json",
+    "provenance/environment.json",
+    "provenance/scientific-driver-execution.log",
+    "raw_outputs/no_models_or_docking.json",
+    "residue_census.csv",
+    "run_manifest.json",
+    "source_provenance.json",
+    "state_context_inventory.json",
+    "verification/independent_verification.json",
+    "verification/mutation_results.json"
+  ],
+  "outputs": {
+    "BACE2_DONOR_CENSUS.md": {
+      "bytes": 6359,
+      "sha256": "bbdbffca4e649aa2d13fb8fbb29d51b4a1728e3fa1af618804d2832fe27cc390"
+    },
+    "blockers.json": {
+      "bytes": 11863,
+      "sha256": "8599aa5513d69ea36a66d7fec2b3457c35fc84ce7714765af06f09e4f65c6f35"
+    },
+    "census_summary.json": {
+      "bytes": 4052,
+      "sha256": "26b830bb857906a7c3ca55df2b5ac3c2c38bac30ecdf948343bee6702f4d1b84"
+    },
+    "chain_census.csv": {
+      "bytes": 10518,
+      "sha256": "b180ef5ff8890f6ddfa9093142c3d1a8a95991e0313da91fc115d69734e77167"
+    },
+    "experimental_entity_census.json": {
+      "bytes": 14514,
+      "sha256": "29b4185894f1dd2f4225284b635cac34535f225c2ed084f57c35274a6c838f85"
+    },
+    "historical_preservation.json": {
+      "bytes": 14066,
+      "sha256": "b1d5f0e753b0906d11d256e1a6aef4245ab8d6ea6747cd52c67943c9ae473b1c"
+    },
+    "model_uncertainty_policy.json": {
+      "bytes": 2494,
+      "sha256": "d3c065adddb48f03c07bb7e91dff182de9a09746c890692fb9b3f16125176ae4"
+    },
+    "provenance/commands.json": {
+      "bytes": 1571,
+      "sha256": "8b3aff5e66f85a5aabbefbe6f62bac7dfc5211b32c913ca19659d86e0ebdbca5"
+    },
+    "provenance/environment.json": {
+      "bytes": 807,
+      "sha256": "b82f10cfc483fb5e0f6d77267cde72ea2a03936d8de49b582cf31c15cd9a35ee"
+    },
+    "provenance/scientific-driver-execution.log": {
+      "bytes": 347,
+      "sha256": "6328510043fe43ef63f345de15add83cb43739f0f0814092ae38239b5f403b12"
+    },
+    "raw_outputs/no_models_or_docking.json": {
+      "bytes": 509,
+      "sha256": "ee7b221639ad8c677b3f42e688e0c521e2d98d2132f2abdc9d8fc7a32212b1bd"
+    },
+    "residue_census.csv": {
+      "bytes": 90868,
+      "sha256": "098770e20d085bb345c218758af6e9171c55fcff9c5dc47b89c3acacff650d8d"
+    },
+    "run_manifest.json": {
+      "bytes": 2299,
+      "sha256": "9c9c2365d692c1ef3fc87bb7d3ef794458bfbb09e601ea005b7f15d54e1d1e71"
+    },
+    "source_provenance.json": {
+      "bytes": 34052,
+      "sha256": "67589171851236946e5f5b9c726e70fc8887fc692315b2e94feebb3eb18c6373"
+    },
+    "state_context_inventory.json": {
+      "bytes": 1029378,
+      "sha256": "0e874d91592f76b9dabd12e208ff36bcee067d125a277a44ab1450fad4cd38b9"
+    },
+    "verification/independent_verification.json": {
+      "bytes": 7260,
+      "sha256": "bdc300d62da2d0368dfc997d7bb3b3ceba86e3d95c39d15a5d7bfa77cca627e4"
+    },
+    "verification/mutation_results.json": {
+      "bytes": 3104,
+      "sha256": "3b7401378987165fc0b92e851a1ec8fe8df2e9cfe7a61b7727f6d7b6268baf31"
+    }
+  }
+}

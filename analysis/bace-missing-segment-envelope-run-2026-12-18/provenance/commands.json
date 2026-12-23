@@ -1,0 +1,11 @@
+{
+  "schema": "reversible-iris-color-change/bace-wave18-commands/1",
+  "scientific_driver": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -S analysis/run_bace_missing_segment_envelope.py --execute",
+  "receipt_regeneration": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -S analysis/run_bace_missing_segment_envelope.py --finalize",
+  "offline_verifier": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/verify_bace_missing_segment_envelope.py --offline --receipt-sha256 <release-receipt-sha256> --json",
+  "online_verifier": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/verify_bace_missing_segment_envelope.py --online --receipt-sha256 <release-receipt-sha256> --json",
+  "focused_tests": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -m unittest analysis.test_bace_missing_segment_envelope -v",
+  "mutation_tests": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/verify_bace_missing_segment_envelope.py --offline --receipt-sha256 <release-receipt-sha256> --mutation-tests --json",
+  "unified": "python -B analysis/verify_wave_receipts.py --check-explorer --json",
+  "online_policy": "online mode is an explicitly labelled no-network verification: committed raw local sources make network access unnecessary"
+}

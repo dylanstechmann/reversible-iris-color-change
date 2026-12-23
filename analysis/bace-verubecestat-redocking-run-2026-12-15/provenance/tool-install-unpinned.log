@@ -1,0 +1,28 @@
+Collecting vina
+  Downloading vina-1.2.7-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.1 kB)
+Collecting meeko
+  Downloading meeko-0.8.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting gemmi
+  Downloading gemmi-0.7.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting numpy>=1.18 (from vina)
+  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting setuptools>=50.3 (from vina)
+  Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting wheel (from vina)
+  Downloading wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting packaging (from vina)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Downloading vina-1.2.7-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (6.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 12.1 MB/s  0:00:00
+Downloading meeko-0.8.0-py3-none-any.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 12.3 MB/s  0:00:00
+Downloading gemmi-0.7.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 14.1 MB/s  0:00:00
+Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 11.8 MB/s  0:00:00
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+Installing collected packages: meeko, setuptools, packaging, numpy, gemmi, wheel, vina
+
+Successfully installed gemmi-0.7.5 meeko-0.8.0 numpy-2.5.5 packaging-26.4 setuptools-84.2.1 vina-1.2.7 wheel-0.48.0

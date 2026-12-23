@@ -1,0 +1,420 @@
+{
+  "schema": "reversible-iris-color-change/bace-wave19-mutation-results/1",
+  "baseline_verification_ok": true,
+  "case_count": 58,
+  "passed_count": 58,
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "missing_sidechain_atom",
+      "detected": true,
+      "evidence": "2EWY A ARG28 NH1 deletion becomes an explicit incomplete sidechain state",
+      "passed": true
+    },
+    {
+      "case": "zero_occupancy_sidechain_atom",
+      "detected": true,
+      "evidence": "zero occupancy is unobserved and is never promoted",
+      "passed": true
+    },
+    {
+      "case": "duplicate_atom_identity",
+      "detected": true,
+      "evidence": "duplicate full atom key fails closed",
+      "passed": true
+    },
+    {
+      "case": "altloc_label_substitution",
+      "detected": true,
+      "evidence": "target ILE134 A-to-C substitution breaks exact A/B controls",
+      "passed": true
+    },
+    {
+      "case": "altloc_coordinate_averaging",
+      "detected": true,
+      "evidence": "coordinate substitution/averaging changes independently checked native contacts/minima",
+      "passed": true
+    },
+    {
+      "case": "altloc_A_promotion",
+      "detected": true,
+      "evidence": "deleting ILE134 B cannot be hidden by A promotion",
+      "passed": true
+    },
+    {
+      "case": "altloc_occupancy_rewrite",
+      "detected": true,
+      "evidence": "0.5-to-1.0 target altloc occupancy rewrite is rejected",
+      "passed": true
+    },
+    {
+      "case": "water_occupancy_substitution",
+      "detected": true,
+      "evidence": "partial water occupancy promotion changes 342/13 partition",
+      "passed": true
+    },
+    {
+      "case": "partial_water_identity_substitution",
+      "detected": true,
+      "evidence": "partial-water identity cannot be renamed away",
+      "passed": true
+    },
+    {
+      "case": "target_water_omission",
+      "detected": true,
+      "evidence": "omitting one target water changes the exact target inventory",
+      "passed": true
+    },
+    {
+      "case": "duplicate_water_identity",
+      "detected": true,
+      "evidence": "duplicate water atom identity fails closed",
+      "passed": true
+    },
+    {
+      "case": "duplicate_emitted_water_id",
+      "detected": true,
+      "evidence": "distinct full water identities sharing 7D5B:D:HOH:402:O:blank fail standalone emitted-water_id uniqueness verification",
+      "passed": true
+    },
+    {
+      "case": "helper_water_omission",
+      "detected": true,
+      "evidence": "raw chain-D deletion and internally rehashed standalone water deletion both fail independent count/identity verification",
+      "passed": true
+    },
+    {
+      "case": "water_identity_atom_site_id",
+      "detected": true,
+      "evidence": "canonical water identity digest binds atom_site_id",
+      "passed": true
+    },
+    {
+      "case": "water_identity_model",
+      "detected": true,
+      "evidence": "canonical water identity digest binds model",
+      "passed": true
+    },
+    {
+      "case": "water_identity_group",
+      "detected": true,
+      "evidence": "canonical water identity digest binds group",
+      "passed": true
+    },
+    {
+      "case": "water_identity_label_chain",
+      "detected": true,
+      "evidence": "canonical water identity digest binds label_chain",
+      "passed": true
+    },
+    {
+      "case": "water_identity_label_seq",
+      "detected": true,
+      "evidence": "canonical water identity digest binds label_seq",
+      "passed": true
+    },
+    {
+      "case": "water_identity_entity_id",
+      "detected": true,
+      "evidence": "canonical water identity digest binds entity_id",
+      "passed": true
+    },
+    {
+      "case": "water_identity_auth_resname",
+      "detected": true,
+      "evidence": "canonical water identity digest binds auth_resname",
+      "passed": true
+    },
+    {
+      "case": "water_identity_label_resname",
+      "detected": true,
+      "evidence": "canonical water identity digest binds label_resname",
+      "passed": true
+    },
+    {
+      "case": "water_identity_insertion_code",
+      "detected": true,
+      "evidence": "canonical water identity digest binds insertion_code",
+      "passed": true
+    },
+    {
+      "case": "water_identity_element",
+      "detected": true,
+      "evidence": "canonical water identity digest binds element",
+      "passed": true
+    },
+    {
+      "case": "target_control_state_substitution",
+      "detected": true,
+      "evidence": "THR245 A-state coordinate substitution changes its exact control",
+      "passed": true
+    },
+    {
+      "case": "sequence_map_substitution",
+      "detected": true,
+      "evidence": "author-map substitution propagates to an explicit whole-residue-unobserved, non-transferred state",
+      "passed": true
+    },
+    {
+      "case": "donor_coordinate_substitution",
+      "detected": true,
+      "evidence": "donor and donor-to-target coordinate substitutions remain raw-state changes, never clearance or transfer authorization",
+      "passed": true
+    },
+    {
+      "case": "sidechain_row_omission",
+      "detected": true,
+      "evidence": "independently rederived sidechain_state_census.json drift",
+      "passed": true
+    },
+    {
+      "case": "altloc_row_omission",
+      "detected": true,
+      "evidence": "independently rederived altloc_state_census.json drift",
+      "passed": true
+    },
+    {
+      "case": "water_row_omission",
+      "detected": true,
+      "evidence": "independently rederived water_state_inventory.json drift",
+      "passed": true
+    },
+    {
+      "case": "report_contradiction",
+      "detected": true,
+      "evidence": "independently rendered canonical report drift",
+      "passed": true
+    },
+    {
+      "case": "no_action_counter_contradiction",
+      "detected": true,
+      "evidence": "manifest complete identity/static document drift",
+      "passed": true
+    },
+    {
+      "case": "gap_noninterference_contradiction",
+      "detected": true,
+      "evidence": "independently rederived gap_noninterference.json drift",
+      "passed": true
+    },
+    {
+      "case": "donor_clearance_contradiction",
+      "detected": true,
+      "evidence": "independently rederived clearance_assessment.json drift",
+      "passed": true
+    },
+    {
+      "case": "raw_source_omission",
+      "detected": true,
+      "evidence": "an actually missing required raw source fails closed",
+      "passed": true
+    },
+    {
+      "case": "raw_source_drift",
+      "detected": true,
+      "evidence": "raw source bytes are pinned independently of output receipts",
+      "passed": true
+    },
+    {
+      "case": "stale_receipt",
+      "detected": true,
+      "evidence": "stale receipt identity is rejected before scientific acceptance",
+      "passed": true
+    },
+    {
+      "case": "receipt_model_cap_contradiction",
+      "detected": true,
+      "evidence": "receipt cannot claim zero remaining model slots",
+      "passed": true
+    },
+    {
+      "case": "duplicate_JSON_key",
+      "detected": true,
+      "evidence": "strict JSON rejects duplicate keys",
+      "passed": true
+    },
+    {
+      "case": "nonfinite_JSON_constant",
+      "detected": true,
+      "evidence": "strict JSON rejects NaN/Infinity constants and overflow numbers",
+      "passed": true
+    },
+    {
+      "case": "truncated_output",
+      "detected": true,
+      "evidence": "truncation is caught by receipt byte/hash pins",
+      "passed": true
+    },
+    {
+      "case": "unexpected_output_file",
+      "detected": true,
+      "evidence": "unexpected files invalidate exact dossier inventory",
+      "passed": true
+    },
+    {
+      "case": "raw_text_separator_and_multiline",
+      "detected": true,
+      "evidence": "blank/comment-separated wrapped, quoted, multiline and repeated loops parse exactly; raw-byte separators preserve atoms",
+      "passed": true
+    },
+    {
+      "case": "raw_text_trailing_partial",
+      "detected": true,
+      "evidence": "a trailing partial CIF row is rejected at loop termination",
+      "passed": true
+    },
+    {
+      "case": "raw_byte_water_deletion",
+      "detected": true,
+      "evidence": "raw-byte water deletion reaches CIF parsing and fails independent per-chain count verification",
+      "passed": true
+    },
+    {
+      "case": "receipt_wave_identity_contradiction",
+      "detected": true,
+      "evidence": "stale receipt wave/date/identity/status drift",
+      "passed": true
+    },
+    {
+      "case": "receipt_base_commit_contradiction",
+      "detected": true,
+      "evidence": "stale receipt wave/date/identity/status drift",
+      "passed": true
+    },
+    {
+      "case": "receipt_branch_contradiction",
+      "detected": true,
+      "evidence": "stale receipt wave/date/identity/status drift",
+      "passed": true
+    },
+    {
+      "case": "receipt_raw_tree_contradiction",
+      "detected": true,
+      "evidence": "receipt raw tree drift",
+      "passed": true
+    },
+    {
+      "case": "receipt_historical_preservation_contradiction",
+      "detected": true,
+      "evidence": "receipt historical preservation drift",
+      "passed": true
+    },
+    {
+      "case": "receipt_native_coordinate_contradiction",
+      "detected": true,
+      "evidence": "receipt native-coordinate digest drift",
+      "passed": true
+    },
+    {
+      "case": "manifest_wave_identity_contradiction",
+      "detected": true,
+      "evidence": "manifest complete identity/static document drift",
+      "passed": true
+    },
+    {
+      "case": "manifest_date_identity_contradiction",
+      "detected": true,
+      "evidence": "manifest complete identity/static document drift",
+      "passed": true
+    },
+    {
+      "case": "manifest_base_commit_contradiction",
+      "detected": true,
+      "evidence": "manifest complete identity/static document drift",
+      "passed": true
+    },
+    {
+      "case": "manifest_branch_contradiction",
+      "detected": true,
+      "evidence": "manifest complete identity/static document drift",
+      "passed": true
+    },
+    {
+      "case": "manifest_raw_tree_contradiction",
+      "detected": true,
+      "evidence": "manifest complete identity/static document drift",
+      "passed": true
+    },
+    {
+      "case": "manifest_historical_preservation_contradiction",
+      "detected": true,
+      "evidence": "manifest complete identity/static document drift",
+      "passed": true
+    },
+    {
+      "case": "manifest_noninterference_contradiction",
+      "detected": true,
+      "evidence": "manifest complete identity/static document drift",
+      "passed": true
+    },
+    {
+      "case": "mutation_evidence_contradiction",
+      "detected": true,
+      "evidence": "default strict validation rejects fabricated evidence, coverage, baseline and preservation flags after rehashing",
+      "passed": true
+    }
+  ],
+  "required_mutation_coverage": [
+    "missing_sidechain_atom",
+    "zero_occupancy_sidechain_atom",
+    "duplicate_atom_identity",
+    "altloc_label_substitution",
+    "altloc_coordinate_averaging",
+    "altloc_A_promotion",
+    "altloc_occupancy_rewrite",
+    "water_occupancy_substitution",
+    "partial_water_identity_substitution",
+    "target_water_omission",
+    "duplicate_water_identity",
+    "duplicate_emitted_water_id",
+    "helper_water_omission",
+    "water_identity_atom_site_id",
+    "water_identity_model",
+    "water_identity_group",
+    "water_identity_label_chain",
+    "water_identity_label_seq",
+    "water_identity_entity_id",
+    "water_identity_auth_resname",
+    "water_identity_label_resname",
+    "water_identity_insertion_code",
+    "water_identity_element",
+    "target_control_state_substitution",
+    "sequence_map_substitution",
+    "donor_coordinate_substitution",
+    "sidechain_row_omission",
+    "altloc_row_omission",
+    "water_row_omission",
+    "report_contradiction",
+    "no_action_counter_contradiction",
+    "gap_noninterference_contradiction",
+    "donor_clearance_contradiction",
+    "raw_source_omission",
+    "raw_source_drift",
+    "stale_receipt",
+    "receipt_model_cap_contradiction",
+    "duplicate_JSON_key",
+    "nonfinite_JSON_constant",
+    "truncated_output",
+    "unexpected_output_file",
+    "raw_text_separator_and_multiline",
+    "raw_text_trailing_partial",
+    "raw_byte_water_deletion",
+    "receipt_wave_identity_contradiction",
+    "receipt_base_commit_contradiction",
+    "receipt_branch_contradiction",
+    "receipt_raw_tree_contradiction",
+    "receipt_historical_preservation_contradiction",
+    "receipt_native_coordinate_contradiction",
+    "manifest_wave_identity_contradiction",
+    "manifest_date_identity_contradiction",
+    "manifest_base_commit_contradiction",
+    "manifest_branch_contradiction",
+    "manifest_raw_tree_contradiction",
+    "manifest_historical_preservation_contradiction",
+    "manifest_noninterference_contradiction",
+    "mutation_evidence_contradiction"
+  ],
+  "temporary_mutated_dossiers_retained": false,
+  "raw_sources_modified": false,
+  "historical_artifacts_modified": false
+}

@@ -1,0 +1,364 @@
+{
+  "adapter_status": "offline_dry_run_fixture",
+  "anchored_gene_panel": {
+    "all_genes_sorted": [
+      "DCT",
+      "EDNRB",
+      "HERC2",
+      "ITCH",
+      "MITF",
+      "MLANA",
+      "OCA2",
+      "OPTN",
+      "PMEL",
+      "PTGFR",
+      "PTK2",
+      "RCHY1",
+      "SLC24A5",
+      "SLC45A2",
+      "TBK1",
+      "TPCN2",
+      "TYR",
+      "TYRP1"
+    ],
+    "extended_iris_pigment_and_signaling_genes": [
+      "TYRP1",
+      "DCT",
+      "HERC2",
+      "SLC24A5",
+      "PTGFR",
+      "EDNRB"
+    ],
+    "fixed_gse199013_panel_genes": [
+      "TYR",
+      "OCA2",
+      "SLC45A2",
+      "TPCN2",
+      "OPTN",
+      "RCHY1",
+      "TBK1",
+      "MLANA",
+      "PMEL",
+      "MITF",
+      "PTK2",
+      "ITCH"
+    ],
+    "total_genes": 18
+  },
+  "anchored_phase1_compounds": [
+    {
+      "dose_anchor_uM": 0.36,
+      "name": "KT-939",
+      "role": "TYR_production_down_primary_pair",
+      "smiles_provenance": "manual_transcription_hou2025_methods_2_1_archived_in_structures_csv"
+    },
+    {
+      "dose_anchor_uM": 1.3,
+      "name": "Thiamidol",
+      "role": "TYR_production_down_primary_pair",
+      "smiles_provenance": "archived_pubchem_cid71543007_and_structures_csv"
+    },
+    {
+      "dose_anchor_uM": 670.0,
+      "name": "Ampyrone",
+      "role": "TYR_production_up_probe_Gate3_solubility_gated",
+      "smiles_provenance": "archived_pubchem_cid2151"
+    },
+    {
+      "dose_anchor_uM": 10.5,
+      "name": "TPC2-A1-P",
+      "role": "TPCN2_melanosomal_pH_agonist_exploratory_ladder_1.05_to_105_uM",
+      "smiles_provenance": "dry_run_placeholder_smiles_unarchived_resolve_pubchem_before_live_run"
+    }
+  ],
+  "atlas_pin": {
+    "anterior_stromal_vs_posterior_ipe_focus": {
+      "anterior_stromal_target": [
+        "Uveal_Melanocyte"
+      ],
+      "commercial_anterior_stromal_melanocyte_lines_available": 0,
+      "posterior_ipe_counter_screen": [
+        "Iris_PPE",
+        "Iris_APE"
+      ],
+      "stromal_niche_and_muscle_controls": [
+        "Iris_Fibro",
+        "Iris_Sphincter"
+      ]
+    },
+    "bytes": 3592,
+    "cell_type_counts": {
+      "Iris_APE": 9417,
+      "Iris_Fibro": 11909,
+      "Iris_PPE": 15583,
+      "Iris_Sphincter": 1286,
+      "Lymphocyte": 140,
+      "Macrophage": 600,
+      "Schwann": 619,
+      "Uveal_Melanocyte": 17811,
+      "Vasc_Endo": 57
+    },
+    "cellxgene_collection": "63d03351-06be-478e-a0db-f7a653b6b19b",
+    "cellxgene_dataset": "9a281de7-cee5-4e80-8584-1929f46f152f",
+    "donor_label_overlap_caveat": "Pooled labels overlap individually named donors; source labels are not independent biological replicates.",
+    "interpretation": "Transcript detection and co-detection only; no protein, activity, pigment turnover, drug response or cell-selectivity prediction.",
+    "n_primary_nuclei_analyzed": 57422,
+    "overlapping_donor_label_count": 6,
+    "path": "analysis/iris-atlas-run-2026-10-17/summary.json",
+    "sha256": "7ae28ea39bf1f40240b4c5dac94cbb775e80c981c6ea035923a59e1699f10580",
+    "source_accession": "GSE199013",
+    "source_bytes": 704151872,
+    "source_donor_label_counts": {
+      "pooled [sanes2022_Hu0216,sanes2022_Hu0218]": 11917,
+      "pooled [sanes2022_Hu0220,sanes2022_Hu0235]": 13664,
+      "sanes2022_Hu0216": 7898,
+      "sanes2022_Hu0218": 2450,
+      "sanes2022_Hu0220": 6821,
+      "sanes2022_Hu0235": 14672
+    },
+    "source_sha256": "dc50696b177eb47b5bc5160df69a3ab74aba60dc6a402ad6ebca0e5057c5ec4c"
+  },
+  "clinical_or_therapeutic_authorized": false,
+  "committed_spend_usd": 0,
+  "confirmatory_claim_allowed": false,
+  "counterpart_repo": "regen-workbench",
+  "disclaimer": "AI-assisted personal hobby and learning offline dry-run virtual-cell fixture bundle (agent-run; owner review pending) for iris-color-without-contacts under settlement-007. Anchored read-only to adult human iris snRNA-seq atlas GSE199013 (57,422 nuclei; 6 overlapping donor labels that are NOT independent biological replicates) and archived UniProt/PubChem/KT-939 snapshots without mutating any pinned file. All 6 fixtures are strictly in_silico_or_synthetic_only (adapter_status=offline_dry_run_fixture, wet_lab_validation_required=true, clinical_or_therapeutic_authorized=false). Makes zero biological aging-hallmark, anti-aging, longevity-intervention, clinical, medical, ocular-delivery, therapeutic, wet-lab, flight, or habitation claims. gates_status='G0..G7 not_met', owner_thresholds_confirmed=false, committed_spend_usd=0, quotes_sent=0, human_intervention_authorized=false, confirmatory_claim_allowed=false, old_fraction_isotope_tracking_substituted=false, longevity_links=[], longevity_hallmarks=[], BG-001..015 remain UNRESOLVED, sustainability remains not_assessed, physical_flight_ready=false, and habitability_assessed=false.",
+  "evidence_depth_cap": "in_silico_or_synthetic_only",
+  "evidence_tier": "in_silico_or_synthetic_only",
+  "fixture_count": 6,
+  "fixtures": [
+    {
+      "adapter_id": "arc-state-se",
+      "adapter_status": "offline_dry_run_fixture",
+      "bytes": 2109,
+      "canonical_compact_bytes": 1981,
+      "canonical_compact_sha256": "fcf7efc07f1ddfe2c0024d3b7f39fc75940b1b049fc894ebb8184d6c7e18aceb",
+      "clinical_or_therapeutic_authorized": false,
+      "confirmatory_claim_allowed": false,
+      "evidence_depth_cap": "in_silico_or_synthetic_only",
+      "filename": "arc-state-se-gse199013-donors.json",
+      "gate_alignment": [
+        "G5"
+      ],
+      "gates_status": "G0..G7 not_met",
+      "human_intervention_authorized": false,
+      "model": "arc-state-se",
+      "model_family": "arc-state-se",
+      "old_fraction_isotope_tracking_substituted": false,
+      "path": "examples/settlement-007/virtual-cell-fixtures/arc-state-se-gse199013-donors.json",
+      "regen_cli_validate_command": "regen vc validate --adapter arc-state-se examples/settlement-007/virtual-cell-fixtures/arc-state-se-gse199013-donors.json",
+      "request_id": "arc-state-se-gse199013-donors-v1",
+      "schema_version": "arc-state-se-request/1",
+      "sha256": "f4050edf7c5c29f9048a94213d9ab2f63ef3b2506645529f5d290250e7597c38",
+      "wet_lab_validation_required": true
+    },
+    {
+      "adapter_id": "arc-state-st",
+      "adapter_status": "offline_dry_run_fixture",
+      "bytes": 2301,
+      "canonical_compact_bytes": 2156,
+      "canonical_compact_sha256": "aad108bf3e4b301b078d2f91af9880ddc5022ee39e2d8784ef0215dc18c68b7f",
+      "clinical_or_therapeutic_authorized": false,
+      "confirmatory_claim_allowed": false,
+      "evidence_depth_cap": "in_silico_or_synthetic_only",
+      "filename": "arc-state-st-iris-selectivity.json",
+      "gate_alignment": [
+        "G1",
+        "G4",
+        "G5"
+      ],
+      "gates_status": "G0..G7 not_met",
+      "human_intervention_authorized": false,
+      "model": "arc-state-st",
+      "model_family": "arc-state-st",
+      "old_fraction_isotope_tracking_substituted": false,
+      "path": "examples/settlement-007/virtual-cell-fixtures/arc-state-st-iris-selectivity.json",
+      "regen_cli_validate_command": "regen vc validate --adapter arc-state-st examples/settlement-007/virtual-cell-fixtures/arc-state-st-iris-selectivity.json",
+      "request_id": "arc-state-st-iris-selectivity-v1",
+      "schema_version": "arc-state-st-request/1",
+      "sha256": "271c1fa1a4e99ff8c8aae5fa5085a3565c5dd0eb099c6f8582bcd3d88bb610aa",
+      "wet_lab_validation_required": true
+    },
+    {
+      "adapter_id": "cellgemma",
+      "adapter_status": "offline_dry_run_fixture",
+      "bytes": 2342,
+      "canonical_compact_bytes": 2144,
+      "canonical_compact_sha256": "b7d60479c5e485b4ad24ad8be9b12381c178e5d7ebeae96fe8105ad87271b884",
+      "clinical_or_therapeutic_authorized": false,
+      "confirmatory_claim_allowed": false,
+      "evidence_depth_cap": "in_silico_or_synthetic_only",
+      "filename": "cellgemma-iris-melanocyte.json",
+      "gate_alignment": [
+        "G5"
+      ],
+      "gates_status": "G0..G7 not_met",
+      "human_intervention_authorized": false,
+      "model": "google/cellgemma-e4b",
+      "model_family": "cellgemma",
+      "old_fraction_isotope_tracking_substituted": false,
+      "path": "examples/settlement-007/virtual-cell-fixtures/cellgemma-iris-melanocyte.json",
+      "regen_cli_validate_command": "regen cellgemma validate examples/settlement-007/virtual-cell-fixtures/cellgemma-iris-melanocyte.json",
+      "request_id": "cellgemma-iris-stromal-melanocyte-v1",
+      "schema_version": "cellgemma-perturbation-request/1",
+      "sha256": "803c96f1a08e33a66d9df51cff98978d03d105e72e594c968f258f06002c219f",
+      "wet_lab_validation_required": true
+    },
+    {
+      "adapter_id": "luna",
+      "adapter_status": "offline_dry_run_fixture",
+      "bytes": 2172,
+      "canonical_compact_bytes": 2036,
+      "canonical_compact_sha256": "114f413e7cafd5d690c3bb446725738871f4301ff1e92cfda481fe96e3ad8ffa",
+      "clinical_or_therapeutic_authorized": false,
+      "confirmatory_claim_allowed": false,
+      "evidence_depth_cap": "in_silico_or_synthetic_only",
+      "filename": "luna-iris-stroma-ipe-3d.json",
+      "gate_alignment": [
+        "G3",
+        "G5"
+      ],
+      "gates_status": "G0..G7 not_met",
+      "human_intervention_authorized": false,
+      "model": "luna-epfl",
+      "model_family": "luna-epfl",
+      "old_fraction_isotope_tracking_substituted": false,
+      "path": "examples/settlement-007/virtual-cell-fixtures/luna-iris-stroma-ipe-3d.json",
+      "regen_cli_validate_command": "regen vc validate --adapter luna examples/settlement-007/virtual-cell-fixtures/luna-iris-stroma-ipe-3d.json",
+      "request_id": "luna-iris-stroma-ipe-3d-v1",
+      "schema_version": "luna-spatial-request/1",
+      "sha256": "4732072bf75f35847615d530c7e90cb19f45f08bb4832beeb8a4f3dbd4da8b62",
+      "wet_lab_validation_required": true
+    },
+    {
+      "adapter_id": "omtx",
+      "adapter_status": "offline_dry_run_fixture",
+      "bytes": 3563,
+      "canonical_compact_bytes": 3230,
+      "canonical_compact_sha256": "59dcd92bcbde71133e5afe4eb2396a5f8124aeb3d0313d85bbd36a309454fc87",
+      "clinical_or_therapeutic_authorized": false,
+      "confirmatory_claim_allowed": false,
+      "evidence_depth_cap": "in_silico_or_synthetic_only",
+      "filename": "omtx-tyr-tpcn2-screen.json",
+      "gate_alignment": [
+        "G1",
+        "G4"
+      ],
+      "gates_status": "G0..G7 not_met",
+      "human_intervention_authorized": false,
+      "model": "omtx-hosted-bio",
+      "model_family": "omtx-hosted-bio",
+      "old_fraction_isotope_tracking_substituted": false,
+      "path": "examples/settlement-007/virtual-cell-fixtures/omtx-tyr-tpcn2-screen.json",
+      "regen_cli_validate_command": "regen omtx validate examples/settlement-007/virtual-cell-fixtures/omtx-tyr-tpcn2-screen.json",
+      "request_id": "omtx-tyr-tpcn2-iris-screen-v1",
+      "schema_version": "omtx-screen-request/1",
+      "sha256": "e345251761e5bb454a0ce125f2eb95a39df0fb1a37a2d16c3bef6a9c1959b44b",
+      "wet_lab_validation_required": true
+    },
+    {
+      "adapter_id": "tahoe-x1",
+      "adapter_status": "offline_dry_run_fixture",
+      "bytes": 3015,
+      "canonical_compact_bytes": 2604,
+      "canonical_compact_sha256": "76298cfd0c92acec00f7cebb1631bdd7db87d277bbcae01b418df0a57d67b10f",
+      "clinical_or_therapeutic_authorized": false,
+      "confirmatory_claim_allowed": false,
+      "evidence_depth_cap": "in_silico_or_synthetic_only",
+      "filename": "tahoe-x1-iris-compounds.json",
+      "gate_alignment": [
+        "G1",
+        "G4"
+      ],
+      "gates_status": "G0..G7 not_met",
+      "human_intervention_authorized": false,
+      "model": "tahoe-x1",
+      "model_family": "tahoe-x1",
+      "old_fraction_isotope_tracking_substituted": false,
+      "path": "examples/settlement-007/virtual-cell-fixtures/tahoe-x1-iris-compounds.json",
+      "regen_cli_validate_command": "regen vc validate --adapter tahoe-x1 examples/settlement-007/virtual-cell-fixtures/tahoe-x1-iris-compounds.json",
+      "request_id": "tahoe-x1-iris-compounds-v1",
+      "schema_version": "tahoe-x1-request/1",
+      "sha256": "f3b1bda3061d5bcb88223efe54dea64a6edef934ff99ea869734c9370e3ba9eb",
+      "wet_lab_validation_required": true
+    }
+  ],
+  "gates_status": "G0..G7 not_met",
+  "generated_by": "python3 -B analysis/virtual_cell_request_fixtures.py emit",
+  "human_intervention_authorized": false,
+  "longevity_hallmarks": [],
+  "longevity_links": [],
+  "old_fraction_isotope_tracking_substituted": false,
+  "owner_thresholds_confirmed": false,
+  "owner_wet_lab_gates_pending": true,
+  "portfolio_boundaries": {
+    "building_gates_status": "BG-001..015 UNRESOLVED",
+    "habitability_assessed": false,
+    "physical_flight_ready": false,
+    "sustainability": "not_assessed"
+  },
+  "quotes_sent": 0,
+  "repo": "iris-color-without-contacts",
+  "scenario_id": "settlement-007",
+  "scenario_sha256": "c116fd948ed6bd31aa4b4f4145330ab20ae06b77cb656273a021050c145ab475",
+  "schema": "iris-color-without-contacts/virtual-cell-fixtures-manifest/1",
+  "scientific_review": "not_established_by_this_tool",
+  "supporting_input_pins": [
+    {
+      "bytes": 612,
+      "path": "analysis/target-snapshots-2026-10-17/P14679_1792251969922977374.fasta",
+      "role": "uniprot_P14679_human_TYR_canonical_529aa_fasta",
+      "sha256": "447fa451a54ba6b31038815a092254bbea3645adc0ce354ed6685f544a37ff9d"
+    },
+    {
+      "bytes": 646,
+      "path": "analysis/target-snapshots-2026-10-17/structure_assessment.json",
+      "role": "tyr_structure_assessment_pdb_7rk7_rejected_docking_false",
+      "sha256": "22f6deca6ae67adf004417b5afc8489a4cb2369612e5bc32bd3396c40452723b"
+    },
+    {
+      "bytes": 577,
+      "path": "analysis/kt939-comparison-run-2026-10-22/structures.csv",
+      "role": "kt939_and_thiamidol_canonical_smiles_table",
+      "sha256": "dc796cf779bb5d3407d916ace0dbc1b0f084bf5d49d1a33d045f15c8ac146f39"
+    },
+    {
+      "bytes": 408,
+      "path": "analysis/binding-benchmark-run-2026-10-17/pubchem/thiamidol.pubchem.json",
+      "role": "thiamidol_pubchem_cid71543007_snapshot",
+      "sha256": "050454503ba0fd9ab30f431f6ac11621bc9895fde1a4b8040b7954cf2f2b25e7"
+    },
+    {
+      "bytes": 337,
+      "path": "analysis/binding-benchmark-run-2026-10-17/pubchem/ampyrone.pubchem.json",
+      "role": "ampyrone_pubchem_cid2151_snapshot",
+      "sha256": "a8d1c6eb923a3b89639f4d057e728aebb84ad94e87ac2b36a112494915c3b11a"
+    },
+    {
+      "bytes": 416,
+      "path": "analysis/binding-benchmark-run-2026-10-17/pubchem/methotrexate.pubchem.json",
+      "role": "methotrexate_pubchem_no_binding_control_snapshot",
+      "sha256": "4bbad697dfcbf5c9cce1ffc955c06dd6747dd7568b35b139334cb9771119ebf0"
+    },
+    {
+      "bytes": 1974,
+      "path": "analysis/workbench-comparison-2026-10-17/compounds.csv",
+      "role": "workbench_comparison_compounds_table_kojic_acid_smiles",
+      "sha256": "ac8022119b5a928b78cf65bb8b783e0548d52cc94603dc3d1ce0df14b6ec695e"
+    },
+    {
+      "bytes": 4413,
+      "path": "analysis/gate_criteria.json",
+      "role": "phase1_predeclared_gate_criteria_json",
+      "sha256": "ce3c52322065695cc926b78c3cc00901d7a078d1d63c809fb72cb410eb848f96"
+    },
+    {
+      "bytes": 8212,
+      "path": "research/iris-cell-sourcing-note.md",
+      "role": "g5_iris_cell_sourcing_note_zero_commercial_stromal_lines",
+      "sha256": "3d9f0ea2e6fc4c06f38434b70210f110f6f45f1434074ec4c9a4a309dacf7166"
+    }
+  ],
+  "wet_lab_validation_required": true,
+  "zone_id": "medical-research"
+}

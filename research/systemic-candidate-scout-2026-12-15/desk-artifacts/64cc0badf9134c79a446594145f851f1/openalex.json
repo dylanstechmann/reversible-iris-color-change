@@ -1,0 +1,4863 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. The mailto parameter doesn't raise this limit. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 3,
+    "db_response_time_ms": 91,
+    "page": 1,
+    "per_page": 10,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works with (ML233 direct inhibitor tyrosinase) in the title, abstract, or full text",
+      "x_new_oql": "get works with (ML233 direct inhibitor tyrosinase) in the title, abstract, or full text",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "fulltext.search",
+            "value": "ML233 direct inhibitor tyrosinase",
+            "operator": "has"
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:ML233 direct inhibitor tyrosinase&per_page=10",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W4408927618",
+      "doi": "https://doi.org/10.1038/s42003-025-07973-5",
+      "title": "The small molecule ML233 is a direct inhibitor of tyrosinase function",
+      "display_name": "The small molecule ML233 is a direct inhibitor of tyrosinase function",
+      "alternate_titles": [],
+      "relevance_score": 168.66278,
+      "publication_year": 2025,
+      "publication_date": "2025-03-28",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W4408927618",
+        "doi": "https://doi.org/10.1038/s42003-025-07973-5",
+        "pmid": "https://pubmed.ncbi.nlm.nih.gov/40155764",
+        "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/11953452"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.1038/s42003-025-07973-5",
+        "doi": "https://doi.org/10.1038/s42003-025-07973-5",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1038/s42003-025-07973-5",
+        "pdf_url": "https://www.nature.com/articles/s42003-025-07973-5.pdf",
+        "source": {
+          "id": "https://openalex.org/S4210225776",
+          "display_name": "Communications Biology",
+          "issn_l": "2399-3642",
+          "issn": [
+            "2399-3642"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "doaj",
+            "dongbi-d",
+            "doyens",
+            "jufo-1",
+            "ki-jl-2",
+            "medline",
+            "norway-1",
+            "oarl",
+            "poland-20",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319908",
+          "host_organization_name": "Nature Portfolio",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319908",
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Nature Portfolio",
+            "Springer Nature"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Communications Biology",
+        "raw_type": "journal-article"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W4408927618"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "article",
+      "is_traditional": true,
+      "indexed_in": [
+        "crossref",
+        "doaj",
+        "pubmed"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://www.nature.com/articles/s42003-025-07973-5.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5108333419",
+            "display_name": "Romain Menard",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0009-4530-4044",
+            "observed_orcids": [
+              "https://orcid.org/0009-0009-4530-4044"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800736356",
+              "display_name": "Mount Desert Island Biological Laboratory",
+              "ror": "https://ror.org/04dw1bf40",
+              "country_code": "US",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/conceptualization",
+              "display_name": "Conceptualization"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/data-curation",
+              "display_name": "Data curation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/formal-analysis",
+              "display_name": "Formal analysis"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/investigation",
+              "display_name": "Investigation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/writing-original-draft",
+              "display_name": "Writing \u2013 original draft"
+            }
+          ],
+          "raw_author_name": "Romain Menard",
+          "raw_affiliation_strings": [
+            "MDI Biological Laboratory, Kathryn W. Davis Center for Regenerative Biology and Aging, Bar Harbor, ME, USA"
+          ],
+          "raw_orcid": "https://orcid.org/0009-0009-4530-4044",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "MDI Biological Laboratory, Kathryn W. Davis Center for Regenerative Biology and Aging, Bar Harbor, ME, USA",
+              "institution_ids": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5038067122",
+            "display_name": "Aissette Baanannou",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-4849-2361",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-4849-2361"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800736356",
+              "display_name": "Mount Desert Island Biological Laboratory",
+              "ror": "https://ror.org/04dw1bf40",
+              "country_code": "US",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/conceptualization",
+              "display_name": "Conceptualization"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/data-curation",
+              "display_name": "Data curation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/formal-analysis",
+              "display_name": "Formal analysis"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/investigation",
+              "display_name": "Investigation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/writing-original-draft",
+              "display_name": "Writing \u2013 original draft"
+            }
+          ],
+          "raw_author_name": "Aissette Baanannou",
+          "raw_affiliation_strings": [
+            "MDI Biological Laboratory, Kathryn W. Davis Center for Regenerative Biology and Aging, Bar Harbor, ME, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "MDI Biological Laboratory, Kathryn W. Davis Center for Regenerative Biology and Aging, Bar Harbor, ME, USA",
+              "institution_ids": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5050738442",
+            "display_name": "Caroline Halluin",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800736356",
+              "display_name": "Mount Desert Island Biological Laboratory",
+              "ror": "https://ror.org/04dw1bf40",
+              "country_code": "US",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/investigation",
+              "display_name": "Investigation"
+            }
+          ],
+          "raw_author_name": "Caroline Halluin",
+          "raw_affiliation_strings": [
+            "MDI Biological Laboratory, Kathryn W. Davis Center for Regenerative Biology and Aging, Bar Harbor, ME, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "MDI Biological Laboratory, Kathryn W. Davis Center for Regenerative Biology and Aging, Bar Harbor, ME, USA",
+              "institution_ids": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Dexter Morse",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800736356",
+              "display_name": "Mount Desert Island Biological Laboratory",
+              "ror": "https://ror.org/04dw1bf40",
+              "country_code": "US",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/data-curation",
+              "display_name": "Data curation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/formal-analysis",
+              "display_name": "Formal analysis"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/investigation",
+              "display_name": "Investigation"
+            }
+          ],
+          "raw_author_name": "Dexter Morse",
+          "raw_affiliation_strings": [
+            "MDI Biological Laboratory, Kathryn W. Davis Center for Regenerative Biology and Aging, Bar Harbor, ME, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "MDI Biological Laboratory, Kathryn W. Davis Center for Regenerative Biology and Aging, Bar Harbor, ME, USA",
+              "institution_ids": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Sadie Kuhn",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800736356",
+              "display_name": "Mount Desert Island Biological Laboratory",
+              "ror": "https://ror.org/04dw1bf40",
+              "country_code": "US",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/investigation",
+              "display_name": "Investigation"
+            }
+          ],
+          "raw_author_name": "Sadie Kuhn",
+          "raw_affiliation_strings": [
+            "MDI Bioscience, Bar Harbor, ME, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "MDI Bioscience, Bar Harbor, ME, USA",
+              "institution_ids": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5069935132",
+            "display_name": "Joel H. Graber",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5137-4553",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5137-4553"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800736356",
+              "display_name": "Mount Desert Island Biological Laboratory",
+              "ror": "https://ror.org/04dw1bf40",
+              "country_code": "US",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/conceptualization",
+              "display_name": "Conceptualization"
+            }
+          ],
+          "raw_author_name": "Joel H. Graber",
+          "raw_affiliation_strings": [
+            "MDI Biological Laboratory, Kathryn W. Davis Center for Regenerative Biology and Aging, Bar Harbor, ME, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "MDI Biological Laboratory, Kathryn W. Davis Center for Regenerative Biology and Aging, Bar Harbor, ME, USA",
+              "institution_ids": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "James Strickland",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800736356",
+              "display_name": "Mount Desert Island Biological Laboratory",
+              "ror": "https://ror.org/04dw1bf40",
+              "country_code": "US",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/conceptualization",
+              "display_name": "Conceptualization"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/funding-acquisition",
+              "display_name": "Funding acquisition"
+            }
+          ],
+          "raw_author_name": "James Strickland",
+          "raw_affiliation_strings": [
+            "MDI Bioscience, Bar Harbor, ME, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "MDI Bioscience, Bar Harbor, ME, USA",
+              "institution_ids": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5056275805",
+            "display_name": "Romain Madelaine",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-6622-415X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-6622-415X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800736356",
+              "display_name": "Mount Desert Island Biological Laboratory",
+              "ror": "https://ror.org/04dw1bf40",
+              "country_code": "US",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/conceptualization",
+              "display_name": "Conceptualization"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/data-curation",
+              "display_name": "Data curation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/funding-acquisition",
+              "display_name": "Funding acquisition"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/investigation",
+              "display_name": "Investigation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/supervision",
+              "display_name": "Supervision"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/writing-original-draft",
+              "display_name": "Writing \u2013 original draft"
+            }
+          ],
+          "raw_author_name": "Romain Madelaine",
+          "raw_affiliation_strings": [
+            "MDI Biological Laboratory, Kathryn W. Davis Center for Regenerative Biology and Aging, Bar Harbor, ME, USA. [redacted-email]",
+            "MDI Biological Laboratory, Kathryn W. Davis Center for Regenerative Biology and Aging, Bar Harbor, ME, USA"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-6622-415X",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "MDI Biological Laboratory, Kathryn W. Davis Center for Regenerative Biology and Aging, Bar Harbor, ME, USA. [redacted-email]",
+              "institution_ids": [
+                "https://openalex.org/I2800736356"
+              ]
+            },
+            {
+              "raw_affiliation_string": "MDI Biological Laboratory, Kathryn W. Davis Center for Regenerative Biology and Aging, Bar Harbor, ME, USA",
+              "institution_ids": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 1,
+      "corresponding_author_ids": [
+        "https://openalex.org/A5056275805"
+      ],
+      "corresponding_institution_ids": [
+        "https://openalex.org/I2800736356"
+      ],
+      "apc_list": {
+        "value": 4190,
+        "currency": "USD",
+        "value_usd": 4190
+      },
+      "apc_paid": {
+        "value": 4190,
+        "currency": "USD",
+        "value_usd": 4190
+      },
+      "fwci": 0.676,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 3,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.56606387,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": false
+      },
+      "cited_by_percentile_year": {
+        "min": 83,
+        "max": 87
+      },
+      "biblio": {
+        "volume": "8",
+        "issue": "1",
+        "first_page": "506",
+        "last_page": "506"
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "has_ai_disclosure": false,
+      "ai_disclosure": null,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T11144",
+        "display_name": "melanin and skin pigmentation",
+        "score": 0.9994999766349792,
+        "subfield": {
+          "id": "https://openalex.org/subfields/1307",
+          "display_name": "Cell Biology"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/13",
+          "display_name": "Biochemistry, Genetics and Molecular Biology"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/1",
+          "display_name": "Life Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T11144",
+          "display_name": "melanin and skin pigmentation",
+          "score": 0.9994999766349792,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1307",
+            "display_name": "Cell Biology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11533",
+          "display_name": "Melanoma and MAPK Pathways",
+          "score": 0.0003000000142492354,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1312",
+            "display_name": "Molecular Biology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11172",
+          "display_name": "Dermatologic Treatments and Research",
+          "score": 0.0,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2708",
+            "display_name": "Dermatology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/tyrosinase-inhibition",
+          "display_name": "tyrosinase inhibition",
+          "score": 0.9800000190734863
+        },
+        {
+          "id": "https://openalex.org/keywords/melanin-synthesis",
+          "display_name": "melanogenesis",
+          "score": 0.9509999752044678
+        },
+        {
+          "id": "https://openalex.org/keywords/melanocytes",
+          "display_name": "melanocytes",
+          "score": 0.7319999933242798
+        },
+        {
+          "id": "https://openalex.org/keywords/melanoma-cells",
+          "display_name": "melanoma cells",
+          "score": 0.7289999723434448
+        },
+        {
+          "id": "https://openalex.org/keywords/zebrafish",
+          "display_name": "zebrafish",
+          "score": 0.8100000023841858
+        },
+        {
+          "id": "https://openalex.org/keywords/pigmentary-disorders",
+          "display_name": "skin pigmentation disorders",
+          "score": 0.7630000114440918
+        },
+        {
+          "id": "https://openalex.org/keywords/albinism",
+          "display_name": "albinism",
+          "score": 0.8410000205039978
+        },
+        {
+          "id": "https://openalex.org/keywords/vitiligo",
+          "display_name": "vitiligo",
+          "score": 0.9900000095367432
+        },
+        {
+          "id": "https://openalex.org/keywords/melasma",
+          "display_name": "melasma",
+          "score": 0.6079999804496765
+        },
+        {
+          "id": "https://openalex.org/keywords/small-molecule-inhibitors",
+          "display_name": "small molecule inhibitors",
+          "score": 0.48100000619888306
+        },
+        {
+          "id": "https://openalex.org/keywords/enzyme-active-site-binding",
+          "display_name": "enzyme active site binding",
+          "score": 0.6710000038146973
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C161624437",
+          "wikidata": "https://www.wikidata.org/wiki/Q1988322",
+          "display_name": "Small molecule",
+          "level": 2,
+          "score": 0.5904118418693542
+        },
+        {
+          "id": "https://openalex.org/C14036430",
+          "wikidata": "https://www.wikidata.org/wiki/Q3736076",
+          "display_name": "Function (biology)",
+          "level": 2,
+          "score": 0.5727134346961975
+        },
+        {
+          "id": "https://openalex.org/C87554066",
+          "wikidata": "https://www.wikidata.org/wiki/Q85942926",
+          "display_name": "Tyrosinase",
+          "level": 3,
+          "score": 0.49115273356437683
+        },
+        {
+          "id": "https://openalex.org/C185592680",
+          "wikidata": "https://www.wikidata.org/wiki/Q2329",
+          "display_name": "Chemistry",
+          "level": 0,
+          "score": 0.4552406966686249
+        },
+        {
+          "id": "https://openalex.org/C55493867",
+          "wikidata": "https://www.wikidata.org/wiki/Q7094",
+          "display_name": "Biochemistry",
+          "level": 1,
+          "score": 0.19472795724868774
+        },
+        {
+          "id": "https://openalex.org/C86803240",
+          "wikidata": "https://www.wikidata.org/wiki/Q420",
+          "display_name": "Biology",
+          "level": 0,
+          "score": 0.16019710898399353
+        },
+        {
+          "id": "https://openalex.org/C181199279",
+          "wikidata": "https://www.wikidata.org/wiki/Q8047",
+          "display_name": "Enzyme",
+          "level": 2,
+          "score": 0.13000556826591492
+        },
+        {
+          "id": "https://openalex.org/C95444343",
+          "wikidata": "https://www.wikidata.org/wiki/Q7141",
+          "display_name": "Cell biology",
+          "level": 1,
+          "score": 0.12718820571899414
+        }
+      ],
+      "mesh": [
+        {
+          "descriptor_ui": "D000818",
+          "descriptor_name": "Animals",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D004791",
+          "descriptor_name": "Enzyme Inhibitors",
+          "qualifier_ui": "Q000494",
+          "qualifier_name": "pharmacology",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D004791",
+          "descriptor_name": "Enzyme Inhibitors",
+          "qualifier_ui": "Q000737",
+          "qualifier_name": "chemistry",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D006801",
+          "descriptor_name": "Humans",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D008543",
+          "descriptor_name": "Melanins",
+          "qualifier_ui": "Q000096",
+          "qualifier_name": "biosynthesis",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D008543",
+          "descriptor_name": "Melanins",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D008544",
+          "descriptor_name": "Melanocytes",
+          "qualifier_ui": "Q000187",
+          "qualifier_name": "drug effects",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D008544",
+          "descriptor_name": "Melanocytes",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D014442",
+          "descriptor_name": "Monophenol Monooxygenase",
+          "qualifier_ui": "Q000037",
+          "qualifier_name": "antagonists & inhibitors",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D014442",
+          "descriptor_name": "Monophenol Monooxygenase",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D015027",
+          "descriptor_name": "Zebrafish",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D045744",
+          "descriptor_name": "Cell Line, Tumor",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D051379",
+          "descriptor_name": "Mice",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        }
+      ],
+      "locations_count": 7,
+      "locations": [
+        {
+          "id": "doi:10.1038/s42003-025-07973-5",
+          "doi": "https://doi.org/10.1038/s42003-025-07973-5",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1038/s42003-025-07973-5",
+          "pdf_url": "https://www.nature.com/articles/s42003-025-07973-5.pdf",
+          "source": {
+            "id": "https://openalex.org/S4210225776",
+            "display_name": "Communications Biology",
+            "issn_l": "2399-3642",
+            "issn": [
+              "2399-3642"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "cwts-core",
+              "doaj",
+              "dongbi-d",
+              "doyens",
+              "jufo-1",
+              "ki-jl-2",
+              "medline",
+              "norway-1",
+              "oarl",
+              "poland-20",
+              "russia-white-list-1",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/P4310319908",
+            "host_organization_name": "Nature Portfolio",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319908",
+              "https://openalex.org/P4310319965"
+            ],
+            "host_organization_lineage_names": [
+              "Nature Portfolio",
+              "Springer Nature"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by-nc-nd",
+          "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Communications Biology",
+          "raw_type": "journal-article"
+        },
+        {
+          "id": "doi:10.1101/2025.02.16.638443",
+          "doi": "https://doi.org/10.1101/2025.02.16.638443",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1101/2025.02.16.638443",
+          "pdf_url": "https://www.biorxiv.org/content/biorxiv/early/2025/02/20/2025.02.16.638443.full.pdf",
+          "source": {
+            "id": "https://openalex.org/S4306402567",
+            "display_name": "bioRxiv (Cold Spring Harbor Laboratory)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I4405256163",
+            "host_organization_name": "openRxiv",
+            "host_organization_lineage": [
+              "https://openalex.org/I4405256163"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by-nc-nd",
+          "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "bioRxiv",
+          "raw_type": "posted-content"
+        },
+        {
+          "id": "pmh:oai:pubmedcentral.nih.gov:11953452",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11953452/",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S2764455111",
+            "display_name": "PubMed Central",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by-nc-nd",
+          "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Commun Biol",
+          "raw_type": "Text"
+        },
+        {
+          "id": "pmid:40155764",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/40155764",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306525036",
+            "display_name": "PubMed",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Communications biology",
+          "raw_type": "Journal Article"
+        },
+        {
+          "id": "pmh:oai:pubmedcentral.nih.gov:11870624",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11870624/",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S2764455111",
+            "display_name": "PubMed Central",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by-nc-nd",
+          "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "bioRxiv",
+          "raw_type": "Text"
+        },
+        {
+          "id": "pmid:40027619",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/40027619",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306525036",
+            "display_name": "PubMed",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "bioRxiv : the preprint server for biology",
+          "raw_type": "Journal Article"
+        },
+        {
+          "id": "pmh:oai:doaj.org/article:bf51ecf891b8435692f01db785f2e12f",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://doaj.org/article/bf51ecf891b8435692f01db785f2e12f",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306401280",
+            "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Communications Biology, Vol 8, Iss 1, Pp 1-16 (2025)",
+          "raw_type": "article"
+        }
+      ],
+      "best_oa_location": {
+        "id": "doi:10.1038/s42003-025-07973-5",
+        "doi": "https://doi.org/10.1038/s42003-025-07973-5",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1038/s42003-025-07973-5",
+        "pdf_url": "https://www.nature.com/articles/s42003-025-07973-5.pdf",
+        "source": {
+          "id": "https://openalex.org/S4210225776",
+          "display_name": "Communications Biology",
+          "issn_l": "2399-3642",
+          "issn": [
+            "2399-3642"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "doaj",
+            "dongbi-d",
+            "doyens",
+            "jufo-1",
+            "ki-jl-2",
+            "medline",
+            "norway-1",
+            "oarl",
+            "poland-20",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319908",
+          "host_organization_name": "Nature Portfolio",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319908",
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Nature Portfolio",
+            "Springer Nature"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Communications Biology",
+        "raw_type": "journal-article"
+      },
+      "sustainable_development_goals": [
+        {
+          "display_name": "Good health and well-being",
+          "score": 0.9476000070571899,
+          "id": "https://metadata.un.org/sdg/3"
+        }
+      ],
+      "study_designs": [],
+      "awards": [
+        {
+          "id": "https://openalex.org/G2830253492",
+          "display_name": "Comparative Biology of Tissue Repair, Regeneration and Aging",
+          "funder_award_id": "P20GM104318",
+          "funder_id": "https://openalex.org/F4320337354",
+          "funder_display_name": "National Institute of General Medical Sciences"
+        },
+        {
+          "id": "https://openalex.org/G5176011130",
+          "display_name": null,
+          "funder_award_id": "P20GM103423 P20GM104318",
+          "funder_id": "https://openalex.org/F4320337354",
+          "funder_display_name": "National Institute of General Medical Sciences"
+        },
+        {
+          "id": "https://openalex.org/G9000879574",
+          "display_name": "The MDIBL Center for Comparative Biology of Tissue Repair, Regeneration and Aging",
+          "funder_award_id": "P30GM154610",
+          "funder_id": "https://openalex.org/F4320337354",
+          "funder_display_name": "National Institute of General Medical Sciences"
+        },
+        {
+          "id": "https://openalex.org/G9000891837",
+          "display_name": "The Maine Biomedical Research Network (INBRE)",
+          "funder_award_id": "P20GM103423",
+          "funder_id": "https://openalex.org/F4320337354",
+          "funder_display_name": "National Institute of General Medical Sciences"
+        },
+        {
+          "id": "https://openalex.org/G9000912450",
+          "display_name": "Regulation of Cellular Behavior in Response to Extracellular Cues",
+          "funder_award_id": "P20GM144265",
+          "funder_id": "https://openalex.org/F4320337354",
+          "funder_display_name": "National Institute of General Medical Sciences"
+        }
+      ],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4320313442",
+          "display_name": "Mount Desert Island Biological Laboratory",
+          "ror": "https://ror.org/04dw1bf40"
+        },
+        {
+          "id": "https://openalex.org/F4320332161",
+          "display_name": "National Institutes of Health",
+          "ror": "https://ror.org/01cwqze88"
+        },
+        {
+          "id": "https://openalex.org/F4320337354",
+          "display_name": "National Institute of General Medical Sciences",
+          "ror": "https://ror.org/04q48ey07"
+        }
+      ],
+      "has_content": {
+        "pdf": true,
+        "grobid_xml": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W4408927618.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W4408927618.grobid-xml"
+      },
+      "referenced_works_count": 85,
+      "referenced_works": [
+        "https://openalex.org/W1602752259",
+        "https://openalex.org/W1883029646",
+        "https://openalex.org/W1963559953",
+        "https://openalex.org/W1963778476",
+        "https://openalex.org/W1964958542",
+        "https://openalex.org/W1968984443",
+        "https://openalex.org/W1971565191",
+        "https://openalex.org/W1978774161",
+        "https://openalex.org/W1981239255",
+        "https://openalex.org/W1990005278",
+        "https://openalex.org/W1995714143",
+        "https://openalex.org/W2006762953",
+        "https://openalex.org/W2009766076",
+        "https://openalex.org/W2013727355",
+        "https://openalex.org/W2023464823",
+        "https://openalex.org/W2025458374",
+        "https://openalex.org/W2026321840",
+        "https://openalex.org/W2028135940",
+        "https://openalex.org/W2029912972",
+        "https://openalex.org/W2035618305",
+        "https://openalex.org/W2037535298",
+        "https://openalex.org/W2040010694",
+        "https://openalex.org/W2043233179",
+        "https://openalex.org/W2059570732",
+        "https://openalex.org/W2062767635",
+        "https://openalex.org/W2082326288",
+        "https://openalex.org/W2095719702",
+        "https://openalex.org/W2097653039",
+        "https://openalex.org/W2104005232",
+        "https://openalex.org/W2111003871",
+        "https://openalex.org/W2113840211",
+        "https://openalex.org/W2115410479",
+        "https://openalex.org/W2118233996",
+        "https://openalex.org/W2125349610",
+        "https://openalex.org/W2132629607",
+        "https://openalex.org/W2137122394",
+        "https://openalex.org/W2137233414",
+        "https://openalex.org/W2138207763",
+        "https://openalex.org/W2153482276",
+        "https://openalex.org/W2153649171",
+        "https://openalex.org/W2153671754",
+        "https://openalex.org/W2155205738",
+        "https://openalex.org/W2159954905",
+        "https://openalex.org/W2161533644",
+        "https://openalex.org/W2161700843",
+        "https://openalex.org/W2162730446",
+        "https://openalex.org/W2164386538",
+        "https://openalex.org/W2168240189",
+        "https://openalex.org/W2171268876",
+        "https://openalex.org/W2179438025",
+        "https://openalex.org/W2268569236",
+        "https://openalex.org/W2328479868",
+        "https://openalex.org/W2338591239",
+        "https://openalex.org/W2412263177",
+        "https://openalex.org/W2473610101",
+        "https://openalex.org/W2611807678",
+        "https://openalex.org/W2735853035",
+        "https://openalex.org/W2767313053",
+        "https://openalex.org/W2772064658",
+        "https://openalex.org/W2772151573",
+        "https://openalex.org/W2804238759",
+        "https://openalex.org/W2964849163",
+        "https://openalex.org/W2977970156",
+        "https://openalex.org/W2982633524",
+        "https://openalex.org/W2984662448",
+        "https://openalex.org/W2987688991",
+        "https://openalex.org/W3011575840",
+        "https://openalex.org/W3015034914",
+        "https://openalex.org/W3041357257",
+        "https://openalex.org/W3091971389",
+        "https://openalex.org/W3094480646",
+        "https://openalex.org/W3135255493",
+        "https://openalex.org/W3164167859",
+        "https://openalex.org/W3165308978",
+        "https://openalex.org/W3177828909",
+        "https://openalex.org/W3202139014",
+        "https://openalex.org/W3216044401",
+        "https://openalex.org/W3216889368",
+        "https://openalex.org/W4200464956",
+        "https://openalex.org/W4211244313",
+        "https://openalex.org/W4229366062",
+        "https://openalex.org/W4320857894",
+        "https://openalex.org/W4323925153",
+        "https://openalex.org/W4388900411",
+        "https://openalex.org/W4390937952"
+      ],
+      "related_works": [
+        "https://openalex.org/W4407392426",
+        "https://openalex.org/W4388446844",
+        "https://openalex.org/W2577030492",
+        "https://openalex.org/W2924765283",
+        "https://openalex.org/W2896086184",
+        "https://openalex.org/W2083183023",
+        "https://openalex.org/W2044175778",
+        "https://openalex.org/W2080036513",
+        "https://openalex.org/W2884266289",
+        "https://openalex.org/W1968552117"
+      ],
+      "abstract_inverted_index": {
+        "Melanogenesis": [
+          0
+        ],
+        "is": [
+          1,
+          15,
+          36,
+          65,
+          178
+        ],
+        "the": [
+          2,
+          6,
+          37,
+          85,
+          88,
+          111,
+          141,
+          145,
+          149,
+          187
+        ],
+        "biological": [
+          3
+        ],
+        "process": [
+          4
+        ],
+        "regulating": [
+          5
+        ],
+        "synthesis": [
+          7
+        ],
+        "of": [
+          8,
+          55,
+          61,
+          87,
+          95,
+          140,
+          148,
+          172,
+          189
+        ],
+        "melanin": [
+          9,
+          108,
+          173
+        ],
+        "pigments": [
+          10
+        ],
+        "in": [
+          11,
+          98,
+          101,
+          110,
+          122,
+          163
+        ],
+        "melanocytes.": [
+          12
+        ],
+        "Defective": [
+          13
+        ],
+        "melanogenesis": [
+          14,
+          71
+        ],
+        "associated": [
+          16
+        ],
+        "with": [
+          17,
+          75,
+          114
+        ],
+        "numerous": [
+          18
+        ],
+        "human": [
+          19,
+          196
+        ],
+        "skin": [
+          20,
+          168
+        ],
+        "diseases,": [
+          21
+        ],
+        "including,": [
+          22
+        ],
+        "but": [
+          23
+        ],
+        "not": [
+          24
+        ],
+        "limited": [
+          25
+        ],
+        "to,": [
+          26
+        ],
+        "albinism,": [
+          27
+        ],
+        "vitiligo,": [
+          28
+        ],
+        "melasma,": [
+          29
+        ],
+        "and": [
+          30,
+          32,
+          42,
+          52,
+          100,
+          121,
+          166,
+          182,
+          192
+        ],
+        "hypo-": [
+          31
+        ],
+        "hyperpigmentation": [
+          33
+        ],
+        "disorders.": [
+          34
+        ],
+        "Tyrosinase": [
+          35
+        ],
+        "rate-limiting": [
+          38
+        ],
+        "enzyme": [
+          39
+        ],
+        "controlling": [
+          40
+        ],
+        "melanogenesis,": [
+          41
+        ],
+        "hence": [
+          43
+        ],
+        "tremendous": [
+          44
+        ],
+        "efforts": [
+          45
+        ],
+        "have": [
+          46
+        ],
+        "been": [
+          47
+        ],
+        "made": [
+          48
+        ],
+        "to": [
+          49,
+          144,
+          151,
+          185
+        ],
+        "identify": [
+          50
+        ],
+        "potent": [
+          51,
+          93
+        ],
+        "safe": [
+          53,
+          181
+        ],
+        "inhibitors": [
+          54
+        ],
+        "tyrosinase": [
+          56,
+          73,
+          96,
+          176
+        ],
+        "function.": [
+          57,
+          154
+        ],
+        "However,": [
+          58
+        ],
+        "despite": [
+          59
+        ],
+        "decades": [
+          60
+        ],
+        "research,": [
+          62
+        ],
+        "currently": [
+          63
+        ],
+        "there": [
+          64
+        ],
+        "no": [
+          66,
+          76,
+          115
+        ],
+        "effective": [
+          67,
+          183
+        ],
+        "treatment": [
+          68
+        ],
+        "that": [
+          69,
+          105,
+          129,
+          159
+        ],
+        "inhibits": [
+          70
+        ],
+        "or": [
+          72
+        ],
+        "activity": [
+          74,
+          97
+        ],
+        "adverse": [
+          77
+        ],
+        "side": [
+          78,
+          119
+        ],
+        "effects.": [
+          79
+        ],
+        "In": [
+          80
+        ],
+        "this": [
+          81
+        ],
+        "study,": [
+          82
+        ],
+        "we": [
+          83
+        ],
+        "report": [
+          84
+        ],
+        "characterization": [
+          86
+        ],
+        "ML233": [
+          89,
+          106,
+          142,
+          160
+        ],
+        "chemical": [
+          90
+        ],
+        "as": [
+          91
+        ],
+        "a": [
+          92,
+          179
+        ],
+        "inhibitor": [
+          94
+        ],
+        "vivo": [
+          99
+        ],
+        "vitro.": [
+          102
+        ],
+        "We": [
+          103,
+          126
+        ],
+        "demonstrate": [
+          104
+        ],
+        "reduces": [
+          107
+        ],
+        "production": [
+          109
+        ],
+        "zebrafish": [
+          112
+        ],
+        "model": [
+          113
+        ],
+        "observable": [
+          116
+        ],
+        "significant": [
+          117
+        ],
+        "toxic": [
+          118
+        ],
+        "effects,": [
+          120
+        ],
+        "murine": [
+          123
+        ],
+        "melanoma": [
+          124
+        ],
+        "cells.": [
+          125
+        ],
+        "also": [
+          127
+        ],
+        "predict": [
+          128
+        ],
+        "these": [
+          130
+        ],
+        "effects": [
+          131
+        ],
+        "are": [
+          132
+        ],
+        "mediated": [
+          133
+        ],
+        "through": [
+          134
+        ],
+        "direct": [
+          135
+        ],
+        "tyrosinase-ML233": [
+          136
+        ],
+        "interaction,": [
+          137
+        ],
+        "i.e.,": [
+          138
+        ],
+        "binding": [
+          139
+        ],
+        "molecule": [
+          143
+        ],
+        "active": [
+          146
+        ],
+        "site": [
+          147
+        ],
+        "protein": [
+          150
+        ],
+        "inhibit": [
+          152
+        ],
+        "its": [
+          153
+        ],
+        "Together,": [
+          155
+        ],
+        "our": [
+          156
+        ],
+        "results": [
+          157
+        ],
+        "reveal": [
+          158
+        ],
+        "plays": [
+          161
+        ],
+        "roles": [
+          162
+        ],
+        "both": [
+          164
+        ],
+        "healthy": [
+          165
+        ],
+        "pathological": [
+          167
+        ],
+        "cells": [
+          169
+        ],
+        "via": [
+          170
+        ],
+        "inhibition": [
+          171,
+          177
+        ],
+        "production.": [
+          174
+        ],
+        "ML233-mediated": [
+          175
+        ],
+        "potentially": [
+          180
+        ],
+        "approach": [
+          184
+        ],
+        "alleviate": [
+          186
+        ],
+        "symptoms": [
+          188
+        ],
+        "melanocyte-associated": [
+          190
+        ],
+        "diseases": [
+          191
+        ],
+        "thereby": [
+          193
+        ],
+        "substantially": [
+          194
+        ],
+        "improve": [
+          195
+        ],
+        "health.": [
+          197
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4408927618",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 2
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 1
+        }
+      ],
+      "updated_date": "2026-12-11T08:11:17.765722",
+      "created_date": "2025-03-28T00:00:00"
+    },
+    {
+      "id": "https://openalex.org/W4410728565",
+      "doi": "https://doi.org/10.1038/s41598-025-03486-7",
+      "title": "The antioxidant stress effect of granulin precursor in vitiligo",
+      "display_name": "The antioxidant stress effect of granulin precursor in vitiligo",
+      "alternate_titles": [],
+      "relevance_score": 5.9344745,
+      "publication_year": 2025,
+      "publication_date": "2025-05-25",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W4410728565",
+        "doi": "https://doi.org/10.1038/s41598-025-03486-7",
+        "pmid": "https://pubmed.ncbi.nlm.nih.gov/40415096",
+        "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/12104354"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.1038/s41598-025-03486-7",
+        "doi": "https://doi.org/10.1038/s41598-025-03486-7",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1038/s41598-025-03486-7",
+        "pdf_url": "https://www.nature.com/articles/s41598-025-03486-7.pdf",
+        "source": {
+          "id": "https://openalex.org/S196734849",
+          "display_name": "Scientific Reports",
+          "issn_l": "2045-2322",
+          "issn": [
+            "2045-2322"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "dongbi-c",
+            "doyens",
+            "jufo-1",
+            "ki-jl-1",
+            "medline",
+            "norway-1",
+            "poland-140",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319908",
+          "host_organization_name": "Nature Portfolio",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319908",
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Nature Portfolio",
+            "Springer Nature"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Scientific Reports",
+        "raw_type": "journal-article"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W4410728565"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "article",
+      "is_traditional": true,
+      "indexed_in": [
+        "crossref",
+        "doaj",
+        "pubmed"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://www.nature.com/articles/s41598-025-03486-7.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": null,
+            "display_name": "Haoran Guo",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I139660479",
+              "display_name": "Central South University",
+              "ror": "https://ror.org/00f1zfq44",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I139660479"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210156904",
+              "display_name": "Third Xiangya Hospital",
+              "ror": "https://ror.org/05akvb491",
+              "country_code": "CN",
+              "type": "healthcare",
+              "lineage": [
+                "https://openalex.org/I4210156904"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Haoran Guo",
+          "raw_affiliation_strings": [
+            "Department of Dermatology, Third Xiangya Hospital, Central South University, No.138 Tongzipo Road, Yuelu, Changsha, 410013, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Dermatology, Third Xiangya Hospital, Central South University, No.138 Tongzipo Road, Yuelu, Changsha, 410013, China",
+              "institution_ids": [
+                "https://openalex.org/I139660479",
+                "https://openalex.org/I4210156904"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Jing Chen",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I139660479",
+              "display_name": "Central South University",
+              "ror": "https://ror.org/00f1zfq44",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I139660479"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210156904",
+              "display_name": "Third Xiangya Hospital",
+              "ror": "https://ror.org/05akvb491",
+              "country_code": "CN",
+              "type": "healthcare",
+              "lineage": [
+                "https://openalex.org/I4210156904"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jing Chen",
+          "raw_affiliation_strings": [
+            "Department of Dermatology, Third Xiangya Hospital, Central South University, No.138 Tongzipo Road, Yuelu, Changsha, 410013, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Dermatology, Third Xiangya Hospital, Central South University, No.138 Tongzipo Road, Yuelu, Changsha, 410013, China",
+              "institution_ids": [
+                "https://openalex.org/I139660479",
+                "https://openalex.org/I4210156904"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5019347315",
+            "display_name": "Ling Jiang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-6702-9535",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-6702-9535",
+              "https://orcid.org/0009-0006-6176-6327"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I139660479",
+              "display_name": "Central South University",
+              "ror": "https://ror.org/00f1zfq44",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I139660479"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210156904",
+              "display_name": "Third Xiangya Hospital",
+              "ror": "https://ror.org/05akvb491",
+              "country_code": "CN",
+              "type": "healthcare",
+              "lineage": [
+                "https://openalex.org/I4210156904"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Ling Jiang",
+          "raw_affiliation_strings": [
+            "Department of Dermatology, Third Xiangya Hospital, Central South University, No.138 Tongzipo Road, Yuelu, Changsha, 410013, China. [redacted-email]"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Dermatology, Third Xiangya Hospital, Central South University, No.138 Tongzipo Road, Yuelu, Changsha, 410013, China. [redacted-email]",
+              "institution_ids": [
+                "https://openalex.org/I139660479",
+                "https://openalex.org/I4210156904"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 2,
+      "corresponding_author_ids": [
+        "https://openalex.org/A5019347315"
+      ],
+      "corresponding_institution_ids": [
+        "https://openalex.org/I139660479",
+        "https://openalex.org/I4210156904"
+      ],
+      "apc_list": {
+        "value": 2690,
+        "currency": "USD",
+        "value_usd": 2690
+      },
+      "apc_paid": {
+        "value": 2690,
+        "currency": "USD",
+        "value_usd": 2690
+      },
+      "fwci": 0.4507,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 2,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.45394382,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": false
+      },
+      "cited_by_percentile_year": {
+        "min": 78,
+        "max": 83
+      },
+      "biblio": {
+        "volume": "15",
+        "issue": "1",
+        "first_page": "18189",
+        "last_page": "18189"
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "has_ai_disclosure": false,
+      "ai_disclosure": null,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T11144",
+        "display_name": "melanin and skin pigmentation",
+        "score": 0.9990000128746033,
+        "subfield": {
+          "id": "https://openalex.org/subfields/1307",
+          "display_name": "Cell Biology"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/13",
+          "display_name": "Biochemistry, Genetics and Molecular Biology"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/1",
+          "display_name": "Life Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T11144",
+          "display_name": "melanin and skin pigmentation",
+          "score": 0.9990000128746033,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1307",
+            "display_name": "Cell Biology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11533",
+          "display_name": "Melanoma and MAPK Pathways",
+          "score": 0.00039999998989515007,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1312",
+            "display_name": "Molecular Biology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11167",
+          "display_name": "Hair Growth and Disorders",
+          "score": 9.999999747378752e-05,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2708",
+            "display_name": "Dermatology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/vitiligo",
+          "display_name": "vitiligo",
+          "score": 0.9990000128746033
+        },
+        {
+          "id": "https://openalex.org/keywords/progranulin",
+          "display_name": "progranulin",
+          "score": 0.8830000162124634
+        },
+        {
+          "id": "https://openalex.org/keywords/melanocyte-loss",
+          "display_name": "melanocyte loss",
+          "score": 0.5960000157356262
+        },
+        {
+          "id": "https://openalex.org/keywords/oxidative-stress",
+          "display_name": "oxidative stress",
+          "score": 0.9559999704360962
+        },
+        {
+          "id": "https://openalex.org/keywords/antioxidant-defense",
+          "display_name": "antioxidant defense",
+          "score": 0.5929999947547913
+        },
+        {
+          "id": "https://openalex.org/keywords/nrf2",
+          "display_name": "Nrf2",
+          "score": 0.8009999990463257
+        },
+        {
+          "id": "https://openalex.org/keywords/heme-oxygenase-1",
+          "display_name": "heme oxygenase-1",
+          "score": 0.9779999852180481
+        },
+        {
+          "id": "https://openalex.org/keywords/tfeb",
+          "display_name": "TFEB",
+          "score": 0.8809999823570251
+        },
+        {
+          "id": "https://openalex.org/keywords/reactive-oxygen-species",
+          "display_name": "reactive oxygen species",
+          "score": 0.800000011920929
+        },
+        {
+          "id": "https://openalex.org/keywords/melanocyte-death",
+          "display_name": "melanocyte death",
+          "score": 0.7039999961853027
+        },
+        {
+          "id": "https://openalex.org/keywords/intercellular-communication",
+          "display_name": "intercellular communication",
+          "score": 0.6460000276565552
+        },
+        {
+          "id": "https://openalex.org/keywords/ligand-receptor-interactions",
+          "display_name": "ligand-receptor interactions",
+          "score": 0.6639999747276306
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C2779980618",
+          "wikidata": "https://www.wikidata.org/wiki/Q180152",
+          "display_name": "Vitiligo",
+          "level": 2,
+          "score": 0.9346480965614319
+        },
+        {
+          "id": "https://openalex.org/C2778004101",
+          "wikidata": "https://www.wikidata.org/wiki/Q133948",
+          "display_name": "Antioxidant",
+          "level": 2,
+          "score": 0.5480412244796753
+        },
+        {
+          "id": "https://openalex.org/C71924100",
+          "wikidata": "https://www.wikidata.org/wiki/Q11190",
+          "display_name": "Medicine",
+          "level": 0,
+          "score": 0.4304487109184265
+        },
+        {
+          "id": "https://openalex.org/C16005928",
+          "wikidata": "https://www.wikidata.org/wiki/Q171171",
+          "display_name": "Dermatology",
+          "level": 1,
+          "score": 0.3016940653324127
+        },
+        {
+          "id": "https://openalex.org/C86803240",
+          "wikidata": "https://www.wikidata.org/wiki/Q420",
+          "display_name": "Biology",
+          "level": 0,
+          "score": 0.2745036482810974
+        },
+        {
+          "id": "https://openalex.org/C55493867",
+          "wikidata": "https://www.wikidata.org/wiki/Q7094",
+          "display_name": "Biochemistry",
+          "level": 1,
+          "score": 0.1533145308494568
+        }
+      ],
+      "mesh": [
+        {
+          "descriptor_ui": "D000077153",
+          "descriptor_name": "Progranulins",
+          "qualifier_ui": "Q000235",
+          "qualifier_name": "genetics",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D000077153",
+          "descriptor_name": "Progranulins",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D000975",
+          "descriptor_name": "Antioxidants",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D005260",
+          "descriptor_name": "Female",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D006801",
+          "descriptor_name": "Humans",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D008297",
+          "descriptor_name": "Male",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D008544",
+          "descriptor_name": "Melanocytes",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D008544",
+          "descriptor_name": "Melanocytes",
+          "qualifier_ui": "Q000473",
+          "qualifier_name": "pathology",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D012867",
+          "descriptor_name": "Skin",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D012867",
+          "descriptor_name": "Skin",
+          "qualifier_ui": "Q000473",
+          "qualifier_name": "pathology",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D014820",
+          "descriptor_name": "Vitiligo",
+          "qualifier_ui": "Q000235",
+          "qualifier_name": "genetics",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D014820",
+          "descriptor_name": "Vitiligo",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D014820",
+          "descriptor_name": "Vitiligo",
+          "qualifier_ui": "Q000473",
+          "qualifier_name": "pathology",
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D017382",
+          "descriptor_name": "Reactive Oxygen Species",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D018384",
+          "descriptor_name": "Oxidative Stress",
+          "qualifier_ui": null,
+          "qualifier_name": null,
+          "is_major_topic": true
+        },
+        {
+          "descriptor_ui": "D051267",
+          "descriptor_name": "NF-E2-Related Factor 2",
+          "qualifier_ui": "Q000235",
+          "qualifier_name": "genetics",
+          "is_major_topic": false
+        },
+        {
+          "descriptor_ui": "D051267",
+          "descriptor_name": "NF-E2-Related Factor 2",
+          "qualifier_ui": "Q000378",
+          "qualifier_name": "metabolism",
+          "is_major_topic": false
+        }
+      ],
+      "locations_count": 4,
+      "locations": [
+        {
+          "id": "doi:10.1038/s41598-025-03486-7",
+          "doi": "https://doi.org/10.1038/s41598-025-03486-7",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1038/s41598-025-03486-7",
+          "pdf_url": "https://www.nature.com/articles/s41598-025-03486-7.pdf",
+          "source": {
+            "id": "https://openalex.org/S196734849",
+            "display_name": "Scientific Reports",
+            "issn_l": "2045-2322",
+            "issn": [
+              "2045-2322"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "anvur-class-a",
+              "anvur-scientific",
+              "cwts-core",
+              "doaj",
+              "dongbi-c",
+              "doyens",
+              "jufo-1",
+              "ki-jl-1",
+              "medline",
+              "norway-1",
+              "poland-140",
+              "russia-white-list-1",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/P4310319908",
+            "host_organization_name": "Nature Portfolio",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319908",
+              "https://openalex.org/P4310319965"
+            ],
+            "host_organization_lineage_names": [
+              "Nature Portfolio",
+              "Springer Nature"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by-nc-nd",
+          "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Scientific Reports",
+          "raw_type": "journal-article"
+        },
+        {
+          "id": "pmh:oai:pubmedcentral.nih.gov:12104354",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12104354/",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S2764455111",
+            "display_name": "PubMed Central",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by-nc-nd",
+          "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Sci Rep",
+          "raw_type": "Text"
+        },
+        {
+          "id": "pmid:40415096",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/40415096",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306525036",
+            "display_name": "PubMed",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Scientific reports",
+          "raw_type": "Journal Article"
+        },
+        {
+          "id": "pmh:oai:doaj.org/article:9a36afa3cf3b4750a6bf59203505ec5e",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://doaj.org/article/9a36afa3cf3b4750a6bf59203505ec5e",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306401280",
+            "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Scientific Reports, Vol 15, Iss 1, Pp 1-11 (2025)",
+          "raw_type": "article"
+        }
+      ],
+      "best_oa_location": {
+        "id": "doi:10.1038/s41598-025-03486-7",
+        "doi": "https://doi.org/10.1038/s41598-025-03486-7",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1038/s41598-025-03486-7",
+        "pdf_url": "https://www.nature.com/articles/s41598-025-03486-7.pdf",
+        "source": {
+          "id": "https://openalex.org/S196734849",
+          "display_name": "Scientific Reports",
+          "issn_l": "2045-2322",
+          "issn": [
+            "2045-2322"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "dongbi-c",
+            "doyens",
+            "jufo-1",
+            "ki-jl-1",
+            "medline",
+            "norway-1",
+            "poland-140",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319908",
+          "host_organization_name": "Nature Portfolio",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319908",
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Nature Portfolio",
+            "Springer Nature"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Scientific Reports",
+        "raw_type": "journal-article"
+      },
+      "sustainable_development_goals": [
+        {
+          "display_name": "Good health and well-being",
+          "score": 0.9476000070571899,
+          "id": "https://metadata.un.org/sdg/3"
+        }
+      ],
+      "study_designs": [],
+      "awards": [
+        {
+          "id": "https://openalex.org/G1628526388",
+          "display_name": null,
+          "funder_award_id": "82103704",
+          "funder_id": "https://openalex.org/F4320321001",
+          "funder_display_name": "National Natural Science Foundation of China"
+        },
+        {
+          "id": "https://openalex.org/G767817766",
+          "display_name": null,
+          "funder_award_id": "No. 82103704",
+          "funder_id": "https://openalex.org/F4320321001",
+          "funder_display_name": "National Natural Science Foundation of China"
+        },
+        {
+          "id": "https://openalex.org/G8885545251",
+          "display_name": null,
+          "funder_award_id": "2022JJ40745",
+          "funder_id": "https://openalex.org/F4320322843",
+          "funder_display_name": "Natural Science Foundation of\u00a0Hunan Province"
+        }
+      ],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4320321001",
+          "display_name": "National Natural Science Foundation of China",
+          "ror": "https://ror.org/01h0zpd94"
+        },
+        {
+          "id": "https://openalex.org/F4320322843",
+          "display_name": "Natural Science Foundation of\u00a0Hunan Province",
+          "ror": null
+        }
+      ],
+      "has_content": {
+        "pdf": true,
+        "grobid_xml": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W4410728565.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W4410728565.grobid-xml"
+      },
+      "referenced_works_count": 49,
+      "referenced_works": [
+        "https://openalex.org/W2079762333",
+        "https://openalex.org/W2110256992",
+        "https://openalex.org/W2113556948",
+        "https://openalex.org/W2897926103",
+        "https://openalex.org/W2904675130",
+        "https://openalex.org/W2966901516",
+        "https://openalex.org/W2990492522",
+        "https://openalex.org/W3010170195",
+        "https://openalex.org/W3020212197",
+        "https://openalex.org/W3034467977",
+        "https://openalex.org/W3119509510",
+        "https://openalex.org/W3130708512",
+        "https://openalex.org/W3183722937",
+        "https://openalex.org/W3193868033",
+        "https://openalex.org/W3213760506",
+        "https://openalex.org/W4200436377",
+        "https://openalex.org/W4214876443",
+        "https://openalex.org/W4221096723",
+        "https://openalex.org/W4280598116",
+        "https://openalex.org/W4283207283",
+        "https://openalex.org/W4294216483",
+        "https://openalex.org/W4307834853",
+        "https://openalex.org/W4317937275",
+        "https://openalex.org/W4318052498",
+        "https://openalex.org/W4322616543",
+        "https://openalex.org/W4322743517",
+        "https://openalex.org/W4380870398",
+        "https://openalex.org/W4385358870",
+        "https://openalex.org/W4385727322",
+        "https://openalex.org/W4388160011",
+        "https://openalex.org/W4388600627",
+        "https://openalex.org/W4388725626",
+        "https://openalex.org/W4392652809",
+        "https://openalex.org/W4392802769",
+        "https://openalex.org/W4392830958",
+        "https://openalex.org/W4396227890",
+        "https://openalex.org/W4402309881",
+        "https://openalex.org/W4402783130",
+        "https://openalex.org/W4402995039",
+        "https://openalex.org/W4403074680",
+        "https://openalex.org/W4404514683",
+        "https://openalex.org/W4405544053",
+        "https://openalex.org/W4406714325",
+        "https://openalex.org/W4406833110",
+        "https://openalex.org/W4407896339",
+        "https://openalex.org/W4408884478",
+        "https://openalex.org/W4408927618",
+        "https://openalex.org/W4408945349",
+        "https://openalex.org/W4409250391"
+      ],
+      "related_works": [
+        "https://openalex.org/W4366186092",
+        "https://openalex.org/W1971356612",
+        "https://openalex.org/W4366186057",
+        "https://openalex.org/W2094573831",
+        "https://openalex.org/W1912778406",
+        "https://openalex.org/W1998162803",
+        "https://openalex.org/W4378188502",
+        "https://openalex.org/W4327953929",
+        "https://openalex.org/W1986097454"
+      ],
+      "abstract_inverted_index": {
+        "The": [
+          0,
+          206
+        ],
+        "imbalance": [
+          1
+        ],
+        "of": [
+          2,
+          17,
+          38,
+          53,
+          62,
+          101,
+          111,
+          131,
+          147,
+          170,
+          183,
+          208
+        ],
+        "the": [
+          3,
+          15,
+          36,
+          39,
+          51,
+          60,
+          67,
+          99,
+          109,
+          121,
+          125,
+          129,
+          145,
+          164,
+          168,
+          181,
+          192,
+          198,
+          209
+        ],
+        "skin": [
+          4,
+          40,
+          82
+        ],
+        "redox": [
+          5
+        ],
+        "system": [
+          6,
+          201
+        ],
+        "is": [
+          7,
+          89,
+          105
+        ],
+        "regarded": [
+          8
+        ],
+        "as": [
+          9,
+          72
+        ],
+        "a": [
+          10
+        ],
+        "crucial": [
+          11
+        ],
+        "factor": [
+          12,
+          149,
+          152,
+          172,
+          175,
+          185
+        ],
+        "contributing": [
+          13
+        ],
+        "to": [
+          14,
+          133,
+          180,
+          202
+        ],
+        "loss": [
+          16,
+          218
+        ],
+        "melanocytes": [
+          18,
+          31,
+          79,
+          132
+        ],
+        "in": [
+          19,
+          27,
+          59,
+          84,
+          92,
+          216,
+          219
+        ],
+        "vitiligo.": [
+          20,
+          63,
+          220
+        ],
+        "However,": [
+          21
+        ],
+        "it": [
+          22,
+          88
+        ],
+        "remains": [
+          23
+        ],
+        "unclear": [
+          24
+        ],
+        "whether": [
+          25
+        ],
+        "alterations": [
+          26
+        ],
+        "signal": [
+          28
+        ],
+        "transmission": [
+          29
+        ],
+        "between": [
+          30,
+          78
+        ],
+        "and": [
+          32,
+          46,
+          55,
+          80,
+          142,
+          154
+        ],
+        "other": [
+          33,
+          81
+        ],
+        "cells": [
+          34,
+          83
+        ],
+        "impact": [
+          35
+        ],
+        "homeostasis": [
+          37
+        ],
+        "microenvironment.": [
+          41
+        ],
+        "Hence,": [
+          42
+        ],
+        "leveraging": [
+          43
+        ],
+        "single-cell": [
+          44
+        ],
+        "sequencing": [
+          45
+        ],
+        "microarray": [
+          47
+        ],
+        "data,": [
+          48
+        ],
+        "we": [
+          49
+        ],
+        "investigated": [
+          50
+        ],
+        "role": [
+          52
+        ],
+        "cell-cell": [
+          54
+        ],
+        "ligand": [
+          56
+        ],
+        "receptor": [
+          57
+        ],
+        "interactions": [
+          58
+        ],
+        "pathogenesis": [
+          61
+        ],
+        "We": [
+          64
+        ],
+        "discovered": [
+          65
+        ],
+        "that": [
+          66,
+          98,
+          119
+        ],
+        "granulin-sortilin": [
+          68,
+          102,
+          193,
+          210
+        ],
+        "1": [
+          69,
+          103,
+          194,
+          211
+        ],
+        "ligand-receptor": [
+          70,
+          104,
+          195,
+          212
+        ],
+        "serves": [
+          71
+        ],
+        "an": [
+          73
+        ],
+        "essential": [
+          74
+        ],
+        "bridge": [
+          75
+        ],
+        "for": [
+          76
+        ],
+        "communication": [
+          77
+        ],
+        "normal": [
+          85
+        ],
+        "skin,": [
+          86
+        ],
+        "yet": [
+          87
+        ],
+        "significantly": [
+          90
+        ],
+        "downregulated": [
+          91
+        ],
+        "vitiligo": [
+          93
+        ],
+        "lesions.": [
+          94
+        ],
+        "Enrichment": [
+          95
+        ],
+        "analysis": [
+          96
+        ],
+        "indicates": [
+          97
+        ],
+        "activation": [
+          100
+        ],
+        "closely": [
+          106
+        ],
+        "associated": [
+          107
+        ],
+        "with": [
+          108
+        ],
+        "regulation": [
+          110
+        ],
+        "oxidative": [
+          112
+        ],
+        "stress.": [
+          113
+        ],
+        "In": [
+          114,
+          190
+        ],
+        "vitro": [
+          115
+        ],
+        "experiments": [
+          116
+        ],
+        "have": [
+          117
+        ],
+        "verified": [
+          118
+        ],
+        "progranulin,": [
+          120
+        ],
+        "protein": [
+          122
+        ],
+        "encoded": [
+          123
+        ],
+        "by": [
+          124,
+          138,
+          163,
+          188
+        ],
+        "granulin": [
+          126
+        ],
+        "gene,": [
+          127
+        ],
+        "enhances": [
+          128
+        ],
+        "ability": [
+          130
+        ],
+        "resist": [
+          134
+        ],
+        "cell": [
+          135
+        ],
+        "death": [
+          136
+        ],
+        "induced": [
+          137
+        ],
+        "reactive": [
+          139
+        ],
+        "oxygen": [
+          140
+        ],
+        "species": [
+          141
+        ],
+        "markedly": [
+          143
+        ],
+        "upregulates": [
+          144
+        ],
+        "expression": [
+          146,
+          169
+        ],
+        "nuclear": [
+          148,
+          171
+        ],
+        "erythroid": [
+          150,
+          173
+        ],
+        "2-related": [
+          151,
+          174
+        ],
+        "2": [
+          153,
+          176
+        ],
+        "Heme": [
+          155
+        ],
+        "Oxygenase-1.": [
+          156
+        ],
+        "Notably,": [
+          157
+        ],
+        "this": [
+          158
+        ],
+        "process": [
+          159
+        ],
+        "can": [
+          160,
+          196
+        ],
+        "be": [
+          161,
+          178,
+          214
+        ],
+        "impeded": [
+          162
+        ],
+        "interaction": [
+          165
+        ],
+        "inhibitor.": [
+          166
+        ],
+        "Moreover,": [
+          167
+        ],
+        "might": [
+          177
+        ],
+        "linked": [
+          179
+        ],
+        "transcription": [
+          182,
+          184
+        ],
+        "EB": [
+          186
+        ],
+        "activated": [
+          187
+        ],
+        "progranulin.": [
+          189
+        ],
+        "conclusion,": [
+          191
+        ],
+        "activate": [
+          197
+        ],
+        "intracellular": [
+          199
+        ],
+        "antioxidant": [
+          200
+        ],
+        "counteract": [
+          203
+        ],
+        "melanocyte": [
+          204,
+          217
+        ],
+        "death.": [
+          205
+        ],
+        "impairment": [
+          207
+        ],
+        "may": [
+          213
+        ],
+        "implicated": [
+          215
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4410728565",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 1
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 1
+        }
+      ],
+      "updated_date": "2026-12-11T08:11:17.765722",
+      "created_date": "2025-05-26T00:00:00"
+    },
+    {
+      "id": "https://openalex.org/W7225155145",
+      "doi": "https://doi.org/10.64898/2026.11.02.763639",
+      "title": "Apelin signaling controls neuroendocrine homeostasis via Atoh8-dependent transcriptional regulation",
+      "display_name": "Apelin signaling controls neuroendocrine homeostasis via Atoh8-dependent transcriptional regulation",
+      "alternate_titles": [],
+      "relevance_score": 4.0535264,
+      "publication_year": 2026,
+      "publication_date": "2026-11-03",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W7225155145",
+        "doi": "https://doi.org/10.64898/2026.11.02.763639",
+        "pmid": "https://pubmed.ncbi.nlm.nih.gov/43060154",
+        "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/13780691"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.64898/2026.11.02.763639",
+        "doi": "https://doi.org/10.64898/2026.11.02.763639",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.64898/2026.11.02.763639",
+        "pdf_url": "https://www.biorxiv.org/content/biorxiv/early/2026/11/03/2026.11.02.763639.full.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306402567",
+          "display_name": "bioRxiv (Cold Spring Harbor Laboratory)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4405256163",
+          "host_organization_name": "openRxiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4405256163"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": "bioRxiv",
+        "raw_type": "posted-content"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W7225155145"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "preprint",
+      "is_traditional": true,
+      "indexed_in": [
+        "crossref",
+        "pubmed"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://www.biorxiv.org/content/biorxiv/early/2026/11/03/2026.11.02.763639.full.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5108333419",
+            "display_name": "Romain Menard",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0009-4530-4044",
+            "observed_orcids": [
+              "https://orcid.org/0009-0009-4530-4044"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800736356",
+              "display_name": "Mount Desert Island Biological Laboratory",
+              "ror": "https://ror.org/04dw1bf40",
+              "country_code": "US",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/conceptualization",
+              "display_name": "Conceptualization"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/data-curation",
+              "display_name": "Data curation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/formal-analysis",
+              "display_name": "Formal analysis"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/investigation",
+              "display_name": "Investigation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/writing-original-draft",
+              "display_name": "Writing \u2013 original draft"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/writing-review-editing",
+              "display_name": "Writing \u2013 review & editing"
+            }
+          ],
+          "raw_author_name": "Romain Menard",
+          "raw_affiliation_strings": [
+            "The MDI Biological Laboratory, Bar Harbor, Maine, United States of America"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The MDI Biological Laboratory, Bar Harbor, Maine, United States of America",
+              "institution_ids": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5092173052",
+            "display_name": "Anindita Neog",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800736356",
+              "display_name": "Mount Desert Island Biological Laboratory",
+              "ror": "https://ror.org/04dw1bf40",
+              "country_code": "US",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/investigation",
+              "display_name": "Investigation"
+            }
+          ],
+          "raw_author_name": "Anindita Neog",
+          "raw_affiliation_strings": [
+            "The MDI Biological Laboratory, Bar Harbor, Maine, United States of America"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The MDI Biological Laboratory, Bar Harbor, Maine, United States of America",
+              "institution_ids": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5050738442",
+            "display_name": "Caroline Halluin",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800736356",
+              "display_name": "Mount Desert Island Biological Laboratory",
+              "ror": "https://ror.org/04dw1bf40",
+              "country_code": "US",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/investigation",
+              "display_name": "Investigation"
+            }
+          ],
+          "raw_author_name": "Caroline Halluin",
+          "raw_affiliation_strings": [
+            "The MDI Biological Laboratory, Bar Harbor, Maine, United States of America"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The MDI Biological Laboratory, Bar Harbor, Maine, United States of America",
+              "institution_ids": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5160476506",
+            "display_name": "Frederic Bonnet",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800736356",
+              "display_name": "Mount Desert Island Biological Laboratory",
+              "ror": "https://ror.org/04dw1bf40",
+              "country_code": "US",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/investigation",
+              "display_name": "Investigation"
+            }
+          ],
+          "raw_author_name": "Frederic Bonnet",
+          "raw_affiliation_strings": [
+            "The MDI Biological Laboratory, Bar Harbor, Maine, United States of America"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The MDI Biological Laboratory, Bar Harbor, Maine, United States of America",
+              "institution_ids": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5056275805",
+            "display_name": "Romain Madelaine",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-6622-415X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-6622-415X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800736356",
+              "display_name": "Mount Desert Island Biological Laboratory",
+              "ror": "https://ror.org/04dw1bf40",
+              "country_code": "US",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/conceptualization",
+              "display_name": "Conceptualization"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/data-curation",
+              "display_name": "Data curation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/formal-analysis",
+              "display_name": "Formal analysis"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/funding-acquisition",
+              "display_name": "Funding acquisition"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/investigation",
+              "display_name": "Investigation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/supervision",
+              "display_name": "Supervision"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/writing-review-editing",
+              "display_name": "Writing \u2013 review & editing"
+            }
+          ],
+          "raw_author_name": "Romain Madelaine",
+          "raw_affiliation_strings": [
+            "The MDI Biological Laboratory, Bar Harbor, Maine, United States of America"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The MDI Biological Laboratory, Bar Harbor, Maine, United States of America",
+              "institution_ids": [
+                "https://openalex.org/I2800736356"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 1,
+      "corresponding_author_ids": [
+        "https://openalex.org/A5056275805"
+      ],
+      "corresponding_institution_ids": [
+        "https://openalex.org/I2800736356"
+      ],
+      "apc_list": null,
+      "apc_paid": null,
+      "fwci": null,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 0,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": null,
+      "cited_by_percentile_year": null,
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "has_ai_disclosure": false,
+      "ai_disclosure": null,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T13505",
+        "display_name": "Apelin-related biomedical research",
+        "score": 0.9932000041007996,
+        "subfield": {
+          "id": "https://openalex.org/subfields/2736",
+          "display_name": "Pharmacology (medical)"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/27",
+          "display_name": "Medicine"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/4",
+          "display_name": "Health Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T13505",
+          "display_name": "Apelin-related biomedical research",
+          "score": 0.9932000041007996,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2736",
+            "display_name": "Pharmacology (medical)"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/27",
+            "display_name": "Medicine"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/4",
+            "display_name": "Health Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T10268",
+          "display_name": "Developmental Biology and Gene Regulation",
+          "score": 0.004999999888241291,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1312",
+            "display_name": "Molecular Biology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/13",
+            "display_name": "Biochemistry, Genetics and Molecular Biology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T10814",
+          "display_name": "Neuropeptides and Animal Physiology",
+          "score": 0.000699999975040555,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2804",
+            "display_name": "Cellular and Molecular Neuroscience"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/28",
+            "display_name": "Neuroscience"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/1",
+            "display_name": "Life Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/apelin-signaling",
+          "display_name": "apelin signaling",
+          "score": 0.8180000185966492
+        },
+        {
+          "id": "https://openalex.org/keywords/atoh8",
+          "display_name": "ATOH8",
+          "score": 0.9470000267028809
+        },
+        {
+          "id": "https://openalex.org/keywords/neuroendocrine-development",
+          "display_name": "neuroendocrine development",
+          "score": 0.9440000057220459
+        },
+        {
+          "id": "https://openalex.org/keywords/hypothalamic-pituitary-thyroid-axis",
+          "display_name": "hypothalamic-pituitary-thyroid axis",
+          "score": 0.9919999837875366
+        },
+        {
+          "id": "https://openalex.org/keywords/thyrotropin-releasing-hormone",
+          "display_name": "thyrotropin-releasing hormone",
+          "score": 0.9200000166893005
+        },
+        {
+          "id": "https://openalex.org/keywords/gonadotrophs",
+          "display_name": "gonadotrophs",
+          "score": 0.8410000205039978
+        },
+        {
+          "id": "https://openalex.org/keywords/thyroid-development",
+          "display_name": "thyroid development",
+          "score": 0.7649999856948853
+        },
+        {
+          "id": "https://openalex.org/keywords/dose-sensitivity",
+          "display_name": "dosage sensitivity",
+          "score": 0.49900001287460327
+        },
+        {
+          "id": "https://openalex.org/keywords/fertility",
+          "display_name": "fertility",
+          "score": 0.6499999761581421
+        },
+        {
+          "id": "https://openalex.org/keywords/aging",
+          "display_name": "aging",
+          "score": 0.8140000104904175
+        },
+        {
+          "id": "https://openalex.org/keywords/stress-response",
+          "display_name": "stress response",
+          "score": 0.6970000267028809
+        },
+        {
+          "id": "https://openalex.org/keywords/inflammation",
+          "display_name": "inflammation",
+          "score": 0.8130000233650208
+        },
+        {
+          "id": "https://openalex.org/keywords/zebrafish",
+          "display_name": "zebrafish",
+          "score": 0.7730000019073486
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C2779546753",
+          "wikidata": "https://www.wikidata.org/wiki/Q2386988",
+          "display_name": "Apelin",
+          "level": 3,
+          "score": 0.9294000267982483
+        },
+        {
+          "id": "https://openalex.org/C86803240",
+          "wikidata": "https://www.wikidata.org/wiki/Q420",
+          "display_name": "Biology",
+          "level": 0,
+          "score": 0.7585999965667725
+        },
+        {
+          "id": "https://openalex.org/C126322002",
+          "wikidata": "https://www.wikidata.org/wiki/Q11180",
+          "display_name": "Internal medicine",
+          "level": 1,
+          "score": 0.5228999853134155
+        },
+        {
+          "id": "https://openalex.org/C162317418",
+          "wikidata": "https://www.wikidata.org/wiki/Q252857",
+          "display_name": "Transcriptome",
+          "level": 4,
+          "score": 0.5185999870300293
+        },
+        {
+          "id": "https://openalex.org/C134018914",
+          "wikidata": "https://www.wikidata.org/wiki/Q162606",
+          "display_name": "Endocrinology",
+          "level": 1,
+          "score": 0.5097000002861023
+        },
+        {
+          "id": "https://openalex.org/C95444343",
+          "wikidata": "https://www.wikidata.org/wiki/Q7141",
+          "display_name": "Cell biology",
+          "level": 1,
+          "score": 0.4909000098705292
+        },
+        {
+          "id": "https://openalex.org/C51785407",
+          "wikidata": "https://www.wikidata.org/wiki/Q2627568",
+          "display_name": "Effector",
+          "level": 2,
+          "score": 0.47780001163482666
+        },
+        {
+          "id": "https://openalex.org/C63645605",
+          "wikidata": "https://www.wikidata.org/wiki/Q103191",
+          "display_name": "Homeostasis",
+          "level": 2,
+          "score": 0.4499000012874603
+        },
+        {
+          "id": "https://openalex.org/C71315377",
+          "wikidata": "https://www.wikidata.org/wiki/Q11364",
+          "display_name": "Hormone",
+          "level": 2,
+          "score": 0.43860000371932983
+        },
+        {
+          "id": "https://openalex.org/C27153228",
+          "wikidata": "https://www.wikidata.org/wiki/Q3787274",
+          "display_name": "Transcriptional regulation",
+          "level": 4,
+          "score": 0.4375999867916107
+        },
+        {
+          "id": "https://openalex.org/C165864922",
+          "wikidata": "https://www.wikidata.org/wiki/Q411391",
+          "display_name": "Regulation of gene expression",
+          "level": 3,
+          "score": 0.3774000108242035
+        },
+        {
+          "id": "https://openalex.org/C62478195",
+          "wikidata": "https://www.wikidata.org/wiki/Q828130",
+          "display_name": "Signal transduction",
+          "level": 2,
+          "score": 0.36570000648498535
+        },
+        {
+          "id": "https://openalex.org/C2776878037",
+          "wikidata": "https://www.wikidata.org/wiki/Q169444",
+          "display_name": "Zebrafish",
+          "level": 3,
+          "score": 0.3619000017642975
+        },
+        {
+          "id": "https://openalex.org/C150555746",
+          "wikidata": "https://www.wikidata.org/wiki/Q210973",
+          "display_name": "Cell signaling",
+          "level": 3,
+          "score": 0.35589998960494995
+        },
+        {
+          "id": "https://openalex.org/C6929976",
+          "wikidata": "https://www.wikidata.org/wiki/Q3771881",
+          "display_name": "Regulator",
+          "level": 3,
+          "score": 0.3474999964237213
+        },
+        {
+          "id": "https://openalex.org/C2779029589",
+          "wikidata": "https://www.wikidata.org/wiki/Q356002",
+          "display_name": "Anterior pituitary",
+          "level": 3,
+          "score": 0.32109999656677246
+        },
+        {
+          "id": "https://openalex.org/C86339819",
+          "wikidata": "https://www.wikidata.org/wiki/Q407384",
+          "display_name": "Transcription factor",
+          "level": 3,
+          "score": 0.3156000077724457
+        },
+        {
+          "id": "https://openalex.org/C526584372",
+          "wikidata": "https://www.wikidata.org/wiki/Q16399",
+          "display_name": "Thyroid",
+          "level": 2,
+          "score": 0.3149000108242035
+        },
+        {
+          "id": "https://openalex.org/C2777858994",
+          "wikidata": "https://www.wikidata.org/wiki/Q10599959",
+          "display_name": "Neuroendocrine cell",
+          "level": 3,
+          "score": 0.30820000171661377
+        },
+        {
+          "id": "https://openalex.org/C150194340",
+          "wikidata": "https://www.wikidata.org/wiki/Q26972",
+          "display_name": "Gene expression",
+          "level": 3,
+          "score": 0.29440000653266907
+        },
+        {
+          "id": "https://openalex.org/C145103041",
+          "wikidata": "https://www.wikidata.org/wiki/Q1151519",
+          "display_name": "Embryonic stem cell",
+          "level": 3,
+          "score": 0.29260000586509705
+        },
+        {
+          "id": "https://openalex.org/C18431079",
+          "wikidata": "https://www.wikidata.org/wiki/Q1502169",
+          "display_name": "Gene expression profiling",
+          "level": 4,
+          "score": 0.28630000352859497
+        },
+        {
+          "id": "https://openalex.org/C161879069",
+          "wikidata": "https://www.wikidata.org/wiki/Q904082",
+          "display_name": "Notch signaling pathway",
+          "level": 3,
+          "score": 0.2793999910354614
+        },
+        {
+          "id": "https://openalex.org/C137620995",
+          "wikidata": "https://www.wikidata.org/wiki/Q155769",
+          "display_name": "Wnt signaling pathway",
+          "level": 3,
+          "score": 0.2590999901294708
+        },
+        {
+          "id": "https://openalex.org/C2778831791",
+          "wikidata": "https://www.wikidata.org/wiki/Q408122",
+          "display_name": "Follistatin",
+          "level": 2,
+          "score": 0.25589999556541443
+        },
+        {
+          "id": "https://openalex.org/C118303440",
+          "wikidata": "https://www.wikidata.org/wiki/Q419968",
+          "display_name": "Neuropeptide",
+          "level": 3,
+          "score": 0.2508000135421753
+        }
+      ],
+      "mesh": [],
+      "locations_count": 3,
+      "locations": [
+        {
+          "id": "doi:10.64898/2026.11.02.763639",
+          "doi": "https://doi.org/10.64898/2026.11.02.763639",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.64898/2026.11.02.763639",
+          "pdf_url": "https://www.biorxiv.org/content/biorxiv/early/2026/11/03/2026.11.02.763639.full.pdf",
+          "source": {
+            "id": "https://openalex.org/S4306402567",
+            "display_name": "bioRxiv (Cold Spring Harbor Laboratory)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I4405256163",
+            "host_organization_name": "openRxiv",
+            "host_organization_lineage": [
+              "https://openalex.org/I4405256163"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by-nc-nd",
+          "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "bioRxiv",
+          "raw_type": "posted-content"
+        },
+        {
+          "id": "pmh:oai:pubmedcentral.nih.gov:13780691",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13780691/",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S2764455111",
+            "display_name": "PubMed Central",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by-nc-nd",
+          "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "bioRxiv",
+          "raw_type": "Text"
+        },
+        {
+          "id": "pmid:43060154",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/43060154",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306525036",
+            "display_name": "PubMed",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1299303238",
+            "host_organization_name": "National Institutes of Health",
+            "host_organization_lineage": [
+              "https://openalex.org/I1299303238"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "bioRxiv : the preprint server for biology",
+          "raw_type": "Journal Article"
+        }
+      ],
+      "best_oa_location": {
+        "id": "doi:10.64898/2026.11.02.763639",
+        "doi": "https://doi.org/10.64898/2026.11.02.763639",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.64898/2026.11.02.763639",
+        "pdf_url": "https://www.biorxiv.org/content/biorxiv/early/2026/11/03/2026.11.02.763639.full.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306402567",
+          "display_name": "bioRxiv (Cold Spring Harbor Laboratory)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4405256163",
+          "host_organization_name": "openRxiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4405256163"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": "bioRxiv",
+        "raw_type": "posted-content"
+      },
+      "sustainable_development_goals": [
+        {
+          "display_name": "Good health and well-being",
+          "score": 0.6240000128746033,
+          "id": "https://metadata.un.org/sdg/3"
+        }
+      ],
+      "study_designs": [],
+      "awards": [
+        {
+          "id": "https://openalex.org/G2830253492",
+          "display_name": "Comparative Biology of Tissue Repair, Regeneration and Aging",
+          "funder_award_id": "P20GM104318",
+          "funder_id": "https://openalex.org/F4320337354",
+          "funder_display_name": "National Institute of General Medical Sciences"
+        },
+        {
+          "id": "https://openalex.org/G9000891837",
+          "display_name": "The Maine Biomedical Research Network (INBRE)",
+          "funder_award_id": "P20GM103423",
+          "funder_id": "https://openalex.org/F4320337354",
+          "funder_display_name": "National Institute of General Medical Sciences"
+        },
+        {
+          "id": "https://openalex.org/G9000912450",
+          "display_name": "Regulation of Cellular Behavior in Response to Extracellular Cues",
+          "funder_award_id": "P20GM144265",
+          "funder_id": "https://openalex.org/F4320337354",
+          "funder_display_name": "National Institute of General Medical Sciences"
+        },
+        {
+          "id": "https://openalex.org/G9001806582",
+          "display_name": null,
+          "funder_award_id": "P20GM144265",
+          "funder_id": "https://openalex.org/F4320332161",
+          "funder_display_name": "National Institutes of Health"
+        }
+      ],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4320313442",
+          "display_name": "Mount Desert Island Biological Laboratory",
+          "ror": "https://ror.org/04dw1bf40"
+        },
+        {
+          "id": "https://openalex.org/F4320332161",
+          "display_name": "National Institutes of Health",
+          "ror": "https://ror.org/01cwqze88"
+        },
+        {
+          "id": "https://openalex.org/F4320337354",
+          "display_name": "National Institute of General Medical Sciences",
+          "ror": "https://ror.org/04q48ey07"
+        }
+      ],
+      "has_content": {
+        "pdf": true,
+        "grobid_xml": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W7225155145.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W7225155145.grobid-xml"
+      },
+      "referenced_works_count": 148,
+      "referenced_works": [
+        "https://openalex.org/W766538459",
+        "https://openalex.org/W917998901",
+        "https://openalex.org/W1555889043",
+        "https://openalex.org/W1560020441",
+        "https://openalex.org/W1584308350",
+        "https://openalex.org/W1966741491",
+        "https://openalex.org/W1968156993",
+        "https://openalex.org/W1969128125",
+        "https://openalex.org/W1970562267",
+        "https://openalex.org/W1976117652",
+        "https://openalex.org/W1986525663",
+        "https://openalex.org/W1990356462",
+        "https://openalex.org/W1992390017",
+        "https://openalex.org/W1995150248",
+        "https://openalex.org/W1999657333",
+        "https://openalex.org/W2003963750",
+        "https://openalex.org/W2004645532",
+        "https://openalex.org/W2011072921",
+        "https://openalex.org/W2012483332",
+        "https://openalex.org/W2016615225",
+        "https://openalex.org/W2027150345",
+        "https://openalex.org/W2028916192",
+        "https://openalex.org/W2029086021",
+        "https://openalex.org/W2031227553",
+        "https://openalex.org/W2031781971",
+        "https://openalex.org/W2032967567",
+        "https://openalex.org/W2033279061",
+        "https://openalex.org/W2033523743",
+        "https://openalex.org/W2033553696",
+        "https://openalex.org/W2035618305",
+        "https://openalex.org/W2037464735",
+        "https://openalex.org/W2043354554",
+        "https://openalex.org/W2044367555",
+        "https://openalex.org/W2045106437",
+        "https://openalex.org/W2047653715",
+        "https://openalex.org/W2054035015",
+        "https://openalex.org/W2058042202",
+        "https://openalex.org/W2058253861",
+        "https://openalex.org/W2059527510",
+        "https://openalex.org/W2059828897",
+        "https://openalex.org/W2064418915",
+        "https://openalex.org/W2065801959",
+        "https://openalex.org/W2081496229",
+        "https://openalex.org/W2090330117",
+        "https://openalex.org/W2102733493",
+        "https://openalex.org/W2104005232",
+        "https://openalex.org/W2108166391",
+        "https://openalex.org/W2116265561",
+        "https://openalex.org/W2120772590",
+        "https://openalex.org/W2128295200",
+        "https://openalex.org/W2132257581",
+        "https://openalex.org/W2136963255",
+        "https://openalex.org/W2138207763",
+        "https://openalex.org/W2150726053",
+        "https://openalex.org/W2152509794",
+        "https://openalex.org/W2157122261",
+        "https://openalex.org/W2161724835",
+        "https://openalex.org/W2163856330",
+        "https://openalex.org/W2164386538",
+        "https://openalex.org/W2172206411",
+        "https://openalex.org/W2179438025",
+        "https://openalex.org/W2236581178",
+        "https://openalex.org/W2283127173",
+        "https://openalex.org/W2472139364",
+        "https://openalex.org/W2500424177",
+        "https://openalex.org/W2526516762",
+        "https://openalex.org/W2550156076",
+        "https://openalex.org/W2587371317",
+        "https://openalex.org/W2604287073",
+        "https://openalex.org/W2625006025",
+        "https://openalex.org/W2736695934",
+        "https://openalex.org/W2765426964",
+        "https://openalex.org/W2766376242",
+        "https://openalex.org/W2767227539",
+        "https://openalex.org/W2803271184",
+        "https://openalex.org/W2804430027",
+        "https://openalex.org/W2807271205",
+        "https://openalex.org/W2883912013",
+        "https://openalex.org/W2884388698",
+        "https://openalex.org/W2895375285",
+        "https://openalex.org/W2901909281",
+        "https://openalex.org/W2909499603",
+        "https://openalex.org/W2927198860",
+        "https://openalex.org/W2928776889",
+        "https://openalex.org/W2948824557",
+        "https://openalex.org/W2954042878",
+        "https://openalex.org/W2957083898",
+        "https://openalex.org/W2959348635",
+        "https://openalex.org/W2964849163",
+        "https://openalex.org/W2965409061",
+        "https://openalex.org/W2971813506",
+        "https://openalex.org/W2972348040",
+        "https://openalex.org/W2984662448",
+        "https://openalex.org/W2987688991",
+        "https://openalex.org/W2989030476",
+        "https://openalex.org/W2997022986",
+        "https://openalex.org/W3010197333",
+        "https://openalex.org/W3012837804",
+        "https://openalex.org/W3012951464",
+        "https://openalex.org/W3029925555",
+        "https://openalex.org/W3041555636",
+        "https://openalex.org/W3083583257",
+        "https://openalex.org/W3091811702",
+        "https://openalex.org/W3111455366",
+        "https://openalex.org/W3120774529",
+        "https://openalex.org/W3123875011",
+        "https://openalex.org/W3133341622",
+        "https://openalex.org/W3135181174",
+        "https://openalex.org/W3135538371",
+        "https://openalex.org/W3136051127",
+        "https://openalex.org/W3174019151",
+        "https://openalex.org/W3176917647",
+        "https://openalex.org/W3201333677",
+        "https://openalex.org/W3215491415",
+        "https://openalex.org/W4200111125",
+        "https://openalex.org/W4200484901",
+        "https://openalex.org/W4205367149",
+        "https://openalex.org/W4214827802",
+        "https://openalex.org/W4281738837",
+        "https://openalex.org/W4282833336",
+        "https://openalex.org/W4291926463",
+        "https://openalex.org/W4295591672",
+        "https://openalex.org/W4296034722",
+        "https://openalex.org/W4310117828",
+        "https://openalex.org/W4313362582",
+        "https://openalex.org/W4317929937",
+        "https://openalex.org/W4372332501",
+        "https://openalex.org/W4381546159",
+        "https://openalex.org/W4388013945",
+        "https://openalex.org/W4392982918",
+        "https://openalex.org/W4393150516",
+        "https://openalex.org/W4399731899",
+        "https://openalex.org/W4400349926",
+        "https://openalex.org/W4401616858",
+        "https://openalex.org/W4401728736",
+        "https://openalex.org/W4402883716",
+        "https://openalex.org/W4404374439",
+        "https://openalex.org/W4407363548",
+        "https://openalex.org/W4407392474",
+        "https://openalex.org/W4408923188",
+        "https://openalex.org/W4408927618",
+        "https://openalex.org/W4414453008",
+        "https://openalex.org/W4415882933",
+        "https://openalex.org/W7117489876",
+        "https://openalex.org/W7119578722",
+        "https://openalex.org/W7125829902",
+        "https://openalex.org/W7165783902",
+        "https://openalex.org/W7166873250"
+      ],
+      "related_works": [
+        "https://openalex.org/W4402883716",
+        "https://openalex.org/W4321189231",
+        "https://openalex.org/W4388013945",
+        "https://openalex.org/W2972348040",
+        "https://openalex.org/W2003457542",
+        "https://openalex.org/W2008820732",
+        "https://openalex.org/W3207217530",
+        "https://openalex.org/W2106641847",
+        "https://openalex.org/W2807271205",
+        "https://openalex.org/W2766376242"
+      ],
+      "abstract_inverted_index": {
+        "Apelin": [
+          0,
+          39,
+          103,
+          138,
+          140,
+          186
+        ],
+        "is": [
+          1,
+          41
+        ],
+        "a": [
+          2,
+          128,
+          134,
+          175,
+          189,
+          202,
+          224
+        ],
+        "pleiotropic": [
+          3
+        ],
+        "peptide": [
+          4,
+          216
+        ],
+        "hormone": [
+          5,
+          217
+        ],
+        "with": [
+          6,
+          86
+        ],
+        "established": [
+          7
+        ],
+        "roles": [
+          8
+        ],
+        "in": [
+          9,
+          34,
+          71,
+          79,
+          155,
+          179
+        ],
+        "cardiovascular": [
+          10
+        ],
+        "function,": [
+          11
+        ],
+        "angiogenesis,": [
+          12
+        ],
+        "and": [
+          13,
+          21,
+          30,
+          43,
+          50,
+          56,
+          62,
+          83,
+          100,
+          119,
+          160,
+          163,
+          171,
+          195,
+          198,
+          222,
+          235
+        ],
+        "metabolism,": [
+          14
+        ],
+        "but": [
+          15
+        ],
+        "its": [
+          16,
+          228
+        ],
+        "contribution": [
+          17
+        ],
+        "to": [
+          18,
+          219,
+          231
+        ],
+        "neuroendocrine": [
+          19,
+          180,
+          220
+        ],
+        "development": [
+          20,
+          61,
+          194,
+          221
+        ],
+        "function": [
+          22
+        ],
+        "remains": [
+          23
+        ],
+        "poorly": [
+          24
+        ],
+        "understood.": [
+          25
+        ],
+        "Here,": [
+          26
+        ],
+        "using": [
+          27
+        ],
+        "genetic": [
+          28
+        ],
+        "loss-of-function": [
+          29
+        ],
+        "inducible": [
+          31
+        ],
+        "gain-of-function": [
+          32
+        ],
+        "approaches": [
+          33
+        ],
+        "zebrafish,": [
+          35
+        ],
+        "we": [
+          36
+        ],
+        "show": [
+          37
+        ],
+        "that": [
+          38,
+          206
+        ],
+        "signaling": [
+          40,
+          187,
+          218
+        ],
+        "dosage-sensitive": [
+          42,
+          190
+        ],
+        "required": [
+          44
+        ],
+        "for": [
+          45,
+          177,
+          226
+        ],
+        "normal": [
+          46
+        ],
+        "development,": [
+          47,
+          109
+        ],
+        "reproductive": [
+          48
+        ],
+        "capacity,": [
+          49
+        ],
+        "physiological": [
+          51
+        ],
+        "homeostasis.": [
+          52
+        ],
+        "Both": [
+          53,
+          98
+        ],
+        "apelin": [
+          54,
+          57,
+          156
+        ],
+        "deficiency": [
+          55
+        ],
+        "overexpression": [
+          58
+        ],
+        "disrupted": [
+          59,
+          105
+        ],
+        "embryonic": [
+          60
+        ],
+        "reduced": [
+          63,
+          69
+        ],
+        "adult": [
+          64,
+          88
+        ],
+        "lifespan,": [
+          65
+        ],
+        "while": [
+          66
+        ],
+        "exhibiting": [
+          67
+        ],
+        "markedly": [
+          68
+        ],
+        "fertility": [
+          70
+        ],
+        "both": [
+          72
+        ],
+        "sexes.": [
+          73
+        ],
+        "Transcriptomic": [
+          74,
+          123
+        ],
+        "profiling": [
+          75
+        ],
+        "revealed": [
+          76
+        ],
+        "broad": [
+          77
+        ],
+        "changes": [
+          78
+        ],
+        "neuroendocrine,": [
+          80
+        ],
+        "hormonal,": [
+          81
+        ],
+        "stress-response,": [
+          82
+        ],
+        "inflammatory": [
+          84
+        ],
+        "genes": [
+          85
+        ],
+        "young": [
+          87
+        ],
+        "mutant": [
+          89
+        ],
+        "expression": [
+          90,
+          141,
+          144
+        ],
+        "profiles": [
+          91
+        ],
+        "resembling": [
+          92
+        ],
+        "those": [
+          93
+        ],
+        "of": [
+          94,
+          102,
+          137,
+          192
+        ],
+        "aged": [
+          95
+        ],
+        "wild-type": [
+          96
+        ],
+        "fish.": [
+          97
+        ],
+        "loss": [
+          99
+        ],
+        "excess": [
+          101
+        ],
+        "also": [
+          104
+        ],
+        "hypothalamic-pituitary-thyroid": [
+          106
+        ],
+        "(HPT)": [
+          107
+        ],
+        "axis": [
+          108,
+          211
+        ],
+        "reducing": [
+          110
+        ],
+        "hypothalamic": [
+          111,
+          159
+        ],
+        "thyrotropin-releasing": [
+          112
+        ],
+        "hormone-expressing": [
+          113
+        ],
+        "cells,": [
+          114
+        ],
+        "pituitary": [
+          115,
+          161,
+          172
+        ],
+        "gonadotropic": [
+          116
+        ],
+        "cell": [
+          117
+        ],
+        "populations,": [
+          118
+        ],
+        "thyroid": [
+          120,
+          164,
+          170
+        ],
+        "gland": [
+          121
+        ],
+        "volume.": [
+          122,
+          165
+        ],
+        "analyses": [
+          124
+        ],
+        "identified": [
+          125
+        ],
+        "atoh8,": [
+          126
+        ],
+        "encoding": [
+          127
+        ],
+        "basic": [
+          129
+        ],
+        "helix-loop-helix": [
+          130
+        ],
+        "transcription": [
+          131
+        ],
+        "factor,": [
+          132
+        ],
+        "as": [
+          133,
+          188,
+          201
+        ],
+        "candidate": [
+          135
+        ],
+        "effector": [
+          136,
+          205
+        ],
+        "signaling.": [
+          139
+        ],
+        "increased": [
+          142
+        ],
+        "atoh8": [
+          143,
+          149,
+          167
+        ],
+        "during": [
+          145
+        ],
+        "early": [
+          146
+        ],
+        "embryogenesis,": [
+          147
+        ],
+        "whereas": [
+          148
+        ],
+        "mRNA": [
+          150
+        ],
+        "partially": [
+          151,
+          207
+        ],
+        "rescued": [
+          152
+        ],
+        "developmental": [
+          153
+        ],
+        "defects": [
+          154
+        ],
+        "mutants,": [
+          157
+        ],
+        "including": [
+          158
+        ],
+        "markers,": [
+          162
+        ],
+        "Conversely,": [
+          166
+        ],
+        "crispants": [
+          168
+        ],
+        "displayed": [
+          169
+        ],
+        "abnormalities,": [
+          173
+        ],
+        "supporting": [
+          174
+        ],
+        "role": [
+          176
+        ],
+        "Atoh8": [
+          178,
+          200
+        ],
+        "development.": [
+          181
+        ],
+        "Together,": [
+          182
+        ],
+        "these": [
+          183
+        ],
+        "findings": [
+          184
+        ],
+        "establish": [
+          185
+        ],
+        "regulator": [
+          191
+        ],
+        "zebrafish": [
+          193
+        ],
+        "tissue": [
+          196
+        ],
+        "homeostasis": [
+          197
+        ],
+        "identify": [
+          199
+        ],
+        "functional": [
+          203
+        ],
+        "downstream": [
+          204
+        ],
+        "mediates": [
+          208
+        ],
+        "Apelin-dependent": [
+          209
+        ],
+        "HPT": [
+          210
+        ],
+        "formation.": [
+          212
+        ],
+        "This": [
+          213
+        ],
+        "work": [
+          214
+        ],
+        "links": [
+          215
+        ],
+        "provides": [
+          223
+        ],
+        "framework": [
+          225
+        ],
+        "investigating": [
+          227
+        ],
+        "broader": [
+          229
+        ],
+        "contributions": [
+          230
+        ],
+        "vertebrate": [
+          232
+        ],
+        "physiology,": [
+          233
+        ],
+        "reproduction": [
+          234
+        ],
+        "aging.": [
+          236
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7225155145",
+      "counts_by_year": [],
+      "updated_date": "2026-12-08T11:01:30.141942",
+      "created_date": "2026-11-04T00:00:00"
+    }
+  ],
+  "group_by": []
+}

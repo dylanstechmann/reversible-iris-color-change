@@ -1,0 +1,66 @@
+{
+  "attempt_number": 1,
+  "child_failure": null,
+  "child_result": null,
+  "finished_at_utc": "2026-12-17T03:01:38.387507+00:00",
+  "pdb_id": "7D2V",
+  "prediction_cif": null,
+  "reason": "wall_timeout",
+  "seed": 20261220,
+  "slot_id": "7D2V_seed20261220",
+  "started_at_utc": "2026-12-17T02:31:34.319737+00:00",
+  "status": "technical_failure",
+  "target": "BACE1",
+  "technical_failure": true,
+  "wall_seconds": 1804.0012880709837,
+  "wrapper": {
+    "command": [
+      "/tmp/bace-esmfold2-provision-2026-12-17/env/esmfold2/bin/python",
+      "/tmp/bace-esmfold2-bace-run-2026-12-17/scripts/bace_runner.py",
+      "--target",
+      "7D2V",
+      "--seed",
+      "20261220",
+      "--slot-id",
+      "7D2V_seed20261220",
+      "--out-dir",
+      "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D2V_seed20261220"
+    ],
+    "elapsed_seconds": 1801.6022295940202,
+    "finished_at_utc": "2026-12-17T03:01:38.170017+00:00",
+    "last_status": {
+      "RssAnon": 14878470144,
+      "VmHWM": 29037039616,
+      "VmPeak": 52448768000,
+      "VmRSS": 23435317248,
+      "VmSize": 50231128064
+    },
+    "limits": {
+      "poll_seconds": 0.25,
+      "rlimit_as_bytes": 68719476736,
+      "rss_anon_bytes": 27917287424,
+      "rss_total_bytes": 36507222016,
+      "wall_seconds": 1800.0
+    },
+    "log": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D2V_seed20261220/run.log",
+    "memory_limit_exceeded": false,
+    "peak_rss_anon_bytes": 17242587136,
+    "peak_vm_peak_bytes": 52448768000,
+    "peak_vm_rss_bytes": 29032583168,
+    "pid": 15647,
+    "returncode": -15,
+    "schema": "bounded-run/1",
+    "started_at_utc": "2026-12-17T02:31:36.567826+00:00",
+    "terminated_at_elapsed_s": 1800.085048525012,
+    "terminated_at_utc": "2026-12-17T03:01:36.657048+00:00",
+    "terminated_reason": "wall_timeout",
+    "timed_out": true,
+    "trigger_status": {
+      "RssAnon": 14878470144,
+      "VmHWM": 29037039616,
+      "VmPeak": 52448768000,
+      "VmRSS": 23435317248,
+      "VmSize": 50231128064
+    }
+  }
+}

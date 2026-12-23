@@ -1,0 +1,70 @@
+Starting mmtbx.reduce2
+on Fri Dec 18 00:11:10 2026 by vscode
+===============================================================================
+
+Processing files:
+-------------------------------------------------------------------------------
+
+  Found model, /tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/refined.cif
+
+Processing PHIL parameters:
+-------------------------------------------------------------------------------
+
+  Adding command-line PHIL:
+  -------------------------
+    approach=add
+    ignore_missing_restraints=False
+    output.write_files=False
+    verbosity=0
+
+Final processed PHIL parameters:
+-------------------------------------------------------------------------------
+  data_manager {
+    model {
+      file = "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/refined.cif"
+    }
+    default_model = "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/refined.cif"
+  }
+  verbosity = 0
+  output {
+    write_files = False
+  }
+
+
+Starting job
+===============================================================================
+Writing model output to refinedH.cif
+
+                       ----------Loading Model----------                       
+
+
+                      ----------Adding Hydrogens----------                     
+
+Number of hydrogen atoms added to the input model: 2903 
+
+
+H atoms not placed: 6 H, 6 residues
+  link: 6 H, 6 residues: CYS A 159, CYS A 218, CYS A 270, ...
+  Full list: see the description file.
+
+IUPAC renaming of symmetric side-chain atoms: 3 residue(s) (the names of equivalent atoms are exchanged)
+  PHE A 69: CD1/CD2, CE1/CE2
+  TYR A 127: CD1/CD2, CE1/CE2
+  PHE A 341: CD1/CD2, CE1/CE2
+
+
+                         ----------Optimizing----------                        
+
+
+Suggested flips (add_flip_movers=False, none made): 1 (listed in the description file)
+  Use add_flip_movers=True to apply them.
+
+                       ----------Writing output----------                      
+
+
+peak memory: 220.7 MB
+
+===============================================================================
+Job complete
+usr+sys time: 8.44 seconds
+wall clock time: 8.44 seconds

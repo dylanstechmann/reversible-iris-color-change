@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:05:04.613176+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "bis(4-hydroxybenzyl)sulfide T1 tyrosinase zebrafish route toxicity",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "c9dc1dceae73bda6158b9db8ab91a649894f5ce6c93da95f8c192407972ffa49",
+      "bytes": 4204
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "81329595752c305f1468a6d704b332df8e348ac21929747799f4787418b4a489",
+      "bytes": 273
+    },
+    "europepmc.json": {
+      "sha256": "43e71b768c299836ba4f65d0d689ab0a6021cdbcc769b1103545a47beb2eed3b",
+      "bytes": 295
+    },
+    "openalex.json": {
+      "sha256": "e0ec7c88f0572010e8c8d080deb86af415f0826f7b313559dc319feb857941b0",
+      "bytes": 82868
+    },
+    "parameters.json": {
+      "sha256": "494cf325c45383a9b146b09253cca14d6aaae683b6f1e4d47258ccc4ea36e4e7",
+      "bytes": 294
+    },
+    "pubmed.json": {
+      "sha256": "080fac2f1ea9b05a56435a5a51e3ee51e19daaeb8a64411771456ade8ec4600a",
+      "bytes": 3168
+    },
+    "result.json": {
+      "sha256": "ed8f52c41debc29fabc448be7ce8935b6ec25c4cc552b9a2bf1582dec2898ed5",
+      "bytes": 1937
+    },
+    "submission.json": {
+      "sha256": "c9dc1dceae73bda6158b9db8ab91a649894f5ce6c93da95f8c192407972ffa49",
+      "bytes": 4204
+    }
+  }
+}

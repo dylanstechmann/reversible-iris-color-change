@@ -1,0 +1,19 @@
+{
+  "schema": "reversible-iris-color-change/wave18-altloc-derive-level-coverage-correction/1",
+  "date": "2026-12-18",
+  "superseded_commit": "fe84dcf6d5381103c61c98b54ddda88472a57b1a",
+  "superseded_receipt_sha256": "cd4c3df0816cb6b029c77ae77a3a92e5bc82e318317c8feb3ee5e376f36afeec",
+  "preserved_implementation": "analysis/wave18-review-history-2026-12-18/pre-derive-coverage-review",
+  "finding": "Claimed Cartesian regressions still injected pre-paired OG bounds into helper functions instead of exercising derive_analysis bound construction",
+  "correction": "Drive synthetic positive-occupancy anchor records with controlled near/far positions through the actual derive_analysis bound constructor in both focused tests and the verifier mutation suite; assert memberships, per-pair classifications/cleared counts and overall classification",
+  "regressions": [
+    "all four 2x2 pairs clear",
+    "AA/BB clear but AB overlap produces UNKNOWN",
+    "unmatched N:A/C:B evaluated",
+    "blank one-pair unchanged",
+    "former last-pair overwrite would lose memberships and fail"
+  ],
+  "production_scientific_outputs_unchanged": true,
+  "outcomes": {"A176-182": "UNKNOWN", "A286-287": "UNKNOWN", "A323-329": "UNKNOWN", "derivative_blocker_count": 19},
+  "model_or_docking_action": false
+}

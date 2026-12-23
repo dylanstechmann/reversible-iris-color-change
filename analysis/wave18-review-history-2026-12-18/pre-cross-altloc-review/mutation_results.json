@@ -1,0 +1,212 @@
+{
+  "schema": "reversible-iris-color-change/bace-wave18-mutation-results/1",
+  "baseline_verification_ok": true,
+  "case_count": 26,
+  "passed_count": 26,
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "straight_graph_and_internal_peptide",
+      "detected": true,
+      "evidence": "15 named heavy atoms and the exact A286:C-A287:N peptide edge",
+      "passed": true
+    },
+    {
+      "case": "terminal_peptide_connections",
+      "detected": true,
+      "evidence": "N-flank carbonyl-C-to-first-N and last-C-to-C-flank-N connections are explicit",
+      "passed": true
+    },
+    {
+      "case": "branched_graph_and_proline_ring",
+      "detected": true,
+      "evidence": "40 atoms including VAL branches and PRO CD-N ring closure",
+      "passed": true
+    },
+    {
+      "case": "both_direction_shortest_paths",
+      "detected": true,
+      "evidence": "N and C directional weighted distances differ and match exact graph expectations",
+      "passed": true
+    },
+    {
+      "case": "off_by_one_residue_edge",
+      "detected": true,
+      "evidence": "nonconsecutive residue input fails closed",
+      "passed": true
+    },
+    {
+      "case": "sidechain_and_attached_H_coverage",
+      "detected": true,
+      "evidence": "97 named standard attached hydrogens are covered by their 104 parent balls",
+      "passed": true
+    },
+    {
+      "case": "zero_occupancy_anchor",
+      "detected": true,
+      "evidence": "zero occupancy is not observed and yields no valid anchor",
+      "passed": true
+    },
+    {
+      "case": "mixed_altloc_anchor",
+      "detected": true,
+      "evidence": "mixed blank/alternate anchor is rejected rather than averaged",
+      "passed": true
+    },
+    {
+      "case": "partial_or_missing_anchor",
+      "detected": true,
+      "evidence": "missing immediate anchor fails closed",
+      "passed": true
+    },
+    {
+      "case": "nonfinite_anchor",
+      "detected": true,
+      "evidence": "NaN anchor coordinates fail closed",
+      "passed": true
+    },
+    {
+      "case": "face_box_distance",
+      "detected": true,
+      "evidence": "face clamp and exact 2.0 A distance",
+      "passed": true
+    },
+    {
+      "case": "edge_box_distance",
+      "detected": true,
+      "evidence": "edge clamp and sqrt(13) distance",
+      "passed": true
+    },
+    {
+      "case": "corner_box_distance",
+      "detected": true,
+      "evidence": "corner clamp and sqrt(50) distance",
+      "passed": true
+    },
+    {
+      "case": "tangent_NaN_and_positive_margins",
+      "detected": true,
+      "evidence": "tangent is not positive; NaN is UNKNOWN_INVALID; strictly positive certifies",
+      "passed": true
+    },
+    {
+      "case": "disconnected_graph_UNKNOWN",
+      "detected": true,
+      "evidence": "disconnected graph yields no finite path and cannot certify",
+      "passed": true
+    },
+    {
+      "case": "nonstandard_residue_UNKNOWN",
+      "detected": true,
+      "evidence": "nonstandard residue inventory fails closed rather than being guessed",
+      "passed": true
+    },
+    {
+      "case": "raw_template_acidic_and_polar_H",
+      "detected": true,
+      "evidence": "raw GLU OE2-HE2 and TYR CZ-OH/OH-HH bonds validate every named-H inventory; A286=12, A323=46, TYR329=9",
+      "passed": true
+    },
+    {
+      "case": "coherent_altloc_one_clears_other_overlap",
+      "detected": true,
+      "evidence": "A clears/B overlaps yields UNKNOWN; both clear selects the worst coherent margin",
+      "passed": true
+    },
+    {
+      "case": "radius_tamper",
+      "detected": true,
+      "semantic_error": "independently recomputed analysis_results drift",
+      "passed": true
+    },
+    {
+      "case": "box_size_tamper",
+      "detected": true,
+      "semantic_error": "independently recomputed analysis_results drift",
+      "passed": true
+    },
+    {
+      "case": "box_center_tamper",
+      "detected": true,
+      "semantic_error": "independently recomputed analysis_results drift",
+      "passed": true
+    },
+    {
+      "case": "tolerance_tamper",
+      "detected": true,
+      "semantic_error": "independently recomputed analysis_results drift",
+      "passed": true
+    },
+    {
+      "case": "swapped_anchor_identity",
+      "detected": true,
+      "semantic_error": "independently recomputed analysis_results drift",
+      "passed": true
+    },
+    {
+      "case": "omitted_atom_UNKNOWN",
+      "detected": true,
+      "semantic_error": "independently recomputed analysis_results drift",
+      "passed": true
+    },
+    {
+      "case": "other_blocker_tamper",
+      "detected": true,
+      "semantic_error": "independently recomputed derivative blocker drift",
+      "passed": true
+    },
+    {
+      "case": "control_clearance_tamper",
+      "detected": true,
+      "evidence": "A176-182 control cannot be promoted without independent proof",
+      "passed": true
+    }
+  ],
+  "semantic_mutations": [
+    {
+      "case": "radius_tamper",
+      "detected": true,
+      "semantic_error": "independently recomputed analysis_results drift",
+      "passed": true
+    },
+    {
+      "case": "box_size_tamper",
+      "detected": true,
+      "semantic_error": "independently recomputed analysis_results drift",
+      "passed": true
+    },
+    {
+      "case": "box_center_tamper",
+      "detected": true,
+      "semantic_error": "independently recomputed analysis_results drift",
+      "passed": true
+    },
+    {
+      "case": "tolerance_tamper",
+      "detected": true,
+      "semantic_error": "independently recomputed analysis_results drift",
+      "passed": true
+    },
+    {
+      "case": "swapped_anchor_identity",
+      "detected": true,
+      "semantic_error": "independently recomputed analysis_results drift",
+      "passed": true
+    },
+    {
+      "case": "omitted_atom_UNKNOWN",
+      "detected": true,
+      "semantic_error": "independently recomputed analysis_results drift",
+      "passed": true
+    },
+    {
+      "case": "other_blocker_tamper",
+      "detected": true,
+      "semantic_error": "independently recomputed derivative blocker drift",
+      "passed": true
+    }
+  ],
+  "raw_sources_modified": false,
+  "historical_artifacts_modified": false,
+  "model_or_docking_action": false
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "reversible-iris-color-change/bace2-donor-census-model-policy/1",
+  "status": "BACE2_DONOR_CENSUS_COMPLETE_NO_MODELING_OR_DOCKING",
+  "executed": false,
+  "atom_origin_vocabulary": [
+    "observed_deposited",
+    "observed_deposited_altloc",
+    "unobserved_not_modeled",
+    "modeled_loop",
+    "modeled_sidechain",
+    "template_derived",
+    "relaxed",
+    "synthetic",
+    "H"
+  ],
+  "atom_level_origin_ledger_required": true,
+  "observed_atoms_fixed_unless_separately_labeled": true,
+  "missing_native_distances": null,
+  "template_coordinates_target_native_by_default": false,
+  "modeled_contacts_native_contact_recovery": false,
+  "conditional_future_model_contract": {
+    "maximum_template_lineages": 2,
+    "modeling_seeds_per_lineage": 3,
+    "modeling_seeds": [
+      20261219,
+      20261220,
+      20261221
+    ],
+    "model_counts": {
+      "7D2V": 6,
+      "7D5B_AA": 6,
+      "7D5B_AB": 6,
+      "7D5B_BA": 6,
+      "7D5B_BB": 6
+    },
+    "absolute_model_cap": 30,
+    "docking_cartesian_expansion_allowed": false,
+    "all_failures_retained": true,
+    "model_spread_retained": true
+  },
+  "serious_loop_and_sidechain_modeling_required": true,
+  "independent_geometry_validation_required": [
+    "topology",
+    "continuity",
+    "closure",
+    "anchors",
+    "bonds",
+    "angles",
+    "chirality",
+    "cis-trans",
+    "Ramachandran",
+    "rotamer",
+    "Cbeta",
+    "all-atom clashes",
+    "ligand",
+    "water",
+    "observed-displacement"
+  ],
+  "independent_MolProbity_or_PHENIX_class_validator_required": true,
+  "package_installation_alone_activates_modeling": false,
+  "activation_requirements": [
+    "validated serious loop/sidechain modeler",
+    "independent MolProbity/PHENIX-class geometry validator",
+    "explicit template and atom-origin ledgers",
+    "multiple states and failure/spread retention",
+    "separate modeling authorization and validation review"
+  ],
+  "generated_models": [],
+  "generated_model_count": 0,
+  "eligible_state_count": 0,
+  "candidate_promotion_allowed": false,
+  "wave14_policy_sha256": "c6442c8b47efa3c7db3eb10d60823fdb8dc0807e827abf0a9bd45e2828460e82",
+  "atom_complete_donor_coordinates_are_validated_native_like_templates": false,
+  "donor_atoms_copied_to_target_models": false,
+  "native_contact_recovery_inferred": false,
+  "model_accounting": {
+    "consumed_total": 10,
+    "global_model_cap": 30,
+    "remaining_global_cap": 20,
+    "new_wave17_models": 0
+  },
+  "next_modeling_scope": "not_authorized"
+}

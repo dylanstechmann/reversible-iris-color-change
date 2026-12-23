@@ -1,0 +1,44 @@
+{
+  "cell_context": {
+    "cell_type": "Uveal_Melanocyte_vs_Iris_PPE_Iris_APE_Iris_Fibro",
+    "donor_or_line_id": "GSE199013-57422-nuclei-6-overlapping-donor-labels-not-independent",
+    "species": "Homo sapiens",
+    "tissue": "adult_human_iris_anterior_stroma_vs_posterior_IPE"
+  },
+  "decoder_dataset": "GSE199013_CZI_9a281de7_57422_adult_iris_nuclei_decoder_placeholder",
+  "dose_or_condition": "Predeclared Phase-1 ladders: KT-939 0.036-3.6 uM, Thiamidol 0.13-13 uM, Ampyrone 0.67 mM EC50 bracket, TPC2-A1-P 1.05-105 uM exploratory vs DMSO vehicle",
+  "genes": [
+    "DCT",
+    "EDNRB",
+    "HERC2",
+    "ITCH",
+    "MITF",
+    "MLANA",
+    "OCA2",
+    "OPTN",
+    "PMEL",
+    "PTGFR",
+    "PTK2",
+    "RCHY1",
+    "SLC24A5",
+    "SLC45A2",
+    "TBK1",
+    "TPCN2",
+    "TYR",
+    "TYRP1"
+  ],
+  "model": "google/cellgemma-e4b",
+  "negative_control_panel": [
+    "GSE199013_posterior_IPE_Iris_PPE_15583_and_Iris_APE_9417_non_stromal_specificity_control",
+    "GSE199013_Iris_Fibro_11909_stromal_paracrine_PTGFR_non_melanocyte_control",
+    "GSE199013_Iris_Sphincter_1286_pupil_muscle_DCT_MITF_off_target_control",
+    "DMSO_vehicle_unperturbed_melanocyte_baseline_no_cross_donor_or_cross_scenario_pooling",
+    "overlapping_donor_label_leakage_guard_6_GSE199013_labels_are_not_6_independent_donors"
+  ],
+  "notes": "Offline in_silico_or_synthetic_only dry-run fixture anchored to GSE199013 (analysis/iris-atlas-run-2026-10-17/summary.json; 57,422 nuclei: Uveal_Melanocyte 17,811 vs Iris_PPE 15,583, Iris_APE 9,417, Iris_Fibro 11,909; 6 overlapping donor labels are NOT independent biological replicates) across the 18-gene iris pigment/selectivity panel and Phase-1 compounds KT-939, Thiamidol, Ampyrone, TPC2-A1-P. No commercial human anterior iris stromal melanocyte line exists. G0..G7 not_met; owner_thresholds_confirmed=false; committed_spend_usd=0; quotes_sent=0; human_intervention_authorized=false; confirmatory_claim_allowed=false; old_fraction_isotope_tracking_substituted=false; zero aging-hallmark or longevity claims.",
+  "perturbation_label": "KT-939_vs_Thiamidol_vs_Ampyrone_vs_TPC2-A1-P_iris_melanocyte_triage_panel",
+  "perturbation_type": "small_molecule",
+  "request_id": "cellgemma-iris-stromal-melanocyte-v1",
+  "schema_version": "cellgemma-perturbation-request/1",
+  "target_repo": "iris-color-without-contacts"
+}

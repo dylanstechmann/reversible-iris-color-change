@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T08:07:15.912591+00:00",
+  "parameters": {
+    "kind": "compound",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "verubecestat",
+    "threshold": 90,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "2026.09.3"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "594e3707add1ed219c17a6671540e6480ff187b3692d19c02a0a60bf0f0087f3",
+      "bytes": 4479
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "bbe55fd57546eb4bbefcebf576d91212efcd54db7381d9fb7bef077c6633e13a",
+      "bytes": 255
+    },
+    "parameters.json": {
+      "sha256": "89b7ffe3303d696d07901d0e5dcb03fab5e57e1fc11f4fa20531bcf6df0d9356",
+      "bytes": 177
+    },
+    "pubchem-51352361.png": {
+      "sha256": "9d2eff045ed3b701aaa91ec7c812e118a998b43d3e42927a83b29ad6581b70a1",
+      "bytes": 17012
+    },
+    "pubchem-reference.json": {
+      "sha256": "a6f92a6156f3c08147bb468215773fb104bea50016e162999d13bb0f69a8fd5f",
+      "bytes": 537
+    },
+    "result.json": {
+      "sha256": "b17a41537d4fefa26ef5bb072613b8f660e3bcc041d7d5abbd57075d41caed2d",
+      "bytes": 1483
+    },
+    "submission.json": {
+      "sha256": "594e3707add1ed219c17a6671540e6480ff187b3692d19c02a0a60bf0f0087f3",
+      "bytes": 4479
+    }
+  }
+}

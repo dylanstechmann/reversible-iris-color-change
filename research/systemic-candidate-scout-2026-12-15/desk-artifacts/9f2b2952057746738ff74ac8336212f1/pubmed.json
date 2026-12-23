@@ -1,0 +1,37 @@
+{
+  "search": {
+    "header": {
+      "type": "esearch",
+      "version": "0.3"
+    },
+    "esearchresult": {
+      "count": "0",
+      "retmax": "0",
+      "retstart": "0",
+      "idlist": [],
+      "translationset": [
+        {
+          "from": "thiamidol",
+          "to": "\"thiamidol\"[Supplementary Concept] OR \"thiamidol\"[All Fields]"
+        },
+        {
+          "from": "ocular",
+          "to": "\"ocular\"[All Fields] OR \"oculars\"[All Fields]"
+        },
+        {
+          "from": "eye iris",
+          "to": "\"iris\"[MeSH Terms] OR \"iris\"[All Fields] OR (\"eye\"[All Fields] AND \"iris\"[All Fields]) OR \"eye iris\"[All Fields]"
+        }
+      ],
+      "querytranslation": "(\"thiamidol\"[Supplementary Concept] OR \"thiamidol\"[All Fields]) AND \"KT-939\"[All Fields] AND (\"ocular\"[All Fields] OR \"oculars\"[All Fields]) AND (\"iris\"[MeSH Terms] OR \"iris\"[All Fields] OR (\"eye\"[All Fields] AND \"iris\"[All Fields]) OR \"eye iris\"[All Fields])",
+      "warninglist": {
+        "phrasesignored": [],
+        "quotedphrasesnotfound": [],
+        "outputmessages": [
+          "No items found."
+        ]
+      }
+    }
+  },
+  "summaries": {}
+}

@@ -1,0 +1,22 @@
+{
+  "chiral_centers": [
+    {
+      "chiral_tag": "CHI_TETRAHEDRAL_CCW",
+      "cip": "R",
+      "idx": 1,
+      "name": "C2"
+    }
+  ],
+  "chirality_center_count": 1,
+  "expected_isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+  "formula": "C17H17F2N5O3S",
+  "isomeric_inchikey_from_predicted_3d": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+  "isomeric_inchikey_matches_expected": true,
+  "observed_atom_count": 28,
+  "observed_atom_names_match_ccd": true,
+  "prediction": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261220/prediction.cif",
+  "schema": "bace-ligand-rdkit-validation/1",
+  "slot_id": "7D5B_seed20261220",
+  "smiles_from_predicted_3d": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O",
+  "status": "passed"
+}

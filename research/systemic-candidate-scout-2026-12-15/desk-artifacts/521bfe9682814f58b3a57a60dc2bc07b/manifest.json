@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T03:29:05.388675+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "imatinib systemic hypopigmentation",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "ec25e9b1182a2c2a4f6b4bc0d7e6fafab2519f6efedc7c95c4f27ae9796608eb",
+      "bytes": 4172
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "a23b89e60af00cc8b579590e2f656b07b2db6412bdb58694b4366c27f87bd28f",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "b3b47851ea286d7c998015cdb9877cfdd6c798de304b98e1f5c1aab2f37eff56",
+      "bytes": 87808
+    },
+    "openalex.json": {
+      "sha256": "698e5cdffda3a73707aac7e2400859889d5e34559e9d14ecdfcd9523b9e049f1",
+      "bytes": 318180
+    },
+    "parameters.json": {
+      "sha256": "32835c9ea001fbf872926561d703cca559ba00901034dc6048161047f4f29e75",
+      "bytes": 262
+    },
+    "pubmed.json": {
+      "sha256": "99cfcebc5f37e4cb8018d0917d3dd60c62bedb89620c5c5ee3b0b74c1f11938f",
+      "bytes": 4357
+    },
+    "result.json": {
+      "sha256": "8b4825bd9b65f6376c96186bedf859996a5fa9600d1c69ef861cbc5bc1f61fb2",
+      "bytes": 26419
+    },
+    "submission.json": {
+      "sha256": "ec25e9b1182a2c2a4f6b4bc0d7e6fafab2519f6efedc7c95c4f27ae9796608eb",
+      "bytes": 4172
+    }
+  }
+}

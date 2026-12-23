@@ -1,0 +1,69 @@
+{
+  "schema": "reversible-iris-color-change/bace-wave19-gap-noninterference/1",
+  "wave18_receipt_sha256": "1616791f83feb373285ea9afa74f284062f193766e9794dce5f49994f74f350e",
+  "wave17_receipt_sha256": "7b1bc4d384cdf96b5b98ba007cb1e68e02966e841e24dd5114432777943882dc",
+  "wave13_receipt_sha256": "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe",
+  "gap_count": 3,
+  "residue_count": 16,
+  "heavy_atom_count": 104,
+  "attached_hydrogen_count": 97,
+  "atom_anchor_bound_count": 208,
+  "certified_gap_count": 0,
+  "gap_classifications": {
+    "A176-182": "UNKNOWN",
+    "A286-287": "UNKNOWN",
+    "A323-329": "UNKNOWN"
+  },
+  "gap_outcomes": {
+    "A176-182": {
+      "sequence": "PVAGSGT",
+      "classification": "UNKNOWN",
+      "worst_inflated_clearance_angstrom": null,
+      "worst_atom": null,
+      "heavy_atom_count": 40,
+      "attached_hydrogen_count": 39,
+      "unresolved_control": true
+    },
+    "A286-287": {
+      "sequence": "SE",
+      "classification": "UNKNOWN",
+      "worst_inflated_clearance_angstrom": null,
+      "worst_atom": null,
+      "heavy_atom_count": 15,
+      "attached_hydrogen_count": 12,
+      "unresolved_control": false
+    },
+    "A323-329": {
+      "sequence": "MGAGLNY",
+      "classification": "UNKNOWN",
+      "worst_inflated_clearance_angstrom": null,
+      "worst_atom": null,
+      "heavy_atom_count": 49,
+      "attached_hydrogen_count": 46,
+      "unresolved_control": true
+    }
+  },
+  "all_three_gaps_remain_UNKNOWN": true,
+  "wave18_derivative_blocker_count": 19,
+  "wave13_blockers_remaining": 19,
+  "wave12_tree": {
+    "file_count": 43,
+    "tree_sha256": "d85345f9dcb16218aba04dc0763ec58ee8ab16db0f7fcd1263ae841c5f3a2843"
+  },
+  "wave13_tree": {
+    "file_count": 20,
+    "tree_sha256": "b9637b5a7d992fc6fe394facc45674fedb531e72a6d01f7fd4d481718f95073c"
+  },
+  "wave17_tree": {
+    "file_count": 18,
+    "tree_sha256": "6eb9aec4943f5f622bfa2f407366a1aa7f5d7f366b7fac50e5ccf109033f8ae1"
+  },
+  "wave18_tree": {
+    "file_count": 28,
+    "tree_sha256": "15c21bfdd0e475a924232be84cf19ff77690d5d1d3fc1a21c32b5848c50697d2"
+  },
+  "wave18_analysis_results_sha256": "a96f751614c7f1b675798213f1c666d1888800334f0036066a0d8cb043cea2d6",
+  "wave18_summary_sha256": "288bc7e16bbfdb0ac0032428d4a010b06cfee87816211324b5aaa65da4961dc3",
+  "noninterference": true,
+  "historical_artifacts_modified": false
+}

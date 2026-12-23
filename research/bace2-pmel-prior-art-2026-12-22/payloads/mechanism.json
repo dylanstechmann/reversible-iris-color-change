@@ -1,0 +1,264 @@
+{
+  "records": [
+    {
+      "canonical_title": "BACE2 processes PMEL to form the melanosome amyloid matrix in pigment cells",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.1220748110",
+      "doi_pmid": "doi:10.1073/pnas.1220748110; pmid:23754390",
+      "year": 2013,
+      "evidence_depth": "primary_deep: mouse knockout + human melanoma cells + recombinant biochemistry/EM/rescue",
+      "quality": "high: peer-reviewed PNAS; orthogonal genetic, biochemical, ultrastructural and rescue evidence",
+      "directness": "mechanistic_PMEL_cleavage + pigmentation_phenotype; RPE/skin, no iris endpoint",
+      "model": "C57BL/6 Bace2-/- and Bace1-/- mice; human MNT1 melanoma cells; recombinant PMEL and BACE2",
+      "perturbation": "germline Bace2 KO; BACE2 siRNA (~75% depletion); BACE2 overexpression/rescue; recombinant BACE2; pharmacological inhibition",
+      "measured_outcome": "Bace2-/- but not Bace1-/- mice had a silvery coat; round RPE melanosomes increased 47% vs 29% WT; >80% of skin melanosomes had abnormal melanin deposits. In MNT1, BACE2 siRNA increased Mbeta ~3-fold, decreased CTF 60% and HMB45 fragments 70%, decreased fibrillar stage II/III melanosomes 3-fold and increased round aggregate organelles 6-fold; total melanin was not significantly reduced. BACE2 overexpression lowered Mbeta and restored CTF. BACE2 mRNA was 37-fold above BACE1 in RPE.",
+      "reversibility": "No washout; BACE2 re-expression rescued CTF production in depleted MNT1 cells.",
+      "ocular_relevance": "Establishes BACE2-PMEL cleavage in pigmented RPE; no iris or iris-melanocyte measurement.",
+      "limitations": "MNT1 is a melanoma line; total melanin unchanged after siRNA; constitutive KO; RPE not iris; no in vivo rescue.",
+      "supporting_quote": "... with a threefold decrease in the number of fibrillar stage II and III melanosomes and a sixfold increase in the number of round organelles containing unstructured aggregates ..."
+    },
+    {
+      "canonical_title": "Pharmacological BACE1 and BACE2 inhibition induces hair depigmentation by inhibiting PMEL17 processing in mice",
+      "url": "https://www.nature.com/articles/srep21917",
+      "doi_pmid": "doi:10.1038/srep21917; pmid:26912421",
+      "year": 2016,
+      "evidence_depth": "primary_deep: human/mouse melanocytes + mouse genetics + chronic inhibitor studies + eye histology",
+      "quality": "high: peer-reviewed Scientific Reports; independent replication of BACE2-PMEL and direct in vivo inhibitor data",
+      "directness": "direct_animal_iris_histology + pigmentation_phenotype + ocular_safety",
+      "model": "mouse B16-F0 and human MNT-1 cells; C57BL/6, Bace1-/-, Bace2-/- and APP-transgenic mice",
+      "perturbation": "oral NB-360 dual BACE1/2 inhibitor 20 or 100 umol/kg; BACE2-selective NB-109; BACE1-selective NB-444/NB-480; Bace2 KO",
+      "measured_outcome": "NB-360 blocked PMEL processing and reduced B16-F0 melanin to ~40% of control after 9 days; 24 h exposure had no effect, and 3-day exposure recovered after 6-day withdrawal. In mice, NB-360 caused dose-dependent patchy grey hair after ~2 weeks; 5-day exposure sufficed. Bace2-/- mice had minimal hair-shaft melanin loss (9/16) but reduced iris, ciliary-body and choroid melanin (7/8 males, 3/6 females), with RPE unchanged. Six-week high-dose NB-360 did not alter uveal melanin, retinal thickness or RPE ultrastructure.",
+      "reversibility": "Short in vitro exposure reversible; mouse grey hair persisted after >100-day washout, with black regrowth only after plucking/new hair cycle; KO phenotype persistent.",
+      "ocular_relevance": "Direct animal iris/ciliary/choroid histology after Bace2 KO; short pharmacological test negative for uveal melanin change.",
+      "limitations": "Iris endpoint descriptive rather than quantitative; Bace2-/- mixed background and hair phenotype milder than Rochin; inhibitor eye analysis limited to 6 weeks in one female WT strain; no human iris.",
+      "supporting_quote": "In the eye, changes were observed only in the pigmented uvea structures that consisted of focal areas of thinning of the choroid melanin and reduced melanin in the iris and ciliary body in 7 out of 8 males and 3 out of 6 females analyzed ..."
+    },
+    {
+      "canonical_title": "Reversible and species-specific depigmentation effects of AZD3293, a BACE inhibitor for the treatment of Alzheimer's disease, are related to BACE2 inhibition and confined to epidermis and hair",
+      "url": "https://doi.org/10.14283/jpad.2016.119",
+      "doi_pmid": "doi:10.14283/jpad.2016.119; pmid:29199322",
+      "year": 2016,
+      "evidence_depth": "primary_moderate: multispecies toxicology + human epidermal cells + short human Phase 1",
+      "quality": "moderate-high: peer-reviewed industry safety report; detailed abstract; no iris endpoint",
+      "directness": "pigmentation_safety + reversibility/species specificity; no direct iris endpoint",
+      "model": "Long-Evans rats; Beagle dogs; human epidermal melanocytes/reconstituted epidermis; human Phase 1 n=16",
+      "perturbation": "AZD3293/LY3314814 dual BACE1/2 inhibitor (IC50 0.6/0.9 nM), oral 13-39 weeks; up to 150 mg/day for 12-14 days in humans",
+      "measured_outcome": "Animal depigmentation was confined to skin, hair and mucosa; cellular changes appeared within 1 week and macroscopic changes after >=4 weeks. Full cellular and at least partial macroscopic recovery occurred by 12-week washout. No melanin/morphology changes in human primary melanocytes/epidermis in vitro; no skin melanin change after 12 days up to 150 mg/day in humans.",
+      "reversibility": "Reversible in rats/dogs over 12-week recovery; no human pigment change in short exposure.",
+      "ocular_relevance": "No effects on other pigmented tissues reported; iris not separately assessed. Human data support low short-term pigment liability.",
+      "limitations": "No iris measurement; short human exposure and skin-only biopsy; animal eye exams not detailed in abstract; strong species sensitivity.",
+      "supporting_quote": "Depigmentation in rats and dogs was limited to skin, hair, and mucosa with no effects on other pigmented tissues."
+    },
+    {
+      "canonical_title": "Non-Synonymous variants in premelanosome protein (PMEL) cause ocular pigment dispersion and pigmentary glaucoma",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6452206/",
+      "doi_pmid": "doi:10.1093/hmg/ddy429; pmid:30561643",
+      "year": 2019,
+      "evidence_depth": "primary_deep: human WES/cohort genetics + processing/fibrillogenesis assays + zebrafish CRISPR",
+      "quality": "high: peer-reviewed Human Molecular Genetics; human genetics, cell biology and animal validation",
+      "directness": "human_iris_disease (PDS/PG); no iris-color association",
+      "model": "2 PDS/PG pedigrees; 3 cohorts n=394; HeLa heterologous expression; zebrafish pmela ua5022",
+      "perturbation": "heterozygous rare PMEL missense variants; CRISPR 11-bp pmela deletion",
+      "measured_outcome": "Nine different heterozygous PMEL variants in 13 patients; 5/9 altered processing and 5/9 altered pseudomelanosome fibrils; p.N111S reduced mature Mbeta to ~3% vs 28% WT. Zebrafish pmela transcript fell 20-fold, with global hypopigmentation, enlarged anterior segments, microphthalmia and more spherical eyes by 8 dpf.",
+      "reversibility": "Genetic variants; no treatment/reversal tested.",
+      "ocular_relevance": "Direct human iris pigment-dispersion/glaucoma phenotype and zebrafish anterior-segment abnormality; does not show normal iris-color control.",
+      "limitations": "Rare variants, small families/reduced penetrance; HeLa not iris melanocytes; zebrafish developmental phenotype; no BACE2.",
+      "supporting_quote": "Pigmentary glaucoma (PG) is a common glaucoma subtype that results from release of pigment from the iris, called pigment dispersion syndrome (PDS), and its deposition throughout the anterior chamber of the eye."
+    },
+    {
+      "canonical_title": "Equine Multiple Congenital Ocular Anomalies and Silver Coat Colour Result from the Pleiotropic Effects of Mutant PMEL",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0075639",
+      "doi_pmid": "doi:10.1371/journal.pone.0075639; pmid:24086599",
+      "year": 2013,
+      "evidence_depth": "primary_moderate: equine deep sequencing + clinical phenotyping",
+      "quality": "moderate-high: peer-reviewed PLOS ONE; strong genetic localization but small n and no functional assay",
+      "directness": "direct_animal_iris_developmental phenotype; no iris color",
+      "model": "10 horses: 5 MCOA, 1 Cyst phenotype, 4 unaffected; multiple breeds",
+      "perturbation": "homozygous/heterozygous PMEL Arg625Cys missense",
+      "measured_outcome": "PMEL Arg625Cys segregated with Silver coat and MCOA. Homozygotes had iris stromal hypoplasia, abnormal pectinate ligaments, megaloglobus, iridociliary cysts and cataracts; heterozygotes had mostly iridociliary cysts.",
+      "reversibility": "Genetic; no treatment/reversal.",
+      "ocular_relevance": "Direct iris structural disease from PMEL mutation, but not iris hypopigmentation or eye color.",
+      "limitations": "Small horse cohort; pleiotropic syndrome; no molecular functional assay; not iris melanocytes.",
+      "supporting_quote": "Horses homozygous for the mutant allele present with a wide range of ocular defects, such as iris stromal hypoplasia, abnormal pectinate ligaments, megaloglobus, iridociliary cysts and cataracts."
+    },
+    {
+      "canonical_title": "Disrupting the Repeat Domain of Premelanosome Protein (PMEL) Produces Dysamyloidosis and Dystrophic Ocular Pigment Reflective of Pigmentary Glaucoma",
+      "url": "https://www.mdpi.com/1422-0067/24/19/14423",
+      "doi_pmid": "doi:10.3390/ijms241914423; pmid:37833870",
+      "year": 2023,
+      "evidence_depth": "primary_moderate: zebrafish CRISPR model + ocular phenotyping",
+      "quality": "moderate-high: peer-reviewed IJMS; directly models human repeat-domain variants; no human tissue",
+      "directness": "PMEL_ocular_phenotype; no iris endpoint",
+      "model": "zebrafish pmela ua5030 (12-bp in-frame repeat-domain deletion), compared with null ua5022",
+      "perturbation": "CRISPR deletion of four PMEL repeat-domain residues",
+      "measured_outcome": "Homozygotes were grossly hypopigmented and microphthalmic with altered eye morphogenesis and retinal melanosome pigment deposits; heterozygotes had intermediate microphthalmia and pigment-deposition defects. Young adults showed no detectable IOP or retinal-layer-thickness changes.",
+      "reversibility": "Genetic; no rescue/washout.",
+      "ocular_relevance": "PMEL repeat domain is required for ocular pigmentation/development but did not produce detectable glaucoma at the tested young-adult stage; not iris-specific.",
+      "limitations": "Zebrafish; young-adult readout; small IOP cohort; no iris color; human relevance inferential.",
+      "supporting_quote": "The deficits in the pigment deposition of these young adult fish were not accompanied by any detectable glaucomatous changes in intraocular pressure or retinal morphology."
+    },
+    {
+      "canonical_title": "Distant Insulin Signaling Regulates Vertebrate Pigmentation through the Sheddase Bace2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5991976/",
+      "doi_pmid": "doi:10.1016/j.devcel.2018.04.025; pmid:29804876",
+      "year": 2018,
+      "evidence_depth": "primary_deep: zebrafish genetics, chemical screen, rescue transgene and cell model",
+      "quality": "high: peer-reviewed Developmental Cell; multiple genetic/pharmacological rescues",
+      "directness": "non_PMEL_substrate (insulin receptor) + pigmentation_patterning; no iris",
+      "model": "zebrafish wanderlust bace2hu3332; ZMEL1 melanoma cells; dct:Bace2 rescue",
+      "perturbation": "bace2 nonsense allele, morpholino, Bace2 inhibitor PF-06663195, dct-driven Bace2 rescue",
+      "measured_outcome": "bace2 loss caused hyperdendritic, hyperproliferative, hypermigratory melanophores. Bace2 cleaves the insulin receptor and restrains PI3Kgamma/mTOR. Pmela is also cleaved, but pmela knockout/knockdown did not phenocopy the melanophore overgrowth. dct:Bace2 rescued the phenotype; PI3K/mTOR inhibitors rescued dendricity.",
+      "reversibility": "Transgenic Bace2 rescue and chemical pathway rescue; drug effect persisted after washout to 108 hpf.",
+      "ocular_relevance": "Melanophore patterning/morphology only; no iris or ocular measurement.",
+      "limitations": "Zebrafish pigment patterning not mammalian iris; insulin-receptor mechanism not tested in iris; inhibitor selectivity.",
+      "supporting_quote": "This suggests a Pmel-independent role for Bace2 in melanophore patterning and morphology."
+    },
+    {
+      "canonical_title": "Bace2 is a beta cell-enriched protease that regulates pancreatic beta cell function and mass",
+      "url": "https://www.cell.com/cell-metabolism/fulltext/S1550-4131(11)00301-9",
+      "doi_pmid": "doi:10.1016/j.cmet.2011.06.018; pmid:21907142",
+      "year": 2011,
+      "evidence_depth": "primary_deep: siRNA/overexpression, knockout mice, insulin-resistant mouse inhibitor study",
+      "quality": "high: peer-reviewed Cell Metabolism; genetic and pharmacological evidence",
+      "directness": "non_PMEL_substrate (TMEM27); metabolic safety",
+      "model": "MIN6 mouse beta cells, human beta cells, Bace2-inactive mice, insulin-resistant mice",
+      "perturbation": "Bace2 RNAi/overexpression; functional Bace2 inactivation; small-molecule Bace2 inhibitor",
+      "measured_outcome": "Bace2 is the Tmem27 sheddase; Bace2 loss/inhibition stabilized Tmem27 and increased beta-cell mass and insulin, improving glucose tolerance.",
+      "reversibility": "Genetic or pharmacological; washout not reported.",
+      "ocular_relevance": "No ocular endpoint; systemic BACE2 inhibition has metabolic consequences, potentially beneficial but relevant to safety.",
+      "limitations": "Beta-cell/metabolic focus; no pigmentation or iris; inhibitor properties and species.",
+      "supporting_quote": "Mice with functionally inactive Bace2 and insulin-resistant mice treated with a newly identified Bace2 inhibitor both display augmented beta cell mass and improved control of glucose homeostasis due to increased insulin levels."
+    },
+    {
+      "canonical_title": "Systematic proteomic analysis identifies beta-site amyloid precursor protein cleaving enzyme 2 and 1 (BACE2 and BACE1) substrates in pancreatic beta-cells",
+      "url": "https://doi.org/10.1074/jbc.m112.444703",
+      "doi_pmid": "doi:10.1074/jbc.m112.444703; pmid:23430253",
+      "year": 2013,
+      "evidence_depth": "primary_moderate: quantitative proteomics with BACE1/2 LOF and GOF in beta cells",
+      "quality": "high: peer-reviewed JBC; systematic proteomic resource; substrate validation limited",
+      "directness": "non_PMEL_substrates; beta-cell safety",
+      "model": "pancreatic beta-cell lines and mouse/human islet context; in vitro/in vivo LOF/GOF",
+      "perturbation": "BACE2 vs BACE1 knockdown and overexpression",
+      "measured_outcome": "Identified distinct BACE2 and BACE1 substrate sets; 30 BACE2 and 29 BACE1 targets were enriched upon knockdown, including beta-cell-enriched SEZ6L and SEZ6L2.",
+      "reversibility": "Not assessed.",
+      "ocular_relevance": "None directly; defines non-PMEL substrate safety liabilities/biomarkers.",
+      "limitations": "Proteomic screen; not all targets validated; no eye/iris.",
+      "supporting_quote": "BACE1 regulating a broader and BACE2 a more distinct set of beta-cell-enriched substrates including two proteins of the seizure 6 protein family (SEZ6L and SEZ6L2)."
+    },
+    {
+      "canonical_title": "Identification of Human Islet Amyloid Polypeptide as a BACE2 Substrate",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4739698/",
+      "doi_pmid": "doi:10.1371/journal.pone.0147254; pmid:26840340",
+      "year": 2016,
+      "evidence_depth": "primary_in_vitro: recombinant protease + synthetic peptide biophysics",
+      "quality": "high: peer-reviewed PLOS ONE; direct biochemical evidence but no cells/animals",
+      "directness": "non_PMEL_substrate (IAPP); islet safety",
+      "model": "recombinant human BACE2/BACE1; synthetic human IAPP peptides",
+      "perturbation": "BACE2 proteolysis",
+      "measured_outcome": "BACE2 cleaves mature human IAPP at two sites and modulates IAPP fibrillation and degradation.",
+      "reversibility": "Not applicable/not tested.",
+      "ocular_relevance": "None; islet amyloid biology.",
+      "limitations": "In vitro only; no beta-cell or in vivo amyloid; effect of BACE2 inhibition on islet amyloid not tested.",
+      "supporting_quote": "we identify two distinct sites of the mature human IAPP sequence that are susceptible to BACE2-mediated proteolytic activity. The result of proteolysis is modulation of human IAPP fibrillation and human IAPP protein degradation."
+    },
+    {
+      "canonical_title": "The Alzheimer's disease-linked protease BACE2 cleaves VEGFR3 and modulates its signaling",
+      "url": "https://jci.org/articles/view/170550",
+      "doi_pmid": "doi:10.1172/JCI170550; pmid:38888964",
+      "year": 2024,
+      "evidence_depth": "primary_deep: plasma proteomics in KO mice, human LECs, zebrafish, NHP/human plasma",
+      "quality": "high: peer-reviewed JCI; multiple species and genetic controls",
+      "directness": "non_PMEL_substrate (VEGFR3); lymphangiogenesis/safety biomarker",
+      "model": "Bace2 KO, Bace1 KO, Bace1/2 DKO mice; human lymphatic endothelial cells; zebrafish; NHP/human plasma",
+      "perturbation": "genetic BACE2 deficiency/inactivation",
+      "measured_outcome": "Plasma VEGFR3 was ~8-fold lower in Bace2 KO mice, not Bace1 KO. BACE2 inactivation reduced VEGFR3 shedding, increased full-length VEGFR3 and signaling, and enhanced lymphatic endothelial migration in zebrafish.",
+      "reversibility": "Not reported.",
+      "ocular_relevance": "No ocular endpoint; VEGFR3 is a vascular/lymphatic safety substrate and soluble VEGFR3 is a plasma pharmacodynamic marker.",
+      "limitations": "Vascular/lymphatic rather than ocular; no iris; genetic KO rather than clinical inhibitor.",
+      "supporting_quote": "a single protein, the receptor tyrosine kinase (RTK) VEGFR3, showed a significant, approximately 8-fold reduction in Bace2-KO compared with WT plasma"
+    },
+    {
+      "canonical_title": "Chemoproteomic profiling reveals that cathepsin D off-target activity drives ocular toxicity of beta-secretase inhibitors",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5062570/",
+      "doi_pmid": "doi:10.1038/ncomms13042; pmid:27727204",
+      "year": 2016,
+      "evidence_depth": "primary_deep: chemoproteomics in human RPE cells + rat/dog toxicology",
+      "quality": "high: peer-reviewed Nature Communications; exposure-response and species replication",
+      "directness": "ocular_safety (RPE/retina) + off-target mechanism; not BACE2-specific toxicity",
+      "model": "human ARPE-19 RPE cells; rats; dogs; BACE1 KO mice",
+      "perturbation": "BACE1 inhibitors (LY2811376, AMG-8718, PF-9283, LY2886721, SG1); CatD photoaffinity probe PF-7802",
+      "measured_outcome": "CatD was the principal off-target in live RPE cells. Cellular CatD IC50 predicted RPE autofluorescent material and retinal toxicity; >80% CatD inhibition for 14 days was associated with toxicity. BACE1/BACE2 engagement did not correlate with ocular toxicity; CatD-sparing inhibitors had no findings at 29 days.",
+      "reversibility": "Not directly tested; avoiding CatD inhibition prevented toxicity over 14-29 days.",
+      "ocular_relevance": "Explains RPE/retinal toxicity of some BACE inhibitors and argues that BACE2 inhibition itself is not the retinal safety driver; no iris.",
+      "limitations": "Focus on BACE1 inhibitors; not iris; CatD off-target; other off-targets not excluded.",
+      "supporting_quote": "Taken together, our findings designate off-target inhibition of CatD as a principal driver of ocular toxicity for BACE1 inhibitors ..."
+    }
+  ],
+  "search_log": {
+    "engine": "Exa web_search_exa",
+    "calls": [
+      {
+        "label": "iris_direct",
+        "query": "category:research paper experimental study of BACE2 and PMEL in iris melanocytes, iris tissue, animal irides, or human iris pigmentation and eye color",
+        "numResults": 10,
+        "returned": 10,
+        "role": "direct iris/eye-color terms separated from skin/hair and zebrafish/mouse terms"
+      },
+      {
+        "label": "iris_genetics",
+        "query": "category:research paper human genetics GWAS iris color eye pigmentation BACE2 PMEL variants ocular phenotype",
+        "numResults": 10,
+        "returned": 10,
+        "role": "human iris-color genetics and ocular phenotypes, direct iris terms"
+      },
+      {
+        "label": "core_pigmentation",
+        "query": "category:research paper Rochin 2013 PNAS BACE2 controls PMEL processing melanosome pigmentation mouse zebrafish skin hair",
+        "numResults": 10,
+        "returned": 10,
+        "role": "core BACE2/PMEL mechanism and skin/hair/zebrafish/mouse pigmentation"
+      },
+      {
+        "label": "ko_inhibition",
+        "query": "category:research paper Shimshek 2016 BACE2 knockout and pharmacological inhibition pigmentation PMEL cleavage mouse safety",
+        "numResults": 10,
+        "returned": 10,
+        "role": "BACE2 knockout/inhibitor models, reversibility and eye safety"
+      },
+      {
+        "label": "substrates_safety",
+        "query": "category:research paper BACE2 non-PMEL substrates off-target substrates inhibitor safety ocular diabetes melanocytes",
+        "numResults": 10,
+        "returned": 10,
+        "role": "non-PMEL BACE2 substrates and ocular/metabolic safety"
+      }
+    ],
+    "total_calls": 5,
+    "total_numResults": 50
+  },
+  "zero_or_negative_queries": {
+    "zero_hit_queries": [],
+    "negative_queries": [
+      {
+        "query": "category:research paper experimental study of BACE2 and PMEL in iris melanocytes, iris tissue, animal irides, or human iris pigmentation and eye color",
+        "numResults": 10,
+        "returned": 10,
+        "finding": "No dedicated iris-melanocyte BACE2/PMEL perturbation, iris-targeted modulation, or human iris-color experiment surfaced. Results instead included direct mouse iris/uveal histology in Bace2-/- mice and PMEL-related ocular disease."
+      },
+      {
+        "query": "category:research paper human genetics GWAS iris color eye pigmentation BACE2 PMEL variants ocular phenotype",
+        "numResults": 10,
+        "returned": 10,
+        "finding": "No BACE2 or PMEL normal iris-color association/test surfaced. PMEL rare variants were linked to iris pigment dispersion/PG; the fetched 195,000-person eye-color GWAS (Simcoe et al. 2021, PMC7946369) contained no BACE2/PMEL mention."
+      }
+    ]
+  },
+  "synthesis": {
+    "answer": "BACE2-PMEL is a strong causal axis for pigment-cell PMEL processing, melanosome fibrillogenesis and pigmentation, but direct iris evidence is limited to animal histology/structural phenotypes; no human iris-color test or isolated iris-melanocyte perturbation was found.",
+    "strongest_causal_evidence": "Rochin 2013 provides the strongest chain: BACE2 directly cleaves PMEL, BACE2 depletion lowers CTF 60% and fibrillar stage II/III melanosomes 3-fold, BACE2 re-expression rescues CTF, and Bace2-/- mice have silvery coats and 47% vs 29% round RPE melanosomes. Shimshek 2016 independently shows BACE2-selective/dual inhibitors block PMEL processing and cut B16-F0 melanin to ~40% after 9 days, while Bace2-/- mice have reduced iris/ciliary/choroid melanin.",
+    "does_it_reach_iris": "Yes at intact-animal iris-tissue level: constitutive Bace2-/- mice had reduced melanin in iris and ciliary body (7/8 males, 3/6 females), whereas 6-week high-dose BACE1/2 inhibition did not alter uveal melanin. PMEL reaches the iris through rare human PDS/PG variants (iris pigment dispersion), equine PMEL Arg625Cys (iris stromal hypoplasia/iridociliary cysts), and zebrafish pmela ocular phenotypes. No isolated iris melanocyte BACE2/PMEL experiment, iris-targeted delivery, or human iris-color clinical/GWAS signal surfaced.",
+    "evidence_classes": "Mechanistic cleavage: strong (direct biochemistry plus siRNA/overexpression rescue). Pigmentation phenotype: strong in mouse coat/hair/RPE/skin and zebrafish; variable in human cells and humans. Direct iris endpoint: animal histology/structural only. Iris transcript expression: not found; BACE2 is 37-fold over BACE1 in RPE, not iris. Human iris color: not established. Ocular safety: BACE1/2 on-target activity did not explain retinal toxicity; cathepsin D off-target did.",
+    "challenges_and_limits": "BACE2-depleted human MNT1 cells had fibril defects without significant total melanin loss; Bace2-/- coat severity varied by colony; zebrafish Bace2 loss has a PMEL-independent insulin-receptor/PI3K/mTOR role; BACE inhibitor pigment effects are reversible in rat/dog skin-hair but irreversible in mouse hair and absent in short human studies. The Bace2-/- iris phenotype may reflect development, since short adult inhibitor exposure did not reproduce it.",
+    "bottom_line": "BACE2 inhibition is a credible PMEL-dependent pigmentation liability, but direct evidence for human iris lightening or iris-melanocyte control is absent. BACE2 knockout produces a modest animal iris/uveal pigment reduction, and PMEL variants cause iris pigment-dispersion disease rather than normal iris-color variation."
+  },
+  "sources_reviewed": 50
+}

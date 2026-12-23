@@ -1,0 +1,78 @@
+{
+  "confirmatory_claim_allowed": false,
+  "generated_by": "python3 -B analysis/settlement_multisite.py --scenario examples/settlement-002/scenario.json --out examples/settlement-002/contribution.json --desk-handoff-out examples/settlement-002/desk-handoff.json",
+  "open_gates": [
+    "AI-assisted personal hobby and learning prototype; all settlement-002 7-site entries, Research Desk handoff metadata, and iris washout/strata fixtures are synthetic and illustrative.",
+    "Non-clinical ocular pharmacology evidence auditing only: no clinical, medical, ocular-delivery, or therapeutic claims; human_intervention_authorized=false; confirmatory_claim_allowed=false.",
+    "All owner wet-lab, facility-quote, optics-calibration, sourcing, and feasibility-verdict gates (G1-G5, G7; M1-M6) remain pending (owner_wet_lab_gates_pending=true; scientific_review=not_established_by_this_tool in desk receipts and unrecorded_in_catalog in Research Desk handoffs).",
+    "Mandatory isotope old/new readout (old_fraction) must be retained in every candidate design; strata and paired-washout counts remain descriptive per scenario only (no cross-scenario pooling, no Wilson intervals, missing strata never coerced to zero).",
+    "Site-specific ocular lighting, UV, and radiation evidence boundaries remain unmodeled across all 7 sites: artificial subsurface/subsea LED spectra deviate from CIE D65 (earth-subsurface, earth-underwater; optics gate G3 unevaluated), UV/cosmic-radiation ocular-melanin photophysics and altered-gravity kinetics are unmodeled on moon-subsurface, mars-subsurface, orbital-station, and sky-island, uncrewed satellite-platform is not_applicable, and integrated deep-space-ship remains deferred.",
+    "Robot custody scope remains restricted to evidence_and_inert_barcode_logistics_only; all 9 physical settlement resources remain honestly not_assessed (null, never imputed) across all 7 sites (evidence_or_dimensionless_only by design).",
+    "BG-001..015 remain UNRESOLVED and sustainability remains not_assessed across settlement-002.",
+    "Read-only provenance pins verified without mutation: research/evidence-gap-matrix.md (sha256=c69398676b73286b799e742c7e756ffc0ce9928d62334f5f735edffebad8775e), analysis/washout-paired-design-simulation-run-2026-11-15/receipt.json (sha256=1d148ac8e49a084824f42fedce94dfd74e1d621ce5d569e12329999ada575082), analysis/strata-reporting-fixture.json (sha256=c4571e17852ba2775b478118ab6b42440d6c17e6c7a6cf7e5e3e01a59e2aa974), analysis/melanin-spectra/sarna_swartz_1988_eumelanin.csv (sha256=103a08947ae68d86fd013abbe5e7d443f2ab3fc45d8953110c340ddaec110e63), analysis/melanin-spectra/sarna_swartz_1988_pheomelanin.csv (sha256=7cbd64699fef8e319d1503fd8651f954ba6886ffe6e4d7d8623ab37726488df5), and examples/settlement-002/scenario.json (sha256=6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea)."
+  ],
+  "pinned_artifacts": [
+    {
+      "bytes": 1244,
+      "path": "analysis/melanin-spectra/sarna_swartz_1988_eumelanin.csv",
+      "role": "measured_eumelanin_extinction_spectrum",
+      "sha256": "103a08947ae68d86fd013abbe5e7d443f2ab3fc45d8953110c340ddaec110e63"
+    },
+    {
+      "bytes": 1276,
+      "path": "analysis/melanin-spectra/sarna_swartz_1988_pheomelanin.csv",
+      "role": "measured_pheomelanin_extinction_spectrum",
+      "sha256": "7cbd64699fef8e319d1503fd8651f954ba6886ffe6e4d7d8623ab37726488df5"
+    },
+    {
+      "bytes": 8598,
+      "path": "analysis/strata-reporting-fixture.json",
+      "role": "synthetic_strata_reporting_fixture",
+      "sha256": "c4571e17852ba2775b478118ab6b42440d6c17e6c7a6cf7e5e3e01a59e2aa974"
+    },
+    {
+      "bytes": 6066,
+      "path": "analysis/washout-paired-design-simulation-run-2026-11-15/receipt.json",
+      "role": "paired_washout_archive_receipt",
+      "sha256": "1d148ac8e49a084824f42fedce94dfd74e1d621ce5d569e12329999ada575082"
+    },
+    {
+      "bytes": 1442961,
+      "path": "analysis/washout-paired-design-simulation-run-2026-11-15/results.json",
+      "role": "paired_washout_archive_results",
+      "sha256": "15b93eb9598093d710c57f0074604968c39dd5fecc1f778e75523a8d2ad3a11d"
+    },
+    {
+      "bytes": 4385,
+      "path": "analysis/washout_design_assumptions.json",
+      "role": "paired_washout_frozen_assumptions",
+      "sha256": "c16af9c21afaea313eb5bead6d229f67eb7c3e42b98c1e69378d19c81dc9ef3f"
+    },
+    {
+      "bytes": 37454,
+      "path": "examples/settlement-002/contribution.json",
+      "role": "settlement_002_multisite_contribution",
+      "sha256": "33f194d0c53329eb406f2fdd3c7d04551c7072b9bbd401ef182884c7f89ddc6e"
+    },
+    {
+      "bytes": 9129,
+      "path": "examples/settlement-002/scenario.json",
+      "role": "vendored_settlement_scenario_v2",
+      "sha256": "6ea84242c01b3dfdb44ce62723e6de99651c0ccab531f7f120cfd0ea1b35e9ea"
+    },
+    {
+      "bytes": 14113,
+      "path": "research/evidence-gap-matrix.md",
+      "role": "evidence_gap_and_gate_matrix",
+      "sha256": "c69398676b73286b799e742c7e756ffc0ce9928d62334f5f735edffebad8775e"
+    }
+  ],
+  "repo": "iris-color-without-contacts",
+  "scenario_id": "settlement-002",
+  "schema": "settlement-desk-handoff/1",
+  "scientific_review": "unrecorded_in_catalog",
+  "service_id": "ocular_pharmacology_evidence",
+  "summary": "Synthetic non-clinical ocular pharmacology and 7-site lighting/UV/radiation evidence boundary handoff for settlement-002 (iris-color-without-contacts, zone medical-research, participation class evidence_or_dimensionless_only with all 9 physical resources honestly not_assessed across all 7 sites). Site applicability: 1 applicable (earth-subsurface: controlled subsurface LED illumination, G3 non-D65 calibration unevaluated), 5 limited_envelope (earth-underwater enclosed subsea LED; moon-subsurface, mars-subsurface, orbital-station, and sky-island with unmodeled UV/cosmic-radiation ocular-melanin photophysics and altered-gravity/ambient-spectrum gaps), and 1 not_applicable (uncrewed satellite-platform); deep-space-ship remains deferred. Read-only pins verified without mutation: paired-washout archive (4 scenarios, mandatory old_fraction readout, declared-vs-reported coverage verified), per-scenario strata audit (kt939_thiamidol_ratio_1_50_boundary: 3 evaluable / 1 unevaluable / 2 missing; tpc2_a1_p_ladder_1_05_to_105uM_exploratory: 2 evaluable / 2 unevaluable / 1 missing; paired_washout_qc_and_uncollected_controls: 1 evaluable / 2 unevaluable / 1 missing; descriptive per scenario only, no cross-scenario pooling, no Wilson intervals, missing never coerced to zero), measured Sarna & Swartz (1988) eumelanin/pheomelanin extinction spectra, and research/evidence-gap-matrix.md. No clinical, ocular-delivery, or therapeutic claims; human_intervention_authorized=false; confirmatory_claim_allowed=false; BG-001..015 UNRESOLVED; sustainability not_assessed.",
+  "synthetic": true,
+  "zone_id": "medical-research"
+}

@@ -1,0 +1,1050 @@
+{
+  "schema": "reversible-iris-color-change/bace-expanded-source-provenance/1",
+  "raw_directory": "analysis/bace-expanded-donor-raw-2026-12-16",
+  "raw_file_count": 8,
+  "raw_tree": {
+    "file_count": 8,
+    "tree_sha256": "ab916dd5899630591deb8a09ca30ba95437bf0e3423ffec7066d1130140a9679"
+  },
+  "structures": {
+    "7MYI": {
+      "target": "BACE1",
+      "accession_title": "BACE-1 in complex with compound #6",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.25,
+      "uniprot": "P56817",
+      "receptor_entity_id": "1",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "polymer_chain_entities": {
+        "A": "1",
+        "B": "1"
+      },
+      "mutation_context": "WT human BACE1; two struct_ref_seq_dif records identify only the N-terminal MET expression tag, not an engineered amino-acid substitution",
+      "struct_ref_seq_dif": [
+        {
+          "seq_num": "1",
+          "db_seq_num": "",
+          "mon_id": "MET",
+          "db_mon_id": "",
+          "details": "expression tag"
+        },
+        {
+          "seq_num": "1",
+          "db_seq_num": "",
+          "mon_id": "MET",
+          "db_mon_id": "",
+          "details": "expression tag"
+        }
+      ],
+      "ligand_context": [
+        {
+          "ccd_id": "ZQS",
+          "chains": [
+            "A",
+            "B"
+          ],
+          "context": "compound #6 inhibitor"
+        }
+      ],
+      "helper_context": {
+        "class": "none",
+        "chains": []
+      },
+      "receptor_chain_nonwater_hetero_inventory": [
+        {
+          "chain": "A",
+          "entity_id": "2",
+          "ccd_id": "ZQS",
+          "resseq": "401",
+          "heavy_atom_record_count": 26
+        },
+        {
+          "chain": "B",
+          "entity_id": "2",
+          "ccd_id": "ZQS",
+          "resseq": "401",
+          "heavy_atom_record_count": 26
+        },
+        {
+          "chain": "B",
+          "entity_id": "3",
+          "ccd_id": "GOL",
+          "resseq": "402",
+          "heavy_atom_record_count": 6
+        },
+        {
+          "chain": "B",
+          "entity_id": "3",
+          "ccd_id": "GOL",
+          "resseq": "403",
+          "heavy_atom_record_count": 6
+        }
+      ],
+      "entry_id": "7MYI",
+      "deposition_date": "2021-05-21",
+      "current_mmcif_revision": {
+        "ordinal": "3",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "2",
+        "revision_date": "2024-11-06"
+      },
+      "mmcif_revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2021-07-21"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2023-10-18"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2024-11-06"
+        }
+      ],
+      "raw_mmcif": "analysis/bace-expanded-donor-raw-2026-12-16/7MYI.cif",
+      "download_url": "https://files.rcsb.org/download/7MYI.cif",
+      "retrieved_at_utc": "2026-12-16T21:41:11Z",
+      "retrieval_method": "HTTPS GET with curl --fail --location from files.rcsb.org",
+      "retrieval_succeeded": true,
+      "retrieval_failure": null,
+      "raw_mmcif_bytes": 1389352,
+      "raw_mmcif_sha256": "895988d9d0698a6465384011a40bdc3ded142f6a70b0b2a5a9239a60ad1530a3",
+      "entity_sequence_sha256": "34275ab77d42707f57ad01d8735eb32ef38f209d46f7e7bd1897106a675cd434",
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false,
+      "validated_native_like_template": false
+    },
+    "7MYR": {
+      "target": "BACE1",
+      "accession_title": "BACE-1 in complex with compound #18",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.72,
+      "uniprot": "P56817",
+      "receptor_entity_id": "1",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "polymer_chain_entities": {
+        "A": "1",
+        "B": "1"
+      },
+      "mutation_context": "WT human BACE1; two struct_ref_seq_dif records identify only the N-terminal MET expression tag, not an engineered amino-acid substitution",
+      "struct_ref_seq_dif": [
+        {
+          "seq_num": "1",
+          "db_seq_num": "",
+          "mon_id": "MET",
+          "db_mon_id": "",
+          "details": "expression tag"
+        },
+        {
+          "seq_num": "1",
+          "db_seq_num": "",
+          "mon_id": "MET",
+          "db_mon_id": "",
+          "details": "expression tag"
+        }
+      ],
+      "ligand_context": [
+        {
+          "ccd_id": "ZRD",
+          "chains": [
+            "A",
+            "B"
+          ],
+          "context": "compound #18 inhibitor"
+        }
+      ],
+      "helper_context": {
+        "class": "none",
+        "chains": []
+      },
+      "receptor_chain_nonwater_hetero_inventory": [
+        {
+          "chain": "A",
+          "entity_id": "2",
+          "ccd_id": "ZRD",
+          "resseq": "401",
+          "heavy_atom_record_count": 27
+        },
+        {
+          "chain": "A",
+          "entity_id": "3",
+          "ccd_id": "GOL",
+          "resseq": "402",
+          "heavy_atom_record_count": 6
+        },
+        {
+          "chain": "B",
+          "entity_id": "2",
+          "ccd_id": "ZRD",
+          "resseq": "401",
+          "heavy_atom_record_count": 27
+        },
+        {
+          "chain": "B",
+          "entity_id": "3",
+          "ccd_id": "GOL",
+          "resseq": "402",
+          "heavy_atom_record_count": 6
+        },
+        {
+          "chain": "B",
+          "entity_id": "4",
+          "ccd_id": "SO4",
+          "resseq": "403",
+          "heavy_atom_record_count": 5
+        }
+      ],
+      "entry_id": "7MYR",
+      "deposition_date": "2021-05-21",
+      "current_mmcif_revision": {
+        "ordinal": "3",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "2",
+        "revision_date": "2024-10-16"
+      },
+      "mmcif_revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2021-07-14"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2023-10-18"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2024-10-16"
+        }
+      ],
+      "raw_mmcif": "analysis/bace-expanded-donor-raw-2026-12-16/7MYR.cif",
+      "download_url": "https://files.rcsb.org/download/7MYR.cif",
+      "retrieved_at_utc": "2026-12-16T21:41:11Z",
+      "retrieval_method": "HTTPS GET with curl --fail --location from files.rcsb.org",
+      "retrieval_succeeded": true,
+      "retrieval_failure": null,
+      "raw_mmcif_bytes": 794050,
+      "raw_mmcif_sha256": "fbdf36109522637eff885a21e65d9128e96bf88b7284bdf5ad3c99c9e83d7c65",
+      "entity_sequence_sha256": "34275ab77d42707f57ad01d8735eb32ef38f209d46f7e7bd1897106a675cd434",
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false,
+      "validated_native_like_template": false
+    },
+    "1FKN": {
+      "target": "BACE1",
+      "accession_title": "Structure of Beta-Secretase Complexed with Inhibitor",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.9,
+      "uniprot": "P56817",
+      "receptor_entity_id": "1",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "polymer_chain_entities": {
+        "A": "1",
+        "B": "1",
+        "C": "2",
+        "D": "2"
+      },
+      "mutation_context": "WT human BACE1; no struct_ref_seq_dif mutation or expression-tag record",
+      "struct_ref_seq_dif": [],
+      "ligand_context": [
+        {
+          "ccd_id": "1OL",
+          "chains": [
+            "C",
+            "D"
+          ],
+          "context": "deposited peptide inhibitor chains"
+        }
+      ],
+      "helper_context": {
+        "class": "none",
+        "chains": []
+      },
+      "receptor_chain_nonwater_hetero_inventory": [
+        {
+          "chain": "C",
+          "entity_id": "2",
+          "ccd_id": "1OL",
+          "resseq": "4",
+          "heavy_atom_record_count": 13
+        },
+        {
+          "chain": "D",
+          "entity_id": "2",
+          "ccd_id": "1OL",
+          "resseq": "4",
+          "heavy_atom_record_count": 13
+        }
+      ],
+      "entry_id": "1FKN",
+      "deposition_date": "2000-08-09",
+      "current_mmcif_revision": {
+        "ordinal": "6",
+        "data_content_type": "Structure model",
+        "major_revision": "2",
+        "minor_revision": "1",
+        "revision_date": "2024-10-16"
+      },
+      "mmcif_revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2000-10-09"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2008-01-08"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2011-07-13"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "3",
+          "revision_date": "2012-12-12"
+        },
+        {
+          "ordinal": "5",
+          "data_content_type": "Structure model",
+          "major_revision": "2",
+          "minor_revision": "0",
+          "revision_date": "2023-11-15"
+        },
+        {
+          "ordinal": "6",
+          "data_content_type": "Structure model",
+          "major_revision": "2",
+          "minor_revision": "1",
+          "revision_date": "2024-10-16"
+        }
+      ],
+      "raw_mmcif": "analysis/bace-expanded-donor-raw-2026-12-16/1FKN.cif",
+      "download_url": "https://files.rcsb.org/download/1FKN.cif",
+      "retrieved_at_utc": "2026-12-16T21:41:12Z",
+      "retrieval_method": "HTTPS GET with curl --fail --location from files.rcsb.org",
+      "retrieval_succeeded": true,
+      "retrieval_failure": null,
+      "raw_mmcif_bytes": 726747,
+      "raw_mmcif_sha256": "1b80aa683a0bf2186996d2a8f571196edba5305015e7e57faed966b98da1f626",
+      "entity_sequence_sha256": "01de44e516851bc2c925b35d36aaf9cf4c73e3e6bc3ae7e4b3f4dabf2587a31f",
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false,
+      "validated_native_like_template": false
+    },
+    "3ZKM": {
+      "target": "BACE2",
+      "accession_title": "BACE2 FAB COMPLEX",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.85,
+      "uniprot": "Q9Y5Z0",
+      "receptor_entity_id": "1",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "polymer_chain_entities": {
+        "A": "1",
+        "B": "1",
+        "C": "2",
+        "D": "3",
+        "H": "2",
+        "L": "3"
+      },
+      "mutation_context": "WT human BACE2; no struct_ref_seq_dif mutation record",
+      "struct_ref_seq_dif": [],
+      "ligand_context": [],
+      "helper_context": {
+        "class": "Fab",
+        "chains": [
+          "C",
+          "D",
+          "H",
+          "L"
+        ]
+      },
+      "receptor_chain_nonwater_hetero_inventory": [
+        {
+          "chain": "A",
+          "entity_id": "4",
+          "ccd_id": "SO4",
+          "resseq": "1398",
+          "heavy_atom_record_count": 5
+        },
+        {
+          "chain": "A",
+          "entity_id": "5",
+          "ccd_id": "DMS",
+          "resseq": "1399",
+          "heavy_atom_record_count": 4
+        },
+        {
+          "chain": "B",
+          "entity_id": "4",
+          "ccd_id": "SO4",
+          "resseq": "1398",
+          "heavy_atom_record_count": 5
+        },
+        {
+          "chain": "B",
+          "entity_id": "5",
+          "ccd_id": "DMS",
+          "resseq": "1399",
+          "heavy_atom_record_count": 4
+        },
+        {
+          "chain": "C",
+          "entity_id": "2",
+          "ccd_id": "PCA",
+          "resseq": "1",
+          "heavy_atom_record_count": 8
+        },
+        {
+          "chain": "C",
+          "entity_id": "6",
+          "ccd_id": "GOL",
+          "resseq": "1217",
+          "heavy_atom_record_count": 6
+        },
+        {
+          "chain": "H",
+          "entity_id": "2",
+          "ccd_id": "PCA",
+          "resseq": "1",
+          "heavy_atom_record_count": 8
+        },
+        {
+          "chain": "H",
+          "entity_id": "6",
+          "ccd_id": "GOL",
+          "resseq": "1217",
+          "heavy_atom_record_count": 6
+        }
+      ],
+      "entry_id": "3ZKM",
+      "deposition_date": "2013-01-23",
+      "current_mmcif_revision": {
+        "ordinal": "5",
+        "data_content_type": "Structure model",
+        "major_revision": "2",
+        "minor_revision": "2",
+        "revision_date": "2024-10-16"
+      },
+      "mmcif_revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2013-05-29"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2013-06-05"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "2",
+          "minor_revision": "0",
+          "revision_date": "2020-03-11"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "2",
+          "minor_revision": "1",
+          "revision_date": "2023-12-20"
+        },
+        {
+          "ordinal": "5",
+          "data_content_type": "Structure model",
+          "major_revision": "2",
+          "minor_revision": "2",
+          "revision_date": "2024-10-16"
+        }
+      ],
+      "raw_mmcif": "analysis/bace-expanded-donor-raw-2026-12-16/3ZKM.cif",
+      "download_url": "https://files.rcsb.org/download/3ZKM.cif",
+      "retrieved_at_utc": "2026-12-16T21:41:13Z",
+      "retrieval_method": "HTTPS GET with curl --fail --location from files.rcsb.org",
+      "retrieval_succeeded": true,
+      "retrieval_failure": null,
+      "raw_mmcif_bytes": 1418009,
+      "raw_mmcif_sha256": "378f41516db31b995d8b9d89563e66bac2fa31978fea93215b5b0a10ee97cccf",
+      "entity_sequence_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false,
+      "validated_native_like_template": false
+    },
+    "3ZKN": {
+      "target": "BACE2",
+      "accession_title": "BACE2 FAB INHIBITOR COMPLEX",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 2.0,
+      "uniprot": "Q9Y5Z0",
+      "receptor_entity_id": "1",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "polymer_chain_entities": {
+        "A": "1",
+        "B": "1",
+        "C": "2",
+        "D": "3",
+        "H": "2",
+        "L": "3"
+      },
+      "mutation_context": "WT human BACE2; no struct_ref_seq_dif mutation record",
+      "struct_ref_seq_dif": [],
+      "ligand_context": [
+        {
+          "ccd_id": "WZV",
+          "chains": [
+            "A",
+            "B"
+          ],
+          "context": "deposited inhibitor"
+        }
+      ],
+      "helper_context": {
+        "class": "Fab",
+        "chains": [
+          "C",
+          "D",
+          "H",
+          "L"
+        ]
+      },
+      "receptor_chain_nonwater_hetero_inventory": [
+        {
+          "chain": "A",
+          "entity_id": "4",
+          "ccd_id": "WZV",
+          "resseq": "1398",
+          "heavy_atom_record_count": 31
+        },
+        {
+          "chain": "A",
+          "entity_id": "5",
+          "ccd_id": "DMS",
+          "resseq": "1399",
+          "heavy_atom_record_count": 4
+        },
+        {
+          "chain": "A",
+          "entity_id": "6",
+          "ccd_id": "SO4",
+          "resseq": "1400",
+          "heavy_atom_record_count": 5
+        },
+        {
+          "chain": "A",
+          "entity_id": "6",
+          "ccd_id": "SO4",
+          "resseq": "1401",
+          "heavy_atom_record_count": 5
+        },
+        {
+          "chain": "B",
+          "entity_id": "4",
+          "ccd_id": "WZV",
+          "resseq": "1398",
+          "heavy_atom_record_count": 31
+        },
+        {
+          "chain": "B",
+          "entity_id": "5",
+          "ccd_id": "DMS",
+          "resseq": "1399",
+          "heavy_atom_record_count": 4
+        },
+        {
+          "chain": "B",
+          "entity_id": "6",
+          "ccd_id": "SO4",
+          "resseq": "1400",
+          "heavy_atom_record_count": 5
+        },
+        {
+          "chain": "B",
+          "entity_id": "6",
+          "ccd_id": "SO4",
+          "resseq": "1401",
+          "heavy_atom_record_count": 5
+        },
+        {
+          "chain": "C",
+          "entity_id": "2",
+          "ccd_id": "PCA",
+          "resseq": "1",
+          "heavy_atom_record_count": 8
+        },
+        {
+          "chain": "C",
+          "entity_id": "6",
+          "ccd_id": "SO4",
+          "resseq": "1217",
+          "heavy_atom_record_count": 5
+        },
+        {
+          "chain": "C",
+          "entity_id": "7",
+          "ccd_id": "GOL",
+          "resseq": "1218",
+          "heavy_atom_record_count": 6
+        },
+        {
+          "chain": "H",
+          "entity_id": "2",
+          "ccd_id": "PCA",
+          "resseq": "1",
+          "heavy_atom_record_count": 8
+        },
+        {
+          "chain": "H",
+          "entity_id": "6",
+          "ccd_id": "SO4",
+          "resseq": "1217",
+          "heavy_atom_record_count": 5
+        },
+        {
+          "chain": "H",
+          "entity_id": "7",
+          "ccd_id": "GOL",
+          "resseq": "1218",
+          "heavy_atom_record_count": 6
+        }
+      ],
+      "entry_id": "3ZKN",
+      "deposition_date": "2013-01-23",
+      "current_mmcif_revision": {
+        "ordinal": "5",
+        "data_content_type": "Structure model",
+        "major_revision": "2",
+        "minor_revision": "2",
+        "revision_date": "2024-11-13"
+      },
+      "mmcif_revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2013-05-29"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2013-06-05"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "2",
+          "minor_revision": "0",
+          "revision_date": "2020-03-11"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "2",
+          "minor_revision": "1",
+          "revision_date": "2023-12-20"
+        },
+        {
+          "ordinal": "5",
+          "data_content_type": "Structure model",
+          "major_revision": "2",
+          "minor_revision": "2",
+          "revision_date": "2024-11-13"
+        }
+      ],
+      "raw_mmcif": "analysis/bace-expanded-donor-raw-2026-12-16/3ZKN.cif",
+      "download_url": "https://files.rcsb.org/download/3ZKN.cif",
+      "retrieved_at_utc": "2026-12-16T21:41:14Z",
+      "retrieval_method": "HTTPS GET with curl --fail --location from files.rcsb.org",
+      "retrieval_succeeded": true,
+      "retrieval_failure": null,
+      "raw_mmcif_bytes": 1417006,
+      "raw_mmcif_sha256": "10d1825da22428d61e4c42f7e167afdc62c80a7fd7722ff68d638636db57e24c",
+      "entity_sequence_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false,
+      "validated_native_like_template": false
+    },
+    "4BFB": {
+      "target": "BACE2",
+      "accession_title": "BACE2 XAPERONE COMPLEX",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 2.21,
+      "uniprot": "Q9Y5Z0",
+      "receptor_entity_id": "1",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "polymer_chain_entities": {
+        "A": "1",
+        "B": "1",
+        "D": "2",
+        "E": "2"
+      },
+      "mutation_context": "WT human BACE2; no struct_ref_seq_dif mutation record",
+      "struct_ref_seq_dif": [],
+      "ligand_context": [
+        {
+          "ccd_id": "B3P",
+          "chains": [
+            "B"
+          ],
+          "context": "chain-B ligand; chain A has no B3P copy"
+        }
+      ],
+      "helper_context": {
+        "class": "Xaperone; same helper class as 7D5B",
+        "chains": [
+          "D",
+          "E"
+        ]
+      },
+      "receptor_chain_nonwater_hetero_inventory": [
+        {
+          "chain": "B",
+          "entity_id": "3",
+          "ccd_id": "B3P",
+          "resseq": "1398",
+          "heavy_atom_record_count": 19
+        }
+      ],
+      "entry_id": "4BFB",
+      "deposition_date": "2013-03-18",
+      "current_mmcif_revision": {
+        "ordinal": "4",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "3",
+        "revision_date": "2024-11-13"
+      },
+      "mmcif_revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2013-05-29"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2013-06-05"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2023-12-20"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "3",
+          "revision_date": "2024-11-13"
+        }
+      ],
+      "raw_mmcif": "analysis/bace-expanded-donor-raw-2026-12-16/4BFB.cif",
+      "download_url": "https://files.rcsb.org/download/4BFB.cif",
+      "retrieved_at_utc": "2026-12-16T21:41:14Z",
+      "retrieval_method": "HTTPS GET with curl --fail --location from files.rcsb.org",
+      "retrieval_succeeded": true,
+      "retrieval_failure": null,
+      "raw_mmcif_bytes": 842429,
+      "raw_mmcif_sha256": "435c6199c5e5a1c2fa402bc4a94d7cb14f317ef6686356793bcda543189bea54",
+      "entity_sequence_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false,
+      "validated_native_like_template": false
+    },
+    "7N4N": {
+      "target": "BACE2",
+      "accession_title": "BACE-2 in complex with ligand 36",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.41,
+      "uniprot": "Q9Y5Z0",
+      "receptor_entity_id": "1",
+      "receptor_chains": [
+        "A"
+      ],
+      "polymer_chain_entities": {
+        "A": "1",
+        "D": "2"
+      },
+      "mutation_context": "WT human BACE2; no struct_ref_seq_dif mutation record",
+      "struct_ref_seq_dif": [],
+      "ligand_context": [
+        {
+          "ccd_id": "0BK",
+          "chains": [
+            "A"
+          ],
+          "context": "ligand 36"
+        }
+      ],
+      "helper_context": {
+        "class": "Xaperone",
+        "chains": [
+          "D"
+        ]
+      },
+      "receptor_chain_nonwater_hetero_inventory": [
+        {
+          "chain": "A",
+          "entity_id": "3",
+          "ccd_id": "0BK",
+          "resseq": "401",
+          "heavy_atom_record_count": 32
+        },
+        {
+          "chain": "A",
+          "entity_id": "4",
+          "ccd_id": "EDO",
+          "resseq": "402",
+          "heavy_atom_record_count": 4
+        },
+        {
+          "chain": "D",
+          "entity_id": "4",
+          "ccd_id": "EDO",
+          "resseq": "301",
+          "heavy_atom_record_count": 4
+        },
+        {
+          "chain": "D",
+          "entity_id": "4",
+          "ccd_id": "EDO",
+          "resseq": "302",
+          "heavy_atom_record_count": 4
+        },
+        {
+          "chain": "D",
+          "entity_id": "4",
+          "ccd_id": "EDO",
+          "resseq": "303",
+          "heavy_atom_record_count": 4
+        }
+      ],
+      "entry_id": "7N4N",
+      "deposition_date": "2021-06-04",
+      "current_mmcif_revision": {
+        "ordinal": "3",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "2",
+        "revision_date": "2024-11-20"
+      },
+      "mmcif_revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2021-10-06"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2021-10-27"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2024-11-20"
+        }
+      ],
+      "raw_mmcif": "analysis/bace-expanded-donor-raw-2026-12-16/7N4N.cif",
+      "download_url": "https://files.rcsb.org/download/7N4N.cif",
+      "retrieved_at_utc": "2026-12-16T21:41:15Z",
+      "retrieval_method": "HTTPS GET with curl --fail --location from files.rcsb.org",
+      "retrieval_succeeded": true,
+      "retrieval_failure": null,
+      "raw_mmcif_bytes": 1577037,
+      "raw_mmcif_sha256": "3e2a93e4bb5c621a720aa403630547a46b5c2d27b96b2cd2bf55d42e18ea1be0",
+      "entity_sequence_sha256": "409df8dacf793758e568b4cceb0652b5b3df824e6311d116386221a8d1013931",
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false,
+      "validated_native_like_template": false
+    },
+    "5HU1": {
+      "target": "BACE1",
+      "accession_title": "BACE1 in complex with (R)-N-(3-(3-amino-2,5-dimethyl-1,1-dioxido-5,6-dihydro-2H-1,2,4-thiadiazin-5-yl)-4-fluorophenyl)-5-fluoropicolinamide",
+      "experimental_method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.5,
+      "uniprot": "P56817",
+      "receptor_entity_id": "1",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "polymer_chain_entities": {
+        "A": "1",
+        "B": "1"
+      },
+      "mutation_context": "WT human BACE1; no struct_ref_seq_dif mutation record",
+      "struct_ref_seq_dif": [],
+      "ligand_context": [
+        {
+          "ccd_id": "66F",
+          "chains": [
+            "A",
+            "B"
+          ],
+          "context": "verubecestat / MK-8931"
+        }
+      ],
+      "helper_context": {
+        "class": "none",
+        "chains": []
+      },
+      "receptor_chain_nonwater_hetero_inventory": [
+        {
+          "chain": "A",
+          "entity_id": "2",
+          "ccd_id": "66F",
+          "resseq": "501",
+          "heavy_atom_record_count": 28
+        },
+        {
+          "chain": "B",
+          "entity_id": "2",
+          "ccd_id": "66F",
+          "resseq": "501",
+          "heavy_atom_record_count": 28
+        }
+      ],
+      "entry_id": "5HU1",
+      "deposition_date": "2016-01-27",
+      "current_mmcif_revision": {
+        "ordinal": "4",
+        "data_content_type": "Structure model",
+        "major_revision": "1",
+        "minor_revision": "3",
+        "revision_date": "2024-11-20"
+      },
+      "mmcif_revision_history": [
+        {
+          "ordinal": "1",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "0",
+          "revision_date": "2016-11-09"
+        },
+        {
+          "ordinal": "2",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "1",
+          "revision_date": "2016-11-30"
+        },
+        {
+          "ordinal": "3",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "2",
+          "revision_date": "2017-01-04"
+        },
+        {
+          "ordinal": "4",
+          "data_content_type": "Structure model",
+          "major_revision": "1",
+          "minor_revision": "3",
+          "revision_date": "2024-11-20"
+        }
+      ],
+      "raw_mmcif": "analysis/bace-expanded-donor-raw-2026-12-16/5HU1.cif",
+      "download_url": "https://files.rcsb.org/download/5HU1.cif",
+      "retrieved_at_utc": "2026-12-16T21:41:15Z",
+      "retrieval_method": "HTTPS GET with curl --fail --location from files.rcsb.org",
+      "retrieval_succeeded": true,
+      "retrieval_failure": null,
+      "raw_mmcif_bytes": 778819,
+      "raw_mmcif_sha256": "fc6d2c93f1ef3805ec4f079895f9e7cecce7efeab264614ab0d02033e1fdb066",
+      "entity_sequence_sha256": "f4e2298971632678ba3fd292d67efc4ae795822c7d08644621097398b0313860",
+      "coordinates_modeled": false,
+      "donor_atoms_copied_to_target": false,
+      "validated_native_like_template": false
+    }
+  },
+  "source_revision_policy": "per-structure current mmCIF major/minor revision, revision date and full history parsed from raw _pdbx_audit_revision_history; exact download URL, byte count and SHA-256 are pinned",
+  "raw_acquisition": {
+    "attempted_file_count": 8,
+    "successful_file_count": 8,
+    "failed_file_count": 0,
+    "failed_retrievals": [],
+    "failure_retention_policy": "every failed or partial retrieval is retained in failed_retrievals; no failed or substituted source may be silently omitted"
+  },
+  "wave13_manifest_sha256": "ebee50c05ae8a4a3cc28970372daf2d0d46e07bf8754aa19270b857937c0a43c",
+  "wave13_receipt_sha256": "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe",
+  "wave14_manifest_sha256": "f3ca7a31ea7c648ce2bfa38e2dfadde0337bb445c9d0d598453a171f27b05873",
+  "wave14_receipt_sha256": "1dd55035fcc2039378de45c08c77f0bd65d803433b95e664e9b5a8240b2dc6c5",
+  "historical_artifacts_modified": false,
+  "raw_structure_modifications_after_retrieval": false,
+  "generation_network_access": false,
+  "software_installed": false,
+  "coordinate_modeling_invoked": false,
+  "donor_coordinate_transfer_invoked": false,
+  "receptor_repair_or_conversion_invoked": false,
+  "docking_engine_invoked": false
+}

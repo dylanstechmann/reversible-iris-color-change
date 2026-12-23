@@ -55,7 +55,7 @@ DEFAULT_ASSUMPTIONS = ROOT / "washout_design_assumptions.json"
 DEFAULT_EVIDENCE_GAP_MATRIX = REPO_ROOT / "research" / "evidence-gap-matrix.md"
 
 PINNED_EVIDENCE_GAP_MATRIX_SHA256 = (
-    "8ca4c4adc376c886256806d39aa78e94068d2d26353990b5fa484edd8d5ea9d7"
+    "c69398676b73286b799e742c7e756ffc0ce9928d62334f5f735edffebad8775e"
 )
 
 

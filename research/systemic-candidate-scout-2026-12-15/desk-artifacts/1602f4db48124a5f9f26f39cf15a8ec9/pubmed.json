@@ -1,0 +1,37 @@
+{
+  "search": {
+    "header": {
+      "type": "esearch",
+      "version": "0.3"
+    },
+    "esearchresult": {
+      "count": "0",
+      "retmax": "0",
+      "retstart": "0",
+      "idlist": [],
+      "translationset": [
+        {
+          "from": "methimazole",
+          "to": "\"methimazol\"[All Fields] OR \"methimazole\"[Supplementary Concept] OR \"methimazole\"[All Fields] OR \"methimazole\"[MeSH Terms]"
+        },
+        {
+          "from": "depigmentation",
+          "to": "\"depigmentations\"[All Fields] OR \"hypopigmentation\"[MeSH Terms] OR \"hypopigmentation\"[All Fields] OR \"depigmentation\"[All Fields]"
+        },
+        {
+          "from": "melanogenesis",
+          "to": "\"melanogenesis\"[MeSH Terms] OR \"melanogenesis\"[All Fields]"
+        }
+      ],
+      "querytranslation": "(\"methimazol\"[All Fields] OR \"methimazole\"[Supplementary Concept] OR \"methimazole\"[All Fields] OR \"methimazole\"[MeSH Terms]) AND (\"depigmentations\"[All Fields] OR \"hypopigmentation\"[MeSH Terms] OR \"hypopigmentation\"[All Fields] OR \"depigmentation\"[All Fields]) AND (\"melanogenesis\"[MeSH Terms] OR \"melanogenesis\"[All Fields])",
+      "warninglist": {
+        "phrasesignored": [],
+        "quotedphrasesnotfound": [],
+        "outputmessages": [
+          "No items found."
+        ]
+      }
+    }
+  },
+  "summaries": {}
+}

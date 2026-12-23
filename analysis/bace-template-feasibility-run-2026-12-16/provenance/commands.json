@@ -1,0 +1,13 @@
+{
+  "schema": "reversible-iris-color-change/bace-template-commands/1",
+  "scientific_driver": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/run_bace_template_feasibility.py --execute",
+  "receipt_regeneration": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/run_bace_template_feasibility.py --finalize",
+  "standalone_verifier": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B analysis/verify_bace_template_feasibility.py --receipt-sha256 <release-receipt-sha256> --json",
+  "focused_tests": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B -m unittest analysis.test_bace_template_feasibility -v",
+  "historical_wave13_verifier": "python -B -S analysis/verify_bace_receptor_state_policy.py --receipt-sha256 c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe --json",
+  "historical_wave13_tests": "python -B -m unittest analysis.test_bace_receptor_state_policy -v",
+  "unified_receipt_verifier": "python -B analysis/verify_wave_receipts.py --check-explorer --json",
+  "unified_receipt_tests": "python -B -m unittest analysis.test_verify_wave_receipts -v",
+  "external_pin": ".github/workflows/bace-template-feasibility.yml contains the final literal receipt SHA-256",
+  "mutation_test_pin_policy": "in-process no-pin calls are temporary mutation tests only; production CLI always requires --receipt-sha256"
+}

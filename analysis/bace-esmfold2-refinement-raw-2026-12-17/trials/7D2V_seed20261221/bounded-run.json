@@ -1,0 +1,45 @@
+{
+  "command": [
+    "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+    "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/refine_one.py",
+    "--slot-id",
+    "7D2V_seed20261221",
+    "--pdb-id",
+    "7D2V",
+    "--input-cif",
+    "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/input.cif",
+    "--input-pdb",
+    "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/input.pdb",
+    "--params",
+    "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+    "--out-dir",
+    "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221"
+  ],
+  "elapsed_seconds": 50.825200685998425,
+  "finished_at_utc": "2026-12-18T00:05:54.590947+00:00",
+  "last_status": {
+    "RssAnon": 749858816,
+    "VmHWM": 1140264960,
+    "VmPeak": 2094305280,
+    "VmRSS": 1137328128,
+    "VmSize": 2091159552
+  },
+  "limits": {
+    "poll_seconds": 0.25,
+    "rlimit_as_bytes": 34359738368,
+    "rss_anon_bytes": 8589934592,
+    "rss_total_bytes": 12884901888,
+    "wall_seconds": 900.0
+  },
+  "log": "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/run.log",
+  "memory_limit_exceeded": false,
+  "peak_rss_anon_bytes": 749858816,
+  "peak_vm_peak_bytes": 2094305280,
+  "peak_vm_rss_bytes": 1137328128,
+  "pid": 6635,
+  "returncode": 0,
+  "schema": "bounded-run/1",
+  "started_at_utc": "2026-12-18T00:05:03.765713+00:00",
+  "terminated_reason": null,
+  "timed_out": false
+}

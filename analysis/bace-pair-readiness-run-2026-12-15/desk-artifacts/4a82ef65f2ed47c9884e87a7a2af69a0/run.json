@@ -1,0 +1,58 @@
+{
+  "id": "4a82ef65f2ed47c9884e87a7a2af69a0",
+  "kind": "compound",
+  "blueprint_id": "e76067b152af423186516d038575e59b",
+  "campaign_id": "347ec4c4709c4541adba587da4e78375",
+  "created_utc": "2026-12-15T07:55:02.298825+00:00",
+  "status": "complete",
+  "parameters": {
+    "kind": "compound",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "CNP520",
+    "threshold": 90,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "submission_sha256": "4fee7890d395834ab1e6de6adec618793dc63e7b6916b14affd0c23ae7ef849b",
+  "summary": "1 database structures",
+  "result": {
+    "molecules": [
+      {
+        "label": "Umibecestat",
+        "cid": 88602735,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/88602735",
+        "smiles": "C[C@@]1(c2nc(NC(=O)c3ncc(C(F)(F)F)cc3Cl)ccc2F)CO[C@@](C)(C(F)(F)F)C(N)=N1",
+        "record": {
+          "CID": 88602735,
+          "MolecularWeight": "513.8",
+          "SMILES": "C[C@]1(CO[C@@](C(=N1)N)(C)C(F)(F)F)C2=C(C=CC(=N2)NC(=O)C3=C(C=C(C=N3)C(F)(F)F)Cl)F",
+          "ConnectivitySMILES": "CC1(COC(C(=N1)N)(C)C(F)(F)F)C2=C(C=CC(=N2)NC(=O)C3=C(C=C(C=N3)C(F)(F)F)Cl)F",
+          "InChIKey": "PSBBWFNMHDUTRH-DLBZAZTESA-N",
+          "IUPACName": "N-[6-[(3R,6R)-5-amino-3,6-dimethyl-6-(trifluoromethyl)-2H-1,4-oxazin-3-yl]-5-fluoro-2-pyridinyl]-3-chloro-5-(trifluoromethyl)pyridine-2-carboxamide",
+          "Title": "Umibecestat"
+        },
+        "status": "computed descriptors",
+        "mw": 513.801,
+        "logp": 4.464,
+        "tpsa": 102.49,
+        "hbd": 2,
+        "hba": 6,
+        "rotatable": 3,
+        "pains": [],
+        "unspecified_stereo": 0,
+        "similarity": 1.0,
+        "image": "/api/artifact/4a82ef65f2ed47c9884e87a7a2af69a0/pubchem-88602735.png"
+      }
+    ],
+    "snapshots": [
+      {
+        "file": "pubchem-reference.json",
+        "sha256": "f176829178602d91439785ff692c333049e510020b073fc51454763c1c2af0bc",
+        "receipt": "1797321302681635441_desk-fetch.json"
+      }
+    ],
+    "rdkit_version": "2026.09.3",
+    "identity_note": "",
+    "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+  },
+  "finished_utc": "2026-12-15T07:55:02.736618+00:00"
+}

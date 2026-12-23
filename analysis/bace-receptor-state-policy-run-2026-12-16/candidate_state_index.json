@@ -1,0 +1,127 @@
+{
+  "schema": "reversible-iris-color-change/bace-candidate-state-index/1",
+  "candidate_state_count": 4,
+  "eligible_state_count": 0,
+  "candidate_states": [
+    {
+      "candidate_state_id": "7D5B__ILE134-A__THR245-A",
+      "path": "candidate-states/7D5B__ILE134-A__THR245-A.json",
+      "selection": {
+        "ILE:134": "A",
+        "THR:245": "A",
+        "other_13_altloc_residues": "excluded_unresolved_not_A_promoted",
+        "blank_altloc_polymer_atoms": "preserved",
+        "coordinate_averaging": false
+      },
+      "eligible": false,
+      "blocking_blocker_indices": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "docking_run_count": 0
+    },
+    {
+      "candidate_state_id": "7D5B__ILE134-A__THR245-B",
+      "path": "candidate-states/7D5B__ILE134-A__THR245-B.json",
+      "selection": {
+        "ILE:134": "A",
+        "THR:245": "B",
+        "other_13_altloc_residues": "excluded_unresolved_not_A_promoted",
+        "blank_altloc_polymer_atoms": "preserved",
+        "coordinate_averaging": false
+      },
+      "eligible": false,
+      "blocking_blocker_indices": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "docking_run_count": 0
+    },
+    {
+      "candidate_state_id": "7D5B__ILE134-B__THR245-A",
+      "path": "candidate-states/7D5B__ILE134-B__THR245-A.json",
+      "selection": {
+        "ILE:134": "B",
+        "THR:245": "A",
+        "other_13_altloc_residues": "excluded_unresolved_not_A_promoted",
+        "blank_altloc_polymer_atoms": "preserved",
+        "coordinate_averaging": false
+      },
+      "eligible": false,
+      "blocking_blocker_indices": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "docking_run_count": 0
+    },
+    {
+      "candidate_state_id": "7D5B__ILE134-B__THR245-B",
+      "path": "candidate-states/7D5B__ILE134-B__THR245-B.json",
+      "selection": {
+        "ILE:134": "B",
+        "THR:245": "B",
+        "other_13_altloc_residues": "excluded_unresolved_not_A_promoted",
+        "blank_altloc_polymer_atoms": "preserved",
+        "coordinate_averaging": false
+      },
+      "eligible": false,
+      "blocking_blocker_indices": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "docking_run_count": 0
+    }
+  ]
+}

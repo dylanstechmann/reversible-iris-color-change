@@ -1,0 +1,871 @@
+{
+  "analysis_sources": {
+    "analysis/bace-compound-triage-policy.json": "8d8493433348fab87838e70a4f9e8dbd4d2520e91822311f61b8a0f6abc51e49",
+    "analysis/run_bace_compound_triage.py": "9dd70a98c71653aac5e17eb0177ecddf96f3dca61db326fea2cea2714bc0603a",
+    "analysis/test_bace_compound_triage.py": "643e8ebd2e998aaeb55491589b3b9c094401b4c56b3e80c6c03b618297130fae",
+    "analysis/verify_bace_compound_triage.py": "605820f3ac2972343f5e6eab60659b6fcd24792f379358c6ba3b3ccffd7dffe5"
+  },
+  "assay_calibration_panel": {
+    "animal_ready": false,
+    "candidate_promotion_allowed": false,
+    "commercial_availability_verified": false,
+    "decision_grade": false,
+    "diagnostic_status": "diagnostic_after_failed_proxy_control",
+    "no_purchase_made": true,
+    "not_validated_eye_drug_candidates": true,
+    "panel_rows": 4,
+    "panel_type": "assay_calibration_panel",
+    "vendor_quote_and_identity_purity_review_required": true
+  },
+  "base_commit": "8889e355ce1e55d92967ab8caaf021784126d915",
+  "branch": "wave22-compound-triage-colab-2026-12-22",
+  "candidate_promotion_allowed": false,
+  "candidate_proxy_results_decision_grade": false,
+  "claim_flags": {
+    "animal_dosing_readiness_claimed": false,
+    "animal_use_claim": false,
+    "bace_inhibition_measured": false,
+    "bace_selectivity_claimed": false,
+    "biological_efficacy_claimed": false,
+    "candidate_promotion_allowed": false,
+    "candidate_proxy_results_decision_grade": false,
+    "clinical_claim": false,
+    "decision_grade": false,
+    "docking_score_is_experimental_affinity": false,
+    "historical_native_execution_rule_satisfied": false,
+    "human_use_claim": false,
+    "iris_claim": false,
+    "native_gate_cleared": false,
+    "pigmentation_claim": false,
+    "pmel_claim": false,
+    "proxy_control_passed": false,
+    "proxy_redocking_is_validated_native_redocking": false,
+    "reversibility_claim": false,
+    "safety_claim": false,
+    "vina_score_is_measured_affinity": false
+  },
+  "counts": {
+    "candidate_library_rows": 93,
+    "docking_eligible_structures": 72,
+    "docking_excluded_structures": 21,
+    "duplicate_rows": 7,
+    "exclusion_reason_counts": {
+      "multicomponent_salt_no_silent_desalting": 2,
+      "unspecified_stereochemistry": 19
+    },
+    "missing_or_invalid_rows": 0,
+    "screening_cap": 12,
+    "source_rows_invalid_smiles": 0,
+    "source_rows_missing_smiles": 0,
+    "source_rows_total": 100,
+    "source_rows_valid": 100,
+    "unique_valid_structures": 93
+  },
+  "date": "2026-12-22",
+  "decision_grade": false,
+  "diagnostic_status": "diagnostic_after_failed_proxy_control",
+  "docking": {
+    "actual_runs_are_separate_from_historical_wave12": true,
+    "candidate_confirmation_runs_attempted": 32,
+    "candidate_promotion_allowed": false,
+    "candidate_proxy_results_decision_grade": false,
+    "candidate_screening_runs_attempted": 24,
+    "decision_grade": false,
+    "diagnostic_status": "diagnostic_after_failed_proxy_control",
+    "historical_native_execution_rule_satisfied": false,
+    "native_gate_cleared": false,
+    "native_redocking_runs_attempted": 8,
+    "new_proxy_actual_docking_runs": 64,
+    "new_proxy_completed_docking_runs": 64,
+    "new_proxy_failed_docking_runs": 0,
+    "proxy_control_passed": false,
+    "proxy_docking_executed": true,
+    "proxy_lane_name": "exploratory_proxy_docking_not_validated_native_redocking",
+    "proxy_redocking_acceptance_under_existing_criteria": false,
+    "proxy_results_path": "proxy_docking_results.json",
+    "reused_existing_pose_runs_in_this_rebuild": 64,
+    "vina_runs_executed_in_this_rebuild": 0
+  },
+  "expected_file_inventory": [
+    "candidate_library.csv",
+    "duplicates_excluded.csv",
+    "external_resources.json",
+    "laboratory_handoff.md",
+    "procurement_candidates.csv",
+    "provenance/commands.json",
+    "provenance/environment.json",
+    "proxy_docking/confirmation/BCT0001_7D2V_seed20261215_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0001_7D2V_seed20261216_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0001_7D2V_seed20261217_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0001_7D2V_seed20261218_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0001_7D5B_seed20261215_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0001_7D5B_seed20261216_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0001_7D5B_seed20261217_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0001_7D5B_seed20261218_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0004_7D2V_seed20261215_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0004_7D2V_seed20261216_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0004_7D2V_seed20261217_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0004_7D2V_seed20261218_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0004_7D5B_seed20261215_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0004_7D5B_seed20261216_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0004_7D5B_seed20261217_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0004_7D5B_seed20261218_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0005_7D2V_seed20261215_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0005_7D2V_seed20261216_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0005_7D2V_seed20261217_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0005_7D2V_seed20261218_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0005_7D5B_seed20261215_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0005_7D5B_seed20261216_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0005_7D5B_seed20261217_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0005_7D5B_seed20261218_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0007_7D2V_seed20261215_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0007_7D2V_seed20261216_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0007_7D2V_seed20261217_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0007_7D2V_seed20261218_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0007_7D5B_seed20261215_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0007_7D5B_seed20261216_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0007_7D5B_seed20261217_poses.pdbqt",
+    "proxy_docking/confirmation/BCT0007_7D5B_seed20261218_poses.pdbqt",
+    "proxy_docking/ligands/BCT0001.pdbqt",
+    "proxy_docking/ligands/BCT0001.sdf",
+    "proxy_docking/ligands/BCT0001_meeko.log",
+    "proxy_docking/ligands/BCT0002.pdbqt",
+    "proxy_docking/ligands/BCT0002.sdf",
+    "proxy_docking/ligands/BCT0002_meeko.log",
+    "proxy_docking/ligands/BCT0003.pdbqt",
+    "proxy_docking/ligands/BCT0003.sdf",
+    "proxy_docking/ligands/BCT0003_meeko.log",
+    "proxy_docking/ligands/BCT0004.pdbqt",
+    "proxy_docking/ligands/BCT0004.sdf",
+    "proxy_docking/ligands/BCT0004_meeko.log",
+    "proxy_docking/ligands/BCT0005.pdbqt",
+    "proxy_docking/ligands/BCT0005.sdf",
+    "proxy_docking/ligands/BCT0005_meeko.log",
+    "proxy_docking/ligands/BCT0006.pdbqt",
+    "proxy_docking/ligands/BCT0006.sdf",
+    "proxy_docking/ligands/BCT0006_meeko.log",
+    "proxy_docking/ligands/BCT0007.pdbqt",
+    "proxy_docking/ligands/BCT0007.sdf",
+    "proxy_docking/ligands/BCT0007_meeko.log",
+    "proxy_docking/ligands/BCT0009.pdbqt",
+    "proxy_docking/ligands/BCT0009.sdf",
+    "proxy_docking/ligands/BCT0009_meeko.log",
+    "proxy_docking/ligands/BCT0049.pdbqt",
+    "proxy_docking/ligands/BCT0049.sdf",
+    "proxy_docking/ligands/BCT0049_meeko.log",
+    "proxy_docking/ligands/BCT0061.pdbqt",
+    "proxy_docking/ligands/BCT0061.sdf",
+    "proxy_docking/ligands/BCT0061_meeko.log",
+    "proxy_docking/ligands/BCT0073.pdbqt",
+    "proxy_docking/ligands/BCT0073.sdf",
+    "proxy_docking/ligands/BCT0073_meeko.log",
+    "proxy_docking/ligands/BCT0084.pdbqt",
+    "proxy_docking/ligands/BCT0084.sdf",
+    "proxy_docking/ligands/BCT0084_meeko.log",
+    "proxy_docking/native_redocking/7D2V_seed20261215_poses.pdbqt",
+    "proxy_docking/native_redocking/7D2V_seed20261216_poses.pdbqt",
+    "proxy_docking/native_redocking/7D2V_seed20261217_poses.pdbqt",
+    "proxy_docking/native_redocking/7D2V_seed20261218_poses.pdbqt",
+    "proxy_docking/native_redocking/7D5B_seed20261215_poses.pdbqt",
+    "proxy_docking/native_redocking/7D5B_seed20261216_poses.pdbqt",
+    "proxy_docking/native_redocking/7D5B_seed20261217_poses.pdbqt",
+    "proxy_docking/native_redocking/7D5B_seed20261218_poses.pdbqt",
+    "proxy_docking/receptors/7D2V_meeko.log",
+    "proxy_docking/receptors/7D2V_pdb2pqr.log",
+    "proxy_docking/receptors/7D2V_proxy.log",
+    "proxy_docking/receptors/7D2V_proxy.pdbqt",
+    "proxy_docking/receptors/7D2V_proxy.pqr",
+    "proxy_docking/receptors/7D2V_proxy_h.pdb",
+    "proxy_docking/receptors/7D2V_proxy_input.pdb",
+    "proxy_docking/receptors/7D5B_meeko.log",
+    "proxy_docking/receptors/7D5B_pdb2pqr.log",
+    "proxy_docking/receptors/7D5B_proxy.log",
+    "proxy_docking/receptors/7D5B_proxy.pdbqt",
+    "proxy_docking/receptors/7D5B_proxy.pqr",
+    "proxy_docking/receptors/7D5B_proxy_h.pdb",
+    "proxy_docking/receptors/7D5B_proxy_input.pdb",
+    "proxy_docking/screening/BCT0001_7D2V_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0001_7D5B_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0002_7D2V_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0002_7D5B_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0003_7D2V_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0003_7D5B_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0004_7D2V_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0004_7D5B_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0005_7D2V_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0005_7D5B_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0006_7D2V_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0006_7D5B_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0007_7D2V_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0007_7D5B_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0009_7D2V_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0009_7D5B_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0049_7D2V_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0049_7D5B_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0061_7D2V_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0061_7D5B_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0073_7D2V_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0073_7D5B_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0084_7D2V_seed20261222_poses.pdbqt",
+    "proxy_docking/screening/BCT0084_7D5B_seed20261222_poses.pdbqt",
+    "proxy_docking_results.json",
+    "report.md",
+    "triage_ranked.csv"
+  ],
+  "external_model_status": {
+    "biohub_cellxgene_expression": {
+      "claim": "transcript detection summary only; no protein, enzyme function, efficacy, or safety claim",
+      "new_query_executed": false,
+      "path": "analysis/bace-human-iris-expression-run-2026-12-17",
+      "receipt_sha256": "95b357d190561deee7625a24cd004072c393445e6472ac3aa9521e94290e6432",
+      "status": "reused_committed_expression_evidence_only"
+    },
+    "biohub_esmfold2_hypotheses": {
+      "claim": "predicted structural hypotheses only; confidence is not accuracy and no predicted model is treated as an experimental receptor",
+      "docking_eligible_states": 0,
+      "models_available": 4,
+      "new_inference_executed": false,
+      "path": "analysis/bace-esmfold2-hypotheses-run-2026-12-17",
+      "planned_slots": 6,
+      "receipt_sha256": "bedc4fec1162d00866fa0f0ffca5b37b3575d663e231af3e0b07f18a46609384",
+      "status": "reused_unvalidated_structural_hypotheses_only"
+    },
+    "hosted_inference_executed_in_this_wave": false,
+    "nvidia_boltz2": {
+      "credentials_required_for_core_pipeline": false,
+      "executed_by_this_wave": false,
+      "saved_live_inference_for_this_campaign": false,
+      "sibling_files_copied_into_repo": false,
+      "status": "adapter_exists_in_sibling_repo_no_saved_live_inference_for_this_campaign_not_executed"
+    },
+    "omtx": {
+      "credentials_required_for_core_pipeline": false,
+      "executed_by_this_wave": false,
+      "saved_live_inference_for_this_campaign": false,
+      "sibling_files_copied_into_repo": false,
+      "status": "adapter_exists_in_sibling_repo_no_saved_live_inference_for_this_campaign_not_executed"
+    },
+    "predicted_affinity_is_measured_affinity": false
+  },
+  "historical_native_execution_rule": "either-side failure on either target => stop and do not interpret or promote candidates",
+  "historical_native_execution_rule_satisfied": false,
+  "historical_preservation": {
+    "all_historical_receipts_pinned_unchanged_by_verifier": true,
+    "historical_receipts": {
+      "pair_readiness": {
+        "path": "analysis/bace-pair-readiness-run-2026-12-15/receipt.json",
+        "sha256": "030036b46a87025b8144088ac8054b55462a17f2d423f8ba39a1e4832f1428ab"
+      },
+      "wave12_verubecestat_redocking": {
+        "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/receipt.json",
+        "sha256": "b27ccfde8c95f3d277d51b572943e37423a5041118a332d3c7d361be5728f237"
+      },
+      "wave13_receptor_state_policy": {
+        "path": "analysis/bace-receptor-state-policy-run-2026-12-16/receipt.json",
+        "sha256": "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe"
+      },
+      "wave14_template_feasibility": {
+        "path": "analysis/bace-template-feasibility-run-2026-12-16/receipt.json",
+        "sha256": "1dd55035fcc2039378de45c08c77f0bd65d803433b95e664e9b5a8240b2dc6c5"
+      },
+      "wave15_expanded_donor": {
+        "path": "analysis/bace-expanded-donor-run-2026-12-16/receipt.json",
+        "sha256": "5f747f44c789636ffbd2c8b930d38d6f1bdc9918ff0844413e4a67d052eabfd5"
+      },
+      "wave15_human_iris_expression": {
+        "path": "analysis/bace-human-iris-expression-run-2026-12-17/receipt.json",
+        "sha256": "95b357d190561deee7625a24cd004072c393445e6472ac3aa9521e94290e6432"
+      },
+      "wave16_esmfold2_hypotheses": {
+        "path": "analysis/bace-esmfold2-hypotheses-run-2026-12-17/receipt.json",
+        "sha256": "bedc4fec1162d00866fa0f0ffca5b37b3575d663e231af3e0b07f18a46609384"
+      },
+      "wave16_esmfold2_refinement": {
+        "path": "analysis/bace-esmfold2-refinement-run-2026-12-17/receipt.json",
+        "sha256": "92f3fbaf8b02cf045db85461e31f6cdf59f9a881f92b68192391852fb7f9d68a"
+      },
+      "wave17_bace2_donor_census": {
+        "path": "analysis/bace2-donor-census-run-2026-12-18/receipt.json",
+        "sha256": "7b1bc4d384cdf96b5b98ba007cb1e68e02966e841e24dd5114432777943882dc"
+      },
+      "wave18_missing_segment_envelope": {
+        "path": "analysis/bace-missing-segment-envelope-run-2026-12-18/receipt.json",
+        "sha256": "1616791f83feb373285ea9afa74f284062f193766e9794dce5f49994f74f350e"
+      },
+      "wave19_bace2_raw_state_audit": {
+        "path": "analysis/bace2-raw-state-audit-run-2026-12-19/receipt.json",
+        "sha256": "a0913d137b466e37c332b576f36ac77612da57cada692058111b43c7aca55088"
+      },
+      "wave20_bace2_experimental_state_geometry": {
+        "path": "analysis/bace2-experimental-state-geometry-run-2026-12-21/receipt.json",
+        "sha256": "2483fd3f6dad9e96f802b9126ce9128c705a3736ffaf80512dc8c9f6ecf0d42f"
+      }
+    },
+    "unified_historical_counts": {
+      "outputs": 85,
+      "runs": 14,
+      "tracked_input_pins": 21
+    }
+  },
+  "historical_wave12": {
+    "actual_native_runs": 0,
+    "meaning": "80 configurations for verubecestat alone: 2 targets x 5 protonation states x 2 water variants x 4 seeds; not 80 compounds",
+    "planned_native_configurations": 80,
+    "preserved_unchanged": true
+  },
+  "laboratory_handoff": {
+    "citations_required": true,
+    "generated_and_receipted": true,
+    "path": "laboratory_handoff.md"
+  },
+  "outputs": {
+    "candidate_library.csv": {
+      "bytes": 73479,
+      "sha256": "377950f52afdc9bbc4d6feea9c77e6a76e499dabcf25f1858a9b47b5a40f8351"
+    },
+    "duplicates_excluded.csv": {
+      "bytes": 2729,
+      "sha256": "2eaf8fa79fcecae300fd8a7093facf3df48accc41fe3b1c71e115dedc4e4c2f5"
+    },
+    "external_resources.json": {
+      "bytes": 2597,
+      "sha256": "ae4bcb725f6a8af44370bbcd95a52b40e6e796d1f09473fa22e7e3fdbd4603ca"
+    },
+    "laboratory_handoff.md": {
+      "bytes": 4442,
+      "sha256": "a6f37d6de5d9088b230820e822e66c433ea4a1b7c664bbe8c0b6d123dbcd27ce"
+    },
+    "procurement_candidates.csv": {
+      "bytes": 5153,
+      "sha256": "31d130fedbbf564e241593ecaaf9201cac688860f234b1e820967ad18344c9fb"
+    },
+    "provenance/commands.json": {
+      "bytes": 1100,
+      "sha256": "7122a9b62b47c21b41a03c0977e87f80f97643265b0bb25775555df5734912ad"
+    },
+    "provenance/environment.json": {
+      "bytes": 938,
+      "sha256": "5d378fb68e06729eb2aeabf43263af4e12f778c9cf2c41a388fef3e862e6e574"
+    },
+    "proxy_docking/confirmation/BCT0001_7D2V_seed20261215_poses.pdbqt": {
+      "bytes": 62551,
+      "sha256": "f82a24823d6c87f7ecca6d3f879a8f7a6fab5240a3b080e09c2c0a57158ae1a0"
+    },
+    "proxy_docking/confirmation/BCT0001_7D2V_seed20261216_poses.pdbqt": {
+      "bytes": 62551,
+      "sha256": "1ebdc9876cd42b4da109c1b328ecda589a357453b9b4df0805838e0ae6b95b21"
+    },
+    "proxy_docking/confirmation/BCT0001_7D2V_seed20261217_poses.pdbqt": {
+      "bytes": 62551,
+      "sha256": "66da9789705e0822b7c742728a9a03d00614179060b45828603319d3c66fdf41"
+    },
+    "proxy_docking/confirmation/BCT0001_7D2V_seed20261218_poses.pdbqt": {
+      "bytes": 59423,
+      "sha256": "a428269daa680f71bfc097227289628c86cf75d018d0d1b9df42e6602f8c51bd"
+    },
+    "proxy_docking/confirmation/BCT0001_7D5B_seed20261215_poses.pdbqt": {
+      "bytes": 62551,
+      "sha256": "371797bd73f3bdd1c5de628f41ea3582d9dc5294d0337a65f2b0313522ac6b04"
+    },
+    "proxy_docking/confirmation/BCT0001_7D5B_seed20261216_poses.pdbqt": {
+      "bytes": 62551,
+      "sha256": "8bf65be09d2b0636d15b8a8a9eec7fa142d9dba655f42e9354d78ccd644ec1c5"
+    },
+    "proxy_docking/confirmation/BCT0001_7D5B_seed20261217_poses.pdbqt": {
+      "bytes": 62551,
+      "sha256": "dee8959306976948b80c40c74a44e5c37aa5026dc378dc4e0ed3e39a21ad4d73"
+    },
+    "proxy_docking/confirmation/BCT0001_7D5B_seed20261218_poses.pdbqt": {
+      "bytes": 62551,
+      "sha256": "5df75208f90d45c3dc1d3800a958f497e8f00aee0a9e6c158bdef7e14af24ff9"
+    },
+    "proxy_docking/confirmation/BCT0004_7D2V_seed20261215_poses.pdbqt": {
+      "bytes": 66151,
+      "sha256": "72e9ef174b9d7c2f70cb5293b5fa5888090a00b20b2fb0fc324195c1621f600c"
+    },
+    "proxy_docking/confirmation/BCT0004_7D2V_seed20261216_poses.pdbqt": {
+      "bytes": 66151,
+      "sha256": "b0f0b53f24a144f9412527d5a259010799111625ea97bf8f81e11eea42298a8e"
+    },
+    "proxy_docking/confirmation/BCT0004_7D2V_seed20261217_poses.pdbqt": {
+      "bytes": 66151,
+      "sha256": "5720a5740932d0809a02cf9a372c6ecce1c6ac66af0eafd1e2f54ad8ef53ab17"
+    },
+    "proxy_docking/confirmation/BCT0004_7D2V_seed20261218_poses.pdbqt": {
+      "bytes": 66151,
+      "sha256": "fc49c880cf2f6b7d67f8ee38add52aec634c096e485d6d1957a1686b96e4f4d2"
+    },
+    "proxy_docking/confirmation/BCT0004_7D5B_seed20261215_poses.pdbqt": {
+      "bytes": 66151,
+      "sha256": "1d13367857dd64f193a0a446cb775b03e6e2e1bf8a1580226de7979cbca32c3a"
+    },
+    "proxy_docking/confirmation/BCT0004_7D5B_seed20261216_poses.pdbqt": {
+      "bytes": 66151,
+      "sha256": "bb475199c212f8d9ab69d8ae1b0bf6425e4c2cf3e57ab105de133d150bd67c70"
+    },
+    "proxy_docking/confirmation/BCT0004_7D5B_seed20261217_poses.pdbqt": {
+      "bytes": 66151,
+      "sha256": "b1988ded52e3c9ee38a987a870bd389de9db0f00e92066fa919858f1ead33e6c"
+    },
+    "proxy_docking/confirmation/BCT0004_7D5B_seed20261218_poses.pdbqt": {
+      "bytes": 66151,
+      "sha256": "7f110cd99ea4107517b9fc7cf078b4c025360df15d969a8ee4248dd386e0470d"
+    },
+    "proxy_docking/confirmation/BCT0005_7D2V_seed20261215_poses.pdbqt": {
+      "bytes": 70391,
+      "sha256": "5c803f91432b81e5fd65b42a23b763b427fd796389c977d42e03cd8cdac049f9"
+    },
+    "proxy_docking/confirmation/BCT0005_7D2V_seed20261216_poses.pdbqt": {
+      "bytes": 70391,
+      "sha256": "50e755dd037c8e26f9c3573afe9527291f883e2a568669318b0aa309b5d33431"
+    },
+    "proxy_docking/confirmation/BCT0005_7D2V_seed20261217_poses.pdbqt": {
+      "bytes": 70391,
+      "sha256": "396924a8d8285c5c531d3abb41fb7c421546d1149dd7731b301a3aa2fd5e8737"
+    },
+    "proxy_docking/confirmation/BCT0005_7D2V_seed20261218_poses.pdbqt": {
+      "bytes": 70391,
+      "sha256": "bae6ef5e074eb5b31982029777bd9e6237017375d07d4ce14149658f72dfbd1c"
+    },
+    "proxy_docking/confirmation/BCT0005_7D5B_seed20261215_poses.pdbqt": {
+      "bytes": 70391,
+      "sha256": "fcba9ab3f5f488516e5c866d178645caab6f09a0fbbe14804dab64e91d4494fa"
+    },
+    "proxy_docking/confirmation/BCT0005_7D5B_seed20261216_poses.pdbqt": {
+      "bytes": 70391,
+      "sha256": "4e7b16269f76603ddac33868e57eded14d81197206132c47ccc4a487571d5f9c"
+    },
+    "proxy_docking/confirmation/BCT0005_7D5B_seed20261217_poses.pdbqt": {
+      "bytes": 70391,
+      "sha256": "1baef7763c276347c91134d8d55c68fdaa7ba6187485041d67e5971e5bd339dd"
+    },
+    "proxy_docking/confirmation/BCT0005_7D5B_seed20261218_poses.pdbqt": {
+      "bytes": 70391,
+      "sha256": "256100957ae0ff1b50a188773ff94a68f7e47f57d3d9a9902844b84f01ba3a01"
+    },
+    "proxy_docking/confirmation/BCT0007_7D2V_seed20261215_poses.pdbqt": {
+      "bytes": 74931,
+      "sha256": "a57b6de138821179a8da3aae348dbc0103cdcec854c9a74e901ab89fd9f93850"
+    },
+    "proxy_docking/confirmation/BCT0007_7D2V_seed20261216_poses.pdbqt": {
+      "bytes": 74931,
+      "sha256": "9aa75fa96353cbb739b1ed4a592b33fdc6d2b56251ab19d649d26c87a8dbec80"
+    },
+    "proxy_docking/confirmation/BCT0007_7D2V_seed20261217_poses.pdbqt": {
+      "bytes": 74931,
+      "sha256": "c0b3d8bcb43ae1be7a50f1cd9c09e15d6995ce0a9daca4ef0d0db6111aea7ae3"
+    },
+    "proxy_docking/confirmation/BCT0007_7D2V_seed20261218_poses.pdbqt": {
+      "bytes": 74931,
+      "sha256": "162e0ebbe6f1abd7f1c8add69572a5e4f69b8752b9c2307b8655b9baf89c470d"
+    },
+    "proxy_docking/confirmation/BCT0007_7D5B_seed20261215_poses.pdbqt": {
+      "bytes": 74931,
+      "sha256": "a8ec0842d8f2b99d3e492d29dee0a585f1ee33c7f026513a04f9634eba7ca1e0"
+    },
+    "proxy_docking/confirmation/BCT0007_7D5B_seed20261216_poses.pdbqt": {
+      "bytes": 74931,
+      "sha256": "cdc9d30b777bcc5d8b9ad2f9f1dfa548148809fe3c31032338d8ab98a621f2a8"
+    },
+    "proxy_docking/confirmation/BCT0007_7D5B_seed20261217_poses.pdbqt": {
+      "bytes": 74931,
+      "sha256": "be45d02e425a59148c34c632c55f5da695d400e2b081add911f088b43ed03ca3"
+    },
+    "proxy_docking/confirmation/BCT0007_7D5B_seed20261218_poses.pdbqt": {
+      "bytes": 74931,
+      "sha256": "035e3cad694eff0fa6bfddd0f467b58b5c484e0052f7dae3f3cf10fc73b4feb5"
+    },
+    "proxy_docking/ligands/BCT0001.pdbqt": {
+      "bytes": 2908,
+      "sha256": "2e6607c27454bcf301b9e7c18db13a827bcc1531f912a47e99ff5da9bbc8e1b4"
+    },
+    "proxy_docking/ligands/BCT0001.sdf": {
+      "bytes": 3833,
+      "sha256": "2a0c7ea125cf5d4c75fa2a208c84c23fd15526df365260e6bbe1ae073643eff1"
+    },
+    "proxy_docking/ligands/BCT0001_meeko.log": {
+      "bytes": 488,
+      "sha256": "85dc9525f54ebda3196931bc7128f2668c012dcadae420757933c596f3c1214f"
+    },
+    "proxy_docking/ligands/BCT0002.pdbqt": {
+      "bytes": 3517,
+      "sha256": "05d5724a9e59b59654330b487d5d669d53e76d0d7dd1c857faf95bef557781c8"
+    },
+    "proxy_docking/ligands/BCT0002.sdf": {
+      "bytes": 4842,
+      "sha256": "18ff2048ba1ab83b5a1319b7f35a53bb8680f0947828eab7ebeab4f5b2af43fa"
+    },
+    "proxy_docking/ligands/BCT0002_meeko.log": {
+      "bytes": 488,
+      "sha256": "5ea6f290febf9500c5bf4a46fa810c09503ae6120e0f6cebd77f449dd2b3ebed"
+    },
+    "proxy_docking/ligands/BCT0003.pdbqt": {
+      "bytes": 3397,
+      "sha256": "5c3ee8c07ff3dec7fd77e01561346358354df3880a520befaf8c12749f94064b"
+    },
+    "proxy_docking/ligands/BCT0003.sdf": {
+      "bytes": 4344,
+      "sha256": "150394ab8bc86ed75225896c9eb45659c35d4abacdc6aa4e8ea7bb98b8ac96d6"
+    },
+    "proxy_docking/ligands/BCT0003_meeko.log": {
+      "bytes": 488,
+      "sha256": "845a6e467c005b978e7765d97ea1f1c73a6cf65de12d35c9223929de6c4d11d0"
+    },
+    "proxy_docking/ligands/BCT0004.pdbqt": {
+      "bytes": 3088,
+      "sha256": "ffbbfc7bfb282148ec31b5742ffcd4435e1ec46f9042adc826092e8c90a99a94"
+    },
+    "proxy_docking/ligands/BCT0004.sdf": {
+      "bytes": 4261,
+      "sha256": "9c6abe6bc26ae3e19baa981a3c7ec908d4e9d39965995c3f0b5d44d919e71d65"
+    },
+    "proxy_docking/ligands/BCT0004_meeko.log": {
+      "bytes": 488,
+      "sha256": "ce34aa3de67a72f1619180b05fa182d6d26885e646d7f7e02f4a69f2c519fe94"
+    },
+    "proxy_docking/ligands/BCT0005.pdbqt": {
+      "bytes": 3300,
+      "sha256": "20509e07db365cdd2db3eb2b3ad974a1e85d4b3e7337c2956c76b05bd1eab3dc"
+    },
+    "proxy_docking/ligands/BCT0005.sdf": {
+      "bytes": 4331,
+      "sha256": "4009303f1d2ca5be7fddfdaf9f2a7dc95906b3694c1cb79e461085b41f66d4df"
+    },
+    "proxy_docking/ligands/BCT0005_meeko.log": {
+      "bytes": 488,
+      "sha256": "370ffad65887996700b936aeeddc31e5a5f0e81349b92e1028acc04e01de261d"
+    },
+    "proxy_docking/ligands/BCT0006.pdbqt": {
+      "bytes": 3507,
+      "sha256": "b516732de476663c44e2319d778ebd49e338156119f7cd36d76eb322738e58f3"
+    },
+    "proxy_docking/ligands/BCT0006.sdf": {
+      "bytes": 4593,
+      "sha256": "cb1242471a03f3d0f2c73ec248b2093b0c1eec0a253eb4fc9a3bbeb0fb7e131a"
+    },
+    "proxy_docking/ligands/BCT0006_meeko.log": {
+      "bytes": 488,
+      "sha256": "03590843f6188add9352df25cf9542ddea5448b562861ff31a10ab68d83b4263"
+    },
+    "proxy_docking/ligands/BCT0007.pdbqt": {
+      "bytes": 3527,
+      "sha256": "3c43bcffae269e6b39fd7cff7877073b7fd086e96f87ef21146951baebbc96e1"
+    },
+    "proxy_docking/ligands/BCT0007.sdf": {
+      "bytes": 4165,
+      "sha256": "f14b6d5e42549b9fe83a49cb47439b298a2748be245aca06e032291f1e5ee0ca"
+    },
+    "proxy_docking/ligands/BCT0007_meeko.log": {
+      "bytes": 488,
+      "sha256": "43728fa5b23650f3581dfdeb4a1e3a8bab2041b7cc2a73aa5e2c3ba2cb980215"
+    },
+    "proxy_docking/ligands/BCT0009.pdbqt": {
+      "bytes": 3155,
+      "sha256": "c846d5fb0f52b686641dc6fbdeee6424af4c070eb0aeda4c12876edb28479852"
+    },
+    "proxy_docking/ligands/BCT0009.sdf": {
+      "bytes": 4178,
+      "sha256": "2c3b93f08248ed41e6de533b6d72a0a29c5534a0fd83566519d10992d4c4e1bc"
+    },
+    "proxy_docking/ligands/BCT0009_meeko.log": {
+      "bytes": 488,
+      "sha256": "69b05cf2af7cf65a5387959c53ea47ba28793438b70548009777db2d4297e216"
+    },
+    "proxy_docking/ligands/BCT0049.pdbqt": {
+      "bytes": 2564,
+      "sha256": "be418b1202e55f76d114d1db9582339111936d297e5bbaf9d5d72a5be3f9179f"
+    },
+    "proxy_docking/ligands/BCT0049.sdf": {
+      "bytes": 3999,
+      "sha256": "5cbcf7285333ab9ba318cf96189ad7c5c49f03ecb1da4bf4c74c368c49cf73da"
+    },
+    "proxy_docking/ligands/BCT0049_meeko.log": {
+      "bytes": 488,
+      "sha256": "126ef11a61e5b696285414f7c32bfb888c8c00daf8856f54e687202672a0142b"
+    },
+    "proxy_docking/ligands/BCT0061.pdbqt": {
+      "bytes": 2953,
+      "sha256": "37462e6c8f917371eb28a6475834b7d83499e5b26a42330124d24202b43e90d1"
+    },
+    "proxy_docking/ligands/BCT0061.sdf": {
+      "bytes": 4484,
+      "sha256": "60a89e589251cc21d8147eaa26d404ff1c009746a887acf09caf161c8bd1a3f9"
+    },
+    "proxy_docking/ligands/BCT0061_meeko.log": {
+      "bytes": 488,
+      "sha256": "93c7fd926e775028aea780e4d10f49dd3f78dfffb7012cad35b3b32bec945c16"
+    },
+    "proxy_docking/ligands/BCT0073.pdbqt": {
+      "bytes": 3132,
+      "sha256": "d6bc17a74a02a2688b45ba3fd112a580f5fc42e79f3e3525a364b3c58a4615fe"
+    },
+    "proxy_docking/ligands/BCT0073.sdf": {
+      "bytes": 4663,
+      "sha256": "c20a2ba9731597a7030449632fdd28068f370eee7a9c802af5c81e1ef6b29158"
+    },
+    "proxy_docking/ligands/BCT0073_meeko.log": {
+      "bytes": 488,
+      "sha256": "6a07cfc0a3b00b1d11c09e67dd88e29fffb33880c27dfa096ff40e28fbb92539"
+    },
+    "proxy_docking/ligands/BCT0084.pdbqt": {
+      "bytes": 2521,
+      "sha256": "c85f757ca3b15076a615bb0c7f72729df4b9f1b8711300e29db1de318873df9d"
+    },
+    "proxy_docking/ligands/BCT0084.sdf": {
+      "bytes": 3488,
+      "sha256": "83ae1ede89637fb7cc5e66078c21fac228d1a1de8bbf3da8c32a673477923968"
+    },
+    "proxy_docking/ligands/BCT0084_meeko.log": {
+      "bytes": 488,
+      "sha256": "c5f9a5423c6c47b9f43dcdcc2d3da4384e1a6526e3dd602b3ab7dc11d9e3d85a"
+    },
+    "proxy_docking/native_redocking/7D2V_seed20261215_poses.pdbqt": {
+      "bytes": 133871,
+      "sha256": "66ca2f7f730620ad073839929b81ad85c3f2988202f04bb3babc71b8e6d57c0c"
+    },
+    "proxy_docking/native_redocking/7D2V_seed20261216_poses.pdbqt": {
+      "bytes": 133871,
+      "sha256": "8d9e6531ac62c64a762aa6d90e9c3aa8e9033bae9bddd0ad36f1aa7466c21b65"
+    },
+    "proxy_docking/native_redocking/7D2V_seed20261217_poses.pdbqt": {
+      "bytes": 133871,
+      "sha256": "9503bc421040189e7dafee693b7230694d8751dcc3360fe116410cbfc5529d52"
+    },
+    "proxy_docking/native_redocking/7D2V_seed20261218_poses.pdbqt": {
+      "bytes": 133871,
+      "sha256": "b009d94513ab604ccd3b58dae18a08b5a5060223ea15acf16695ed964c9e5573"
+    },
+    "proxy_docking/native_redocking/7D5B_seed20261215_poses.pdbqt": {
+      "bytes": 133871,
+      "sha256": "95fa98d09a99875241ba56a7128bed28c49e14b3f29f1a2ac1cc2f6e6cf5da6a"
+    },
+    "proxy_docking/native_redocking/7D5B_seed20261216_poses.pdbqt": {
+      "bytes": 133871,
+      "sha256": "8e15a62dc318672808968d9c5623a1fd22c973469162f13ba0f0c02887fb36d9"
+    },
+    "proxy_docking/native_redocking/7D5B_seed20261217_poses.pdbqt": {
+      "bytes": 133871,
+      "sha256": "980724d367d81ddeb0a823b87f239e1910367ee0feb189255b0edc3a0fa04f26"
+    },
+    "proxy_docking/native_redocking/7D5B_seed20261218_poses.pdbqt": {
+      "bytes": 130524,
+      "sha256": "e345f2786e887160a8c1f3b4506244cba6ea1e72cfcffe682f8485690ac39d52"
+    },
+    "proxy_docking/receptors/7D2V_meeko.log": {
+      "bytes": 656,
+      "sha256": "a8674183ac8d1a518eeb415addb68f0881bab6454a13575193a10fddceab4b1c"
+    },
+    "proxy_docking/receptors/7D2V_pdb2pqr.log": {
+      "bytes": 13114,
+      "sha256": "a599204d66016fe818ebafa425ae2b7c68ca5953c6d3d042d23b1f0d1bd337f0"
+    },
+    "proxy_docking/receptors/7D2V_proxy.log": {
+      "bytes": 158607,
+      "sha256": "e3f2f8426c94608949d5ac1d5e1bab4d14d798b35a38e100b1609d202ea6e42e"
+    },
+    "proxy_docking/receptors/7D2V_proxy.pdbqt": {
+      "bytes": 290720,
+      "sha256": "acf6159a336de8b9deeabf908b6f5620aa5a6e1385ec864734ddbfec091db5ce"
+    },
+    "proxy_docking/receptors/7D2V_proxy.pqr": {
+      "bytes": 412377,
+      "sha256": "a0f065b18c21f402d25a4d6359387401b18727c9c5aaa90e29651253c60bfee6"
+    },
+    "proxy_docking/receptors/7D2V_proxy_h.pdb": {
+      "bytes": 477178,
+      "sha256": "6abc174adc84ac227d501591ccbe4ba88a09adf8eeee1c2258965595585ebb4c"
+    },
+    "proxy_docking/receptors/7D2V_proxy_input.pdb": {
+      "bytes": 231869,
+      "sha256": "b8ae362afdaa8223d56812c9a2805e396204ec54a08c2d66e2347c4afd4f01ab"
+    },
+    "proxy_docking/receptors/7D5B_meeko.log": {
+      "bytes": 656,
+      "sha256": "b9fe13676156e294ebfc489d1aca40a2a52d612716d0f66616088d09331cc87f"
+    },
+    "proxy_docking/receptors/7D5B_pdb2pqr.log": {
+      "bytes": 14013,
+      "sha256": "95bb584eb601b597e93e6f7ffc07c13fdb290608e064154984254259d9c6c11d"
+    },
+    "proxy_docking/receptors/7D5B_proxy.log": {
+      "bytes": 168993,
+      "sha256": "b5ea5ed706ac947a48d1bb67614c63ce7d8cea62a859b35110396c587f7bd445"
+    },
+    "proxy_docking/receptors/7D5B_proxy.pdbqt": {
+      "bytes": 276240,
+      "sha256": "acc58a5913d9f05c21ac310f315d80145e1905dbb151b9d2cec2bffe55d8aecc"
+    },
+    "proxy_docking/receptors/7D5B_proxy.pqr": {
+      "bytes": 395087,
+      "sha256": "78f6979360fd31c39c17ddbeff0ea5bf1ca055599be9ae112d35c12ef747c88b"
+    },
+    "proxy_docking/receptors/7D5B_proxy_h.pdb": {
+      "bytes": 457171,
+      "sha256": "b8b6cfd93a23f710809b2201eea11e2536465224ef05ba85322cd7019857bb80"
+    },
+    "proxy_docking/receptors/7D5B_proxy_input.pdb": {
+      "bytes": 221520,
+      "sha256": "20ed1eded755917ae75cb903b7b6166d435b14b86612188ea27798859ae58a9a"
+    },
+    "proxy_docking/screening/BCT0001_7D2V_seed20261222_poses.pdbqt": {
+      "bytes": 28143,
+      "sha256": "88c29e28c1d965ee88f69c6d786c30588893a7c16f4a01efa09698e3288d2e5f"
+    },
+    "proxy_docking/screening/BCT0001_7D5B_seed20261222_poses.pdbqt": {
+      "bytes": 28143,
+      "sha256": "2f02b66ebd107e5891e152d21519af8dba12ad1018e5220bb80ea18aef794921"
+    },
+    "proxy_docking/screening/BCT0002_7D2V_seed20261222_poses.pdbqt": {
+      "bytes": 33624,
+      "sha256": "a9edd8352e1adbbe033e24ceb72f13cad5f058d9fe08330d3a037dd9f4264b95"
+    },
+    "proxy_docking/screening/BCT0002_7D5B_seed20261222_poses.pdbqt": {
+      "bytes": 33624,
+      "sha256": "aff224b6caf8abdb82732211ba5d4affe908f4efa206aa7bef63593ed61dcd51"
+    },
+    "proxy_docking/screening/BCT0003_7D2V_seed20261222_poses.pdbqt": {
+      "bytes": 32544,
+      "sha256": "176af62676b3b032e6e99d48353e0c3b8f1e4004c98f5fb2bd91e9707bbcefbf"
+    },
+    "proxy_docking/screening/BCT0003_7D5B_seed20261222_poses.pdbqt": {
+      "bytes": 32544,
+      "sha256": "43bf29a03aafe9819ab46e3936185e857161eb98d361a3d09795492b62a59f3a"
+    },
+    "proxy_docking/screening/BCT0004_7D2V_seed20261222_poses.pdbqt": {
+      "bytes": 29763,
+      "sha256": "0fdfe77aa09be9a0aacc7542ba755e8d14b4fd0786a86f9251bb0c051e1fefd6"
+    },
+    "proxy_docking/screening/BCT0004_7D5B_seed20261222_poses.pdbqt": {
+      "bytes": 29763,
+      "sha256": "6f8c5ff98969aedba5bcb687b6b000a924b720190c34dbebf3d0db7d54a25d0f"
+    },
+    "proxy_docking/screening/BCT0005_7D2V_seed20261222_poses.pdbqt": {
+      "bytes": 31671,
+      "sha256": "7904154fbfd3fc192273c1526726537fc035a1a895eee6dd6df573d89ceeeb1d"
+    },
+    "proxy_docking/screening/BCT0005_7D5B_seed20261222_poses.pdbqt": {
+      "bytes": 31671,
+      "sha256": "885ca30acc733a297e3542e96c83a6d3a7c646fce52cd935d18c0f991a6b772b"
+    },
+    "proxy_docking/screening/BCT0006_7D2V_seed20261222_poses.pdbqt": {
+      "bytes": 33534,
+      "sha256": "e8c97d805f2cc804a1510138fd2ee04908cac518cbc2ac75b8cd8b016b35b8a1"
+    },
+    "proxy_docking/screening/BCT0006_7D5B_seed20261222_poses.pdbqt": {
+      "bytes": 33534,
+      "sha256": "3ffd3be2f232c5c286090a2b9b0c13f701ac7801ba79ae44b3b3aa2621fed1a0"
+    },
+    "proxy_docking/screening/BCT0007_7D2V_seed20261222_poses.pdbqt": {
+      "bytes": 33714,
+      "sha256": "22ba72be817cd3827e6648ef4cc98e1c6d49d92196129d792ae9e63ae3f84c68"
+    },
+    "proxy_docking/screening/BCT0007_7D5B_seed20261222_poses.pdbqt": {
+      "bytes": 33714,
+      "sha256": "c5945c323e40cdb56b289de0df3e7d33c0963ecd16e7a157f73402f328982534"
+    },
+    "proxy_docking/screening/BCT0009_7D2V_seed20261222_poses.pdbqt": {
+      "bytes": 30366,
+      "sha256": "80d9e7b2c6f66138dcc77d268f6154acc88033840c8a7ecbdd3f2696f0456d7b"
+    },
+    "proxy_docking/screening/BCT0009_7D5B_seed20261222_poses.pdbqt": {
+      "bytes": 30366,
+      "sha256": "323f3bb3017cb65b244ef6e3389c6c3cfd4fcd4659b9f936cecd71c6a6596f78"
+    },
+    "proxy_docking/screening/BCT0049_7D2V_seed20261222_poses.pdbqt": {
+      "bytes": 25047,
+      "sha256": "b667f38c093817e50ad1d81f0ff8b3a935773468ef1d02bea8d2c7af22ad8214"
+    },
+    "proxy_docking/screening/BCT0049_7D5B_seed20261222_poses.pdbqt": {
+      "bytes": 25047,
+      "sha256": "1531f326f5b25cb61d05543215ab111b7d4ba7dd51c1a2eba05f61bda9563c65"
+    },
+    "proxy_docking/screening/BCT0061_7D2V_seed20261222_poses.pdbqt": {
+      "bytes": 28548,
+      "sha256": "a8f078d05f7c7bfdb81afea0fdfdc04a645cfb74069d91a5492d2b48fedff752"
+    },
+    "proxy_docking/screening/BCT0061_7D5B_seed20261222_poses.pdbqt": {
+      "bytes": 28548,
+      "sha256": "5305e71ba148ef6631e30ee84b1cad166a11786ab7afe7e678ea6918fa160e3c"
+    },
+    "proxy_docking/screening/BCT0073_7D2V_seed20261222_poses.pdbqt": {
+      "bytes": 30159,
+      "sha256": "ea65e58d760216945c43f7b75fbafd98be1338fe35ef79ec91f09cc6d17e7887"
+    },
+    "proxy_docking/screening/BCT0073_7D5B_seed20261222_poses.pdbqt": {
+      "bytes": 30159,
+      "sha256": "e8757fa64d047d3a967c019c07ff40d768e38f76c9510bc5409dbe9b35add643"
+    },
+    "proxy_docking/screening/BCT0084_7D2V_seed20261222_poses.pdbqt": {
+      "bytes": 24660,
+      "sha256": "b14d004032845c0790f8aef5f26a66ef444a76b62872ac1633cadc12df81f9c9"
+    },
+    "proxy_docking/screening/BCT0084_7D5B_seed20261222_poses.pdbqt": {
+      "bytes": 24660,
+      "sha256": "d86b52e3848777c044922628a801a6affe11ec10efe7f75a4241980fd3cc5798"
+    },
+    "proxy_docking_results.json": {
+      "bytes": 857653,
+      "sha256": "98bdd64a631c4cd2a2b4af1839b6187d9a2022f6d7fa73ff7fa0906717cb3c98"
+    },
+    "report.md": {
+      "bytes": 18700,
+      "sha256": "e134607c97b23252374dd2c35b2987ce95c179e58f213a8942f5545b20dd1b06"
+    },
+    "triage_ranked.csv": {
+      "bytes": 73479,
+      "sha256": "1fec7b9ca5b795dd136b25e582684129a5ea3132f894847145d74e5e4a14433e"
+    }
+  },
+  "policy": "analysis/bace-compound-triage-policy.json",
+  "policy_sha256": "8d8493433348fab87838e70a4f9e8dbd4d2520e91822311f61b8a0f6abc51e49",
+  "procurement_candidate_count": 4,
+  "procurement_evidence_tier": "diagnostic_after_failed_proxy_control",
+  "procurement_panel_is_assay_calibration_panel": true,
+  "proxy_control_passed": false,
+  "schema": "reversible-iris-color-change/bace-compound-triage-receipt/1",
+  "script": "analysis/run_bace_compound_triage.py",
+  "source_counts": {
+    "bace_pair_ligand_identities": {
+      "duplicates": 0,
+      "missing_or_invalid": 0,
+      "rows": 14,
+      "valid": 14
+    },
+    "melanin_inhibition_candidates": {
+      "duplicates": 4,
+      "missing_or_invalid": 0,
+      "rows": 19,
+      "valid": 19
+    },
+    "ocular_prodrug_library": {
+      "duplicates": 0,
+      "missing_or_invalid": 0,
+      "rows": 29,
+      "valid": 29
+    },
+    "systemic_neighbor_inventory": {
+      "duplicates": 3,
+      "missing_or_invalid": 0,
+      "rows": 38,
+      "valid": 38
+    }
+  },
+  "source_inventory_sha256": {
+    "bace_pair_ligand_identities": "ff68a42f4bf807894b251568231ea70837eba011238e087deed1d0bad43dc458",
+    "melanin_inhibition_candidates": "138df9bfa32249cff50546f83b5af787049e7ada4f99d178211dac5dfc98ab40",
+    "ocular_prodrug_library": "800defcb617c3322311fdee61b2e9684e07d2098b524004a2d2274436b66b51d",
+    "systemic_neighbor_inventory": "f462f58cf5265f12007eaef2102c789ac886c8acbcd3e1a99eb2178f761c7bbe"
+  },
+  "status": "BACE_COMPOUND_TRIAGE_DIAGNOSTIC_AFTER_FAILED_PROXY_CONTROL",
+  "unified_wave_accounting": {
+    "additive_compound_triage_receipt": true,
+    "existing_unified_counts_expected": {
+      "outputs": 85,
+      "runs": 14,
+      "tracked_input_pins": 21
+    },
+    "included_in_unified_numerical_wave_count": false,
+    "unified_wave_receipt_counts_modified": false
+  },
+  "wave": 22
+}

@@ -1,0 +1,23 @@
+name: BACE receptor-state policy checks
+
+on:
+  push:
+    branches: [main, wave13-receptor-state-policy-2026-12-16]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-receptor-state-policy:
+    runs-on: ubuntu-24.04
+    container: python:3.12-bookworm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify exact Wave 13 policy receipt offline
+        run: python -B analysis/verify_bace_receptor_state_policy.py --receipt-sha256 c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe --json
+      - name: Run Wave 13 adversarial verifier tests
+        run: python -B -m unittest analysis.test_bace_receptor_state_policy -v

@@ -1,0 +1,41 @@
+Starting /tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/mmtbx/command_line/rama_z.py
+on Thu Dec 17 05:09:45 2026 by vscode
+===============================================================================
+
+Processing files:
+-------------------------------------------------------------------------------
+
+  Found model, /tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219/prediction.cif
+
+Processing PHIL parameters:
+-------------------------------------------------------------------------------
+
+  No PHIL parameters found
+
+Final processed PHIL parameters:
+-------------------------------------------------------------------------------
+  data_manager {
+    model {
+      file = "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219/prediction.cif"
+    }
+    default_model = "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219/prediction.cif"
+  }
+
+
+Starting job
+===============================================================================
+Validating inputs
+Inputs OK
+
+Rama-Z values with (uncertainties):
+Interpretation: poor |Rama-Z| > 3; suspicious 2 < |Rama-Z| < 3; good |Rama-Z| < 2.
+Scores below are scaled independently, so they are not related in a simple way.
+  whole:  0.30 (0.42), residues: 384
+  helix: -0.57 (0.81), residues: 31
+  sheet:  0.71 (0.52), residues: 99
+  loop :  0.17 (0.39), residues: 254
+
+===============================================================================
+Job complete
+usr+sys time: 2.12 seconds
+wall clock time: 2.12 seconds

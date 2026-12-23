@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T07:55:02.791956+00:00",
+  "parameters": {
+    "kind": "compound",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "name": "CNP520",
+    "threshold": 90,
+    "campaign_id": "347ec4c4709c4541adba587da4e78375"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "2026.09.3"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "4fee7890d395834ab1e6de6adec618793dc63e7b6916b14affd0c23ae7ef849b",
+      "bytes": 4473
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "e41bf9daee2f0c86a4de056a8464a91ce1eecf12c8003bd4aa14dd6e3daf3452",
+      "bytes": 255
+    },
+    "parameters.json": {
+      "sha256": "3c87458b802717aa55a276ac67841bc5668f430caed079c7d5ef5051dd6eb50d",
+      "bytes": 171
+    },
+    "pubchem-88602735.png": {
+      "sha256": "8fb72020d6cfad162544ea36719c2cd906668482655819da1d2e1e02278d8dba",
+      "bytes": 17825
+    },
+    "pubchem-reference.json": {
+      "sha256": "f176829178602d91439785ff692c333049e510020b073fc51454763c1c2af0bc",
+      "bytes": 599
+    },
+    "result.json": {
+      "sha256": "db2746f65179b60204a407338be39017ef544fa7004c38c52699a6f70f5e44e1",
+      "bytes": 1562
+    },
+    "submission.json": {
+      "sha256": "4fee7890d395834ab1e6de6adec618793dc63e7b6916b14affd0c23ae7ef849b",
+      "bytes": 4473
+    }
+  }
+}

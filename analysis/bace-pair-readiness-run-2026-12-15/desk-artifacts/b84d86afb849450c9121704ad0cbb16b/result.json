@@ -1,0 +1,40 @@
+{
+  "molecules": [
+    {
+      "label": "N-{3-[(2S,5R)-6-amino-2-(fluoromethyl)-5-(methanesulfonyl)-5-methyl-2,3,4,5-tetrahydropyridin-2-yl]-4-fluorophenyl}-6-methoxypyrimidine-4-carboxamide",
+      "cid": 156612913,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156612913",
+      "smiles": "COc1cc(C(=O)Nc2ccc(F)c([C@]3(CF)CC[C@@](C)(S(C)(=O)=O)C(N)=N3)c2)ncn1",
+      "record": {
+        "CID": 156612913,
+        "MolecularWeight": "467.5",
+        "SMILES": "C[C@]1(CC[C@@](N=C1N)(CF)C2=C(C=CC(=C2)NC(=O)C3=CC(=NC=N3)OC)F)S(=O)(=O)C",
+        "ConnectivitySMILES": "CC1(CCC(N=C1N)(CF)C2=C(C=CC(=C2)NC(=O)C3=CC(=NC=N3)OC)F)S(=O)(=O)C",
+        "InChIKey": "XXQXCRMADCRFEB-WOJBJXKFSA-N",
+        "IUPACName": "N-[3-[(2S,5R)-6-amino-2-(fluoromethyl)-5-methyl-5-methylsulfonyl-3,4-dihydropyridin-2-yl]-4-fluorophenyl]-6-methoxypyrimidine-4-carboxamide",
+        "Title": "N-{3-[(2S,5R)-6-amino-2-(fluoromethyl)-5-(methanesulfonyl)-5-methyl-2,3,4,5-tetrahydropyridin-2-yl]-4-fluorophenyl}-6-methoxypyrimidine-4-carboxamide"
+      },
+      "status": "computed descriptors",
+      "mw": 467.498,
+      "logp": 1.996,
+      "tpsa": 136.63,
+      "hbd": 2,
+      "hba": 8,
+      "rotatable": 6,
+      "pains": [],
+      "unspecified_stereo": 0,
+      "similarity": 1.0,
+      "image": "/api/artifact/b84d86afb849450c9121704ad0cbb16b/pubchem-156612913.png"
+    }
+  ],
+  "snapshots": [
+    {
+      "file": "pubchem-reference.json",
+      "sha256": "fc9407b23b714ac3a1b25bc4600a2f29ece31765e78744857e3a06fbf24abec7",
+      "receipt": "1797321468931596405_desk-fetch.json"
+    }
+  ],
+  "rdkit_version": "2026.09.3",
+  "identity_note": "",
+  "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+}

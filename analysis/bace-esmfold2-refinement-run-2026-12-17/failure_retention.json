@@ -1,0 +1,101 @@
+{
+  "all_attempts_retained": true,
+  "attempts_per_slot": 1,
+  "date": "2026-12-17",
+  "excluded_esmfold_failure_slots": {
+    "7D2V_seed20261219": {
+      "prediction_cif": null,
+      "reason": "ESMFold2 technical failure (wall-timeout); not admitted; do not retry"
+    },
+    "7D2V_seed20261220": {
+      "bytes": 282103,
+      "reason": "complete-but-unvalidated technical-failure CIF; not admitted; do not retry",
+      "repo_relative_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/failures/7D2V_seed20261220/prediction.cif",
+      "sha256": "5e2a73414f0c6bceba5be030b2091e8e2affff55640ac9458c63a8169b971e6c"
+    }
+  },
+  "failed_or_partial_artifacts": [
+    "trials/7D2V_seed20261221/run.log",
+    "trials/7D2V_seed20261221/bounded-run.json",
+    "trials/7D2V_seed20261221/status.json",
+    "trials/7D2V_seed20261221/scores.json",
+    "trials/7D5B_seed20261219/run.log",
+    "trials/7D5B_seed20261219/bounded-run.json",
+    "trials/7D5B_seed20261219/status.json",
+    "trials/7D5B_seed20261219/scores.json",
+    "trials/7D5B_seed20261220/run.log",
+    "trials/7D5B_seed20261220/bounded-run.json",
+    "trials/7D5B_seed20261220/status.json",
+    "trials/7D5B_seed20261220/scores.json",
+    "trials/7D5B_seed20261221/run.log",
+    "trials/7D5B_seed20261221/bounded-run.json",
+    "trials/7D5B_seed20261221/status.json",
+    "trials/7D5B_seed20261221/scores.json"
+  ],
+  "nonselected_outputs_retained": true,
+  "not_attempted_total_budget_count": 0,
+  "note": "The earlier wording that only the tiny preflight failed is superseded; exact counts are 11 passed / 3 failed in attempt 1, all same AtomID serialization defect, with only tiny post-minimization/output.",
+  "partial_outputs_retained": true,
+  "preflight_failed_attempt_history": {
+    "attempt_count": 14,
+    "bace_read_score_coordinate_output_written": false,
+    "bace_read_score_minimized": false,
+    "cause": "All three failed checks failed from the same preflight_check.py bug: the private `_root` AtomID remained in the result payload and could not be JSON-serialized after checks had passed. Only tiny_preflight was post-minimization and post-output; bace_7D2V_read_score and bace_7D5B_read_score failed at final JSON serialization in read/score-only mode (no minimization, no coordinate output).",
+    "failed_attempt_ids": [
+      "tiny_preflight",
+      "bace_7D2V_read_score",
+      "bace_7D5B_read_score"
+    ],
+    "failed_count": 3,
+    "note": "The earlier wording that only the tiny preflight failed is superseded; exact counts are 11 passed / 3 failed in attempt 1, all same AtomID serialization defect, with only tiny post-minimization/output.",
+    "passed_count": 11,
+    "path": "preflight/attempt1-failed/attempts.json",
+    "retained_correction": "pop `_root` from the payload before JSON writing; final preflight then passed 14/14; first-run artifacts retained under preflight/attempt1-failed/",
+    "sha256": "945baea9edf9197b6e25e627bba62a6c560fdf3de90fe7e5c9e683e2eb021e1f",
+    "tiny_preflight_post_minimization_output": true
+  },
+  "preflight_failed_cause": "All three failed checks failed from the same preflight_check.py bug: the private `_root` AtomID remained in the result payload and could not be JSON-serialized after checks had passed. Only tiny_preflight was post-minimization and post-output; bace_7D2V_read_score and bace_7D5B_read_score failed at final JSON serialization in read/score-only mode (no minimization, no coordinate output).",
+  "preflight_failed_check_ids": [
+    "tiny_preflight",
+    "bace_7D2V_read_score",
+    "bace_7D5B_read_score"
+  ],
+  "preflight_failed_checks_count": 3,
+  "raw_failure_retention": {
+    "bytes": 3855,
+    "path": "provenance/failure_retention.json",
+    "sha256": "091edc589dadb81324cd59a104e66f1f178fda2ceea123ec6bb71284a6b1fe47"
+  },
+  "refinement_attempt_statuses": {
+    "7D2V_seed20261221": {
+      "attempt_number": 1,
+      "reason": null,
+      "status": "success",
+      "technical_failure": false
+    },
+    "7D5B_seed20261219": {
+      "attempt_number": 1,
+      "reason": null,
+      "status": "success",
+      "technical_failure": false
+    },
+    "7D5B_seed20261220": {
+      "attempt_number": 1,
+      "reason": null,
+      "status": "success",
+      "technical_failure": false
+    },
+    "7D5B_seed20261221": {
+      "attempt_number": 1,
+      "reason": null,
+      "status": "success",
+      "technical_failure": false
+    }
+  },
+  "retries_allowed": false,
+  "retry_count": 0,
+  "schema": "reversible-iris-color-change/bace-esmfold2-refinement-failure-retention/1",
+  "selection_performed": false,
+  "successful_slot_count": 4,
+  "technical_failed_attempt_count": 0
+}

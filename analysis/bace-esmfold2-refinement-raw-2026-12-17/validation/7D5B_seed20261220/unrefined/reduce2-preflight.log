@@ -1,0 +1,72 @@
+Starting mmtbx.reduce2
+on Fri Dec 18 00:11:55 2026 by vscode
+===============================================================================
+
+Processing files:
+-------------------------------------------------------------------------------
+
+  Found model, /workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif
+
+Processing PHIL parameters:
+-------------------------------------------------------------------------------
+
+  Adding command-line PHIL:
+  -------------------------
+    approach=add
+    ignore_missing_restraints=False
+    output.write_files=False
+    verbosity=0
+
+Final processed PHIL parameters:
+-------------------------------------------------------------------------------
+  data_manager {
+    model {
+      file = "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif"
+    }
+    default_model = "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif"
+  }
+  verbosity = 0
+  output {
+    write_files = False
+  }
+
+
+Starting job
+===============================================================================
+Writing model output to predictionH.cif
+
+                       ----------Loading Model----------                       
+
+
+                      ----------Adding Hydrogens----------                     
+
+Number of hydrogen atoms added to the input model: 2903 
+
+
+H atoms not placed: 6 H, 6 residues
+  link: 6 H, 6 residues: CYS A 159, CYS A 218, CYS A 270, ...
+  Full list: see the description file.
+
+IUPAC renaming of symmetric side-chain atoms: 5 residue(s) (the names of equivalent atoms are exchanged)
+  TYR A 19: CD1/CD2, CE1/CE2
+  TYR A 55: CD1/CD2, CE1/CE2
+  TYR A 127: CD1/CD2, CE1/CE2
+  PHE A 140: CD1/CD2, CE1/CE2
+  PHE A 345: CD1/CD2, CE1/CE2
+
+
+                         ----------Optimizing----------                        
+
+
+Suggested flips (add_flip_movers=False, none made): 1 (listed in the description file)
+  Use add_flip_movers=True to apply them.
+
+                       ----------Writing output----------                      
+
+
+peak memory: 220.5 MB
+
+===============================================================================
+Job complete
+usr+sys time: 6.37 seconds
+wall clock time: 6.41 seconds

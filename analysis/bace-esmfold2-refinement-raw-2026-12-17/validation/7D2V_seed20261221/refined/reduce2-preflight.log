@@ -1,0 +1,88 @@
+Starting mmtbx.reduce2
+on Fri Dec 18 00:10:02 2026 by vscode
+===============================================================================
+
+Processing files:
+-------------------------------------------------------------------------------
+
+  Found model, /tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/refined.cif
+
+Processing PHIL parameters:
+-------------------------------------------------------------------------------
+
+  Adding command-line PHIL:
+  -------------------------
+    approach=add
+    ignore_missing_restraints=False
+    output.write_files=False
+    verbosity=0
+
+Final processed PHIL parameters:
+-------------------------------------------------------------------------------
+  data_manager {
+    model {
+      file = "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/refined.cif"
+    }
+    default_model = "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/refined.cif"
+  }
+  verbosity = 0
+  output {
+    write_files = False
+  }
+
+
+Starting job
+===============================================================================
+Writing model output to refinedH.cif
+
+                       ----------Loading Model----------                       
+
+
+                      ----------Adding Hydrogens----------                     
+
+Number of hydrogen atoms added to the input model: 3181 
+
+
+H atoms not placed: 6 H, 6 residues
+  link: 6 H, 6 residues: CYS A 178, CYS A 240, CYS A 292, ...
+  Full list: see the description file.
+
+IUPAC renaming of symmetric side-chain atoms: 28 residue(s) (the names of equivalent atoms are exchanged)
+  GLU A 12: OE1/OE2
+  GLU A 14: OE1/OE2
+  ASP A 27: OD1/OD2
+  GLU A 40: OE1/OE2
+  PHE A 61: CD1/CD2, CE1/CE2
+  PHE A 70: CD1/CD2, CE1/CE2
+  TYR A 74: CD1/CD2, CE1/CE2
+  GLU A 100: OE1/OE2
+  GLU A 102: OE1/OE2
+  GLU A 127: OE1/OE2
+  PHE A 132: CD1/CD2, CE1/CE2
+  GLU A 139: OE1/OE2
+  TYR A 146: CD1/CD2, CE1/CE2
+  ASP A 153: OD1/OD2
+  ASP A 203: OD1/OD2
+  TYR A 221: CD1/CD2, CE1/CE2
+  TYR A 222: CD1/CD2, CE1/CE2
+  TYR A 243: CD1/CD2, CE1/CE2
+  GLU A 265: OE1/OE2
+  GLU A 288: OE1/OE2
+  (+8 more)
+
+
+                         ----------Optimizing----------                        
+
+
+Suggested flips (add_flip_movers=False, none made): 1 (listed in the description file)
+  Use add_flip_movers=True to apply them.
+
+                       ----------Writing output----------                      
+
+
+peak memory: 226.1 MB
+
+===============================================================================
+Job complete
+usr+sys time: 5.88 seconds
+wall clock time: 5.89 seconds

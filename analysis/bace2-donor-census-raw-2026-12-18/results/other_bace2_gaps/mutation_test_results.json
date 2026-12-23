@@ -1,0 +1,63 @@
+{
+  "schema": "bace2-new-donor-survey/other-gaps-mutation-tests/1",
+  "run_at_utc": "2026-12-18T10:55:23.024862Z",
+  "baseline_verification_ok": true,
+  "case_count": 7,
+  "passed_count": 7,
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "swapped_residues",
+      "expected_error_substring": "286 required count",
+      "detected": true,
+      "verifier_error": "2EWY A 286 required count",
+      "passed": true
+    },
+    {
+      "case": "missing_atoms",
+      "expected_error_substring": "286 deposited count",
+      "detected": true,
+      "verifier_error": "2EWY A 286 deposited count",
+      "passed": true
+    },
+    {
+      "case": "zero_occupancy",
+      "expected_error_substring": "286 positive count",
+      "detected": true,
+      "verifier_error": "2EWY A 286 positive count",
+      "passed": true
+    },
+    {
+      "case": "altloc_union",
+      "expected_error_substring": "286 separate states",
+      "detected": true,
+      "verifier_error": "2EWY A 286 separate states",
+      "passed": true
+    },
+    {
+      "case": "wrong_mapping",
+      "expected_error_substring": "A286: explicit map",
+      "detected": true,
+      "verifier_error": "2EWY A A286: explicit map",
+      "passed": true
+    },
+    {
+      "case": "source_hash_change",
+      "expected_error_substring": "2EWY: source hash/bytes",
+      "detected": true,
+      "verifier_error": "2EWY: source hash/bytes",
+      "passed": true
+    },
+    {
+      "case": "omitted_chain",
+      "expected_error_substring": "omitted or additional chains",
+      "detected": true,
+      "verifier_error": "A285_A288_NSET: omitted or additional chains",
+      "passed": true
+    }
+  ],
+  "altloc_state_selection_unit_check": "A and B states independently retained with only shared blank inheritance; A+B union rejected",
+  "temporary_mutated_dossiers_retained": false,
+  "raw_sources_modified": false,
+  "completed_A175_A183_results_modified": false
+}

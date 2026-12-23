@@ -1,0 +1,183 @@
+{
+  "hits": [
+    {
+      "provider": "europepmc",
+      "title": "GS-DTI: a graph-structure-aware framework leveraging large language models for drug-target interaction prediction.",
+      "url": "https://europepmc.org/article/MED/40795814",
+      "date": "2025-08-01",
+      "evidence_type": "bibliographic record; design not reviewed",
+      "pmid": "40795814",
+      "doi": "10.1093/bioinformatics/btaf445",
+      "abstract": "<h4>Motivation</h4>Accurate and generalizable prediction of drug-target interactions (DTIs) remains a critical challenge for drug discovery, particularly when addressing underexplored targets and compounds. Recent advances in graph neural networks and large-scale pre-trained models offer new opportunities to capture rich structural and functional features essential for DTI prediction while enhancing the generalization ability.<h4>Results</h4>We present GS-DTI, a graph structure-based DTI prediction framework that integrates molecular graph transformers, protein language models, and protein tertiary structure. Our method achieved robust and interpretable DTI predictions. GS-DTI extracts drug features from SMILES-derived molecular graphs using a knowledge-guided pre-trained transformer, while protein features are derived from both sequence and predicted 3D structure for comprehensive representation. A multi-task loss function equipped with contrastive learning is adopted to enhance generalization and functional interpretability. Extensive experiments on the benchmarks and challenging cross-domain settings demonstrate that GS-DTI achieves state-of-the-art performance. Notably, our model improves the MCC by over 10% compared to previous methods in the drug-target pair cold start test. The model can pinpoint the binding pockets of the targets, offering robust interpretability, and case studies show GS-DTI's promising potential in virtual screening for new candidate drugs of BACE1.<h4>Availability and implementation</h4>The GS-DTI source code and processed datasets are available at https://github.com/purvavideha/GSDTI. All experimental data are derived from public sources.",
+      "publication_types": [
+        "Research Support, Non-U.S. Gov't",
+        "research-article",
+        "Journal Article"
+      ],
+      "is_retracted": "unknown",
+      "duplicate_key": "10.1093/bioinformatics/btaf445",
+      "retrieved_utc": "2026-12-15T07:50:32.867013+00:00"
+    },
+    {
+      "provider": "europepmc",
+      "title": "Multitarget 8-methoxypsoralens against Alzheimer's disease: extraction, synthesis, &lt;i&gt;in vitro&lt;/i&gt; and &lt;i&gt;in silico&lt;/i&gt; studies.",
+      "url": "https://europepmc.org/article/MED/40833319",
+      "date": "2025-08-20",
+      "evidence_type": "bibliographic record; design not reviewed",
+      "pmid": "40833319",
+      "doi": "10.1080/17568919.2025.2546776",
+      "abstract": "<h4>Aim</h4>Alzheimer's disease poses a serious global health challenge, and there is an urgent need for novel therapeutic agents, as existing drugs have limited efficacy and notable adverse effects. Chromenones, known for their diverse biological activities, have emerged as promising drug candidates for AD treatment due to their capacity to target multiple enzymes. In this study, investigated the chromenone derivative 8-methoxypsoralen (8-MOP) as a potential multi-target inhibitor of key AD targets, highlighting the importance of the scaffold in target-based drug design.<h4>Material and methods</h4>8-MOP, a phytochemical extracted and isolated from parsley leaves, was utilized to synthesize new derivatives, which were then screened against enzymes involved in AD progression (BACE1, AChE, BuChE) and targets involved in oxidative pathways (DPPH, NO). In support of the <i>in vitro</i> activity, <i>in silico</i> ADMET predictions and docking experiments were performed.<h4>Results and conclusions</h4>Among the synthesized compounds, <b>3d</b> and <b>3e</b> demonstrated significant inhibitory effects against the chosen targets, exhibiting IC<sub>50</sub> values between 5.8\u2009\u00b1\u20090.13\u2009\u03bcM and 13\u2009\u00b1\u20090.12\u2009\u03bcM. Furthermore, the docking experiments showed important binding interactions of these compounds with BACE1, AChE, and BuChE. The study demonstrates the potential of 8-MOP derivatives for targeting AD drug targets.",
+      "publication_types": [
+        "research-article",
+        "Journal Article"
+      ],
+      "is_retracted": "unknown",
+      "duplicate_key": "10.1080/17568919.2025.2546776",
+      "retrieved_utc": "2026-12-15T07:50:32.867031+00:00"
+    },
+    {
+      "provider": "europepmc",
+      "title": "<i>In Silico</i> Investigation of Amidine-Based BACE-1 Inhibitors Against Alzheimer's Disease: SAR, Pharmacokinetics, Molecular Docking and Dynamic Simulations.",
+      "url": "https://europepmc.org/article/MED/41599607",
+      "date": "2025-12-19",
+      "evidence_type": "bibliographic record; design not reviewed",
+      "pmid": "41599607",
+      "doi": "10.3390/ph19010005",
+      "abstract": "<b>Background/Objective:</b> Alzheimer's disease (AD) is characterized by the accumulation of amyloid-\u03b2 plaques, derived from the amyloid precursor protein through sequential cleavage by \u03b2-secretase 1 (BACE-1) and \u03b3-secretase. BACE-1 is therefore a key drug target for designing of selective inhibitors to avoid off-target effects associated with BACE-2 inhibition. The objective of this study was to design novel BACE-1 inhibitors using a structure-based drug design approach. <b>Methods:</b> A focused compound library was designed based on the SAR of N-(4-fluorophenyl)formamide derivatives. <i>In silico</i> ADME predictions were performed to assess pharmacokinetic suitability. Compounds showing favorable ADME profiles were subjected to molecular docking against the BACE-1 enzyme. The top-scoring hit, compound <b>9.7</b> (-5.48 (kcal/mol), was further evaluated using a 200 ns MD simulation to assess the stability of its binding interactions with BACE-1. <b>Results:</b> Designed compounds indicated acceptable physicochemical and ADME characteristics. Molecular docking identified compound <b>9.7</b> as exhibiting favorable binding interactions with binding pocket residues of BACE-1. The 200 ns MD simulation further confirmed the stability of the docked complex. MD simulations confirmed that 9.7 forms stable interactions with the catalytic residue ASP32 and key hydrophobic residues TRP115 and PHE108 of BACE-1. These important interactions are absent in the reference compound verubecestat. <b>Conclusions:</b> The multi-step computational analysis suggests that compound <b>9.7</b> is a promising and selective BACE-1 inhibitor. Its favorable ADME profile, favorable docking interactions, and stable MD simulation behavior highlight its potential as a hit compound for further optimization in the development of anti-Alzheimer's agents.",
+      "publication_types": [
+        "research-article",
+        "Journal Article"
+      ],
+      "is_retracted": "unknown",
+      "duplicate_key": "10.3390/ph19010005",
+      "retrieved_utc": "2026-12-15T07:50:32.867034+00:00"
+    },
+    {
+      "provider": "europepmc",
+      "title": "Is It the Twilight of BACE1 Inhibitors?",
+      "url": "https://europepmc.org/article/MED/32359337",
+      "date": "2021-01-01",
+      "evidence_type": "bibliographic record; design not reviewed",
+      "pmid": "32359337",
+      "doi": "10.2174/1570159x18666200503023323",
+      "abstract": "\u03b2-secretase (BACE1) has been regarded as a prime target for the development of amyloid beta (A\u03b2) lowering drugs in the therapy of Alzheimer\u00b4s disease (AD). Although the enzyme was discovered in 1991 and helped to formulate the A\u03b2 hypothesis as one of the very important features of AD etiopathogenesis, progress in AD treatment utilizing BACE1 inhibitors has remained limited. Moreover, in the last years, major pharmaceutical companies have discontinued clinical trials of five BACE1 inhibitors that had been strongly perceived as prospective. In our review, the A\u03b2 hypothesis, the enzyme, its functions, and selected substrates are described. BACE1 inhibitors are classified into four generations. Those that underwent clinical trials displayed adverse effects, including weight loss, skin rashes, worsening of neuropsychiatric symptoms, etc. Some inhibitors could not establish a statistically significant risk-benefit ratio, or even scored worse than placebo. We still believe that drugs targeting BACE1 may still hide some potential, but a different approach to BACE1 inhibition or a shift of focus to modulation of its trafficking and/or post-translational modification should now be followed.",
+      "publication_types": [
+        "review-article",
+        "Journal Article"
+      ],
+      "is_retracted": "unknown",
+      "duplicate_key": "10.2174/1570159x18666200503023323",
+      "retrieved_utc": "2026-12-15T07:50:32.867037+00:00"
+    },
+    {
+      "provider": "openalex",
+      "title": "Is It the Twilight of BACE1 Inhibitors?",
+      "url": "https://doi.org/10.2174/1570159x18666200503023323",
+      "date": "2020-05-03",
+      "evidence_type": "bibliographic record; design not reviewed",
+      "doi": "https://doi.org/10.2174/1570159x18666200503023323",
+      "publication_types": [
+        "article"
+      ],
+      "is_retracted": false,
+      "duplicate_key": "10.2174/1570159x18666200503023323",
+      "retrieved_utc": "2026-12-15T07:50:33.361316+00:00"
+    },
+    {
+      "provider": "openalex",
+      "title": "GS-DTI: a graph-structure-aware framework leveraging large language models for drug\u2013target interaction prediction",
+      "url": "https://doi.org/10.1093/bioinformatics/btaf445",
+      "date": "2025-08-01",
+      "evidence_type": "bibliographic record; design not reviewed",
+      "doi": "https://doi.org/10.1093/bioinformatics/btaf445",
+      "publication_types": [
+        "article"
+      ],
+      "is_retracted": false,
+      "duplicate_key": "10.1093/bioinformatics/btaf445",
+      "retrieved_utc": "2026-12-15T07:50:33.361336+00:00"
+    },
+    {
+      "provider": "openalex",
+      "title": "A TNF receptor 2 agonist ameliorates neuropathology and improves cognition in an Alzheimer\u2019s disease mouse model",
+      "url": "https://doi.org/10.1073/pnas.2201137119",
+      "date": "2022-08-29",
+      "evidence_type": "bibliographic record; design not reviewed",
+      "doi": "https://doi.org/10.1073/pnas.2201137119",
+      "publication_types": [
+        "article"
+      ],
+      "is_retracted": false,
+      "duplicate_key": "10.1073/pnas.2201137119",
+      "retrieved_utc": "2026-12-15T07:50:33.361339+00:00"
+    },
+    {
+      "provider": "openalex",
+      "title": "Targeting Amyloidogenic Processing of APP in Alzheimer\u2019s Disease",
+      "url": "https://doi.org/10.3389/fnmol.2020.00137",
+      "date": "2020-08-04",
+      "evidence_type": "bibliographic record; design not reviewed",
+      "doi": "https://doi.org/10.3389/fnmol.2020.00137",
+      "publication_types": [
+        "review"
+      ],
+      "is_retracted": false,
+      "duplicate_key": "10.3389/fnmol.2020.00137",
+      "retrieved_utc": "2026-12-15T07:50:33.361342+00:00"
+    },
+    {
+      "provider": "openalex",
+      "title": "In Silico Investigation of Amidine-Based BACE-1 Inhibitors Against Alzheimer\u2019s Disease: SAR, Pharmacokinetics, Molecular Docking and Dynamic Simulations",
+      "url": "https://doi.org/10.3390/ph19010005",
+      "date": "2025-12-19",
+      "evidence_type": "bibliographic record; design not reviewed",
+      "doi": "https://doi.org/10.3390/ph19010005",
+      "publication_types": [
+        "article"
+      ],
+      "is_retracted": false,
+      "duplicate_key": "10.3390/ph19010005",
+      "retrieved_utc": "2026-12-15T07:50:33.361345+00:00"
+    },
+    {
+      "provider": "openalex",
+      "title": "Contemporary synthetic strategies in organofluorine chemistry",
+      "url": "https://doi.org/10.1038/s43586-021-00051-0",
+      "date": "2021-07-08",
+      "evidence_type": "bibliographic record; design not reviewed",
+      "doi": "https://doi.org/10.1038/s43586-021-00051-0",
+      "publication_types": [
+        "article"
+      ],
+      "is_retracted": false,
+      "duplicate_key": "10.1038/s43586-021-00051-0",
+      "retrieved_utc": "2026-12-15T07:50:33.361347+00:00"
+    }
+  ],
+  "providers": [
+    {
+      "provider": "pubmed",
+      "status": "ok",
+      "count": 0,
+      "file": "pubmed.json",
+      "sha256": "a0325c98c11be91cf8f9c3fb1dd8c577f8d67b9e4e20319ee68c6c34b18fc34c",
+      "receipt": "1797321008617612091_desk-fetch.json"
+    },
+    {
+      "provider": "europepmc",
+      "status": "ok",
+      "count": 4,
+      "file": "europepmc.json",
+      "sha256": "24ee2993fbb5ff0bcd1982cac6b86f242ce99b4188297b7884f9438bbac4f38b",
+      "receipt": "1797321032861796213_desk-fetch.json"
+    },
+    {
+      "provider": "openalex",
+      "status": "ok",
+      "count": 6,
+      "file": "openalex.json",
+      "sha256": "17b10d27312a9f0e9aa34db5ec9bd20e083d36f6fb329c96a003ed662a715bef",
+      "receipt": "1797321033353965824_desk-fetch.json"
+    }
+  ]
+}

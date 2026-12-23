@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:12:13.059338+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "intravenous tranexamic acid melasma pigmentation",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "c04b89d7f2fab46ab89871eb987d951135fd05942d6bace0f06ec9253de844c6",
+      "bytes": 4186
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "70a9715b34fc6cc82efa3a513aec17691e3eb69da5a1f3bbaf9a5bee12d32bc3",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "3758b37760d5d087e0bc3570a7bb3a3612d690d4afa3cc76e09802be0a23bccf",
+      "bytes": 108695
+    },
+    "openalex.json": {
+      "sha256": "d8364eaf1ad65027ab55773dde7ea8f10c18a47f3a33ed83caf27c8629384b3d",
+      "bytes": 336549
+    },
+    "parameters.json": {
+      "sha256": "783f1f5af0f897a18c1e34202e8f81630934a975b1f3ca1704fea19b2dd3b0d0",
+      "bytes": 276
+    },
+    "pubmed.json": {
+      "sha256": "7d994199982c5a4d6360f7d6cc55d94602e7878c87dc09767897218d51f4c895",
+      "bytes": 4690
+    },
+    "result.json": {
+      "sha256": "599008baa7169f806b4e20c8b74e4b39522fd4f592fe3e24dfc7dbc392a42b7c",
+      "bytes": 31676
+    },
+    "submission.json": {
+      "sha256": "c04b89d7f2fab46ab89871eb987d951135fd05942d6bace0f06ec9253de844c6",
+      "bytes": 4186
+    }
+  }
+}

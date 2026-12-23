@@ -1,0 +1,263 @@
+{
+  "annotation_limitations": "No separate iris pigment epithelium or clump/melanophage population is annotated in the native adult object. 'Vessel' and 'Marco' are preserved as author labels.",
+  "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660382/",
+  "assay": "10x Chromium Single Cell 3' v3",
+  "bioproject": "PRJNA1265260",
+  "dataset_id": "GSE297613",
+  "denominator_note": "The deposited filtered matrices contain 6534 adult barcodes; the authors' annotated integrated object contains 4590 cells. Only the annotated 4590 are assigned cell types. Article prose reports an average of 1523 adult cells; no adjustment was made to force agreement with 4590.",
+  "detection": "raw gene count > 0; zeros include sampling/dropout and cannot establish absence of biology",
+  "doi": "10.1038/s41467-025-65653-8",
+  "donor_validation": {
+    "I91": {
+      "annotated_cells": 3402,
+      "exact_library_total_matches": 745,
+      "gsm": "GSM8995753",
+      "library_total_pearson_correlation": 0.9999991641626604,
+      "matched_annotated_barcodes": 3402,
+      "max_abs_raw_total_minus_seurat_nCount_RNA": 222.0,
+      "max_abs_relative_library_total_difference": 0.02845699831365936,
+      "median_abs_raw_total_minus_seurat_nCount_RNA": 2.0,
+      "raw_filtered_barcodes": 3667
+    },
+    "I92": {
+      "annotated_cells": 948,
+      "exact_library_total_matches": 18,
+      "gsm": "GSM8995754",
+      "library_total_pearson_correlation": 0.9999990936014894,
+      "matched_annotated_barcodes": 948,
+      "max_abs_raw_total_minus_seurat_nCount_RNA": 106.0,
+      "max_abs_relative_library_total_difference": 0.022539611693818344,
+      "median_abs_raw_total_minus_seurat_nCount_RNA": 6.0,
+      "raw_filtered_barcodes": 2043
+    },
+    "I94": {
+      "annotated_cells": 240,
+      "exact_library_total_matches": 0,
+      "gsm": "GSM8995755",
+      "library_total_pearson_correlation": 0.9999952644886753,
+      "matched_annotated_barcodes": 240,
+      "max_abs_raw_total_minus_seurat_nCount_RNA": 138.0,
+      "max_abs_relative_library_total_difference": 0.017857142857142856,
+      "median_abs_raw_total_minus_seurat_nCount_RNA": 27.0,
+      "raw_filtered_barcodes": 824
+    }
+  },
+  "feature_mapping": {
+    "BACE1": "ENSG00000186318",
+    "BACE2": "ENSG00000182240",
+    "DCT": "ENSG00000080166",
+    "MITF": "ENSG00000187098",
+    "MLANA": "ENSG00000120215",
+    "OCA2": "ENSG00000104044",
+    "PMEL": "ENSG00000185664",
+    "RAB27A": "ENSG00000069974",
+    "SLC24A5": "ENSG00000188467",
+    "SLC45A2": "ENSG00000164175",
+    "TYR": "ENSG00000077498",
+    "TYRP1": "ENSG00000107165"
+  },
+  "feature_validation": {
+    "I91": {
+      "decompressed_features_sha256": "f1a89ff8c58903f1d6e653c868b27dc489be2af39b4faeebb963205ef2dc419e",
+      "n_features": 33538
+    },
+    "I92": {
+      "decompressed_features_sha256": "f1a89ff8c58903f1d6e653c868b27dc489be2af39b4faeebb963205ef2dc419e",
+      "n_features": 33538
+    },
+    "I94": {
+      "decompressed_features_sha256": "f1a89ff8c58903f1d6e653c868b27dc489be2af39b4faeebb963205ef2dc419e",
+      "n_features": 33538
+    }
+  },
+  "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297613",
+  "m_str_donor_heterogeneity": {
+    "BACE1": {
+      "detection_fraction_max": 0.19327731092436976,
+      "detection_fraction_min": 0.12674142031940197,
+      "detection_fraction_range": 0.06653589060496778,
+      "donor_cell_counts": {
+        "I91 (GSM8995753)": 2943,
+        "I92 (GSM8995754)": 741,
+        "I94 (GSM8995755)": 119
+      },
+      "donors_with_any_detection": 3,
+      "mean_log1p_cp10k_max": 0.10157670703541198,
+      "mean_log1p_cp10k_min": 0.07925942314216775,
+      "n_individual_donors": 3
+    },
+    "BACE2": {
+      "detection_fraction_max": 0.5425101214574899,
+      "detection_fraction_min": 0.3421678559293238,
+      "detection_fraction_range": 0.20034226552816609,
+      "donor_cell_counts": {
+        "I91 (GSM8995753)": 2943,
+        "I92 (GSM8995754)": 741,
+        "I94 (GSM8995755)": 119
+      },
+      "donors_with_any_detection": 3,
+      "mean_log1p_cp10k_max": 0.40008501385333495,
+      "mean_log1p_cp10k_min": 0.23937419767926615,
+      "n_individual_donors": 3
+    },
+    "DCT": {
+      "detection_fraction_max": 0.8907563025210085,
+      "detection_fraction_min": 0.4264356099218485,
+      "detection_fraction_range": 0.46432069259916,
+      "donor_cell_counts": {
+        "I91 (GSM8995753)": 2943,
+        "I92 (GSM8995754)": 741,
+        "I94 (GSM8995755)": 119
+      },
+      "donors_with_any_detection": 3,
+      "mean_log1p_cp10k_max": 2.0983767611390722,
+      "mean_log1p_cp10k_min": 0.4264219037688253,
+      "n_individual_donors": 3
+    },
+    "MITF": {
+      "detection_fraction_max": 0.9495798319327731,
+      "detection_fraction_min": 0.7787971457696228,
+      "detection_fraction_range": 0.1707826861631503,
+      "donor_cell_counts": {
+        "I91 (GSM8995753)": 2943,
+        "I92 (GSM8995754)": 741,
+        "I94 (GSM8995755)": 119
+      },
+      "donors_with_any_detection": 3,
+      "mean_log1p_cp10k_max": 1.8874045125221235,
+      "mean_log1p_cp10k_min": 1.1523634762787462,
+      "n_individual_donors": 3
+    },
+    "MLANA": {
+      "detection_fraction_max": 1.0,
+      "detection_fraction_min": 0.9932523616734144,
+      "detection_fraction_range": 0.006747638326585648,
+      "donor_cell_counts": {
+        "I91 (GSM8995753)": 2943,
+        "I92 (GSM8995754)": 741,
+        "I94 (GSM8995755)": 119
+      },
+      "donors_with_any_detection": 3,
+      "mean_log1p_cp10k_max": 3.3979911303271195,
+      "mean_log1p_cp10k_min": 3.1225160388275333,
+      "n_individual_donors": 3
+    },
+    "OCA2": {
+      "detection_fraction_max": 0.050628610261637785,
+      "detection_fraction_min": 0.008403361344537815,
+      "detection_fraction_range": 0.04222524891709997,
+      "donor_cell_counts": {
+        "I91 (GSM8995753)": 2943,
+        "I92 (GSM8995754)": 741,
+        "I94 (GSM8995755)": 119
+      },
+      "donors_with_any_detection": 3,
+      "mean_log1p_cp10k_max": 0.029265230499387205,
+      "mean_log1p_cp10k_min": 0.002208841160624667,
+      "n_individual_donors": 3
+    },
+    "PMEL": {
+      "detection_fraction_max": 1.0,
+      "detection_fraction_min": 0.9921848453958546,
+      "detection_fraction_range": 0.007815154604145391,
+      "donor_cell_counts": {
+        "I91 (GSM8995753)": 2943,
+        "I92 (GSM8995754)": 741,
+        "I94 (GSM8995755)": 119
+      },
+      "donors_with_any_detection": 3,
+      "mean_log1p_cp10k_max": 4.168775654225445,
+      "mean_log1p_cp10k_min": 3.5135359052616266,
+      "n_individual_donors": 3
+    },
+    "RAB27A": {
+      "detection_fraction_max": 0.8313090418353576,
+      "detection_fraction_min": 0.6619096160380564,
+      "detection_fraction_range": 0.16939942579730116,
+      "donor_cell_counts": {
+        "I91 (GSM8995753)": 2943,
+        "I92 (GSM8995754)": 741,
+        "I94 (GSM8995755)": 119
+      },
+      "donors_with_any_detection": 3,
+      "mean_log1p_cp10k_max": 0.8688398373910369,
+      "mean_log1p_cp10k_min": 0.5950666382973541,
+      "n_individual_donors": 3
+    },
+    "SLC24A5": {
+      "detection_fraction_max": 0.5209176788124157,
+      "detection_fraction_min": 0.32483860006795784,
+      "detection_fraction_range": 0.19607907874445785,
+      "donor_cell_counts": {
+        "I91 (GSM8995753)": 2943,
+        "I92 (GSM8995754)": 741,
+        "I94 (GSM8995755)": 119
+      },
+      "donors_with_any_detection": 3,
+      "mean_log1p_cp10k_max": 0.37097527637447325,
+      "mean_log1p_cp10k_min": 0.2201306508395748,
+      "n_individual_donors": 3
+    },
+    "SLC45A2": {
+      "detection_fraction_max": 0.4358974358974359,
+      "detection_fraction_min": 0.18484539585457016,
+      "detection_fraction_range": 0.25105204004286574,
+      "donor_cell_counts": {
+        "I91 (GSM8995753)": 2943,
+        "I92 (GSM8995754)": 741,
+        "I94 (GSM8995755)": 119
+      },
+      "donors_with_any_detection": 3,
+      "mean_log1p_cp10k_max": 0.2797135943633576,
+      "mean_log1p_cp10k_min": 0.11540954634406557,
+      "n_individual_donors": 3
+    },
+    "TYR": {
+      "detection_fraction_max": 0.865546218487395,
+      "detection_fraction_min": 0.7716615698267074,
+      "detection_fraction_range": 0.09388464866068758,
+      "donor_cell_counts": {
+        "I91 (GSM8995753)": 2943,
+        "I92 (GSM8995754)": 741,
+        "I94 (GSM8995755)": 119
+      },
+      "donors_with_any_detection": 3,
+      "mean_log1p_cp10k_max": 1.1691130544572519,
+      "mean_log1p_cp10k_min": 0.7998814412247244,
+      "n_individual_donors": 3
+    },
+    "TYRP1": {
+      "detection_fraction_max": 0.9878542510121457,
+      "detection_fraction_min": 0.9252463472646959,
+      "detection_fraction_range": 0.06260790374744984,
+      "donor_cell_counts": {
+        "I91 (GSM8995753)": 2943,
+        "I92 (GSM8995754)": 741,
+        "I94 (GSM8995755)": 119
+      },
+      "donors_with_any_detection": 3,
+      "mean_log1p_cp10k_max": 2.7109810363632096,
+      "mean_log1p_cp10k_min": 1.7933328436563296,
+      "n_individual_donors": 3
+    }
+  },
+  "n_annotated_cells": 4590,
+  "n_individual_donors": 3,
+  "n_raw_filtered_barcodes": 6534,
+  "normalization": "CP10K_gene = raw_gene_count / sum(raw_counts_all_features) * 10000; log1p(CP10K) uses natural log; matches authors' stated Seurat LogNormalize scale factor",
+  "organism": "Homo sapiens",
+  "outputs": [
+    "geo_population_gene_stats.csv",
+    "geo_donor_population_gene_stats.csv",
+    "geo_adult_cell_annotations.csv"
+  ],
+  "population_cell_counts": {
+    "IrisMus": 125,
+    "M-Str": 3803,
+    "Marco": 81,
+    "NM-Str": 536,
+    "Vessel": 45
+  },
+  "source": "GSE297613 native adult human iris",
+  "state": "native adult iris only; SEAM organoid samples excluded"
+}

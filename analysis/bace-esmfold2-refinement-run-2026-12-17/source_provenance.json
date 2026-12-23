@@ -1,0 +1,925 @@
+{
+  "alignment_frame": "Receptor chain-A C-alpha Kabsch superposition of model label_seq 1..N onto deposited observed chain-A C-alpha atoms using the deposited label_seq->auth_seq mapping and highest-occupancy then blank-before-alphabetical altloc selection; the transform is applied to the entire model before ligand, dyad and native-contact measurements. Primary ligand and native-contact metrics use optimal O11/O12 sulfone-oxygen mapping; same-name values are auxiliary only.",
+  "atom_origin_extension": {
+    "extension_mapping": {
+      "H": "hydrogen atom added by PyRosetta full-atom residue types; recorded in complete atom-origin ledger against the full-atom trace",
+      "non_input_terminal_atom": "Rosetta terminal OXT atom present only in ros_minimized_full.pdb, not an input ESMFold2 heavy atom and excluded from authoritative refined.cif; recorded explicitly with full-atom-trace coordinates and origin label non_input_terminal_atom.",
+      "predicted_hypothesis": "ESMFold2 prediction heavy atom serving as source coordinate; never observed_deposited",
+      "relaxed": "refined/moved heavy atom in the refined coordinate output whose written coordinate differs from the ESMFold2 starting coordinate"
+    },
+    "extension_revision": 2,
+    "extension_version": "wave16-refinement-origin-extension/2",
+    "moved_rule": "A heavy atom present in both input prediction and refined output is moved (output origin relaxed) iff its 3-decimal coordinates differ; otherwise its output origin is predicted_hypothesis. Every input heavy atom has source_origin predicted_hypothesis.",
+    "never_relabel_observed_deposited": true,
+    "non_input_terminal_oxt_rule": "Explicit terminal OXT atom record (chain, label_seq/auth_seq, resname, atom OXT, element O, full-atom-trace coordinate, origin non_input_terminal_atom, excluded_from_refined_cif=true, in_full_atom_trace=true) in each slot ledger; never included in output_atoms or refined.cif.",
+    "observed_deposited_used_for_prediction_atoms": false,
+    "predecessor_wave14_vocabulary": [
+      "observed_deposited",
+      "observed_deposited_altloc",
+      "unobserved_not_modeled",
+      "modeled_loop",
+      "modeled_sidechain",
+      "template_derived",
+      "relaxed",
+      "synthetic",
+      "H"
+    ],
+    "schema": "bace-esmfold2-refinement-atom-origin-extension/1"
+  },
+  "authorization": {
+    "candidate_promotion_allowed": false,
+    "docking_authorized": false,
+    "docking_executed": false,
+    "modeling_authorized": true,
+    "preserved_scientific_constraints": [
+      "no clinical, affinity, selectivity, PK, safety, reversibility, dosing, or human-use claims",
+      "no docking or candidate promotion",
+      "redocking gates not relaxed",
+      "19 Wave13 blockers preserved unless separately evidenced"
+    ],
+    "statement": "User authorized bounded PyRosetta refinement plus independent validation as the next structural step explicitly named after Wave 15; this is modeling authorization for this bounded refinement packet only, not docking authorization."
+  },
+  "chemistry_caveat": "The 66F ligand uses the neutral CCD protomer (28 heavy + 17 H) and inherited CCD/geostd connectivity; no protonation or tautomer change was sampled; RDKit recomputation proves isomeric identity from coordinates only.",
+  "claim_boundary": "Four static bounded restrained-minimization coordinate outputs from four ESMFold2 BACE hypotheses plus paired CCTBX validity evidence only. Not experimental accuracy, not docking-ready, no docking, no eligible receptor state, no candidate promotion, no clinical/affinity/selectivity/PK/safety/reversibility/dosing/human-use claim; all 19 Wave13 blockers retained; native redocking gates not relaxed.",
+  "contract": {
+    "bytes": 21021,
+    "markdown_raw_path": "provenance/CONTRACT.md",
+    "markdown_sha256": "bfe7298d8b895e68b2af5b2526f232bf73b29e6ca1875e7c867c4a11a2e5a805",
+    "raw_path": "provenance/contract.json",
+    "sha256": "d6714fd7932d1d5e88570cceae6964c1c669ee93d192df16820169c8cd7135bc"
+  },
+  "date": "2026-12-17",
+  "environment": {
+    "cctbx_mmtbx": {
+      "cctbx_base_chem_data": "2026.11",
+      "env": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env",
+      "explicit_file": {
+        "bytes": 14120,
+        "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-explicit.txt",
+        "sha256": "1ef8cdbef3b413cf94d8a84736555fca0902fd76ac9cf761058c37d52c8a0b60"
+      },
+      "independent_of_pyrosetta": true,
+      "package_reference_hashes": {
+        "bytes": 1416,
+        "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/package-and-reference-hashes.sha256",
+        "sha256": "50732c055a3e1f7964590f2ab1ea5295c77848e3e5e1378f3d464b7e529aee6a"
+      },
+      "probe2": "4.13.0",
+      "python": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/python",
+      "reduce2": "3.25.4",
+      "reduce2_fail_closed": true
+    },
+    "date": "2026-12-17",
+    "external_root": "/tmp/bace-esmfold2-refinement-run-2026-12-17",
+    "ligand_params": {
+      "ccd_atom_table": {
+        "bytes": 8609,
+        "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/chem_data/chemical_components/6/data_66F.cif",
+        "sha256": "abffc71befcfb52db4cdc26381f57b3d42db2e4dcac56a4aa00a562b66d55876"
+      },
+      "expected_heavy_atoms": 28,
+      "expected_hydrogens": 17,
+      "geostd_chemistry": {
+        "bytes": 15773,
+        "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/chem_data/geostd/6/data_66F.cif",
+        "sha256": "340ab63220b4eec4f1bac209f3341cd146c8d2cce3fdc2d62fd5927c9b15eb7b"
+      },
+      "geostd_mol2": {
+        "bytes": 4996,
+        "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/lib/python3.12/site-packages/chem_data/geostd/6/66F.mol2",
+        "sha256": "2cd806e964bb54d27e6e76c9ad2e636ba80ef2fa1cc9d4825c54d4b53417c5f5"
+      },
+      "isomeric_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+      "neutral_ccd_protomer_only": true,
+      "params_file_external": {
+        "bytes": 5634,
+        "path": "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+        "sha256": "6ab19b6fa46cb7128c549eb831ecb462440ec1c847f538d24eacfbe47d734446"
+      },
+      "params_file_raw": {
+        "bytes": 5634,
+        "path": "preflight/66F.params",
+        "sha256": "6ab19b6fa46cb7128c549eb831ecb462440ec1c847f538d24eacfbe47d734446"
+      },
+      "source_sdf": {
+        "bytes": 3176,
+        "path": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/66F_ideal.sdf",
+        "sha256": "4614289193213b63d06d31ccc99dfb17162622f5c3b27ea00b2e7208801fcd89"
+      }
+    },
+    "prior_external_roots_untouched": [
+      "/tmp/bace-esmfold2-bace-run-2026-12-17",
+      "/tmp/bace-esmfold2-provision-2026-12-17",
+      "/tmp/bace-provisioning-smoke-20261216T2140Z"
+    ],
+    "pyrosetta": {
+      "freeze_file": {
+        "bytes": 435,
+        "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-freeze.txt",
+        "sha256": "b620e39392d25e6c67318c3409926aed07de4db5b5a0ffb5eb834efc1de8c4dd"
+      },
+      "license_copy": {
+        "bytes": 6396,
+        "path": "provenance/LICENSE.PyRosetta.md",
+        "sha256": "41de5b13b7ddb64fab2dda1cb45581b9d4c1ee6be7bd3ad90f562288bcdcffa1"
+      },
+      "license_snapshot": {
+        "bytes": 6396,
+        "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/LICENSE.PyRosetta.md",
+        "sha256": "41de5b13b7ddb64fab2dda1cb45581b9d4c1ee6be7bd3ad90f562288bcdcffa1"
+      },
+      "provisioning_receipt": {
+        "bytes": 14923,
+        "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/PROVISIONING_RECEIPT.md",
+        "sha256": "086db88487a6c093f2b8f4aefde66fd75b9bae6c9ced82e78af3b154e65858a8"
+      },
+      "provisioning_receipt_copy": {
+        "bytes": 14923,
+        "path": "provenance/refinement-provisioning-receipt.md",
+        "sha256": "086db88487a6c093f2b8f4aefde66fd75b9bae6c9ced82e78af3b154e65858a8"
+      },
+      "provisioning_receipt_sha256_file": {
+        "bytes": 90,
+        "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/PROVISIONING_RECEIPT.sha256",
+        "sha256": "43872b56041e3029c73c7f817ec3379bce16ad64faa3af29407005cb363a2dcb"
+      },
+      "python": "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+      "use_boundary": "existing non-commercial research provisioning only; no credentials persisted or exposed",
+      "version": "2026.29+releasequarterly.80a0635615",
+      "wheel": {
+        "bytes": 1665670435,
+        "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-2026.29+releasequarterly.80a0635615-cp312-cp312-linux_x86_64.whl",
+        "sha256": "bf5a3efc48386e644b18ec0a02ed172fde6fa62da0a0c933c6ab61ad34b46aa0"
+      }
+    },
+    "rdkit": {
+      "ccd_pickle": {
+        "bytes": 417306584,
+        "path": "/tmp/bace-esmfold2-provision-2026-12-17/artifacts/ESMFold2-ccd/ccd.pkl",
+        "sha256": "9ff44b1927c6b9198e38ffe0928706827a09a350c15530beeeabebfa88038fc5"
+      },
+      "independent_recomputation_mandatory": true,
+      "python": "/tmp/bace-esmfold2-provision-2026-12-17/env/esmfold2/bin/python",
+      "version": "2026.09.3"
+    },
+    "schema": "bace-esmfold2-refinement-external-environment/1",
+    "scorefunction": {
+      "coordinate_constraint_weight": 1.0,
+      "name": "ref2015_cart.wts",
+      "single_declared_scorefunction_only": true,
+      "weight_file": {
+        "bytes": 1069,
+        "path": "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/lib/python3.12/site-packages/pyrosetta/database/scoring/weights/ref2015_cart.wts",
+        "sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097"
+      }
+    }
+  },
+  "external_root": "/tmp/bace-esmfold2-refinement-run-2026-12-17",
+  "external_root_untouched_prior_roots": [
+    "/tmp/bace-esmfold2-bace-run-2026-12-17",
+    "/tmp/bace-esmfold2-provision-2026-12-17",
+    "/tmp/bace-provisioning-smoke-20261216T2140Z"
+  ],
+  "failure_retention_file": "failure_retention.json",
+  "historical_preservation_file": "historical_preservation.json",
+  "inputs": {
+    "confidence_arrays_link": {
+      "note": "Original ESMFold2 pLDDT/PAE arrays remain linked from Wave 15; not accuracy evidence and not used for selection.",
+      "slots": {
+        "7D2V_seed20261221": {
+          "bytes": 21613973,
+          "confidence_summary": {
+            "complex_token_plddt": {
+              "all_finite": true,
+              "max": 0.9898227453231812,
+              "mean": 0.9045747814418601,
+              "median": 0.9622027277946472,
+              "min": 0.3432078957557678,
+              "shape": [
+                417
+              ],
+              "std": 0.14259269163824786
+            },
+            "iptm": {
+              "all_finite": true,
+              "value": 0.9926708340644836
+            },
+            "pae": {
+              "all_finite": true,
+              "max": 31.4788761138916,
+              "mean": 4.949439308333743,
+              "min": 0.2517045736312866,
+              "shape": [
+                444,
+                444
+              ]
+            },
+            "pair_chains_iptm": {
+              "all_finite": true,
+              "max": 0.9951794743537903,
+              "mean": 0.9569454789161682,
+              "min": 0.9039582014083862,
+              "shape": [
+                2,
+                2
+              ]
+            },
+            "plddt": {
+              "all_finite": true,
+              "max": 0.9898227453231812,
+              "mean": 0.9074879912911235,
+              "median": 0.962308257818222,
+              "min": 0.3432078957557678,
+              "shape": [
+                444
+              ],
+              "std": 0.13881104469530992
+            },
+            "ptm": {
+              "all_finite": true,
+              "value": 0.9390917420387268
+            }
+          },
+          "directional_iptm": {
+            "chain_order": [
+              "0=receptor entity 0",
+              "1=ligand 66F entity 1"
+            ],
+            "definition": "ESMFold2 pair_chains_iptm[c1,c2] = max over rows in chain c2 of mean over columns in chain c1; scalar iptm equals max off-diagonal entry [1,0]",
+            "entry_0_0": 0.9359734058380127,
+            "entry_0_1": 0.9039582014083862,
+            "entry_1_0": 0.9926708340644836,
+            "entry_1_1": 0.9951794743537903,
+            "matrix": [
+              [
+                0.9359734058380127,
+                0.9039582014083862
+              ],
+              [
+                0.9926708340644836,
+                0.9951794743537903
+              ]
+            ]
+          },
+          "external_path": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D2V_seed20261221/confidence-arrays.npz",
+          "sha256": "dda8f22575a7829102be74b014d1f981d85162d5dfabb866786879ce786e839f"
+        },
+        "7D5B_seed20261219": {
+          "bytes": 18583797,
+          "confidence_summary": {
+            "complex_token_plddt": {
+              "all_finite": true,
+              "max": 0.9886487126350403,
+              "mean": 0.8960069122240525,
+              "median": 0.9419969916343689,
+              "min": 0.45282936096191406,
+              "shape": [
+                387
+              ],
+              "std": 0.11260661367794439
+            },
+            "iptm": {
+              "all_finite": true,
+              "value": 0.9916998147964478
+            },
+            "pae": {
+              "all_finite": true,
+              "max": 28.621503829956055,
+              "mean": 4.480601153732759,
+              "min": 0.251677930355072,
+              "shape": [
+                414,
+                414
+              ]
+            },
+            "pair_chains_iptm": {
+              "all_finite": true,
+              "max": 0.995154082775116,
+              "mean": 0.9630330950021744,
+              "min": 0.9128187894821167,
+              "shape": [
+                2,
+                2
+              ]
+            },
+            "plddt": {
+              "all_finite": true,
+              "max": 0.9886487126350403,
+              "mean": 0.8996115151234871,
+              "median": 0.9441235363483429,
+              "min": 0.45282936096191406,
+              "shape": [
+                414
+              ],
+              "std": 0.1098820603581328
+            },
+            "ptm": {
+              "all_finite": true,
+              "value": 0.9550520777702332
+            }
+          },
+          "directional_iptm": {
+            "chain_order": [
+              "0=receptor entity 0",
+              "1=ligand 66F entity 1"
+            ],
+            "definition": "ESMFold2 pair_chains_iptm[c1,c2] = max over rows in chain c2 of mean over columns in chain c1; scalar iptm equals max off-diagonal entry [1,0]",
+            "entry_0_0": 0.9524596929550171,
+            "entry_0_1": 0.9128187894821167,
+            "entry_1_0": 0.9916998147964478,
+            "entry_1_1": 0.995154082775116,
+            "matrix": [
+              [
+                0.9524596929550171,
+                0.9128187894821167
+              ],
+              [
+                0.9916998147964478,
+                0.995154082775116
+              ]
+            ]
+          },
+          "external_path": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261219/confidence-arrays.npz",
+          "sha256": "6a58aefee32d8ab493d6682d55a961ad08940b0e838b0a0de154a93edb817dc5"
+        },
+        "7D5B_seed20261220": {
+          "bytes": 18582005,
+          "confidence_summary": {
+            "complex_token_plddt": {
+              "all_finite": true,
+              "max": 0.9886388778686523,
+              "mean": 0.8956697791891812,
+              "median": 0.9415766000747681,
+              "min": 0.46506762504577637,
+              "shape": [
+                387
+              ],
+              "std": 0.11304225051980597
+            },
+            "iptm": {
+              "all_finite": true,
+              "value": 0.9918723702430725
+            },
+            "pae": {
+              "all_finite": true,
+              "max": 28.45728874206543,
+              "mean": 4.496562536241889,
+              "min": 0.25168395042419434,
+              "shape": [
+                414,
+                414
+              ]
+            },
+            "pair_chains_iptm": {
+              "all_finite": true,
+              "max": 0.9952065348625183,
+              "mean": 0.9631834775209427,
+              "min": 0.913105309009552,
+              "shape": [
+                2,
+                2
+              ]
+            },
+            "plddt": {
+              "all_finite": true,
+              "max": 0.9886388778686523,
+              "mean": 0.8993228779754777,
+              "median": 0.9440784156322479,
+              "min": 0.46506762504577637,
+              "shape": [
+                414
+              ],
+              "std": 0.1103109897744897
+            },
+            "ptm": {
+              "all_finite": true,
+              "value": 0.9551451206207275
+            }
+          },
+          "directional_iptm": {
+            "chain_order": [
+              "0=receptor entity 0",
+              "1=ligand 66F entity 1"
+            ],
+            "definition": "ESMFold2 pair_chains_iptm[c1,c2] = max over rows in chain c2 of mean over columns in chain c1; scalar iptm equals max off-diagonal entry [1,0]",
+            "entry_0_0": 0.9525496959686279,
+            "entry_0_1": 0.913105309009552,
+            "entry_1_0": 0.9918723702430725,
+            "entry_1_1": 0.9952065348625183,
+            "matrix": [
+              [
+                0.9525496959686279,
+                0.913105309009552
+              ],
+              [
+                0.9918723702430725,
+                0.9952065348625183
+              ]
+            ]
+          },
+          "external_path": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261220/confidence-arrays.npz",
+          "sha256": "ff6218fb6c80006fc49412abb5016cfaca4d00b59d9977fd5094daac341b162a"
+        },
+        "7D5B_seed20261221": {
+          "bytes": 18582463,
+          "confidence_summary": {
+            "complex_token_plddt": {
+              "all_finite": true,
+              "max": 0.9886379241943359,
+              "mean": 0.8954279646854992,
+              "median": 0.9406633377075195,
+              "min": 0.46345067024230957,
+              "shape": [
+                387
+              ],
+              "std": 0.11267976021839797
+            },
+            "iptm": {
+              "all_finite": true,
+              "value": 0.9917997717857361
+            },
+            "pae": {
+              "all_finite": true,
+              "max": 28.99677085876465,
+              "mean": 4.498624037188159,
+              "min": 0.2516813576221466,
+              "shape": [
+                414,
+                414
+              ]
+            },
+            "pair_chains_iptm": {
+              "all_finite": true,
+              "max": 0.9951747059822083,
+              "mean": 0.9630210250616074,
+              "min": 0.9127122759819031,
+              "shape": [
+                2,
+                2
+              ]
+            },
+            "plddt": {
+              "all_finite": true,
+              "max": 0.9886379241943359,
+              "mean": 0.8990702029443594,
+              "median": 0.943408727645874,
+              "min": 0.46345067024230957,
+              "shape": [
+                414
+              ],
+              "std": 0.10995679215650347
+            },
+            "ptm": {
+              "all_finite": true,
+              "value": 0.9550036191940308
+            }
+          },
+          "directional_iptm": {
+            "chain_order": [
+              "0=receptor entity 0",
+              "1=ligand 66F entity 1"
+            ],
+            "definition": "ESMFold2 pair_chains_iptm[c1,c2] = max over rows in chain c2 of mean over columns in chain c1; scalar iptm equals max off-diagonal entry [1,0]",
+            "entry_0_0": 0.952397346496582,
+            "entry_0_1": 0.9127122759819031,
+            "entry_1_0": 0.9917997717857361,
+            "entry_1_1": 0.9951747059822083,
+            "matrix": [
+              [
+                0.952397346496582,
+                0.9127122759819031
+              ],
+              [
+                0.9917997717857361,
+                0.9951747059822083
+              ]
+            ]
+          },
+          "external_path": "/tmp/bace-esmfold2-bace-run-2026-12-17/runs/7D5B_seed20261221/confidence-arrays.npz",
+          "sha256": "4ea9fcd27846f9cf92d1d54d467097319b47b1bcd6dc253801ee93797e20c960"
+        }
+      },
+      "source_meta": {
+        "bytes": 9591,
+        "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/provenance/confidence_arrays.json",
+        "sha256": "03b945c8a0dbd6202273097636808655c2bd64b9a0c64c661a0ca34c6a94bac2"
+      },
+      "source_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/provenance/confidence_arrays.json"
+    },
+    "date": "2026-12-17",
+    "deposited_structure_pins": {
+      "7D2V": {
+        "bytes": 393421,
+        "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/7D2V.cif",
+        "sha256": "2ae0b06b2f2f787eb5e6e1c1daea7b858e239c47c68c5179e345d6b17ae9735c"
+      },
+      "7D5B": {
+        "bytes": 522054,
+        "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/7D5B.cif",
+        "sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f"
+      }
+    },
+    "excluded_esmfold_failures": {
+      "7D2V_seed20261219": {
+        "prediction_cif": null,
+        "reason": "ESMFold2 technical failure (wall-timeout); not admitted; do not retry"
+      },
+      "7D2V_seed20261220": {
+        "bytes": 282103,
+        "reason": "complete-but-unvalidated technical-failure CIF; not admitted; do not retry",
+        "repo_relative_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/failures/7D2V_seed20261220/prediction.cif",
+        "sha256": "5e2a73414f0c6bceba5be030b2091e8e2affff55640ac9458c63a8169b971e6c"
+      }
+    },
+    "inputs": [
+      {
+        "bytes": 282103,
+        "input_seed": 20261221,
+        "path": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D2V_seed20261221/prediction.cif",
+        "pdb_id": "7D2V",
+        "repo_relative_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D2V_seed20261221/prediction.cif",
+        "sha256": "b8bdf68abac70379d2b905fc4b5df0ca0718478c246c16126bc071a7c10644a3",
+        "slot_id": "7D2V_seed20261221",
+        "target": "BACE1"
+      },
+      {
+        "bytes": 256597,
+        "input_seed": 20261219,
+        "path": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261219/prediction.cif",
+        "pdb_id": "7D5B",
+        "repo_relative_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261219/prediction.cif",
+        "sha256": "29ce77edc0fd34ee870c89b088b43e7ba9665d0471453c390a70e1b8facfcfad",
+        "slot_id": "7D5B_seed20261219",
+        "target": "BACE2"
+      },
+      {
+        "bytes": 256597,
+        "input_seed": 20261220,
+        "path": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif",
+        "pdb_id": "7D5B",
+        "repo_relative_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261220/prediction.cif",
+        "sha256": "b4a58c3a0fa6c9dab69eef4c1ceb5f0a0588a4079ea8b9674f99d4e5573c238c",
+        "slot_id": "7D5B_seed20261220",
+        "target": "BACE2"
+      },
+      {
+        "bytes": 256597,
+        "input_seed": 20261221,
+        "path": "/workspace/reversible-iris-color-change/analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261221/prediction.cif",
+        "pdb_id": "7D5B",
+        "repo_relative_path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/predictions/7D5B_seed20261221/prediction.cif",
+        "sha256": "8294656072da2ada3b3535fadacdf944d9b7729b66c0d9eb6bb7a902c415b939",
+        "slot_id": "7D5B_seed20261221",
+        "target": "BACE2"
+      }
+    ],
+    "ligand_reference_pins": {
+      "66F_ideal_sdf": {
+        "bytes": 3176,
+        "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/66F_ideal.sdf",
+        "sha256": "4614289193213b63d06d31ccc99dfb17162622f5c3b27ea00b2e7208801fcd89"
+      },
+      "66F_stereo_check": {
+        "bytes": 2339,
+        "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/66F_stereo_check.json",
+        "sha256": "94f6ca4f74a3701011b9f4b008c6522ac7ae2dfefb315728b3934be8606393ba"
+      },
+      "7D2V_66F_reference": {
+        "bytes": 4935,
+        "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/7D2V_66F_reference.json",
+        "sha256": "94bb2707673801b032aaed94fb67c883447cec22537771a822584f30ec0a0f55"
+      },
+      "7D5B_66F_reference": {
+        "bytes": 4973,
+        "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/7D5B_66F_reference.json",
+        "sha256": "044c13e7b9824f8deb0217b3b2d683e4bf60b5e502a6d0bf7c04f2ca3d3f49bd"
+      }
+    },
+    "schema": "bace-esmfold2-refinement-inputs/1",
+    "targets_pin": {
+      "bytes": 8583,
+      "path": "analysis/bace-esmfold2-hypotheses-raw-2026-12-17/inputs/targets.json",
+      "sha256": "3591b1f1e8651c7e6c0a46f5cc2f869eedfdd7ecfe05526bc14b6cafdec88090"
+    }
+  },
+  "packet": "bace-esmfold2-refinement-2026-12-17",
+  "plddt_pae_note": "Original ESMFold2 pLDDT B-factors are copied to refined.cif and original pLDDT/PAE arrays remain linked via provenance/inputs.json; confidence is not accuracy evidence.",
+  "preflight": {
+    "attempt_count": 14,
+    "attempt_ids": [
+      "env_probe",
+      "params_generation",
+      "tiny_fixture_build",
+      "tiny_preflight",
+      "tiny_cctbx_readback",
+      "tiny_rdkit_readback",
+      "bace_7D2V_bridge",
+      "bace_7D2V_read_score",
+      "bace_7D2V_rdkit_input",
+      "bace_7D2V_ligand_cctbx_input",
+      "bace_7D5B_bridge",
+      "bace_7D5B_read_score",
+      "bace_7D5B_rdkit_input",
+      "bace_7D5B_ligand_cctbx_input"
+    ],
+    "bace_7D2V_read_score_passed": true,
+    "bace_7D5B_read_score_passed": true,
+    "failed_attempt_history": {
+      "attempt_count": 14,
+      "bace_read_score_coordinate_output_written": false,
+      "bace_read_score_minimized": false,
+      "cause": "All three failed checks failed from the same preflight_check.py bug: the private `_root` AtomID remained in the result payload and could not be JSON-serialized after checks had passed. Only tiny_preflight was post-minimization and post-output; bace_7D2V_read_score and bace_7D5B_read_score failed at final JSON serialization in read/score-only mode (no minimization, no coordinate output).",
+      "failed_attempt_ids": [
+        "tiny_preflight",
+        "bace_7D2V_read_score",
+        "bace_7D5B_read_score"
+      ],
+      "failed_count": 3,
+      "note": "The earlier wording that only the tiny preflight failed is superseded; exact counts are 11 passed / 3 failed in attempt 1, all same AtomID serialization defect, with only tiny post-minimization/output.",
+      "passed_count": 11,
+      "path": "preflight/attempt1-failed/attempts.json",
+      "retained_correction": "pop `_root` from the payload before JSON writing; final preflight then passed 14/14; first-run artifacts retained under preflight/attempt1-failed/",
+      "sha256": "945baea9edf9197b6e25e627bba62a6c560fdf3de90fe7e5c9e683e2eb021e1f",
+      "tiny_preflight_post_minimization_output": true
+    },
+    "failed_attempt_history_retained": "preflight/attempt1-failed/attempts.json",
+    "failed_count": 0,
+    "passed_count": 14,
+    "status": "PREFLIGHT_PASSED",
+    "tiny_fixture_passed": true
+  },
+  "protocol": {
+    "atom_origin_extension": {
+      "extension_revision": 2,
+      "mapping": {
+        "H": "hydrogen atom added by Rosetta full-atom residue types; recorded in full-atom trace origin ledger",
+        "non_input_terminal_atom": "Rosetta terminal OXT atom present only in ros_minimized_full.pdb, not an input ESMFold2 heavy atom and excluded from authoritative refined.cif; recorded explicitly with full-atom-trace coordinates and origin label non_input_terminal_atom.",
+        "predicted_hypothesis": "ESMFold2 prediction atom (input heavy atom) used as source; never relabel observed_deposited",
+        "relaxed": "refined/moved heavy atom in refined output (coordinate differs from starting input at 3-decimal precision)"
+      },
+      "never_relabel_observed_deposited": true,
+      "observed_deposited_used_for_prediction_atoms": false,
+      "predecessor_wave14_vocabulary": [
+        "observed_deposited",
+        "observed_deposited_altloc",
+        "unobserved_not_modeled",
+        "modeled_loop",
+        "modeled_sidechain",
+        "template_derived",
+        "relaxed",
+        "synthetic",
+        "H"
+      ],
+      "version": "wave16-refinement-origin-extension/2"
+    },
+    "disulfide_pairs_label": {
+      "7D2V": [
+        [
+          178,
+          382
+        ],
+        [
+          240,
+          405
+        ],
+        [
+          292,
+          342
+        ]
+      ],
+      "7D5B": [
+        [
+          159,
+          359
+        ],
+        [
+          218,
+          383
+        ],
+        [
+          270,
+          319
+        ]
+      ]
+    },
+    "disulfide_setup": "For each declared pair, add DISULFIDE variant to both CYS residues then Conformation.add_disulfide_bond(a,b); verify is_disulfide_bond and partner mapping; no coordinate shift allowed on setup; no other CYS present.",
+    "ligand_geometry_cleanliness_statement": "CCTBX/geostd and RDKit validator execution plus topology/chirality identity checks do not imply ligand geometry is clean. Residual 66F dihedral and planarity outliers remain in refined outputs, are reported as paired bond/angle/dihedral/planarity counts, and remain an explicit geometry-not-clean limitation/blocker.",
+    "minimizer": {
+      "apply_count": 1,
+      "cartesian": true,
+      "class": "MinMover",
+      "max_iter": 500,
+      "min_type": "lbfgs_armijo_nonmonotone",
+      "tolerance": 0.01
+    },
+    "mmcif_load_bridge": "CCTBX iotbx.cif_as_pdb converts the ESMFold2 prediction.cif to input.pdb before PyRosetta pose_from_file; the CIF->PDB bridge output preserves atom names/elements/coordinates at 3 decimals.",
+    "movemap": {
+      "ligand_atom_level": true,
+      "notes": "All protein bb/chi DOFs and all 66F atoms are movable within the harmonic coordinate restraints.",
+      "protein_backbone": true,
+      "protein_chi": true
+    },
+    "output": {
+      "authoritative_coordinate_file": "refined.cif",
+      "b_iso_or_equiv": "original prediction B-factor/pLDDT values copied unchanged; original pLDDT/PAE arrays remain linked and are not accuracy evidence",
+      "coordinates": "updated coordinates rounded to 3 decimals from minimized PyRosetta pose; readback verified against pose",
+      "format": "mmCIF atom_site loop in the same 20-column schema as the ESMFold2 prediction.cif",
+      "four_output_cap": true,
+      "full_atom_trace": "ros_minimized_full.pdb retained raw; contains standard Rosetta protein hydrogens, 66F 17 H, and terminal OXT",
+      "heavy_atom_inventory": "exact equality with the ESMFold2 input heavy-atom inventory (chain A 416/386 residues plus 66F chain L 28 heavy atoms; no hydrogens or terminal OXT in refined.cif)"
+    },
+    "pose_load": "PyRosetta Pose with custom residue type set loaded from 66F.params (no REMAP_PDB_ATOM_NAMES), -detect_disulf false; default full-atom residue types add standard protein hydrogens; the 66F residue type carries neutral CCD protomer 17 H.",
+    "prohibited_operations": {
+      "cartesian_ensemble_expansion_used": false,
+      "deposited_coordinate_restraints_used": false,
+      "docking_used": false,
+      "fastrelax_used": false,
+      "ligand_sampling_or_translation_used": false,
+      "loop_rebuilding_used": false,
+      "protonation_or_tautomer_change_used": false,
+      "repacking_used": false
+    },
+    "protocol_id": "wave16-restrained-cartesian-minmover/1",
+    "restraints": {
+      "deposited_coordinate_restraints": false,
+      "function": "HarmonicFunc(0.0, sd); coordinate_constraint score weight 1.0 (set on ref2015_cart.wts)",
+      "ligand_heavy": {
+        "atoms": "all 28 66F heavy atoms",
+        "sd_angstrom": 0.1
+      },
+      "protein_backbone": {
+        "applies_to": "all chain A residues",
+        "atoms": [
+          "N",
+          "CA",
+          "C",
+          "O"
+        ],
+        "sd_angstrom": 0.5
+      },
+      "unresolved_regions": {
+        "atoms": "all input heavy atoms in declared unresolved ranges",
+        "sd_angstrom": 0.05
+      },
+      "virtual_root": "addVirtualResAsRoot; fixed AtomID(1, virtual_root_residue)"
+    },
+    "seed": 20261222,
+    "seed_options": "-mute all -constant_seed -jran 20261222 -detect_disulf false",
+    "unobserved_terminal_tails": {
+      "7D2V": [
+        {
+          "auth_range": [
+            -22,
+            -6
+          ],
+          "label_range": [
+            1,
+            17
+          ],
+          "note": "unobserved deposited terminal tail present in ESMFold2 prediction; not in the executed tight unresolved-region set",
+          "only_global_backbone_restraint_applied": true,
+          "sequence": "GSHMLPRETDEEPEEPG",
+          "tighter_unresolved_restraint_applied": false
+        },
+        {
+          "auth_range": [
+            386,
+            393
+          ],
+          "label_range": [
+            409,
+            416
+          ],
+          "note": "unobserved deposited terminal tail present in ESMFold2 prediction; not in the executed tight unresolved-region set",
+          "only_global_backbone_restraint_applied": true,
+          "sequence": "IPQTDEST",
+          "tighter_unresolved_restraint_applied": false
+        }
+      ],
+      "7D5B": []
+    },
+    "unresolved_regions": {
+      "7D2V": [
+        {
+          "auth_range": [
+            157,
+            168
+          ],
+          "label_range": [
+            180,
+            191
+          ],
+          "sequence": "AGFPLNQSEVLA"
+        }
+      ],
+      "7D5B": [
+        {
+          "auth_range": [
+            176,
+            182
+          ],
+          "label_range": [
+            164,
+            170
+          ],
+          "sequence": "PVAGSGT",
+          "specifically_included": "auth179-182 GSGT"
+        },
+        {
+          "auth_range": [
+            286,
+            287
+          ],
+          "label_range": [
+            274,
+            275
+          ],
+          "sequence": "SE"
+        },
+        {
+          "auth_range": [
+            323,
+            329
+          ],
+          "label_range": [
+            311,
+            317
+          ],
+          "sequence": "MGAGLNY"
+        },
+        {
+          "auth_range": [
+            398,
+            398
+          ],
+          "label_range": [
+            386,
+            386
+          ],
+          "sequence": "A",
+          "terminal": true
+        }
+      ]
+    },
+    "unresolved_restraint_execution_truth": "Executed extra tight unresolved-region harmonic constraints (sd=0.05 A) applied only to protocol.unresolved_regions label ranges: 7D2V label 180-191 (auth 157-168); 7D5B label 164-170 (auth 176-182, including auth 179-182 GSGT), label 274-275 (auth 286-287), label 311-317 (auth 323-329), and terminal label 386 (auth 398 ALA398). BACE1 unobserved terminal tails label 1-17 and 409-416 were NOT included in that tighter unresolved set; they received only the global protein backbone N/CA/C/O harmonic restraint (sd=0.5 A), with sidechains unrestrained. This raw execution truth is not retroactively changed; terminal-tail drift is reported separately from loop drift."
+  },
+  "reporting_corrections": {
+    "ligand_REMAP_fix": "The PyRosetta-emitted REMAP_PDB_ATOM_NAMES directive was removed before freezing because preflight coordinate preservation showed it swapped O11/O12 on load; with the pinned params all 28 ligand heavy atoms preserve input coordinates exactly.",
+    "ligand_geometry_cleanliness": "CCTBX/geostd geometry/chirality and RDKit identity validator execution completed for all states; residual 66F dihedral/planarity outliers remain in refined outputs and geometry is explicitly not clean.",
+    "mp_geo_split": "mp_geo outlier lines are split into bond and angle restraint-class counts plus a named combined total.",
+    "oxt_records": "Explicit terminal OXT atom records with full-atom-trace coordinates and origin non_input_terminal_atom are in the atom-origin ledger; OXT is excluded from refined.cif.",
+    "preflight_attempt1_counts": {
+      "attempt_count": 14,
+      "bace_read_score_minimized": false,
+      "cause": "All three failed checks failed from the same preflight_check.py bug: the private `_root` AtomID remained in the result payload and could not be JSON-serialized after checks had passed. Only tiny_preflight was post-minimization and post-output; bace_7D2V_read_score and bace_7D5B_read_score failed at final JSON serialization in read/score-only mode (no minimization, no coordinate output).",
+      "failed_attempt_ids": [
+        "tiny_preflight",
+        "bace_7D2V_read_score",
+        "bace_7D5B_read_score"
+      ],
+      "failed_count": 3,
+      "passed_count": 11,
+      "tiny_post_minimization_output": true
+    },
+    "preflight_attempt1_failure": "The earlier wording that only the tiny preflight failed is superseded; exact counts are 11 passed / 3 failed in attempt 1, all same AtomID serialization defect, with only tiny post-minimization/output.",
+    "terminal_tail_restraint_truth": "BACE1 unobserved terminal tails label 1-17 and 409-416 were omitted from the executed tighter unresolved-region restraint set; only global backbone N/CA/C/O sd=0.5 A applied; drift is reported separately from loop/declared-unresolved drift.",
+    "validation_artifact_retention": "All 200 validation-indexed artifacts are committed under raw validation/ with matching bytes/SHA256."
+  },
+  "runtime": {
+    "limits": {
+      "memory_grace_seconds": 15,
+      "per_trial_rlimit_as_bytes": 34359738368,
+      "per_trial_rss_anon_bytes": 8589934592,
+      "per_trial_vm_rss_bytes": 12884901888,
+      "per_trial_wall_seconds": 900,
+      "poll_seconds": 0.25,
+      "total_budget_exhaustion_status": "NOT_ATTEMPTED_TOTAL_BUDGET",
+      "total_four_trial_wall_budget_seconds": 3600,
+      "wall_grace_seconds": 30
+    },
+    "per_trial_wall_seconds": {
+      "7D2V_seed20261221": 50.825200685998425,
+      "7D5B_seed20261219": 47.57162356000117,
+      "7D5B_seed20261220": 43.8121254990001,
+      "7D5B_seed20261221": 48.821160229999805
+    },
+    "total_driver_seconds": 193.38088052999956,
+    "total_trial_wall_seconds": 191.0301099749995
+  },
+  "schema": "reversible-iris-color-change/bace-esmfold2-refinement-source-provenance/1",
+  "selection": {
+    "all_four_refined_outputs_retained": true,
+    "confidence_used": false,
+    "native_contacts_used": false,
+    "native_rmsd_used": false,
+    "rosetta_score_used": false,
+    "selection_performed": false
+  },
+  "validation_artifacts": {
+    "complete": true,
+    "indexed_artifact_count": 200,
+    "raw_validation_artifact_count": 200,
+    "raw_validation_directories_exact": true
+  },
+  "validation_profile": "Identical paired CCTBX/MMTBX validation on each unrefined ESMFold2 input and every refined output; modern ramalyze/rotalyze/cbetadev/chiral_validation/omegalyze/cablam/rama_z/mp_geo/five-class combined restraints/Clashscore2 with ignore_missing_restraints=False and explicit fail-closed Reduce2 preflight; legacy holton aggregate not used as a gate."
+}

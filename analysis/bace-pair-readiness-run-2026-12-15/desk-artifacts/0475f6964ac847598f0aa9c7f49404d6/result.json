@@ -1,0 +1,40 @@
+{
+  "molecules": [
+    {
+      "label": "Verubecestat",
+      "cid": 51352361,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/51352361",
+      "smiles": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O",
+      "record": {
+        "CID": 51352361,
+        "MolecularWeight": "409.4",
+        "SMILES": "C[C@]1(CS(=O)(=O)N(C(=N1)N)C)C2=C(C=CC(=C2)NC(=O)C3=NC=C(C=C3)F)F",
+        "ConnectivitySMILES": "CC1(CS(=O)(=O)N(C(=N1)N)C)C2=C(C=CC(=C2)NC(=O)C3=NC=C(C=C3)F)F",
+        "InChIKey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "IUPACName": "N-[3-[(5R)-3-amino-2,5-dimethyl-1,1-dioxo-6H-1,2,4-thiadiazin-5-yl]-4-fluorophenyl]-5-fluoropyridine-2-carboxamide",
+        "Title": "Verubecestat"
+      },
+      "status": "computed descriptors",
+      "mw": 409.418,
+      "logp": 1.417,
+      "tpsa": 117.75,
+      "hbd": 2,
+      "hba": 6,
+      "rotatable": 3,
+      "pains": [],
+      "unspecified_stereo": 0,
+      "similarity": 1.0,
+      "image": "/api/artifact/0475f6964ac847598f0aa9c7f49404d6/pubchem-51352361.png"
+    }
+  ],
+  "snapshots": [
+    {
+      "file": "pubchem-reference.json",
+      "sha256": "a6f92a6156f3c08147bb468215773fb104bea50016e162999d13bb0f69a8fd5f",
+      "receipt": "1797322035796347387_desk-fetch.json"
+    }
+  ],
+  "rdkit_version": "2026.09.3",
+  "identity_note": "",
+  "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+}

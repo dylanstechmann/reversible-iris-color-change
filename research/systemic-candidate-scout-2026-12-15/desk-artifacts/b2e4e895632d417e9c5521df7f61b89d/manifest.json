@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T04:11:02.149000+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "intravenous glutathione skin lightening trial",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "9a299811d9847b0c99b2d504b0e241fd4d94c2c50cd1f4e15e936869b2eea47a",
+      "bytes": 4183
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "6b7e8636f52d252f25938ca2813cc441f52ba33b99afb198ab0836edece003f6",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "c08fdea062fa4b57f92f96bd2ddc2885661666b7bfed97f4c5c61311c8ce7853",
+      "bytes": 94552
+    },
+    "openalex.json": {
+      "sha256": "22c70a21969b077d4251b0002e4b46789d4ff483afbe804c69041f6d72404702",
+      "bytes": 327957
+    },
+    "parameters.json": {
+      "sha256": "b511952f3bfcb7b52d25595127db375270b85f1b3e85dc008c10392c4d9e9c15",
+      "bytes": 273
+    },
+    "pubmed.json": {
+      "sha256": "b461aa8ad68edbcc298c854f9e8dadc5c34f4776ffa97dd7ef9734cd7fd827c1",
+      "bytes": 27166
+    },
+    "result.json": {
+      "sha256": "2b075695340805e066e8aa8c39fa2ed4ef6c5d2dd734e56491e89a3f287c9992",
+      "bytes": 33612
+    },
+    "submission.json": {
+      "sha256": "9a299811d9847b0c99b2d504b0e241fd4d94c2c50cd1f4e15e936869b2eea47a",
+      "bytes": 4183
+    }
+  }
+}

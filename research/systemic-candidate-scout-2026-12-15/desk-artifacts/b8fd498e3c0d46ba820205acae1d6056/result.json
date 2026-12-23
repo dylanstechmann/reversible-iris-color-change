@@ -1,0 +1,40 @@
+{
+  "molecules": [
+    {
+      "label": "Neferine",
+      "cid": 159654,
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/159654",
+      "smiles": "COc1ccc(C[C@@H]2c3cc(Oc4cc(C[C@@H]5c6cc(OC)c(OC)cc6CCN5C)ccc4O)c(OC)cc3CCN2C)cc1",
+      "record": {
+        "CID": 159654,
+        "MolecularWeight": "624.8",
+        "SMILES": "CN1CCC2=CC(=C(C=C2[C@H]1CC3=CC=C(C=C3)OC)OC4=C(C=CC(=C4)C[C@@H]5C6=CC(=C(C=C6CCN5C)OC)OC)O)OC",
+        "ConnectivitySMILES": "CN1CCC2=CC(=C(C=C2C1CC3=CC=C(C=C3)OC)OC4=C(C=CC(=C4)CC5C6=CC(=C(C=C6CCN5C)OC)OC)O)OC",
+        "InChIKey": "MIBATSHDJRIUJK-ROJLCIKYSA-N",
+        "IUPACName": "4-[[(1R)-6,7-dimethoxy-2-methyl-3,4-dihydro-1H-isoquinolin-1-yl]methyl]-2-[[(1R)-6-methoxy-1-[(4-methoxyphenyl)methyl]-2-methyl-3,4-dihydro-1H-isoquinolin-7-yl]oxy]phenol",
+        "Title": "Neferine"
+      },
+      "status": "computed descriptors",
+      "mw": 624.778,
+      "logp": 6.762,
+      "tpsa": 72.86,
+      "hbd": 1,
+      "hba": 8,
+      "rotatable": 10,
+      "pains": [],
+      "unspecified_stereo": 0,
+      "similarity": 1.0,
+      "image": "/api/artifact/b8fd498e3c0d46ba820205acae1d6056/pubchem-159654.png"
+    }
+  ],
+  "snapshots": [
+    {
+      "file": "pubchem-reference.json",
+      "sha256": "418afa447311b1b64b97c4d6e0fd233636395b6f48e03d698df7f1e41a21532f",
+      "receipt": "1797306652078712040_desk-fetch.json"
+    }
+  ],
+  "rdkit_version": "2026.09.3",
+  "identity_note": "",
+  "interpretation": "PubChem identity and structural neighbors, not shared biological effects. PubChem similarity and local Morgan similarity use different fingerprints"
+}

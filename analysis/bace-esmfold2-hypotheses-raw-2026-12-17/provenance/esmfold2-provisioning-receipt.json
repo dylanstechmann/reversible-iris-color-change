@@ -1,0 +1,477 @@
+{
+  "ccd_artifact": {
+    "all_verified": true,
+    "artifact_dir": "/tmp/bace-esmfold2-provision-2026-12-17/artifacts/ESMFold2-ccd",
+    "file_count": 1,
+    "files": [
+      {
+        "actual_sha256": "9ff44b1927c6b9198e38ffe0928706827a09a350c15530beeeabebfa88038fc5",
+        "actual_size": 417306584,
+        "expected_git_blob_sha1": "487542b2caf96e272c89cdd1d5b82b1a630ff712",
+        "expected_lfs_sha256": "9ff44b1927c6b9198e38ffe0928706827a09a350c15530beeeabebfa88038fc5",
+        "expected_size": 417306584,
+        "path": "ccd.pkl",
+        "status": "verified",
+        "verification": "size+published-lfs-sha256"
+      }
+    ],
+    "pinned_revision": "8f063b19d1884c0d6ab5906426b0a4134892bafb",
+    "repository": "biohub/ESMFold2",
+    "total_bytes": 417306584
+  },
+  "created_at": "2026-12-17T00:35:38.189725+00:00",
+  "failures_and_remediation": [
+    {
+      "evidence": [
+        "logs/install-py315-unpinned.log",
+        "logs/install.log"
+      ],
+      "failure": "initial uv environment selected Python 3.15.2 with unpinned torch 2.15.0 and transformers 5.27.1",
+      "resolution": "rebuilt isolated Python 3.12.16 environment with torch 2.11.0 and transformers 5.16.1 before inference"
+    },
+    {
+      "evidence": [
+        "logs/artifact-verification-time-unavailable.log",
+        "logs/artifact-verification.log"
+      ],
+      "failure": "/usr/bin/time was unavailable for artifact verification timing",
+      "resolution": "used the shell timing builtin; verification then passed"
+    },
+    {
+      "evidence": [
+        "runs/tiny-non-bace-nag-direct-hf-failed/smoke-result.json",
+        "logs/smoke-full-direct-hf-failed.log"
+      ],
+      "failure": "direct Transformers complex call raised TypeError for missing attention_mask and atom_inputs",
+      "resolution": "used the official esm EsmFold2HFAdapter, which translates the complex builder contract to the Transformers fold API"
+    },
+    {
+      "evidence": [
+        "runs/tiny-non-bace-nag-serialization-failed/smoke-result.json",
+        "logs/smoke-full-serialization-failed.log"
+      ],
+      "failure": "NumPy could not serialize a BF16 confidence tensor",
+      "resolution": "converted confidence tensors to float32 before NPZ serialization and reran successfully"
+    },
+    {
+      "evidence": [
+        "logs/output-readback-initial-tolerance.log",
+        "logs/output-readback.log",
+        "runs/tiny-non-bace-nag/output-readback.json"
+      ],
+      "failure": "initial readback assertion ignored mmCIF confidence rounding",
+      "resolution": "accounted for the 0.01 B-factor rounding increment (5e-5 raw pLDDT tolerance); coordinates and confidence read back within that quantization"
+    }
+  ],
+  "hardware": {
+    "cpu": "11th Gen Intel Core i9-11980HK; 16 logical CPUs",
+    "final_disk_available": "643 GiB",
+    "initial_disk_available": "681 GiB",
+    "inspection_log": "/tmp/bace-esmfold2-provision-2026-12-17/logs/hardware.txt",
+    "memory": "31 GiB RAM; 8 GiB swap",
+    "nvidia_gpu": "not available: nvidia-smi and NVIDIA device nodes absent",
+    "platform": "Linux x86_64 on WSL2"
+  },
+  "identity_resolution": {
+    "astra_zeneca_biohub_lookup": "GitHub repository AstraZeneca/biohub did not resolve",
+    "basis": "the official ESMFold2.1 model card links Biohub/esm and biohub/ESMFold2.1",
+    "official_source_used": "https://github.com/Biohub/esm",
+    "official_weights_used": "https://huggingface.co/biohub/ESMFold2.1",
+    "requested_label": "astra zeneca/biohub esmfold2.1"
+  },
+  "limits_and_required_validation": {
+    "independent_cctbx_validation": {
+      "minimum_scope": [
+        "independently parse the mmCIF with CCTBX/iotbx and verify model identity, atom records and coordinate finiteness",
+        "check ligand identity, bond topology, bond lengths/angles, chirality and geometry against restraints",
+        "check internal and protein-ligand clashes and inspect contacts rather than trusting confidence scores",
+        "compare against appropriate experimental/reference structures and document reviewer approval"
+      ],
+      "note": "CCTBX validation checks file integrity and structural chemistry; it does not by itself prove model accuracy or binding.",
+      "status": "required_before_any_downstream_use_not_run"
+    },
+    "static_prediction_limits": [
+      "A predicted complex is a static structural hypothesis, not a conformational ensemble or dynamics simulation.",
+      "It does not establish binding affinity, binding free energy, kinetics, selectivity, induced fit, protonation/tautomer states, solvent/ion effects, or experimental pose correctness.",
+      "pLDDT, pTM, ipTM, PAE and distograms are model-derived scores, not independent experimental or chemical validation.",
+      "The smoke used deliberately reduced BF16/one-loop/one-step settings; the model card warns that reduced inference parameters may be suboptimal.",
+      "No BACE prediction, accuracy assessment, production activation, or downstream scientific conclusion was performed."
+    ]
+  },
+  "model_artifacts": {
+    "all_files": [
+      {
+        "actual_sha256": "9463e60ed9cc3b5397d91cb2e6dba8ea2365fbdbe9def82bb5ff536f99d19746",
+        "bytes": 1580,
+        "path": ".gitattributes",
+        "status": "verified",
+        "verification": "size+git-blob-sha1+actual-sha256-receipt"
+      },
+      {
+        "actual_sha256": "4a8a48e8cb7d8870f557398923ccf9f56748c4989530c944205da57841c0a347",
+        "bytes": 10232,
+        "path": "README.md",
+        "status": "verified",
+        "verification": "size+git-blob-sha1+actual-sha256-receipt"
+      },
+      {
+        "actual_sha256": "0235e742949fd70bef51ea398a1db4df07e7e45294f45a3f0b0e79d7eb226df2",
+        "bytes": 8214,
+        "path": "config.json",
+        "status": "verified",
+        "verification": "size+git-blob-sha1+actual-sha256-receipt"
+      },
+      {
+        "actual_sha256": "be49d5ecb6d526a100548dc6fca42bbde9fe19cf5e0b39a6c462dda156902c49",
+        "bytes": 139421,
+        "path": "images/folding_evals.png",
+        "status": "verified",
+        "verification": "size+published-lfs-sha256"
+      },
+      {
+        "actual_sha256": "14f888b5bce1e52b44865e46344116e11493fecf2ee4d3497d6588b1f80dfebb",
+        "bytes": 4955672788,
+        "path": "model-00001-of-00006.safetensors",
+        "status": "verified",
+        "verification": "size+published-lfs-sha256"
+      },
+      {
+        "actual_sha256": "1af1615f6f6d1b3c0a24a63d9052a0ecad5b3831d1513c1a5fea73870c1bec73",
+        "bytes": 4971194264,
+        "path": "model-00002-of-00006.safetensors",
+        "status": "verified",
+        "verification": "size+published-lfs-sha256"
+      },
+      {
+        "actual_sha256": "357b55ec56192fd01a1cfc39a5260caf2242503ac7c554f614e43c7a469f0ced",
+        "bytes": 4997460576,
+        "path": "model-00003-of-00006.safetensors",
+        "status": "verified",
+        "verification": "size+published-lfs-sha256"
+      },
+      {
+        "actual_sha256": "f065aca1a13308bce41b78f728c28a0a29e3a9db6af531a74a258dbb06f8721b",
+        "bytes": 4979069192,
+        "path": "model-00004-of-00006.safetensors",
+        "status": "verified",
+        "verification": "size+published-lfs-sha256"
+      },
+      {
+        "actual_sha256": "e0c507dce5b2ddb22f77305607b4332506137850c5378e98e9729345264668b7",
+        "bytes": 4934556472,
+        "path": "model-00005-of-00006.safetensors",
+        "status": "verified",
+        "verification": "size+published-lfs-sha256"
+      },
+      {
+        "actual_sha256": "90015eb13bbeab54237b18d6748dbd47f4bfd108fdf45704d66e5c3a93f8df7c",
+        "bytes": 1481396616,
+        "path": "model-00006-of-00006.safetensors",
+        "status": "verified",
+        "verification": "size+published-lfs-sha256"
+      },
+      {
+        "actual_sha256": "5e1f94eb5cd4b0ff0bfdeae3dbf64be564ba34352fe6ef3a6ee9830f584134b2",
+        "bytes": 245594,
+        "path": "model.safetensors.index.json",
+        "status": "verified",
+        "verification": "size+git-blob-sha1+actual-sha256-receipt"
+      },
+      {
+        "actual_sha256": "faf3933ba0d199c5f0c65f3e7192fcebb335bb73607969044d37aa25cbc609f2",
+        "bytes": 2916,
+        "path": "modeling_esmfold2_remote.py",
+        "status": "verified",
+        "verification": "size+git-blob-sha1+actual-sha256-receipt"
+      },
+      {
+        "actual_sha256": "8d3447b278176e65fb3ef0224472927bf5fee3be46ea2bd77fad0111423cee1f",
+        "bytes": 2879,
+        "path": "tokenizer.json",
+        "status": "verified",
+        "verification": "size+git-blob-sha1+actual-sha256-receipt"
+      },
+      {
+        "actual_sha256": "f5b4513c445267fbdaa578e6a19cd2dfe684eed0b9287db91c86452e0eb0e7b3",
+        "bytes": 327,
+        "path": "tokenizer_config.json",
+        "status": "verified",
+        "verification": "size+git-blob-sha1+actual-sha256-receipt"
+      }
+    ],
+    "all_files_verified": true,
+    "file_count": 14,
+    "path": "/tmp/bace-esmfold2-provision-2026-12-17/artifacts/ESMFold2.1",
+    "payload_bytes": 26319761071,
+    "pinned_revision": "af73f4eb996c88c0ffdfab1e20a7e7488fc53ec2",
+    "published_f32_parameter_count": 6579755843,
+    "repository": "biohub/ESMFold2.1",
+    "verification_receipt": "/tmp/bace-esmfold2-provision-2026-12-17/receipts/artifact-verification.json",
+    "weight_shard_bytes": 26319349908,
+    "weight_shards": [
+      {
+        "actual_sha256": "14f888b5bce1e52b44865e46344116e11493fecf2ee4d3497d6588b1f80dfebb",
+        "bytes": 4955672788,
+        "path": "model-00001-of-00006.safetensors",
+        "published_sha256": "14f888b5bce1e52b44865e46344116e11493fecf2ee4d3497d6588b1f80dfebb",
+        "verified": true
+      },
+      {
+        "actual_sha256": "1af1615f6f6d1b3c0a24a63d9052a0ecad5b3831d1513c1a5fea73870c1bec73",
+        "bytes": 4971194264,
+        "path": "model-00002-of-00006.safetensors",
+        "published_sha256": "1af1615f6f6d1b3c0a24a63d9052a0ecad5b3831d1513c1a5fea73870c1bec73",
+        "verified": true
+      },
+      {
+        "actual_sha256": "357b55ec56192fd01a1cfc39a5260caf2242503ac7c554f614e43c7a469f0ced",
+        "bytes": 4997460576,
+        "path": "model-00003-of-00006.safetensors",
+        "published_sha256": "357b55ec56192fd01a1cfc39a5260caf2242503ac7c554f614e43c7a469f0ced",
+        "verified": true
+      },
+      {
+        "actual_sha256": "f065aca1a13308bce41b78f728c28a0a29e3a9db6af531a74a258dbb06f8721b",
+        "bytes": 4979069192,
+        "path": "model-00004-of-00006.safetensors",
+        "published_sha256": "f065aca1a13308bce41b78f728c28a0a29e3a9db6af531a74a258dbb06f8721b",
+        "verified": true
+      },
+      {
+        "actual_sha256": "e0c507dce5b2ddb22f77305607b4332506137850c5378e98e9729345264668b7",
+        "bytes": 4934556472,
+        "path": "model-00005-of-00006.safetensors",
+        "published_sha256": "e0c507dce5b2ddb22f77305607b4332506137850c5378e98e9729345264668b7",
+        "verified": true
+      },
+      {
+        "actual_sha256": "90015eb13bbeab54237b18d6748dbd47f4bfd108fdf45704d66e5c3a93f8df7c",
+        "bytes": 1481396616,
+        "path": "model-00006-of-00006.safetensors",
+        "published_sha256": "90015eb13bbeab54237b18d6748dbd47f4bfd108fdf45704d66e5c3a93f8df7c",
+        "verified": true
+      }
+    ]
+  },
+  "network_and_credentials": {
+    "cloud_inference": false,
+    "credentials_read_or_disclosed": false,
+    "downloads": "public unauthenticated Hugging Face artifacts and public RCSB metadata only",
+    "inference_network_mode": "HF_HUB_OFFLINE=1 and TRANSFORMERS_OFFLINE=1 with local artifact paths",
+    "paid_cloud_job": false
+  },
+  "primary_evidence": {
+    "artifact_verification": "/tmp/bace-esmfold2-provision-2026-12-17/receipts/artifact-verification.json",
+    "contamination_7D2V": "/tmp/bace-esmfold2-provision-2026-12-17/receipts/rcsb-7D2V.json",
+    "contamination_7D5B": "/tmp/bace-esmfold2-provision-2026-12-17/receipts/rcsb-7D5B.json",
+    "hardware": "/tmp/bace-esmfold2-provision-2026-12-17/logs/hardware.txt",
+    "output_readback": "/tmp/bace-esmfold2-provision-2026-12-17/runs/tiny-non-bace-nag/output-readback.json",
+    "python_freeze": "/tmp/bace-esmfold2-provision-2026-12-17/receipts/python-freeze.txt",
+    "smoke_confidence": "/tmp/bace-esmfold2-provision-2026-12-17/runs/tiny-non-bace-nag/confidence-arrays.npz",
+    "smoke_log": "/tmp/bace-esmfold2-provision-2026-12-17/logs/smoke-full.log",
+    "smoke_output": "/tmp/bace-esmfold2-provision-2026-12-17/runs/tiny-non-bace-nag/tiny-non-bace-nag-pred.cif"
+  },
+  "readiness": {
+    "bace_runtime_bounded_or_measured": false,
+    "bace_targets_predicted": false,
+    "cctbx_independent_validation": "required_not_run",
+    "external_structural_hypothesis_engine_only": true,
+    "ligand_coordinates_and_confidence_present": true,
+    "model_accuracy_or_pose_quality_assessed": false,
+    "production_activated": false,
+    "source_and_artifact_integrity": "passed",
+    "status": "EXTERNAL_LOCAL_SMOKE_PASS_ONLY__BACE_NOT_RUN__PRODUCTION_INACTIVE",
+    "tiny_non_bace_complex_smoke": "passed",
+    "tiny_smoke_runtime_bounded": true,
+    "workspace_repositories_edited": false
+  },
+  "receipt_path": "/tmp/bace-esmfold2-provision-2026-12-17/receipts/esmfold2-provisioning-receipt.json",
+  "resource_use": {
+    "bace_resource_requirement": "unmeasured; substantially larger inputs require separate bounded resource testing",
+    "ccd_directory_bytes_including_download_metadata": 417306900,
+    "final_attempt_peak_rss_gib": 27.021526336669922,
+    "final_attempt_peak_rss_kib": 28334124,
+    "final_attempt_wall_seconds": 65.841,
+    "final_attempt_wall_system_seconds": 85.43,
+    "final_attempt_wall_user_seconds": 71.783,
+    "final_smoke_output_directory_bytes": 62300,
+    "input_preparation_seconds": 4.898547293967567,
+    "installed_environment_bytes": 5515742696,
+    "model_directory_bytes_including_download_metadata": 26319765835,
+    "model_load_seconds": 12.340855450020172,
+    "resource_log": "/tmp/bace-esmfold2-provision-2026-12-17/receipts/resource-usage-final.txt",
+    "scope": "tiny 8-residue/NAG, BF16, one loop, one diffusion step, one sample only; do not extrapolate to BACE",
+    "smoke_timeout_kill_after_seconds": 30,
+    "smoke_timeout_seconds": 1800,
+    "swap_note": "system-wide before/after observation across repeated attempts, not a per-run measurement",
+    "swap_used_after_three_load_attempts": "6.4 GiB",
+    "swap_used_before_provisioning": "176 MiB",
+    "threads": 8,
+    "tiny_inference_seconds": 6.781245378952008
+  },
+  "schema": "bace-esmfold2-external-provisioning-receipt-v1",
+  "smoke": {
+    "confidence_output": "/tmp/bace-esmfold2-provision-2026-12-17/runs/tiny-non-bace-nag/confidence-arrays.npz",
+    "confidence_output_sha256": "47b7314f4a7dcadf89136bc098b408602c71c3c0509802680d39d34e2202c62e",
+    "coordinate_output": "/tmp/bace-esmfold2-provision-2026-12-17/runs/tiny-non-bace-nag/tiny-non-bace-nag-pred.cif",
+    "coordinate_output_sha256": "956ccebf8e8b356391af52020bcdf2c3369c1d9239b3a24d947fb54e6ce615c4",
+    "finished_at": "2026-12-17T00:21:52.316336+00:00",
+    "fixture": {
+      "fixture_id": "tiny-non-bace-nag-smoke-v1",
+      "inference": {
+        "device": "cpu",
+        "dtype": "bfloat16 (resource-limited local smoke only)",
+        "lm_dropout": 0.0,
+        "loader": "official transformers EsmFold2Model wrapped by official esm EsmFold2HFAdapter for complex input/output",
+        "num_diffusion_samples": 1,
+        "num_loops": 1,
+        "num_sampling_steps": 1,
+        "purpose": "execution and output-schema smoke only; not a quality or accuracy evaluation",
+        "seed": 0
+      },
+      "ligand": {
+        "ccd": [
+          "NAG"
+        ],
+        "id": "L"
+      },
+      "protein": {
+        "id": "A",
+        "length": 8,
+        "sequence": "ACDEFGHK"
+      },
+      "target_scope": "arbitrary synthetic non-BACE peptide plus NAG; no BACE target sequence or structure used"
+    },
+    "inference": "/tmp/bace-esmfold2-provision-2026-12-17/runs/tiny-non-bace-nag/inference.json",
+    "input_preparation": "/tmp/bace-esmfold2-provision-2026-12-17/runs/tiny-non-bace-nag/input-preparation.json",
+    "interpretation": "schema/presence/finiteness/readback only; no chemical-validity, binding-pose, affinity, or accuracy claim",
+    "iptm_raw": 0.06346020102500916,
+    "ligand": "NAG",
+    "ligand_atom_count": 15,
+    "ligand_coordinate_values_all_finite": true,
+    "ligand_mmcif_atom_records": 15,
+    "ligand_mmcif_b_factor": 43.70237588882446,
+    "ligand_plddt_raw": 0.43702375888824463,
+    "log": "/tmp/bace-esmfold2-provision-2026-12-17/logs/smoke-full.log",
+    "model_load": "/tmp/bace-esmfold2-provision-2026-12-17/runs/tiny-non-bace-nag/model-load.json",
+    "protein_atom_count": 62,
+    "ptm_raw": 0.3721458613872528,
+    "readback": {
+      "cctbx_validation": "required_before_downstream_use_not_run",
+      "confidence_arrays": {
+        "complex_token_plddt": {
+          "dtype": "float32",
+          "shape": [
+            9
+          ]
+        },
+        "distogram": {
+          "dtype": "float32",
+          "shape": [
+            23,
+            23,
+            64
+          ]
+        },
+        "iptm": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "pae": {
+          "dtype": "float32",
+          "shape": [
+            23,
+            23
+          ]
+        },
+        "pair_chains_iptm": {
+          "dtype": "float32",
+          "shape": [
+            2,
+            2
+          ]
+        },
+        "plddt": {
+          "dtype": "float32",
+          "shape": [
+            23
+          ]
+        },
+        "ptm": {
+          "dtype": "float64",
+          "shape": []
+        }
+      },
+      "ligand_atom_count": 15,
+      "ligand_coordinates_all_finite": true,
+      "ligand_plddt_raw_npz": 0.43702375888824463,
+      "ligand_plddt_raw_roundtrip": 0.43700000643730164,
+      "ligand_sequence_token": "NAG",
+      "mmcif_confidence_roundtrip_tolerance_raw": 5e-05,
+      "reader": "Biotite-backed official MolecularComplex.from_mmcif; not CCTBX and not independent validation",
+      "sha256": {
+        "confidence-arrays.npz": "47b7314f4a7dcadf89136bc098b408602c71c3c0509802680d39d34e2202c62e",
+        "tiny-non-bace-nag-pred.cif": "956ccebf8e8b356391af52020bcdf2c3369c1d9239b3a24d947fb54e6ce615c4"
+      }
+    },
+    "result": "/tmp/bace-esmfold2-provision-2026-12-17/runs/tiny-non-bace-nag/smoke-result.json",
+    "script": "/tmp/bace-esmfold2-provision-2026-12-17/runs/smoke_esmfold2.py",
+    "started_at": "2026-12-17T00:21:28.158015+00:00",
+    "status": "passed"
+  },
+  "source": {
+    "clean_detached_source": true,
+    "clone_path": "/tmp/bace-esmfold2-provision-2026-12-17/src/esm",
+    "commit": "0e49787c701f63416d39b0007a2ee4269e740620",
+    "installed_environment": "/tmp/bace-esmfold2-provision-2026-12-17/env/esmfold2",
+    "installed_python_file_count": 159,
+    "installed_python_files_matching_pinned_source": true,
+    "release": "https://github.com/Biohub/esm/releases/tag/v3.5.1",
+    "remote_tag_and_main_at_receipt": "0e49787c701f63416d39b0007a2ee4269e740620",
+    "repository": "Biohub/esm",
+    "tag": "v3.5.1",
+    "torch_v2.11.0_tag_commit": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+    "torch_version": "2.11.0+cu130",
+    "transformers_v5.16.1_commit": "93c8b7b485963a10800c91f55304db6be211c2bd",
+    "transformers_version": "5.16.1",
+    "upstream_tag_receipt": "/tmp/bace-esmfold2-provision-2026-12-17/receipts/runtime-upstream-tags.txt"
+  },
+  "training_contamination": {
+    "conclusion": "Both entries were initially released 2021-03-31, before the stated cutoff. Treat them as potentially represented in training; the public card does not prove or exclude target-level inclusion. They are not clean independent tests. 7D2V is BACE1; 7D5B is a BACE2 xaperone complex.",
+    "confidence_head_note": "The card states that 2.1 retrained the confidence heads and left all other weights identical to ESMFold2; this does not provide a target-level training manifest.",
+    "entries": {
+      "7D2V": {
+        "assessment": "potential direct training overlap; exact target-level inclusion is not proven by the model card",
+        "benchmark_use": "leakage-prone and not an independent generalization test",
+        "deposit_date": "2020-09-17T00:00:00.000+00:00",
+        "evidence": "/tmp/bace-esmfold2-provision-2026-12-17/receipts/rcsb-7D2V.json",
+        "initial_release_date": "2021-03-31T00:00:00.000+00:00",
+        "revision_date": "2024-10-16T00:00:00.000+00:00",
+        "temporal_relation_to_sept_2021_cutoff": "released_before_cutoff",
+        "title": "Crystal Structure of BACE1 in complex with N-{3-[(5R)-3-amino-2,5-dimethyl-1,1-dioxo-5,6-dihydro-2H-1lambda6,2,4-thiadiazin-5-yl]-4-fluorophenyl}-5-fluoropyridine-2-carboxamide"
+      },
+      "7D5B": {
+        "assessment": "potential direct training overlap; exact target-level inclusion is not proven by the model card",
+        "benchmark_use": "leakage-prone and not an independent generalization test",
+        "deposit_date": "2020-09-25T00:00:00.000+00:00",
+        "evidence": "/tmp/bace-esmfold2-provision-2026-12-17/receipts/rcsb-7D5B.json",
+        "initial_release_date": "2021-03-31T00:00:00.000+00:00",
+        "revision_date": "2024-10-09T00:00:00.000+00:00",
+        "temporal_relation_to_sept_2021_cutoff": "released_before_cutoff",
+        "title": "BACE2 xaperone complex with N-{3-[(5R)-3-amino-2,5-dimethyl-1,1-dioxo-5,6-dihydro-2H-1lambda6,2,4-thiadiazin-5-yl]-4-fluorophenyl}-5-fluoropyridine-2-carboxamide"
+      }
+    },
+    "model_card": "/tmp/bace-esmfold2-provision-2026-12-17/artifacts/ESMFold2.1/README.md",
+    "model_card_data": "PDB and AFDB; published ESMFold2.1 data cutoff Sept 2021"
+  },
+  "versions": {
+    "cuda_available": false,
+    "esm": "3.5.1",
+    "huggingface_hub": "1.33.0",
+    "python": "3.12.16",
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.16.1"
+  },
+  "workspace_root": "/tmp/bace-esmfold2-provision-2026-12-17"
+}

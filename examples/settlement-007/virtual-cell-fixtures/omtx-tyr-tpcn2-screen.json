@@ -1,0 +1,57 @@
+{
+  "candidate_ligands": [
+    {
+      "id": "kt939_tyr_probe",
+      "name": "KT-939",
+      "role": "TYR_inhibitor_primary_pair_transcribed_smiles",
+      "smiles": "CC1(C(=O)Nc2nc(-c3ccc(O)cc3O)cs2)COC1"
+    },
+    {
+      "id": "thiamidol_tyr_reference",
+      "name": "Thiamidol",
+      "role": "TYR_inhibitor_primary_pair_CID71543007",
+      "smiles": "CC(C)C(=O)Nc1nc(-c2ccc(O)cc2O)cs1"
+    },
+    {
+      "id": "ampyrone_tyr_up_probe",
+      "name": "Ampyrone",
+      "role": "TYR_production_up_probe_CID2151",
+      "smiles": "CC1=C(C(=O)N(N1C)C2=CC=CC=C2)N"
+    },
+    {
+      "id": "tpc2_a1_p_channel_comparator",
+      "name": "TPC2-A1-P (dry-run placeholder SMILES; TPCN2 target)",
+      "role": "TPCN2_channel_agonist_cross_target_placeholder",
+      "smiles": "c1ccc(-c2ccc(C(=O)O)[nH]2)cc1"
+    },
+    {
+      "id": "kojic_acid_specificity_comparator",
+      "name": "Kojic acid",
+      "role": "mushroom_vs_human_TYR_comparator_CID3840",
+      "smiles": "O=c1cc(CO)occ1O"
+    },
+    {
+      "id": "methotrexate_non_binder_control",
+      "name": "Methotrexate",
+      "role": "archived_prior_no_binding_negative_control",
+      "smiles": "CN(CC1=CN=C2C(=N1)C(=NC(=N2)N)N)C3=CC=C(C=C3)C(=O)N[C@@H](CCC(=O)O)C(=O)O"
+    }
+  ],
+  "hub_model": "lula-2",
+  "model": "omtx-hosted-bio",
+  "negative_control_panel": [
+    "PDB_7RK7_rejected_9aa_immune_peptide_not_catalytic_TYR_and_AF_P14679_lacks_Cu_cofactors",
+    "mushroom_vs_human_TYR_species_mismatch_guard_kojic_acid_and_CHEMBL1973_assay_audit",
+    "PAINS_catechol_quinone_interference_and_methotrexate_archived_no_binding_negative_control",
+    "TPC2-A1-P_acts_on_TPCN2_channel_not_TYR_active_site_requires_separate_TPCN2_receptor_and_canonical_SMILES",
+    "OMTX_scores_are_not_measured_IC50_Ki_Kd_free_compound_or_old_fraction_and_require_terms_review"
+  ],
+  "notes": "Offline in_silico_or_synthetic_only OMTX /v2/hub/lula-2/start dry-run triage fixture using canonical 529-aa human TYR sequence from pinned analysis/target-snapshots-2026-10-17/P14679_1792251969922977374.fasta (CHEMBL1973). Preserves structure_assessment.json cautions: PDB 7RK7 is a 9-aa immune peptide rejected as catalytic receptor and AF-P14679-F1 lacks prepared catalytic Cu cofactors (docking_performed=false). TPC2-A1-P targets TPCN2 ion channel (not TYR) and carries an explicit dry-run placeholder SMILES until archived and paired with a verified TPCN2 receptor structure. HTTPS-only; requires explicit OMTX_ENDPOINT_URL and OMTX_API_KEY in process os.environ (never .env). G0..G7 not_met; committed_spend_usd=0; quotes_sent=0; human_intervention_authorized=false; confirmatory_claim_allowed=false; old_fraction_isotope_tracking_substituted=false.",
+  "poll_timeout_seconds": 120,
+  "protein_sequence": "MLLAVLYCLLWSFQTSAGHFPRACVSSKNLMEKECCPPWSGDRSPCGQLSGRGSCQNILLSNAPLGPQFPFTGVDDRESWPSVFYNRTCQCSGNFMGFNCGNCKFGFWGPNCTERRLLVRRNIFDLSAPEKDKFFAYLTLAKHTISSDYVIPIGTYGQMKNGSTPMFNDINIYDLFVWMHYYVSMDALLGGSEIWRDIDFAHEAPAFLPWHRLFLLRWEQEIQKLTGDENFTIPYWDWRDAEKCDICTDEYMGGQHPTNPNLLSPASFFSSWQIVCSRLEEYNSHQSLCNGTPEGPLRRNPGNHDKSRTPRLPSSADVEFCLSLTQYESGSMDKAANFSFRNTLEGFASPLTGIADASQSSMHNALHIYMNGTMSQVQGSANDPIFLLHHAFVDSIFEQWLRRHRPLQEVYPEANAPIGHNRESYMVPFIPLYRNGDFFISSKDLGYDYSYLQDSDPDSFQDYIKSYLEQASRIWSWLLGAAMVGAVLTALLAGLVSLLCRHKRKQLPEEKQPLLMEKEDYHSLYQSHL",
+  "request_id": "omtx-tyr-tpcn2-iris-screen-v1",
+  "schema_version": "omtx-screen-request/1",
+  "target_chembl_id": "CHEMBL1973",
+  "target_name": "Human Tyrosinase TYR (UniProt P14679 / CHEMBL1973; TPCN2 arm scoped separately)",
+  "target_repo": "iris-color-without-contacts"
+}

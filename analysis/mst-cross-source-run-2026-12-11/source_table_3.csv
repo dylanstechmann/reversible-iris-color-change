@@ -1,0 +1,10 @@
+compound_id,compound_label,combined_kd_uM,extra_sum_of_squares_p,previous_classification_raw,mapped_class,source_references,numeric,footnote
+terazosin,Terazosin,10.17,0.2522,"High binder1,2",high,"1,2",True,
+penicillin_g,Penicillin G,34.24,0.6684,High binder2,high,2,True,
+papaverine,Papaverine,53.37,0.1131,High binder2,high,2,True,
+propranolol,Propranolol,157.9,0.4362,High / intermediate binder3,high,3,True,
+dexmedetomidine,Dexmedetomidine,327.8,0.4872,Intermediate binder**,intermediate,,True,
+amitriptyline,Amitriptyline,425.5,0.6637,Intermediate binder4,intermediate,4,True,
+carteolol,Carteolol,653.9,0.595,Intermediate binder1,intermediate,1,True,
+atropine,Atropine,742.4,0.4797,"Intermediate binder1,2",intermediate,"1,2",True,
+methotrexate,Methotrexate,,,"Low / non-binder1,3,5",low,"1,3,5",False,*Methotrexate binding could not be quantified due to negligible interaction.

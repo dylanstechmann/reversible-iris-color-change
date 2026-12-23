@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "action": "research-desk",
+  "created_utc": "2026-12-15T03:24:47.175393+00:00",
+  "parameters": {
+    "kind": "search",
+    "blueprint_id": "e76067b152af423186516d038575e59b",
+    "query": "thiamidol",
+    "providers": [
+      "pubmed",
+      "europepmc",
+      "openalex"
+    ],
+    "limit": 10,
+    "campaign_id": "ae046a7f2eb9422ab26d490e85180624"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "desk_implementation_sha256": "e2992920a08d69285b128ca5f0250b993a327e486d58ce218b0adb9f9ba2a34f",
+    "rdkit": "not recorded / lookup"
+  },
+  "implementation_sha256": "cfb703d5bd5fce6bd1200f3745d81a20f2252bfd92d708174846313a52e24036",
+  "inputs": {
+    "submission.json": {
+      "sha256": "e95f072329dfc258d8415ea8a1e77a8e61f7a51089fd715433f05a3a3043dd0d",
+      "bytes": 4147
+    }
+  },
+  "outputs": {
+    "completion.json": {
+      "sha256": "a586a3b8c77ee5eab5e988dfe5e6ac7b7a39d79c52a93ad94ce590e701f44663",
+      "bytes": 274
+    },
+    "europepmc.json": {
+      "sha256": "913fcac277093a917c28c0506f545ad8d17f1f8a4419e0af25684615da30d037",
+      "bytes": 102065
+    },
+    "openalex.json": {
+      "sha256": "1cbcf985a846a9928a5b8f064a4c5d8bce3cfa07f3b8e18ff609ade9980bcd6c",
+      "bytes": 285820
+    },
+    "parameters.json": {
+      "sha256": "fd212d423d97f87d200a8196c08cd0b3f3db2391c8b614721bb8256505459ad8",
+      "bytes": 237
+    },
+    "pubmed.json": {
+      "sha256": "bfbcc7a991a3aa9898d04e534e20cfb299e28f3f672b494b8bb0060e93e71db1",
+      "bytes": 38757
+    },
+    "result.json": {
+      "sha256": "ae08542f3e62d0ffc3b29d6fa3a970f309cb746f0355a6c572018c1122743457",
+      "bytes": 35467
+    },
+    "submission.json": {
+      "sha256": "e95f072329dfc258d8415ea8a1e77a8e61f7a51089fd715433f05a3a3043dd0d",
+      "bytes": 4147
+    }
+  }
+}

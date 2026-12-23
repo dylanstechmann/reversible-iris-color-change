@@ -1,0 +1,12 @@
+(sf_name='vina', cpu=0, seed=0, no_refine=False, verbosity=1)
+(self, exhaustiveness=8, n_poses=20, min_rmsd=1.0, max_evals=0)
+(self, pdbqt_filename, n_poses=9, energy_range=3.0, overwrite=False)
+Docking: global search optimization.
+
+        Args:
+            exhaustiveness (int): Number of MC run (default: 8)
+            n_poses (int): number of pose to generate (default: 20)
+            min_rmsd (float): minimum RMSD difference between poses (default: 1.0 Ansgtrom)
+            max_evals (int): Maximum number of evaluation (default: 0; use heuristics rules)
+
+        

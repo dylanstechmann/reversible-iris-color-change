@@ -1,0 +1,75 @@
+{
+  "adata_reference": "GSE199013_Uveal_Melanocyte_and_MNT1_primary_melanocyte_triage_placeholder.h5ad",
+  "cell_context": {
+    "cell_type": "Uveal_Melanocyte_vs_Iris_PPE_Iris_APE_Iris_Fibro",
+    "donor_or_line_id": "GSE199013-57422-nuclei-6-overlapping-donor-labels-and-MNT1-primary-bridge",
+    "species": "Homo sapiens",
+    "tissue": "adult_human_iris_anterior_stroma_and_melanocyte_triage"
+  },
+  "compounds": [
+    {
+      "dose_uM": 0.36,
+      "name": "KT-939",
+      "role": "TYR_prod_down_primary_pair_transcribed_smiles",
+      "smiles": "CC1(C(=O)Nc2nc(-c3ccc(O)cc3O)cs2)COC1"
+    },
+    {
+      "dose_uM": 1.3,
+      "name": "Thiamidol",
+      "role": "TYR_prod_down_primary_pair_CID71543007",
+      "smiles": "CC(C)C(=O)Nc1nc(-c2ccc(O)cc2O)cs1"
+    },
+    {
+      "dose_uM": 670.0,
+      "name": "Ampyrone",
+      "role": "TYR_prod_up_probe_CID2151_Gate3_solubility_gated",
+      "smiles": "CC1=C(C(=O)N(N1C)C2=CC=CC=C2)N"
+    },
+    {
+      "dose_uM": 10.5,
+      "name": "TPC2-A1-P",
+      "role": "TPCN2_agonist_dry_run_placeholder_smiles",
+      "smiles": "c1ccc(-c2ccc(C(=O)O)[nH]2)cc1"
+    },
+    {
+      "dose_uM": 0.0,
+      "name": "DMSO_vehicle_control",
+      "role": "vehicle_negative_control",
+      "smiles": "CS(=O)C"
+    }
+  ],
+  "genes": [
+    "DCT",
+    "EDNRB",
+    "HERC2",
+    "ITCH",
+    "MITF",
+    "MLANA",
+    "OCA2",
+    "OPTN",
+    "PMEL",
+    "PTGFR",
+    "PTK2",
+    "RCHY1",
+    "SLC24A5",
+    "SLC45A2",
+    "TBK1",
+    "TPCN2",
+    "TYR",
+    "TYRP1"
+  ],
+  "model": "tahoe-x1",
+  "model_variant": "Tx1-1B",
+  "negative_control_panel": [
+    "Tahoe100M_cancer_cell_line_domain_shift_audit_cannot_substitute_for_native_iris_melanocytes",
+    "DMSO_vehicle_control_and_general_cytotoxicity_vs_selective_melanogenesis_modulation_check",
+    "Ampyrone_catechol_quinone_optical_interference_and_Gate3_solubility_window_guard",
+    "TPC2-A1-P_upper_105uM_exploratory_solubility_cytotoxicity_and_TPC2_KO_specificity_guard",
+    "mandatory_LC_MS_MS_free_compound_and_old_fraction_isotope_tracking_non_substitution_guard"
+  ],
+  "notes": "Offline in_silico_or_synthetic_only Tahoe-x1 dry-run compound perturbation fixture for Phase-1 candidates KT-939 (0.36 uM 6-day MNT-1 IC50; SMILES transcribed from Hou et al. 2025 Methods 2.1 in analysis/kt939-comparison-run-2026-10-22/structures.csv), Thiamidol (1.3 uM; PubChem CID 71543007), Ampyrone (670 uM = 0.67 mM TYR EC50; PubChem CID 2151), and TPC2-A1-P (10.5 uM Gerndt et al. 2020 Ca2+ EC50; NOT archived in compounds.csv so carries an explicit dry-run placeholder SMILES that MUST be resolved via PubChem/ChEMBL before any live endpoint run). G0..G7 not_met; owner_thresholds_confirmed=false; committed_spend_usd=0; quotes_sent=0; human_intervention_authorized=false; confirmatory_claim_allowed=false; old_fraction_isotope_tracking_substituted=false.",
+  "request_id": "tahoe-x1-iris-compounds-v1",
+  "return_gene_embeddings": true,
+  "schema_version": "tahoe-x1-request/1",
+  "target_repo": "iris-color-without-contacts"
+}

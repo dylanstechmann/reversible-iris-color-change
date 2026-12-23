@@ -1,0 +1,1545 @@
+{
+  "attempted_slots": 4,
+  "attempts_per_slot": 1,
+  "driver_finished_at_utc": "2026-12-18T00:08:16.582070+00:00",
+  "driver_started_at_utc": "2026-12-18T00:05:03.201157+00:00",
+  "entries": [
+    {
+      "attempt_number": 1,
+      "attempts_per_slot": 1,
+      "bridge": {
+        "command": [
+          "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/iotbx.cif_as_pdb",
+          "input.cif"
+        ],
+        "input_pdb": {
+          "bytes": 260313,
+          "path": "runs/7D2V_seed20261221/input.pdb",
+          "sha256": "2637e24c1d6b38f2930552ab41c303716b2412e657c12aacb1ba8d385cfa1e27"
+        },
+        "log": "runs/7D2V_seed20261221/cif_as_pdb.log",
+        "returncode": 0,
+        "wall_seconds": 0.5290895770012867
+      },
+      "budget_remaining_seconds_before_slot": 3600.0,
+      "child_status": {
+        "allowed_extra_heavy_atoms": [
+          "416:OXT"
+        ],
+        "constraint_counts": {
+          "ligand_heavy": 28,
+          "protein_backbone": 1664,
+          "unresolved_heavy": 87
+        },
+        "coordinate_constraint_weight": 1.0,
+        "disulfide_checks": [
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              178,
+              382
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              240,
+              405
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              292,
+              342
+            ],
+            "partner_verified": true
+          }
+        ],
+        "elapsed_seconds": 49.255907481001486,
+        "error": null,
+        "finished_at_utc": "2026-12-18T00:05:54.015776+00:00",
+        "input_cif_sha256": "b8bdf68abac70379d2b905fc4b5df0ca0718478c246c16126bc071a7c10644a3",
+        "ligand_heavy_atom_names_exact": true,
+        "ligand_hydrogen_names_exact": true,
+        "ligand_initial_max_coordinate_diff_angstrom": 0.0,
+        "numpy_version": "2.5.5",
+        "outputs": {
+          "refined.cif": {
+            "bytes": 255555,
+            "sha256": "dfeae4010e6c37329996cbfb4e32a299cf242ce23b04a948c8ee5c916a9bb776"
+          },
+          "ros_minimized_full.pdb": {
+            "bytes": 590276,
+            "sha256": "242c6547d1dd8c06884335cd661ca50e1cecdf90116c0abe867603ffd7d89421"
+          }
+        },
+        "pdb_id": "7D2V",
+        "pose_initial_max_coordinate_diff_angstrom": 0.0,
+        "pose_residue_count": 418,
+        "protein_heavy_atom_count_input": 3267,
+        "protein_heavy_atom_count_pose": 3268,
+        "protein_residue_count": 416,
+        "protocol": {
+          "cartesian": true,
+          "cartesian_ensemble_expansion_used": false,
+          "deposited_coordinate_restraints_used": false,
+          "docking_used": false,
+          "fastrelax_used": false,
+          "ligand_sampling_or_translation_used": false,
+          "loop_rebuilding_used": false,
+          "max_iter": 500,
+          "min_type": "lbfgs_armijo_nonmonotone",
+          "minimizer": "MinMover",
+          "protonation_or_tautomer_change_used": false,
+          "repacking_used": false,
+          "tolerance": 0.01
+        },
+        "pyrosetta_version": "2026.29+releasequarterly.80a0635615",
+        "python_version": "3.12.3",
+        "readback_max_error_angstrom": 0.0,
+        "readback_verified": true,
+        "schema": "bace-esmfold2-refinement-trial-status/1",
+        "scorefunction": "ref2015_cart.wts",
+        "scorefunction_sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097",
+        "seed": 20261222,
+        "seed_options": "-mute all -constant_seed -jran 20261222 -detect_disulf false",
+        "slot_id": "7D2V_seed20261221",
+        "started_at_utc": "2026-12-18T00:05:04.759874+00:00",
+        "status": "success",
+        "target": "BACE1",
+        "traceback": null
+      },
+      "finished_at_utc": "2026-12-18T00:05:54.597147+00:00",
+      "input_cif": {
+        "bytes": 282103,
+        "path": "runs/7D2V_seed20261221/input.cif",
+        "sha256": "b8bdf68abac70379d2b905fc4b5df0ca0718478c246c16126bc071a7c10644a3"
+      },
+      "input_seed": 20261221,
+      "pdb_id": "7D2V",
+      "reason": null,
+      "retained_artifact_count": 9,
+      "retained_artifacts": {
+        "bounded-run.json": {
+          "bytes": 1457,
+          "sha256": "2011c9444d694a78970afbee6fd9a866813e04fca7afc46651a96e891dc53896"
+        },
+        "cif_as_pdb.log": {
+          "bytes": 54,
+          "sha256": "63144a3ea7093ddd5e0c07a50f0a182cd58401c89a898e14710914d6fe5db5d9"
+        },
+        "input.cif": {
+          "bytes": 282103,
+          "sha256": "b8bdf68abac70379d2b905fc4b5df0ca0718478c246c16126bc071a7c10644a3"
+        },
+        "input.pdb": {
+          "bytes": 260313,
+          "sha256": "2637e24c1d6b38f2930552ab41c303716b2412e657c12aacb1ba8d385cfa1e27"
+        },
+        "refined.cif": {
+          "bytes": 255555,
+          "sha256": "dfeae4010e6c37329996cbfb4e32a299cf242ce23b04a948c8ee5c916a9bb776"
+        },
+        "ros_minimized_full.pdb": {
+          "bytes": 590276,
+          "sha256": "242c6547d1dd8c06884335cd661ca50e1cecdf90116c0abe867603ffd7d89421"
+        },
+        "run.log": {
+          "bytes": 1445,
+          "sha256": "66d47253ce54b047c567154b608e2bac3cfca95a72434e36c45c2fddab26ac5f"
+        },
+        "scores.json": {
+          "bytes": 2432,
+          "sha256": "7179be9d089faeed0d297699368e87aab487c2c2edf5cb0fe5c1d6cdfbe937fe"
+        },
+        "status.json": {
+          "bytes": 2596,
+          "sha256": "e3f3bc708e7eaa7bbdcf0364e62967cbb2147e34f9c6bd3d5b43304ae776df66"
+        }
+      },
+      "retries_allowed": false,
+      "scores": {
+        "constraint_counts": {
+          "ligand_heavy": 28,
+          "protein_backbone": 1664,
+          "unresolved_heavy": 87
+        },
+        "coordinate_constraint_weight": 1.0,
+        "disulfide_coordinate_shift_angstrom": 0.0,
+        "disulfides": [
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              178,
+              382
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              240,
+              405
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              292,
+              342
+            ],
+            "partner_verified": true
+          }
+        ],
+        "drift": {
+          "input_vs_refined_heavy_atom_max_angstrom": 2.640963649882367,
+          "input_vs_refined_heavy_atom_mean_angstrom": 0.17793609458999426,
+          "ligand_centroid_shift_angstrom": 0.0006029265362903566,
+          "ligand_heavy_max_displacement_angstrom": 0.05994997914928757,
+          "ligand_heavy_rmsd_angstrom": 0.027333260743225382,
+          "per_residue_max_angstrom_count": 416,
+          "protein_backbone_max_angstrom": 0.36694141221726123,
+          "protein_backbone_mean_angstrom": 0.07372467897364167,
+          "protein_sidechain_max_angstrom": 2.640963649882367,
+          "protein_sidechain_mean_angstrom": 0.2861131348804563,
+          "unresolved_by_range": {
+            "180-191": {
+              "atom_count": 87,
+              "auth_range": [
+                157,
+                168
+              ],
+              "label_range": [
+                180,
+                191
+              ],
+              "max_angstrom": 0.021283796653791442,
+              "mean_angstrom": 0.007947191600842545,
+              "sequence": "AGFPLNQSEVLA"
+            }
+          },
+          "unresolved_heavy_max_angstrom": 0.021283796653791442,
+          "unresolved_heavy_mean_angstrom": 0.007947191600842545
+        },
+        "ligand_atom_inventory_exact": true,
+        "ligand_heavy_atom_count": 28,
+        "ligand_hydrogen_count": 17,
+        "ligand_protomer": "neutral CCD protomer",
+        "minimizer_elapsed_seconds": 47.205475388000195,
+        "pdb_id": "7D2V",
+        "restraint_sd_angstrom": {
+          "ligand_heavy": 0.1,
+          "protein_backbone": 0.5,
+          "unresolved_heavy": 0.05
+        },
+        "schema": "bace-esmfold2-refinement-scores/1",
+        "score_after_minimization": -1049.7489789267313,
+        "score_before_minimization": 236.46779300752848,
+        "score_delta": -1286.2167719342597,
+        "scorefunction": "ref2015_cart.wts",
+        "scorefunction_sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097",
+        "seed": 20261222,
+        "slot_id": "7D2V_seed20261221",
+        "target": "BACE1"
+      },
+      "slot_id": "7D2V_seed20261221",
+      "started_at_utc": "2026-12-18T00:05:03.201202+00:00",
+      "status": "success",
+      "target": "BACE1",
+      "technical_failure": false,
+      "wall_limit_seconds": 900.0,
+      "wall_seconds": 50.825200685998425,
+      "wrapper": {
+        "command": [
+          "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/refine_one.py",
+          "--slot-id",
+          "7D2V_seed20261221",
+          "--pdb-id",
+          "7D2V",
+          "--input-cif",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/input.cif",
+          "--input-pdb",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/input.pdb",
+          "--params",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+          "--out-dir",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221"
+        ],
+        "elapsed_seconds": 50.825200685998425,
+        "finished_at_utc": "2026-12-18T00:05:54.590947+00:00",
+        "last_status": {
+          "RssAnon": 749858816,
+          "VmHWM": 1140264960,
+          "VmPeak": 2094305280,
+          "VmRSS": 1137328128,
+          "VmSize": 2091159552
+        },
+        "limits": {
+          "poll_seconds": 0.25,
+          "rlimit_as_bytes": 34359738368,
+          "rss_anon_bytes": 8589934592,
+          "rss_total_bytes": 12884901888,
+          "wall_seconds": 900.0
+        },
+        "log": "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/run.log",
+        "memory_limit_exceeded": false,
+        "peak_rss_anon_bytes": 749858816,
+        "peak_vm_peak_bytes": 2094305280,
+        "peak_vm_rss_bytes": 1137328128,
+        "pid": 6635,
+        "returncode": 0,
+        "schema": "bounded-run/1",
+        "started_at_utc": "2026-12-18T00:05:03.765713+00:00",
+        "terminated_reason": null,
+        "timed_out": false
+      },
+      "wrapper_command": [
+        "/usr/bin/python3",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/bounded_run.py",
+        "--out-json",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/bounded-run.json",
+        "--log",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/run.log",
+        "--wall-seconds",
+        "900.0",
+        "--rss-anon-bytes",
+        "8589934592",
+        "--rss-total-bytes",
+        "12884901888",
+        "--rlimit-as-bytes",
+        "34359738368",
+        "--wall-grace-seconds",
+        "30.0",
+        "--mem-grace-seconds",
+        "15.0",
+        "--poll-seconds",
+        "0.25",
+        "--",
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/refine_one.py",
+        "--slot-id",
+        "7D2V_seed20261221",
+        "--pdb-id",
+        "7D2V",
+        "--input-cif",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/input.cif",
+        "--input-pdb",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/input.pdb",
+        "--params",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+        "--out-dir",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221"
+      ],
+      "wrapper_host_returncode": 0,
+      "wrapper_host_stderr_tail": "",
+      "wrapper_host_stdout_tail": "ms\",\n    \"/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params\",\n    \"--out-dir\",\n    \"/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221\"\n  ],\n  \"elapsed_seconds\": 50.825200685998425,\n  \"finished_at_utc\": \"2026-12-18T00:05:54.590947+00:00\",\n  \"last_status\": {\n    \"RssAnon\": 749858816,\n    \"VmHWM\": 1140264960,\n    \"VmPeak\": 2094305280,\n    \"VmRSS\": 1137328128,\n    \"VmSize\": 2091159552\n  },\n  \"limits\": {\n    \"poll_seconds\": 0.25,\n    \"rlimit_as_bytes\": 34359738368,\n    \"rss_anon_bytes\": 8589934592,\n    \"rss_total_bytes\": 12884901888,\n    \"wall_seconds\": 900.0\n  },\n  \"log\": \"/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D2V_seed20261221/run.log\",\n  \"memory_limit_exceeded\": false,\n  \"peak_rss_anon_bytes\": 749858816,\n  \"peak_vm_peak_bytes\": 2094305280,\n  \"peak_vm_rss_bytes\": 1137328128,\n  \"pid\": 6635,\n  \"returncode\": 0,\n  \"schema\": \"bounded-run/1\",\n  \"started_at_utc\": \"2026-12-18T00:05:03.765713+00:00\",\n  \"terminated_reason\": null,\n  \"timed_out\": false\n}\n"
+    },
+    {
+      "attempt_number": 1,
+      "attempts_per_slot": 1,
+      "bridge": {
+        "command": [
+          "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/iotbx.cif_as_pdb",
+          "input.cif"
+        ],
+        "input_pdb": {
+          "bytes": 236692,
+          "path": "runs/7D5B_seed20261219/input.pdb",
+          "sha256": "694adbffb3fe1cababd195ae144f7c5e4e2ad25664bbd194dfc15f9e426e3c80"
+        },
+        "log": "runs/7D5B_seed20261219/cif_as_pdb.log",
+        "returncode": 0,
+        "wall_seconds": 0.5142967269966903
+      },
+      "budget_remaining_seconds_before_slot": 3549.1747993140016,
+      "child_status": {
+        "allowed_extra_heavy_atoms": [
+          "386:OXT"
+        ],
+        "constraint_counts": {
+          "ligand_heavy": 28,
+          "protein_backbone": 1544,
+          "unresolved_heavy": 109
+        },
+        "coordinate_constraint_weight": 1.0,
+        "disulfide_checks": [
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              159,
+              359
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              218,
+              383
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              270,
+              319
+            ],
+            "partner_verified": true
+          }
+        ],
+        "elapsed_seconds": 46.083625269999175,
+        "error": null,
+        "finished_at_utc": "2026-12-18T00:06:42.165590+00:00",
+        "input_cif_sha256": "29ce77edc0fd34ee870c89b088b43e7ba9665d0471453c390a70e1b8facfcfad",
+        "ligand_heavy_atom_names_exact": true,
+        "ligand_hydrogen_names_exact": true,
+        "ligand_initial_max_coordinate_diff_angstrom": 0.0,
+        "numpy_version": "2.5.5",
+        "outputs": {
+          "refined.cif": {
+            "bytes": 232625,
+            "sha256": "c72de7fe3e280a744052b8c28ae4d7d6c8c6df444ccf6fc31f82af1ec9c2b330"
+          },
+          "ros_minimized_full.pdb": {
+            "bytes": 539534,
+            "sha256": "f18678b9bbd6ac7c57c77464b4ea02f2b275419bd98bae1544f702a83f5912a0"
+          }
+        },
+        "pdb_id": "7D5B",
+        "pose_initial_max_coordinate_diff_angstrom": 0.0,
+        "pose_residue_count": 388,
+        "protein_heavy_atom_count_input": 2968,
+        "protein_heavy_atom_count_pose": 2969,
+        "protein_residue_count": 386,
+        "protocol": {
+          "cartesian": true,
+          "cartesian_ensemble_expansion_used": false,
+          "deposited_coordinate_restraints_used": false,
+          "docking_used": false,
+          "fastrelax_used": false,
+          "ligand_sampling_or_translation_used": false,
+          "loop_rebuilding_used": false,
+          "max_iter": 500,
+          "min_type": "lbfgs_armijo_nonmonotone",
+          "minimizer": "MinMover",
+          "protonation_or_tautomer_change_used": false,
+          "repacking_used": false,
+          "tolerance": 0.01
+        },
+        "pyrosetta_version": "2026.29+releasequarterly.80a0635615",
+        "python_version": "3.12.3",
+        "readback_max_error_angstrom": 0.0,
+        "readback_verified": true,
+        "schema": "bace-esmfold2-refinement-trial-status/1",
+        "scorefunction": "ref2015_cart.wts",
+        "scorefunction_sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097",
+        "seed": 20261222,
+        "seed_options": "-mute all -constant_seed -jran 20261222 -detect_disulf false",
+        "slot_id": "7D5B_seed20261219",
+        "started_at_utc": "2026-12-18T00:05:56.081969+00:00",
+        "status": "success",
+        "target": "BACE2",
+        "traceback": null
+      },
+      "finished_at_utc": "2026-12-18T00:06:42.731175+00:00",
+      "input_cif": {
+        "bytes": 256597,
+        "path": "runs/7D5B_seed20261219/input.cif",
+        "sha256": "29ce77edc0fd34ee870c89b088b43e7ba9665d0471453c390a70e1b8facfcfad"
+      },
+      "input_seed": 20261219,
+      "pdb_id": "7D5B",
+      "reason": null,
+      "retained_artifact_count": 9,
+      "retained_artifacts": {
+        "bounded-run.json": {
+          "bytes": 1456,
+          "sha256": "19c8b21ebf86286a1890e121f27bb965016cadcb03e409c83866a9274cee84ae"
+        },
+        "cif_as_pdb.log": {
+          "bytes": 54,
+          "sha256": "63144a3ea7093ddd5e0c07a50f0a182cd58401c89a898e14710914d6fe5db5d9"
+        },
+        "input.cif": {
+          "bytes": 256597,
+          "sha256": "29ce77edc0fd34ee870c89b088b43e7ba9665d0471453c390a70e1b8facfcfad"
+        },
+        "input.pdb": {
+          "bytes": 236692,
+          "sha256": "694adbffb3fe1cababd195ae144f7c5e4e2ad25664bbd194dfc15f9e426e3c80"
+        },
+        "refined.cif": {
+          "bytes": 232625,
+          "sha256": "c72de7fe3e280a744052b8c28ae4d7d6c8c6df444ccf6fc31f82af1ec9c2b330"
+        },
+        "ros_minimized_full.pdb": {
+          "bytes": 539534,
+          "sha256": "f18678b9bbd6ac7c57c77464b4ea02f2b275419bd98bae1544f702a83f5912a0"
+        },
+        "run.log": {
+          "bytes": 1444,
+          "sha256": "6525fcf04efbea0f29de40d6eb5176666fd7d2153a426eca2cdbeea356fdb9dd"
+        },
+        "scores.json": {
+          "bytes": 3330,
+          "sha256": "4137dae652e5499affda1e817dc69cf56e8ec8edd5fdbe36a7fda1469badc187"
+        },
+        "status.json": {
+          "bytes": 2597,
+          "sha256": "b9f7e48d5bb7283a3478580a389f06ef29346947f166963ffe103baa2ac1adae"
+        }
+      },
+      "retries_allowed": false,
+      "scores": {
+        "constraint_counts": {
+          "ligand_heavy": 28,
+          "protein_backbone": 1544,
+          "unresolved_heavy": 109
+        },
+        "coordinate_constraint_weight": 1.0,
+        "disulfide_coordinate_shift_angstrom": 0.0,
+        "disulfides": [
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              159,
+              359
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              218,
+              383
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              270,
+              319
+            ],
+            "partner_verified": true
+          }
+        ],
+        "drift": {
+          "input_vs_refined_heavy_atom_max_angstrom": 2.9931284636647315,
+          "input_vs_refined_heavy_atom_mean_angstrom": 0.1621312814899394,
+          "ligand_centroid_shift_angstrom": 0.0010455200834491867,
+          "ligand_heavy_max_displacement_angstrom": 0.05379591062525097,
+          "ligand_heavy_rmsd_angstrom": 0.027523366696058725,
+          "per_residue_max_angstrom_count": 386,
+          "protein_backbone_max_angstrom": 0.38248267934639896,
+          "protein_backbone_mean_angstrom": 0.07317331630542888,
+          "protein_sidechain_max_angstrom": 2.9931284636647315,
+          "protein_sidechain_mean_angstrom": 0.25858570441471773,
+          "unresolved_by_range": {
+            "164-170": {
+              "atom_count": 40,
+              "auth_range": [
+                176,
+                182
+              ],
+              "label_range": [
+                164,
+                170
+              ],
+              "max_angstrom": 0.026795522013947595,
+              "mean_angstrom": 0.009396475996403897,
+              "sequence": "PVAGSGT"
+            },
+            "274-275": {
+              "atom_count": 15,
+              "auth_range": [
+                286,
+                287
+              ],
+              "label_range": [
+                274,
+                275
+              ],
+              "max_angstrom": 0.023958297101421205,
+              "mean_angstrom": 0.0111258553604117,
+              "sequence": "SE"
+            },
+            "311-317": {
+              "atom_count": 49,
+              "auth_range": [
+                323,
+                329
+              ],
+              "label_range": [
+                311,
+                317
+              ],
+              "max_angstrom": 0.02787471972953244,
+              "mean_angstrom": 0.011252915840022823,
+              "sequence": "MGAGLNY"
+            },
+            "386-386": {
+              "atom_count": 5,
+              "auth_range": [
+                398,
+                398
+              ],
+              "label_range": [
+                386,
+                386
+              ],
+              "max_angstrom": 0.016062378404210504,
+              "mean_angstrom": 0.010468881117657333,
+              "sequence": "A"
+            }
+          },
+          "unresolved_heavy_max_angstrom": 0.02787471972953244,
+          "unresolved_heavy_mean_angstrom": 0.010518203229465471
+        },
+        "ligand_atom_inventory_exact": true,
+        "ligand_heavy_atom_count": 28,
+        "ligand_hydrogen_count": 17,
+        "ligand_protomer": "neutral CCD protomer",
+        "minimizer_elapsed_seconds": 44.09419596599764,
+        "pdb_id": "7D5B",
+        "restraint_sd_angstrom": {
+          "ligand_heavy": 0.1,
+          "protein_backbone": 0.5,
+          "unresolved_heavy": 0.05
+        },
+        "schema": "bace-esmfold2-refinement-scores/1",
+        "score_after_minimization": -1044.9099895012275,
+        "score_before_minimization": 135.8937247116147,
+        "score_delta": -1180.8037142128424,
+        "scorefunction": "ref2015_cart.wts",
+        "scorefunction_sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097",
+        "seed": 20261222,
+        "slot_id": "7D5B_seed20261219",
+        "target": "BACE2"
+      },
+      "slot_id": "7D5B_seed20261219",
+      "started_at_utc": "2026-12-18T00:05:54.599181+00:00",
+      "status": "success",
+      "target": "BACE2",
+      "technical_failure": false,
+      "wall_limit_seconds": 900.0,
+      "wall_seconds": 47.57162356000117,
+      "wrapper": {
+        "command": [
+          "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/refine_one.py",
+          "--slot-id",
+          "7D5B_seed20261219",
+          "--pdb-id",
+          "7D5B",
+          "--input-cif",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/input.cif",
+          "--input-pdb",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/input.pdb",
+          "--params",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+          "--out-dir",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219"
+        ],
+        "elapsed_seconds": 47.57162356000117,
+        "finished_at_utc": "2026-12-18T00:06:42.723190+00:00",
+        "last_status": {
+          "RssAnon": 728653824,
+          "VmHWM": 1120223232,
+          "VmPeak": 2073911296,
+          "VmRSS": 1116209152,
+          "VmSize": 2069716992
+        },
+        "limits": {
+          "poll_seconds": 0.25,
+          "rlimit_as_bytes": 34359738368,
+          "rss_anon_bytes": 8589934592,
+          "rss_total_bytes": 12884901888,
+          "wall_seconds": 900.0
+        },
+        "log": "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/run.log",
+        "memory_limit_exceeded": false,
+        "peak_rss_anon_bytes": 728653824,
+        "peak_vm_peak_bytes": 2073911296,
+        "peak_vm_rss_bytes": 1116209152,
+        "pid": 6834,
+        "returncode": 0,
+        "schema": "bounded-run/1",
+        "started_at_utc": "2026-12-18T00:05:55.151534+00:00",
+        "terminated_reason": null,
+        "timed_out": false
+      },
+      "wrapper_command": [
+        "/usr/bin/python3",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/bounded_run.py",
+        "--out-json",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/bounded-run.json",
+        "--log",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/run.log",
+        "--wall-seconds",
+        "900.0",
+        "--rss-anon-bytes",
+        "8589934592",
+        "--rss-total-bytes",
+        "12884901888",
+        "--rlimit-as-bytes",
+        "34359738368",
+        "--wall-grace-seconds",
+        "30.0",
+        "--mem-grace-seconds",
+        "15.0",
+        "--poll-seconds",
+        "0.25",
+        "--",
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/refine_one.py",
+        "--slot-id",
+        "7D5B_seed20261219",
+        "--pdb-id",
+        "7D5B",
+        "--input-cif",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/input.cif",
+        "--input-pdb",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/input.pdb",
+        "--params",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+        "--out-dir",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219"
+      ],
+      "wrapper_host_returncode": 0,
+      "wrapper_host_stderr_tail": "",
+      "wrapper_host_stdout_tail": "ams\",\n    \"/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params\",\n    \"--out-dir\",\n    \"/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219\"\n  ],\n  \"elapsed_seconds\": 47.57162356000117,\n  \"finished_at_utc\": \"2026-12-18T00:06:42.723190+00:00\",\n  \"last_status\": {\n    \"RssAnon\": 728653824,\n    \"VmHWM\": 1120223232,\n    \"VmPeak\": 2073911296,\n    \"VmRSS\": 1116209152,\n    \"VmSize\": 2069716992\n  },\n  \"limits\": {\n    \"poll_seconds\": 0.25,\n    \"rlimit_as_bytes\": 34359738368,\n    \"rss_anon_bytes\": 8589934592,\n    \"rss_total_bytes\": 12884901888,\n    \"wall_seconds\": 900.0\n  },\n  \"log\": \"/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261219/run.log\",\n  \"memory_limit_exceeded\": false,\n  \"peak_rss_anon_bytes\": 728653824,\n  \"peak_vm_peak_bytes\": 2073911296,\n  \"peak_vm_rss_bytes\": 1116209152,\n  \"pid\": 6834,\n  \"returncode\": 0,\n  \"schema\": \"bounded-run/1\",\n  \"started_at_utc\": \"2026-12-18T00:05:55.151534+00:00\",\n  \"terminated_reason\": null,\n  \"timed_out\": false\n}\n"
+    },
+    {
+      "attempt_number": 1,
+      "attempts_per_slot": 1,
+      "bridge": {
+        "command": [
+          "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/iotbx.cif_as_pdb",
+          "input.cif"
+        ],
+        "input_pdb": {
+          "bytes": 236692,
+          "path": "runs/7D5B_seed20261220/input.pdb",
+          "sha256": "a4de25c8f907378fafce90ad0c73b6f64ab15ea3a112d372eefe12663978fd70"
+        },
+        "log": "runs/7D5B_seed20261220/cif_as_pdb.log",
+        "returncode": 0,
+        "wall_seconds": 0.5387781780009391
+      },
+      "budget_remaining_seconds_before_slot": 3501.6031757540004,
+      "child_status": {
+        "allowed_extra_heavy_atoms": [
+          "386:OXT"
+        ],
+        "constraint_counts": {
+          "ligand_heavy": 28,
+          "protein_backbone": 1544,
+          "unresolved_heavy": 109
+        },
+        "coordinate_constraint_weight": 1.0,
+        "disulfide_checks": [
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              159,
+              359
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              218,
+              383
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              270,
+              319
+            ],
+            "partner_verified": true
+          }
+        ],
+        "elapsed_seconds": 42.19747100299719,
+        "error": null,
+        "finished_at_utc": "2026-12-18T00:07:26.447140+00:00",
+        "input_cif_sha256": "b4a58c3a0fa6c9dab69eef4c1ceb5f0a0588a4079ea8b9674f99d4e5573c238c",
+        "ligand_heavy_atom_names_exact": true,
+        "ligand_hydrogen_names_exact": true,
+        "ligand_initial_max_coordinate_diff_angstrom": 0.0,
+        "numpy_version": "2.5.5",
+        "outputs": {
+          "refined.cif": {
+            "bytes": 232532,
+            "sha256": "0c70057ac5efe8f2b8e76a21a77b119bd585120def671001c7130326253b426d"
+          },
+          "ros_minimized_full.pdb": {
+            "bytes": 539542,
+            "sha256": "cffc6e6ef805d2f1a8b27c228c646c4eb3bbe4caef6e0b93e5788bd11742ec65"
+          }
+        },
+        "pdb_id": "7D5B",
+        "pose_initial_max_coordinate_diff_angstrom": 0.0,
+        "pose_residue_count": 388,
+        "protein_heavy_atom_count_input": 2968,
+        "protein_heavy_atom_count_pose": 2969,
+        "protein_residue_count": 386,
+        "protocol": {
+          "cartesian": true,
+          "cartesian_ensemble_expansion_used": false,
+          "deposited_coordinate_restraints_used": false,
+          "docking_used": false,
+          "fastrelax_used": false,
+          "ligand_sampling_or_translation_used": false,
+          "loop_rebuilding_used": false,
+          "max_iter": 500,
+          "min_type": "lbfgs_armijo_nonmonotone",
+          "minimizer": "MinMover",
+          "protonation_or_tautomer_change_used": false,
+          "repacking_used": false,
+          "tolerance": 0.01
+        },
+        "pyrosetta_version": "2026.29+releasequarterly.80a0635615",
+        "python_version": "3.12.3",
+        "readback_max_error_angstrom": 0.0,
+        "readback_verified": true,
+        "schema": "bace-esmfold2-refinement-trial-status/1",
+        "scorefunction": "ref2015_cart.wts",
+        "scorefunction_sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097",
+        "seed": 20261222,
+        "seed_options": "-mute all -constant_seed -jran 20261222 -detect_disulf false",
+        "slot_id": "7D5B_seed20261220",
+        "started_at_utc": "2026-12-18T00:06:44.249668+00:00",
+        "status": "success",
+        "target": "BACE2",
+        "traceback": null
+      },
+      "finished_at_utc": "2026-12-18T00:07:27.126562+00:00",
+      "input_cif": {
+        "bytes": 256597,
+        "path": "runs/7D5B_seed20261220/input.cif",
+        "sha256": "b4a58c3a0fa6c9dab69eef4c1ceb5f0a0588a4079ea8b9674f99d4e5573c238c"
+      },
+      "input_seed": 20261220,
+      "pdb_id": "7D5B",
+      "reason": null,
+      "retained_artifact_count": 9,
+      "retained_artifacts": {
+        "bounded-run.json": {
+          "bytes": 1455,
+          "sha256": "1dcafe650bcf2468528ab7c75311eff9615978d3434d08faf71e3603e318b5b8"
+        },
+        "cif_as_pdb.log": {
+          "bytes": 54,
+          "sha256": "63144a3ea7093ddd5e0c07a50f0a182cd58401c89a898e14710914d6fe5db5d9"
+        },
+        "input.cif": {
+          "bytes": 256597,
+          "sha256": "b4a58c3a0fa6c9dab69eef4c1ceb5f0a0588a4079ea8b9674f99d4e5573c238c"
+        },
+        "input.pdb": {
+          "bytes": 236692,
+          "sha256": "a4de25c8f907378fafce90ad0c73b6f64ab15ea3a112d372eefe12663978fd70"
+        },
+        "refined.cif": {
+          "bytes": 232532,
+          "sha256": "0c70057ac5efe8f2b8e76a21a77b119bd585120def671001c7130326253b426d"
+        },
+        "ros_minimized_full.pdb": {
+          "bytes": 539542,
+          "sha256": "cffc6e6ef805d2f1a8b27c228c646c4eb3bbe4caef6e0b93e5788bd11742ec65"
+        },
+        "run.log": {
+          "bytes": 1443,
+          "sha256": "10e1b1a4a37e9be1279b9850098d33bf40cd35ab6c149e49327e2047062c6221"
+        },
+        "scores.json": {
+          "bytes": 3330,
+          "sha256": "5be120cd3dc7f2adc4d787841342823515283cd7b2e6115f460aa3c9dc4f43d8"
+        },
+        "status.json": {
+          "bytes": 2596,
+          "sha256": "db27c18bebfd2b8e8bfeb67f82ad4e87f8756e60e97076da1e06a45b111d97a9"
+        }
+      },
+      "retries_allowed": false,
+      "scores": {
+        "constraint_counts": {
+          "ligand_heavy": 28,
+          "protein_backbone": 1544,
+          "unresolved_heavy": 109
+        },
+        "coordinate_constraint_weight": 1.0,
+        "disulfide_coordinate_shift_angstrom": 0.0,
+        "disulfides": [
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              159,
+              359
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              218,
+              383
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              270,
+              319
+            ],
+            "partner_verified": true
+          }
+        ],
+        "drift": {
+          "input_vs_refined_heavy_atom_max_angstrom": 2.2230272153079915,
+          "input_vs_refined_heavy_atom_mean_angstrom": 0.15556922661816877,
+          "ligand_centroid_shift_angstrom": 0.0008436437007866733,
+          "ligand_heavy_max_displacement_angstrom": 0.04955804677345561,
+          "ligand_heavy_rmsd_angstrom": 0.02597113782644118,
+          "per_residue_max_angstrom_count": 386,
+          "protein_backbone_max_angstrom": 0.40734383510739414,
+          "protein_backbone_mean_angstrom": 0.07022069498037212,
+          "protein_sidechain_max_angstrom": 2.2230272153079915,
+          "protein_sidechain_mean_angstrom": 0.24811005024791455,
+          "unresolved_by_range": {
+            "164-170": {
+              "atom_count": 40,
+              "auth_range": [
+                176,
+                182
+              ],
+              "label_range": [
+                164,
+                170
+              ],
+              "max_angstrom": 0.022405356502408186,
+              "mean_angstrom": 0.008193173247190386,
+              "sequence": "PVAGSGT"
+            },
+            "274-275": {
+              "atom_count": 15,
+              "auth_range": [
+                286,
+                287
+              ],
+              "label_range": [
+                274,
+                275
+              ],
+              "max_angstrom": 0.02773084924772192,
+              "mean_angstrom": 0.011823657245620229,
+              "sequence": "SE"
+            },
+            "311-317": {
+              "atom_count": 49,
+              "auth_range": [
+                323,
+                329
+              ],
+              "label_range": [
+                311,
+                317
+              ],
+              "max_angstrom": 0.02722131517763356,
+              "mean_angstrom": 0.008758874277537142,
+              "sequence": "MGAGLNY"
+            },
+            "386-386": {
+              "atom_count": 5,
+              "auth_range": [
+                398,
+                398
+              ],
+              "label_range": [
+                386,
+                386
+              ],
+              "max_angstrom": 0.01479864858694838,
+              "mean_angstrom": 0.007813019940418608,
+              "sequence": "A"
+            }
+          },
+          "unresolved_heavy_max_angstrom": 0.02773084924772192,
+          "unresolved_heavy_mean_angstrom": 0.008929648879571853
+        },
+        "ligand_atom_inventory_exact": true,
+        "ligand_heavy_atom_count": 28,
+        "ligand_hydrogen_count": 17,
+        "ligand_protomer": "neutral CCD protomer",
+        "minimizer_elapsed_seconds": 40.23459230099979,
+        "pdb_id": "7D5B",
+        "restraint_sd_angstrom": {
+          "ligand_heavy": 0.1,
+          "protein_backbone": 0.5,
+          "unresolved_heavy": 0.05
+        },
+        "schema": "bace-esmfold2-refinement-scores/1",
+        "score_after_minimization": -1058.3330336722072,
+        "score_before_minimization": 78.72365165261147,
+        "score_delta": -1137.0566853248188,
+        "scorefunction": "ref2015_cart.wts",
+        "scorefunction_sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097",
+        "seed": 20261222,
+        "slot_id": "7D5B_seed20261220",
+        "target": "BACE2"
+      },
+      "slot_id": "7D5B_seed20261220",
+      "started_at_utc": "2026-12-18T00:06:42.732865+00:00",
+      "status": "success",
+      "target": "BACE2",
+      "technical_failure": false,
+      "wall_limit_seconds": 900.0,
+      "wall_seconds": 43.8121254990001,
+      "wrapper": {
+        "command": [
+          "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/refine_one.py",
+          "--slot-id",
+          "7D5B_seed20261220",
+          "--pdb-id",
+          "7D5B",
+          "--input-cif",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/input.cif",
+          "--input-pdb",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/input.pdb",
+          "--params",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+          "--out-dir",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220"
+        ],
+        "elapsed_seconds": 43.8121254990001,
+        "finished_at_utc": "2026-12-18T00:07:27.120217+00:00",
+        "last_status": {
+          "RssAnon": 716521472,
+          "VmHWM": 1118699520,
+          "VmPeak": 2072657920,
+          "VmRSS": 1104056320,
+          "VmSize": 2057551872
+        },
+        "limits": {
+          "poll_seconds": 0.25,
+          "rlimit_as_bytes": 34359738368,
+          "rss_anon_bytes": 8589934592,
+          "rss_total_bytes": 12884901888,
+          "wall_seconds": 900.0
+        },
+        "log": "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/run.log",
+        "memory_limit_exceeded": false,
+        "peak_rss_anon_bytes": 727826432,
+        "peak_vm_peak_bytes": 2072657920,
+        "peak_vm_rss_bytes": 1114894336,
+        "pid": 7060,
+        "returncode": 0,
+        "schema": "bounded-run/1",
+        "started_at_utc": "2026-12-18T00:06:43.308054+00:00",
+        "terminated_reason": null,
+        "timed_out": false
+      },
+      "wrapper_command": [
+        "/usr/bin/python3",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/bounded_run.py",
+        "--out-json",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/bounded-run.json",
+        "--log",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/run.log",
+        "--wall-seconds",
+        "900.0",
+        "--rss-anon-bytes",
+        "8589934592",
+        "--rss-total-bytes",
+        "12884901888",
+        "--rlimit-as-bytes",
+        "34359738368",
+        "--wall-grace-seconds",
+        "30.0",
+        "--mem-grace-seconds",
+        "15.0",
+        "--poll-seconds",
+        "0.25",
+        "--",
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/refine_one.py",
+        "--slot-id",
+        "7D5B_seed20261220",
+        "--pdb-id",
+        "7D5B",
+        "--input-cif",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/input.cif",
+        "--input-pdb",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/input.pdb",
+        "--params",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+        "--out-dir",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220"
+      ],
+      "wrapper_host_returncode": 0,
+      "wrapper_host_stderr_tail": "",
+      "wrapper_host_stdout_tail": "rams\",\n    \"/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params\",\n    \"--out-dir\",\n    \"/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220\"\n  ],\n  \"elapsed_seconds\": 43.8121254990001,\n  \"finished_at_utc\": \"2026-12-18T00:07:27.120217+00:00\",\n  \"last_status\": {\n    \"RssAnon\": 716521472,\n    \"VmHWM\": 1118699520,\n    \"VmPeak\": 2072657920,\n    \"VmRSS\": 1104056320,\n    \"VmSize\": 2057551872\n  },\n  \"limits\": {\n    \"poll_seconds\": 0.25,\n    \"rlimit_as_bytes\": 34359738368,\n    \"rss_anon_bytes\": 8589934592,\n    \"rss_total_bytes\": 12884901888,\n    \"wall_seconds\": 900.0\n  },\n  \"log\": \"/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/run.log\",\n  \"memory_limit_exceeded\": false,\n  \"peak_rss_anon_bytes\": 727826432,\n  \"peak_vm_peak_bytes\": 2072657920,\n  \"peak_vm_rss_bytes\": 1114894336,\n  \"pid\": 7060,\n  \"returncode\": 0,\n  \"schema\": \"bounded-run/1\",\n  \"started_at_utc\": \"2026-12-18T00:06:43.308054+00:00\",\n  \"terminated_reason\": null,\n  \"timed_out\": false\n}\n"
+    },
+    {
+      "attempt_number": 1,
+      "attempts_per_slot": 1,
+      "bridge": {
+        "command": [
+          "/tmp/bace-provisioning-smoke-20261216T2140Z/cctbx-env/bin/iotbx.cif_as_pdb",
+          "input.cif"
+        ],
+        "input_pdb": {
+          "bytes": 236692,
+          "path": "runs/7D5B_seed20261221/input.pdb",
+          "sha256": "7ee248e46c36461e466822f1bcc6905bdd6ceb36a9bea852d219a7be0142d8a8"
+        },
+        "log": "runs/7D5B_seed20261221/cif_as_pdb.log",
+        "returncode": 0,
+        "wall_seconds": 0.5868091039992578
+      },
+      "budget_remaining_seconds_before_slot": 3457.7910502550003,
+      "child_status": {
+        "allowed_extra_heavy_atoms": [
+          "386:OXT"
+        ],
+        "constraint_counts": {
+          "ligand_heavy": 28,
+          "protein_backbone": 1544,
+          "unresolved_heavy": 109
+        },
+        "coordinate_constraint_weight": 1.0,
+        "disulfide_checks": [
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              159,
+              359
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              218,
+              383
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              270,
+              319
+            ],
+            "partner_verified": true
+          }
+        ],
+        "elapsed_seconds": 47.38810192299934,
+        "error": null,
+        "finished_at_utc": "2026-12-18T00:08:16.072710+00:00",
+        "input_cif_sha256": "8294656072da2ada3b3535fadacdf944d9b7729b66c0d9eb6bb7a902c415b939",
+        "ligand_heavy_atom_names_exact": true,
+        "ligand_hydrogen_names_exact": true,
+        "ligand_initial_max_coordinate_diff_angstrom": 0.0,
+        "numpy_version": "2.5.5",
+        "outputs": {
+          "refined.cif": {
+            "bytes": 232471,
+            "sha256": "b3dc7c5c94b4edf11a4d4009ecde84c4f09d2664d73d350f421ef05cd78238e9"
+          },
+          "ros_minimized_full.pdb": {
+            "bytes": 539421,
+            "sha256": "0468e5d4575b844a803e59e3d7ad8d70d889edb5c30a55947a7262ea2c55a18d"
+          }
+        },
+        "pdb_id": "7D5B",
+        "pose_initial_max_coordinate_diff_angstrom": 0.0,
+        "pose_residue_count": 388,
+        "protein_heavy_atom_count_input": 2968,
+        "protein_heavy_atom_count_pose": 2969,
+        "protein_residue_count": 386,
+        "protocol": {
+          "cartesian": true,
+          "cartesian_ensemble_expansion_used": false,
+          "deposited_coordinate_restraints_used": false,
+          "docking_used": false,
+          "fastrelax_used": false,
+          "ligand_sampling_or_translation_used": false,
+          "loop_rebuilding_used": false,
+          "max_iter": 500,
+          "min_type": "lbfgs_armijo_nonmonotone",
+          "minimizer": "MinMover",
+          "protonation_or_tautomer_change_used": false,
+          "repacking_used": false,
+          "tolerance": 0.01
+        },
+        "pyrosetta_version": "2026.29+releasequarterly.80a0635615",
+        "python_version": "3.12.3",
+        "readback_max_error_angstrom": 0.0,
+        "readback_verified": true,
+        "schema": "bace-esmfold2-refinement-trial-status/1",
+        "scorefunction": "ref2015_cart.wts",
+        "scorefunction_sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097",
+        "seed": 20261222,
+        "seed_options": "-mute all -constant_seed -jran 20261222 -detect_disulf false",
+        "slot_id": "7D5B_seed20261221",
+        "started_at_utc": "2026-12-18T00:07:28.684603+00:00",
+        "status": "success",
+        "target": "BACE2",
+        "traceback": null
+      },
+      "finished_at_utc": "2026-12-18T00:08:16.580531+00:00",
+      "input_cif": {
+        "bytes": 256597,
+        "path": "runs/7D5B_seed20261221/input.cif",
+        "sha256": "8294656072da2ada3b3535fadacdf944d9b7729b66c0d9eb6bb7a902c415b939"
+      },
+      "input_seed": 20261221,
+      "pdb_id": "7D5B",
+      "reason": null,
+      "retained_artifact_count": 9,
+      "retained_artifacts": {
+        "bounded-run.json": {
+          "bytes": 1457,
+          "sha256": "64a64777df52f96f093c94c206148e241e57da6734b4537b5cdc501bee4aa8b8"
+        },
+        "cif_as_pdb.log": {
+          "bytes": 54,
+          "sha256": "63144a3ea7093ddd5e0c07a50f0a182cd58401c89a898e14710914d6fe5db5d9"
+        },
+        "input.cif": {
+          "bytes": 256597,
+          "sha256": "8294656072da2ada3b3535fadacdf944d9b7729b66c0d9eb6bb7a902c415b939"
+        },
+        "input.pdb": {
+          "bytes": 236692,
+          "sha256": "7ee248e46c36461e466822f1bcc6905bdd6ceb36a9bea852d219a7be0142d8a8"
+        },
+        "refined.cif": {
+          "bytes": 232471,
+          "sha256": "b3dc7c5c94b4edf11a4d4009ecde84c4f09d2664d73d350f421ef05cd78238e9"
+        },
+        "ros_minimized_full.pdb": {
+          "bytes": 539421,
+          "sha256": "0468e5d4575b844a803e59e3d7ad8d70d889edb5c30a55947a7262ea2c55a18d"
+        },
+        "run.log": {
+          "bytes": 1442,
+          "sha256": "9287e8528c0342c6fec0df67e0549b74c59ca285f9d2b0a151f75a1d35a9ce86"
+        },
+        "scores.json": {
+          "bytes": 3328,
+          "sha256": "e7c868addaa13d34f11c2b8b4aae51fd3fcb101ffbac8fda7cd5fed6f8ae1e51"
+        },
+        "status.json": {
+          "bytes": 2596,
+          "sha256": "c1ca1d2eaf707e865889b85098bbabad6becc7a975d2c935abc3cdc45b3d8f52"
+        }
+      },
+      "retries_allowed": false,
+      "scores": {
+        "constraint_counts": {
+          "ligand_heavy": 28,
+          "protein_backbone": 1544,
+          "unresolved_heavy": 109
+        },
+        "coordinate_constraint_weight": 1.0,
+        "disulfide_coordinate_shift_angstrom": 0.0,
+        "disulfides": [
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              159,
+              359
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              218,
+              383
+            ],
+            "partner_verified": true
+          },
+          {
+            "is_disulfide_bond": true,
+            "label_pair": [
+              270,
+              319
+            ],
+            "partner_verified": true
+          }
+        ],
+        "drift": {
+          "input_vs_refined_heavy_atom_max_angstrom": 2.572170095464138,
+          "input_vs_refined_heavy_atom_mean_angstrom": 0.16000944072601808,
+          "ligand_centroid_shift_angstrom": 0.000501273887414728,
+          "ligand_heavy_max_displacement_angstrom": 0.06530696746902309,
+          "ligand_heavy_rmsd_angstrom": 0.025915384289204483,
+          "per_residue_max_angstrom_count": 386,
+          "protein_backbone_max_angstrom": 0.39083244491725555,
+          "protein_backbone_mean_angstrom": 0.07164341882358811,
+          "protein_sidechain_max_angstrom": 2.572170095464138,
+          "protein_sidechain_mean_angstrom": 0.25582203750786625,
+          "unresolved_by_range": {
+            "164-170": {
+              "atom_count": 40,
+              "auth_range": [
+                176,
+                182
+              ],
+              "label_range": [
+                164,
+                170
+              ],
+              "max_angstrom": 0.016763054614240457,
+              "mean_angstrom": 0.008190494023140612,
+              "sequence": "PVAGSGT"
+            },
+            "274-275": {
+              "atom_count": 15,
+              "auth_range": [
+                286,
+                287
+              ],
+              "label_range": [
+                274,
+                275
+              ],
+              "max_angstrom": 0.03330165161069353,
+              "mean_angstrom": 0.011540592657229707,
+              "sequence": "SE"
+            },
+            "311-317": {
+              "atom_count": 49,
+              "auth_range": [
+                323,
+                329
+              ],
+              "label_range": [
+                311,
+                317
+              ],
+              "max_angstrom": 0.17166537216340325,
+              "mean_angstrom": 0.016164307190784835,
+              "sequence": "MGAGLNY"
+            },
+            "386-386": {
+              "atom_count": 5,
+              "auth_range": [
+                398,
+                398
+              ],
+              "label_range": [
+                386,
+                386
+              ],
+              "max_angstrom": 0.02789265136196323,
+              "mean_angstrom": 0.018588362434292478,
+              "sequence": "A"
+            }
+          },
+          "unresolved_heavy_max_angstrom": 0.17166537216340325,
+          "unresolved_heavy_mean_angstrom": 0.012713041424807243
+        },
+        "ligand_atom_inventory_exact": true,
+        "ligand_heavy_atom_count": 28,
+        "ligand_hydrogen_count": 17,
+        "ligand_protomer": "neutral CCD protomer",
+        "minimizer_elapsed_seconds": 45.445193960000324,
+        "pdb_id": "7D5B",
+        "restraint_sd_angstrom": {
+          "ligand_heavy": 0.1,
+          "protein_backbone": 0.5,
+          "unresolved_heavy": 0.05
+        },
+        "schema": "bace-esmfold2-refinement-scores/1",
+        "score_after_minimization": -961.0577141350306,
+        "score_before_minimization": 262.1967256346466,
+        "score_delta": -1223.2544397696772,
+        "scorefunction": "ref2015_cart.wts",
+        "scorefunction_sha256": "b2105111afb6329c5e47cad04c24b0e33b9e498639befe664c849aaceda5d097",
+        "seed": 20261222,
+        "slot_id": "7D5B_seed20261221",
+        "target": "BACE2"
+      },
+      "slot_id": "7D5B_seed20261221",
+      "started_at_utc": "2026-12-18T00:07:27.128156+00:00",
+      "status": "success",
+      "target": "BACE2",
+      "technical_failure": false,
+      "wall_limit_seconds": 900.0,
+      "wall_seconds": 48.821160229999805,
+      "wrapper": {
+        "command": [
+          "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/refine_one.py",
+          "--slot-id",
+          "7D5B_seed20261221",
+          "--pdb-id",
+          "7D5B",
+          "--input-cif",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261221/input.cif",
+          "--input-pdb",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261221/input.pdb",
+          "--params",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+          "--out-dir",
+          "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261221"
+        ],
+        "elapsed_seconds": 48.821160229999805,
+        "finished_at_utc": "2026-12-18T00:08:16.574290+00:00",
+        "last_status": {
+          "RssAnon": 727392256,
+          "VmHWM": 1119248384,
+          "VmPeak": 2072702976,
+          "VmRSS": 1115238400,
+          "VmSize": 2068508672
+        },
+        "limits": {
+          "poll_seconds": 0.25,
+          "rlimit_as_bytes": 34359738368,
+          "rss_anon_bytes": 8589934592,
+          "rss_total_bytes": 12884901888,
+          "wall_seconds": 900.0
+        },
+        "log": "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261221/run.log",
+        "memory_limit_exceeded": false,
+        "peak_rss_anon_bytes": 730943488,
+        "peak_vm_peak_bytes": 2072702976,
+        "peak_vm_rss_bytes": 1118535680,
+        "pid": 7269,
+        "returncode": 0,
+        "schema": "bounded-run/1",
+        "started_at_utc": "2026-12-18T00:07:27.753095+00:00",
+        "terminated_reason": null,
+        "timed_out": false
+      },
+      "wrapper_command": [
+        "/usr/bin/python3",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/bounded_run.py",
+        "--out-json",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261221/bounded-run.json",
+        "--log",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261221/run.log",
+        "--wall-seconds",
+        "900.0",
+        "--rss-anon-bytes",
+        "8589934592",
+        "--rss-total-bytes",
+        "12884901888",
+        "--rlimit-as-bytes",
+        "34359738368",
+        "--wall-grace-seconds",
+        "30.0",
+        "--mem-grace-seconds",
+        "15.0",
+        "--poll-seconds",
+        "0.25",
+        "--",
+        "/tmp/bace-provisioning-smoke-20261216T2140Z/pyrosetta-venv/bin/python",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/scripts/refine_one.py",
+        "--slot-id",
+        "7D5B_seed20261221",
+        "--pdb-id",
+        "7D5B",
+        "--input-cif",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261221/input.cif",
+        "--input-pdb",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261221/input.pdb",
+        "--params",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+        "--out-dir",
+        "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261221"
+      ],
+      "wrapper_host_returncode": 0,
+      "wrapper_host_stderr_tail": "",
+      "wrapper_host_stdout_tail": "ms\",\n    \"/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params\",\n    \"--out-dir\",\n    \"/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261221\"\n  ],\n  \"elapsed_seconds\": 48.821160229999805,\n  \"finished_at_utc\": \"2026-12-18T00:08:16.574290+00:00\",\n  \"last_status\": {\n    \"RssAnon\": 727392256,\n    \"VmHWM\": 1119248384,\n    \"VmPeak\": 2072702976,\n    \"VmRSS\": 1115238400,\n    \"VmSize\": 2068508672\n  },\n  \"limits\": {\n    \"poll_seconds\": 0.25,\n    \"rlimit_as_bytes\": 34359738368,\n    \"rss_anon_bytes\": 8589934592,\n    \"rss_total_bytes\": 12884901888,\n    \"wall_seconds\": 900.0\n  },\n  \"log\": \"/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261221/run.log\",\n  \"memory_limit_exceeded\": false,\n  \"peak_rss_anon_bytes\": 730943488,\n  \"peak_vm_peak_bytes\": 2072702976,\n  \"peak_vm_rss_bytes\": 1118535680,\n  \"pid\": 7269,\n  \"returncode\": 0,\n  \"schema\": \"bounded-run/1\",\n  \"started_at_utc\": \"2026-12-18T00:07:27.753095+00:00\",\n  \"terminated_reason\": null,\n  \"timed_out\": false\n}\n"
+    }
+  ],
+  "limits": {
+    "mem_grace_seconds": 15.0,
+    "poll_seconds": 0.25,
+    "rlimit_as_bytes": 34359738368,
+    "rss_anon_bytes": 8589934592,
+    "rss_total_bytes": 12884901888,
+    "wall_grace_seconds": 30.0,
+    "wall_seconds": 900.0
+  },
+  "not_attempted_total_budget_count": 0,
+  "params": {
+    "bytes": 5634,
+    "path": "/tmp/bace-esmfold2-refinement-run-2026-12-17/preflight/66F.params",
+    "sha256": "6ab19b6fa46cb7128c549eb831ecb462440ec1c847f538d24eacfbe47d734446"
+  },
+  "planned_slots": 4,
+  "retries_allowed": false,
+  "retry_count": 0,
+  "schema": "bace-esmfold2-refinement-runs-index/1",
+  "script_pins": {
+    "bounded_run.py": {
+      "bytes": 4466,
+      "sha256": "dbb4d835fce54a8661a66470ee491892e1cd88b6bc5a3c924cd7ee3661c67217"
+    },
+    "cctbx_readback.py": {
+      "bytes": 2065,
+      "sha256": "fa0565cac303d46d90200da5b9a59a0ea61a73249bb06ce478204b07d0d08770"
+    },
+    "make_66f_params.py": {
+      "bytes": 5481,
+      "sha256": "95f0addfb7c58943dcdefa6dc4eaf401a41777cf462565127677e600b5c9c8b4"
+    },
+    "preflight_check.py": {
+      "bytes": 22684,
+      "sha256": "a764d9a4347d635dd7fa5ffa57fe9d4ac52f2b298fe3db486691539578966e2d"
+    },
+    "refine_one.py": {
+      "bytes": 30349,
+      "sha256": "42e004575c957f0f5ac3f5f7eae1d9ea9a1d1826e6dab79e496cf769f5839557"
+    },
+    "run_preflight.py": {
+      "bytes": 23452,
+      "sha256": "1ab5792ffb4f79d02c5c95a8473e66bf1b7c5c403a233f6c9cea603d259b14e8"
+    },
+    "run_restraints_validation_json.py": {
+      "bytes": 1302,
+      "sha256": "85bce7a30b85cdfe3d9a261625a6a956c4132681f42455793785d65207efaae9"
+    },
+    "run_trials.py": {
+      "bytes": 11000,
+      "sha256": "c9639ed3e0cecfc6a8ad1b218ed4f302b36aa479bff71b7eef3465e029c97e5d"
+    },
+    "validate_ligand_cctbx.py": {
+      "bytes": 11782,
+      "sha256": "196852b341e7119755978145f9571b89180f7bbd63d2e69bbc919db94eca3935"
+    },
+    "validate_ligand_rdkit.py": {
+      "bytes": 5968,
+      "sha256": "981127742ea01f5db6ba1f914597d464462c1931d05febb0889783a7c8be385e"
+    },
+    "validate_one.py": {
+      "bytes": 16200,
+      "sha256": "9028bd02550393a7ad9cab51e9d4456ae60dc4f1f340da73423086e6fd2b09cf"
+    }
+  },
+  "successful_slot_count": 4,
+  "technical_failed_attempt_count": 0,
+  "total_budget_exhausted": false,
+  "total_driver_seconds": 193.38088052999956,
+  "total_trial_wall_budget_seconds": 3600.0,
+  "total_trial_wall_seconds": 191.0301099749995
+}

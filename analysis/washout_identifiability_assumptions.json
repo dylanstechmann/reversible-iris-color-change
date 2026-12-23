@@ -1,0 +1,288 @@
+{
+  "schema_version": "washout-identifiability-assumptions/1",
+  "date": "2026-12-15",
+  "description": "Frozen synthetic assumptions for old-fraction censoring/noise and day-14 synthesis-recovery identifiability in the generic paired KT-939_synthetic/thiamidol_synthetic washout model. No experimental LOD, biological validation, gate result, or wet-lab design adoption is claimed.",
+  "data_kind": "synthetic",
+  "calibration_status": "generic_non_calibrated",
+  "arms": [
+    "KT-939_synthetic",
+    "thiamidol_synthetic"
+  ],
+  "system": {
+    "name": "MNT-1",
+    "system_kind": "reference_cell_line_not_a_donor",
+    "system_index": 0
+  },
+  "replicates": 2,
+  "timepoints_days": [
+    0,
+    3,
+    7,
+    14,
+    21
+  ],
+  "truth_case_order": [
+    "persistent_low_turnover_old_pool",
+    "small_fast_turnover_old_pool"
+  ],
+  "truth_cases": {
+    "persistent_low_turnover_old_pool": {
+      "label": "Persistent low-turnover old pool",
+      "synthetic_ground_truths": {
+        "KT-939_synthetic": {
+          "c0": 400.0,
+          "k_c": 0.45,
+          "m_old0": 0.6,
+          "m_new0": 0.2,
+          "k_old": 0.01,
+          "k_new": 0.15,
+          "s_max": 0.3,
+          "ic50": 40.0
+        },
+        "thiamidol_synthetic": {
+          "c0": 350.0,
+          "k_c": 0.45,
+          "m_old0": 0.6,
+          "m_new0": 0.2,
+          "k_old": 0.01,
+          "k_new": 0.15,
+          "s_max": 0.3,
+          "ic50": 60.0
+        }
+      }
+    },
+    "small_fast_turnover_old_pool": {
+      "label": "Small fast-turnover old pool",
+      "synthetic_ground_truths": {
+        "KT-939_synthetic": {
+          "c0": 400.0,
+          "k_c": 0.45,
+          "m_old0": 0.15,
+          "m_new0": 0.65,
+          "k_old": 0.3,
+          "k_new": 0.15,
+          "s_max": 0.3,
+          "ic50": 40.0
+        },
+        "thiamidol_synthetic": {
+          "c0": 350.0,
+          "k_c": 0.45,
+          "m_old0": 0.15,
+          "m_new0": 0.65,
+          "k_old": 0.3,
+          "k_new": 0.15,
+          "s_max": 0.3,
+          "ic50": 60.0
+        }
+      }
+    }
+  },
+  "grid_axes": {
+    "lod_loq_pairs": [
+      {
+        "id": "lod_0_00_loq_0_00",
+        "lod": 0.0,
+        "loq": 0.0,
+        "proposed_gate_0_10_reference_coordinate": false
+      },
+      {
+        "id": "lod_0_02_loq_0_05",
+        "lod": 0.02,
+        "loq": 0.05,
+        "proposed_gate_0_10_reference_coordinate": false
+      },
+      {
+        "id": "lod_0_10_loq_0_20",
+        "lod": 0.1,
+        "loq": 0.2,
+        "proposed_gate_0_10_reference_coordinate": true
+      },
+      {
+        "id": "lod_0_25_loq_0_40",
+        "lod": 0.25,
+        "loq": 0.4,
+        "proposed_gate_0_10_reference_coordinate": false
+      }
+    ],
+    "old_fraction_sd": [
+      0.0,
+      0.005,
+      0.01,
+      0.02
+    ],
+    "other_readout_multiplier": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "carryover": [
+      0.0,
+      0.03
+    ]
+  },
+  "reference_cell": {
+    "lod": 0.0,
+    "loq": 0.0,
+    "old_fraction_sd": 0.0,
+    "other_readout_multiplier": 1.0,
+    "carryover": 0.0
+  },
+  "proposed_reference_coordinate": {
+    "lod": 0.1,
+    "loq": 0.2,
+    "criterion": "old pool fraction LOD <= 0.10 of total",
+    "status": "proposed_not_owner_approved",
+    "used_as_approved_criterion": false,
+    "purpose": "reference coordinate only; never a gate-passage or go/no-go result"
+  },
+  "noise_levels": {
+    "total_sd": 0.015,
+    "compound_sd": 3.0,
+    "cell_count_sd": 0.01,
+    "pair_correlation": 0.65,
+    "system_log_sd": {
+      "m_old0": 0.1,
+      "m_new0": 0.1,
+      "s_max": 0.08
+    },
+    "pair_log_sd": {
+      "m_old0": 0.04,
+      "m_new0": 0.04,
+      "s_max": 0.03
+    }
+  },
+  "observation_semantics": {
+    "heavy_fraction_definition": "(old + carryover * new) / (old + new)",
+    "zero_total_threshold": 1e-12,
+    "zero_total_rule": "total <= 1e-12 gives null old observation with status undefined_zero_total, never zero",
+    "below_lod_rule": "true signal < lod gives null old observation with status below_lod, never a substituted numeric zero",
+    "below_loq_rule": "lod <= true signal < loq gives a numeric noisy value with inflated SD and status below_loq",
+    "above_loq_rule": "true signal >= loq gives a numeric noisy value with base SD and status above_loq",
+    "below_loq_inflated_sd_rule": "max(old_fraction_sd, 0.5 * loq)",
+    "clipping_rule": "clip numeric observations to physiological ranges and record per-timepoint clipping flags/counts separately from per-fit any-clipping flags",
+    "other_readout_multiplier_rule": "total_sd, compound_sd, and cell_count_sd are scaled independently by the same global other_readout_multiplier",
+    "idealized_detection_statement": "Idealized synthetic LOD/LOQ rule; not an empirical limit-of-blank or matrix-specific assay model."
+  },
+  "seeds": {
+    "master": 20261215,
+    "hierarchy": "SeedSequence streams: system effects = [master, 10, truth_index, system_index] (shared across replicates within a truth/system and differing by truth_index); pair effects = [master, 20, truth_index, system_index, replicate_index]; shared noise = [master, 30, truth_index, system_index, replicate_index]; arm noise = [master, 40 + arm_index, truth_index, system_index, replicate_index] with arm_index 0 for KT-939_synthetic and 1 for thiamidol_synthetic. Grid axes are absent from every hierarchy so axes reuse common standard-normal draws and only rescale, censor, or transform them; truth_index follows truth_case_order (persistent=0, small_fast=1), system_index=0, and replicate_index is 0..replicates-1."
+  },
+  "fit_bounds": {
+    "c0": [
+      0.0,
+      1000000.0
+    ],
+    "k_c": [
+      0.0,
+      10.0
+    ],
+    "m_old0": [
+      0.0,
+      1000000.0
+    ],
+    "m_new0": [
+      0.0,
+      1000000.0
+    ],
+    "k_old": [
+      0.0,
+      10.0
+    ],
+    "k_new": [
+      0.0,
+      10.0
+    ],
+    "s_max": [
+      0.0,
+      1000000.0
+    ],
+    "ic50": [
+      0.001,
+      1000000.0
+    ]
+  },
+  "initial_guess": {
+    "c0": 375.0,
+    "k_c": 0.4,
+    "m_old0": 0.4,
+    "m_new0": 0.4,
+    "k_old": 0.12,
+    "k_new": 0.12,
+    "s_max": 0.35,
+    "ic50": 50.0
+  },
+  "fit_settings": {
+    "method": "trf",
+    "max_nfev": 5000,
+    "jac": "2-point",
+    "covariance_condition_limit": 1000000000000.0,
+    "z_95": 1.959963984540054,
+    "sigma_floor": 0.001,
+    "residual_weighting": "one_over_declared_observation_sd_with_sigma_floor",
+    "covariance_scale": "standard_2_times_cost_over_dof",
+    "below_lod_one_sided_residual": "max(0, predicted_heavy_fraction - lod) / max(2 * old_fraction_sd, 0.5 * loq, sigma_floor); an idealized synthetic one-sided constraint using a conservative censoring SD, not an exact censored-normal likelihood",
+    "zero_total_old_residual": "omitted",
+    "below_lod_censoring_sd_rule": "max(2 * old_fraction_sd, 0.5 * loq, sigma_floor)"
+  },
+  "diagnostic_cutoffs": {
+    "status": "synthetic_unapproved_diagnostic_cutoffs_not_gate_criteria",
+    "normalization_floor": 0.1,
+    "wide_relative_ci_width_threshold": 0.5,
+    "narrow_relative_ci_width_threshold": 0.25,
+    "bias_relative_threshold": 0.06,
+    "applies_to": [
+      "m_old0",
+      "m_new0",
+      "synthesis_recovery_day_14"
+    ],
+    "definition": "normalized width or bias is absolute value divided by max(abs(effective_truth_value), normalization_floor); wide if any metric exceeds wide threshold; narrowly-and-biasedly non-covering if not wide, all widths are at most the narrow threshold, and any metric both exceeds the bias threshold and has generated truth outside its reported CI (covered_truth false)",
+    "note": "Descriptive synthetic flags only; falsely precise means narrow + biased + non-covering, not a merely narrow/bias flag; not gate criteria, probabilities, or owner-approved thresholds."
+  },
+  "claim_boundary": {
+    "data_kind": "synthetic",
+    "experimental_detection_limit_claimed": false,
+    "assay_lod_established": false,
+    "gate_criterion_0_10_status": "proposed_not_owner_approved",
+    "gate_criterion_0_10_used_as_approved": false,
+    "gate_passage": false,
+    "design_adoption": false,
+    "wet_lab_work": false,
+    "ocular_or_clinical_claims": false,
+    "biological_or_clinical_validation": false
+  },
+  "literature_boundary": {
+    "targeted_search_statement": "Targeted literature search found no direct experimental old-pool or heavy/light melanin-fraction LOD measurement in human melanocytes.",
+    "references": [
+      {
+        "citation": "Chen et al. 2021",
+        "pmid": "33549605",
+        "doi": "10.1016/j.jid.2021.01.007",
+        "characterization": "new-pathway intermediate tracing, not an old-polymer LOD measurement"
+      },
+      {
+        "citation": "Affenzeller et al. 2019",
+        "pmid": "31622353",
+        "doi": "10.1371/journal.pone.0223552",
+        "characterization": "isolated melanin chemical-marker UV LOD/LOQ, not an old-fraction LOD in cells"
+      },
+      {
+        "citation": "Hou et al. 2025",
+        "pmid": "41159291",
+        "doi": "10.1111/jocd.70510",
+        "characterization": "MNT-1 total-pigment washout, without old/new pigment separation"
+      }
+    ]
+  },
+  "limitations": [
+    "All truths, system effects, pair effects, noise, detection limits, and carryover values are generic synthetic assumptions; neither arm is a compound-calibrated model.",
+    "The idealized LOD/LOQ rule is not an empirical limit-of-blank or matrix-specific assay model; no experimental detection limit is claimed.",
+    "MNT-1 is one synthetic reference cell-line system, not a donor and not donor-population evidence.",
+    "Cells and replicates reuse common random numbers and are correlated; cells are not probability samples and no metrics are pooled across truth cases.",
+    "Diagnostic wide/narrow/bias cutoffs and the 0.10 coordinate are synthetic and unapproved; the 0.10 criterion is proposed, not owner-approved, and gate_passage is false.",
+    "CI widths use linearized/Jacobian covariance and a delta-method interval for day-14 synthesis recovery; coverage is descriptive only.",
+    "Carryover is a known observation transform in this synthetic model, not an inferred assay parameter.",
+    "No biological, ocular, clinical, wet-lab, facility-contact, spending, or design-adoption conclusion follows from this sweep.",
+    "Fit residuals use the recorded observed cell_count as a known covariate to match per-cell total normalization; cell-count errors-in-variables uncertainty is not propagated.",
+    "Below-LOD residuals use a declared conservative synthetic censoring SD and one-sided constraint rather than an exact censored-normal likelihood."
+  ]
+}

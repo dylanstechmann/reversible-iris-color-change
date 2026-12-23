@@ -1,0 +1,107 @@
+usage: mk_prepare_ligand.py [-h] [-v] -i INPUT_MOLECULE_FILENAME
+                            [--name_from_prop NAME_FROM_PROP]
+                            [-o OUTPUT_PDBQT_FILENAME]
+                            [--multimol_outdir MULTIMOL_OUTPUT_DIR]
+                            [--multimol_prefix MULTIMOL_PREFIX] [-z]
+                            [--multimol_targz_size MULTIMOL_TARGZ_SIZE] [-]
+                            [-c CONFIG_FILE] [--rigid_macrocycles]
+                            [--macrocycle_allow_A] [--keep_chorded_rings]
+                            [--keep_equivalent_rings]
+                            [--min_ring_size MIN_RING_SIZE] [-w]
+                            [--merge_these_atom_types [MERGE_THESE_ATOM_TYPES ...]]
+                            [-r SMARTS] [-b i j [i j ...]] [-a]
+                            [-p LOAD_ATOM_PARAMS [LOAD_ATOM_PARAMS ...]]
+                            [-aa [{'smarts': '<smarts pattern>', 'atype': ',atomtype name>'}, {'smarts': '<smarts pattern>', 'atype': ',atomtype name>'}]]
+                            [--double_bond_penalty DOUBLE_BOND_PENALTY]
+                            [--charge_model {gasteiger,espaloma,zero,read,nagl}]
+                            [--charge_atom_prop CHARGE_ATOM_PROP]
+                            [--bad_charge_ok] [--add_index_map]
+                            [--remove_smiles] [--rename_atoms]
+                            [--reactive_smarts REACTIVE_SMARTS]
+                            [--reactive_smarts_idx REACTIVE_SMARTS_IDX]
+                            [--receptor RECEPTOR] [--rec_residue REC_RESIDUE]
+                            [--tether_smarts TETHER_SMARTS]
+                            [--tether_smarts_indices IDX IDX]
+
+options:
+  -h, --help            show this help message and exit
+  -v, --verbose         print information about molecule setup
+
+Input/Output:
+  -i INPUT_MOLECULE_FILENAME, --mol INPUT_MOLECULE_FILENAME
+                        molecule file (MOL2, SDF,...)
+  --name_from_prop NAME_FROM_PROP
+                        set molecule name from RDKit/SDF property
+  -o OUTPUT_PDBQT_FILENAME, --out OUTPUT_PDBQT_FILENAME
+                        output pdbqt filename. Single molecule input only.
+  --multimol_outdir MULTIMOL_OUTPUT_DIR
+                        folder to write output pdbqt for multi-mol inputs.
+                        Incompatible with -o/--out and -/--.
+  --multimol_prefix MULTIMOL_PREFIX
+                        replace internal molecule name in multi-molecule input
+                        by specified prefix. Incompatible with -o/--out and
+                        -/--.
+  -z, --multimol_targz  compress output files in .tar.gz
+  --multimol_targz_size MULTIMOL_TARGZ_SIZE
+                        number of PDBQT files per .tar.gz
+  -, --                 do not write file, redirect output to STDOUT. Argument
+                        -o/--out is ignored. Single molecule input only.
+
+Molecule preparation:
+  -c CONFIG_FILE, --config_file CONFIG_FILE
+                        configure MoleculePreparation from JSON file.
+                        Overriden by command line args.
+  --rigid_macrocycles   keep macrocycles rigid in input conformation
+  --macrocycle_allow_A  allow bond break with atom type A, retyped as C
+  --keep_chorded_rings  return all rings from exhaustive perception
+  --keep_equivalent_rings
+                        equivalent rings have the same size and neighbors
+  --min_ring_size MIN_RING_SIZE
+                        min nr of atoms in ring for opening
+  -w, --hydrate         add water molecules for hydrated docking
+  --merge_these_atom_types [MERGE_THESE_ATOM_TYPES ...]
+                        list of atom types to merge, default is "H"
+  -r SMARTS, --rigidify_bonds_smarts SMARTS
+                        SMARTS patterns to rigidify bonds
+  -b i j [i j ...], --rigidify_bonds_indices i j [i j ...]
+                        indices of two atoms (in the SMARTS) that define a
+                        bond (start at 1)
+  -a, --flexible_amides
+                        allow amide bonds to rotate and be non-planar, which
+                        is bad
+  -p LOAD_ATOM_PARAMS [LOAD_ATOM_PARAMS ...], --load_atom_params LOAD_ATOM_PARAMS [LOAD_ATOM_PARAMS ...]
+                        filename with SMARTS defined atom types (JSON format)
+  -aa [{'smarts': '<smarts pattern>', 'atype': ',atomtype name>'}, {'smarts': '<smarts pattern>', 'atype': ',atomtype name>'}], --add_atom_types [{'smarts': '<smarts pattern>', 'atype': ',atomtype name>'}, {'smarts': '<smarts pattern>', 'atype': ',atomtype name>'}]
+                        Additional atom types to assign (JSON formated)
+  --double_bond_penalty DOUBLE_BOND_PENALTY
+                        penalty > 100 prevents breaking double bonds
+  --charge_model {gasteiger,espaloma,zero,read,nagl}
+                        default is 'gasteiger', 'zero' sets all zeros
+  --charge_atom_prop CHARGE_ATOM_PROP
+                        set atom partial charges from an RDKit atom property
+                        based on the input file. The default is
+                        'PartialCharge' for SDF and '_TriposPartialCharge' for
+                        MOL2 unless overriden by a user defined property name.
+  --bad_charge_ok       NaN and Inf charges allowed in PDBQT
+  --add_index_map       write map of atom indices from input to pdbqt
+  --remove_smiles       do not write smiles as remark to pdbqt
+  --rename_atoms        rename atoms: the new name will be the original name
+                        and its (1-based) index in MoleculeSetup
+
+Reactive docking:
+  --reactive_smarts REACTIVE_SMARTS
+                        SMARTS pattern for reactive group
+  --reactive_smarts_idx REACTIVE_SMARTS_IDX
+                        index (1-based) of the reactive atom in
+                        --reactive_smarts
+
+Covalent docking (tethered):
+  --receptor RECEPTOR   receptor filename. Supported formats: [pdb/mmcif]
+  --rec_residue REC_RESIDUE
+                        examples: "A:LYS:204", "A:HIS:", ":LYS:"
+  --tether_smarts TETHER_SMARTS
+                        SMARTS pattern to define ligand atoms for receptor
+                        attachment
+  --tether_smarts_indices IDX IDX
+                        indices (1-based) of the SMARTS atoms that will be
+                        attached (default: 1 2)

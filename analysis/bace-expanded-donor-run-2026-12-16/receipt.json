@@ -1,0 +1,183 @@
+{
+  "schema": "reversible-iris-color-change/bace-expanded-donor-receipt/1",
+  "wave": 15,
+  "date": "2026-12-16",
+  "base_commit": "ad691a189db3b41de5e232889cb6ba9983837065",
+  "branch": "wave15-expanded-donor-modeling-2026-12-16",
+  "status": "EXPANDED_DONOR_MODELING_BLOCKED",
+  "generated_model_count": 0,
+  "eligible_state_count": 0,
+  "executable_planned_docking_run_count": 0,
+  "actual_docking_run_count": 0,
+  "docking_executed": false,
+  "candidate_promotion_allowed": false,
+  "acceptance_passed": false,
+  "conditional_future_model_cap": 30,
+  "donor_atoms_copied_to_target_count": 0,
+  "native_contact_recovery_claimed": false,
+  "historical_wave13": {
+    "manifest_sha256": "ebee50c05ae8a4a3cc28970372daf2d0d46e07bf8754aa19270b857937c0a43c",
+    "receipt_sha256": "c6c8476d725a6a58759f976311bcb72aec8d847411cc7889e7eb656ad9cad2fe",
+    "independent_structural_blocker_count": 19,
+    "manifest_unchanged": true
+  },
+  "historical_wave14": {
+    "manifest_sha256": "f3ca7a31ea7c648ce2bfa38e2dfadde0337bb445c9d0d598453a171f27b05873",
+    "receipt_sha256": "1dd55035fcc2039378de45c08c77f0bd65d803433b95e664e9b5a8240b2dc6c5",
+    "generated_model_count": 0,
+    "actual_docking_run_count": 0,
+    "manifest_unchanged": true
+  },
+  "structure_identity_pins": {
+    "7MYI": {
+      "raw_mmcif_sha256": "895988d9d0698a6465384011a40bdc3ded142f6a70b0b2a5a9239a60ad1530a3"
+    },
+    "7MYR": {
+      "raw_mmcif_sha256": "fbdf36109522637eff885a21e65d9128e96bf88b7284bdf5ad3c99c9e83d7c65"
+    },
+    "1FKN": {
+      "raw_mmcif_sha256": "1b80aa683a0bf2186996d2a8f571196edba5305015e7e57faed966b98da1f626"
+    },
+    "3ZKM": {
+      "raw_mmcif_sha256": "378f41516db31b995d8b9d89563e66bac2fa31978fea93215b5b0a10ee97cccf"
+    },
+    "3ZKN": {
+      "raw_mmcif_sha256": "10d1825da22428d61e4c42f7e167afdc62c80a7fd7722ff68d638636db57e24c"
+    },
+    "4BFB": {
+      "raw_mmcif_sha256": "435c6199c5e5a1c2fa402bc4a94d7cb14f317ef6686356793bcda543189bea54"
+    },
+    "7N4N": {
+      "raw_mmcif_sha256": "3e2a93e4bb5c621a720aa403630547a46b5c2d27b96b2cd2bf55d42e18ea1be0"
+    },
+    "5HU1": {
+      "raw_mmcif_sha256": "fc6d2c93f1ef3805ec4f079895f9e7cecce7efeab264614ab0d02033e1fdb066"
+    }
+  },
+  "raw_tree": {
+    "file_count": 8,
+    "tree_sha256": "ab916dd5899630591deb8a09ca30ba95437bf0e3423ffec7066d1130140a9679"
+  },
+  "historical_preservation": {
+    "wave11": {
+      "file_count": 203,
+      "tree_sha256": "9d7ba9a30a2ad352303cc697260fed1ea346148ab54f8f4b847f8c73c0c9c913"
+    },
+    "wave12": {
+      "file_count": 43,
+      "tree_sha256": "d85345f9dcb16218aba04dc0763ec58ee8ab16db0f7fcd1263ae841c5f3a2843"
+    },
+    "wave13": {
+      "file_count": 20,
+      "tree_sha256": "b9637b5a7d992fc6fe394facc45674fedb531e72a6d01f7fd4d481718f95073c"
+    },
+    "wave14": {
+      "file_count": 16,
+      "tree_sha256": "4716777fab79a4ddca3b5fa58c8a175f5ee9d635d1134f31d37d6109b6afed29"
+    }
+  },
+  "claim_flags": {
+    "expanded_donor_evidence_inventory_defined": true,
+    "validated_native_like_templates": false,
+    "models": false,
+    "generated_models": false,
+    "eligible_states": false,
+    "candidate_promotion": false,
+    "model_geometry_validation": false,
+    "donor_atoms_copied_to_target": false,
+    "native_contact_recovery": false,
+    "docking": false,
+    "executable_planned_docking_runs": false,
+    "actual_docking_runs": false,
+    "pose_recovery": false,
+    "affinity": false,
+    "selectivity": false,
+    "iris_efficacy": false,
+    "safety": false,
+    "reversibility": false,
+    "pharmacokinetics": false,
+    "clinical_readiness": false,
+    "dose_or_regimen": false,
+    "human_or_animal_use_recommendation": false
+  },
+  "unified_wave_accounting": {
+    "additive_expanded_donor_receipt": true,
+    "included_in_unified_numerical_wave_count": false,
+    "existing_unified_counts_expected": {
+      "runs": 14,
+      "outputs": 85,
+      "tracked_input_pins": 21
+    },
+    "unified_wave_receipt_counts_modified": false
+  },
+  "wave13_independent_structural_blocker_count": 19,
+  "analysis_sources": {
+    "analysis/run_bace_expanded_donor.py": "e702f10261f471ae6a5f717375bf13b42823d45fdce996fb872c01eaf9938030",
+    "analysis/verify_bace_expanded_donor.py": "f6b3c4a31baa02fb98a1f43e8e0f42fa823824836cf5631bf979ea735c9caadf",
+    "analysis/test_bace_expanded_donor.py": "f62b399042002bb6e0fe804dc7f9d217b88ff8d0d6568f59581c2320aab82b2d"
+  },
+  "expected_file_inventory": [
+    "BACE_EXPANDED_DONOR.md",
+    "blockers.json",
+    "expanded_donor_coverage.json",
+    "historical-preservation.json",
+    "model_uncertainty_policy.json",
+    "provenance/commands.json",
+    "provenance/environment.json",
+    "provenance/scientific-driver-execution.log",
+    "raw_outputs/no_models_or_docking.json",
+    "run_manifest.json",
+    "source_provenance.json",
+    "target_template_mappings.json"
+  ],
+  "outputs": {
+    "BACE_EXPANDED_DONOR.md": {
+      "bytes": 5528,
+      "sha256": "53aea366b66c465afa6b41aca1a1ce74fc12804c75c8bec15f0d7683d2e76536"
+    },
+    "blockers.json": {
+      "bytes": 13286,
+      "sha256": "88b43abaceecdc1ceff861b576b10f31794bcb88458ea1215a9fb89b412d7a70"
+    },
+    "expanded_donor_coverage.json": {
+      "bytes": 443716,
+      "sha256": "dff87147f6d0322369cb485dc99b637ff750666f8a9164dea8120e245f718032"
+    },
+    "historical-preservation.json": {
+      "bytes": 13377,
+      "sha256": "2915cb46c6fc13e971d46ee86a09dcb130826463de2cfe43a5a7b181d4fbfe6f"
+    },
+    "model_uncertainty_policy.json": {
+      "bytes": 2297,
+      "sha256": "8097b99ef87dcb9d0a174b91f6ded9248c4459fc5f83f436cc64409952db15dc"
+    },
+    "provenance/commands.json": {
+      "bytes": 1508,
+      "sha256": "ebd8cd5156c7a4fc489ccc11acd21a4d05d8106786caf7cfc6e0ea914e217749"
+    },
+    "provenance/environment.json": {
+      "bytes": 574,
+      "sha256": "c953f021a507c0780438ab07264b19c1a04bfc336e889ccf49ab549c6ea35a60"
+    },
+    "provenance/scientific-driver-execution.log": {
+      "bytes": 472,
+      "sha256": "944896452b17f6b7eb5907f1649d8dd02823f2618d66fd87541b5a27d2385dbd"
+    },
+    "raw_outputs/no_models_or_docking.json": {
+      "bytes": 694,
+      "sha256": "c892799de0015522955f6f30c1890c0d58ddd18c78e4c4bd0b1bf870a650c208"
+    },
+    "run_manifest.json": {
+      "bytes": 2105,
+      "sha256": "7a4f3da990dac7dda5e0ec7555d5ad1cc8808e889d5e6f3c8c7f062f02b8588e"
+    },
+    "source_provenance.json": {
+      "bytes": 31214,
+      "sha256": "98aa8630254095572440c3950b69c6c70b6b119cd8343942bf82258a7d6d3b36"
+    },
+    "target_template_mappings.json": {
+      "bytes": 54791,
+      "sha256": "da495fdd9783df49cd2e7e52d687d75181cbff50e6443620523753c4cd5a8036"
+    }
+  }
+}

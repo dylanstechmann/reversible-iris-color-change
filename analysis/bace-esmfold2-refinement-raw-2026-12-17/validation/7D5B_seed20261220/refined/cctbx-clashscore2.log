@@ -1,0 +1,541 @@
+
+Using electron cloud x-H distances and vdW radii
+
+Trimming and adding hydrogens with mmtbx.reduce2...
+
+Number of hydrogen atoms added to the input model: 2903 
+
+
+H atoms not placed: 6 H, 6 residues
+  link: 6 H, 6 residues: CYS A 159, CYS A 218, CYS A 270, ...
+
+Finding clashes with mmtbx.probe2...
+
+{
+  "model_name": "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/refined.cif",
+  "time_analyzed": "2026-12-18 00:12:59.202625",
+  "validation_type": "clashscore",
+  "flat_results": [
+    {
+      "atom_selection": null,
+      "xyz": [
+        9.618,
+        13.917,
+        -15.461
+      ],
+      "outlier": true,
+      "score": null,
+      "overlap": -0.651,
+      "probe_type": "bo",
+      "max_b_factor": 94.14,
+      "chain_id": "A",
+      "resseq": 49,
+      "icode": "",
+      "resname": "HIS",
+      "altloc": "",
+      "segid": null,
+      "name": " HD1",
+      "element": null,
+      "symop": null,
+      "occupancy": null,
+      "b_iso": null,
+      "model_id": "",
+      "target_chain_id": "A",
+      "target_resseq": 51,
+      "target_icode": "",
+      "target_resname": "TYR",
+      "target_altloc": "",
+      "target_segid": null,
+      "target_name": " H  ",
+      "target_element": null,
+      "target_symop": null,
+      "target_occupancy": null,
+      "target_b_iso": null,
+      "target_model_id": ""
+    },
+    {
+      "atom_selection": null,
+      "xyz": [
+        -23.495,
+        0.763,
+        -5.187
+      ],
+      "outlier": true,
+      "score": null,
+      "overlap": -0.447,
+      "probe_type": "bo",
+      "max_b_factor": 73.36,
+      "chain_id": "A",
+      "resseq": 278,
+      "icode": "",
+      "resname": "TRP",
+      "altloc": "",
+      "segid": null,
+      "name": " CE3",
+      "element": null,
+      "symop": null,
+      "occupancy": null,
+      "b_iso": null,
+      "model_id": "",
+      "target_chain_id": "A",
+      "target_resseq": 278,
+      "target_icode": "",
+      "target_resname": "TRP",
+      "target_altloc": "",
+      "target_segid": null,
+      "target_name": " HA ",
+      "target_element": null,
+      "target_symop": null,
+      "target_occupancy": null,
+      "target_b_iso": null,
+      "target_model_id": ""
+    },
+    {
+      "atom_selection": null,
+      "xyz": [
+        -25.92,
+        11.173,
+        -14.636
+      ],
+      "outlier": true,
+      "score": null,
+      "overlap": -0.438,
+      "probe_type": "bo",
+      "max_b_factor": 68.47,
+      "chain_id": "A",
+      "resseq": 272,
+      "icode": "",
+      "resname": "THR",
+      "altloc": "",
+      "segid": null,
+      "name": " HA ",
+      "element": null,
+      "symop": null,
+      "occupancy": null,
+      "b_iso": null,
+      "model_id": "",
+      "target_chain_id": "A",
+      "target_resseq": 316,
+      "target_icode": "",
+      "target_resname": "ASN",
+      "target_altloc": "",
+      "target_segid": null,
+      "target_name": " O  ",
+      "target_element": null,
+      "target_symop": null,
+      "target_occupancy": null,
+      "target_b_iso": null,
+      "target_model_id": ""
+    },
+    {
+      "atom_selection": null,
+      "xyz": [
+        8.579,
+        -9.807,
+        1.53
+      ],
+      "outlier": true,
+      "score": null,
+      "overlap": -0.436,
+      "probe_type": "bo",
+      "max_b_factor": 97.22,
+      "chain_id": "A",
+      "resseq": 198,
+      "icode": "",
+      "resname": "TRP",
+      "altloc": "",
+      "segid": null,
+      "name": " CG ",
+      "element": null,
+      "symop": null,
+      "occupancy": null,
+      "b_iso": null,
+      "model_id": "",
+      "target_chain_id": "A",
+      "target_resseq": 199,
+      "target_icode": "",
+      "target_resname": "TYR",
+      "target_altloc": "",
+      "target_segid": null,
+      "target_name": " H  ",
+      "target_element": null,
+      "target_symop": null,
+      "target_occupancy": null,
+      "target_b_iso": null,
+      "target_model_id": ""
+    },
+    {
+      "atom_selection": null,
+      "xyz": [
+        8.402,
+        -9.951,
+        1.705
+      ],
+      "outlier": true,
+      "score": null,
+      "overlap": -0.405,
+      "probe_type": "bo",
+      "max_b_factor": 97.22,
+      "chain_id": "A",
+      "resseq": 198,
+      "icode": "",
+      "resname": "TRP",
+      "altloc": "",
+      "segid": null,
+      "name": " CD1",
+      "element": null,
+      "symop": null,
+      "occupancy": null,
+      "b_iso": null,
+      "model_id": "",
+      "target_chain_id": "A",
+      "target_resseq": 199,
+      "target_icode": "",
+      "target_resname": "TYR",
+      "target_altloc": "",
+      "target_segid": null,
+      "target_name": " H  ",
+      "target_element": null,
+      "target_symop": null,
+      "target_occupancy": null,
+      "target_b_iso": null,
+      "target_model_id": ""
+    },
+    {
+      "atom_selection": null,
+      "xyz": [
+        26.359,
+        6.242,
+        4.772
+      ],
+      "outlier": true,
+      "score": null,
+      "overlap": -0.402,
+      "probe_type": "bo",
+      "max_b_factor": 95.14,
+      "chain_id": "A",
+      "resseq": 67,
+      "icode": "",
+      "resname": "LYS",
+      "altloc": "",
+      "segid": null,
+      "name": " NZ ",
+      "element": null,
+      "symop": null,
+      "occupancy": null,
+      "b_iso": null,
+      "model_id": "",
+      "target_chain_id": "A",
+      "target_resseq": 86,
+      "target_icode": "",
+      "target_resname": "GLU",
+      "target_altloc": "",
+      "target_segid": null,
+      "target_name": " OE1",
+      "target_element": null,
+      "target_symop": null,
+      "target_occupancy": null,
+      "target_b_iso": null,
+      "target_model_id": ""
+    }
+  ],
+  "hierarchical_results": {
+    "": {
+      "A": {
+        "  49 ": {
+          "": [
+            {
+              "atom_selection": null,
+              "xyz": [
+                9.618,
+                13.917,
+                -15.461
+              ],
+              "outlier": true,
+              "score": null,
+              "overlap": -0.651,
+              "probe_type": "bo",
+              "max_b_factor": 94.14,
+              "chain_id": "A",
+              "resseq": 49,
+              "icode": "",
+              "resname": "HIS",
+              "altloc": "",
+              "segid": null,
+              "name": " HD1",
+              "element": null,
+              "symop": null,
+              "occupancy": null,
+              "b_iso": null,
+              "model_id": "",
+              "target_chain_id": "A",
+              "target_resseq": 51,
+              "target_icode": "",
+              "target_resname": "TYR",
+              "target_altloc": "",
+              "target_segid": null,
+              "target_name": " H  ",
+              "target_element": null,
+              "target_symop": null,
+              "target_occupancy": null,
+              "target_b_iso": null,
+              "target_model_id": ""
+            }
+          ]
+        },
+        " 278 ": {
+          "": [
+            {
+              "atom_selection": null,
+              "xyz": [
+                -23.495,
+                0.763,
+                -5.187
+              ],
+              "outlier": true,
+              "score": null,
+              "overlap": -0.447,
+              "probe_type": "bo",
+              "max_b_factor": 73.36,
+              "chain_id": "A",
+              "resseq": 278,
+              "icode": "",
+              "resname": "TRP",
+              "altloc": "",
+              "segid": null,
+              "name": " CE3",
+              "element": null,
+              "symop": null,
+              "occupancy": null,
+              "b_iso": null,
+              "model_id": "",
+              "target_chain_id": "A",
+              "target_resseq": 278,
+              "target_icode": "",
+              "target_resname": "TRP",
+              "target_altloc": "",
+              "target_segid": null,
+              "target_name": " HA ",
+              "target_element": null,
+              "target_symop": null,
+              "target_occupancy": null,
+              "target_b_iso": null,
+              "target_model_id": ""
+            }
+          ]
+        },
+        " 272 ": {
+          "": [
+            {
+              "atom_selection": null,
+              "xyz": [
+                -25.92,
+                11.173,
+                -14.636
+              ],
+              "outlier": true,
+              "score": null,
+              "overlap": -0.438,
+              "probe_type": "bo",
+              "max_b_factor": 68.47,
+              "chain_id": "A",
+              "resseq": 272,
+              "icode": "",
+              "resname": "THR",
+              "altloc": "",
+              "segid": null,
+              "name": " HA ",
+              "element": null,
+              "symop": null,
+              "occupancy": null,
+              "b_iso": null,
+              "model_id": "",
+              "target_chain_id": "A",
+              "target_resseq": 316,
+              "target_icode": "",
+              "target_resname": "ASN",
+              "target_altloc": "",
+              "target_segid": null,
+              "target_name": " O  ",
+              "target_element": null,
+              "target_symop": null,
+              "target_occupancy": null,
+              "target_b_iso": null,
+              "target_model_id": ""
+            }
+          ]
+        },
+        " 198 ": {
+          "": [
+            {
+              "atom_selection": null,
+              "xyz": [
+                8.579,
+                -9.807,
+                1.53
+              ],
+              "outlier": true,
+              "score": null,
+              "overlap": -0.436,
+              "probe_type": "bo",
+              "max_b_factor": 97.22,
+              "chain_id": "A",
+              "resseq": 198,
+              "icode": "",
+              "resname": "TRP",
+              "altloc": "",
+              "segid": null,
+              "name": " CG ",
+              "element": null,
+              "symop": null,
+              "occupancy": null,
+              "b_iso": null,
+              "model_id": "",
+              "target_chain_id": "A",
+              "target_resseq": 199,
+              "target_icode": "",
+              "target_resname": "TYR",
+              "target_altloc": "",
+              "target_segid": null,
+              "target_name": " H  ",
+              "target_element": null,
+              "target_symop": null,
+              "target_occupancy": null,
+              "target_b_iso": null,
+              "target_model_id": ""
+            },
+            {
+              "atom_selection": null,
+              "xyz": [
+                8.402,
+                -9.951,
+                1.705
+              ],
+              "outlier": true,
+              "score": null,
+              "overlap": -0.405,
+              "probe_type": "bo",
+              "max_b_factor": 97.22,
+              "chain_id": "A",
+              "resseq": 198,
+              "icode": "",
+              "resname": "TRP",
+              "altloc": "",
+              "segid": null,
+              "name": " CD1",
+              "element": null,
+              "symop": null,
+              "occupancy": null,
+              "b_iso": null,
+              "model_id": "",
+              "target_chain_id": "A",
+              "target_resseq": 199,
+              "target_icode": "",
+              "target_resname": "TYR",
+              "target_altloc": "",
+              "target_segid": null,
+              "target_name": " H  ",
+              "target_element": null,
+              "target_symop": null,
+              "target_occupancy": null,
+              "target_b_iso": null,
+              "target_model_id": ""
+            }
+          ]
+        },
+        "  67 ": {
+          "": [
+            {
+              "atom_selection": null,
+              "xyz": [
+                26.359,
+                6.242,
+                4.772
+              ],
+              "outlier": true,
+              "score": null,
+              "overlap": -0.402,
+              "probe_type": "bo",
+              "max_b_factor": 95.14,
+              "chain_id": "A",
+              "resseq": 67,
+              "icode": "",
+              "resname": "LYS",
+              "altloc": "",
+              "segid": null,
+              "name": " NZ ",
+              "element": null,
+              "symop": null,
+              "occupancy": null,
+              "b_iso": null,
+              "model_id": "",
+              "target_chain_id": "A",
+              "target_resseq": 86,
+              "target_icode": "",
+              "target_resname": "GLU",
+              "target_altloc": "",
+              "target_segid": null,
+              "target_name": " OE1",
+              "target_element": null,
+              "target_symop": null,
+              "target_occupancy": null,
+              "target_b_iso": null,
+              "target_model_id": ""
+            }
+          ]
+        }
+      }
+    }
+  },
+  "summary_results": {
+    "": {
+      "clashscore": 1.01712154602475,
+      "num_clashes": 6
+    }
+  }
+}
+
+--- STDERR ---
+Starting mmtbx.clashscore2
+on Fri Dec 18 00:12:59 2026 by vscode
+===============================================================================
+
+Processing files:
+-------------------------------------------------------------------------------
+
+  No files found
+
+Processing PHIL parameters:
+-------------------------------------------------------------------------------
+
+  Adding command-line PHIL:
+  -------------------------
+    model=/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/refined.cif
+    json=True
+    verbose=True
+    ignore_missing_restraints=False
+
+Processing files from PHIL:
+-------------------------------------------------------------------------------
+
+  Found model, /tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/refined.cif
+
+Final processed PHIL parameters:
+-------------------------------------------------------------------------------
+  data_manager {
+    model {
+      file = "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/refined.cif"
+    }
+    default_model = "/tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/refined.cif"
+  }
+  model = /tmp/bace-esmfold2-refinement-run-2026-12-17/runs/7D5B_seed20261220/refined.cif
+  json = True
+
+
+Starting job
+===============================================================================
+
+===============================================================================
+Job complete
+usr+sys time: 7.49 seconds
+wall clock time: 7.51 seconds

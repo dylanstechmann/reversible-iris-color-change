@@ -1,0 +1,109 @@
+{
+  "schema": "reversible-iris-color-change/mst-cross-source-receipt/1",
+  "created_utc": "2026-12-11T05:07:44.203599+00:00",
+  "script": "analysis/compare_mst_sources_2026.py",
+  "script_sha256": "a7fc71b37e72d06c9c931df1b8a1a88b9589664b4c5ff970feca6f8c6f68053d",
+  "assumptions_file": "analysis/mst-cross-source-2026-assumptions.json",
+  "assumptions_sha256": "8f47c1b0f7276a15643b707f64c2427323d8117b255960c8b3d1004ca8e0e0d6",
+  "inputs": {
+    "binding_benchmark_inputs_sha256": "6ad404e887dc120c370e6ddd293978f9f6d4b3930a6a97dbceba8112108eb621",
+    "source_table_rows_sha256": "9b308a7acff807429ee0a45521aaaf9d05f3da2e27e92d66027659a7405373dc"
+  },
+  "sources": {
+    "pdf": {
+      "url": "https://erepo.uef.fi/bitstreams/6e11299b-c58a-4a77-8720-ec3c66de5dd2/download",
+      "file": "analysis/mst-cross-source-cache-2026-12-11/vanhanen2026_ijpharm_126964.pdf",
+      "bytes": 3933635,
+      "sha256": "982fa2e8a86085a10985e9e6181406f91c89d66a91389b0691c231b3a7d09d6e",
+      "retrieved_utc": "2026-12-11T03:43:36Z",
+      "licence": "CC BY 4.0",
+      "table_2_locator": "PDF page 6 (printed page 6), Table 2",
+      "table_3_locator": "PDF page 7 (printed page 7), Table 3"
+    },
+    "item_page": {
+      "url": "https://erepo.uef.fi/items/6d8cd633-a1b0-4aa2-ae24-d14f3d294747",
+      "file": "analysis/mst-cross-source-cache-2026-12-11/erepo_item_page.html",
+      "bytes": 408772,
+      "sha256": "88bc7c96e5bbe05aa25b03c6fdf7f639f2cf25450a17c9045198b5d5001c1b90"
+    },
+    "source_pin": {
+      "file": "analysis/mst-cross-source-cache-2026-12-11/source_pin.json",
+      "bytes": 1514,
+      "sha256": "18c3ecd548c2bed091f188bb804e67208a1316148d142ae30d313883425183da"
+    },
+    "pubchem": {
+      "dexmedetomidine": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5311068",
+        "file": "analysis/mst-cross-source-cache-2026-12-11/pubchem/dexmedetomidine.pubchem.json",
+        "bytes": 341,
+        "sha256": "fca5a0a708f5b3d76a906dc0f831697575540adf11d57a145a4963e794de14fc"
+      },
+      "amitriptyline": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2160",
+        "file": "analysis/mst-cross-source-cache-2026-12-11/pubchem/amitriptyline.pubchem.json",
+        "bytes": 343,
+        "sha256": "0fd4e53aa17e291ea56c12d1baec2ee6137d44c3662972eb7d357f6eb93cd72f"
+      },
+      "carteolol": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2583",
+        "file": "analysis/mst-cross-source-cache-2026-12-11/pubchem/carteolol.pubchem.json",
+        "bytes": 344,
+        "sha256": "0a3af3df5b5a63c94b5caec2f3977ec56f5d3fa699d653feb0ebcba367e2c5e1"
+      }
+    }
+  },
+  "counts": {
+    "probes": 9,
+    "table_2_rows": 10,
+    "table_3_rows": 9,
+    "shared_pairs": 5,
+    "only_2026": 3,
+    "na": 1,
+    "run_3_excluded": 1,
+    "neighbour_structures": 14
+  },
+  "seed": 20261211,
+  "bootstrap_resamples": 10000,
+  "python_version": "3.12.16",
+  "rdkit_version": "2026.09.3",
+  "pypdf_version": "7.3.1",
+  "outputs": {
+    "REPORT.md": {
+      "bytes": 4498,
+      "sha256": "22116cdedbaeb0667580c97b3aea8dd2e09aed0d1ad171a53d39d84f730ddb8f"
+    },
+    "classification_agreement.csv": {
+      "bytes": 937,
+      "sha256": "58661343bbd9a45545252bd1e20ef222b11220c6857af3eaea6a6abc56aa9d7e"
+    },
+    "nearest_neighbors_14.csv": {
+      "bytes": 4311,
+      "sha256": "c3703d22a6366f888ebbc202029be04d667ded89d5cf923f991ea95f3388c4e8"
+    },
+    "run_variability.csv": {
+      "bytes": 1497,
+      "sha256": "d86a0b8ae686f6b64f30c9aaf2fd89b1563d84b9afb6e97eb5c9d78db7073177"
+    },
+    "shared_pairs.csv": {
+      "bytes": 1539,
+      "sha256": "a8cc0cc9b01fe6e30ae922947389d34b02e7a8482d1bfe9af7c00ee752ac53ec"
+    },
+    "source_pdf_table_text.txt": {
+      "bytes": 2059,
+      "sha256": "0bb0ae17d48ae8c47229031eed777cd22dbd321513c278938b7c8875aa432295"
+    },
+    "source_table_2.csv": {
+      "bytes": 1125,
+      "sha256": "d98288291f23d2122a7320b374ef61d056853317e6686ebdf3445f73eb8cc3fd"
+    },
+    "source_table_3.csv": {
+      "bytes": 884,
+      "sha256": "016571da325fc0fcd9f99c2a0895e5db0ced471e04915163b6214c36fb682914"
+    },
+    "summary.json": {
+      "bytes": 6680,
+      "sha256": "2904f46a20234be6dd46580ba8b6b5fe51473baeac7d41fe12484408f34c52f0"
+    }
+  },
+  "receipt_self": "receipt.json is not self-hashed"
+}

@@ -1,0 +1,45 @@
+{
+  "search": {
+    "header": {
+      "type": "esearch",
+      "version": "0.3"
+    },
+    "esearchresult": {
+      "count": "0",
+      "retmax": "0",
+      "retstart": "0",
+      "idlist": [],
+      "translationset": [
+        {
+          "from": "neferine",
+          "to": "\"neferine\"[Supplementary Concept] OR \"neferine\"[All Fields]"
+        },
+        {
+          "from": "liensinine",
+          "to": "\"liensinine\"[Supplementary Concept] OR \"liensinine\"[All Fields]"
+        },
+        {
+          "from": "systemic",
+          "to": "\"systemic\"[All Fields] OR \"systemically\"[All Fields] OR \"systemics\"[All Fields]"
+        },
+        {
+          "from": "pharmacokinetics",
+          "to": "\"pharmacokinetic\"[All Fields] OR \"pharmacokinetical\"[All Fields] OR \"pharmacokinetically\"[All Fields] OR \"pharmacokinetics\"[Subheading] OR \"pharmacokinetics\"[All Fields] OR \"pharmacokinetics\"[MeSH Terms]"
+        },
+        {
+          "from": "toxicity",
+          "to": "\"toxic\"[All Fields] OR \"toxical\"[All Fields] OR \"toxically\"[All Fields] OR \"toxicant\"[All Fields] OR \"toxicant's\"[All Fields] OR \"toxicants\"[All Fields] OR \"toxicated\"[All Fields] OR \"toxication\"[All Fields] OR \"toxicities\"[All Fields] OR \"toxicity\"[Subheading] OR \"toxicity\"[All Fields] OR \"toxicity's\"[All Fields] OR \"toxics\"[All Fields]"
+        }
+      ],
+      "querytranslation": "(\"neferine\"[Supplementary Concept] OR \"neferine\"[All Fields]) AND (\"liensinine\"[Supplementary Concept] OR \"liensinine\"[All Fields]) AND (\"systemic\"[All Fields] OR \"systemically\"[All Fields] OR \"systemics\"[All Fields]) AND (\"pharmacokinetic\"[All Fields] OR \"pharmacokinetical\"[All Fields] OR \"pharmacokinetically\"[All Fields] OR \"pharmacokinetics\"[MeSH Subheading] OR \"pharmacokinetics\"[All Fields] OR \"pharmacokinetics\"[MeSH Terms]) AND (\"toxic\"[All Fields] OR \"toxical\"[All Fields] OR \"toxically\"[All Fields] OR \"toxicant\"[All Fields] OR \"toxicant s\"[All Fields] OR \"toxicants\"[All Fields] OR \"toxicated\"[All Fields] OR \"toxication\"[All Fields] OR \"toxicities\"[All Fields] OR \"toxicity\"[MeSH Subheading] OR \"toxicity\"[All Fields] OR \"toxicity s\"[All Fields] OR \"toxics\"[All Fields]) AND \"melanophagy\"[All Fields]",
+      "warninglist": {
+        "phrasesignored": [],
+        "quotedphrasesnotfound": [],
+        "outputmessages": [
+          "No items found."
+        ]
+      }
+    }
+  },
+  "summaries": {}
+}

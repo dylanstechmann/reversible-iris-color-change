@@ -1,0 +1,67 @@
+{
+  "schema": "reversible-iris-color-change/bace-wave18-source-provenance/1",
+  "sources": {
+    "raw_7D5B_mmcif": {
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif",
+      "sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f"
+    },
+    "native_66F_sdf": {
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.sdf",
+      "sha256": "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037",
+      "native_coordinate_sha256": "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0"
+    },
+    "realized_box": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/box_definitions.json",
+      "sha256": "043961d946738bba688aefa2e2854728bd6547ce9ce915ab0a4740f1d9d8c335"
+    },
+    "wave13_policy": {
+      "path": "analysis/bace-receptor-state-policy-run-2026-12-16/policy.json",
+      "sha256": "0fdefc58cb44942e957d019a0d571598f0ecb34d6090c31079ae29ab77750e47"
+    },
+    "wave13_blockers": {
+      "path": "analysis/bace-receptor-state-policy-run-2026-12-16/blockers.json",
+      "sha256": "0f9760a1f4260437785ac233a6c0ba008870a8cfab0db4dcd5971d9826294524"
+    },
+    "wave13_completeness": {
+      "path": "analysis/bace-receptor-state-policy-run-2026-12-16/completeness_inventory.json",
+      "sha256": "565d747b45b09d747179bc86298d916650942a61716145175880f2c8e2202cc1"
+    },
+    "wave17_receipt": {
+      "path": "analysis/bace2-donor-census-run-2026-12-18/receipt.json",
+      "sha256": "7b1bc4d384cdf96b5b98ba007cb1e68e02966e841e24dd5114432777943882dc"
+    }
+  },
+  "raw_mmcif_sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f",
+  "native_coordinate_sha256": "448c9e6ab823bd38d022e1440ad9656b7440a7fabc712bb4e00d3c314ef1a4e0",
+  "chemical_component_atom_and_bond_records_revalidated_for_every_residue": true,
+  "initial_review_history": "analysis/wave18-review-history-2026-12-18",
+  "other_repositories_modified": false,
+  "credentials_or_research_desk_used": false,
+  "status": "PREPARATION_BLOCKED",
+  "native_segment_geometry_established": false,
+  "missing_coordinates_assigned": false,
+  "coordinate_transfer_invoked": false,
+  "model_generation_invoked": false,
+  "refinement_invoked": false,
+  "receptor_conversion_invoked": false,
+  "conformer_generation_invoked": false,
+  "alignment_invoked": false,
+  "donor_or_template_coordinates_read": false,
+  "docking_engine_invoked": false,
+  "network_access": false,
+  "generated_model_count": 0,
+  "new_wave18_models": 0,
+  "models_consumed_total": 10,
+  "global_model_cap": 30,
+  "models_remaining": 20,
+  "eligible_state_count": 0,
+  "actual_docking_run_count": 0,
+  "candidate_promotion_count": 0,
+  "candidate_promotion_allowed": false,
+  "next_modeling_scope": "not_authorized",
+  "native_7D5B_geometry_established": false,
+  "loop_closure_established": false,
+  "steric_validation_established": false,
+  "binding_or_biological_claim": false,
+  "redocking_gates_unchanged": true
+}
