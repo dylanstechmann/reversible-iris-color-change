@@ -26,8 +26,8 @@ MODULE_REL = "analysis/iris_reversal_power.py"
 BUILDER_REL = "analysis/build_iris_reversal_power.py"
 DOSSIER_REL = "analysis/iris-reversal-power-run-2026-12-23"
 
-TRUSTED_POLICY_SHA256 = "cdcbc9d8ef7117e846b5800da188d755c3e553364d187efa6fce5db53babc71e"
-TRUSTED_RECEIPT_SHA256 = "ec6948f1bd2e6a0da90d74b7c9ba1adcdc9d10b1084664067c889c1ca4671230"
+TRUSTED_POLICY_SHA256 = "871864304bffe7b1c5a52ce55ec84b15e0911981f612b912be3fb2ba7d6e5a01"
+TRUSTED_RECEIPT_SHA256 = "bc06eae9b39e47a037f0102207b936bd50b99319c32d4116f700be1dcefbde1b"
 
 WAVE = 25
 DATE = "2026-12-23"
@@ -474,6 +474,8 @@ def verify_decision_rule_file(dossier: Path) -> list[str]:
     normalized_forbidden = {irp.normalize_metric_name(item) for item in rule.get("forbidden_primary_metrics", [])}
     if irp.normalize_metric_name("DeltaE00") not in normalized_forbidden:
         errors.append("decision rule must forbid unsigned DeltaE00")
+    if rule.get("unsigned_color_difference_alias_regex") != irp.UNSIGNED_COLOR_DIFFERENCE_RE.pattern:
+        errors.append("decision rule unsigned color-difference alias regex mismatch")
     for required_rule_field in ("tost_consistency_rule", "recovery_identity_rule", "gate_rule"):
         if not isinstance(rule.get(required_rule_field), str) or not rule[required_rule_field].strip():
             errors.append(f"decision rule missing {required_rule_field}")
@@ -1070,6 +1072,16 @@ def _assert_classifier_case(name: str, rule: dict[str, Any]) -> dict[str, Any]:
                 if result["category"] != "indeterminate":
                     ok = False
                     break
+        elif name == "forbidden_delta_unicode_and_alias_spellings":
+            ok = True
+            for spelling in ("∆E00", "dE00", "dE_00", "DeltaE2000", "ΔE2000", "CIEDE2000", "deltaé00", "DeltaE76", "DeltaE94"):
+                payload = _classifier_payload()
+                payload["endpoint_design"] = {"primary": spelling, "co_primary": []}
+                payload["endpoints"] = {spelling: payload["endpoints"]["melanin_mass_log_ratio"]}
+                result = irp.classify(payload, rule)
+                if result["category"] != "indeterminate":
+                    ok = False
+                    break
         else:
             return {"detected": False, "errors": [f"unknown classifier mutation case {name}"]}
         return {"detected": bool(ok), "errors": [] if ok else ["classifier mutation case not detected"]}
@@ -1276,6 +1288,7 @@ def run_mutation_tests(repo_root: Path, dossier: Path) -> dict[str, Any]:
         "gate_timepoint_missing",
         "gate_baseline_only",
         "forbidden_delta_spellings",
+        "forbidden_delta_unicode_and_alias_spellings",
     ]
     for name in classifier_cases:
         results[name] = _assert_classifier_case(name, rule)

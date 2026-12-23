@@ -29,6 +29,16 @@
     "delta_e_00",
     "ΔE00",
     "ΔE_00",
+    "∆E00",
+    "dE00",
+    "dE_00",
+    "DeltaE2000",
+    "ΔE2000",
+    "∆E2000",
+    "CIEDE2000",
+    "deltaé00",
+    "DeltaE76",
+    "DeltaE94",
     "unsigned_DeltaE00",
     "color_difference_unsigned"
   ],
@@ -38,6 +48,7 @@
     "end_of_exposure",
     "washout"
   ],
+  "metric_normalization": "NFKD; Greek Delta, U+2206 INCREMENT, and delta are expanded to 'delta'; combining accents and punctuation/underscores/hyphens are removed before alias matching.",
   "mislabeling_correction": "Full return to baseline after a demonstrated end-of-exposure net reduction is `reversible_net_reduction`, NOT `attenuation_only`.",
   "no_default_thresholds": true,
   "p_value_nonsignificance_is_not_recovery": true,
@@ -76,6 +87,7 @@
   },
   "threshold_source": "owner_protocol_input_required",
   "tost_consistency_rule": "TOST estimate must match the contrast estimate within 1e-6 absolute / 1e-9 relative tolerance, lie inside the TOST CI, and the TOST CI must lie inside the contrast CI. The contrast 95% CI itself must lie inside the prespecified equivalence margin; otherwise the result is indeterminate.",
+  "unsigned_color_difference_alias_regex": "^(?:(?:ciede|delta|d)?e(?:00|76|94|2000)|(?:ciede|cie)(?:00|76|94|2000))$",
   "version": 1,
   "viability_margin_source": "owner_protocol_input_validated_no_universal_threshold",
   "wave": 25

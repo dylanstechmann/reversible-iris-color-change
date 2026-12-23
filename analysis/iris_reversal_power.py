@@ -40,8 +40,21 @@ FORBIDDEN_PRIMARY_METRICS = (
     "delta e00",
     "ΔE00",
     "ΔE_00",
+    "∆E00",
+    "dE00",
+    "dE_00",
+    "DeltaE2000",
+    "ΔE2000",
+    "∆E2000",
+    "CIEDE2000",
+    "deltaé00",
+    "DeltaE76",
+    "DeltaE94",
     "unsigned_DeltaE00",
     "color_difference_unsigned",
+)
+UNSIGNED_COLOR_DIFFERENCE_RE = re.compile(
+    r"^(?:(?:ciede|delta|d)?e(?:00|76|94|2000)|(?:ciede|cie)(?:00|76|94|2000))$"
 )
 GATE_TIMEPOINTS = ("baseline", "end_of_exposure", "washout")
 PUBLISHED_FLOAT_DECIMALS = 4
@@ -61,9 +74,18 @@ class RuleValidationError(ValueError):
 def normalize_metric_name(metric: Any) -> str:
     if not isinstance(metric, str):
         return ""
-    text = unicodedata.normalize("NFKC", metric)
-    text = text.replace("Δ", "delta").replace("δ", "delta")
+    text = unicodedata.normalize("NFKD", metric)
+    text = text.replace("Δ", "delta").replace("δ", "delta").replace("∆", "delta")
     return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+
+def is_unsigned_color_difference_metric(metric: Any) -> bool:
+    normalized = normalize_metric_name(metric)
+    if not normalized:
+        return False
+    return bool(UNSIGNED_COLOR_DIFFERENCE_RE.fullmatch(normalized)) or normalized in {
+        normalize_metric_name(item) for item in FORBIDDEN_PRIMARY_METRICS
+    }
 
 
 def round_published(value: float, decimals: int = PUBLISHED_FLOAT_DECIMALS) -> float:
@@ -416,7 +438,11 @@ def _validate_rule(rule: Any) -> dict[str, Any]:
     if not isinstance(forbidden, list) or not forbidden:
         raise RuleValidationError("forbidden_primary_metrics must be a non-empty list")
     canonical_forbidden = {normalize_metric_name(metric) for metric in FORBIDDEN_PRIMARY_METRICS}
-    if any(normalize_metric_name(metric) not in canonical_forbidden for metric in forbidden):
+    if any(
+        normalize_metric_name(metric) not in canonical_forbidden
+        and not is_unsigned_color_difference_metric(metric)
+        for metric in forbidden
+    ):
         raise RuleValidationError("forbidden_primary_metrics contains an unknown metric")
     if rule.get("attenuation_requires_verified_active_system") is not True:
         raise RuleValidationError("attenuation must require a verified melanogenesis-active system")
@@ -469,7 +495,11 @@ def _metric_is_forbidden(metric: Any, forbidden_metrics: Sequence[str]) -> bool:
     normalized = normalize_metric_name(metric)
     forbidden_normalized = {normalize_metric_name(item) for item in forbidden_metrics}
     canonical_forbidden = {normalize_metric_name(item) for item in FORBIDDEN_PRIMARY_METRICS}
-    return normalized in forbidden_normalized or normalized in canonical_forbidden
+    return (
+        normalized in forbidden_normalized
+        or normalized in canonical_forbidden
+        or is_unsigned_color_difference_metric(metric)
+    )
 
 
 def _metric_family(metric: str) -> str:

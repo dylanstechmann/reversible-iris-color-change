@@ -129,7 +129,7 @@ ADDITIVE_WAVE25_REVERSAL_POWER_SPECS = (
         "name": "iris_reversal_power",
         "run": "iris-reversal-power-run-2026-12-23",
         "verifier": "verify_iris_reversal_power.py",
-        "receipt_sha256": "ec6948f1bd2e6a0da90d74b7c9ba1adcdc9d10b1084664067c889c1ca4671230",
+        "receipt_sha256": "bc06eae9b39e47a037f0102207b936bd50b99319c32d4116f700be1dcefbde1b",
     },
 )
 

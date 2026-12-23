@@ -1,8 +1,8 @@
 {
   "analysis_sources": {
-    "analysis/build_iris_reversal_power.py": "719ec08dd0e072f6cdaf2cfa3fa535b92a68dccd9cf656e3259d8c501796aa2f",
-    "analysis/iris_reversal_power.py": "b90dd70cb0def0bac7d148f3dd935e5909868453931a56f0ff428f13eecc16f4",
-    "analysis/iris_reversal_power_policy.json": "cdcbc9d8ef7117e846b5800da188d755c3e553364d187efa6fce5db53babc71e"
+    "analysis/build_iris_reversal_power.py": "9fb61ea4b3a9b05afc9604dc2688a6e8911bda876b5f627ed1447fa04e9d777a",
+    "analysis/iris_reversal_power.py": "d773bdb1139f33d1c693fffd199c7eaae6993887e23781fa03685fb666fd5be5",
+    "analysis/iris_reversal_power_policy.json": "871864304bffe7b1c5a52ce55ec84b15e0911981f612b912be3fb2ba7d6e5a01"
   },
   "base_commit": "5bfd7c6ace936003b30d41be2999cfb0e957ba39",
   "branch": "wave25-iris-reversal-power-2026-12-23",
@@ -60,7 +60,7 @@
     "command": "python3 -B analysis/build_iris_reversal_power.py --out-dir analysis/iris-reversal-power-run-2026-12-23",
     "enabled": true,
     "no_wall_clock_or_environment_fields": true,
-    "output_manifest_sha256": "6bb42cf53d706230c78f305cd2a295dbc1a467b8fa23e0e46a38f7e2f09a42a5",
+    "output_manifest_sha256": "3348eb4ee54e88dc11bc8045e5786f36dd54dae17bf53b1ae68b53a56d9c5667",
     "verified_by": "python3 -B analysis/verify_iris_reversal_power.py --offline --receipt-sha256 <pinned> --mutation-tests --json"
   },
   "empirical_anchor_summary": {
@@ -138,7 +138,7 @@
     "total_reviewed_result_slots": 516
   },
   "module": "analysis/iris_reversal_power.py",
-  "module_sha256": "b90dd70cb0def0bac7d148f3dd935e5909868453931a56f0ff428f13eecc16f4",
+  "module_sha256": "d773bdb1139f33d1c693fffd199c7eaae6993887e23781fa03685fb666fd5be5",
   "numerical_environment": {
     "numpy_versions_tested": [
       "1.26.4",
@@ -164,8 +164,8 @@
       "sha256": "0d867a16379ca6624e3849147c208b9787947ce36b027498c843e68d770eeb1b"
     },
     "decision_rule.json": {
-      "bytes": 6216,
-      "sha256": "6535ca58476f5694a04575283b4b24a66c2ff242e99e0c6fee345509851031e6"
+      "bytes": 6680,
+      "sha256": "2e88e054c94d25cc776cfb6853d3dbea2ad27340c78993fa1c031519c5483db8"
     },
     "empirical_anchors.json": {
       "bytes": 12851,
@@ -181,10 +181,10 @@
     }
   },
   "policy": "analysis/iris_reversal_power_policy.json",
-  "policy_sha256": "cdcbc9d8ef7117e846b5800da188d755c3e553364d187efa6fce5db53babc71e",
+  "policy_sha256": "871864304bffe7b1c5a52ce55ec84b15e0911981f612b912be3fb2ba7d6e5a01",
   "schema": "reversible-iris-color-change/iris-reversal-power-receipt/1",
   "script": "analysis/build_iris_reversal_power.py",
-  "script_sha256": "719ec08dd0e072f6cdaf2cfa3fa535b92a68dccd9cf656e3259d8c501796aa2f",
+  "script_sha256": "9fb61ea4b3a9b05afc9604dc2688a6e8911bda876b5f627ed1447fa04e9d777a",
   "sensitivity_summary": {
     "assumption_only": true,
     "donors": [

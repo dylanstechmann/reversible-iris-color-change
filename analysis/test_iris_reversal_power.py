@@ -462,7 +462,13 @@ class ClassifierTests(unittest.TestCase):
         self.assertEqual(result["secondary_endpoint_categories"]["color_Lstar"]["category"], "partially_reversible_net_reduction")
 
     def test_unsigned_deltae00_is_forbidden(self) -> None:
-        for spelling in ("DeltaE00", "delta-e00", "delta_e00", "DeltaE_00", "delta_e_00", "ΔE00", "ΔE_00", "ΔE_00"):
+        spellings = (
+            "DeltaE00", "delta-e00", "delta_e00", "DeltaE_00", "delta_e_00",
+            "ΔE00", "ΔE_00", "∆E00", "dE00", "dE_00",
+            "DeltaE2000", "ΔE2000", "∆E2000", "CIEDE2000", "deltaé00",
+            "DeltaE76", "DeltaE94",
+        )
+        for spelling in spellings:
             with self.subTest(spelling=spelling):
                 payload = valid_payload()
                 payload["endpoint_design"] = {"primary": spelling, "co_primary": []}
@@ -470,6 +476,16 @@ class ClassifierTests(unittest.TestCase):
                 result = self.classify(payload)
                 self.assertEqual(result["category"], "indeterminate")
                 self.assertTrue(any("forbidden_or_unsigned" in reason for reason in result["reasons"]))
+
+    def test_valid_signed_color_primary_names_are_not_forbidden(self) -> None:
+        for spelling in ("Lstar", "color_Lstar", "a_star", "b_star"):
+            with self.subTest(spelling=spelling):
+                payload = valid_payload()
+                payload["endpoint_design"] = {"primary": spelling, "co_primary": []}
+                payload["endpoints"] = {spelling: reversible_endpoint()}
+                result = self.classify(payload)
+                self.assertEqual(result["category"], "reversible_net_reduction")
+                self.assertFalse(any("forbidden_or_unsigned" in reason for reason in result["reasons"]))
 
     def test_thresholds_are_required_owner_inputs_with_no_defaults(self) -> None:
         payload = valid_payload()
