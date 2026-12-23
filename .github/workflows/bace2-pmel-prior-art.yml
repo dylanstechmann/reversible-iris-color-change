@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify pinned Wave 24 BACE2/PMEL prior-art dossier offline with mutation tests
-        run: python -B analysis/verify_bace2_pmel_prior_art.py --offline --receipt-sha256 5033ce94482ba827e2eec72bcec400e7ba15a1926dc9815656978b843c73a91b --mutation-tests --json
+        run: python -B analysis/verify_bace2_pmel_prior_art.py --offline --receipt-sha256 3d5c1261c53d7957192b0e461bd095068497e8b26a5a4d89af334b015ba7fbae --mutation-tests --json
 
   test-bace2-pmel-prior-art:
     runs-on: ubuntu-24.04

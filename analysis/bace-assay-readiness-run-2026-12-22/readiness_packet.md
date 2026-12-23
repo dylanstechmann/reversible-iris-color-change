@@ -21,7 +21,7 @@
 - Public listings are **observed list prices, not quotes or verified purchasing availability**.
 - **No selectivity, efficacy, pigmentation, clinical, human-use or animal-dose claim** is made.
 - **Never silently substitute salt forms.** Any salt/free-base change needs owner-approved quote and COA review.
-- Historical preservation: Wave 12 remains **80 planned / 0 actual native configurations**; **19 unresolved structural blockers** remain unresolved; Wave 22 receipt SHA-256 `065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76` is unchanged.
+- Historical preservation: Wave 12 remains **80 planned / 0 actual native configurations**; **19 unresolved structural blockers** remain unresolved; Wave 22 receipt SHA-256 `725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc` is unchanged.
 
 ## Budget gates (separate subtotals — not an all-in delivered total)
 

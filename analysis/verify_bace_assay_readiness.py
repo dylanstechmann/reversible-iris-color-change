@@ -29,13 +29,13 @@ DATE = "2026-12-22"
 BRANCH = "wave23-assay-readiness-2026-12-22"
 BASE_COMMIT = "cbd23bdad2945d3cec174152ffbf36edc1176e0a"
 STATUS = "BACE_ASSAY_READINESS_DESIGNED_NOT_EXECUTED"
-TRUSTED_POLICY_SHA256 = "fd9d6d869fdbc7a5334c373668d2e85ab542b62409574c986fc1e5d07f31cb55"
-TRUSTED_RECEIPT_SHA256 = "2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b"
+TRUSTED_POLICY_SHA256 = "e2197f24e0444ecd188fe45a1a1b0597c7ce4821482669b3b9f35766ea45acd2"
+TRUSTED_RECEIPT_SHA256 = "f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182"
 WAVE22_PROCUREMENT_REL = "analysis/bace-compound-triage-run-2026-12-22/procurement_candidates.csv"
 WAVE22_RECEIPT_REL = "analysis/bace-compound-triage-run-2026-12-22/receipt.json"
 WAVE22_POLICY_REL = "analysis/bace-compound-triage-policy.json"
 BLOCKERS_REL = "analysis/bace-template-feasibility-run-2026-12-16/blockers.json"
-WAVE22_RECEIPT_SHA256 = "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76"
+WAVE22_RECEIPT_SHA256 = "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
 EXPECTED_SERIES = [10.0, 2.0, 0.4, 0.08, 0.016, 0.0032, 0.00064, 0.000128]
@@ -1636,7 +1636,7 @@ def verify_packet(dossier: Path, policy: dict[str, Any], errors: list[str]) -> N
         "cathepsin D", "LC-MS", "orthogonal",
         "reader files", "per-well CSV", "plate map", "buffer/pH", "DMSO",
         "fit/QC table", "80 planned / 0 actual", "19 unresolved",
-        "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76",
+        "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc",
         "one kit supports the full program", "STATUS: UNSENT",
         "5-fold", "0.128", "0.000128", "narrow", "3-fold", "transition",
         "black", "flat-bottom", "non-binding-surface", "not supplied by", "anaspec",

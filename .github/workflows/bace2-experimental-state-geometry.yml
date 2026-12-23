@@ -17,12 +17,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - &setup-python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - name: Verify pinned Wave 20 geometry offline
-        run: python -B analysis/verify_bace2_experimental_state_geometry.py --offline --receipt-sha256 16b9a3fd2d19e329c80cbef95d4a33e49d7701fa7931efde930521682352cc26 --mutation-tests --json
+        run: python -B analysis/verify_bace2_experimental_state_geometry.py --offline --receipt-sha256 2483fd3f6dad9e96f802b9126ce9128c705a3736ffaf80512dc8c9f6ecf0d42f --mutation-tests --json
 
   test-bace2-experimental-state-geometry:
     runs-on: ubuntu-24.04

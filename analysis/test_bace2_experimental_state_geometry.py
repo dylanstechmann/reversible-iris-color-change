@@ -614,6 +614,7 @@ class Bace2ExperimentalStateGeometryTests(unittest.TestCase):
         self.assertEqual(workflow.count("actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"), 1)
         self.assertEqual(workflow.count("actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"), 1)
         self.assertEqual(workflow.count("persist-credentials: false"), 1)
+        self.assertEqual(workflow.count("fetch-depth: 0"), 1)
         self.assertEqual(workflow.count("- *checkout"), 3)
         self.assertEqual(workflow.count("run: python -m pip install numpy==2.5.4 rdkit==2026.9.3"), 1)
         self.assertEqual(workflow.count('run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; assert inchi.INCHI_AVAILABLE; mol=Chem.MolFromSmiles(\'CC\'); assert Chem.MolToInchi(mol) == \'InChI=1S/C2H6/c1-2/h1-2H3\'; assert Chem.MolToInchiKey(mol) == \'OTMSDBZUPAUEDD-UHFFFAOYSA-N\'; print(rdkit.__version__)"'), 1)
