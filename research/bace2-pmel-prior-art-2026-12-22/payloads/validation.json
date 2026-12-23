@@ -1,0 +1,147 @@
+{
+  "validation_note": "validated=true means the cited source directly supports the attributed claim; negative findings are limited to the targeted Exa search and reviewed reports, not proof of global absence.",
+  "sources": [
+    {
+      "canonical_title": "Pharmacological BACE1 and BACE2 inhibition induces hair depigmentation by inhibiting PMEL17 processing in mice",
+      "url": "https://www.nature.com/articles/srep21917",
+      "ids": {
+        "doi": "10.1038/srep21917",
+        "pmid": "26912421",
+        "pmcid": "PMC4766495"
+      },
+      "evidence_depth": "Primary mouse in vivo histology and electron microscopy.",
+      "exact_model_intervention": "Constitutive Bace2-/- mice (5-6 months old; C57BL/6 backcross) vs littermates; separately, adult female wild-type C57BL/6 APP51-line mice received oral NB-360 100 umol/kg/day for 6 weeks.",
+      "exact_outcome": "Bace2-/- reduced melanin in iris and ciliary body, with focal choroid melanin thinning, in 7/8 males and 3/6 females; RPE was unchanged. Six-week NB-360 did not change uveal melanin, retinal thickness, RPE lysosomal/lipofuscin markers, or RPE/Bruch's-membrane ultrastructure vs controls.",
+      "supporting_quote": "“In the eye, changes were observed only in the pigmented uvea structures that consisted of focal areas of thinning of the choroid melanin and reduced melanin in the iris and ciliary body in 7 out of 8 males and 3 out of 6 females analyzed (Fig. 3B).” | “In particular, the melanin pigments in the uvea and thickness of the retina was unchanged in NB-360 treated animals (female wildtype C57BL/6 mice of the APP51 line) for 6 weeks compared to controls and there was no sign of lysosomal perturbation, lipofuscin accumulation or other changes in the RPE (Supp. Fig. 6).”",
+      "limitations": "Mouse histology, not human iris color; eye EM used n=1 vehicle and n=2 treated; 6-week high-dose exposure; exact age of the wild-type eye subset is not separately stated.",
+      "validated": true
+    },
+    {
+      "canonical_title": "An Efficacy and Safety Trial of Verubecestat (MK-8931) in Mild to Moderate Alzheimer's Disease (P07738) (EPOCH)",
+      "url": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2011-003151-20/results",
+      "ids": {
+        "eudract": "2011-003151-20",
+        "nct": "NCT01739348",
+        "sponsor_protocol": "MK-8931-017-10 / 8931-017"
+      },
+      "evidence_depth": "Primary regulatory trial record with global substantial-amendment history and results tables.",
+      "exact_model_intervention": "Phase 2/3 randomized, double-blind, placebo-controlled EPOCH; oral verubecestat 12 mg or 40 mg daily (60 mg arm switched to 40 mg) for 78 weeks in Part I, optional Part II extension; 2,211 randomized.",
+      "exact_outcome": "Amendment 05 added iris/potential iris-pigment-loss monitoring; Amendment 10 discontinued iris and intraocular-pressure monitoring; Amendment 13 discontinued ophthalmic monitoring. The EudraCT results report contains adverse-event tables but no iris-specific outcome results.",
+      "supporting_quote": "“24 June 2013 Amendment 05: The primary purpose of this amendment was to add ophthalmologic assessments to monitor the iris and potential complications of iris pigment loss in the Safety and Main Cohorts.” | “19 February 2015 Amendment 10: The primary purpose of this amendment was to: 1) discontinue iris and intraocular pressure monitoring; and 2) remove routine MRI safety monitoring in response to updated Food and Drug Administration (FDA) guidance.” | “06 May 2015 Amendment 13: The primary purpose of this amendment was to discontinue ophthalmic monitoring and remove opthamology-related exclusion criteria for new participants at the recommendation of the eDMC.”",
+      "limitations": "Protocol/monitoring history is not an outcome report; stopping iris/IOP monitoring limits later ascertainment; no iris-specific result report surfaced in the targeted search.",
+      "validated": true
+    },
+    {
+      "canonical_title": "Further analyses of the safety of verubecestat in the phase 3 EPOCH trial of mild-to-moderate Alzheimer’s disease",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6685277/",
+      "ids": {
+        "doi": "10.1186/s13195-019-0520-1",
+        "pmid": "31387606",
+        "pmcid": "PMC6685277",
+        "nct": "NCT01739348"
+      },
+      "evidence_depth": "Primary phase 3 detailed safety analysis; 1,957 treated participants.",
+      "exact_model_intervention": "EPOCH randomized, double-blind, placebo-controlled 78-week trial; verubecestat 12 mg (n=652), verubecestat 40 mg (n=652), or placebo (n=653).",
+      "exact_outcome": "Hair color change increased (1.8% and 2.5% vs 0%); comprehensive ophthalmological exams showed no significant treatment effects, but no iris-specific results were reported.",
+      "supporting_quote": "“Comprehensive dermatological and ophthalmological exams were also performed at baseline and selected follow-up clinic visits. The ophthalmological findings will be the subject of a separate report, but there were no significant treatment effects.”",
+      "limitations": "Provides only an aggregate ophthalmological statement, not iris-specific numbers or endpoints; the referenced separate ophthalmology report was not located by the targeted Exa search.",
+      "validated": true
+    },
+    {
+      "canonical_title": "Retinal Optical Coherence Tomography Metrics Are Unchanged in Verubecestat Alzheimer’s Disease Clinical Trial but Correlate with Baseline Regional Brain Atrophy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33252075/",
+      "ids": {
+        "doi": "10.3233/JAD-200735",
+        "pmid": "33252075",
+        "nct": "NCT01739348"
+      },
+      "evidence_depth": "Primary exploratory SD-OCT analysis within a phase 3 randomized trial; 1,785 participants.",
+      "exact_model_intervention": "EPOCH participants with mild-to-moderate AD; 78-week randomized placebo-controlled verubecestat trial; SD-OCT assessment of RPE, macular RNFL, central subfield thickness, and macular volume.",
+      "exact_outcome": "Verubecestat did not significantly alter retinal thickness versus placebo; no iris measurements were reported.",
+      "supporting_quote": "“Verubecestat did not significantly alter retinal thickness during the trial compared with placebo.”",
+      "limitations": "Retinal thickness/RPE metrics only; not iris pigment or iris imaging.",
+      "validated": true
+    },
+    {
+      "canonical_title": "BACE2 processes PMEL to form the melanosome amyloid matrix in pigment cells",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3696817/",
+      "ids": {
+        "doi": "10.1073/pnas.1220748110",
+        "pmid": "23754390",
+        "pmcid": "PMC3696817"
+      },
+      "evidence_depth": "Primary mouse in vivo histology/EM plus mechanistic MNT1 cell experiments.",
+      "exact_model_intervention": "Constitutive Bace2-/- vs Bace1-/- and wild-type C57BL/6J mice (n=4; RPE/eye at 3 months) and BACE2-depleted human MNT1 melanoma cells.",
+      "exact_outcome": "Bace2-/- mice had abnormal melanosome morphology by conventional EM in RPE and skin melanocytes; round RPE melanosome profiles increased to 47% vs 29% in wild type. No iris histology or iris-pigment result was reported.",
+      "supporting_quote": "“Consistently, morphological analysis by conventional EM of the retinal pigment epithelium (RPE) and skin melanocytes of Bace2−/− mice revealed abnormal melanosome morphology (Fig. 1 B and Fig. S1 D), particularly in the RPE, in which melanosomes form during a limited developmental period.”",
+      "limitations": "Eye evidence is RPE ultrastructure, not iris; constitutive knockout, small n, mouse-only; no human or iris-color endpoint.",
+      "validated": true
+    },
+    {
+      "canonical_title": "Non-Synonymous variants in premelanosome protein (PMEL) cause ocular pigment dispersion and pigmentary glaucoma",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6452206/",
+      "ids": {
+        "doi": "10.1093/hmg/ddy429",
+        "pmid": "30561643",
+        "pmcid": "PMC6452206"
+      },
+      "evidence_depth": "Primary human rare-variant genetics with functional validation.",
+      "exact_model_intervention": "Two independent PDS/PG pedigrees and three PDS/PG cohorts (n=394); whole-exome/targeted PMEL sequencing; HeLa PMEL-processing assays; zebrafish pmela CRISPR deletions.",
+      "exact_outcome": "Nine heterozygous non-synonymous PMEL variants were identified in 13 PDS/PG patients; five variants showed defective PMEL processing and pseudomelanosome structural changes. This is a pigment-dispersion/pigmentary-glaucoma disease phenotype, not normal iris-color modulation.",
+      "supporting_quote": "“We used whole exome sequencing of two independent pedigrees to identify two premelanosome protein (PMEL) variants associated with heritable PDS/PG.” | “While PMEL mutations have previously been shown to cause pigmentation and ocular defects in animals, this research is the first report of mutations in PMEL causing human disease.”",
+      "limitations": "Rare disease phenotype rather than a normal iris-color trait/GWAS; small case cohorts; not all variants had demonstrated functional defects.",
+      "validated": true
+    }
+  ],
+  "search_log": [
+    {
+      "call": 1,
+      "query": "category:research paper Shimshek 2016 Scientific Reports BACE1 BACE2 inhibition hair depigmentation PMEL17 iris melanin knockout NB-360 DOI 10.1038/srep21917",
+      "numResults": 5,
+      "note": "Initial call; raw string result not parsed."
+    },
+    {
+      "call": 2,
+      "query": "category:research paper Rochin 2013 PNAS BACE2 knockout mouse eye RPE ultrastructure melanosome DOI 10.1073/pnas.1220748110",
+      "numResults": 5,
+      "note": "Initial call; raw string result not parsed."
+    },
+    {
+      "call": 3,
+      "query": "category:research paper PMEL rare variant human pigment dispersion glaucoma genetics DOI 10.1093/hmg/ddy429",
+      "numResults": 5,
+      "note": "Initial call; raw string result not parsed."
+    },
+    {
+      "call": 4,
+      "query": "category:research paper Shimshek 2016 Scientific Reports BACE1 BACE2 inhibition hair depigmentation PMEL17 iris melanin knockout NB-360 DOI 10.1038/srep21917",
+      "numResults": 5,
+      "note": "Retry of call 1 to inspect raw results and retrieve primary eye findings."
+    },
+    {
+      "call": 5,
+      "query": "verubecestat iris pigment loss ophthalmology results EPOCH",
+      "numResults": 10,
+      "results_returned": 10
+    },
+    {
+      "call": 6,
+      "query": "Merck EPOCH verubecestat iris monitoring protocol amendment discontinued iris intraocular pressure monitoring",
+      "numResults": 10,
+      "results_returned": 10
+    }
+  ],
+  "search_totals": {
+    "unique_targeted_queries": 5,
+    "web_search_exa_calls": 6,
+    "numResults_sum": 40
+  },
+  "conclusion": {
+    "direct_genetic_iris_evidence": true,
+    "adult_pharmacologic_iris_lightening": false,
+    "reported_human_iris_outcome": false,
+    "iris_reversibility": false,
+    "notes": "Direct genetic iris evidence is mouse Bace2-/- histology (reduced iris/ciliary-body melanin). Six weeks of high-dose NB-360 in adult mice did not reduce uveal melanin or alter RPE/retinal morphology. No human iris-specific outcome report was found; EPOCH added and then stopped iris/IOP monitoring and later reported only an aggregate 'no significant treatment effects' plus unchanged retinal thickness. No iris-specific washout/reversibility data were identified; mouse hair depigmentation was irreversible, but that does not establish iris irreversibility. Negative results are search-scoped, not proof of global absence."
+  },
+  "sources_reviewed": 40
+}

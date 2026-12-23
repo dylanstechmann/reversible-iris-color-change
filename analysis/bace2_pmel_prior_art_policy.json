@@ -1,0 +1,755 @@
+{
+  "base_commit": "356da59dd436ed6db70d7f212fe6465d035e9164",
+  "branch": "wave24-bace2-pmel-prior-art-2026-12-22",
+  "claim_flag_definitions": {
+    "adult_pharmacologic_iris_lightening_found": "No adult pharmacologic BACE2/PMEL/BACE-inhibitor iris lightening was found; six-week adult NB-360 did not change uveal melanin.",
+    "animal_work": "No animal work was performed in this review wave.",
+    "direct_genetic_mouse_iris_evidence": "Direct mouse genetic iris/ciliary-body melanin histology exists (bace2-/-); not an adult pharmacologic result.",
+    "iris_reversibility_found": "No iris-specific post-treatment recovery/washout result for BACE2/PMEL/BACE-inhibitor lightening; hair, skin, melanoma-cell, and ex-vivo image changes are separate.",
+    "new_experiments": "No new experiments were run in this review wave.",
+    "purchases": "No purchases were made in this review wave.",
+    "reported_human_bace_iris_outcome_found": "No reported human iris-color or iris-melanin outcome for a BACE2/PMEL/BACE-inhibitor exposure; excludes prostaglandin-induced darkening and PMEL pigment-dispersion/pigmentary-glaucoma disease phenotypes."
+  },
+  "claim_flags": {
+    "adult_pharmacologic_iris_lightening_found": false,
+    "animal_work": 0,
+    "direct_genetic_mouse_iris_evidence": true,
+    "iris_reversibility_found": false,
+    "new_experiments": 0,
+    "purchases": 0,
+    "reported_human_bace_iris_outcome_found": false
+  },
+  "date": "2026-12-22",
+  "decisive_sources": {
+    "doi:10.1001/jamaneurol.2019.3988": {
+      "identifiers": [
+        "DOI:10.1001/jamaneurol.2019.3988",
+        "PMID:31764959",
+        "NCT:NCT02245737",
+        "NCT:NCT02783573"
+      ],
+      "outcome_fragments": [
+        "no numerical iris or ocular pigment outcome"
+      ],
+      "quote_fragments": [
+        "3.8% [19 of 497]"
+      ]
+    },
+    "doi:10.1002/emmm.201101084": {
+      "identifiers": [
+        "DOI:10.1002/emmm.201101084",
+        "PMID:22903875",
+        "PMCID:PMC3491829"
+      ],
+      "limitation_fragments": [
+        "conflicting BACE1-/- retinal findings"
+      ],
+      "outcome_fragments": [
+        "Cai 2012",
+        "normal retinal histology",
+        "contested"
+      ]
+    },
+    "doi:10.1016/j.devcel.2018.04.025": {
+      "identifiers": [
+        "DOI:10.1016/j.devcel.2018.04.025",
+        "PMID:29804876",
+        "PMCID:PMC5991976"
+      ],
+      "outcome_fragments": [
+        "insulin receptor"
+      ],
+      "quote_fragments": [
+        "Pmel-independent role"
+      ]
+    },
+    "doi:10.1016/j.heliyon.2022.e11485": {
+      "identifiers": [
+        "DOI:10.1016/j.heliyon.2022.e11485",
+        "PMID:36411889"
+      ],
+      "outcome_fragments": [
+        "does not establish reversal of established adult pigment",
+        "p=0.099",
+        "9.932",
+        "no untreated control"
+      ],
+      "quote_fragments": [
+        "significantly inhibited latanoprost-induced iridal pigmentation"
+      ]
+    },
+    "doi:10.1021/acs.jmedchem.1c00359": {
+      "identifiers": [
+        "DOI:10.1021/acs.jmedchem.1c00359"
+      ],
+      "outcome_fragments": [
+        "no pigmentation, ocular, recovery or clinical outcome"
+      ],
+      "quote_fragments": [
+        "10s loop",
+        "significant Abeta reduction"
+      ]
+    },
+    "doi:10.1038/ncomms13042": {
+      "identifiers": [
+        "DOI:10.1038/ncomms13042",
+        "PMID:27727204",
+        "PMCID:PMC5062570"
+      ],
+      "outcome_fragments": [
+        "Cathepsin D",
+        "not iris",
+        "BACE1/BACE2 inhibition did not correlate",
+        "BACE1-knockout mice had normal retinal histology"
+      ],
+      "quote_fragments": [
+        "80% CatD inhibition",
+        "ocular toxicity"
+      ]
+    },
+    "doi:10.1038/srep21917": {
+      "identifiers": [
+        "DOI:10.1038/srep21917",
+        "PMID:26912421",
+        "PMCID:PMC4766495"
+      ],
+      "limitation_fragments": [
+        "n=1 vehicle",
+        "n=2 treated",
+        "constitutive/germline knockout",
+        "unresolved discordance"
+      ],
+      "outcome_fragments": [
+        "not adult drug-induced iris lightening"
+      ],
+      "quote_fragments": [
+        "7 out of 8 males and 3 out of 6 females",
+        "no sign of lysosomal perturbation, lipofuscin accumulation or other changes in the RPE"
+      ],
+      "reversibility_fragments": [
+        "no 9-day washout arm was tested"
+      ]
+    },
+    "doi:10.1056/NEJMoa1706441": {
+      "identifiers": [
+        "DOI:10.1056/NEJMoa1706441",
+        "PMID:29719179",
+        "NCT:NCT01739348"
+      ],
+      "model_fragments": [
+        "1,958 randomized (653 at 12 mg, 652 at 40 mg, 653 placebo)"
+      ],
+      "outcome_fragments": [
+        "no iris endpoint"
+      ],
+      "quote_fragments": [
+        "12 (1.8)",
+        "16 (2.5)"
+      ]
+    },
+    "doi:10.1056/NEJMoa1812840": {
+      "identifiers": [
+        "DOI:10.1056/NEJMoa1812840",
+        "NCT:NCT01953601"
+      ],
+      "outcome_fragments": [
+        "no iris endpoint"
+      ],
+      "quote_fragments": [
+        "2.5%",
+        "5.0%"
+      ]
+    },
+    "doi:10.1073/pnas.1220748110": {
+      "identifiers": [
+        "DOI:10.1073/pnas.1220748110",
+        "PMID:23754390",
+        "PMCID:PMC3696817"
+      ],
+      "iris_fragments": [
+        "No iris measurement"
+      ],
+      "limitation_fragments": [
+        "unresolved discordance"
+      ],
+      "outcome_fragments": [
+        "No iris endpoint"
+      ],
+      "quote_fragments": [
+        "abnormal melanosome morphology"
+      ]
+    },
+    "doi:10.1093/hmg/ddy429": {
+      "identifiers": [
+        "DOI:10.1093/hmg/ddy429",
+        "PMID:30561643",
+        "PMCID:PMC6452206"
+      ],
+      "outcome_fragments": [
+        "not normal iris-color modulation"
+      ],
+      "quote_fragments": [
+        "premelanosome protein (PMEL)"
+      ]
+    },
+    "doi:10.1172/JCI170550": {
+      "identifiers": [
+        "DOI:10.1172/JCI170550",
+        "PMID:38888964"
+      ],
+      "outcome_fragments": [
+        "VEGFR3"
+      ],
+      "quote_fragments": [
+        "approximately 8-fold reduction"
+      ]
+    },
+    "doi:10.1177/0192623314553804": {
+      "identifiers": [
+        "DOI:10.1177/0192623314553804",
+        "PMID:25361751"
+      ],
+      "limitation_fragments": [
+        "post-treatment progression"
+      ],
+      "outcome_fragments": [
+        "BACE1-knockout rats had normal retinal morphology",
+        "RPE autofluorescent granules by day 5",
+        "ERG changes by day 14",
+        "outer-nuclear-layer thinning after a two-month treatment-free recovery"
+      ],
+      "quote_fragments": [
+        "Following 2 months of recovery",
+        "Electroretinographic changes were observed as early as day 14"
+      ],
+      "reversibility_fragments": [
+        "Post-treatment progression",
+        "treatment-free recovery"
+      ]
+    },
+    "doi:10.1186/s13195-019-0520-1": {
+      "identifiers": [
+        "DOI:10.1186/s13195-019-0520-1",
+        "PMID:31387606",
+        "NCT:NCT01739348"
+      ],
+      "model_fragments": [
+        "1,957 treated"
+      ],
+      "outcome_fragments": [
+        "no iris-specific numerical result"
+      ],
+      "quote_fragments": [
+        "no significant treatment effects",
+        "Hair color change was reported in 1.8% and 2.5%"
+      ]
+    },
+    "doi:10.12659/MSM.895086": {
+      "identifiers": [
+        "DOI:10.12659/MSM.895086",
+        "PMID:26751845",
+        "PMCID:PMC4777241"
+      ],
+      "limitation_fragments": [
+        "permanence not established"
+      ],
+      "reversibility_fragments": [
+        "Persistent at the 60-day endpoint",
+        "permanence not established"
+      ]
+    },
+    "doi:10.14283/jpad.2016.119": {
+      "identifiers": [
+        "DOI:10.14283/jpad.2016.119",
+        "PMID:29199322",
+        "NCT:NCT01795339"
+      ],
+      "outcome_fragments": [
+        "no iris endpoint"
+      ],
+      "quote_fragments": [
+        "limited to skin, hair, and mucosa",
+        "12-week recovery period"
+      ]
+    },
+    "doi:10.15252/emmm.201809316": {
+      "identifiers": [
+        "DOI:10.15252/emmm.201809316",
+        "PMID:30224383",
+        "NCT:NCT02565511",
+        "NCT:NCT03131453"
+      ],
+      "outcome_fragments": [
+        "3-fold BACE1/BACE2 selectivity",
+        "no iris endpoint"
+      ],
+      "quote_fragments": [
+        "threefold selectivity",
+        "visual acuity and visual field"
+      ]
+    },
+    "doi:10.3233/JAD-200735": {
+      "identifiers": [
+        "DOI:10.3233/JAD-200735",
+        "PMID:33252075",
+        "NCT:NCT01739348"
+      ],
+      "outcome_fragments": [
+        "no iris measurement"
+      ],
+      "quote_fragments": [
+        "did not significantly alter retinal thickness"
+      ]
+    },
+    "nct:NCT01739348": {
+      "identifiers": [
+        "NCT:NCT01739348",
+        "EudraCT:2011-003151-20",
+        "Sponsor protocol:MK-8931-017-10"
+      ],
+      "iris_fragments": [
+        "no numerical iris result"
+      ],
+      "model_fragments": [
+        "2,211 randomized/2,210 treated",
+        "1,958 randomized (653 at 12 mg, 652 at 40 mg, 653 placebo)",
+        "1,957 treated"
+      ],
+      "ocular_safety_fragments": [
+        "Monitoring discontinuation proves neither safety nor harm"
+      ],
+      "outcome_fragments": [
+        "No numerical iris-specific outcome"
+      ],
+      "quote_fragments": [
+        "Amendment 05",
+        "Amendment 10",
+        "Amendment 13",
+        "iris pigment loss",
+        "discontinue iris and intraocular pressure monitoring",
+        "discontinue ophthalmic monitoring"
+      ]
+    },
+    "patent:US20260286365A1": {
+      "identifiers": [
+        "Patent:US20260286365A1"
+      ],
+      "limitation_fragments": [
+        "prophetic",
+        "percentages mix group-mean ratios"
+      ],
+      "outcome_fragments": [
+        "no iris chemical melanin",
+        "separate B16-F10 chemical assay",
+        "prophetic",
+        "mean individual changes",
+        "39.1%",
+        "7.0%"
+      ],
+      "quote_fragments": [
+        "gradual return to the iris original hue"
+      ],
+      "reversibility_fragments": [
+        "not experimentally tested"
+      ]
+    },
+    "pmid:9986745": {
+      "identifiers": [
+        "PMID:9986745"
+      ],
+      "outcome_fragments": [
+        "does not establish reversal of established adult pigment"
+      ],
+      "quote_fragments": [
+        "completely prevented latanoprost-induced stimulation"
+      ]
+    }
+  },
+  "dossier": "research/bace2-pmel-prior-art-2026-12-22",
+  "excluded_sources": {
+    "doi:10.1002/alz.14237": "off_topic_no_pigment_or_ocular_endpoint",
+    "patent:US20110280909A1": "low_quality_prophetic_anecdotal_no_measured_endpoint",
+    "pmid:31670965": "generic_non_BACE_specific_melanin_binding_context"
+  },
+  "expected_artifact_files": [
+    "PRIOR_ART_REVIEW.md",
+    "evidence_ledger.csv",
+    "outcome_matrix.csv",
+    "search_log.json"
+  ],
+  "expected_counts": {
+    "duplicate_rows_removed": 26,
+    "excluded_low_quality_or_off_topic": 3,
+    "ledger_rows": 51,
+    "outcome_matrix_rows": 20,
+    "payload_files": 6,
+    "raw_record_rows": 80,
+    "total_exa_calls": 31,
+    "total_numResults": 280,
+    "unique_canonical_sources": 54,
+    "unique_retained_evidence_records": 51
+  },
+  "expected_mutation_case_count": 18,
+  "expected_payload_files": [
+    "payloads/exact-compounds.json",
+    "payloads/mechanism.json",
+    "payloads/ocular-clinical.json",
+    "payloads/alternatives.json",
+    "payloads/patents-trials.json",
+    "payloads/validation.json"
+  ],
+  "expected_receipt_file": "receipt.json",
+  "expected_retained_source_ids": [
+    "doi:10.1001/jamaneurol.2019.3988",
+    "doi:10.1002/dvdy.21656",
+    "doi:10.1002/emmm.201101084",
+    "doi:10.1016/j.cmet.2011.06.018",
+    "doi:10.1016/j.devcel.2018.04.025",
+    "doi:10.1016/j.heliyon.2022.e11485",
+    "doi:10.1016/j.jalz.2016.06.854",
+    "doi:10.1016/j.jalz.2017.06.1850",
+    "doi:10.1021/acs.jmedchem.1c00359",
+    "doi:10.1021/acs.jmedchem.8b00246",
+    "doi:10.1021/acs.jmedchem.9b01034",
+    "doi:10.1034/j.1600-0749.2000.130305.x",
+    "doi:10.1038/ncomms13042",
+    "doi:10.1038/s41467-023-35786-9",
+    "doi:10.1038/sj.eye.6701663",
+    "doi:10.1038/srep21917",
+    "doi:10.1056/NEJMoa1706441",
+    "doi:10.1056/NEJMoa1812840",
+    "doi:10.1073/pnas.1220748110",
+    "doi:10.1073/pnas.1600108113",
+    "doi:10.1074/jbc.m112.444703",
+    "doi:10.1089/jop.2007.0054",
+    "doi:10.1093/hmg/ddy429",
+    "doi:10.1097/00061198-200002000-00016",
+    "doi:10.1111/jocd.70510",
+    "doi:10.1126/scitranslmed.aad9704",
+    "doi:10.1159/000055652",
+    "doi:10.1167/iovs.06-0391",
+    "doi:10.1172/JCI170550",
+    "doi:10.1177/0192623314553804",
+    "doi:10.1186/s13195-019-0520-1",
+    "doi:10.1186/s13195-020-00614-5",
+    "doi:10.12659/MSM.895086",
+    "doi:10.1371/journal.pbio.3003971",
+    "doi:10.1371/journal.pone.0075639",
+    "doi:10.1371/journal.pone.0147254",
+    "doi:10.14283/jpad.2016.119",
+    "doi:10.15252/emmm.201809316",
+    "doi:10.3233/JAD-200735",
+    "doi:10.3390/ijms241914423",
+    "doi:10.34133/2020/1658678",
+    "nct:NCT01739348",
+    "nct:NCT02245737",
+    "nct:NCT02783573",
+    "nct:NCT02956486",
+    "nct:NCT03131453",
+    "patent:US20260286365A1",
+    "patent:US6359001B1",
+    "patent:US9744237B2",
+    "pmid:9154289",
+    "pmid:9986745"
+  ],
+  "historical_preservation": {
+    "unified_historical_counts": {
+      "outputs": 85,
+      "runs": 14,
+      "tracked_input_pins": 21
+    },
+    "wave22_receipt": "analysis/bace-compound-triage-run-2026-12-22/receipt.json",
+    "wave22_receipt_sha256": "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76",
+    "wave23_receipt": "analysis/bace-assay-readiness-run-2026-12-22/receipt.json",
+    "wave23_receipt_sha256": "2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b"
+  },
+  "ledger_columns": [
+    "source_id",
+    "title",
+    "year",
+    "identifiers",
+    "url",
+    "alternate_urls",
+    "source_type",
+    "evidence_type",
+    "quality",
+    "quality_grade",
+    "model_n",
+    "route_dose_duration",
+    "measured_outcome",
+    "iris_specificity",
+    "reversibility",
+    "ocular_safety",
+    "limitations",
+    "supporting_quote",
+    "workstreams"
+  ],
+  "outcome_columns": [
+    "approach_or_compound",
+    "genetic_evidence",
+    "adult_pharmacologic_evidence",
+    "human_evidence",
+    "iris_outcome",
+    "recovery",
+    "safety",
+    "key_source_ids"
+  ],
+  "outcome_matrix_requirements": {
+    "forbidden_patterns": [
+      "adult drug-induced iris lightening was (?:observed|found|demonstrated)",
+      "human (?:iris[- ]color |iris[- ]melanin )?(?:lightening|reduction) was (?:observed|found|demonstrated)",
+      "iris (?:lightening|pigment change) (?:was|is) (?:reversible|recovered)",
+      "permanent at 60 days",
+      "BACE1-sparing comparators",
+      "BACE1/BACE2 occupancy did not correlate"
+    ],
+    "required_approaches": [
+      "BACE2 constitutive knockout (mouse)",
+      "NB-360 (dual BACE1/BACE2)",
+      "Lanabecestat / AZD3293",
+      "Umibecestat / CNP520",
+      "Verubecestat / MK-8931",
+      "Compound 6 (BACE1-selective)",
+      "PF-06751979, AM-6494, elenbecestat (BACE1-selective / BACE2-sparing comparators)",
+      "BACE2-selective inhibitors (NB-109; P1-106 series)",
+      "BACE1 loss/inhibition retinal evidence (contested)",
+      "Cathepsin D off-target (class context)",
+      "PMEL rare variants (human disease)",
+      "BACE2 non-PMEL substrates (insulin receptor, VEGFR3, beta-cell/IAPP)",
+      "Alpha-methyl-tyrosine / Drago 1999",
+      "Alpha-methyl-DL-tyrosine + latanoprost / Sadiq 2022",
+      "OCA2 siRNA / US20260286365A1",
+      "Prostaglandin comparator (latanoprost)",
+      "Other pigmentation pathways (TPC2, IP3R2/melanophagy, MC1R, KIT/EDNRB)",
+      "KT-939 (skin tyrosinase inhibitor)",
+      "Nd:YAG laser benchmark (destructive)",
+      "Patents US9744237B2 and US6359001B1"
+    ],
+    "required_fragments": [
+      "not adult drug-induced iris lightening",
+      "no 9-day washout was tested",
+      "3-fold BACE1/BACE2 selectivity",
+      "No numerical iris outcome",
+      "does not establish reversal of established adult pigment",
+      "BACE1-selective / BACE2-sparing comparators",
+      "no iris chemical melanin",
+      "separate B16-F10 chemical assay",
+      "mean individual changes",
+      "p=0.099",
+      "normal retinal histology",
+      "permanence not established",
+      "2,211 randomized/2,210 treated",
+      "1,958 randomized (653 at 12 mg, 652 at 40 mg, 653 placebo)",
+      "1,957 treated",
+      "10.1126/scitranslmed.aad9704",
+      "10.1177/0192623314553804",
+      "10.1038/ncomms13042",
+      "BACE1-knockout rats had normal retinal morphology",
+      "RPE autofluorescent granules by day 5",
+      "ERG changes by day 14",
+      "outer-nuclear-layer thinning after a two-month treatment-free recovery",
+      "Post-treatment progression",
+      "normal retinal histology in BACE1-knockout mice"
+    ],
+    "row_requirements": {
+      "BACE1 loss/inhibition retinal evidence (contested)": {
+        "forbidden_patterns": [
+          "No reversal experiments; Bace1-/- pathology did not progress after 4 months of age"
+        ],
+        "required_fragments": [
+          "Cai 2012",
+          "BACE1-knockout rats had normal retinal morphology",
+          "BACE1-inhibitor rats showed RPE autofluorescent granules by day 5",
+          "ERG changes by day 14",
+          "outer-nuclear-layer thinning after a two-month treatment-free recovery",
+          "Post-treatment progression",
+          "normal retinal histology in BACE1-knockout mice",
+          "doi:10.1177/0192623314553804",
+          "doi:10.1038/ncomms13042"
+        ]
+      },
+      "NB-360 (dual BACE1/BACE2)": {
+        "forbidden_patterns": [
+          "(?<!not )adult drug-induced iris lightening",
+          "human (?:iris[- ]color |iris[- ]melanin )?(?:lightening|reduction) was (?:observed|found|demonstrated)",
+          "iris (?:lightening|pigment change) (?:was|is) (?:reversible|recovered)"
+        ],
+        "required_fragments": [
+          "not adult drug-induced iris lightening",
+          "no 9-day washout was tested",
+          "no iris recovery test"
+        ]
+      },
+      "Nd:YAG laser benchmark (destructive)": {
+        "forbidden_patterns": [
+          "permanent at 60 days"
+        ],
+        "required_fragments": [
+          "Persistent at the 60-day endpoint",
+          "permanence not established"
+        ]
+      },
+      "OCA2 siRNA / US20260286365A1": {
+        "forbidden_patterns": [
+          "\\+41\\.31% vs"
+        ],
+        "required_fragments": [
+          "39.1%",
+          "7.0%",
+          "reported mean individual changes",
+          "no iris chemical melanin",
+          "separate B16-F10 chemical assay",
+          "prophetic"
+        ]
+      },
+      "Verubecestat / MK-8931": {
+        "forbidden_patterns": [
+          "monitoring discontinuation proves safety",
+          "monitoring discontinuation proves harm"
+        ],
+        "required_fragments": [
+          "No numerical iris outcome",
+          "2,211 randomized/2,210 treated",
+          "1,958 randomized (653 at 12 mg, 652 at 40 mg, 653 placebo)",
+          "1,957 treated",
+          "10.1126/scitranslmed.aad9704"
+        ]
+      }
+    }
+  },
+  "required_mutation_cases": [
+    "knockout_drug_conflation",
+    "false_human_iris_claim",
+    "false_reversibility_claim",
+    "missing_epoch_monitoring_limitation",
+    "missing_cathepsin_d_safety",
+    "altered_source_count",
+    "altered_ledger_row",
+    "receipt_tampering",
+    "path_traversal",
+    "capitalized_false_claim",
+    "outcome_matrix_forbidden_claim",
+    "unsupported_9day_recovery",
+    "broad_human_claim",
+    "wrong_selectivity_label",
+    "laser_permanence_claim",
+    "missing_rochin_shimshek_discordance",
+    "epoch_denominator_conflation",
+    "search_log_float_count_types"
+  ],
+  "review_forbidden_patterns": [
+    "adult drug-induced iris lightening was (?:observed|found|demonstrated)",
+    "adult oral NB-360 (?:reduced|lightened) iris melanin",
+    "human (?:iris[- ]color |iris[- ]melanin )?(?:lightening|reduction) was (?:observed|found|demonstrated)",
+    "iris (?:lightening|pigment change) (?:was|is) (?:reversible|recovered)",
+    "monitoring discontinuation proves safety",
+    "monitoring discontinuation proves harm",
+    "9-day (?:exposure|treatment)[^.]{0,160}(?:did not fully recover|without full recovery|failed to recover)",
+    "\\bnot reversal of established adult pigment\\b",
+    "\\bBACE1/BACE2 occupancy did not correlate\\b",
+    "\\bpermanent at 60 days\\b",
+    "\\bno human iris outcome was found\\b",
+    "\\bBACE1-sparing comparators\\b",
+    "\\bRPE (?:normal|unchanged) across both\\b"
+  ],
+  "review_required_identifiers": [
+    "10.1073/pnas.1220748110",
+    "10.1038/srep21917",
+    "10.14283/jpad.2016.119",
+    "10.1001/jamaneurol.2019.3988",
+    "10.1186/s13195-019-0520-1",
+    "10.3233/JAD-200735",
+    "10.15252/emmm.201809316",
+    "10.1021/acs.jmedchem.1c00359",
+    "10.1093/hmg/ddy429",
+    "10.1016/j.devcel.2018.04.025",
+    "10.1172/JCI170550",
+    "10.1038/ncomms13042",
+    "9986745",
+    "10.1016/j.heliyon.2022.e11485",
+    "US20260286365A1",
+    "NCT01739348",
+    "2011-003151-20",
+    "10.1056/NEJMoa1812840",
+    "10.1002/emmm.201101084",
+    "10.1177/0192623314553804"
+  ],
+  "review_required_phrases": [
+    "This exact BACE2/PMEL iris-lightening program has not already been completed, but important components have been done.",
+    "not adult drug-induced iris lightening",
+    "reported_human_bace_iris_outcome_found=false",
+    "no reported human BACE2/PMEL/BACE-inhibitor iris-color or iris-melanin outcome was found",
+    "This is not a claim that no human iris outcome of any kind exists",
+    "no iris-specific reversibility/washout result was found",
+    "monitoring discontinuation proves neither safety nor harm",
+    "cathepsin D",
+    "RPE/retinal toxicity",
+    "Do not equate RPE morphology or retinal OCT with iris or functional safety",
+    "No reviewed record demonstrates safe reversible lightening of a pre-existing pigmented adult iris with measured color/melanin plus post-treatment recovery",
+    "n=3/group",
+    "recovery is only asserted",
+    "7/8 male and 3/6 female",
+    "n=1 vehicle/n=2 treated",
+    "3-fold BACE1/BACE2 selectivity",
+    "no numerical iris result was found",
+    "not proof of iris efficacy or absolute BACE1 specificity",
+    "no retrieved pigmentation, ocular, recovery, or clinical outcome",
+    "Both attenuate induced melanogenesis",
+    "Drago 1999",
+    "Sadiq 2022",
+    "US20260286365A1",
+    "no 9-day washout was tested",
+    "unresolved discordance",
+    "constitutive/germline",
+    "2,211 randomized/2,210 treated",
+    "1,958 randomized (653 at 12 mg, 652 at 40 mg, 653 placebo)",
+    "1,957 treated",
+    "does not establish reversal of established adult pigment",
+    "BACE1 loss/inhibition retinal evidence is contested",
+    "BACE1/BACE2 inhibition did not correlate",
+    "permanence is not established",
+    "separate B16-F10 chemical assay",
+    "reported mean individual changes",
+    "p=0.099",
+    "9.932 vs 10.287",
+    "BACE1-knockout rats with normal retinal morphology",
+    "RPE autofluorescent granules by day 5, ERG changes by day 14, and outer-nuclear-layer thinning after a two-month treatment-free recovery",
+    "normal retinal histology in BACE1-knockout mice",
+    "post-treatment progression"
+  ],
+  "schema": "reversible-iris-color-change/bace2-pmel-prior-art-policy/1",
+  "status": "BACE2_PMEL_PRIOR_ART_REVIEWED_NO_NEW_EXPERIMENTS",
+  "wave": 24,
+  "workstream_counts": {
+    "alternatives": {
+      "calls": 5,
+      "numResults": 50,
+      "record_rows": 19
+    },
+    "exact-compounds": {
+      "calls": 5,
+      "numResults": 50,
+      "record_rows": 12
+    },
+    "mechanism": {
+      "calls": 5,
+      "numResults": 50,
+      "record_rows": 12
+    },
+    "ocular-clinical": {
+      "calls": 5,
+      "numResults": 50,
+      "record_rows": 18
+    },
+    "patents-trials": {
+      "calls": 5,
+      "numResults": 40,
+      "record_rows": 13
+    },
+    "validation": {
+      "calls": 6,
+      "numResults": 40,
+      "record_rows": 6
+    }
+  }
+}

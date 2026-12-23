@@ -22,6 +22,7 @@ import verify_wave_receipts as mod
 WAVE20_RECEIPT_SHA256 = "16b9a3fd2d19e329c80cbef95d4a33e49d7701fa7931efde930521682352cc26"
 WAVE22_RECEIPT_SHA256 = "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76"
 WAVE23_RECEIPT_SHA256 = "2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b"
+WAVE24_RECEIPT_SHA256 = "5033ce94482ba827e2eec72bcec400e7ba15a1926dc9815656978b843c73a91b"
 
 
 def _write_synthetic_run(
@@ -504,6 +505,56 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         bad_specs[0]["receipt_sha256"] = "0" * 64
         with mock.patch.object(mod, "ADDITIVE_WAVE23_ASSAY_READINESS_SPECS", tuple(bad_specs)):
             bad = mod.verify_additive_wave23_assay_readiness(ANALYSIS_DIR, REPO_ROOT)
+        self.assertFalse(bad["ok"])
+        self.assertFalse(bad["dossiers"][0]["hash_matches"])
+        self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
+
+    def test_additive_wave24_prior_art_lane(self) -> None:
+        spec = mod.ADDITIVE_WAVE24_PRIOR_ART_SPECS[0]
+        self.assertEqual(spec["name"], "bace2_pmel_prior_art")
+        self.assertEqual(spec["dossier"], "research/bace2-pmel-prior-art-2026-12-22")
+        self.assertEqual(spec["verifier"], "verify_bace2_pmel_prior_art.py")
+        self.assertEqual(spec["receipt_sha256"], WAVE24_RECEIPT_SHA256)
+        receipt_path = REPO_ROOT / spec["dossier"] / "receipt.json"
+        self.assertEqual(hashlib.sha256(receipt_path.read_bytes()).hexdigest(), spec["receipt_sha256"])
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt["status"], "BACE2_PMEL_PRIOR_ART_REVIEWED_NO_NEW_EXPERIMENTS")
+        self.assertTrue(receipt["direct_genetic_mouse_iris_evidence"])
+        self.assertFalse(receipt["adult_pharmacologic_iris_lightening_found"])
+        self.assertFalse(receipt["reported_human_bace_iris_outcome_found"])
+        self.assertIn("BACE2/PMEL/BACE-inhibitor", receipt["claim_flag_definitions"]["reported_human_bace_iris_outcome_found"])
+        self.assertFalse(receipt["iris_reversibility_found"])
+        self.assertEqual(receipt["new_experiments"], 0)
+        self.assertEqual(receipt["purchases"], 0)
+        self.assertEqual(receipt["animal_work"], 0)
+        self.assertEqual(receipt["counts"]["total_exa_calls"], 31)
+        self.assertEqual(receipt["counts"]["total_numResults"], 280)
+        self.assertEqual(receipt["counts"]["unique_retained_evidence_records"], 51)
+        self.assertEqual(hashlib.sha256((ANALYSIS_DIR / "bace-assay-readiness-run-2026-12-22" / "receipt.json").read_bytes()).hexdigest(), WAVE23_RECEIPT_SHA256)
+        wave_text = (REPO_ROOT / ".github/workflows/wave-analysis-checks.yml").read_text(encoding="utf-8")
+        self.assertIn("wave24-bace2-pmel-prior-art-2026-12-22", wave_text)
+        workflow_text = (REPO_ROOT / ".github/workflows/bace2-pmel-prior-art.yml").read_text(encoding="utf-8")
+        self.assertIn("fetch-depth: 0", workflow_text)
+        result = self.committed_success()
+        self.assertTrue(result["ok"], msg=result["errors"])
+        self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
+        self.assertIn("bace2-pmel-prior-art-2026-12-22", result["historical_count_exclusion"]["excluded_from_historical_counts"])
+        self.assertEqual(result["historical_count_exclusion"]["additive_wave24_prior_art_receipts"], ["research/bace2-pmel-prior-art-2026-12-22/receipt.json"])
+        self.assertEqual(result["historical_wave24_prior_art_excluded_from_legacy_counters"], ["research/bace2-pmel-prior-art-2026-12-22"])
+        self.assertIn("Wave15-24", result["historical_count_exclusion"]["reason"])
+        unified_source = (ANALYSIS_DIR / "verify_wave_receipts.py").read_text(encoding="utf-8")
+        self.assertIn("additive Wave15-24 lanes", unified_source)
+        self.assertNotIn("Wave15-23", unified_source)
+        lane = result["additive_wave24_prior_art"]
+        self.assertTrue(lane["ok"], msg=lane["errors"])
+        self.assertEqual(len(lane["dossiers"]), 1)
+        self.assertTrue(lane["dossiers"][0]["hash_matches"])
+        self.assertTrue(lane["dossiers"][0]["verifier_ok"])
+        self.assertEqual(lane["dossiers"][0]["verifier_returncode"], 0)
+        bad_specs = copy.deepcopy(mod.ADDITIVE_WAVE24_PRIOR_ART_SPECS)
+        bad_specs[0]["receipt_sha256"] = "0" * 64
+        with mock.patch.object(mod, "ADDITIVE_WAVE24_PRIOR_ART_SPECS", tuple(bad_specs)):
+            bad = mod.verify_additive_wave24_prior_art(ANALYSIS_DIR, REPO_ROOT)
         self.assertFalse(bad["ok"])
         self.assertFalse(bad["dossiers"][0]["hash_matches"])
         self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
