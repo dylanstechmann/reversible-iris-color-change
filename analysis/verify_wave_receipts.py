@@ -1085,8 +1085,8 @@ def verify_all_wave_receipts(
     # Explicitly exclude additive dossiers from the historical Wave 1-9 counts
     # (14 runs / 85 outputs / 21 tracked input pins). These dossiers have their
     # own standalone verifiers and receipts and are verified separately in the
-    # additive Wave15-24 lanes below.
-    additive_receipts_outside_unified = {'bace-pair-readiness-run-2026-12-15', 'bace-verubecestat-redocking-run-2026-12-15', 'bace-receptor-state-policy-run-2026-12-16', 'bace-template-feasibility-run-2026-12-16', 'bace-expanded-donor-run-2026-12-16', 'bace-human-iris-expression-run-2026-12-17', 'bace-esmfold2-hypotheses-run-2026-12-17', 'bace-esmfold2-refinement-run-2026-12-17', 'bace2-donor-census-run-2026-12-18', 'bace-missing-segment-envelope-run-2026-12-18', 'bace2-raw-state-audit-run-2026-12-19', 'bace2-experimental-state-geometry-run-2026-12-21', 'bace-compound-triage-run-2026-12-22', 'bace-assay-readiness-run-2026-12-22', 'bace2-pmel-prior-art-2026-12-22'}
+    # additive Wave15-25 lanes below.
+    additive_receipts_outside_unified = {'bace-pair-readiness-run-2026-12-15', 'bace-verubecestat-redocking-run-2026-12-15', 'bace-receptor-state-policy-run-2026-12-16', 'bace-template-feasibility-run-2026-12-16', 'bace-expanded-donor-run-2026-12-16', 'bace-human-iris-expression-run-2026-12-17', 'bace-esmfold2-hypotheses-run-2026-12-17', 'bace-esmfold2-refinement-run-2026-12-17', 'bace2-donor-census-run-2026-12-18', 'bace-missing-segment-envelope-run-2026-12-18', 'bace2-raw-state-audit-run-2026-12-19', 'bace2-experimental-state-geometry-run-2026-12-21', 'bace-compound-triage-run-2026-12-22', 'bace-assay-readiness-run-2026-12-22', 'bace2-pmel-prior-art-2026-12-22', 'iris-reversal-power-run-2026-12-23'}
     receipt_paths = sorted(path for path in analysis_dir.glob(glob_pattern) if path.parent.name not in additive_receipts_outside_unified)
     errors: list[str] = []
     if len(receipt_paths) < min_runs:
@@ -1170,7 +1170,7 @@ def verify_all_wave_receipts(
         "historical_counts": {"runs": 14, "outputs": 85, "tracked_input_pins": 21},
         "historical_count_exclusion": {
             "excluded_from_historical_counts": sorted(additive_receipts_outside_unified),
-            "reason": "Additive dossiers have standalone verifiers and separate receipts; they are excluded from the historical Wave 1-9 14/85/21 counts and verified in their respective additive Wave15-24 lanes.",
+            "reason": "Additive dossiers have standalone verifiers and separate receipts; they are excluded from the historical Wave 1-9 14/85/21 counts and verified in their respective additive Wave15-25 lanes.",
             "additive_wave15_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE15_SPECS],
             "additive_wave16_refinement_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE16_REFINEMENT_SPECS],
             "additive_wave17_donor_census_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE17_DONOR_CENSUS_SPECS],
@@ -1216,7 +1216,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--min-runs", type=int, default=14)
     parser.add_argument("--check-explorer", action="store_true")
     parser.add_argument("--skip-additive", "--skip-additive-wave15", dest="skip_additive", action="store_true",
-                        help="Skip all additive Wave15-24 lanes; --skip-additive-wave15 is retained as a compatibility alias.")
+                        help="Skip all additive Wave15-25 lanes; --skip-additive-wave15 is retained as a compatibility alias.")
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args(argv)
 

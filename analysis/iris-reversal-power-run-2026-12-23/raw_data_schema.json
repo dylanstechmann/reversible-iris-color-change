@@ -1,0 +1,434 @@
+{
+  "$id": "reversible-iris-color-change/iris-reversal-raw-data-schema/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Raw data contract supporting donor-arm-time technical aggregation, new-synthesis measurement, LOQ censoring, viability gates, paired analysis, and distinction of destructive melanin sampling from repeated optical measures.",
+  "properties": {
+    "arms": {
+      "items": {
+        "properties": {
+          "arm_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "arm_type": {
+            "enum": [
+              "vehicle",
+              "test_article",
+              "positive_control",
+              "untreated"
+            ]
+          },
+          "blinded_code": {
+            "type": "string"
+          },
+          "randomization_block": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "arm_id",
+          "arm_type"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "donors": {
+      "items": {
+        "properties": {
+          "donor_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "pair_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "specimens": {
+            "items": {
+              "properties": {
+                "specimen_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "specimen_type": {
+                  "enum": [
+                    "eye",
+                    "iris_explant",
+                    "cell_culture",
+                    "other"
+                  ]
+                },
+                "within_donor_role": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "specimen_id",
+                "specimen_type"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "donor_id"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "measurements": {
+      "items": {
+        "properties": {
+          "arm_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "assay_gate": {
+            "enum": [
+              "pass",
+              "fail",
+              "not_applicable"
+            ]
+          },
+          "batch_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "censoring": {
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "below_loq"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "loq",
+                    "analysis_rule"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "above_uloq"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "uloq",
+                    "analysis_rule"
+                  ]
+                }
+              }
+            ],
+            "properties": {
+              "analysis_rule": {
+                "type": "string"
+              },
+              "imputed": {
+                "const": false
+              },
+              "loq": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "original_value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "observed",
+                  "below_loq",
+                  "above_uloq"
+                ]
+              },
+              "uloq": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "status",
+              "imputed"
+            ],
+            "type": "object"
+          },
+          "destructive_sampling_event": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "donor_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "endpoint_family": {
+            "enum": [
+              "melanin_mass",
+              "color",
+              "new_synthesis",
+              "viability",
+              "assay_qc"
+            ]
+          },
+          "endpoint_metric": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "exclusion_flag": {
+            "type": "boolean"
+          },
+          "exclusion_reason": {
+            "type": "string"
+          },
+          "instrument_id": {
+            "type": "string"
+          },
+          "measurement_mode": {
+            "enum": [
+              "destructive_melanin_mass",
+              "repeated_optical",
+              "biochemical",
+              "viability_assay",
+              "qc_assay"
+            ]
+          },
+          "melanogenesis_active_system_verified": {
+            "type": "boolean"
+          },
+          "new_synthesis_control_arm_id": {
+            "type": "string"
+          },
+          "new_synthesis_marker": {
+            "type": "string"
+          },
+          "new_synthesis_window": {
+            "type": "string"
+          },
+          "operator_id": {
+            "type": "string"
+          },
+          "optical_repeat_visit": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "plate_id": {
+            "type": "string"
+          },
+          "raw_file_reference": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "replicate_group_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "signed_coordinate": {
+            "enum": [
+              "Lstar",
+              "astar",
+              "bstar",
+              "log_ratio_reduction",
+              "synthesis_reduction",
+              "not_applicable"
+            ]
+          },
+          "specimen_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "technical_unit_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "technical_unit_type": {
+            "enum": [
+              "well",
+              "image",
+              "explant_core",
+              "technical_replicate",
+              "assay_replicate"
+            ]
+          },
+          "timepoint": {
+            "enum": [
+              "baseline",
+              "end_of_exposure",
+              "washout",
+              "vehicle_baseline",
+              "vehicle_end_of_exposure",
+              "vehicle_washout"
+            ]
+          },
+          "unit": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "viability_gate": {
+            "enum": [
+              "pass",
+              "fail",
+              "not_applicable"
+            ]
+          }
+        },
+        "required": [
+          "donor_id",
+          "arm_id",
+          "timepoint",
+          "endpoint_family",
+          "endpoint_metric",
+          "value",
+          "unit",
+          "batch_id",
+          "technical_unit_type",
+          "technical_unit_id",
+          "measurement_mode",
+          "censoring"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "pairing": {
+      "properties": {
+        "donor_level_contrast_direction": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "max_technical_units_per_donor_arm_time": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "pairing_key": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "within_donor": {
+          "const": true
+        }
+      },
+      "required": [
+        "pairing_key",
+        "donor_level_contrast_direction"
+      ],
+      "type": "object"
+    },
+    "protocol_inputs": {
+      "properties": {
+        "attrition_plan": {
+          "description": "Prespecified donor attrition handling and missing-data rule.",
+          "type": "string"
+        },
+        "loq_policy": {
+          "description": "Prespecified LOQ censoring and reporting rule; no silent imputation.",
+          "type": "string"
+        },
+        "thresholds": {
+          "description": "Owner/protocol prespecified threshold slots matching decision_rule.json; no defaults.",
+          "type": "object"
+        },
+        "viability_margin": {
+          "description": "Owner/protocol prespecified and validated viability gate margin; no universal threshold.",
+          "type": "string"
+        },
+        "washout_duration": {
+          "description": "Prespecified washout schedule and rationale.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "thresholds",
+        "viability_margin",
+        "loq_policy",
+        "washout_duration",
+        "attrition_plan"
+      ],
+      "type": "object"
+    },
+    "protocol_version": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "randomization": {
+      "properties": {
+        "allocation_method": {
+          "type": "string"
+        },
+        "blinding_level": {
+          "enum": [
+            "open_label",
+            "single_blind",
+            "double_blind",
+            "blinded_reviewer"
+          ]
+        },
+        "blocking_factors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sequence_generated_before_exposure": {
+          "type": "boolean"
+        },
+        "unblinding_date_recorded": {
+          "type": "boolean"
+        },
+        "unit": {
+          "enum": [
+            "donor",
+            "eye",
+            "explant",
+            "well"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "reversible-iris-color-change/iris-reversal-raw-data/1"
+    },
+    "study_id": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "study_id",
+    "donors",
+    "arms",
+    "measurements"
+  ],
+  "title": "Wave25 iris reversal donor-arm-time raw data schema",
+  "type": "object",
+  "x-aggregation-rule": "Aggregate technical units within donor_id x arm x timepoint x endpoint_metric x specimen_id before computing one donor-level paired contrast; technical replicates never increment donor n.",
+  "x-experimental-unit": "donor",
+  "x-technical-units-are-not-independent-donors": true
+}

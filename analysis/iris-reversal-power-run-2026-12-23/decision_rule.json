@@ -1,0 +1,70 @@
+{
+  "attenuation_requires_measured_new_synthesis": true,
+  "attenuation_requires_verified_active_system": true,
+  "categories": {
+    "attenuation_only": "In a verified melanogenesis-active system, new synthesis is meaningfully lower than its vehicle/control while baseline-to-EOT net pigment reduction is TOST-equivalent to no net reduction. Missing new-synthesis measurement or unverified melanogenesis-active system makes attenuation indeterminate.",
+    "indeterminate": "Every other pattern, including wide or discordant CIs, failed positive-control/viability/LOQ/assay gates, missing synthesis evidence for attenuation, missing washout, forbidden unsigned metrics, or unspecified thresholds.",
+    "partially_reversible_net_reduction": "EOT and washout residual net reductions both remain meaningful, and recovery from EOT to washout is meaningfully positive by CI.",
+    "persistent_net_reduction": "EOT and washout residual net reductions remain meaningful, and meaningful recovery is ruled out by CI upper bound below the prespecified recovery meaningful threshold, not by a nonsignificant trend.",
+    "reversible_net_reduction": "Vehicle-adjusted EOT net reduction exceeds the prespecified meaningful threshold with CI lower bound above threshold, and post-washout residual reduction is positively TOST-equivalent to baseline within the prespecified margin, with viability and assay gates passing at relevant times."
+  },
+  "co_primary_requires_melanin_color_concordance": true,
+  "co_primary_rule": "If melanin and color are both designated co-primary, both must be non-indeterminate and return the same category or the final category is indeterminate with discordance reported. Otherwise classify by the prespecified primary and report any secondary discordance.",
+  "evaluation_order": [
+    "fail_closed_validate_rule_thresholds_gates_and_endpoint_design",
+    "classify_eot_equivalent_to_no_net_reduction_with_synthesis_evidence_as_attenuation_only_or_indeterminate",
+    "require_meaningful_eot_net_reduction_for_net_reduction_categories",
+    "require_washout_for_net_reduction_categories",
+    "classify_washout_tost_equivalent_to_baseline_as_reversible_net_reduction",
+    "require_meaningful_washout_residual_and_classify_recovery_ci_as_partial_persistent_or_indeterminate",
+    "require_co_primary_melanin_color_concordance_when_both_designated_else_classify_by_primary_and_report_discordance"
+  ],
+  "experimental_unit": "donor",
+  "fail_closed": true,
+  "forbidden_primary_metrics": [
+    "DeltaE00",
+    "deltaE00",
+    "delta_e_00",
+    "unsigned_DeltaE00",
+    "color_difference_unsigned"
+  ],
+  "mislabeling_correction": "Full return to baseline after a demonstrated end-of-exposure net reduction is `reversible_net_reduction`, NOT `attenuation_only`.",
+  "no_default_thresholds": true,
+  "p_value_nonsignificance_is_not_recovery": true,
+  "persistent_must_rule_out_meaningful_recovery_by_ci": true,
+  "recovery_requires_tost_equivalence": true,
+  "required_gates": [
+    "positive_control",
+    "viability",
+    "loq",
+    "assay"
+  ],
+  "required_input_context": {
+    "experimental_unit": "donor",
+    "paired": true,
+    "vehicle_adjusted": true
+  },
+  "schema": "reversible-iris-color-change/reversal-decision-rule/1",
+  "signed_color_coordinate_policy": "Do not apply ratio-scale log-ratio formulas to unsigned DeltaE00; use a prespecified signed coordinate such as L* or mark color power non-estimable.",
+  "synthesis_comparator": "Verified melanogenesis-active system with new synthesis measured against vehicle/control; missing synthesis or unverified active system makes attenuation indeterminate.",
+  "threshold_notes": {
+    "eot_meaningful_reduction": "Net baseline-to-end-of-exposure reduction (vehicle-adjusted, positive means reduction) that is scientifically/medically meaningful; owner prespecifies.",
+    "eot_no_reduction_equivalence_margin": "Positive TOST equivalence margin around zero EOT net reduction used for attenuation_only; must be below eot_meaningful_reduction; owner prespecifies.",
+    "recovery_meaningful_threshold": "Prespecified meaningful positive recovery from EOT to washout; CI lower above this is meaningful recovery, CI upper below this rules out meaningful recovery; owner prespecifies.",
+    "synthesis_meaningful_lower": "Prespecified meaningful reduction in new synthesis versus vehicle/control (positive means lower synthesis); owner prespecifies.",
+    "washout_equivalence_margin": "Positive TOST equivalence margin around zero post-washout residual reduction used for reversible_net_reduction; must be below washout_meaningful_reduction; owner prespecifies.",
+    "washout_meaningful_reduction": "Post-washout residual baseline reduction that is still meaningful; owner prespecifies."
+  },
+  "threshold_slots": {
+    "eot_meaningful_reduction": "owner_protocol_input",
+    "eot_no_reduction_equivalence_margin": "owner_protocol_input",
+    "recovery_meaningful_threshold": "owner_protocol_input",
+    "synthesis_meaningful_lower": "owner_protocol_input",
+    "washout_equivalence_margin": "owner_protocol_input",
+    "washout_meaningful_reduction": "owner_protocol_input"
+  },
+  "threshold_source": "owner_protocol_input_required",
+  "version": 1,
+  "viability_margin_source": "owner_protocol_input_validated_no_universal_threshold",
+  "wave": 25
+}
