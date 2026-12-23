@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import math
 import shutil
@@ -17,6 +18,7 @@ if str(ANALYSIS) not in sys.path:
     sys.path.insert(0, str(ANALYSIS))
 
 import iris_reversal_power as irp
+import verify_iris_reversal_power as wave25_verifier
 
 DOSSIER = REPO_ROOT / "analysis/iris-reversal-power-run-2026-12-23"
 DECISION_RULE_PATH = DOSSIER / "decision_rule.json"
@@ -593,6 +595,15 @@ class ArtifactContentTests(unittest.TestCase):
         self.assertIn("TOST estimate", rule["tost_consistency_rule"])
         self.assertIn("recovery_from_eot", rule["recovery_identity_rule"])
         self.assertEqual(rule["gate_timepoints"], ["baseline", "end_of_exposure", "washout"])
+        for name, spec in wave25_verifier.EXPECTED_PRIOR_RECORDED.items():
+            self.assertEqual(receipt["linked_prior_artifacts"][name], spec)
+        for name, spec in wave25_verifier.EXPECTED_PRIOR_CURRENT.items():
+            path = REPO_ROOT / spec["path"]
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), spec["sha256"], name)
+        self.assertEqual(
+            hashlib.sha256((REPO_ROOT / "research/bace2-pmel-prior-art-2026-12-22/receipt.json").read_bytes()).hexdigest(),
+            "3d5c1261c53d7957192b0e461bd095068497e8b26a5a4d89af334b015ba7fbae",
+        )
 
     def test_deterministic_regeneration_across_available_interpreters(self) -> None:
         interpreters = [sys.executable]
@@ -619,13 +630,7 @@ class ArtifactContentTests(unittest.TestCase):
         for exe in usable:
             with tempfile.TemporaryDirectory() as tmp:
                 target = Path(tmp) / "fresh"
-                proc = subprocess.run(
-                    [exe, "-B", str(REPO_ROOT / "analysis/build_iris_reversal_power.py"), "--out-dir", str(target)],
-                    cwd=REPO_ROOT,
-                    capture_output=True,
-                    text=True,
-                    check=False,
-                )
+                proc = wave25_verifier.run_builder_with_recorded_prior_anchors(exe, REPO_ROOT, target)
                 self.assertEqual(proc.returncode, 0, proc.stderr)
                 generated.append({name: (target / name).read_bytes() for name in names})
         for name in names:

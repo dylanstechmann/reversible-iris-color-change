@@ -67,7 +67,7 @@ EXPECTED_ANCHOR_IDS = {
     "hou_2025",
     "shimshek_2016",
 }
-EXPECTED_PRIOR = {
+EXPECTED_PRIOR_RECORDED = {
     "wave24_review": {
         "path": "research/bace2-pmel-prior-art-2026-12-22/PRIOR_ART_REVIEW.md",
         "sha256": "1410f529aeffe529f59638f96bad70748a751178d67e74337a891e21d4c59f92",
@@ -85,6 +85,25 @@ EXPECTED_PRIOR = {
         "sha256": "2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b",
     },
 }
+EXPECTED_PRIOR_CURRENT = {
+    "wave24_review": {
+        "path": "research/bace2-pmel-prior-art-2026-12-22/PRIOR_ART_REVIEW.md",
+        "sha256": "1410f529aeffe529f59638f96bad70748a751178d67e74337a891e21d4c59f92",
+    },
+    "wave24_receipt": {
+        "path": "research/bace2-pmel-prior-art-2026-12-22/receipt.json",
+        "sha256": "3d5c1261c53d7957192b0e461bd095068497e8b26a5a4d89af334b015ba7fbae",
+    },
+    "wave23_readiness_packet": {
+        "path": "analysis/bace-assay-readiness-run-2026-12-22/readiness_packet.md",
+        "sha256": "f6d14d8cdd18a8d638144dba546720c229a48dcaba13d24d978e9703e64bbc13",
+    },
+    "wave23_receipt": {
+        "path": "analysis/bace-assay-readiness-run-2026-12-22/receipt.json",
+        "sha256": "f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182",
+    },
+}
+HISTORICAL_PRIOR_COMMIT = BASE_COMMIT
 EXPECTED_ACCOUNTING = {
     "reviewed_assay_measurement_result_slots": 421,
     "reviewed_statistical_result_slots": 95,
@@ -149,7 +168,7 @@ def verify_policy_file(path: Path) -> list[str]:
     for key, value in EXPECTED_ACCOUNTING.items():
         if accounting.get(key) != value or (type(value) is bool and type(accounting.get(key)) is not bool):
             errors.append(f"policy accounting mismatch: {key}")
-    for key, spec in EXPECTED_PRIOR.items():
+    for key, spec in EXPECTED_PRIOR_RECORDED.items():
         if policy.get("prior_links", {}).get(key) != spec:
             errors.append(f"policy prior link mismatch: {key}")
     return errors
@@ -738,17 +757,18 @@ def verify_receipt_content(receipt: Any, dossier: Path, repo_root: Path) -> list
     if decision.get("p_value_nonsignificance_is_not_recovery") is not True:
         errors.append("receipt must state p>0.05 is not recovery")
     prior = receipt.get("linked_prior_artifacts", {})
-    for name, expected in EXPECTED_PRIOR.items():
-        actual_path = expected["path"]
+    for name, recorded in EXPECTED_PRIOR_RECORDED.items():
+        current = EXPECTED_PRIOR_CURRENT[name]
+        actual_path = current["path"]
         actual_file = repo_root / actual_path
         if not actual_file.is_file():
             errors.append(f"linked prior artifact missing: {actual_path}")
             continue
         actual_sha = sha256_file(actual_file)
-        if actual_sha != expected["sha256"]:
-            errors.append(f"linked prior artifact changed: {actual_path}")
-        if prior.get(name) != {"path": actual_path, "sha256": expected["sha256"]}:
-            errors.append(f"receipt linked prior mismatch: {name}")
+        if actual_sha != current["sha256"]:
+            errors.append(f"refreshed main prior artifact pin mismatch: {actual_path}")
+        if prior.get(name) != {"path": recorded["path"], "sha256": recorded["sha256"]}:
+            errors.append(f"receipt recorded prior link mismatch: {name}")
     historical = receipt.get("historical_preservation", {})
     if historical.get("prior_receipts_and_packets_unchanged") is not True or historical.get("no_prior_receipt_modified") is not True:
         errors.append("receipt historical preservation flags mismatch")
@@ -797,6 +817,53 @@ def verify_receipt_content(receipt: Any, dossier: Path, repo_root: Path) -> list
     return errors
 
 
+def _historical_prior_bytes(repo_root: Path, rel: str, expected_sha: str) -> bytes:
+    live = repo_root / rel
+    if live.is_file():
+        data = live.read_bytes()
+        if sha256_bytes(data) == expected_sha:
+            return data
+    proc = subprocess.run(
+        ["git", "-C", str(repo_root), "show", f"{HISTORICAL_PRIOR_COMMIT}:{rel}"],
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"cannot materialize recorded prior anchor {rel} from {HISTORICAL_PRIOR_COMMIT}")
+    data = proc.stdout
+    if sha256_bytes(data) != expected_sha:
+        raise RuntimeError(f"historical prior anchor hash mismatch for {rel}")
+    return data
+
+
+def run_builder_with_recorded_prior_anchors(
+    interpreter: str,
+    repo_root: Path,
+    out_dir: Path,
+    timeout_seconds: int = 300,
+) -> subprocess.CompletedProcess[str]:
+    repo_root = Path(repo_root).resolve()
+    out_dir = Path(out_dir).resolve()
+    with tempfile.TemporaryDirectory(prefix="wave25-regen-scaffold-") as temporary:
+        scaffold = Path(temporary)
+        for rel in (POLICY_REL, MODULE_REL, BUILDER_REL):
+            destination = scaffold / rel
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(repo_root / rel, destination)
+        for spec in EXPECTED_PRIOR_RECORDED.values():
+            destination = scaffold / spec["path"]
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(_historical_prior_bytes(repo_root, spec["path"], spec["sha256"]))
+        return subprocess.run(
+            [str(interpreter), "-B", str(scaffold / BUILDER_REL), "--out-dir", str(out_dir)],
+            cwd=scaffold,
+            capture_output=True,
+            text=True,
+            timeout=timeout_seconds,
+            check=False,
+        )
+
+
 def verify_regeneration(repo_root: Path, dossier: Path) -> list[str]:
     errors: list[str] = []
     builder = repo_root / BUILDER_REL
@@ -804,13 +871,7 @@ def verify_regeneration(repo_root: Path, dossier: Path) -> list[str]:
         return [f"builder missing: {builder}"]
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp) / "fresh"
-        proc = subprocess.run(
-            [sys.executable, "-B", str(builder), "--out-dir", str(target)],
-            cwd=repo_root,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+        proc = run_builder_with_recorded_prior_anchors(sys.executable, repo_root, target)
         if proc.returncode != 0:
             return [f"deterministic regeneration failed: {proc.stderr.strip() or proc.stdout.strip()}"]
         fresh_files = sorted(str(path.relative_to(target)) for path in target.rglob("*") if path.is_file())
