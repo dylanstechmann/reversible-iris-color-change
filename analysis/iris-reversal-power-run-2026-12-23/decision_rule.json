@@ -24,14 +24,25 @@
   "forbidden_primary_metrics": [
     "DeltaE00",
     "deltaE00",
+    "delta-e00",
+    "delta_e00",
     "delta_e_00",
+    "ΔE00",
+    "ΔE_00",
     "unsigned_DeltaE00",
     "color_difference_unsigned"
+  ],
+  "gate_rule": "Every required gate must include passed=true and explicit baseline, end_of_exposure, and washout entries that are all true. Baseline-only or missing timepoint gates are indeterminate.",
+  "gate_timepoints": [
+    "baseline",
+    "end_of_exposure",
+    "washout"
   ],
   "mislabeling_correction": "Full return to baseline after a demonstrated end-of-exposure net reduction is `reversible_net_reduction`, NOT `attenuation_only`.",
   "no_default_thresholds": true,
   "p_value_nonsignificance_is_not_recovery": true,
   "persistent_must_rule_out_meaningful_recovery_by_ci": true,
+  "recovery_identity_rule": "recovery_from_eot must equal eot_net_reduction - washout_residual_reduction on the same donor-level scale within 1e-6 absolute / 1e-9 relative tolerance; contradictory triples are indeterminate.",
   "recovery_requires_tost_equivalence": true,
   "required_gates": [
     "positive_control",
@@ -64,6 +75,7 @@
     "washout_meaningful_reduction": "owner_protocol_input"
   },
   "threshold_source": "owner_protocol_input_required",
+  "tost_consistency_rule": "TOST estimate must match the contrast estimate within 1e-6 absolute / 1e-9 relative tolerance, lie inside the TOST CI, and the TOST CI must lie inside the contrast CI. The contrast 95% CI itself must lie inside the prespecified equivalence margin; otherwise the result is indeterminate.",
   "version": 1,
   "viability_margin_source": "owner_protocol_input_validated_no_universal_threshold",
   "wave": 25

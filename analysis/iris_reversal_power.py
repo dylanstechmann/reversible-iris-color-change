@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import math
+import re
+import unicodedata
 from pathlib import Path
 from statistics import NormalDist
 from typing import Any, Iterable, Mapping, Sequence
@@ -30,19 +32,43 @@ REQUIRED_GATES = (
     "assay",
 )
 FORBIDDEN_PRIMARY_METRICS = (
-    "deltae00",
+    "DeltaE00",
+    "deltaE00",
+    "delta-e00",
     "delta_e00",
     "delta_e_00",
-    "deltæ00",
-    "unsigned_deltae00",
+    "delta e00",
+    "ΔE00",
+    "ΔE_00",
+    "unsigned_DeltaE00",
     "color_difference_unsigned",
 )
+GATE_TIMEPOINTS = ("baseline", "end_of_exposure", "washout")
+PUBLISHED_FLOAT_DECIMALS = 4
+PUBLISHED_FLOAT_TOLERANCE = 0.5 * 10.0 ** (-PUBLISHED_FLOAT_DECIMALS)
+RECOVERY_IDENTITY_ABS_TOL = 1e-6
+RECOVERY_IDENTITY_REL_TOL = 1e-9
+TOST_CONSISTENCY_ABS_TOL = 1e-6
+TOST_CONSISTENCY_REL_TOL = 1e-9
 RULE_SCHEMA = "reversible-iris-color-change/reversal-decision-rule/1"
 PAYLOAD_SCHEMA = "reversible-iris-color-change/reversal-decision-input/1"
 
 
 class RuleValidationError(ValueError):
     """Raised when the machine-readable decision rule is structurally invalid."""
+
+
+def normalize_metric_name(metric: Any) -> str:
+    if not isinstance(metric, str):
+        return ""
+    text = unicodedata.normalize("NFKC", metric)
+    text = text.replace("Δ", "delta").replace("δ", "delta")
+    return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+
+def round_published(value: float, decimals: int = PUBLISHED_FLOAT_DECIMALS) -> float:
+    rounded = float(round(float(value), decimals))
+    return 0.0 if rounded == 0.0 else rounded
 
 
 def _require_positive_finite(name: str, value: Any) -> float:
@@ -310,8 +336,10 @@ def build_sensitivity_grid(
                 "donors": donor_count,
                 "paired_sd": sd_value,
                 "unit": unit_label,
-                "normal_approx_mde": approx_mde,
-                "normal_approx_mde_conventional_reduction_percent": mde_to_conventional_reduction(approx_mde),
+                "normal_approx_mde": round_published(approx_mde),
+                "normal_approx_mde_conventional_reduction_percent": round_published(
+                    mde_to_conventional_reduction(approx_mde)
+                ),
                 "normal_approx_sample_size_for_observed_delta_not_applicable": "not_estimable",
                 "technical_replicates_increment_donor_n": False,
                 "assumption_only": True,
@@ -319,11 +347,11 @@ def build_sensitivity_grid(
             }
             if scipy_available():
                 exact_mde = exact_noncentral_t_mde(sd_value, donor_count, alpha, power)
-                row["exact_noncentral_t_mde"] = exact_mde
-                row["exact_noncentral_t_mde_conventional_reduction_percent"] = (
+                row["exact_noncentral_t_mde"] = round_published(exact_mde)
+                row["exact_noncentral_t_mde_conventional_reduction_percent"] = round_published(
                     mde_to_conventional_reduction(exact_mde)
                 )
-                row["exact_minus_approx_mde"] = exact_mde - approx_mde
+                row["exact_minus_approx_mde"] = round_published(exact_mde - approx_mde)
             else:
                 row["exact_noncentral_t_mde"] = "not_available_scipy_missing"
                 row["method_label"] = "normal_approximation_only"
@@ -387,7 +415,8 @@ def _validate_rule(rule: Any) -> dict[str, Any]:
     forbidden = rule.get("forbidden_primary_metrics")
     if not isinstance(forbidden, list) or not forbidden:
         raise RuleValidationError("forbidden_primary_metrics must be a non-empty list")
-    if any(metric.lower() not in FORBIDDEN_PRIMARY_METRICS for metric in forbidden):
+    canonical_forbidden = {normalize_metric_name(metric) for metric in FORBIDDEN_PRIMARY_METRICS}
+    if any(normalize_metric_name(metric) not in canonical_forbidden for metric in forbidden):
         raise RuleValidationError("forbidden_primary_metrics contains an unknown metric")
     if rule.get("attenuation_requires_verified_active_system") is not True:
         raise RuleValidationError("attenuation must require a verified melanogenesis-active system")
@@ -424,26 +453,23 @@ def load_decision_rule(path: str | Path) -> dict[str, Any]:
 
 
 def _gate_passed(value: Any) -> bool:
-    if value is True:
-        return True
-    if isinstance(value, dict):
-        if value.get("passed") is not True:
-            return False
-        checks = value.get("timepoints")
-        if checks is None:
-            return True
-        if not isinstance(checks, dict) or not checks:
-            return False
-        return all(item is True for item in checks.values())
-    return False
+    if not isinstance(value, dict) or value.get("passed") is not True:
+        return False
+    checks = value.get("timepoints")
+    if not isinstance(checks, dict):
+        return False
+    if any(checks.get(timepoint) is not True for timepoint in GATE_TIMEPOINTS):
+        return False
+    return all(item is True for item in checks.values())
 
 
 def _metric_is_forbidden(metric: Any, forbidden_metrics: Sequence[str]) -> bool:
-    if not isinstance(metric, str) or not metric:
+    if not isinstance(metric, str) or not metric.strip():
         return True
-    normalized = metric.strip().lower().replace(" ", "_")
-    forbidden_normalized = {item.lower().replace(" ", "_") for item in forbidden_metrics}
-    return normalized in forbidden_normalized or normalized in FORBIDDEN_PRIMARY_METRICS
+    normalized = normalize_metric_name(metric)
+    forbidden_normalized = {normalize_metric_name(item) for item in forbidden_metrics}
+    canonical_forbidden = {normalize_metric_name(item) for item in FORBIDDEN_PRIMARY_METRICS}
+    return normalized in forbidden_normalized or normalized in canonical_forbidden
 
 
 def _metric_family(metric: str) -> str:
@@ -471,20 +497,42 @@ def _contrast(payload_contrast: Any, name: str) -> tuple[dict[str, float] | None
     return {"estimate": estimate, "ci_low": ci_low, "ci_high": ci_high}, None
 
 
-def _tost_equivalent(tost: Any, name: str, required_margin: float) -> tuple[bool, str | None]:
+def _tost_equivalent(
+    tost: Any,
+    name: str,
+    required_margin: float,
+    contrast: Mapping[str, float],
+) -> tuple[bool, str | None]:
     if not isinstance(tost, dict):
         return False, None
     if tost.get("equivalent") is not True:
         return False, None
     try:
         margin = _require_finite(f"{name}.margin", tost.get("margin"))
+        estimate = _require_finite(f"{name}.estimate", tost.get("estimate"))
         ci_low = _require_finite(f"{name}.ci_low", tost.get("ci_low"))
         ci_high = _require_finite(f"{name}.ci_high", tost.get("ci_high"))
     except ValueError:
         return False, f"invalid_tost:{name}"
     if not math.isclose(margin, required_margin, rel_tol=0.0, abs_tol=1e-12):
         return False, f"tost_margin_mismatch:{name}"
-    if ci_low > ci_high or ci_low < -margin or ci_high > margin:
+    if ci_low > ci_high or not (ci_low <= estimate <= ci_high):
+        return False, f"tost_estimate_outside_tost_ci:{name}"
+    if not math.isclose(
+        estimate,
+        contrast["estimate"],
+        rel_tol=TOST_CONSISTENCY_REL_TOL,
+        abs_tol=TOST_CONSISTENCY_ABS_TOL,
+    ):
+        return False, f"tost_estimate_contrast_mismatch:{name}"
+    if ci_low < contrast["ci_low"] - TOST_CONSISTENCY_ABS_TOL or ci_high > contrast["ci_high"] + TOST_CONSISTENCY_ABS_TOL:
+        return False, f"tost_ci_not_within_contrast_ci:{name}"
+    if (
+        contrast["ci_low"] < -margin - TOST_CONSISTENCY_ABS_TOL
+        or contrast["ci_high"] > margin + TOST_CONSISTENCY_ABS_TOL
+    ):
+        return False, f"contrast_ci_outside_margin:{name}"
+    if ci_low < -margin - TOST_CONSISTENCY_ABS_TOL or ci_high > margin + TOST_CONSISTENCY_ABS_TOL:
         return False, f"tost_ci_outside_margin:{name}"
     return True, None
 
@@ -585,10 +633,38 @@ def _classify_endpoint(
     if eot is None:
         return "indeterminate", reasons
 
+    washout_optional: dict[str, float] | None = None
+    recovery_optional: dict[str, float] | None = None
+    if contrasts.get("washout_residual_reduction") is not None:
+        washout_optional, washout_optional_err = _contrast(
+            contrasts.get("washout_residual_reduction"),
+            "washout_residual_reduction",
+        )
+        if washout_optional_err:
+            reasons.append(washout_optional_err)
+    if contrasts.get("recovery_from_eot") is not None:
+        recovery_optional, recovery_optional_err = _contrast(
+            contrasts.get("recovery_from_eot"),
+            "recovery_from_eot",
+        )
+        if recovery_optional_err:
+            reasons.append(recovery_optional_err)
+    if reasons:
+        return "indeterminate", reasons
+    if washout_optional is not None and recovery_optional is not None:
+        if not math.isclose(
+            eot["estimate"] - washout_optional["estimate"],
+            recovery_optional["estimate"],
+            rel_tol=RECOVERY_IDENTITY_REL_TOL,
+            abs_tol=RECOVERY_IDENTITY_ABS_TOL,
+        ):
+            return "indeterminate", ["recovery_identity_mismatch"]
+
     eot_equiv, eot_equiv_err = _tost_equivalent(
         tost.get("eot_no_reduction"),
         "eot_no_reduction",
         thresholds["eot_no_reduction_equivalence_margin"],
+        eot,
     )
     if eot_equiv_err:
         reasons.append(eot_equiv_err)
@@ -614,22 +690,20 @@ def _classify_endpoint(
             reasons.append("eot_reduction_not_meaningfully_positive_by_ci")
         return "indeterminate", reasons
 
-    washout, washout_err = _contrast(
-        contrasts.get("washout_residual_reduction"),
-        "washout_residual_reduction",
-    )
-    if washout_err:
-        reasons.append(washout_err)
-    recovery, recovery_err = _contrast(contrasts.get("recovery_from_eot"), "recovery_from_eot")
-    if recovery_err:
-        reasons.append(recovery_err)
+    washout = washout_optional
+    recovery = recovery_optional
     if washout is None or recovery is None:
-        return "indeterminate", reasons + ["washout_missing_or_incomplete"]
+        if washout is None:
+            reasons.append("washout_missing_or_incomplete")
+        if recovery is None:
+            reasons.append("recovery_missing_or_incomplete")
+        return "indeterminate", reasons
 
     washout_equiv, washout_equiv_err = _tost_equivalent(
         tost.get("washout_residual_vs_baseline"),
         "washout_residual_vs_baseline",
         thresholds["washout_equivalence_margin"],
+        washout,
     )
     if washout_equiv_err:
         reasons.append(washout_equiv_err)

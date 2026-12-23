@@ -101,7 +101,9 @@
     "margin_value": "not_estimable",
     "method": "TOST with prespecified equivalence margin",
     "p_value_nonsignificance_is_not_recovery": true,
+    "recovery_identity": "recovery_from_eot = eot_net_reduction - washout_residual_reduction within 1e-6 absolute / 1e-9 relative tolerance; contradictory triples are indeterminate.",
     "requires_tost_equivalence": true,
+    "tost_consistency_rule": "TOST estimate must match the contrast estimate, lie inside the TOST CI, and the TOST CI plus the contrast 95% CI must lie inside the prespecified equivalence margin; any mismatch is indeterminate.",
     "washout_timing": "Owner prespecifies washout duration and sampling; skin/melanoma washout proxies are not iris recovery evidence."
   },
   "schema": "reversible-iris-color-change/iris-reversal-analysis-plan/1",

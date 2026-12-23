@@ -23,6 +23,7 @@ WAVE20_RECEIPT_SHA256 = "16b9a3fd2d19e329c80cbef95d4a33e49d7701fa7931efde9305216
 WAVE22_RECEIPT_SHA256 = "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76"
 WAVE23_RECEIPT_SHA256 = "2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b"
 WAVE24_RECEIPT_SHA256 = "5033ce94482ba827e2eec72bcec400e7ba15a1926dc9815656978b843c73a91b"
+WAVE25_RECEIPT_SHA256 = "ec6948f1bd2e6a0da90d74b7c9ba1adcdc9d10b1084664067c889c1ca4671230"
 
 
 def _write_synthetic_run(
@@ -541,10 +542,10 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertIn("bace2-pmel-prior-art-2026-12-22", result["historical_count_exclusion"]["excluded_from_historical_counts"])
         self.assertEqual(result["historical_count_exclusion"]["additive_wave24_prior_art_receipts"], ["research/bace2-pmel-prior-art-2026-12-22/receipt.json"])
         self.assertEqual(result["historical_wave24_prior_art_excluded_from_legacy_counters"], ["research/bace2-pmel-prior-art-2026-12-22"])
-        self.assertIn("Wave15-24", result["historical_count_exclusion"]["reason"])
+        self.assertIn("Wave15-25", result["historical_count_exclusion"]["reason"])
         unified_source = (ANALYSIS_DIR / "verify_wave_receipts.py").read_text(encoding="utf-8")
-        self.assertIn("additive Wave15-24 lanes", unified_source)
-        self.assertNotIn("Wave15-23", unified_source)
+        self.assertIn("additive Wave15-25 lanes", unified_source)
+        self.assertNotIn("Wave15-24", unified_source)
         lane = result["additive_wave24_prior_art"]
         self.assertTrue(lane["ok"], msg=lane["errors"])
         self.assertEqual(len(lane["dossiers"]), 1)
@@ -558,6 +559,72 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertFalse(bad["ok"])
         self.assertFalse(bad["dossiers"][0]["hash_matches"])
         self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
+
+    def test_additive_wave25_reversal_power_lane(self) -> None:
+        spec = mod.ADDITIVE_WAVE25_REVERSAL_POWER_SPECS[0]
+        self.assertEqual(spec["name"], "iris_reversal_power")
+        self.assertEqual(spec["run"], "iris-reversal-power-run-2026-12-23")
+        self.assertEqual(spec["verifier"], "verify_iris_reversal_power.py")
+        self.assertEqual(spec["receipt_sha256"], WAVE25_RECEIPT_SHA256)
+        receipt_path = ANALYSIS_DIR / spec["run"] / "receipt.json"
+        self.assertEqual(hashlib.sha256(receipt_path.read_bytes()).hexdigest(), spec["receipt_sha256"])
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt["status"], "REVERSAL_POWER_METHODS_AND_FAIL_CLOSED_DECISION_RULE_NO_NEW_EXPERIMENTS")
+        self.assertEqual(receipt["claim_flags"]["new_experiments"], 0)
+        self.assertEqual(receipt["claim_flags"]["purchases"], 0)
+        self.assertEqual(receipt["claim_flags"]["vendor_contact"], 0)
+        self.assertEqual(receipt["claim_flags"]["animal_work"], 0)
+        self.assertEqual(receipt["claim_flags"]["hosted_model_inference"], 0)
+        self.assertFalse(receipt["claim_flags"]["empirical_adult_human_iris_melanin_variance"])
+        self.assertFalse(receipt["claim_flags"]["empirical_sample_size_estimable"])
+        self.assertFalse(receipt["claim_flags"]["clinical_claim"])
+        self.assertFalse(receipt["claim_flags"]["animal_ready"])
+        self.assertEqual(receipt["methods_search_accounting"]["total_reviewed_result_slots"], 516)
+        self.assertEqual(receipt["numerical_environment"]["published_float_decimals"], 4)
+        self.assertEqual(hashlib.sha256((ANALYSIS_DIR / "bace-assay-readiness-run-2026-12-22" / "receipt.json").read_bytes()).hexdigest(), WAVE23_RECEIPT_SHA256)
+        self.assertEqual(hashlib.sha256((REPO_ROOT / "research/bace2-pmel-prior-art-2026-12-22/PRIOR_ART_REVIEW.md").read_bytes()).hexdigest(), "1410f529aeffe529f59638f96bad70748a751178d67e74337a891e21d4c59f92")
+        result = self.committed_success()
+        self.assertTrue(result["ok"], msg=result["errors"])
+        self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
+        self.assertIn(spec["run"], result["historical_count_exclusion"]["excluded_from_historical_counts"])
+        self.assertEqual(result["historical_count_exclusion"]["additive_wave25_reversal_power_receipts"], [f"analysis/{spec['run']}/receipt.json"])
+        self.assertEqual(result["historical_wave25_reversal_power_excluded_from_legacy_counters"], [spec["run"]])
+        self.assertIn("Wave15-25", result["historical_count_exclusion"]["reason"])
+        unified_source = (ANALYSIS_DIR / "verify_wave_receipts.py").read_text(encoding="utf-8")
+        self.assertIn("additive Wave15-25 lanes", unified_source)
+        self.assertNotIn("Wave15-24", unified_source)
+        lane = result["additive_wave25_reversal_power"]
+        self.assertTrue(lane["ok"], msg=lane["errors"])
+        self.assertEqual(len(lane["dossiers"]), 1)
+        dossier = lane["dossiers"][0]
+        self.assertTrue(dossier["hash_matches"])
+        self.assertTrue(dossier["receipt_manifest_ok"])
+        self.assertTrue(dossier["verifier_ok"])
+        self.assertEqual(dossier["verifier_returncode"], 0)
+        bad_specs = copy.deepcopy(mod.ADDITIVE_WAVE25_REVERSAL_POWER_SPECS)
+        bad_specs[0]["receipt_sha256"] = "0" * 64
+        with mock.patch.object(mod, "ADDITIVE_WAVE25_REVERSAL_POWER_SPECS", tuple(bad_specs)):
+            bad = mod.verify_additive_wave25_reversal_power(ANALYSIS_DIR, REPO_ROOT)
+        self.assertFalse(bad["ok"])
+        self.assertFalse(bad["dossiers"][0]["hash_matches"])
+        self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
+        with tempfile.TemporaryDirectory(prefix="wave25-unified-tamper-") as temporary:
+            temp_analysis = Path(temporary) / "analysis"
+            temp_analysis.mkdir(parents=True)
+            shutil.copy(ANALYSIS_DIR / "verify_iris_reversal_power.py", temp_analysis / "verify_iris_reversal_power.py")
+            shutil.copy(ANALYSIS_DIR / "iris_reversal_power.py", temp_analysis / "iris_reversal_power.py")
+            shutil.copytree(ANALYSIS_DIR / spec["run"], temp_analysis / spec["run"])
+            tampered_path = temp_analysis / spec["run"] / "sensitivity_grid.json"
+            tampered = json.loads(tampered_path.read_text(encoding="utf-8"))
+            tampered["empirical_power"] = True
+            tampered_path.write_text(json.dumps(tampered, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            tampered_result = mod.verify_additive_wave25_reversal_power(temp_analysis, REPO_ROOT)
+        self.assertFalse(tampered_result["ok"])
+        tampered_dossier = tampered_result["dossiers"][0]
+        self.assertTrue(tampered_dossier["hash_matches"])
+        self.assertFalse(tampered_dossier["receipt_manifest_ok"])
+        self.assertFalse(tampered_dossier["verifier_ok"])
+        self.assertTrue(any("output hash mismatch" in error for error in tampered_result["errors"]))
 
     def test_wave20_relocated_launcher_forwards_only_relocated_paths(self) -> None:
         with tempfile.TemporaryDirectory(prefix="wave21-unified-relocation-") as temporary:

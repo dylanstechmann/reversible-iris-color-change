@@ -36,6 +36,15 @@
     "clinical_claim": "No clinical claim is made.",
     "animal_ready": "No animal protocol is ready or authorized."
   },
+  "numerical_environment": {
+    "published_float_decimals": 4,
+    "published_float_tolerance": "0.5e-4 rounding quantum; semantic comparisons require exact fixed-precision equality after rounding",
+    "scipy_versions_tested": ["1.11.4", "1.18.1"],
+    "numpy_versions_tested": ["1.26.4", "2.5.4"],
+    "regeneration_requirement": "byte-identical outputs under both tested interpreter environments",
+    "runtime_versions_embedded_in_outputs": false,
+    "runtime_versions_embedded_reason": "Embedding runtime versions would break byte-reproducible regeneration; tested version envelopes are recorded instead."
+  },
   "methods_search_accounting": {
     "reviewed_assay_measurement_result_slots": 421,
     "reviewed_statistical_result_slots": 95,
@@ -404,7 +413,18 @@
     "classifier_failed_viability_gate",
     "classifier_co_primary_discordance",
     "classifier_unsigned_deltae00_rejected",
-    "classifier_missing_threshold_no_default"
+    "classifier_missing_threshold_no_default",
+    "tost_eot_contradiction_not_attenuation",
+    "tost_washout_contradiction_not_reversible",
+    "tost_estimate_outside_ci",
+    "negative_over_darkening_residual_not_reversible",
+    "recovery_identity_contradiction",
+    "gate_timepoint_missing",
+    "gate_baseline_only",
+    "forbidden_delta_spellings",
+    "raw_schema_missing_pairing_or_protocol_inputs",
+    "raw_schema_threshold_keys_not_exact_positive",
+    "raw_schema_observed_null_value_allowed"
   ],
   "required_protocol_fragments": [
     "NO retrieved study supplies adult human iris within-donor melanin-mass SD/SE",
@@ -425,6 +445,10 @@
     "10.1371/journal.pbio.2005282",
     "10.1083/jcb.202001064",
     "https://www.fda.gov/media/162416/download",
-    "assumption_only"
+    "assumption_only",
+    "TOST estimate must match the contrast estimate and lie inside the TOST CI",
+    "contrast 95% CI must lie inside the prespecified equivalence margin",
+    "recovery_from_eot = eot_net_reduction - washout_residual_reduction within 1e-6 absolute / 1e-9 relative tolerance",
+    "baseline, end_of_exposure, and washout gate entries are required"
   ]
 }

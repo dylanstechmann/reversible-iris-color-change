@@ -86,12 +86,14 @@ def build_sensitivity_grid(policy: dict[str, Any]) -> dict[str, Any]:
             "target_power": worked_power,
         },
         "formula": "Delta_min=(z_(1-alpha/2)+z_power)*sigma_D/sqrt(n)",
-        "z_critical_two_sided": z_alpha,
-        "z_power": z_pow,
-        "sum_z": z_alpha + z_pow,
-        "sqrt_n": math.sqrt(n),
-        "normal_mde_log_ratio_units": normal_mde,
-        "normal_mde_conventional_reduction_percent": irp.mde_to_conventional_reduction(normal_mde),
+        "z_critical_two_sided": irp.round_published(z_alpha),
+        "z_power": irp.round_published(z_pow),
+        "sum_z": irp.round_published(z_alpha + z_pow),
+        "sqrt_n": irp.round_published(math.sqrt(n)),
+        "normal_mde_log_ratio_units": irp.round_published(normal_mde),
+        "normal_mde_conventional_reduction_percent": irp.round_published(
+            irp.mde_to_conventional_reduction(normal_mde)
+        ),
         "n_approx_for_delta_equal_to_normal_mde": irp.normal_sample_size(
             sd, normal_mde, worked_alpha, worked_power
         ),
@@ -99,18 +101,18 @@ def build_sensitivity_grid(policy: dict[str, Any]) -> dict[str, Any]:
         "log_ratio_conversion_example": {
             "rate_definition": "r = 100 * ln(Baseline/Post)",
             "r_log_ratio_units": 10.0,
-            "conventional_reduction_percent": irp.conventional_reduction_from_r(10.0),
+            "conventional_reduction_percent": irp.round_published(irp.conventional_reduction_from_r(10.0)),
             "formula": "conventional reduction = 100*(1-exp(-r/100))",
         },
         "technical_replicates_increment_donor_n": False,
     }
     if irp.scipy_available():
         exact_mde = irp.exact_noncentral_t_mde(sd, n, worked_alpha, worked_power)
-        worked_example["exact_noncentral_t_mde_log_ratio_units"] = exact_mde
-        worked_example["exact_noncentral_t_mde_conventional_reduction_percent"] = (
+        worked_example["exact_noncentral_t_mde_log_ratio_units"] = irp.round_published(exact_mde)
+        worked_example["exact_noncentral_t_mde_conventional_reduction_percent"] = irp.round_published(
             irp.mde_to_conventional_reduction(exact_mde)
         )
-        worked_example["exact_minus_normal_mde"] = exact_mde - normal_mde
+        worked_example["exact_minus_normal_mde"] = irp.round_published(exact_mde - normal_mde)
     else:
         worked_example["exact_noncentral_t_mde_log_ratio_units"] = "not_available_scipy_missing"
         worked_example["method_label"] = "normal_approximation_only"
@@ -141,6 +143,8 @@ def build_sensitivity_grid(policy: dict[str, Any]) -> dict[str, Any]:
             "normal_approximation_available": True,
             "scipy_available": irp.scipy_available(),
             "exact_noncentral_t_available": irp.scipy_available(),
+            "published_float_decimals": irp.PUBLISHED_FLOAT_DECIMALS,
+            "published_float_tolerance": irp.PUBLISHED_FLOAT_TOLERANCE,
             "method_label": (
                 "normal_approximation_and_exact_noncentral_t"
                 if irp.scipy_available()
@@ -197,11 +201,19 @@ def build_decision_rule() -> dict[str, Any]:
         "forbidden_primary_metrics": [
             "DeltaE00",
             "deltaE00",
+            "delta-e00",
+            "delta_e00",
             "delta_e_00",
+            "ΔE00",
+            "ΔE_00",
             "unsigned_DeltaE00",
             "color_difference_unsigned"
         ],
         "signed_color_coordinate_policy": "Do not apply ratio-scale log-ratio formulas to unsigned DeltaE00; use a prespecified signed coordinate such as L* or mark color power non-estimable.",
+        "tost_consistency_rule": "TOST estimate must match the contrast estimate within 1e-6 absolute / 1e-9 relative tolerance, lie inside the TOST CI, and the TOST CI must lie inside the contrast CI. The contrast 95% CI itself must lie inside the prespecified equivalence margin; otherwise the result is indeterminate.",
+        "recovery_identity_rule": "recovery_from_eot must equal eot_net_reduction - washout_residual_reduction on the same donor-level scale within 1e-6 absolute / 1e-9 relative tolerance; contradictory triples are indeterminate.",
+        "gate_timepoints": list(irp.GATE_TIMEPOINTS),
+        "gate_rule": "Every required gate must include passed=true and explicit baseline, end_of_exposure, and washout entries that are all true. Baseline-only or missing timepoint gates are indeterminate.",
         "mislabeling_correction": "Full return to baseline after a demonstrated end-of-exposure net reduction is `reversible_net_reduction`, NOT `attenuation_only`.",
         "categories": {
             "attenuation_only": "In a verified melanogenesis-active system, new synthesis is meaningfully lower than its vehicle/control while baseline-to-EOT net pigment reduction is TOST-equivalent to no net reduction. Missing new-synthesis measurement or unverified melanogenesis-active system makes attenuation indeterminate.",
@@ -240,7 +252,7 @@ def build_raw_data_schema() -> dict[str, Any]:
         "x-technical-units-are-not-independent-donors": True,
         "x-aggregation-rule": "Aggregate technical units within donor_id x arm x timepoint x endpoint_metric x specimen_id before computing one donor-level paired contrast; technical replicates never increment donor n.",
         "type": "object",
-        "required": ["schema_version", "study_id", "donors", "arms", "measurements"],
+        "required": ["schema_version", "study_id", "donors", "arms", "measurements", "pairing", "protocol_inputs"],
         "additionalProperties": False,
         "properties": {
             "schema_version": {"const": "reversible-iris-color-change/iris-reversal-raw-data/1"},
@@ -305,6 +317,18 @@ def build_raw_data_schema() -> dict[str, Any]:
                         "value", "unit", "batch_id", "technical_unit_type", "technical_unit_id",
                         "measurement_mode", "censoring"
                     ],
+                    "allOf": [
+                        {
+                            "if": {
+                                "properties": {"censoring": {"properties": {"status": {"const": "observed"}}, "required": ["status"]}},
+                                "required": ["censoring"]
+                            },
+                            "then": {
+                                "required": ["value"],
+                                "properties": {"value": {"type": "number"}}
+                            }
+                        }
+                    ],
                     "properties": {
                         "donor_id": {"type": "string", "minLength": 1},
                         "specimen_id": {"type": "string", "minLength": 1},
@@ -361,7 +385,8 @@ def build_raw_data_schema() -> dict[str, Any]:
             },
             "pairing": {
                 "type": "object",
-                "required": ["pairing_key", "donor_level_contrast_direction"],
+                "required": ["pairing_key", "within_donor", "donor_level_contrast_direction"],
+                "additionalProperties": False,
                 "properties": {
                     "pairing_key": {"type": "string", "minLength": 1},
                     "within_donor": {"const": True},
@@ -372,8 +397,17 @@ def build_raw_data_schema() -> dict[str, Any]:
             "protocol_inputs": {
                 "type": "object",
                 "required": ["thresholds", "viability_margin", "loq_policy", "washout_duration", "attrition_plan"],
+                "additionalProperties": False,
                 "properties": {
-                    "thresholds": {"type": "object", "description": "Owner/protocol prespecified threshold slots matching decision_rule.json; no defaults."},
+                    "thresholds": {
+                        "type": "object",
+                        "required": list(irp.THRESHOLD_KEYS),
+                        "additionalProperties": False,
+                        "properties": {
+                            key: {"type": "number", "exclusiveMinimum": 0} for key in irp.THRESHOLD_KEYS
+                        },
+                        "description": "Owner/protocol prespecified positive threshold values matching decision_rule.json; no defaults, no extra keys."
+                    },
                     "viability_margin": {"type": "string", "description": "Owner/protocol prespecified and validated viability gate margin; no universal threshold."},
                     "loq_policy": {"type": "string", "description": "Prespecified LOQ censoring and reporting rule; no silent imputation."},
                     "washout_duration": {"type": "string", "description": "Prespecified washout schedule and rationale."},
@@ -461,6 +495,8 @@ def build_analysis_plan() -> dict[str, Any]:
             "margin_value": "not_estimable",
             "p_value_nonsignificance_is_not_recovery": True,
             "requires_tost_equivalence": True,
+            "tost_consistency_rule": "TOST estimate must match the contrast estimate, lie inside the TOST CI, and the TOST CI plus the contrast 95% CI must lie inside the prespecified equivalence margin; any mismatch is indeterminate.",
+            "recovery_identity": "recovery_from_eot = eot_net_reduction - washout_residual_reduction within 1e-6 absolute / 1e-9 relative tolerance; contradictory triples are indeterminate.",
             "washout_timing": "Owner prespecifies washout duration and sampling; skin/melanoma washout proxies are not iris recovery evidence."
         },
         "power_and_sample_size": {
@@ -522,8 +558,8 @@ def protocol_markdown(policy: dict[str, Any], anchors: dict[str, Any], grid: dic
     lines.append("- The **donor is the experimental unit** for paired contrasts and sample size; technical wells, images, and explants are not independent donors. Aggregate technical units within donor × arm × timepoint × endpoint before computing one donor-level paired contrast. Technical replicates never increment donor n.")
     lines.append("- Destructive melanin-mass sampling and repeated optical measures are distinct. Destructive melanin-mass sampling cannot provide repeated baseline/EOT/washout melanin-mass observations from the same tissue unless separate prespecified donor tissue blocks are assigned; repeated optical measures (for example L*) require their own prespecified schedule and cannot substitute for chemical melanin mass.")
     lines.append("- Prespecify **baseline** before exposure, **end-of-exposure (EOT)** after exposure, and **washout** after a prespecified treatment-free period. Prespecify donor-paired **vehicle adjustment** at matching timepoints. Record randomized allocation, blinded outcome assessment, plate/batch blocking, and batch effects.")
-    lines.append("- Prespecify **viability and assay gates**, positive-control acceptance, and LOQ censoring rules. No universal viability threshold applies: the margin must be prespecified and validated. Failed positive-control, viability, LOQ, or assay gates make the outcome indeterminate.")
-    lines.append("- Prespecify **multiplicity** for co-primary/primary/secondary endpoints, **attrition** handling (including all exclusions), and raw-data retention. Raw data must follow `raw_data_schema.json`, including donor-arm-time technical aggregation, new-synthesis fields, LOQ censoring, viability gates, and paired analysis.")
+    lines.append("- Prespecify **viability and assay gates**, positive-control acceptance, and LOQ censoring rules. Each required gate must include `passed=true` plus explicit entries; baseline, end_of_exposure, and washout gate entries are required and must all be true; baseline-only, missing-timepoint, or failed gates make the outcome indeterminate. No universal viability threshold applies: the margin must be prespecified and validated.")
+    lines.append("- Prespecify **multiplicity** for co-primary/primary/secondary endpoints, **attrition** handling (including all exclusions), and raw-data retention. Raw data must follow `raw_data_schema.json`, including donor-arm-time technical aggregation, new-synthesis fields, LOQ censoring, viability gates, and paired analysis. The schema requires top-level `pairing` and `protocol_inputs`, `pairing.within_donor=true`, exactly the six positive owner threshold keys with no extra keys, and a numeric non-null measurement value when `censoring.status=observed`.")
     lines.append("- If melanin and color are both designated co-primary, require melanin/color **concordance** (both non-indeterminate and the same category) or classify as indeterminate and report discordance; otherwise classify by the prespecified primary and report secondary discordance. Unsigned ΔE00 must not be used in ratio-scale log-ratio formulas; use a prespecified signed coordinate such as L* or mark color power non-estimable.")
     lines.append("")
     lines.append("## Donor-paired power, MDE, and assumption-only sensitivity")
@@ -535,11 +571,13 @@ def protocol_markdown(policy: dict[str, Any], anchors: dict[str, Any], grid: dic
         f"Worked arithmetic example (assumption-only): n={worked['inputs']['donors']} donors, σ_D={worked['inputs']['paired_sd_log_ratio_units']} log-ratio units, α={worked['inputs']['alpha_two_sided']} two-sided, power={worked['inputs']['target_power']}; z_crit={worked['z_critical_two_sided']:.6f}, z_power={worked['z_power']:.6f}, Δ_min={worked['normal_mde_log_ratio_units']:.6f} log-ratio units, conventional reduction={worked['normal_mde_conventional_reduction_percent']:.4f}%. For ratio-scale melanin use r = 100 ln(Baseline/Post) and conventional reduction = 100(1-exp(-r/100)); e.g. r=10 gives {worked['log_ratio_conversion_example']['conventional_reduction_percent']:.4f}%. Do not apply ratio formulas to unsigned ΔE00."
     )
     lines.append("")
-    lines.append("The sensitivity grid (`sensitivity_grid.json`) spans donors 3, 5, 8, 10, 15, 20, 30 and paired SD 5, 10, 20, 30, 50 in the chosen units. It is `assumption_only=true`, `empirical_power=false`, and `not_empirical_power=true`. Technical replicates never increment donor n.")
+    lines.append("The sensitivity grid (`sensitivity_grid.json`) spans donors 3, 5, 8, 10, 15, 20, 30 and paired SD 5, 10, 20, 30, 50 in the chosen units. It is `assumption_only=true`, `empirical_power=false`, and `not_empirical_power=true`. Technical replicates never increment donor n. Published exact floating-point outputs are rounded to 4 decimal places; this fixed precision is far below optical/assay planning precision and removes observed ~1e-9 cross-version SciPy solver drift. The receipt records the tested SciPy 1.11.4/1.18.1 and NumPy 1.26.4/2.5.4 envelopes and the 0.5e-4 rounding tolerance; byte-identical regeneration is tested under both interpreters without weakening semantic checks.")
     lines.append("")
     lines.append("## Recovery/equivalence planning")
     lines.append("")
     lines.append("`sensitivity_grid.json` includes an approximate TOST/equivalence planning calculation for recovery under explicit assumptions: known/assumed washout residual SD, true mean residual 0, independent donor-level paired contrasts, complete data, one-sided α per test, target power, and a prespecified equivalence margin. These are planning assumptions only and are not empirical iris recovery evidence. A nonsignificant difference from baseline is not recovery; p>0.05 is never treated as recovery. `reversible_net_reduction` requires TOST equivalence within the prespecified margin.")
+    lines.append("")
+    lines.append("TOST consistency is fail-closed: the TOST estimate must match the contrast estimate and lie inside the TOST CI; the TOST CI must lie inside the contrast CI; and the contrast 95% CI must lie inside the prespecified equivalence margin. Any estimate outside its CI, disjoint or mismatched TOST interval, or contrast interval outside the margin is `indeterminate`. The recovery identity is also enforced on the same donor-level scale: recovery_from_eot = eot_net_reduction - washout_residual_reduction within 1e-6 absolute / 1e-9 relative tolerance, and contradictory triples are `indeterminate`.")
     lines.append("")
     lines.append("## Fail-closed decision rule")
     lines.append("")
@@ -618,6 +656,8 @@ def build_receipt(
             "scipy_available": sensitivity["implementation"]["scipy_available"],
             "exact_noncentral_t_available": sensitivity["implementation"]["exact_noncentral_t_available"],
             "method_label": sensitivity["implementation"]["method_label"],
+            "published_float_decimals": irp.PUBLISHED_FLOAT_DECIMALS,
+            "published_float_tolerance": irp.PUBLISHED_FLOAT_TOLERANCE,
             "worked_example_normal_mde": sensitivity["worked_example"]["normal_mde_log_ratio_units"],
             "worked_example_conventional_reduction_percent": sensitivity["worked_example"][
                 "normal_mde_conventional_reduction_percent"
@@ -625,6 +665,7 @@ def build_receipt(
             "tost_planning_rows": len(sensitivity["tost_recovery_planning"]["rows"]),
             "p_value_nonsignificance_is_not_recovery": True,
         },
+        "numerical_environment": policy["numerical_environment"],
         "decision_rule_summary": {
             "categories": list(irp.CATEGORIES),
             "threshold_slots": list(irp.THRESHOLD_KEYS),

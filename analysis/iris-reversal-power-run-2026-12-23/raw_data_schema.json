@@ -84,6 +84,37 @@
     },
     "measurements": {
       "items": {
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "censoring": {
+                  "properties": {
+                    "status": {
+                      "const": "observed"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              },
+              "required": [
+                "censoring"
+              ]
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "value"
+              ]
+            }
+          }
+        ],
         "properties": {
           "arm_id": {
             "minLength": 1,
@@ -316,6 +347,7 @@
       "type": "array"
     },
     "pairing": {
+      "additionalProperties": false,
       "properties": {
         "donor_level_contrast_direction": {
           "minLength": 1,
@@ -335,11 +367,13 @@
       },
       "required": [
         "pairing_key",
+        "within_donor",
         "donor_level_contrast_direction"
       ],
       "type": "object"
     },
     "protocol_inputs": {
+      "additionalProperties": false,
       "properties": {
         "attrition_plan": {
           "description": "Prespecified donor attrition handling and missing-data rule.",
@@ -350,7 +384,42 @@
           "type": "string"
         },
         "thresholds": {
-          "description": "Owner/protocol prespecified threshold slots matching decision_rule.json; no defaults.",
+          "additionalProperties": false,
+          "description": "Owner/protocol prespecified positive threshold values matching decision_rule.json; no defaults, no extra keys.",
+          "properties": {
+            "eot_meaningful_reduction": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "eot_no_reduction_equivalence_margin": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "recovery_meaningful_threshold": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "synthesis_meaningful_lower": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "washout_equivalence_margin": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "washout_meaningful_reduction": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "eot_meaningful_reduction",
+            "washout_meaningful_reduction",
+            "eot_no_reduction_equivalence_margin",
+            "washout_equivalence_margin",
+            "recovery_meaningful_threshold",
+            "synthesis_meaningful_lower"
+          ],
           "type": "object"
         },
         "viability_margin": {
@@ -424,7 +493,9 @@
     "study_id",
     "donors",
     "arms",
-    "measurements"
+    "measurements",
+    "pairing",
+    "protocol_inputs"
   ],
   "title": "Wave25 iris reversal donor-arm-time raw data schema",
   "type": "object",

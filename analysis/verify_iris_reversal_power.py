@@ -26,8 +26,8 @@ MODULE_REL = "analysis/iris_reversal_power.py"
 BUILDER_REL = "analysis/build_iris_reversal_power.py"
 DOSSIER_REL = "analysis/iris-reversal-power-run-2026-12-23"
 
-TRUSTED_POLICY_SHA256 = "10e1ad60e612eee1a663358a7b3db35ea7c46e3f01638f31d4fdb0bb0dff79f5"
-TRUSTED_RECEIPT_SHA256 = "3a791f0633aa9e9e5974e820889f2323e1fa7f80fba73b8e5e8acfd9d94f0b15"
+TRUSTED_POLICY_SHA256 = "cdcbc9d8ef7117e846b5800da188d755c3e553364d187efa6fce5db53babc71e"
+TRUSTED_RECEIPT_SHA256 = "ec6948f1bd2e6a0da90d74b7c9ba1adcdc9d10b1084664067c889c1ca4671230"
 
 WAVE = 25
 DATE = "2026-12-23"
@@ -342,6 +342,11 @@ def verify_sensitivity(dossier: Path) -> list[str]:
     power = params.get("target_power")
     if alpha != 0.05 or power != 0.8:
         errors.append("sensitivity grid planning parameters mismatch")
+    implementation = data.get("implementation", {})
+    if implementation.get("published_float_decimals") != irp.PUBLISHED_FLOAT_DECIMALS:
+        errors.append("sensitivity grid published_float_decimals mismatch")
+    if implementation.get("published_float_tolerance") != irp.PUBLISHED_FLOAT_TOLERANCE:
+        errors.append("sensitivity grid published_float_tolerance mismatch")
     rows = data.get("grid")
     if not isinstance(rows, list) or len(rows) != 35:
         errors.append("sensitivity grid must have 35 rows")
@@ -358,18 +363,22 @@ def verify_sensitivity(dossier: Path) -> list[str]:
             if row.get("technical_replicates_increment_donor_n") is not False:
                 errors.append(f"grid cell {donor},{sd} increments donor n from technical replicates")
             recomputed = irp.normal_mde(float(sd), donor, alpha, power)
-            if not _close(row.get("normal_approx_mde"), recomputed, 1e-12):
-                errors.append(f"grid cell {donor},{sd} normal MDE mismatch")
-            if not _close(
-                row.get("normal_approx_mde_conventional_reduction_percent"),
-                irp.mde_to_conventional_reduction(recomputed),
-                1e-9,
+            if row.get("normal_approx_mde") != irp.round_published(recomputed):
+                errors.append(f"grid cell {donor},{sd} normal MDE mismatch after fixed-precision rounding")
+            if row.get("normal_approx_mde_conventional_reduction_percent") != irp.round_published(
+                irp.mde_to_conventional_reduction(recomputed)
             ):
                 errors.append(f"grid cell {donor},{sd} conventional conversion mismatch")
             if irp.scipy_available():
                 exact = irp.exact_noncentral_t_mde(float(sd), donor, alpha, power)
-                if not _close(row.get("exact_noncentral_t_mde"), exact, 1e-8):
-                    errors.append(f"grid cell {donor},{sd} exact MDE mismatch")
+                if row.get("exact_noncentral_t_mde") != irp.round_published(exact):
+                    errors.append(f"grid cell {donor},{sd} exact MDE mismatch after fixed-precision rounding")
+                if row.get("exact_noncentral_t_mde_conventional_reduction_percent") != irp.round_published(
+                    irp.mde_to_conventional_reduction(exact)
+                ):
+                    errors.append(f"grid cell {donor},{sd} exact conventional conversion mismatch")
+                if row.get("exact_minus_approx_mde") != irp.round_published(exact - recomputed):
+                    errors.append(f"grid cell {donor},{sd} exact-minus-approx mismatch")
             else:
                 if row.get("exact_noncentral_t_mde") != "not_available_scipy_missing":
                     errors.append(f"grid cell {donor},{sd} must label exact unavailable")
@@ -377,19 +386,31 @@ def verify_sensitivity(dossier: Path) -> list[str]:
     if worked.get("assumption_only") is not True or worked.get("empirical_power") is not False:
         errors.append("worked example must be assumption-only")
     expected_mde = irp.normal_mde(10.0, 10, 0.05, 0.8)
-    if not _close(worked.get("normal_mde_log_ratio_units"), expected_mde, 1e-12):
-        errors.append("worked example normal MDE mismatch")
+    if worked.get("normal_mde_log_ratio_units") != irp.round_published(expected_mde):
+        errors.append("worked example normal MDE mismatch after fixed-precision rounding")
+    if worked.get("z_critical_two_sided") != irp.round_published(irp.z_critical_two_sided(0.05)):
+        errors.append("worked example z critical mismatch")
+    if worked.get("z_power") != irp.round_published(irp.z_power(0.8)):
+        errors.append("worked example z power mismatch")
     if worked.get("n_approx_for_delta_equal_to_normal_mde") != 10:
         errors.append("worked example sample size rounding mismatch")
-    if not _close(worked.get("normal_mde_conventional_reduction_percent"), irp.mde_to_conventional_reduction(expected_mde), 1e-9):
+    if worked.get("normal_mde_conventional_reduction_percent") != irp.round_published(
+        irp.mde_to_conventional_reduction(expected_mde)
+    ):
         errors.append("worked example conventional reduction mismatch")
     conv = worked.get("log_ratio_conversion_example", {})
-    if not _close(conv.get("conventional_reduction_percent"), irp.conventional_reduction_from_r(10.0), 1e-12):
+    if conv.get("conventional_reduction_percent") != irp.round_published(irp.conventional_reduction_from_r(10.0)):
         errors.append("worked example log-ratio conversion mismatch")
     if irp.scipy_available():
         exact_worked = irp.exact_noncentral_t_mde(10.0, 10, 0.05, 0.8)
-        if not _close(worked.get("exact_noncentral_t_mde_log_ratio_units"), exact_worked, 1e-8):
-            errors.append("worked example exact MDE mismatch")
+        if worked.get("exact_noncentral_t_mde_log_ratio_units") != irp.round_published(exact_worked):
+            errors.append("worked example exact MDE mismatch after fixed-precision rounding")
+        if worked.get("exact_noncentral_t_mde_conventional_reduction_percent") != irp.round_published(
+            irp.mde_to_conventional_reduction(exact_worked)
+        ):
+            errors.append("worked example exact conventional reduction mismatch")
+        if worked.get("exact_minus_normal_mde") != irp.round_published(exact_worked - expected_mde):
+            errors.append("worked example exact-minus-normal mismatch")
     tost = data.get("tost_recovery_planning", {})
     if tost.get("assumption_only") is not True or tost.get("empirical") is not False:
         errors.append("TOST planning must be assumption-only")
@@ -450,8 +471,18 @@ def verify_decision_rule_file(dossier: Path) -> list[str]:
         errors.append("decision rule required input context mismatch")
     if rule.get("viability_margin_source") != "owner_protocol_input_validated_no_universal_threshold":
         errors.append("decision rule viability margin source mismatch")
-    if "DeltaE00" not in rule.get("forbidden_primary_metrics", []):
+    normalized_forbidden = {irp.normalize_metric_name(item) for item in rule.get("forbidden_primary_metrics", [])}
+    if irp.normalize_metric_name("DeltaE00") not in normalized_forbidden:
         errors.append("decision rule must forbid unsigned DeltaE00")
+    for required_rule_field in ("tost_consistency_rule", "recovery_identity_rule", "gate_rule"):
+        if not isinstance(rule.get(required_rule_field), str) or not rule[required_rule_field].strip():
+            errors.append(f"decision rule missing {required_rule_field}")
+    if "estimate" not in str(rule.get("tost_consistency_rule", "")) or "contrast 95% CI" not in str(rule.get("tost_consistency_rule", "")):
+        errors.append("decision rule TOST consistency rule incomplete")
+    if "recovery_from_eot" not in str(rule.get("recovery_identity_rule", "")):
+        errors.append("decision rule recovery identity rule incomplete")
+    if rule.get("gate_timepoints") != list(irp.GATE_TIMEPOINTS):
+        errors.append("decision rule gate timepoints mismatch")
     if not rule.get("evaluation_order"):
         errors.append("decision rule evaluation_order missing")
     for key in irp.THRESHOLD_KEYS:
@@ -473,6 +504,9 @@ def verify_raw_schema(dossier: Path) -> list[str]:
     if "technical replicates never increment donor n" not in str(schema.get("x-aggregation-rule", "")):
         errors.append("raw schema aggregation rule missing donor n statement")
     props = schema.get("properties", {})
+    required_top = set(schema.get("required", []))
+    if not {"pairing", "protocol_inputs"}.issubset(required_top):
+        errors.append("raw schema top-level required must include pairing and protocol_inputs")
     if not isinstance(props, dict) or "measurements" not in props:
         errors.append("raw schema measurements property missing")
     else:
@@ -500,9 +534,51 @@ def verify_raw_schema(dossier: Path) -> list[str]:
             errors.append("raw schema LOQ censoring enum missing")
         if mprops.get("measurement_mode", {}).get("enum") != ["destructive_melanin_mass", "repeated_optical", "biochemical", "viability_assay", "qc_assay"]:
             errors.append("raw schema measurement_mode mismatch")
+        observed_rules = [
+            rule for rule in measurement.get("allOf", [])
+            if rule.get("if", {}).get("properties", {}).get("censoring", {}).get("properties", {}).get("status", {}).get("const") == "observed"
+        ]
+        if len(observed_rules) != 1:
+            errors.append("raw schema must require observed censoring value rule")
+        else:
+            then = observed_rules[0].get("then", {})
+            if then.get("properties", {}).get("value", {}).get("type") != "number" or "value" not in then.get("required", []):
+                errors.append("raw schema observed censoring must require numeric non-null value")
     for key in ("donors", "arms", "pairing", "protocol_inputs"):
         if key not in props:
             errors.append(f"raw schema missing property {key}")
+    pairing = props.get("pairing", {})
+    if not isinstance(pairing, dict):
+        errors.append("raw schema pairing missing")
+    else:
+        if "within_donor" not in pairing.get("required", []):
+            errors.append("raw schema pairing must require within_donor")
+        if pairing.get("properties", {}).get("within_donor") != {"const": True}:
+            errors.append("raw schema pairing.within_donor must be const true")
+        if pairing.get("additionalProperties") is not False:
+            errors.append("raw schema pairing must forbid additionalProperties")
+    protocol_inputs = props.get("protocol_inputs", {})
+    if not isinstance(protocol_inputs, dict):
+        errors.append("raw schema protocol_inputs missing")
+    else:
+        if "thresholds" not in protocol_inputs.get("required", []):
+            errors.append("raw schema protocol_inputs must require thresholds")
+        if protocol_inputs.get("additionalProperties") is not False:
+            errors.append("raw schema protocol_inputs must forbid additionalProperties")
+        thresholds = protocol_inputs.get("properties", {}).get("thresholds", {})
+        if not isinstance(thresholds, dict):
+            errors.append("raw schema thresholds missing")
+        else:
+            if set(thresholds.get("required", [])) != set(irp.THRESHOLD_KEYS):
+                errors.append("raw schema thresholds required keys must match exactly six owner keys")
+            if thresholds.get("additionalProperties") is not False:
+                errors.append("raw schema thresholds must forbid additionalProperties")
+            threshold_props = thresholds.get("properties", {})
+            if set(threshold_props) != set(irp.THRESHOLD_KEYS):
+                errors.append("raw schema threshold properties must match exactly six owner keys")
+            for key, spec in threshold_props.items():
+                if spec.get("type") != "number" or not isinstance(spec.get("exclusiveMinimum"), (int, float)) or spec.get("exclusiveMinimum") < 0:
+                    errors.append(f"raw schema threshold {key} must be positive number")
     return errors
 
 
@@ -535,6 +611,10 @@ def verify_analysis_plan(dossier: Path) -> list[str]:
         errors.append("analysis plan must state p>0.05 is not recovery")
     if recovery.get("margin_value") != "not_estimable":
         errors.append("analysis plan equivalence margin must be owner input not default")
+    if "TOST estimate" not in str(recovery.get("tost_consistency_rule", "")):
+        errors.append("analysis plan TOST consistency rule missing")
+    if "recovery_from_eot" not in str(recovery.get("recovery_identity", "")):
+        errors.append("analysis plan recovery identity rule missing")
     power = plan.get("power_and_sample_size", {})
     if power.get("empirical_adult_human_iris_melanin_variance") != "not_estimable" or power.get("empirical_sample_size_estimable") is not False:
         errors.append("analysis plan empirical variance flags mismatch")
@@ -630,6 +710,24 @@ def verify_receipt_content(receipt: Any, dossier: Path, repo_root: Path) -> list
         errors.append("receipt sensitivity row counts mismatch")
     if sens.get("donors") != [3, 5, 8, 10, 15, 20, 30] or sens.get("paired_sds") != [5, 10, 20, 30, 50]:
         errors.append("receipt sensitivity grid dimensions mismatch")
+    numerical = receipt.get("numerical_environment", {})
+    if not isinstance(numerical, dict):
+        errors.append("receipt numerical_environment missing")
+    else:
+        if numerical.get("published_float_decimals") != irp.PUBLISHED_FLOAT_DECIMALS:
+            errors.append("receipt published_float_decimals mismatch")
+        if numerical.get("published_float_tolerance") != "0.5e-4 rounding quantum; semantic comparisons require exact fixed-precision equality after rounding":
+            errors.append("receipt published_float_tolerance mismatch")
+        if numerical.get("scipy_versions_tested") != ["1.11.4", "1.18.1"]:
+            errors.append("receipt scipy_versions_tested mismatch")
+        if numerical.get("numpy_versions_tested") != ["1.26.4", "2.5.4"]:
+            errors.append("receipt numpy_versions_tested mismatch")
+        if numerical.get("runtime_versions_embedded_in_outputs") is not False:
+            errors.append("receipt runtime versions must not be embedded for byte reproducibility")
+    if sens.get("published_float_decimals") != irp.PUBLISHED_FLOAT_DECIMALS:
+        errors.append("receipt sensitivity published_float_decimals mismatch")
+    if sens.get("published_float_tolerance") != irp.PUBLISHED_FLOAT_TOLERANCE:
+        errors.append("receipt sensitivity published_float_tolerance mismatch")
     decision = receipt.get("decision_rule_summary", {})
     if decision.get("categories") != list(irp.CATEGORIES) or decision.get("required_gates") != list(irp.REQUIRED_GATES):
         errors.append("receipt decision rule summary mismatch")
@@ -782,8 +880,21 @@ def _base_contrast(estimate: float, low: float, high: float) -> dict[str, float]
     return {"estimate": estimate, "ci_low": low, "ci_high": high}
 
 
-def _base_tost(low: float, high: float, margin: float, equivalent: bool = True) -> dict[str, Any]:
-    return {"equivalent": equivalent, "margin": margin, "ci_low": low, "ci_high": high}
+def _base_tost(estimate: float, low: float, high: float, margin: float, equivalent: bool = True) -> dict[str, Any]:
+    return {
+        "equivalent": equivalent,
+        "estimate": estimate,
+        "margin": margin,
+        "ci_low": low,
+        "ci_high": high,
+    }
+
+
+def _gate() -> dict[str, Any]:
+    return {
+        "passed": True,
+        "timepoints": {"baseline": True, "end_of_exposure": True, "washout": True},
+    }
 
 
 def _classifier_payload() -> dict[str, Any]:
@@ -795,7 +906,7 @@ def _classifier_payload() -> dict[str, Any]:
         },
         "tost": {
             "eot_no_reduction": None,
-            "washout_residual_vs_baseline": _base_tost(-1.0, 2.0, 3.0),
+            "washout_residual_vs_baseline": _base_tost(0.5, -1.0, 2.0, 3.0),
         },
     }
     return {
@@ -809,7 +920,7 @@ def _classifier_payload() -> dict[str, Any]:
             "recovery_meaningful_threshold": 2.0,
             "synthesis_meaningful_lower": 10.0,
         },
-        "gates": {"positive_control": True, "viability": True, "loq": True, "assay": True},
+        "gates": {"positive_control": _gate(), "viability": _gate(), "loq": _gate(), "assay": _gate()},
         "synthesis": {
             "new_synthesis_measured": True,
             "melanogenesis_active_verified": True,
@@ -856,12 +967,12 @@ def _assert_classifier_case(name: str, rule: dict[str, Any]) -> dict[str, Any]:
             payload["synthesis"]["new_synthesis_measured"] = False
             endpoint = payload["endpoints"]["melanin_mass_log_ratio"]
             endpoint["contrasts"]["eot_net_reduction"] = _base_contrast(0.2, -1.0, 2.0)
-            endpoint["tost"]["eot_no_reduction"] = _base_tost(-1.0, 2.0, 2.0)
+            endpoint["tost"]["eot_no_reduction"] = _base_tost(0.2, -1.0, 2.0, 2.0)
             result = irp.classify(payload, rule)
             ok = result["category"] == "indeterminate"
         elif name == "classifier_failed_viability_gate":
             payload = _classifier_payload()
-            payload["gates"]["viability"] = False
+            payload["gates"]["viability"] = {"passed": False, "timepoints": {"baseline": True, "end_of_exposure": True, "washout": True}}
             result = irp.classify(payload, rule)
             ok = result["category"] == "indeterminate"
         elif name == "classifier_co_primary_discordance":
@@ -872,13 +983,13 @@ def _assert_classifier_case(name: str, rule: dict[str, Any]) -> dict[str, Any]:
             }
             payload["endpoints"]["color_Lstar"] = {
                 "contrasts": {
-                    "eot_net_reduction": _base_contrast(12.0, 8.0, 16.0),
+                    "eot_net_reduction": _base_contrast(15.0, 11.0, 19.0),
                     "washout_residual_reduction": _base_contrast(10.0, 6.0, 14.0),
-                    "recovery_from_eot": _base_contrast(6.0, 3.0, 9.0),
+                    "recovery_from_eot": _base_contrast(5.0, 3.0, 8.0),
                 },
                 "tost": {
                     "eot_no_reduction": None,
-                    "washout_residual_vs_baseline": _base_tost(6.0, 14.0, 3.0, equivalent=False),
+                    "washout_residual_vs_baseline": _base_tost(10.0, 6.0, 14.0, 3.0, equivalent=False),
                 },
             }
             result = irp.classify(payload, rule)
@@ -894,6 +1005,71 @@ def _assert_classifier_case(name: str, rule: dict[str, Any]) -> dict[str, Any]:
             del payload["thresholds"]["recovery_meaningful_threshold"]
             result = irp.classify(payload, rule)
             ok = result["category"] == "indeterminate"
+        elif name == "tost_eot_contradiction_not_attenuation":
+            payload = _classifier_payload()
+            endpoint = payload["endpoints"]["melanin_mass_log_ratio"]
+            endpoint["contrasts"]["eot_net_reduction"] = _base_contrast(4.0, 3.5, 4.5)
+            endpoint["contrasts"]["washout_residual_reduction"] = None
+            endpoint["contrasts"]["recovery_from_eot"] = None
+            endpoint["tost"]["washout_residual_vs_baseline"] = None
+            endpoint["tost"]["eot_no_reduction"] = _base_tost(0.0, -1.0, 1.0, 2.0)
+            result = irp.classify(payload, rule)
+            ok = result["category"] == "indeterminate"
+        elif name == "tost_washout_contradiction_not_reversible":
+            payload = _classifier_payload()
+            endpoint = payload["endpoints"]["melanin_mass_log_ratio"]
+            endpoint["contrasts"]["washout_residual_reduction"] = _base_contrast(4.0, 3.5, 4.5)
+            endpoint["contrasts"]["recovery_from_eot"] = _base_contrast(8.0, 7.0, 9.0)
+            endpoint["tost"]["washout_residual_vs_baseline"] = _base_tost(0.0, -1.0, 1.0, 3.0)
+            result = irp.classify(payload, rule)
+            ok = result["category"] == "indeterminate"
+        elif name == "tost_estimate_outside_ci":
+            payload = _classifier_payload()
+            payload["endpoints"]["melanin_mass_log_ratio"]["tost"]["washout_residual_vs_baseline"] = {
+                "equivalent": True,
+                "estimate": 0.5,
+                "margin": 3.0,
+                "ci_low": -1.0,
+                "ci_high": 0.2,
+            }
+            result = irp.classify(payload, rule)
+            ok = result["category"] == "indeterminate"
+        elif name == "negative_over_darkening_residual_not_reversible":
+            payload = _classifier_payload()
+            endpoint = payload["endpoints"]["melanin_mass_log_ratio"]
+            endpoint["contrasts"]["washout_residual_reduction"] = _base_contrast(-6.0, -7.0, -5.0)
+            endpoint["contrasts"]["recovery_from_eot"] = _base_contrast(18.0, 17.0, 19.0)
+            endpoint["tost"]["washout_residual_vs_baseline"] = _base_tost(-6.0, -7.0, -5.0, 3.0)
+            result = irp.classify(payload, rule)
+            ok = result["category"] == "indeterminate"
+        elif name == "recovery_identity_contradiction":
+            payload = _classifier_payload()
+            endpoint = payload["endpoints"]["melanin_mass_log_ratio"]
+            endpoint["contrasts"]["washout_residual_reduction"] = _base_contrast(10.0, 6.0, 14.0)
+            endpoint["contrasts"]["recovery_from_eot"] = _base_contrast(-5.0, -7.0, -3.0)
+            endpoint["tost"]["washout_residual_vs_baseline"] = _base_tost(10.0, 6.0, 14.0, 3.0, equivalent=False)
+            result = irp.classify(payload, rule)
+            ok = result["category"] == "indeterminate" and "recovery_identity_mismatch" in result["reasons"]
+        elif name == "gate_timepoint_missing":
+            payload = _classifier_payload()
+            del payload["gates"]["viability"]["timepoints"]["end_of_exposure"]
+            result = irp.classify(payload, rule)
+            ok = result["category"] == "indeterminate"
+        elif name == "gate_baseline_only":
+            payload = _classifier_payload()
+            payload["gates"]["viability"] = {"passed": True, "timepoints": {"baseline": True}}
+            result = irp.classify(payload, rule)
+            ok = result["category"] == "indeterminate"
+        elif name == "forbidden_delta_spellings":
+            ok = True
+            for spelling in ("DeltaE00", "delta-e00", "delta_e00", "DeltaE_00", "delta_e_00", "ΔE00", "ΔE_00"):
+                payload = _classifier_payload()
+                payload["endpoint_design"] = {"primary": spelling, "co_primary": []}
+                payload["endpoints"] = {spelling: payload["endpoints"]["melanin_mass_log_ratio"]}
+                result = irp.classify(payload, rule)
+                if result["category"] != "indeterminate":
+                    ok = False
+                    break
         else:
             return {"detected": False, "errors": [f"unknown classifier mutation case {name}"]}
         return {"detected": bool(ok), "errors": [] if ok else ["classifier mutation case not detected"]}
@@ -1027,6 +1203,24 @@ def run_mutation_tests(repo_root: Path, dossier: Path) -> dict[str, Any]:
     def protocol_remove_reference(target: Path) -> None:
         mutate_text("REVERSAL_POWER_PROTOCOL.md", "10.1002/sim.1783", "10.1002/removed")(target)
 
+    def raw_schema_missing_partner_fields(target: Path) -> None:
+        def change(data: dict[str, Any]) -> None:
+            data["required"] = [item for item in data["required"] if item not in ("pairing", "protocol_inputs")]
+        mutate_json_file("raw_data_schema.json", change)(target)
+
+    def raw_schema_threshold_keys_not_exact_positive(target: Path) -> None:
+        def change(data: dict[str, Any]) -> None:
+            thresholds = data["properties"]["protocol_inputs"]["properties"]["thresholds"]
+            del thresholds["properties"]["washout_equivalence_margin"]
+            thresholds["properties"]["eot_meaningful_reduction"]["exclusiveMinimum"] = -1
+        mutate_json_file("raw_data_schema.json", change)(target)
+
+    def raw_schema_observed_null_value_allowed(target: Path) -> None:
+        def change(data: dict[str, Any]) -> None:
+            measurement = data["properties"]["measurements"]["items"]
+            measurement["allOf"] = []
+        mutate_json_file("raw_data_schema.json", change)(target)
+
     file_cases: dict[str, tuple[str, Any]] = {
         "policy_tampering": ("policy", policy_tampering),
         "anchor_marked_usable_for_power": ("semantic", anchor_marked_usable),
@@ -1048,6 +1242,9 @@ def run_mutation_tests(repo_root: Path, dossier: Path) -> dict[str, Any]:
         "protocol_removes_donor_unit_statement": ("semantic", protocol_remove_donor),
         "protocol_removes_destructive_optical_distinction": ("semantic", protocol_remove_destructive),
         "protocol_missing_statistical_reference": ("semantic", protocol_remove_reference),
+        "raw_schema_missing_pairing_or_protocol_inputs": ("semantic", raw_schema_missing_partner_fields),
+        "raw_schema_threshold_keys_not_exact_positive": ("semantic", raw_schema_threshold_keys_not_exact_positive),
+        "raw_schema_observed_null_value_allowed": ("semantic", raw_schema_observed_null_value_allowed),
     }
     for name, (kind, mutate) in file_cases.items():
         if kind == "policy":
@@ -1071,6 +1268,14 @@ def run_mutation_tests(repo_root: Path, dossier: Path) -> dict[str, Any]:
         "classifier_co_primary_discordance",
         "classifier_unsigned_deltae00_rejected",
         "classifier_missing_threshold_no_default",
+        "tost_eot_contradiction_not_attenuation",
+        "tost_washout_contradiction_not_reversible",
+        "tost_estimate_outside_ci",
+        "negative_over_darkening_residual_not_reversible",
+        "recovery_identity_contradiction",
+        "gate_timepoint_missing",
+        "gate_baseline_only",
+        "forbidden_delta_spellings",
     ]
     for name in classifier_cases:
         results[name] = _assert_classifier_case(name, rule)

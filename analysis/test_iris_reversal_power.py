@@ -4,7 +4,10 @@ from __future__ import annotations
 import copy
 import json
 import math
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -41,12 +44,20 @@ def contrast(estimate: float, low: float, high: float) -> dict[str, float]:
     return {"estimate": estimate, "ci_low": low, "ci_high": high}
 
 
-def tost(estimate_ci: tuple[float, float], margin: float, equivalent: bool = True) -> dict:
+def tost(estimate: float, low: float, high: float, margin: float, equivalent: bool = True) -> dict:
     return {
         "equivalent": equivalent,
+        "estimate": estimate,
         "margin": margin,
-        "ci_low": estimate_ci[0],
-        "ci_high": estimate_ci[1],
+        "ci_low": low,
+        "ci_high": high,
+    }
+
+
+def gate() -> dict:
+    return {
+        "passed": True,
+        "timepoints": {"baseline": True, "end_of_exposure": True, "washout": True},
     }
 
 
@@ -75,7 +86,7 @@ def reversible_endpoint() -> dict:
         eot=contrast(12.0, 8.0, 16.0),
         washout=contrast(0.5, -1.0, 2.0),
         recovery=contrast(11.5, 7.0, 16.0),
-        washout_tost=tost((-1.0, 2.0), 3.0),
+        washout_tost=tost(0.5, -1.0, 2.0, 3.0),
     )
 
 
@@ -89,10 +100,10 @@ def valid_payload() -> dict:
         },
         "thresholds": base_thresholds(),
         "gates": {
-            "positive_control": True,
-            "viability": {"passed": True, "timepoints": {"baseline": True, "eot": True, "washout": True}},
-            "loq": True,
-            "assay": True,
+            "positive_control": gate(),
+            "viability": gate(),
+            "loq": gate(),
+            "assay": gate(),
         },
         "synthesis": {
             "new_synthesis_measured": True,
@@ -160,16 +171,18 @@ class PowerAndSensitivityTests(unittest.TestCase):
                 grid["planning_parameters"]["alpha_two_sided"],
                 grid["planning_parameters"]["target_power"],
             )
-            self.assertAlmostEqual(row["normal_approx_mde"], recomputed, places=12)
+            self.assertEqual(row["normal_approx_mde"], irp.round_published(recomputed))
             self.assertTrue(row["assumption_only"])
             self.assertFalse(row["empirical_power"])
         worked = grid["worked_example"]
         self.assertTrue(worked["assumption_only"])
         self.assertFalse(worked["empirical_power"])
         self.assertEqual(worked["n_approx_for_delta_equal_to_normal_mde"], 10)
-        self.assertAlmostEqual(worked["normal_mde_log_ratio_units"], 8.859390348296595, places=12)
-        self.assertAlmostEqual(worked["normal_mde_conventional_reduction_percent"], 8.478283537868714, places=9)
-        self.assertAlmostEqual(worked["log_ratio_conversion_example"]["conventional_reduction_percent"], 9.51625819640405, places=12)
+        self.assertEqual(worked["normal_mde_log_ratio_units"], 8.8594)
+        self.assertEqual(worked["normal_mde_conventional_reduction_percent"], 8.4783)
+        self.assertEqual(worked["log_ratio_conversion_example"]["conventional_reduction_percent"], 9.5163)
+        self.assertEqual(worked["z_critical_two_sided"], 1.96)
+        self.assertEqual(worked["z_power"], 0.8416)
 
     def test_tost_equivalence_power_and_planning(self) -> None:
         self.assertAlmostEqual(irp.tost_equivalence_power_approx(35, 10.0, 5.0, 0.05), 0.8108798088248084, places=12)
@@ -188,7 +201,7 @@ class PowerAndSensitivityTests(unittest.TestCase):
         approx_mde = irp.normal_mde(10.0, 10, 0.05, 0.8)
         exact_mde = irp.exact_noncentral_t_mde(10.0, 10, 0.05, 0.8)
         self.assertGreater(exact_mde, approx_mde)
-        self.assertAlmostEqual(exact_mde, 9.960013714553645, places=8)
+        self.assertAlmostEqual(exact_mde, 9.960013714553645, places=6)
         self.assertAlmostEqual(irp.exact_noncentral_t_power(10, exact_mde, 10.0, 0.05), 0.8, places=6)
         self.assertLess(irp.exact_noncentral_t_power(10, approx_mde, 10.0, 0.05), 0.8)
         approx_n = irp.normal_sample_size(10.0, approx_mde, 0.05, 0.8)
@@ -218,6 +231,90 @@ class ClassifierTests(unittest.TestCase):
         self.assertNotEqual(result["category"], "attenuation_only")
         self.assertTrue(result["gates_passed"])
 
+    def test_tost_consistency_fail_closed_regressions(self) -> None:
+        eot_no_attenuation = valid_payload()
+        eot_no_attenuation["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(4.0, 3.5, 4.5),
+            eot_tost=tost(0.0, -1.0, 1.0, 2.0),
+        )
+        self.assertEqual(self.classify(eot_no_attenuation)["category"], "indeterminate")
+
+        eot_contrast_outside_margin = valid_payload()
+        eot_contrast_outside_margin["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(4.0, 3.5, 4.5),
+            eot_tost=tost(4.0, 3.5, 4.5, 2.0),
+        )
+        self.assertEqual(self.classify(eot_contrast_outside_margin)["category"], "indeterminate")
+
+        washout_no_reverse = valid_payload()
+        washout_no_reverse["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(12.0, 8.0, 16.0),
+            washout=contrast(4.0, 3.5, 4.5),
+            recovery=contrast(8.0, 7.0, 9.0),
+            washout_tost=tost(0.0, -1.0, 1.0, 3.0),
+        )
+        self.assertEqual(self.classify(washout_no_reverse)["category"], "indeterminate")
+
+        washout_contrast_outside_margin = valid_payload()
+        washout_contrast_outside_margin["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(12.0, 8.0, 16.0),
+            washout=contrast(4.0, 3.5, 4.5),
+            recovery=contrast(8.0, 7.0, 9.0),
+            washout_tost=tost(4.0, 3.5, 4.5, 3.0),
+        )
+        self.assertEqual(self.classify(washout_contrast_outside_margin)["category"], "indeterminate")
+
+        estimate_outside_tost_ci = valid_payload()
+        estimate_outside_tost_ci["endpoints"]["melanin_mass_log_ratio"]["tost"]["washout_residual_vs_baseline"] = {
+            "equivalent": True,
+            "estimate": 0.5,
+            "margin": 3.0,
+            "ci_low": -1.0,
+            "ci_high": 0.2,
+        }
+        self.assertEqual(self.classify(estimate_outside_tost_ci)["category"], "indeterminate")
+
+        negative_residual = valid_payload()
+        negative_residual["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(12.0, 8.0, 16.0),
+            washout=contrast(-6.0, -7.0, -5.0),
+            recovery=contrast(18.0, 17.0, 19.0),
+            washout_tost=tost(-6.0, -7.0, -5.0, 3.0),
+        )
+        self.assertEqual(self.classify(negative_residual)["category"], "indeterminate")
+
+        negative_with_positive_tost = valid_payload()
+        negative_with_positive_tost["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(12.0, 8.0, 16.0),
+            washout=contrast(-6.0, -7.0, -5.0),
+            recovery=contrast(18.0, 17.0, 19.0),
+            washout_tost=tost(0.0, -1.0, 1.0, 3.0),
+        )
+        self.assertEqual(self.classify(negative_with_positive_tost)["category"], "indeterminate")
+
+    def test_recovery_identity_contradiction_is_indeterminate(self) -> None:
+        payload = valid_payload()
+        payload["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(12.0, 8.0, 16.0),
+            washout=contrast(10.0, 6.0, 14.0),
+            recovery=contrast(-5.0, -7.0, -3.0),
+            washout_tost=tost(10.0, 6.0, 14.0, 3.0, equivalent=False),
+        )
+        result = self.classify(payload)
+        self.assertEqual(result["category"], "indeterminate")
+        self.assertIn("recovery_identity_mismatch", result["reasons"])
+
+        tolerant = valid_payload()
+        tolerant["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(12.0, 8.0, 16.0),
+            washout=contrast(10.0, 6.0, 14.0),
+            recovery=contrast(2.0000005, 1.0, 3.0),
+            washout_tost=tost(10.0, 6.0, 14.0, 3.0, equivalent=False),
+        )
+        tolerant_result = self.classify(tolerant)
+        self.assertEqual(tolerant_result["category"], "indeterminate")
+        self.assertNotIn("recovery_identity_mismatch", tolerant_result["reasons"])
+
     def test_attenuation_only_requires_active_system_and_new_synthesis(self) -> None:
         payload = valid_payload()
         payload["synthesis"] = {
@@ -227,7 +324,7 @@ class ClassifierTests(unittest.TestCase):
         }
         payload["endpoints"]["melanin_mass_log_ratio"] = endpoint(
             eot=contrast(0.2, -1.0, 2.0),
-            eot_tost=tost((-1.0, 2.0), 2.0),
+            eot_tost=tost(0.2, -1.0, 2.0, 2.0),
         )
         result = self.classify(payload)
         self.assertEqual(result["category"], "attenuation_only")
@@ -256,10 +353,10 @@ class ClassifierTests(unittest.TestCase):
     def test_partial_and_persistent_classification(self) -> None:
         partial = valid_payload()
         partial["endpoints"]["melanin_mass_log_ratio"] = endpoint(
-            eot=contrast(12.0, 8.0, 16.0),
+            eot=contrast(15.0, 11.0, 19.0),
             washout=contrast(10.0, 6.0, 14.0),
-            recovery=contrast(6.0, 3.0, 9.0),
-            washout_tost=tost((6.0, 14.0), 3.0, equivalent=False),
+            recovery=contrast(5.0, 3.0, 8.0),
+            washout_tost=tost(10.0, 6.0, 14.0, 3.0, equivalent=False),
         )
         self.assertEqual(self.classify(partial)["category"], "partially_reversible_net_reduction")
 
@@ -267,14 +364,14 @@ class ClassifierTests(unittest.TestCase):
         persistent["endpoints"]["melanin_mass_log_ratio"] = endpoint(
             eot=contrast(12.0, 8.0, 16.0),
             washout=contrast(11.5, 7.0, 16.0),
-            recovery=contrast(0.0, -1.0, 1.0),
-            washout_tost=tost((7.0, 16.0), 3.0, equivalent=False),
+            recovery=contrast(0.5, -1.0, 1.0),
+            washout_tost=tost(11.5, 7.0, 16.0, 3.0, equivalent=False),
         )
         self.assertEqual(self.classify(persistent)["category"], "persistent_net_reduction")
 
         nonsignificant_trend = copy.deepcopy(persistent)
         nonsignificant_trend["endpoints"]["melanin_mass_log_ratio"]["contrasts"]["recovery_from_eot"] = contrast(
-            1.0, -1.0, 3.0
+            0.5, -1.0, 3.0
         )
         self.assertEqual(self.classify(nonsignificant_trend)["category"], "indeterminate")
 
@@ -297,6 +394,15 @@ class ClassifierTests(unittest.TestCase):
         timepoint_fail = valid_payload()
         timepoint_fail["gates"]["viability"]["timepoints"]["washout"] = False
         self.assertEqual(self.classify(timepoint_fail)["category"], "indeterminate")
+        baseline_only = valid_payload()
+        baseline_only["gates"]["viability"] = {"passed": True, "timepoints": {"baseline": True}}
+        self.assertEqual(self.classify(baseline_only)["category"], "indeterminate")
+        bool_gate = valid_payload()
+        bool_gate["gates"]["viability"] = True
+        self.assertEqual(self.classify(bool_gate)["category"], "indeterminate")
+        missing_eot = valid_payload()
+        del missing_eot["gates"]["assay"]["timepoints"]["end_of_exposure"]
+        self.assertEqual(self.classify(missing_eot)["category"], "indeterminate")
 
     def test_wide_or_discordant_ci_is_indeterminate(self) -> None:
         wide = valid_payload()
@@ -313,11 +419,12 @@ class ClassifierTests(unittest.TestCase):
     def test_tost_can_fail_despite_nonsignificant_difference(self) -> None:
         payload = valid_payload()
         payload["endpoints"]["melanin_mass_log_ratio"]["tost"]["washout_residual_vs_baseline"] = tost(
-            (-6.0, 6.0), 3.0, equivalent=False
+            0.5, -6.0, 6.0, 3.0, equivalent=False
         )
         self.assertEqual(self.classify(payload)["category"], "indeterminate")
         payload["endpoints"]["melanin_mass_log_ratio"]["tost"]["washout_residual_vs_baseline"] = {
             "equivalent": True,
+            "estimate": 0.5,
             "margin": 3.0,
             "ci_low": -4.0,
             "ci_high": 2.0,
@@ -337,10 +444,10 @@ class ClassifierTests(unittest.TestCase):
 
         discordant = copy.deepcopy(concordant)
         discordant["endpoints"]["color_Lstar"] = endpoint(
-            eot=contrast(12.0, 8.0, 16.0),
+            eot=contrast(15.0, 11.0, 19.0),
             washout=contrast(10.0, 6.0, 14.0),
-            recovery=contrast(6.0, 3.0, 9.0),
-            washout_tost=tost((6.0, 14.0), 3.0, equivalent=False),
+            recovery=contrast(5.0, 3.0, 8.0),
+            washout_tost=tost(10.0, 6.0, 14.0, 3.0, equivalent=False),
         )
         result = self.classify(discordant)
         self.assertEqual(result["category"], "indeterminate")
@@ -355,12 +462,14 @@ class ClassifierTests(unittest.TestCase):
         self.assertEqual(result["secondary_endpoint_categories"]["color_Lstar"]["category"], "partially_reversible_net_reduction")
 
     def test_unsigned_deltae00_is_forbidden(self) -> None:
-        payload = valid_payload()
-        payload["endpoint_design"] = {"primary": "DeltaE00", "co_primary": []}
-        payload["endpoints"] = {"DeltaE00": reversible_endpoint()}
-        result = self.classify(payload)
-        self.assertEqual(result["category"], "indeterminate")
-        self.assertTrue(any("forbidden_or_unsigned" in reason for reason in result["reasons"]))
+        for spelling in ("DeltaE00", "delta-e00", "delta_e00", "DeltaE_00", "delta_e_00", "ΔE00", "ΔE_00", "ΔE_00"):
+            with self.subTest(spelling=spelling):
+                payload = valid_payload()
+                payload["endpoint_design"] = {"primary": spelling, "co_primary": []}
+                payload["endpoints"] = {spelling: reversible_endpoint()}
+                result = self.classify(payload)
+                self.assertEqual(result["category"], "indeterminate")
+                self.assertTrue(any("forbidden_or_unsigned" in reason for reason in result["reasons"]))
 
     def test_thresholds_are_required_owner_inputs_with_no_defaults(self) -> None:
         payload = valid_payload()
@@ -425,6 +534,87 @@ class ArtifactContentTests(unittest.TestCase):
         self.assertIn("no empirical adult-human iris sample size is currently estimable", protocol)
         self.assertIn("reversible_net_reduction`, NOT `attenuation_only", protocol)
         self.assertIn("assumption_only", protocol)
+
+    def test_raw_data_schema_strengthened_for_pairing_thresholds_and_observed_values(self) -> None:
+        schema = load(DOSSIER / "raw_data_schema.json")
+        required = set(schema["required"])
+        self.assertTrue({"pairing", "protocol_inputs"}.issubset(required))
+        pairing = schema["properties"]["pairing"]
+        self.assertIn("within_donor", pairing["required"])
+        self.assertEqual(pairing["properties"]["within_donor"], {"const": True})
+        self.assertIs(pairing["additionalProperties"], False)
+        protocol_inputs = schema["properties"]["protocol_inputs"]
+        self.assertIn("thresholds", protocol_inputs["required"])
+        self.assertIs(protocol_inputs["additionalProperties"], False)
+        thresholds = protocol_inputs["properties"]["thresholds"]
+        self.assertEqual(set(thresholds["required"]), set(irp.THRESHOLD_KEYS))
+        self.assertIs(thresholds["additionalProperties"], False)
+        self.assertEqual(set(thresholds["properties"]), set(irp.THRESHOLD_KEYS))
+        for key, spec in thresholds["properties"].items():
+            self.assertEqual(spec["type"], "number", key)
+            self.assertEqual(spec["exclusiveMinimum"], 0, key)
+        measurement = schema["properties"]["measurements"]["items"]
+        observed_rules = [
+            rule for rule in measurement.get("allOf", [])
+            if rule.get("if", {}).get("properties", {}).get("censoring", {}).get("properties", {}).get("status", {}).get("const") == "observed"
+        ]
+        self.assertEqual(len(observed_rules), 1)
+        self.assertEqual(observed_rules[0]["then"]["properties"]["value"]["type"], "number")
+        self.assertIn("value", observed_rules[0]["then"]["required"])
+
+    def test_receipt_numerical_environment_and_rounding_metadata(self) -> None:
+        receipt = load(DOSSIER / "receipt.json")
+        numerical = receipt["numerical_environment"]
+        self.assertEqual(numerical["published_float_decimals"], 4)
+        self.assertEqual(numerical["scipy_versions_tested"], ["1.11.4", "1.18.1"])
+        self.assertEqual(numerical["numpy_versions_tested"], ["1.26.4", "2.5.4"])
+        self.assertFalse(numerical["runtime_versions_embedded_in_outputs"])
+        self.assertEqual(receipt["sensitivity_summary"]["published_float_decimals"], 4)
+        grid = load(SENSITIVITY_PATH)
+        self.assertEqual(grid["implementation"]["published_float_decimals"], 4)
+        self.assertEqual(grid["implementation"]["published_float_tolerance"], 0.5e-4)
+        rule = load(DECISION_RULE_PATH)
+        self.assertIn("TOST estimate", rule["tost_consistency_rule"])
+        self.assertIn("recovery_from_eot", rule["recovery_identity_rule"])
+        self.assertEqual(rule["gate_timepoints"], ["baseline", "end_of_exposure", "washout"])
+
+    def test_deterministic_regeneration_across_available_interpreters(self) -> None:
+        interpreters = [sys.executable]
+        other = shutil.which("python3")
+        if other and Path(other).resolve() != Path(sys.executable).resolve():
+            interpreters.append(other)
+        usable: list[str] = []
+        for exe in interpreters:
+            probe = subprocess.run([exe, "-B", "-c", "import scipy"], capture_output=True, text=True, check=False)
+            if probe.returncode == 0:
+                usable.append(exe)
+        if len(usable) < 2:
+            self.skipTest("fewer than two SciPy-capable interpreters available")
+        names = [
+            "REVERSAL_POWER_PROTOCOL.md",
+            "analysis_plan.json",
+            "decision_rule.json",
+            "empirical_anchors.json",
+            "raw_data_schema.json",
+            "sensitivity_grid.json",
+            "receipt.json",
+        ]
+        generated: list[dict[str, bytes]] = []
+        for exe in usable:
+            with tempfile.TemporaryDirectory() as tmp:
+                target = Path(tmp) / "fresh"
+                proc = subprocess.run(
+                    [exe, "-B", str(REPO_ROOT / "analysis/build_iris_reversal_power.py"), "--out-dir", str(target)],
+                    cwd=REPO_ROOT,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                generated.append({name: (target / name).read_bytes() for name in names})
+        for name in names:
+            self.assertEqual(generated[0][name], generated[1][name], f"cross-interpreter drift in {name}")
+            self.assertEqual(generated[0][name], (DOSSIER / name).read_bytes(), f"committed drift in {name}")
 
 
 if __name__ == "__main__":
