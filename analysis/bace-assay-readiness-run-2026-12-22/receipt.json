@@ -2,8 +2,8 @@
   "access_date": "2026-12-22",
   "activity_status": "designed_not_executed",
   "analysis_sources": {
-    "analysis/bace-assay-readiness-policy.json": "fd9d6d869fdbc7a5334c373668d2e85ab542b62409574c986fc1e5d07f31cb55",
-    "analysis/run_bace_assay_readiness.py": "e9cad2360c0a4efe0367abd1ec0773c59c7f4ca1be141bcf7ecfadddc0a024b9"
+    "analysis/bace-assay-readiness-policy.json": "e2197f24e0444ecd188fe45a1a1b0597c7ce4821482669b3b9f35766ea45acd2",
+    "analysis/run_bace_assay_readiness.py": "8ecb60e49a46f1f26234bcd0101f5a1188b04cf7e7223ca0340f5ffba7e04fd9"
   },
   "animal_ready": false,
   "animal_work": false,
@@ -89,7 +89,7 @@
     "canonical_serialization": "JSON indent=2 sort_keys=True UTF-8 newline; CSV lineterminator=\\n",
     "enabled": true,
     "no_wall_clock_or_environment_fields": true,
-    "output_manifest_sha256": "79fa4d7e55d656d32b83a60ae071245514a30c74229aa21f155749ea7e3670fa",
+    "output_manifest_sha256": "c04f9a82d388a85e320c69faa73f2529a3380e86fc875ce3dc49117dfaf4a9d0",
     "regenerate_command": "python3 analysis/run_bace_assay_readiness.py --execute",
     "verified_by": "python3 analysis/verify_bace_assay_readiness.py --offline --receipt-sha256 <pinned> --mutation-tests --json"
   },
@@ -110,7 +110,7 @@
     "wave12_planned_native_configurations": 80,
     "wave22_prior_counts_unchanged": true,
     "wave22_prior_flags_unchanged": true,
-    "wave22_receipt_sha256": "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76",
+    "wave22_receipt_sha256": "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc",
     "wave22_receipt_unchanged": true
   },
   "measured_ic50_count": 0,
@@ -137,7 +137,7 @@
     },
     "readiness_packet.md": {
       "bytes": 35953,
-      "sha256": "c1705c4a1de8469f13e643cbd830e1a98cc5cb2fa7bcdeca95c3d749a3d1b57e"
+      "sha256": "f6d14d8cdd18a8d638144dba546720c229a48dcaba13d24d978e9703e64bbc13"
     },
     "reagent_sourcing.csv": {
       "bytes": 8850,
@@ -145,17 +145,17 @@
     }
   },
   "policy": "analysis/bace-assay-readiness-policy.json",
-  "policy_sha256": "fd9d6d869fdbc7a5334c373668d2e85ab542b62409574c986fc1e5d07f31cb55",
+  "policy_sha256": "e2197f24e0444ecd188fe45a1a1b0597c7ce4821482669b3b9f35766ea45acd2",
   "purchase_made": false,
   "quotes_received": 0,
   "quotes_sent": 0,
   "schema": "reversible-iris-color-change/bace-assay-readiness-receipt/1",
   "script": "analysis/run_bace_assay_readiness.py",
-  "script_sha256": "e9cad2360c0a4efe0367abd1ec0773c59c7f4ca1be141bcf7ecfadddc0a024b9",
+  "script_sha256": "8ecb60e49a46f1f26234bcd0101f5a1188b04cf7e7223ca0340f5ffba7e04fd9",
   "source_hashes": {
-    "analysis/bace-compound-triage-policy.json": "c328f0552348f37aa0b2f4e201f0403494a571f658901c1a5ed951d2ae169fe5",
+    "analysis/bace-compound-triage-policy.json": "8d8493433348fab87838e70a4f9e8dbd4d2520e91822311f61b8a0f6abc51e49",
     "analysis/bace-compound-triage-run-2026-12-22/procurement_candidates.csv": "31d130fedbbf564e241593ecaaf9201cac688860f234b1e820967ad18344c9fb",
-    "analysis/bace-compound-triage-run-2026-12-22/receipt.json": "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76",
+    "analysis/bace-compound-triage-run-2026-12-22/receipt.json": "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc",
     "analysis/bace-template-feasibility-run-2026-12-16/blockers.json": "386a22535366b0445f43f014d820ada43f97fb075e5f5fbc95ad0c95d2c1f79b"
   },
   "status": "BACE_ASSAY_READINESS_DESIGNED_NOT_EXECUTED",

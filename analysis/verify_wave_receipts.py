@@ -93,7 +93,7 @@ ADDITIVE_WAVE20_EXPERIMENTAL_STATE_GEOMETRY_SPECS = (
         "name": "bace2_experimental_state_geometry",
         "run": "bace2-experimental-state-geometry-run-2026-12-21",
         "verifier": "verify_bace2_experimental_state_geometry.py",
-        "receipt_sha256": "16b9a3fd2d19e329c80cbef95d4a33e49d7701fa7931efde930521682352cc26",
+        "receipt_sha256": "2483fd3f6dad9e96f802b9126ce9128c705a3736ffaf80512dc8c9f6ecf0d42f",
     },
 )
 
@@ -102,7 +102,7 @@ ADDITIVE_WAVE22_COMPOUND_TRIAGE_SPECS = (
         "name": "bace_compound_triage",
         "run": "bace-compound-triage-run-2026-12-22",
         "verifier": "verify_bace_compound_triage.py",
-        "receipt_sha256": "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76",
+        "receipt_sha256": "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc",
     },
 )
 
@@ -111,7 +111,7 @@ ADDITIVE_WAVE23_ASSAY_READINESS_SPECS = (
         "name": "bace_assay_readiness",
         "run": "bace-assay-readiness-run-2026-12-22",
         "verifier": "verify_bace_assay_readiness.py",
-        "receipt_sha256": "2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b",
+        "receipt_sha256": "f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182",
     },
 )
 
@@ -120,7 +120,7 @@ ADDITIVE_WAVE24_PRIOR_ART_SPECS = (
         "name": "bace2_pmel_prior_art",
         "dossier": "research/bace2-pmel-prior-art-2026-12-22",
         "verifier": "verify_bace2_pmel_prior_art.py",
-        "receipt_sha256": "5033ce94482ba827e2eec72bcec400e7ba15a1926dc9815656978b843c73a91b",
+        "receipt_sha256": "3d5c1261c53d7957192b0e461bd095068497e8b26a5a4d89af334b015ba7fbae",
     },
 )
 

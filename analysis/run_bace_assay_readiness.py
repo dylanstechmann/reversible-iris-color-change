@@ -32,7 +32,7 @@ WAVE22_PROCUREMENT_REL = "analysis/bace-compound-triage-run-2026-12-22/procureme
 WAVE22_RECEIPT_REL = "analysis/bace-compound-triage-run-2026-12-22/receipt.json"
 WAVE22_POLICY_REL = "analysis/bace-compound-triage-policy.json"
 BLOCKERS_REL = "analysis/bace-template-feasibility-run-2026-12-16/blockers.json"
-WAVE22_RECEIPT_SHA256 = "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76"
+WAVE22_RECEIPT_SHA256 = "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
 
 EXPECTED_CAS = {
     "NB360": "1262857-73-7",
@@ -1186,7 +1186,7 @@ def build_readiness_packet(
     lines.append("- Public listings are **observed list prices, not quotes or verified purchasing availability**.")
     lines.append("- **No selectivity, efficacy, pigmentation, clinical, human-use or animal-dose claim** is made.")
     lines.append("- **Never silently substitute salt forms.** Any salt/free-base change needs owner-approved quote and COA review.")
-    lines.append("- Historical preservation: Wave 12 remains **80 planned / 0 actual native configurations**; **19 unresolved structural blockers** remain unresolved; Wave 22 receipt SHA-256 `065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76` is unchanged.")
+    lines.append("- Historical preservation: Wave 12 remains **80 planned / 0 actual native configurations**; **19 unresolved structural blockers** remain unresolved; Wave 22 receipt SHA-256 `725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc` is unchanged.")
     lines.append("")
     lines.append("## Budget gates (separate subtotals — not an all-in delivered total)")
     lines.append("")

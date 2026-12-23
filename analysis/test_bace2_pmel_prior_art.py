@@ -24,8 +24,8 @@ DOSSIER = REPO_ROOT / "research/bace2-pmel-prior-art-2026-12-22"
 RECEIPT_PATH = DOSSIER / "receipt.json"
 WAVE22_RECEIPT = REPO_ROOT / "analysis/bace-compound-triage-run-2026-12-22/receipt.json"
 WAVE23_RECEIPT = REPO_ROOT / "analysis/bace-assay-readiness-run-2026-12-22/receipt.json"
-WAVE22_RECEIPT_SHA256 = "065ad64d6c6979c5bece21afee1c0758b3d77140f30ee631a7dd8cddda828a76"
-WAVE23_RECEIPT_SHA256 = "2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b"
+WAVE22_RECEIPT_SHA256 = "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
+WAVE23_RECEIPT_SHA256 = "f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182"
 
 
 def load(path: Path):

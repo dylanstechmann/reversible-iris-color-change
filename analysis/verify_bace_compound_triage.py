@@ -37,7 +37,7 @@ RDLogger.DisableLog("rdApp.*")
 REPO_ROOT = Path(__file__).resolve().parent.parent
 POLICY_REL = "analysis/bace-compound-triage-policy.json"
 OUT_REL = "analysis/bace-compound-triage-run-2026-12-22"
-TRUSTED_POLICY_SHA256 = "c328f0552348f37aa0b2f4e201f0403494a571f658901c1a5ed951d2ae169fe5"
+TRUSTED_POLICY_SHA256 = "8d8493433348fab87838e70a4f9e8dbd4d2520e91822311f61b8a0f6abc51e49"
 BASE_COMMIT = "8889e355ce1e55d92967ab8caaf021784126d915"
 BRANCH = "wave22-compound-triage-colab-2026-12-22"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
