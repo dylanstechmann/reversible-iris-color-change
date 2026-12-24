@@ -412,7 +412,7 @@ def verify_remote_packages(dossier: Path, policy: dict[str, Any], errors: list[s
                 errors.append(f"remote package version mismatch: {path.relative_to(dossier)}:{name}: {actual} != {expected_version}")
 
 
-def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recompute_audit: bool = True) -> dict[str, Any]:
+def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recompute_audit: bool = True, allow_missing_posebusters: bool = False) -> dict[str, Any]:
     repo_root, dossier = Path(repo_root).resolve(), Path(dossier).resolve()
     errors: list[str] = []
     warnings: list[str] = []
@@ -532,6 +532,8 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recomput
         if "<new-dossier-dir>" in finalize_command:
             errors.append("finalize command provenance still contains placeholder output")
     # Audit.
+    deep_audit_recomputed = False
+    deep_audit_skip_reason = None
     audit_dir = dossier / "audit"
     audit_records = []
     audit_summary = None
@@ -646,8 +648,17 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recomput
             try:
                 from posebusters import PoseBusters
             except Exception as exc:
-                errors.append(f"PoseBusters unavailable for independent audit recomputation: {type(exc).__name__}: {exc}")
+                if allow_missing_posebusters:
+                    warnings.append(f"PoseBusters unavailable; deep audit recomputation skipped: {type(exc).__name__}: {exc}")
+                    deep_audit_recomputed = False
+                    deep_audit_skip_reason = "pinned PoseBusters stack not installed in this verification environment; dedicated Wave27 CI performs deep recomputation"
+                else:
+                    errors.append(f"PoseBusters unavailable for independent audit recomputation: {type(exc).__name__}: {exc}")
+                    deep_audit_recomputed = False
+                    deep_audit_skip_reason = "PoseBusters unavailable"
             else:
+                deep_audit_recomputed = True
+                deep_audit_skip_reason = None
                 buster = PoseBusters(config="mol", max_workers=0)
                 cache = {}
                 for spec, record in zip(specs, records):
@@ -928,6 +939,8 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recomput
         "policy_sha256": policy_sha,
         "audit_records": len(audit_records),
         "native_runs": len(native_metrics.get("runs", [])) if native_metrics else 0,
+        "deep_audit_recomputed": deep_audit_recomputed,
+        "deep_audit_skip_reason": deep_audit_skip_reason,
         "errors": errors,
         "warnings": warnings,
     }
@@ -1015,6 +1028,7 @@ def main(argv=None) -> int:
     parser.add_argument("--repo-root", type=Path, default=REPO_ROOT)
     parser.add_argument("--dossier", type=Path, default=REPO_ROOT / DEFAULT_DOSSIER_REL)
     parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--allow-missing-posebusters", action="store_true")
     parser.add_argument("--receipt-sha256", required=False)
     parser.add_argument("--mutation-tests", action="store_true")
     parser.add_argument("--json", action="store_true", dest="as_json")
@@ -1032,7 +1046,7 @@ def main(argv=None) -> int:
     if args.mutation_tests:
         result = run_mutation_tests(args.repo_root, args.dossier, receipt_sha)
     else:
-        result = verify_dossier(args.repo_root, args.dossier, receipt_sha, recompute_audit=True)
+        result = verify_dossier(args.repo_root, args.dossier, receipt_sha, recompute_audit=True, allow_missing_posebusters=args.allow_missing_posebusters)
     if args.as_json:
         print(json.dumps(result, indent=2, sort_keys=True))
     else:

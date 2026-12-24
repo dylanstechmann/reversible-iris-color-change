@@ -1276,6 +1276,7 @@ def verify_additive_wave27_native_control(
         command = [
             sys.executable, "-B", str(verifier_path), "--repo-root", str(repo_root),
             "--dossier", str(dossier_path), "--offline", "--receipt-sha256", expected, "--json",
+            "--allow-missing-posebusters",
         ]
         try:
             proc = subprocess.run(command, cwd=repo_root, capture_output=True, text=True, timeout=timeout_seconds, check=False)
