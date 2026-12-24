@@ -1,0 +1,15 @@
+{
+  "build_remote": [
+    "python3 analysis/run_bace_wave27_native_control.py build-remote --stage audit --out /tmp/wave27_audit.py",
+    "python3 analysis/run_bace_wave27_native_control.py build-remote --stage native --chunk N --out /tmp/wave27_native_chunkN.py"
+  ],
+  "colab": [
+    "colab --auth adc run analysis/wave27_colab_smoke.py",
+    "colab --auth adc new -s <session>",
+    "colab --auth adc exec -s <session> -f <generated-stage.py> --timeout 600",
+    "colab --auth adc download -s <session> /content/wave27_<stage>.zip <local.zip>",
+    "colab --auth adc stop -s <session>"
+  ],
+  "finalize": "python3 analysis/run_bace_wave27_native_control.py finalize --audit-zip <zip> --native-chunk <zip> --usage <usage.json>",
+  "schema": "reversible-iris-color-change/bace-wave27-commands/1"
+}

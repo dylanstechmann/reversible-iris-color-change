@@ -542,9 +542,9 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertIn("bace2-pmel-prior-art-2026-12-22", result["historical_count_exclusion"]["excluded_from_historical_counts"])
         self.assertEqual(result["historical_count_exclusion"]["additive_wave24_prior_art_receipts"], ["research/bace2-pmel-prior-art-2026-12-22/receipt.json"])
         self.assertEqual(result["historical_wave24_prior_art_excluded_from_legacy_counters"], ["research/bace2-pmel-prior-art-2026-12-22"])
-        self.assertIn("Wave15-25", result["historical_count_exclusion"]["reason"])
+        self.assertIn("Wave15-27", result["historical_count_exclusion"]["reason"])
         unified_source = (ANALYSIS_DIR / "verify_wave_receipts.py").read_text(encoding="utf-8")
-        self.assertIn("additive Wave15-25 lanes", unified_source)
+        self.assertIn("additive Wave15-27 lanes", unified_source)
         self.assertNotIn("Wave15-24", unified_source)
         lane = result["additive_wave24_prior_art"]
         self.assertTrue(lane["ok"], msg=lane["errors"])
@@ -589,9 +589,9 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertIn(spec["run"], result["historical_count_exclusion"]["excluded_from_historical_counts"])
         self.assertEqual(result["historical_count_exclusion"]["additive_wave25_reversal_power_receipts"], [f"analysis/{spec['run']}/receipt.json"])
         self.assertEqual(result["historical_wave25_reversal_power_excluded_from_legacy_counters"], [spec["run"]])
-        self.assertIn("Wave15-25", result["historical_count_exclusion"]["reason"])
+        self.assertIn("Wave15-27", result["historical_count_exclusion"]["reason"])
         unified_source = (ANALYSIS_DIR / "verify_wave_receipts.py").read_text(encoding="utf-8")
-        self.assertIn("additive Wave15-25 lanes", unified_source)
+        self.assertIn("additive Wave15-27 lanes", unified_source)
         self.assertNotIn("Wave15-24", unified_source)
         lane = result["additive_wave25_reversal_power"]
         self.assertTrue(lane["ok"], msg=lane["errors"])
@@ -625,6 +625,48 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertFalse(tampered_dossier["receipt_manifest_ok"])
         self.assertFalse(tampered_dossier["verifier_ok"])
         self.assertTrue(any("output hash mismatch" in error for error in tampered_result["errors"]))
+
+    def test_additive_wave27_native_control_lane(self) -> None:
+        spec = mod.ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS[0]
+        self.assertEqual(spec["name"], "bace_wave27_native_control")
+        self.assertEqual(spec["run"], "bace-wave27-native-control-run-2026-12-24")
+        self.assertEqual(spec["verifier"], "verify_bace_wave27_native_control.py")
+        self.assertRegex(spec["receipt_sha256"], r"^[0-9a-f]{64}$")
+        receipt_path = ANALYSIS_DIR / spec["run"] / "receipt.json"
+        self.assertEqual(hashlib.sha256(receipt_path.read_bytes()).hexdigest(), spec["receipt_sha256"])
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertIn(receipt["status"], {
+            "proxy_control_repaired_under_predeclared_sampling_increase",
+            "proxy_control_not_repaired_sampling_only",
+            "audit_gate_failed_fail_closed",
+            "audit_gates_passed_native_not_executed",
+            "not_executed_preflight_only",
+        })
+        self.assertFalse(receipt["claims"]["native_gate_cleared"])
+        self.assertFalse(receipt["claims"]["candidate_promotion_allowed"])
+        self.assertFalse(receipt["claims"]["clinical_claim"])
+        self.assertFalse(receipt["claims"]["animal_ready"])
+        self.assertTrue(receipt["claims"]["wave22_candidate_results_are_diagnostic"])
+        result = self.committed_success()
+        self.assertTrue(result["ok"], msg=result["errors"])
+        self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
+        self.assertIn(spec["run"], result["historical_count_exclusion"]["excluded_from_historical_counts"])
+        self.assertEqual(result["historical_count_exclusion"]["additive_wave27_native_control_receipts"], [f"analysis/{spec['run']}/receipt.json"])
+        self.assertEqual(result["historical_wave27_native_control_excluded_from_legacy_counters"], [spec["run"]])
+        lane = result["additive_wave27_native_control"]
+        self.assertTrue(lane["ok"], msg=lane["errors"])
+        self.assertEqual(len(lane["dossiers"]), 1)
+        dossier = lane["dossiers"][0]
+        self.assertTrue(dossier["hash_matches"])
+        self.assertTrue(dossier["verifier_ok"])
+        self.assertEqual(dossier["verifier_returncode"], 0)
+        bad_specs = copy.deepcopy(mod.ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS)
+        bad_specs[0]["receipt_sha256"] = "0" * 64
+        with mock.patch.object(mod, "ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS", tuple(bad_specs)):
+            bad = mod.verify_additive_wave27_native_control(ANALYSIS_DIR, REPO_ROOT)
+        self.assertFalse(bad["ok"])
+        self.assertFalse(bad["dossiers"][0]["hash_matches"])
+        self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
 
     def test_wave20_relocated_launcher_forwards_only_relocated_paths(self) -> None:
         with tempfile.TemporaryDirectory(prefix="wave21-unified-relocation-") as temporary:

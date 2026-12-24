@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Focused Wave27 tests: policy, selectors, metrics, usage caps and verifier helpers."""
+from __future__ import annotations
+
+import copy
+import hashlib
+import importlib.util
+import json
+import math
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+ANALYSIS = REPO_ROOT / "analysis"
+
+
+def load_module(name: str, filename: str):
+    spec = importlib.util.spec_from_file_location(name, ANALYSIS / filename)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+RUN = load_module("wave27_run", "run_bace_wave27_native_control.py")
+VERIFY = load_module("wave27_verify", "verify_bace_wave27_native_control.py")
+
+
+class PolicyAndPreflightTests(unittest.TestCase):
+    def test_policy_hash_and_preflight(self) -> None:
+        self.assertEqual(VERIFY.sha256_file(REPO_ROOT / VERIFY.POLICY_REL), VERIFY.TRUSTED_POLICY_SHA256)
+        result = RUN.preflight()
+        self.assertTrue(result["ok"], result["errors"])
+        self.assertEqual(result["docked_modes"], 319)
+        self.assertEqual(result["expected_audit_records"], 321)
+
+    def test_audit_specs_cover_all_modes_in_order(self) -> None:
+        policy = RUN.load_policy()
+        specs = RUN.audit_specs(policy)
+        self.assertEqual(len(specs), 321)
+        self.assertEqual(specs[0]["record_id"], "docked:7D2V:20261215:001")
+        self.assertEqual(specs[318]["record_id"], "docked:7D5B:20261218:039")
+        self.assertEqual(specs[319]["record_id"], "reference:7D2V:001")
+        self.assertEqual(specs[320]["record_id"], "reference:7D5B:001")
+        self.assertEqual(sum(1 for spec in specs if spec["record_kind"] == "docked_mode"), 319)
+        self.assertEqual(sum(1 for spec in specs if spec["record_kind"] == "reference_ligand"), 2)
+
+    def test_native_runs_are_predeclared_two_per_chunk(self) -> None:
+        policy = RUN.load_policy()
+        seen = []
+        for chunk in range(4):
+            runs = RUN.native_runs(policy, chunk)
+            self.assertEqual(len(runs), 2)
+            for run in runs:
+                self.assertEqual(run["settings"]["exhaustiveness"], 64)
+                self.assertEqual(run["settings"]["n_poses"], 80)
+                self.assertEqual(run["settings"]["cpu"], 1)
+                self.assertEqual(run["settings"]["min_rmsd"], 1.0)
+                seen.append((run["target"], run["seed"]))
+        self.assertEqual(seen, [(pid, seed) for pid in ("7D2V", "7D5B") for seed in (20261215, 20261216, 20261217, 20261218)])
+
+
+class SelectorTests(unittest.TestCase):
+    def test_four_existing_selectors_only(self) -> None:
+        doc = RUN.selectors(RUN.load_policy())
+        self.assertEqual([item["altloc"] for item in doc["records"]], ["A", "B", "A", "B"])
+        self.assertEqual([(item["auth_seq"], item["altloc"]) for item in doc["records"]], [("134", "A"), ("134", "B"), ("245", "A"), ("245", "B")])
+        self.assertEqual([item["id"] for item in doc["combinations"]], ["AA", "AB", "BA", "BB"])
+        self.assertTrue(doc["declarative_only"])
+        for key in ("generated_coordinates", "sidechain_invention", "candidate_2_pow_15_generation", "other_altlocs_used", "receptor_construction", "docking", "full_candidate_claim"):
+            self.assertFalse(doc[key], key)
+
+
+class MetricRecomputationTests(unittest.TestCase):
+    def test_independent_metrics_match_wave22_native_modes(self) -> None:
+        policy = RUN.load_policy()
+        wave22 = json.loads((REPO_ROOT / "analysis/bace-compound-triage-run-2026-12-22/proxy_docking_results.json").read_text())
+        run = wave22["native_redocking"]["runs"][0]
+        pid = run["pdb_id"]
+        ref = RUN.load_reference_geometry(pid, policy)
+        rec = RUN.load_receptor_coordinates(REPO_ROOT / policy["native_control"]["targets"][pid]["receptor"])
+        report = json.loads((REPO_ROOT / policy["native_control"]["targets"][pid]["contact_report"]).read_text())
+        models = RUN.parse_pdbqt_models(REPO_ROOT / "analysis/bace-compound-triage-run-2026-12-22" / run["pose_path"])
+        self.assertEqual(len(models), run["mode_count"])
+        for index, (model, recorded) in enumerate(zip(models, run["modes"]), start=1):
+            ours = RUN.compute_mode_metrics(pid, model, ref, rec, report, policy, index)
+            self.assertEqual(ours["rmsd_heavy_symmetry_aware_angstrom"], recorded["rmsd_heavy_symmetry_aware_angstrom"])
+            self.assertEqual(ours["required_contacts_recovered"], recorded["required_contacts_recovered"])
+            self.assertEqual(ours["required_contacts_total"], recorded["required_contacts_total"])
+            self.assertEqual(ours["passes_wave27_acceptance"], recorded["passes_proxy_redocking_criteria"])
+
+    def test_pose_mode_counts_match_policy(self) -> None:
+        policy = RUN.load_policy()
+        for item in policy["audit"]["docked_pose_files"]:
+            models = RUN.parse_pdbqt_models(REPO_ROOT / item["path"])
+            self.assertEqual(len(models), item["mode_count"])
+            if item["target"] == "7D5B" and item["seed"] == 20261218:
+                self.assertEqual(len(models), 39)
+            else:
+                self.assertEqual(len(models), 40)
+
+
+class AuditRecomputeTests(unittest.TestCase):
+    def test_one_reference_and_one_docked_mode_recompute(self) -> None:
+        try:
+            from posebusters import PoseBusters
+        except Exception as exc:  # pragma: no cover
+            self.skipTest(f"PoseBusters unavailable: {exc}")
+        policy = RUN.load_policy()
+        buster = PoseBusters(config="mol", max_workers=0)
+        cache = {}
+        specs = VERIFY.audit_specs(policy)
+        for spec in (specs[0], specs[319], specs[320]):
+            checks = VERIFY.recompute_audit_record(REPO_ROOT, spec, policy, buster, cache)
+            self.assertEqual(set(checks), set(VERIFY.EXPECTED_POSEBBUSTERS_COLUMNS))
+            for name in ("bond_lengths", "bond_angles", "internal_steric_clash", "internal_energy"):
+                self.assertIsInstance(checks[name], bool)
+
+
+class UsageTests(unittest.TestCase):
+    def test_usage_caps_and_negative_delta(self) -> None:
+        policy = RUN.load_policy()
+        good = {
+            "records": [
+                {"stage": "smoke", "before": {"balance_compute_units": 100.0, "active_assignments": 0}, "after": {"balance_compute_units": 99.5, "active_assignments": 0}},
+                {"stage": "audit", "before": {"balance_compute_units": 99.5, "active_assignments": 0}, "after": {"balance_compute_units": 98.0, "active_assignments": 0}},
+            ]
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "usage.json"
+            path.write_text(json.dumps(good))
+            parsed = RUN.parse_usage_records(path, policy)
+            self.assertTrue(parsed["all_readable"])
+            self.assertFalse(parsed["negative_delta"])
+            self.assertFalse(parsed["cap_exceeded"])
+            self.assertEqual(parsed["total_delta_compute_units"], 2.0)
+            bad = copy.deepcopy(good)
+            bad["records"][0]["after"]["balance_compute_units"] = 101.0
+            path.write_text(json.dumps(bad))
+            parsed = RUN.parse_usage_records(path, policy)
+            self.assertTrue(parsed["negative_delta"])
+            self.assertTrue(parsed["errors"])
+            capped = copy.deepcopy(good)
+            capped["records"][1]["after"]["balance_compute_units"] = 90.0
+            path.write_text(json.dumps(capped))
+            parsed = RUN.parse_usage_records(path, policy)
+            self.assertTrue(parsed["cap_exceeded"])
+
+    def test_missing_usage_fails_closed(self) -> None:
+        parsed = RUN.parse_usage_records(None, RUN.load_policy())
+        self.assertFalse(parsed["all_readable"])
+        self.assertTrue(parsed["errors"])
+
+
+if __name__ == "__main__":
+    unittest.main()

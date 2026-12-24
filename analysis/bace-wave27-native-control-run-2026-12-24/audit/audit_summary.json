@@ -1,0 +1,64 @@
+{
+  "audit_gates_passed": true,
+  "audit_integrity": {
+    "all_records_retained": true,
+    "no_modes_filtered": true,
+    "passed": true
+  },
+  "check_fail_counts": {},
+  "check_pass_counts": {
+    "bond_angles": 321,
+    "bond_lengths": 321,
+    "energy_ratio": 321,
+    "no_internal_clash": 321
+  },
+  "conversion_failures": 0,
+  "docked_mode_failures": [],
+  "docked_mode_records": 319,
+  "duplicate_record_ids": [],
+  "extra_record_ids": [],
+  "gate_g2_reference_sanity_passed": true,
+  "gate_g3_audit_integrity_passed": true,
+  "missing_record_ids": [],
+  "record_ids_match_expected": true,
+  "records_completed": 321,
+  "records_expected": 321,
+  "reference_ligand_records": 2,
+  "reference_sanity": {
+    "passed": true,
+    "targets": {
+      "7D2V": {
+        "all_required_checks_passed": true,
+        "applicable_nonfinite_fields": [],
+        "checks_passed": {
+          "bond_angles": true,
+          "bond_lengths": true,
+          "energy_ratio": true,
+          "no_internal_clash": true
+        },
+        "conversion_status": "completed",
+        "finite_results": true,
+        "nonfinite_fields": [],
+        "passed": true,
+        "record_id": "reference:7D2V:001"
+      },
+      "7D5B": {
+        "all_required_checks_passed": true,
+        "applicable_nonfinite_fields": [],
+        "checks_passed": {
+          "bond_angles": true,
+          "bond_lengths": true,
+          "energy_ratio": true,
+          "no_internal_clash": true
+        },
+        "conversion_status": "completed",
+        "finite_results": true,
+        "nonfinite_fields": [],
+        "passed": true,
+        "record_id": "reference:7D5B:001"
+      }
+    }
+  },
+  "schema": "reversible-iris-color-change/bace-wave27-audit-summary/1",
+  "stage": "audit"
+}

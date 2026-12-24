@@ -1,0 +1,65 @@
+{
+  "inputs": {
+    "boxes": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/box_definitions.json",
+      "sha256": "043961d946738bba688aefa2e2854728bd6547ce9ce915ab0a4740f1d9d8c335"
+    },
+    "native_contact_report_7D2V": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/native-contact-reports/7D2V-native-contact-report.json",
+      "sha256": "ce8e2fd3cd701287c0ba513ea813a48e9dfba94561589aa1442fb7de2087ccdb"
+    },
+    "native_contact_report_7D5B": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/native-contact-reports/7D5B-native-contact-report.json",
+      "sha256": "3a9640fadd53692c04955b7e01edaff00a658a0ac28c418f9299a46aaa18ff8a"
+    },
+    "native_ligand_7D2V": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D2V_66F_native.pdbqt",
+      "role": "native 66F reference ligand PDBQT",
+      "sha256": "156c6cbc6b67eebd49e66cbd4a3e4fb778c30ba951d2635e8fcd82e64f030314"
+    },
+    "native_ligand_7D5B": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D5B_66F_native.pdbqt",
+      "role": "native 66F reference ligand PDBQT",
+      "sha256": "5eefe48709126e69eb5fb9ddcc49531e337a5f80ac582c9a0941b08d5ceb0560"
+    },
+    "proxy_receptor_7D2V": {
+      "path": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/receptors/7D2V_proxy.pdbqt",
+      "role": "exact committed proxy receptor",
+      "sha256": "acf6159a336de8b9deeabf908b6f5620aa5a6e1385ec864734ddbfec091db5ce"
+    },
+    "proxy_receptor_7D5B": {
+      "path": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/receptors/7D5B_proxy.pdbqt",
+      "role": "exact committed proxy receptor",
+      "sha256": "acc58a5913d9f05c21ac310f315d80145e1905dbb151b9d2cec2bffe55d8aecc"
+    },
+    "reference_json_7D2V": {
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D2V_66F.json",
+      "sha256": "94bb2707673801b032aaed94fb67c883447cec22537771a822584f30ec0a0f55"
+    },
+    "reference_json_7D5B": {
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.json",
+      "sha256": "044c13e7b9824f8deb0217b3b2d683e4bf60b5e502a6d0bf7c04f2ca3d3f49bd"
+    },
+    "reference_sdf_7D2V": {
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D2V_66F.sdf",
+      "sha256": "ff026450faa07cba75e3541347a2061e70ca757ec009939c1e5ed33dee3dc946"
+    },
+    "reference_sdf_7D5B": {
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.sdf",
+      "sha256": "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037"
+    },
+    "wave20_local_state_geometry": {
+      "path": "analysis/bace2-experimental-state-geometry-run-2026-12-21/local_state_geometry.json",
+      "sha256": "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c"
+    },
+    "wave22_policy": {
+      "path": "analysis/bace-compound-triage-policy.json",
+      "sha256": "8d8493433348fab87838e70a4f9e8dbd4d2520e91822311f61b8a0f6abc51e49"
+    },
+    "wave22_receipt": {
+      "path": "analysis/bace-compound-triage-run-2026-12-22/receipt.json",
+      "sha256": "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
+    }
+  },
+  "policy_sha256": "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1"
+}

@@ -1,0 +1,73 @@
+{
+  "active_assignment_remaining": false,
+  "all_readable": true,
+  "cap_exceeded": false,
+  "caps": {
+    "audit": 3,
+    "contingency": 4,
+    "native": 40,
+    "operational_stop_at_cumulative": 45,
+    "reserve_floor": 20,
+    "retrieval_idle": 2,
+    "smoke": 1,
+    "total": 50
+  },
+  "errors": [],
+  "final_active_assignments": 0,
+  "negative_delta": false,
+  "records": [
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.91,
+        "usage_rate_per_hour": 0.0
+      },
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.91,
+        "usage_rate_per_hour": 0.0
+      },
+      "command": "colab --auth adc usage",
+      "delta_compute_units": 0.0,
+      "raw_after": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "smoke"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.91,
+        "usage_rate_per_hour": 0.0
+      },
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.91,
+        "usage_rate_per_hour": 0.0
+      },
+      "command": "colab --auth adc usage",
+      "delta_compute_units": 0.0,
+      "raw_after": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "audit"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.85,
+        "usage_rate_per_hour": 0.0
+      },
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.91,
+        "usage_rate_per_hour": 0.0
+      },
+      "command": "colab --auth adc usage",
+      "delta_compute_units": 0.06,
+      "raw_after": "Current balance: 2233.85 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "native"
+    }
+  ],
+  "schema": "reversible-iris-color-change/bace-wave27-usage/1",
+  "total_delta_compute_units": 0.06
+}

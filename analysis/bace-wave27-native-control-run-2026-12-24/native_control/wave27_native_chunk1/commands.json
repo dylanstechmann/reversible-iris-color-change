@@ -1,0 +1,12 @@
+[
+  {
+    "command": "Vina(sf_name='vina', cpu=1, seed=20261215).set_receptor(7D2V_proxy.pdbqt).set_ligand_from_file(7D2V_66F_native.pdbqt).compute_vina_maps(center=[18.90157142857143, 40.820035714285716, -6.634607142857143], box_size=[26.0, 26.0, 26.0]).dock(exhaustiveness=64, n_poses=80, min_rmsd=1.0)",
+    "seed": 20261215,
+    "target": "7D2V"
+  },
+  {
+    "command": "Vina(sf_name='vina', cpu=1, seed=20261216).set_receptor(7D2V_proxy.pdbqt).set_ligand_from_file(7D2V_66F_native.pdbqt).compute_vina_maps(center=[18.90157142857143, 40.820035714285716, -6.634607142857143], box_size=[26.0, 26.0, 26.0]).dock(exhaustiveness=64, n_poses=80, min_rmsd=1.0)",
+    "seed": 20261216,
+    "target": "7D2V"
+  }
+]
