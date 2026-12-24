@@ -1,0 +1,124 @@
+{
+  "design_elements": {
+    "attrition": "Prespecify donor attrition and missing-data handling; report all exclusions.",
+    "baseline": "Prespecified baseline sampling before exposure; vehicle arm paired at matching time.",
+    "end_of_exposure": "Prespecified EOT sampling after exposure; primary net reduction contrast.",
+    "multiplicity": "Prespecify co-primary/primary/secondary testing and alpha control.",
+    "randomization_blinding_batches": "Prespecify donor/eye randomization, allocation concealment, blinded outcome review, and batch/plate blocking; record batch effects.",
+    "raw_data": "Per protocol raw_data_schema.json with donor-arm-time technical aggregation, LOQ censoring, new-synthesis fields, gates, and pairing.",
+    "vehicle_adjustment": "Prespecified donor-paired vehicle adjustment for exposure and washout; raw vehicle and treated values retained.",
+    "viability_assay_gates": "Prespecified, validated margins and timepoints; failed gates yield indeterminate.",
+    "washout": "Prespecified post-exposure washout sampling; required for reversible/partial/persistent net-reduction categories."
+  },
+  "endpoint_families": [
+    {
+      "contrast": "vehicle-adjusted log-ratio reduction r = 100 ln(Baseline/Post); positive means reduction",
+      "destructive": true,
+      "name": "melanin_mass",
+      "ratio_formula_allowed": true,
+      "role": "primary_nominal",
+      "scale": "positive_ratio_scale"
+    },
+    {
+      "contrast": "prespecified signed coordinate difference; unsigned DeltaE00 is forbidden for ratio/log-ratio formulas and color power is non-estimable for unsigned DeltaE00",
+      "destructive": false,
+      "metric_examples": [
+        "Lstar",
+        "astar",
+        "bstar"
+      ],
+      "name": "color",
+      "ratio_formula_allowed": false,
+      "role": "co_primary_or_secondary_prespecified",
+      "scale": "signed_color_coordinate"
+    },
+    {
+      "contrast": "synthesis reduction versus vehicle/control; positive means lower synthesis; required with verified melanogenesis-active system for attenuation_only",
+      "destructive": false,
+      "name": "new_synthesis",
+      "ratio_formula_allowed": true,
+      "role": "gate_for_attenuation_only",
+      "scale": "reduction_vs_control"
+    },
+    {
+      "contrast": "washout residual reduction vs baseline assessed by TOST equivalence within prespecified margin; recovery from EOT to washout assessed by CI against prespecified meaningful threshold",
+      "destructive": false,
+      "name": "washout_recovery",
+      "ratio_formula_allowed": true,
+      "role": "reversal_and_recovery_classification",
+      "scale": "paired_contrast"
+    },
+    {
+      "details": "positive control, viability, LOQ, and assay gates must pass at relevant times; no universal viability threshold, margin must be prespecified and validated",
+      "name": "gates",
+      "required_gates": [
+        "positive_control",
+        "viability",
+        "loq",
+        "assay"
+      ],
+      "role": "fail_closed"
+    }
+  ],
+  "experimental_unit": "donor",
+  "gatekeeping": {
+    "co_primary": "If both melanin and color are designated co-primary, require concordant non-indeterminate categories; otherwise classify by prespecified primary and report discordance.",
+    "fail_closed": true,
+    "failed_gate": "indeterminate",
+    "gate_order": [
+      "assay_qc_and_loq",
+      "viability",
+      "positive_control",
+      "co_primary_concordance",
+      "primary_endpoint_classification"
+    ],
+    "missing_synthesis_for_attenuation": "indeterminate",
+    "missing_washout_for_net_reduction": "indeterminate"
+  },
+  "multiplicity": {
+    "co_primary_policy": "Prespecify alpha allocation/gatekeeping across co-primary endpoints; if both co-primary require concordance; no post-hoc endpoint selection.",
+    "multiplicity_correction_owner_input": true,
+    "secondary_endpoints": "Reported as supporting only and cannot override primary classification."
+  },
+  "pairing": {
+    "contrast": "within-donor paired contrast; treated-versus-vehicle adjustment or baseline-to-post within donor",
+    "destructive_vs_optical": "Destructive melanin-mass sampling cannot supply repeated within-donor measures at baseline/EOT/washout on the same tissue; repeated optical measures require a separate prespecified schedule and cannot be analyzed with ratio-scale melanin formulas unless justified.",
+    "technical_replication": "Technical wells, images, and explants are aggregated to one donor-arm-time value before paired analysis and never increment donor n.",
+    "unit": "donor"
+  },
+  "power_and_sample_size": {
+    "empirical_adult_human_iris_melanin_variance": "not_estimable",
+    "empirical_power": false,
+    "empirical_sample_size_estimable": false,
+    "formula_normal": "Delta_min=(z_(1-alpha/2)+z_power)*sigma_D/sqrt(n); n_approx=ceil(((z_(1-alpha/2)+z_power)*sigma_D/Delta)^2)",
+    "log_ratio": "r=100 ln(Baseline/Post); conventional reduction=100(1-exp(-r/100))",
+    "method": "donor-level paired normal approximation plus exact noncentral-t when SciPy is available",
+    "sensitivity_grid": "assumption_only",
+    "technical_replicates": "never increment donor n"
+  },
+  "recovery_equivalence": {
+    "margin_source": "owner_protocol_input",
+    "margin_value": "not_estimable",
+    "method": "TOST with prespecified equivalence margin",
+    "p_value_nonsignificance_is_not_recovery": true,
+    "recovery_identity": "recovery_from_eot = eot_net_reduction - washout_residual_reduction within 1e-6 absolute / 1e-9 relative tolerance; contradictory triples are indeterminate.",
+    "requires_tost_equivalence": true,
+    "tost_consistency_rule": "TOST estimate must match the contrast estimate, lie inside the TOST CI, and the TOST CI plus the contrast 95% CI must lie inside the prespecified equivalence margin; any mismatch is indeterminate.",
+    "washout_timing": "Owner prespecifies washout duration and sampling; skin/melanoma washout proxies are not iris recovery evidence."
+  },
+  "schema": "reversible-iris-color-change/iris-reversal-analysis-plan/1",
+  "status": "methods_plan_only_no_experiment_executed",
+  "thresholds": {
+    "no_silent_constants": true,
+    "source": "owner_protocol_input_required",
+    "values": {
+      "eot_meaningful_reduction": "not_estimable",
+      "eot_no_reduction_equivalence_margin": "not_estimable",
+      "recovery_meaningful_threshold": "not_estimable",
+      "synthesis_meaningful_lower": "not_estimable",
+      "washout_equivalence_margin": "not_estimable",
+      "washout_meaningful_reduction": "not_estimable"
+    }
+  },
+  "wave": 25
+}

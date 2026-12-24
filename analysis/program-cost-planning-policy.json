@@ -1,0 +1,2587 @@
+{
+  "access_date": "2026-12-24",
+  "authorization_scope": {
+    "action_counts": {
+      "actual_spend_usd": 0,
+      "animal_work": 0,
+      "colab_jobs": 0,
+      "credit_purchases": 0,
+      "experiments": 0,
+      "purchases": 0,
+      "vendor_contacts": 0
+    },
+    "animal_ready": false,
+    "animal_work_authorized": false,
+    "authorization_change_date": "2026-12-24",
+    "automatic_vendor_action_authorized": false,
+    "claim_flags": {
+      "animal_ready": false,
+      "clinical": false,
+      "hosted_model_inference": false
+    },
+    "clinical_claim_authorized": false,
+    "colab_actual_usage_authorized_in_this_wave": false,
+    "colab_compute_credits_authorized": true,
+    "colab_compute_credits_authorized_for": [
+      "future_computational_work"
+    ],
+    "colab_credit_purchase_authorized": false,
+    "contract_authorized": false,
+    "external_order_authorized": false,
+    "hosted_model_inference_authorized": false,
+    "iacuc_submission_authorized": false,
+    "institutional_requirements_ignored_for": [
+      "planning",
+      "computational_design",
+      "cost_research"
+    ],
+    "institutional_requirements_ignored_for_planning_only": true,
+    "institutional_requirements_remain_relevant_for": [
+      "execution",
+      "purchasing",
+      "vendor_orders",
+      "tissue_acquisition",
+      "IRB",
+      "IACUC",
+      "wet_lab",
+      "animal_work"
+    ],
+    "institutional_requirements_remain_relevant_for_execution": true,
+    "irb_submission_authorized": false,
+    "not_authorized": [
+      "purchases",
+      "contracts",
+      "vendor contact",
+      "external orders",
+      "credit purchases",
+      "tissue acquisition",
+      "IRB submissions",
+      "IACUC submissions",
+      "wet-lab work",
+      "animal work",
+      "scientific gate bypass",
+      "hosted model inference",
+      "clinical claims"
+    ],
+    "purchase_authorized": false,
+    "scientific_gate_bypass_authorized": false,
+    "scientific_gate_unchanged": true,
+    "tissue_acquisition_authorized": false,
+    "vendor_contact_authorized": false,
+    "vendor_purchaser_restrictions_remain_in_force": true,
+    "wet_lab_authorized": false
+  },
+  "base_commit": "e5267badd6ac436510984e2866774eb6573fd398",
+  "branch": "wave26-program-cost-planning-2026-12-24",
+  "compute_credit_caps": {
+    "actual_usage_rows": 0,
+    "caps_status": "internal_program_policy_not_google_terms",
+    "cpu_retry_multiplier_max": 1.15,
+    "gpu_retry_multiplier_max": 1.5,
+    "hardware_guaranteed": false,
+    "max_monthly_units": null,
+    "max_session_units": null,
+    "measured_balance_delta_required": true,
+    "not_google_terms": true,
+    "purchases": 0,
+    "reserve_and_retry_caps_are_internal_program_policy": true,
+    "reserve_fraction": 0.15,
+    "reserve_min_units": 20,
+    "runtime_cost_forecast_allowed": false,
+    "units_first": true
+  },
+  "cost_items": [
+    {
+      "category": "compound_purchase",
+      "caveats": [
+        "Historical Wave23 baseline; not re-quoted in Wave26.",
+        "Excludes tax, duty and compound6; all-in delivered total remains null."
+      ],
+      "cost_id": "C001",
+      "currency": "USD",
+      "high": 312.0,
+      "included_in_all_in": false,
+      "item": "Initial three-compound chemical subtotal including stated US chemical shipping",
+      "low": 312.0,
+      "price_year": 2026,
+      "purchaser_restriction": "TargetMol: no sales to individuals; institutional purchaser required. Other vendors not verified.",
+      "source_ids": [
+        "S01"
+      ],
+      "stage": "procurement_baseline",
+      "status": "observed_public_price",
+      "unit": "per initial three-compound order"
+    },
+    {
+      "category": "reagent_purchase",
+      "caveats": [
+        "Excludes plates, shipping, tax and duty.",
+        "Historical Wave23 baseline; not re-quoted."
+      ],
+      "cost_id": "C002",
+      "currency": "USD",
+      "high": 1138.0,
+      "included_in_all_in": false,
+      "item": "BACE2-only reagent catalog subtotal (SensoLyte 520 BACE2 kit plus recombinant human BACE2)",
+      "low": 1138.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Vendor purchaser restrictions not re-verified in Wave26; Wave23 purchaser restrictions remain in force for execution.",
+      "source_ids": [
+        "S01"
+      ],
+      "stage": "procurement_baseline",
+      "status": "observed_public_price",
+      "unit": "per BACE2-only reagent set"
+    },
+    {
+      "category": "reagent_purchase",
+      "caveats": [
+        "Excludes plates, shipping, tax and duty.",
+        "Historical Wave23 baseline; not re-quoted."
+      ],
+      "cost_id": "C003",
+      "currency": "USD",
+      "high": 1750.0,
+      "included_in_all_in": false,
+      "item": "Matched BACE1+BACE2 reagent catalog subtotal",
+      "low": 1750.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Vendor purchaser restrictions not re-verified in Wave26; Wave23 purchaser restrictions remain in force for execution.",
+      "source_ids": [
+        "S01"
+      ],
+      "stage": "procurement_baseline",
+      "status": "observed_public_price",
+      "unit": "per matched BACE1+BACE2 reagent set"
+    },
+    {
+      "category": "compound_purchase",
+      "caveats": [
+        "Not included in the initial three-compound subtotal.",
+        "Identity must be confirmed with COA before any substitution."
+      ],
+      "cost_id": "C004",
+      "currency": "USD",
+      "high": 1142.9,
+      "included_in_all_in": false,
+      "item": "Compound6 minimum observed exact list price",
+      "low": 1142.9,
+      "price_year": 2026,
+      "purchaser_restriction": "Exact identity, COA, purity, lead time and shipping remain unresolved; vendor purchaser restrictions remain in force for execution.",
+      "source_ids": [
+        "S01"
+      ],
+      "stage": "procurement_baseline",
+      "status": "observed_public_price",
+      "unit": "per 5 mg exact small molecule"
+    },
+    {
+      "category": "reagent_purchase",
+      "caveats": [
+        "Ex/Em 320/405 nm is not matched to the AnaSpec 490/520 readout.",
+        "Shipping, tax and duty excluded."
+      ],
+      "cost_id": "C005",
+      "currency": "USD",
+      "high": 555.0,
+      "included_in_all_in": false,
+      "item": "BPS 71656 BACE1 assay kit, lower-cost non-matched readout alternative",
+      "low": 555.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Vendor purchaser restrictions remain in force for execution.",
+      "source_ids": [
+        "S01"
+      ],
+      "stage": "procurement_baseline",
+      "status": "observed_public_price",
+      "unit": "per 96-reaction kit"
+    },
+    {
+      "category": "custom_synthesis",
+      "caveats": [
+        "Starting materials and special reagents excluded.",
+        "No BACE route, purity or lead-time quote."
+      ],
+      "cost_id": "C006",
+      "currency": "USD",
+      "high": 2985.0,
+      "included_in_all_in": false,
+      "item": "One reference BACE inhibitor, UTHSC 5-step 20-50 mg example",
+      "low": 2985.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Academic core service; institutional account and route feasibility review required for execution.",
+      "source_ids": [
+        "S02"
+      ],
+      "stage": "synthesis",
+      "status": "observed_public_price",
+      "unit": "per 5-step project, 20-50 mg"
+    },
+    {
+      "category": "custom_synthesis",
+      "caveats": [
+        "Public baseline example, not a BACE inhibitor quote.",
+        "No purity or route confirmation for a BACE scaffold."
+      ],
+      "cost_id": "C007",
+      "currency": "USD",
+      "high": 2465.0,
+      "included_in_all_in": false,
+      "item": "One reference BACE inhibitor, UNT 1.0 g baseline example",
+      "low": 2465.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Academic core service; institutional account and route feasibility review required for execution.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "synthesis",
+      "status": "observed_public_price",
+      "unit": "per compound at 1.0 g"
+    },
+    {
+      "category": "custom_synthesis",
+      "caveats": [
+        "Public baseline example, not a BACE inhibitor quote.",
+        "Higher scale may not be required for screening."
+      ],
+      "cost_id": "C008",
+      "currency": "USD",
+      "high": 3664.0,
+      "included_in_all_in": false,
+      "item": "One reference BACE inhibitor, UNT 2.5 g baseline example",
+      "low": 3664.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Academic core service; institutional account and route feasibility review required for execution.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "synthesis",
+      "status": "observed_public_price",
+      "unit": "per compound at 2.5 g"
+    },
+    {
+      "category": "custom_synthesis",
+      "caveats": [
+        "Inferred only: 24 x $2,465 low and 24 x $3,664 high from UNT baseline examples.",
+        "Not a quote and not a commercial envelope; route complexity, analogues and purification can change cost."
+      ],
+      "cost_id": "C009",
+      "currency": "USD",
+      "high": 87936.0,
+      "included_in_all_in": false,
+      "item": "24-compound prodrug library, inferred from public academic per-compound examples",
+      "low": 59160.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Academic core service; institutional account and route feasibility review required for execution.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "synthesis",
+      "status": "inferred_arithmetic",
+      "unit": "per 24-compound library"
+    },
+    {
+      "category": "custom_synthesis",
+      "caveats": [
+        "The earlier $1.5k-$40k step-tier and $48k-$180k library leads were not validated against a public rate card in Wave26.",
+        "Commercial envelope is deliberately omitted rather than fabricated."
+      ],
+      "cost_id": "C010",
+      "currency": null,
+      "high": null,
+      "included_in_all_in": false,
+      "item": "Commercial custom synthesis of one reference BACE inhibitor or 24-compound library",
+      "low": null,
+      "price_year": null,
+      "purchaser_restriction": "No vendor contact or quote is authorized; any commercial order requires separate institutional review and purchaser eligibility.",
+      "source_ids": [],
+      "stage": "synthesis",
+      "status": "quote_only",
+      "unit": "per project"
+    },
+    {
+      "category": "assay_setup",
+      "caveats": [
+        "Generic HTS adaptation; BACE2 feasibility not established.",
+        "The earlier $7,500 lead was not confirmed."
+      ],
+      "cost_id": "C011",
+      "currency": "USD",
+      "high": 10000.0,
+      "included_in_all_in": false,
+      "item": "OSU HTS assay adaptation setup fee",
+      "low": 10000.0,
+      "price_year": 2026,
+      "purchaser_restriction": "External rate and feasibility require core inquiry; no vendor contact made.",
+      "source_ids": [
+        "S04"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per assay adaptation"
+    },
+    {
+      "category": "assay_execution",
+      "caveats": [
+        "Assumes 384-well format; plate and reagent costs are separate."
+      ],
+      "cost_id": "C012",
+      "currency": "USD",
+      "high": 2.5,
+      "included_in_all_in": false,
+      "item": "OSU HTS execution per 384-well plate well",
+      "low": 2.5,
+      "price_year": 2026,
+      "purchaser_restriction": "External rate requires core inquiry.",
+      "source_ids": [
+        "S04"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per well"
+    },
+    {
+      "category": "assay_setup",
+      "caveats": [
+        "F&A is separate.",
+        "Not a BACE2 assay quote."
+      ],
+      "cost_id": "C013",
+      "currency": "USD",
+      "high": 6541.0,
+      "included_in_all_in": false,
+      "item": "ICCB-Longwood screening setup, academic",
+      "low": 6541.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Academic rate; institutional screening review required for execution.",
+      "source_ids": [
+        "S05"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per screen setup"
+    },
+    {
+      "category": "assay_setup",
+      "caveats": [
+        "F&A is separate.",
+        "Not a BACE2 assay quote."
+      ],
+      "cost_id": "C014",
+      "currency": "USD",
+      "high": 14718.0,
+      "included_in_all_in": false,
+      "item": "ICCB-Longwood screening setup, industry",
+      "low": 14718.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Industry rate; institutional screening review required for execution.",
+      "source_ids": [
+        "S05"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per screen setup"
+    },
+    {
+      "category": "assay_execution",
+      "caveats": [
+        "F&A is separate."
+      ],
+      "cost_id": "C015",
+      "currency": "USD",
+      "high": 3271.0,
+      "included_in_all_in": false,
+      "item": "ICCB-Longwood up to 5k experimental wells, academic",
+      "low": 3271.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Academic rate; institutional screening review required for execution.",
+      "source_ids": [
+        "S05"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per up to 5,000 wells"
+    },
+    {
+      "category": "assay_execution",
+      "caveats": [
+        "F&A is separate."
+      ],
+      "cost_id": "C016",
+      "currency": "USD",
+      "high": 7360.0,
+      "included_in_all_in": false,
+      "item": "ICCB-Longwood up to 5k experimental wells, industry",
+      "low": 7360.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Industry rate; institutional screening review required for execution.",
+      "source_ids": [
+        "S05"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per up to 5,000 wells"
+    },
+    {
+      "category": "assay_execution",
+      "caveats": [
+        "Customer must supply a validated assay."
+      ],
+      "cost_id": "C017",
+      "currency": "USD",
+      "high": 1000.0,
+      "included_in_all_in": false,
+      "item": "Texas A&M HTS per 384-well plate, TAMU customer assay",
+      "low": 1000.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Customer assay; institutional account required.",
+      "source_ids": [
+        "S06"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per 384-well plate"
+    },
+    {
+      "category": "assay_execution",
+      "caveats": [
+        "Customer must supply a validated assay."
+      ],
+      "cost_id": "C018",
+      "currency": "USD",
+      "high": 2000.0,
+      "included_in_all_in": false,
+      "item": "Texas A&M HTS per 384-well plate, non-TAMU academic customer assay",
+      "low": 2000.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Non-TAMU academic rate; institutional account required.",
+      "source_ids": [
+        "S06"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per 384-well plate"
+    },
+    {
+      "category": "assay_execution",
+      "caveats": [
+        "Customer must supply a validated assay."
+      ],
+      "cost_id": "C019",
+      "currency": "USD",
+      "high": 5000.0,
+      "included_in_all_in": false,
+      "item": "Texas A&M HTS per 384-well plate, industry customer assay",
+      "low": 5000.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Industry rate; institutional account required.",
+      "source_ids": [
+        "S06"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per 384-well plate"
+    },
+    {
+      "category": "assay_development",
+      "caveats": [
+        "Consumables and reagents are not included."
+      ],
+      "cost_id": "C020",
+      "currency": "USD",
+      "high": 1400.0,
+      "included_in_all_in": false,
+      "item": "MSK HTS assay optimization in 384-well plate",
+      "low": 1400.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Core service; institutional review required for execution.",
+      "source_ids": [
+        "S07"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per assay optimization"
+    },
+    {
+      "category": "assay_analysis",
+      "caveats": [
+        "Staff and instrument time only."
+      ],
+      "cost_id": "C021",
+      "currency": "USD",
+      "high": 1400.0,
+      "included_in_all_in": false,
+      "item": "MSK HTS data analysis",
+      "low": 1400.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Core service; institutional review required for execution.",
+      "source_ids": [
+        "S07"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per analysis"
+    },
+    {
+      "category": "assay_execution",
+      "caveats": [
+        "Complexity and plate-count multipliers are extra."
+      ],
+      "cost_id": "C022",
+      "currency": "USD",
+      "high": 1160.93,
+      "included_in_all_in": false,
+      "item": "UCSC pay-per-assay base price, external academic",
+      "low": 1160.93,
+      "price_year": 2026,
+      "purchaser_restriction": "External academic rate; institutional account required.",
+      "source_ids": [
+        "S08"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per assay plate base price"
+    },
+    {
+      "category": "assay_execution",
+      "caveats": [
+        "Complexity and plate-count multipliers are extra."
+      ],
+      "cost_id": "C023",
+      "currency": "USD",
+      "high": 2321.87,
+      "included_in_all_in": false,
+      "item": "UCSC pay-per-assay base price, industry",
+      "low": 2321.87,
+      "price_year": 2026,
+      "purchaser_restriction": "Industry rate; institutional account required.",
+      "source_ids": [
+        "S08"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per assay plate base price"
+    },
+    {
+      "category": "instrument_time",
+      "caveats": [
+        "Staff assistance is separate."
+      ],
+      "cost_id": "C024",
+      "currency": "USD",
+      "high": 162.53,
+      "included_in_all_in": false,
+      "item": "UCSC non-integrated equipment, external academic",
+      "low": 162.53,
+      "price_year": 2026,
+      "purchaser_restriction": "External academic rate; institutional account required.",
+      "source_ids": [
+        "S08"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per hour"
+    },
+    {
+      "category": "instrument_time",
+      "caveats": [
+        "Staff assistance is separate."
+      ],
+      "cost_id": "C025",
+      "currency": "USD",
+      "high": 325.06,
+      "included_in_all_in": false,
+      "item": "UCSC non-integrated equipment, industry",
+      "low": 325.06,
+      "price_year": 2026,
+      "purchaser_restriction": "Industry rate; institutional account required.",
+      "source_ids": [
+        "S08"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per hour"
+    },
+    {
+      "category": "assay_development",
+      "caveats": [
+        "Taxes excluded.",
+        "Not a BACE2 assay quote."
+      ],
+      "cost_id": "C026",
+      "currency": "EUR",
+      "high": 7440.0,
+      "included_in_all_in": false,
+      "item": "CeMM assay development, collaborative price",
+      "low": 7440.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Collaborative academic price; commercial projects pay x2; institutional agreement required.",
+      "source_ids": [
+        "S11"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per assay development"
+    },
+    {
+      "category": "assay_development",
+      "caveats": [
+        "Taxes excluded."
+      ],
+      "cost_id": "C027",
+      "currency": "EUR",
+      "high": 930.0,
+      "included_in_all_in": false,
+      "item": "CeMM assay adaptation, collaborative price",
+      "low": 930.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Collaborative academic price; commercial projects pay x2.",
+      "source_ids": [
+        "S11"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per assay adaptation"
+    },
+    {
+      "category": "assay_setup",
+      "caveats": [
+        "Charged once per project.",
+        "Taxes excluded."
+      ],
+      "cost_id": "C028",
+      "currency": "EUR",
+      "high": 585.0,
+      "included_in_all_in": false,
+      "item": "CeMM project initiation fee",
+      "low": 585.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Collaborative academic price; commercial projects pay x2.",
+      "source_ids": [
+        "S11"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per project"
+    },
+    {
+      "category": "assay_execution",
+      "caveats": [
+        "Range covers transparent and imaging plate types.",
+        "Taxes excluded."
+      ],
+      "cost_id": "C029",
+      "currency": "EUR",
+      "high": 70.0,
+      "included_in_all_in": false,
+      "item": "CeMM screening plate, 384-well",
+      "low": 57.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Collaborative academic price; commercial projects pay x2.",
+      "source_ids": [
+        "S11"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per 384-well plate"
+    },
+    {
+      "category": "aggregation",
+      "caveats": [
+        "Aggregation proxy, not BACE2 potency."
+      ],
+      "cost_id": "C030",
+      "currency": "USD",
+      "high": 1500.0,
+      "included_in_all_in": false,
+      "item": "ORYL aggregation Starter tier, 1-15 compounds",
+      "low": 1500.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Vendor service; no contact or order made.",
+      "source_ids": [
+        "S09"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "flat project fee for 1-15 compounds"
+    },
+    {
+      "category": "method_development",
+      "caveats": [
+        "Not a BACE2 cellular assay.",
+        "The $155 per-sample lead was not confirmed."
+      ],
+      "cost_id": "C031",
+      "currency": "USD",
+      "high": 6300.0,
+      "included_in_all_in": false,
+      "item": "ECU LC-MS/MS method development, external",
+      "low": 6300.0,
+      "price_year": 2026,
+      "purchaser_restriction": "External rate; institutional account required.",
+      "source_ids": [
+        "S10"
+      ],
+      "stage": "assay",
+      "status": "observed_public_price",
+      "unit": "per project"
+    },
+    {
+      "category": "cells",
+      "caveats": [
+        "Not iris stromal melanocytes.",
+        "Kit adds $248.00."
+      ],
+      "cost_id": "C032",
+      "currency": "USD",
+      "high": 944.0,
+      "included_in_all_in": false,
+      "item": "ScienCell human iris pigment epithelial cells, one vial",
+      "low": 944.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Institutional and university customers; purchaser eligibility remains in force for execution.",
+      "source_ids": [
+        "S12"
+      ],
+      "stage": "cell_models",
+      "status": "observed_public_price",
+      "unit": "per vial"
+    },
+    {
+      "category": "cells",
+      "caveats": [
+        "Not melanocytes."
+      ],
+      "cost_id": "C033",
+      "currency": "USD",
+      "high": 871.0,
+      "included_in_all_in": false,
+      "item": "ScienCell human iris fibroblasts, one vial",
+      "low": 871.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Institutional and university customers; purchaser eligibility remains in force for execution.",
+      "source_ids": [
+        "S13"
+      ],
+      "stage": "cell_models",
+      "status": "observed_public_price",
+      "unit": "per vial"
+    },
+    {
+      "category": "cells",
+      "caveats": [
+        "Epidermal melanocytes, not iris stromal melanocytes.",
+        "Commercial rate is $684.00."
+      ],
+      "cost_id": "C034",
+      "currency": "USD",
+      "high": 547.2,
+      "included_in_all_in": false,
+      "item": "Northwestern primary human epidermal melanocytes, one vial, external academic",
+      "low": 547.2,
+      "price_year": 2026,
+      "purchaser_restriction": "External academic rate; institutional account required.",
+      "source_ids": [
+        "S14"
+      ],
+      "stage": "cell_models",
+      "status": "observed_public_price",
+      "unit": "per vial"
+    },
+    {
+      "category": "cells",
+      "caveats": [
+        "Epidermal isolation only; not an iris stromal melanocyte price or service."
+      ],
+      "cost_id": "C035",
+      "currency": "USD",
+      "high": 155.52,
+      "included_in_all_in": false,
+      "item": "Northwestern custom isolation of primary human epidermal melanocytes, external academic",
+      "low": 155.52,
+      "price_year": 2026,
+      "purchaser_restriction": "External academic rate; institutional account required.",
+      "source_ids": [
+        "S14"
+      ],
+      "stage": "cell_models",
+      "status": "observed_public_price",
+      "unit": "per vial custom isolation"
+    },
+    {
+      "category": "readout",
+      "caveats": [
+        "Not validated for iris tissue."
+      ],
+      "cost_id": "C036",
+      "currency": "USD",
+      "high": 479.0,
+      "included_in_all_in": false,
+      "item": "RayBiotech human PMEL ELISA kit, one plate",
+      "low": 479.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Research reagent vendor; no contact or order made.",
+      "source_ids": [
+        "S15"
+      ],
+      "stage": "cell_models",
+      "status": "observed_public_price",
+      "unit": "per 1-plate kit"
+    },
+    {
+      "category": "3d_model",
+      "caveats": [
+        "Skin model, not iris.",
+        "Shipping is separate.",
+        "Tax excluded.",
+        "No USD conversion."
+      ],
+      "cost_id": "C037",
+      "currency": "JPY",
+      "high": 434000.0,
+      "included_in_all_in": false,
+      "item": "MelanoDerm MEL-300-A, 24 tissues, Asian donor",
+      "low": 434000.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Research use only; Japan distributor terms apply.",
+      "source_ids": [
+        "S16"
+      ],
+      "stage": "cell_models_3d",
+      "status": "observed_public_price",
+      "unit": "per 24-tissue kit"
+    },
+    {
+      "category": "3d_model",
+      "caveats": [
+        "Skin model, not iris.",
+        "Shipping is separate.",
+        "Tax excluded.",
+        "No USD conversion."
+      ],
+      "cost_id": "C038",
+      "currency": "JPY",
+      "high": 436000.0,
+      "included_in_all_in": false,
+      "item": "MelanoDerm MEL-300-B, 24 tissues, Black donor",
+      "low": 436000.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Research use only; Japan distributor terms apply.",
+      "source_ids": [
+        "S16"
+      ],
+      "stage": "cell_models_3d",
+      "status": "observed_public_price",
+      "unit": "per 24-tissue kit"
+    },
+    {
+      "category": "shipping",
+      "caveats": [
+        "Charter cost may differ.",
+        "Tax excluded.",
+        "No USD conversion."
+      ],
+      "cost_id": "C039",
+      "currency": "JPY",
+      "high": 40000.0,
+      "included_in_all_in": false,
+      "item": "Kurabo shipping per delivery",
+      "low": 40000.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Japan distributor shipping term.",
+      "source_ids": [
+        "S16"
+      ],
+      "stage": "cell_models_3d",
+      "status": "observed_public_price",
+      "unit": "per delivery"
+    },
+    {
+      "category": "3d_model",
+      "caveats": [
+        "The earlier JPY 251,000 six-tissue lead was not confirmed; current list says quote required."
+      ],
+      "cost_id": "C040",
+      "currency": null,
+      "high": null,
+      "included_in_all_in": false,
+      "item": "EpiOcular six-tissue OCL-606 kit",
+      "low": null,
+      "price_year": null,
+      "purchaser_restriction": "Research use only; quote required.",
+      "source_ids": [
+        "S16"
+      ],
+      "stage": "cell_models_3d",
+      "status": "quote_only",
+      "unit": "per 6-tissue kit"
+    },
+    {
+      "category": "animal_unit_rate",
+      "caveats": [
+        "Animal work is not ready or authorized.",
+        "No housing period or procedure list included."
+      ],
+      "cost_id": "C041",
+      "currency": "USD",
+      "high": 1962.05,
+      "included_in_all_in": false,
+      "item": "Purdue rodent studies fee per animal, external nonprofit",
+      "low": 1962.05,
+      "price_year": 2026,
+      "purchaser_restriction": "External user agreement, IACUC approval and institutional authorization required before any animal work.",
+      "source_ids": [
+        "S18"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal"
+    },
+    {
+      "category": "animal_unit_rate",
+      "caveats": [
+        "Animal work is not ready or authorized."
+      ],
+      "cost_id": "C042",
+      "currency": "USD",
+      "high": 2211.99,
+      "included_in_all_in": false,
+      "item": "Purdue rodent studies fee per animal, external for-profit",
+      "low": 2211.99,
+      "price_year": 2026,
+      "purchaser_restriction": "External user agreement, IACUC approval and institutional authorization required before any animal work.",
+      "source_ids": [
+        "S18"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal"
+    },
+    {
+      "category": "protocol",
+      "caveats": [
+        "Not an IACUC approval and not a study design."
+      ],
+      "cost_id": "C043",
+      "currency": "USD",
+      "high": 3144.08,
+      "included_in_all_in": false,
+      "item": "Purdue study protocol and IACUC submission, external nonprofit",
+      "low": 3144.08,
+      "price_year": 2026,
+      "purchaser_restriction": "IACUC submission and institutional authorization required before any animal work.",
+      "source_ids": [
+        "S18"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per service"
+    },
+    {
+      "category": "protocol",
+      "caveats": [
+        "Not an IACUC approval and not a study design."
+      ],
+      "cost_id": "C044",
+      "currency": "USD",
+      "high": 3544.6,
+      "included_in_all_in": false,
+      "item": "Purdue study protocol and IACUC submission, external for-profit",
+      "low": 3544.6,
+      "price_year": 2026,
+      "purchaser_restriction": "IACUC submission and institutional authorization required before any animal work.",
+      "source_ids": [
+        "S18"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per service"
+    },
+    {
+      "category": "procedure",
+      "caveats": [
+        "Selected procedure only; not a study."
+      ],
+      "cost_id": "C045",
+      "currency": "USD",
+      "high": 30.0,
+      "included_in_all_in": false,
+      "item": "UNT animal anesthesia",
+      "low": 30.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Animal work is not authorized; future IACUC and institutional approval required.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal"
+    },
+    {
+      "category": "procedure",
+      "caveats": [
+        "Selected procedure only; not a study."
+      ],
+      "cost_id": "C046",
+      "currency": "USD",
+      "high": 150.0,
+      "included_in_all_in": false,
+      "item": "UNT fundus imaging",
+      "low": 150.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Animal work is not authorized; future IACUC and institutional approval required.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal"
+    },
+    {
+      "category": "procedure",
+      "caveats": [
+        "Selected procedure only; not a study."
+      ],
+      "cost_id": "C047",
+      "currency": "USD",
+      "high": 250.0,
+      "included_in_all_in": false,
+      "item": "UNT fluorescent imaging",
+      "low": 250.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Animal work is not authorized; future IACUC and institutional approval required.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal"
+    },
+    {
+      "category": "procedure",
+      "caveats": [
+        "Selected procedure only; not a study."
+      ],
+      "cost_id": "C048",
+      "currency": "USD",
+      "high": 50.0,
+      "included_in_all_in": false,
+      "item": "UNT eye dissection",
+      "low": 50.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Animal work is not authorized; future IACUC and institutional approval required.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal"
+    },
+    {
+      "category": "procedure",
+      "caveats": [
+        "Selected procedure only; not a study."
+      ],
+      "cost_id": "C049",
+      "currency": "USD",
+      "high": 150.0,
+      "included_in_all_in": false,
+      "item": "UNT immunohistochemical staining",
+      "low": 150.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Animal work is not authorized; future IACUC and institutional approval required.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal"
+    },
+    {
+      "category": "histology",
+      "caveats": [
+        "Interpretation and tissue source are separate."
+      ],
+      "cost_id": "C050",
+      "currency": "USD",
+      "high": 13.94,
+      "included_in_all_in": false,
+      "item": "UW paraffin sectioning per slide, nonprofit",
+      "low": 13.94,
+      "price_year": 2026,
+      "purchaser_restriction": "Nonprofit rate; institutional account required.",
+      "source_ids": [
+        "S17"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per slide"
+    },
+    {
+      "category": "histology",
+      "caveats": [
+        "Interpretation and tissue source are separate."
+      ],
+      "cost_id": "C051",
+      "currency": "USD",
+      "high": 18.52,
+      "included_in_all_in": false,
+      "item": "UW paraffin sectioning per slide, commercial",
+      "low": 18.52,
+      "price_year": 2026,
+      "purchaser_restriction": "Commercial rate; institutional account required.",
+      "source_ids": [
+        "S17"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per slide"
+    },
+    {
+      "category": "histology",
+      "caveats": [
+        "Antibody validation and interpretation are separate."
+      ],
+      "cost_id": "C052",
+      "currency": "USD",
+      "high": 47.08,
+      "included_in_all_in": false,
+      "item": "UW immunohistochemistry per slide, nonprofit",
+      "low": 47.08,
+      "price_year": 2026,
+      "purchaser_restriction": "Nonprofit rate; institutional account required.",
+      "source_ids": [
+        "S17"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per slide"
+    },
+    {
+      "category": "histology",
+      "caveats": [
+        "Antibody validation and interpretation are separate."
+      ],
+      "cost_id": "C053",
+      "currency": "USD",
+      "high": 63.54,
+      "included_in_all_in": false,
+      "item": "UW immunohistochemistry per slide, commercial",
+      "low": 63.54,
+      "price_year": 2026,
+      "purchaser_restriction": "Commercial rate; institutional account required.",
+      "source_ids": [
+        "S17"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per slide"
+    },
+    {
+      "category": "donor_tissue",
+      "caveats": [
+        "Historical 2016 Duke-Miracles In Sight benchmark, not a current quote.",
+        "Bilateral donor listed at $800; itemized donor costs are in the paywalled full article.",
+        "Current iris-only donor tissue remains quote-only."
+      ],
+      "cost_id": "C054",
+      "currency": "USD",
+      "high": 400.0,
+      "included_in_all_in": false,
+      "item": "2016 invoice-based research eye globe benchmark",
+      "low": 400.0,
+      "price_year": 2016,
+      "purchaser_restriction": "Current eye-bank eligibility, consent, serology and institutional requirements are not established; no tissue request made.",
+      "source_ids": [
+        "S19"
+      ],
+      "stage": "tissue_future",
+      "status": "dated_planning_range",
+      "unit": "per globe"
+    },
+    {
+      "category": "donor_tissue",
+      "caveats": [
+        "No current public rate validated; 2016 benchmark is not a current price."
+      ],
+      "cost_id": "C055",
+      "currency": null,
+      "high": null,
+      "included_in_all_in": false,
+      "item": "Current human iris donor tissue",
+      "low": null,
+      "price_year": null,
+      "purchaser_restriction": "No tissue acquisition, request or eye-bank contact is authorized.",
+      "source_ids": [],
+      "stage": "tissue_future",
+      "status": "quote_only",
+      "unit": "per donor or globe"
+    },
+    {
+      "category": "cell_isolation",
+      "caveats": [
+        "Epidermal custom isolation ($155.52 academic) is explicitly not an iris price."
+      ],
+      "cost_id": "C056",
+      "currency": null,
+      "high": null,
+      "included_in_all_in": false,
+      "item": "Custom human iris stromal melanocyte isolation",
+      "low": null,
+      "price_year": null,
+      "purchaser_restriction": "No tissue acquisition or custom isolation service is authorized.",
+      "source_ids": [],
+      "stage": "tissue_future",
+      "status": "quote_only",
+      "unit": "per isolation"
+    },
+    {
+      "category": "animal_study",
+      "caveats": [
+        "No study design is proposed; no false all-in animal total."
+      ],
+      "cost_id": "C057",
+      "currency": null,
+      "high": null,
+      "included_in_all_in": false,
+      "item": "Full animal study, including housing, procedures, histology and repeats",
+      "low": null,
+      "price_year": null,
+      "purchaser_restriction": "Animal work is not ready or authorized; IACUC and institutional approval required before design or execution.",
+      "source_ids": [],
+      "stage": "animal_future",
+      "status": "not_estimated",
+      "unit": "per study"
+    },
+    {
+      "category": "tax_duty",
+      "caveats": [
+        "Stated shipping is included only where the source says so; most tax/duty is excluded."
+      ],
+      "cost_id": "C058",
+      "currency": null,
+      "high": null,
+      "included_in_all_in": false,
+      "item": "Tax, duty and unstated shipping",
+      "low": null,
+      "price_year": null,
+      "purchaser_restriction": "Purchaser and import requirements remain in force for execution.",
+      "source_ids": [],
+      "stage": "cross_cutting",
+      "status": "not_estimated",
+      "unit": "per order or import"
+    },
+    {
+      "category": "consumables",
+      "caveats": [
+        "Multiple sources exclude consumables; no complete public bundle was validated."
+      ],
+      "cost_id": "C059",
+      "currency": null,
+      "high": null,
+      "included_in_all_in": false,
+      "item": "Plates, tips, DMSO, media, antibodies, assay kits and general consumables",
+      "low": null,
+      "price_year": null,
+      "purchaser_restriction": "Not applicable to planning; execution requires normal institutional purchasing.",
+      "source_ids": [],
+      "stage": "cross_cutting",
+      "status": "not_estimated",
+      "unit": "per experiment"
+    },
+    {
+      "category": "labor",
+      "caveats": [
+        "Not priced; no salary or effort assumption is made."
+      ],
+      "cost_id": "C060",
+      "currency": null,
+      "high": null,
+      "included_in_all_in": false,
+      "item": "Internal scientific labor, data analysis and project management",
+      "low": null,
+      "price_year": null,
+      "purchaser_restriction": "Not applicable to planning.",
+      "source_ids": [],
+      "stage": "cross_cutting",
+      "status": "not_estimated",
+      "unit": "per project"
+    },
+    {
+      "category": "repeats",
+      "caveats": [
+        "No retry multiplier is applied to procurement or wet-lab costs."
+      ],
+      "cost_id": "C061",
+      "currency": null,
+      "high": null,
+      "included_in_all_in": false,
+      "item": "Independent repeats, failed syntheses and confirmatory runs",
+      "low": null,
+      "price_year": null,
+      "purchaser_restriction": "Not applicable to planning.",
+      "source_ids": [],
+      "stage": "cross_cutting",
+      "status": "not_estimated",
+      "unit": "per project"
+    },
+    {
+      "category": "method_development",
+      "caveats": [
+        "Public HTS, LC-MS/MS and aggregation examples are proxies, not BACE2 validation quotes."
+      ],
+      "cost_id": "C062",
+      "currency": null,
+      "high": null,
+      "included_in_all_in": false,
+      "item": "BACE2-specific assay development and validation",
+      "low": null,
+      "price_year": null,
+      "purchaser_restriction": "No CRO contact or quote is authorized.",
+      "source_ids": [],
+      "stage": "cross_cutting",
+      "status": "quote_only",
+      "unit": "per assay project"
+    },
+    {
+      "category": "cro_setup",
+      "caveats": [
+        "No public BACE2 CRO standard service was validated."
+      ],
+      "cost_id": "C063",
+      "currency": null,
+      "high": null,
+      "included_in_all_in": false,
+      "item": "BACE-specific CRO setup, selectivity counterscreens and orthogonal confirmation",
+      "low": null,
+      "price_year": null,
+      "purchaser_restriction": "No CRO contact or quote is authorized.",
+      "source_ids": [],
+      "stage": "cross_cutting",
+      "status": "quote_only",
+      "unit": "per project"
+    },
+    {
+      "category": "fx",
+      "caveats": [
+        "No FX conversion is performed; USD, EUR and JPY are kept separate."
+      ],
+      "cost_id": "C064",
+      "currency": null,
+      "high": null,
+      "included_in_all_in": false,
+      "item": "Foreign-exchange conversion",
+      "low": null,
+      "price_year": null,
+      "purchaser_restriction": "Not applicable to planning.",
+      "source_ids": [],
+      "stage": "cross_cutting",
+      "status": "not_estimated",
+      "unit": "not applicable"
+    },
+    {
+      "category": "compute_credit_plan",
+      "caveats": [
+        "Plan price only; no purchase made.",
+        "Units expire after 90 days and are nonrefundable/nontransferable.",
+        "No runtime burn-rate forecast."
+      ],
+      "cost_id": "C065",
+      "currency": "USD",
+      "high": 9.99,
+      "included_in_all_in": false,
+      "item": "Colab Pay As You Go 100 compute units",
+      "low": 9.99,
+      "price_year": 2026,
+      "purchaser_restriction": "Google account; credit purchase is not authorized in this wave.",
+      "source_ids": [
+        "S20"
+      ],
+      "stage": "compute_plan_prices",
+      "status": "observed_public_price",
+      "unit": "per 100 compute units (one-time plan price, not spend)"
+    },
+    {
+      "category": "compute_credit_plan",
+      "caveats": [
+        "Plan price only; no purchase made.",
+        "Units expire after 90 days."
+      ],
+      "cost_id": "C066",
+      "currency": "USD",
+      "high": 49.99,
+      "included_in_all_in": false,
+      "item": "Colab Pay As You Go 500 compute units",
+      "low": 49.99,
+      "price_year": 2026,
+      "purchaser_restriction": "Google account; credit purchase is not authorized in this wave.",
+      "source_ids": [
+        "S20"
+      ],
+      "stage": "compute_plan_prices",
+      "status": "observed_public_price",
+      "unit": "per 500 compute units (one-time plan price, not spend)"
+    },
+    {
+      "category": "compute_credit_plan",
+      "caveats": [
+        "Plan price only; no subscription made.",
+        "Hardware is not guaranteed."
+      ],
+      "cost_id": "C067",
+      "currency": "USD",
+      "high": 9.99,
+      "included_in_all_in": false,
+      "item": "Colab Pro monthly plan",
+      "low": 9.99,
+      "price_year": 2026,
+      "purchaser_restriction": "Google account; plan purchase is not authorized in this wave.",
+      "source_ids": [
+        "S20"
+      ],
+      "stage": "compute_plan_prices",
+      "status": "observed_public_price",
+      "unit": "per month with 100 compute units"
+    },
+    {
+      "category": "compute_credit_plan",
+      "caveats": [
+        "Plan price only; no subscription made.",
+        "Hardware is not guaranteed."
+      ],
+      "cost_id": "C068",
+      "currency": "USD",
+      "high": 49.99,
+      "included_in_all_in": false,
+      "item": "Colab Pro+ monthly plan",
+      "low": 49.99,
+      "price_year": 2026,
+      "purchaser_restriction": "Google account; plan purchase is not authorized in this wave.",
+      "source_ids": [
+        "S20"
+      ],
+      "stage": "compute_plan_prices",
+      "status": "observed_public_price",
+      "unit": "per month with 600 compute units"
+    },
+    {
+      "category": "compute_credit_plan",
+      "caveats": [
+        "Plan price only; no subscription made.",
+        "Hardware is subject to availability."
+      ],
+      "cost_id": "C069",
+      "currency": "USD",
+      "high": 4.99,
+      "included_in_all_in": false,
+      "item": "Google AI Plus monthly plan",
+      "low": 4.99,
+      "price_year": 2026,
+      "purchaser_restriction": "Eligible Google account; plan purchase is not authorized in this wave.",
+      "source_ids": [
+        "S21"
+      ],
+      "stage": "compute_plan_prices",
+      "status": "observed_public_price",
+      "unit": "per month with 50 compute units"
+    },
+    {
+      "category": "compute_credit_plan",
+      "caveats": [
+        "Plan price only; no subscription made.",
+        "Hardware is subject to availability."
+      ],
+      "cost_id": "C070",
+      "currency": "USD",
+      "high": 19.99,
+      "included_in_all_in": false,
+      "item": "Google AI Pro monthly plan",
+      "low": 19.99,
+      "price_year": 2026,
+      "purchaser_restriction": "Eligible Google account; plan purchase is not authorized in this wave.",
+      "source_ids": [
+        "S21"
+      ],
+      "stage": "compute_plan_prices",
+      "status": "observed_public_price",
+      "unit": "per month with 200 compute units"
+    },
+    {
+      "category": "compute_credit_plan",
+      "caveats": [
+        "Plan price only; no subscription made.",
+        "Hardware is subject to availability."
+      ],
+      "cost_id": "C071",
+      "currency": "USD",
+      "high": 99.99,
+      "included_in_all_in": false,
+      "item": "Google AI Ultra 5x monthly plan",
+      "low": 99.99,
+      "price_year": 2026,
+      "purchaser_restriction": "Eligible Google account; plan purchase is not authorized in this wave.",
+      "source_ids": [
+        "S21"
+      ],
+      "stage": "compute_plan_prices",
+      "status": "observed_public_price",
+      "unit": "per month with 1,000 compute units"
+    },
+    {
+      "category": "compute_credit_plan",
+      "caveats": [
+        "Plan price only; no subscription made.",
+        "Hardware is subject to availability."
+      ],
+      "cost_id": "C072",
+      "currency": "USD",
+      "high": 199.99,
+      "included_in_all_in": false,
+      "item": "Google AI Ultra 20x monthly plan",
+      "low": 199.99,
+      "price_year": 2026,
+      "purchaser_restriction": "Eligible Google account; plan purchase is not authorized in this wave.",
+      "source_ids": [
+        "S21"
+      ],
+      "stage": "compute_plan_prices",
+      "status": "observed_public_price",
+      "unit": "per month with 2,000 compute units"
+    },
+    {
+      "category": "procedure",
+      "caveats": [
+        "Priced but deliberately excluded from the current scoped subtotal.",
+        "Not a study design."
+      ],
+      "cost_id": "C073",
+      "currency": "USD",
+      "high": 100.0,
+      "included_in_all_in": false,
+      "item": "UNT intraocular injection",
+      "low": 100.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Animal work is not authorized; future IACUC and institutional approval required.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal"
+    },
+    {
+      "category": "procedure",
+      "caveats": [
+        "Priced but deliberately excluded from the current scoped subtotal.",
+        "Not a study design."
+      ],
+      "cost_id": "C074",
+      "currency": "USD",
+      "high": 250.0,
+      "included_in_all_in": false,
+      "item": "UNT PERG/VEP in rat, including baseline and one testing session",
+      "low": 250.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Animal work is not authorized; future IACUC and institutional approval required.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal"
+    },
+    {
+      "category": "procedure",
+      "caveats": [
+        "Priced but deliberately excluded from the current scoped subtotal.",
+        "Not a study design."
+      ],
+      "cost_id": "C075",
+      "currency": "USD",
+      "high": 250.0,
+      "included_in_all_in": false,
+      "item": "UNT PERG/VEP in mouse, including baseline and one testing session",
+      "low": 250.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Animal work is not authorized; future IACUC and institutional approval required.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal"
+    },
+    {
+      "category": "procedure",
+      "caveats": [
+        "Priced but deliberately excluded from the current scoped subtotal.",
+        "Not a study design."
+      ],
+      "cost_id": "C076",
+      "currency": "USD",
+      "high": 100.0,
+      "included_in_all_in": false,
+      "item": "UNT greater-than-weekly IOP measurement",
+      "low": 100.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Animal work is not authorized; future IACUC and institutional approval required.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal measurement beyond weekly"
+    }
+  ],
+  "date": "2026-12-24",
+  "expected_file_inventory": [
+    "authorization_scope.json",
+    "compute_credit_ledger.json",
+    "cost_register.csv",
+    "cost_register.json",
+    "planning_report.md",
+    "receipt.json",
+    "source_register.json",
+    "stage_totals.json",
+    "verification_metadata.json"
+  ],
+  "historical_pins": {
+    "wave22_receipt": {
+      "path": "analysis/bace-compound-triage-run-2026-12-22/receipt.json",
+      "sha256": "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
+    },
+    "wave23_readiness_packet": {
+      "path": "analysis/bace-assay-readiness-run-2026-12-22/readiness_packet.md",
+      "sha256": "f6d14d8cdd18a8d638144dba546720c229a48dcaba13d24d978e9703e64bbc13"
+    },
+    "wave23_receipt": {
+      "path": "analysis/bace-assay-readiness-run-2026-12-22/receipt.json",
+      "sha256": "f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182"
+    },
+    "wave24_receipt": {
+      "path": "research/bace2-pmel-prior-art-2026-12-22/receipt.json",
+      "sha256": "3d5c1261c53d7957192b0e461bd095068497e8b26a5a4d89af334b015ba7fbae"
+    },
+    "wave24_review": {
+      "path": "research/bace2-pmel-prior-art-2026-12-22/PRIOR_ART_REVIEW.md",
+      "sha256": "1410f529aeffe529f59638f96bad70748a751178d67e74337a891e21d4c59f92"
+    },
+    "wave25_protocol": {
+      "path": "analysis/iris-reversal-power-run-2026-12-23/REVERSAL_POWER_PROTOCOL.md",
+      "sha256": "1dec3f4a46eb024c8ea20a0ee8cc01ef5d1e575dbe5c2f40f07a88f524d2a9e3"
+    },
+    "wave25_receipt": {
+      "path": "analysis/iris-reversal-power-run-2026-12-23/receipt.json",
+      "sha256": "bc06eae9b39e47a037f0102207b936bd50b99319c32d4116f700be1dcefbde1b"
+    }
+  },
+  "lead_validation_log": [
+    {
+      "action": "Used current observed values; did not use the stale lead.",
+      "lead": "OSU HTS setup $7,500 and $1.00/well",
+      "observed": "Current OSU page lists typically $10,000 setup and $2.50/well.",
+      "outcome": "not_confirmed_superseded"
+    },
+    {
+      "action": "Used current 2026 values; kept EUR separate.",
+      "lead": "CeMM assay development EUR 6,400 and adaptation EUR 800 (2025)",
+      "observed": "2026 CeMM price list lists EUR 7,440 development and EUR 930 adaptation.",
+      "outcome": "not_confirmed_superseded"
+    },
+    {
+      "action": "Omitted MEDINA from cost totals; used other public assay benchmarks.",
+      "lead": "MEDINA generic enzymatic assay EUR 910/EUR 1,300/EUR 1,600",
+      "observed": "No public MEDINA price list or rate card was retrievable.",
+      "outcome": "not_validated_omitted"
+    },
+    {
+      "action": "Omitted the UH plate-reader rate; used UCSC's published hourly rates instead.",
+      "lead": "TAMU plate reader $41.25 external UH",
+      "observed": "The cited University of Houston page did not expose that rate.",
+      "outcome": "not_validated_omitted"
+    },
+    {
+      "action": "Used method development only; omitted the unconfirmed per-sample rate.",
+      "lead": "ECU quantitative LC-MS/MS $155/sample plus $6,300 method development",
+      "observed": "External method development $6,300 was confirmed; the $155 per-sample rate was not.",
+      "outcome": "partially_confirmed"
+    },
+    {
+      "action": "Used MelanoDerm prices and marked EpiOcular six-tissue as quote-only.",
+      "lead": "EpiOcular six tissues JPY 251,000",
+      "observed": "Current Kurabo list does not publish a six-tissue OCL-606 price; it says quote required.",
+      "outcome": "not_confirmed_quote_only"
+    },
+    {
+      "action": "Added the confirmed rates to the cost register but excluded them from the current scoped subtotal; no nonconfirmation claim is made.",
+      "lead": "UNT intraocular injection $100, PERG/VEP $250, greater-than-weekly IOP $100",
+      "observed": "The retrieved UNT page lists intraocular injection $100, PERG/VEP in rat and mouse $250 each, and greater-than-weekly IOP measurement $100.",
+      "outcome": "confirmed_but_excluded_from_scoped_subtotal"
+    },
+    {
+      "action": "Omitted the Arizona IACUC fee; used Purdue's published protocol/IACUC service fee as a unit example.",
+      "lead": "Arizona external IACUC review $3,000/$3,500",
+      "observed": "The retrieved Arizona external-vivarium page describes review and recharges but not that fee.",
+      "outcome": "not_validated_omitted"
+    },
+    {
+      "action": "Kept commercial synthesis quote-only; used only public academic-core examples and labeled the 24-compound figure inferred.",
+      "lead": "Commercial synthesis step tiers $1.5k-$40k and $48k-$180k library envelope",
+      "observed": "No public ChemContract or comparable rate card with those tiers was retrievable; the current vendor page is quote-only.",
+      "outcome": "not_validated_omitted"
+    },
+    {
+      "action": "Omitted the MB Research tier prices.",
+      "lead": "MB Research OECD 492 $3,520/$1,760 and OECD 437 tiers",
+      "observed": "No public MB Research price list with those figures was retrievable.",
+      "outcome": "not_validated_omitted"
+    }
+  ],
+  "missing_cost_ids": [
+    "C010",
+    "C040",
+    "C055",
+    "C056",
+    "C057",
+    "C058",
+    "C059",
+    "C060",
+    "C061",
+    "C062",
+    "C063",
+    "C064"
+  ],
+  "planning_report_sha256": "2faac92752b79bff2b8945da9175fbc74c5b9daae28c22dff7f640fa71b9661d",
+  "price_status_definitions": {
+    "dated_planning_range": "A historical or dated price used only as a planning range; it is not a current quote and its year is recorded.",
+    "inferred_arithmetic": "Arithmetic derived from observed public prices, with the multiplier and basis disclosed; it is not a quote.",
+    "not_estimated": "No defensible estimate was made; the gap is recorded explicitly and never treated as zero.",
+    "observed_public_price": "A price directly visible on a public vendor, core-facility or official page/PDF at the access date, with its unit and currency retained.",
+    "quote_only": "No public price was validated; only a formal quote can fill the gap. No amount is invented."
+  },
+  "research_input": {
+    "biochemical_cellular_result_slots": 240,
+    "colab_result_slots": 110,
+    "note": "These are reviewed search-result slots reported by the orchestrator's four research-agent summaries, not independently validated sources. They are leads only; every cited source is separately listed and validated in source_register.json.",
+    "source": "orchestrator_provided_four_research_agent_summaries",
+    "synthesis_procurement_result_slots": 180,
+    "tissue_animal_result_slots": 306,
+    "total_reviewed_result_slots": 836,
+    "treated_as_leads_only": true
+  },
+  "schema": "reversible-iris-color-change/program-cost-planning-policy/1",
+  "scientific_gate": {
+    "additive_wave26_included_in_unified_numerical_wave_count": false,
+    "candidate_promotions": 0,
+    "eligible_receptor_states": 0,
+    "native_gate_cleared": false,
+    "scientific_gate_unchanged": true,
+    "unified_historical_counts": {
+      "outputs": 85,
+      "runs": 14,
+      "tracked_input_pins": 21
+    },
+    "unresolved_structural_blockers": 19,
+    "wave12_actual_native_runs": 0,
+    "wave12_planned_native_configurations": 80
+  },
+  "serialization": {
+    "csv": "lineterminator=\\n, UTF-8, fixed header order",
+    "json": "indent=2, sort_keys=True, UTF-8, trailing newline",
+    "markdown": "UTF-8, LF, no wall-clock fields"
+  },
+  "sources": [
+    {
+      "access_date": "2026-12-22",
+      "currency": "USD",
+      "evidence_quote": "initial_three_compound_chemical_subtotal_including_stated_us_chemical_shipping_usd=312.0; bace2_only_reagent_catalog_subtotal_usd=1138.0; matched_bace1_bace2_reagent_catalog_subtotal_usd=1750.0; compound6_minimum_observed_exact_list_price_usd=1142.9; all_in_delivered_total_usd=null",
+      "historical_receipt_sha256": "f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182",
+      "limitations": "Not re-quoted in Wave26; vendor pages may have changed; all-in remains null and no new vendor contact occurred.",
+      "notes": "Wave23 baseline retained exactly; not replaced by inconsistent new prices. Vendor observations and purchaser restrictions remain pinned in the Wave23 receipt and public_source_evidence.json.",
+      "price_year": 2026,
+      "publisher": "reversible-iris-color-change repository",
+      "retrieval_method": "repository historical receipt, budget and public_source_evidence pin",
+      "source_id": "S01",
+      "source_type": "historical_baseline",
+      "title": "Wave 23 BACE assay readiness receipted baseline",
+      "url": "analysis/bace-assay-readiness-run-2026-12-22/receipt.json",
+      "validation_status": "historical_receipt_pinned"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Example pricing of a typical 5-step synthesis project (20-50 mg): $2,985 + costs of starting materials and special reagents. A second example is $3,940 + costs of starting materials and special reagents.",
+      "limitations": "No BACE inhibitor route, purity, scale or lead-time quote; availability not confirmed.",
+      "notes": "Academic core example, not a vendor quote. Starting materials and special reagents are excluded from both examples.",
+      "price_year": 2026,
+      "publisher": "University of Tennessee Health Science Center",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S02",
+      "source_type": "academic_core_rate_card",
+      "title": "UT Health Science Center Medicinal Chemistry price list",
+      "url": "https://www.uthsc.edu/research/institutional-cores/medicinal-chemistry/price-list.php",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Baseline cost examples: 1.0 gram $2,465; 2.5 grams $3,664; 5.0 grams $5,661; 7.5 grams $7,658; 10 grams $9,656. The page also lists animal anesthesia $30, fundus imaging $150, eye dissection $50, intraocular injection $100, PERG/VEP in rat $250, PERG/VEP in mouse $250 and greater-than-weekly IOP measurement $100.",
+      "limitations": "Not a BACE inhibitor quote; the listed intraocular injection, PERG/VEP and greater-than-weekly IOP rates are present but deliberately excluded from the current scoped subtotal; no animal study is authorized.",
+      "notes": "Synthesis estimate includes stated reagents, technician baseline and faculty review; animal procedures are public unit rates, not an authorized study design. Intraocular injection, PERG/VEP and greater-than-weekly IOP are priced in the register but excluded from the current scoped subtotal.",
+      "price_year": 2026,
+      "publisher": "University of North Texas Health Science Center College of Pharmacy",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S03",
+      "source_type": "academic_core_rate_card",
+      "title": "UNT Health Science Center Chemistry, Formulations and Base Rates",
+      "url": "https://www.unthealth.edu/college-of-pharmacy/research-and-innovation/preclinical-research-services/chemistry-and-formulations-rates.html",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Setup fee (typically $10,000) for assay adaption plus $2.50/well for execution on 384-well plates. External rates: please contact us to inquire.",
+      "limitations": "Generic HTS adaptation, not a BACE2 assay; external rate and assay feasibility require inquiry.",
+      "notes": "Current retrieved page supersedes the earlier lead of $7,500 setup and $1.00/well.",
+      "price_year": 2026,
+      "publisher": "The Ohio State University",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S04",
+      "source_type": "academic_core_rate_card",
+      "title": "Ohio State University High Throughput Screening Lab cost structure",
+      "url": "https://u.osu.edu/highthroughputscreeningcore/cost-structure",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Set up Academic $6,541, Industry $14,718; Up to 5k experimental wells Academic $3,271, Industry $7,360; F&A Academic $1,309, Industry $655.",
+      "limitations": "Assay development, consumables and BACE2 feasibility are not established by the fee page.",
+      "notes": "Screening milestones, not a BACE-specific assay quote. F&A is separate from the listed setup and well milestones.",
+      "price_year": 2026,
+      "publisher": "Harvard Medical School",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S05",
+      "source_type": "academic_core_rate_card",
+      "title": "ICCB-Longwood Screening Facility fee summary",
+      "url": "https://iccb.med.harvard.edu/fees",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Lab Use for High-Throughput Screening; Unit: Per 384-well plate; TAMU: $1,000; Non-TAMU academic lab: $2,000; Industry: $5,000; Screening using customer assay.",
+      "limitations": "A BACE2 customer assay would still require development, reagents and validation.",
+      "notes": "Customer-supplied assay; instrument operation and basic analysis included, EchoMS excluded.",
+      "price_year": 2026,
+      "publisher": "Texas A&M University",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S06",
+      "source_type": "academic_core_rate_card",
+      "title": "Texas A&M Sacchettini Laboratory core services",
+      "url": "https://saclab.biobio.tamu.edu/core-services",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Assay optimization in 384 well plate - $1400. Data Analysis - $1400. The cost for the screen only includes staff and instrument time; does not include the cost of small molecule library, consumables and reagents.",
+      "limitations": "No BACE2 assay performance or reagent cost included.",
+      "notes": "Optimization and analysis are separately priced additive services at the same facility.",
+      "price_year": 2026,
+      "publisher": "Memorial Sloan Kettering Cancer Center",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S07",
+      "source_type": "academic_core_rate_card",
+      "title": "Memorial Sloan Kettering High Throughput Screening services",
+      "url": "https://ges.mskcc.org/high-throughput-screening",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Pay-per-assay BASE price per assay plate: $1,160.93 external academic, $2,321.87 industry. Non-integrated equipment: $162.53 academic, $325.06 industry per hour. Assay price includes instrument and staff time only.",
+      "limitations": "Not a BACE2 assay quote; consumables and assay development are excluded.",
+      "notes": "The published formula adds complexity and plate-count multipliers; only the base price is used here.",
+      "price_year": 2026,
+      "publisher": "University of California, Santa Cruz",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S08",
+      "source_type": "academic_core_rate_card",
+      "title": "UC Santa Cruz Chemical Screening Center fees",
+      "url": "https://csc.ucsc.edu/pricing",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Starter 1-15 compounds: $1,500 flat project fee. Standard 16-99 compounds: from $50/compound + $1,000 project setup. Campaign 100-299 compounds: from $40/compound + $2,000 project setup.",
+      "limitations": "No BACE inhibitor specificity, buffer or orthogonality validation.",
+      "notes": "Aggregation measurement proxy, not a BACE2 potency assay.",
+      "price_year": 2026,
+      "publisher": "ORYL Photonics",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S09",
+      "source_type": "vendor_rate_card",
+      "title": "ORYL Photonics measurement services",
+      "url": "https://www.orylphotonics.com/products/measurement-services",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Sample prep optimization and LC-MS/MS method development, per project: internal $4,500.00; external $6,300.00. Solid phase extraction per sample: internal $45.00; external $65.00.",
+      "limitations": "LC-MS/MS method development is not a BACE2 cellular potency assay.",
+      "notes": "External method development matches the earlier $6,300 lead; the earlier $155 per-sample figure was not confirmed on the retrieved page.",
+      "price_year": 2026,
+      "publisher": "East Carolina University",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S10",
+      "source_type": "academic_core_rate_card",
+      "title": "East Carolina University Mass Spectrometry Core pricing",
+      "url": "https://medicine.ecu.edu/mass-spec-core/services/pricing",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "EUR",
+      "evidence_quote": "Assay development EUR 7,440; assay adaptation EUR 930; project initiation fee EUR 585; per assay batch EUR 639; 384-well plate EUR 57-70; commercial projects x2; all prices exclude applicable taxes; valid from 01 October 2026.",
+      "limitations": "Screening platform rate, not a BACE2 assay quote; commercial multiplier and taxes change the total.",
+      "notes": "Current 2026 price list supersedes the earlier 2025 lead of EUR 6,400 development and EUR 800 adaptation.",
+      "price_year": 2026,
+      "publisher": "CeMM Research Center for Molecular Medicine",
+      "retrieval_method": "public read-only PDF retrieval",
+      "source_id": "S11",
+      "source_type": "academic_core_rate_card",
+      "title": "CeMM Chemical Screening Facility price list 2026",
+      "url": "https://cemm.at/fileadmin/img/Screening_Prices_2026.pdf",
+      "validation_status": "validated_public_pdf"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Human Iris Pigment Epithelial Cells, catalog 6560, $944.00. Each vial contains >5 x 10^5 cells in 1 ml volume. Institutional and university customers.",
+      "limitations": "Donor characteristics, passage, pigmentation and BACE2 expression are not established by the catalog listing.",
+      "notes": "Primary human iris pigment epithelial cells, not iris stromal melanocytes. Kit option adds $248.00.",
+      "price_year": 2026,
+      "publisher": "ScienCell Research Laboratories",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S12",
+      "source_type": "vendor_catalog",
+      "title": "ScienCell Human Iris Pigment Epithelial Cells",
+      "url": "https://sciencellonline.com/en/human-iris-pigment-epithelial-cells",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Human Iris Fibroblasts, catalog 6610, $871.00. Each vial contains >5 x 10^5 cells in 1 ml volume. Institutional and university customers.",
+      "limitations": "Donor characteristics and pigment biology are not established by the catalog listing.",
+      "notes": "Primary human iris fibroblasts, not melanocytes.",
+      "price_year": 2026,
+      "publisher": "ScienCell Research Laboratories",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S13",
+      "source_type": "vendor_catalog",
+      "title": "ScienCell Human Iris Fibroblasts",
+      "url": "https://sciencellonline.com/en/human-iris-fibroblasts",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Primary Human Epidermal Melanocytes (frozen vial): NU base $342.00; external academic $547.20; external commercial $684.00. Custom isolation of primary human epidermal melanocytes: $155.52 external academic; $194.40 external commercial.",
+      "limitations": "Cannot be substituted for an iris melanocyte price; donor site and cell state differ.",
+      "notes": "Epidermal melanocytes and epidermal custom isolation, NOT iris stromal melanocyte isolation.",
+      "price_year": 2026,
+      "publisher": "Northwestern University Skin Biology and Diseases Resource-based Center",
+      "retrieval_method": "public read-only PDF retrieval",
+      "source_id": "S14",
+      "source_type": "academic_core_rate_card",
+      "title": "Northwestern Skin Tissue Engineering and Morphology Core FY27 rates",
+      "url": "https://www.skinresearch.northwestern.edu/docs/fy27-rates_stem.pdf",
+      "validation_status": "validated_public_pdf"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Human PMEL ELISA kit $479.00; 1 Plate Kit, 2 Plate Kit and 5 Plate Kit sizes; detection range 0.17-50 ng/ml.",
+      "limitations": "Not validated for human iris tissue or melanin pigmentation; antibody performance in iris samples is unknown.",
+      "notes": "Research ELISA reagent; one plate kit price used as a readout component.",
+      "price_year": 2026,
+      "publisher": "RayBiotech",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S15",
+      "source_type": "vendor_catalog",
+      "title": "RayBiotech Human PMEL ELISA kit",
+      "url": "https://www.raybiotech.com/human-pmel-elisa-kit-elh-pmel",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "JPY",
+      "evidence_quote": "MelanoDerm MEL-300-A (24 tissues, Asian donor) JPY 434,000; MEL-300-B (Black donor) JPY 436,000; shipping JPY 40,000 per delivery; prices exclude tax; delivery after 2026-07-01; research use only.",
+      "limitations": "Not iris tissue; MelanoDerm is a skin model. No USD conversion is performed.",
+      "notes": "Japan distributor list price. The earlier EpiOcular six-tissue JPY 251,000 lead was not confirmed on the current list; six-tissue OCL-606 is quote-only.",
+      "price_year": 2026,
+      "publisher": "Kurabo Industries (MatTek distributor, Japan)",
+      "retrieval_method": "public read-only PDF retrieval",
+      "source_id": "S16",
+      "source_type": "vendor_rate_card",
+      "title": "Kurabo MatTek human 3D model price list 2026",
+      "url": "https://www.kurabo.co.jp/bio/biodocument/3D_price.pdf",
+      "validation_status": "validated_public_pdf"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "FY26-27 rates: paraffin sectioning per slide $13.94 universities/non-profits, $18.52 commercial; IHC per slide $47.08 nonprofit, $63.54 commercial; routine histology per slide $23.17 nonprofit, $30.78 commercial.",
+      "limitations": "Staining, interpretation, labor and tissue source costs may add; not a full histology study quote.",
+      "notes": "Histology unit rates for future tissue work; no tissue acquisition or animal study is authorized.",
+      "price_year": 2026,
+      "publisher": "University of Washington",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S17",
+      "source_type": "academic_core_rate_card",
+      "title": "University of Washington Histology and Imaging Core FY26-27 fee schedule",
+      "url": "https://uwhistologyandimaging.org/services/fee-schedule",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Rodent Studies Fee per animal: external nonprofit $1,962.05; external for-profit $2,211.99. Study Protocol and IACUC Submission per service: external nonprofit $3,144.08; external for-profit $3,544.60.",
+      "limitations": "No animal study design, housing period, procedure list, welfare review or IACUC approval is included.",
+      "notes": "Animal work is not ready or authorized; these are future planning unit rates only.",
+      "price_year": 2026,
+      "publisher": "Purdue University College of Veterinary Medicine",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S18",
+      "source_type": "academic_core_rate_card",
+      "title": "Purdue Pre-Clinical Research Laboratory fees",
+      "url": "https://vet.purdue.edu/ctr/pre-clinical/lab-fees.php",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "For reimbursement of these costs, the Duke University Eye Center contributes $400 per globe, or $800 per bilateral donor. Cost analysis indicates that our program is financially viable and sustainable for the eye bank.",
+      "limitations": "Not a current eye-bank quote; current donor tissue, serology, shipping and custom iris isolation remain quote-only.",
+      "notes": "Invoice-based 2016 historical benchmark with itemized donor costs in the full article; only the indexed cost sentence and abstract were publicly retrievable.",
+      "price_year": 2016,
+      "publisher": "Journal of Ocular Pharmacology and Therapeutics (Williams et al., 2016)",
+      "retrieval_method": "public abstract retrieval plus indexed full-text snippet; full text paywalled",
+      "source_id": "S19",
+      "source_type": "peer_reviewed_historical_cost",
+      "title": "Successful Implementation of a Program for Increasing Donor Eyes for Research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4827310",
+      "validation_status": "validated_public_abstract_plus_indexed_fulltext_snippet"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Pay As You Go: $9.99 for 100 Compute Units; $49.99 for 500 Compute Units. Colab Pro: $9.99/month, 100 compute units/month. Colab Pro+: $49.99/month, 600 compute units/month. Compute units expire after 90 days and are not refundable and not transferable.",
+      "limitations": "Full pricing page requires sign-in; values are from the official public snippet. No purchase or credit consumption occurred.",
+      "notes": "Plan prices and unit grants only. No runtime burn rate or guaranteed hardware is published.",
+      "price_year": 2026,
+      "publisher": "Google Colab",
+      "retrieval_method": "official page public search-result snippet; full page is login-gated",
+      "source_id": "S20",
+      "source_type": "official_compute_pricing",
+      "title": "Colab Paid Services Pricing",
+      "url": "https://colab.research.google.com/signup/pricing",
+      "validation_status": "validated_official_page_search_snippet"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Google AI Pro $19.99/month with 200 compute units/month; Google AI Ultra $99.99/month with 1,000 compute units/month and $199.99/month with 2,000 compute units/month. Google AI Plus is listed at $4.99/month with 50 compute units in an indexed official snippet, but the rendered page did not expose that price at retrieval.",
+      "limitations": "Regional pricing and eligibility can vary; the Google AI Plus price is an indexed official snippet only, not a rendered-page confirmation; no plan was purchased.",
+      "notes": "Eligible paid Google AI plans include Colab compute units; benefits are not included in storage-only Google One plans. The Google AI Plus price is region-dependent and was not independently visible on the rendered page.",
+      "price_year": 2026,
+      "publisher": "Google One",
+      "retrieval_method": "public official page retrieval plus indexed official price snippet; the Google AI Plus price was not visible on the rendered page at retrieval",
+      "source_id": "S21",
+      "source_type": "official_compute_pricing",
+      "title": "Google AI plans with Cloud Storage",
+      "url": "https://one.google.com/about/google-ai-plans/",
+      "validation_status": "validated_official_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": null,
+      "evidence_quote": "Hardware availability may fluctuate, and runtime assignment is not guaranteed regardless of subscription plan or compute unit balance. Colab does not publish usage limits. Colab Pro+ supports continuous execution up to 24 hours with sufficient compute units.",
+      "limitations": "Does not publish per-hardware compute-unit burn rates or guaranteed availability.",
+      "notes": "Confirms that no runtime burn-rate or guaranteed-hardware forecast can be made from public information.",
+      "price_year": 2026,
+      "publisher": "Google Research",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S22",
+      "source_type": "official_compute_policy",
+      "title": "Google Colaboratory Frequently Asked Questions",
+      "url": "https://research.google.com/colaboratory/faq.html",
+      "validation_status": "validated_public_page"
+    },
+    {
+      "access_date": "2026-12-24",
+      "currency": "USD",
+      "evidence_quote": "Colab Enterprise per-hour examples: Nvidia Tesla T4 $0.42/hour; Nvidia Tesla L4 $0.672048287/hour; Nvidia Tesla A100 $3.5206896/hour; management fees are separate.",
+      "limitations": "Not comparable one-to-one with Colab consumer compute units; no Enterprise subscription is proposed.",
+      "notes": "Colab Enterprise is a separate per-hour product for guaranteed resources, not the consumer compute-unit ledger used here.",
+      "price_year": 2026,
+      "publisher": "Google Cloud",
+      "retrieval_method": "public read-only page retrieval",
+      "source_id": "S23",
+      "source_type": "official_compute_pricing",
+      "title": "Colab Enterprise pricing",
+      "url": "https://cloud.google.com/colab/pricing",
+      "validation_status": "validated_public_page"
+    }
+  ],
+  "stage_total_specs": [
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Historical Wave23 baseline; excludes tax, duty and compound6."
+      ],
+      "components": [
+        "C001"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "Initial three-compound chemical subtotal",
+      "stage": "procurement_baseline",
+      "stage_total_id": "ST01"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Excludes plates, shipping, tax and duty."
+      ],
+      "components": [
+        "C002"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "BACE2-only reagent catalog subtotal",
+      "stage": "procurement_baseline",
+      "stage_total_id": "ST02"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Excludes plates, shipping, tax and duty."
+      ],
+      "components": [
+        "C003"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "Matched BACE1+BACE2 reagent catalog subtotal",
+      "stage": "procurement_baseline",
+      "stage_total_id": "ST03"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Identity, COA and shipping unresolved."
+      ],
+      "components": [
+        "C004"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "Compound6 minimum exact list price",
+      "stage": "procurement_baseline",
+      "stage_total_id": "ST04"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Non-matched readout; shipping and tax excluded."
+      ],
+      "components": [
+        "C005"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "BPS 71656 BACE1 kit alternative",
+      "stage": "procurement_baseline",
+      "stage_total_id": "ST05"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Public academic example; not a BACE quote."
+      ],
+      "components": [
+        "C007"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "One reference synthesis, UNT 1.0 g academic example",
+      "stage": "synthesis",
+      "stage_total_id": "ST06"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Public academic example; not a BACE quote."
+      ],
+      "components": [
+        "C008"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "One reference synthesis, UNT 2.5 g academic example",
+      "stage": "synthesis",
+      "stage_total_id": "ST07"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Excludes starting materials and special reagents."
+      ],
+      "components": [
+        "C006"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "One reference synthesis, UTHSC 5-step 20-50 mg example",
+      "stage": "synthesis",
+      "stage_total_id": "ST08"
+    },
+    {
+      "aggregation": "min_max",
+      "all_in": false,
+      "caveats": [
+        "Range across two UNT public scale examples; not a sum."
+      ],
+      "components": [
+        "C007",
+        "C008"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "range_envelope",
+      "label": "One reference synthesis academic envelope",
+      "stage": "synthesis",
+      "stage_total_id": "ST09"
+    },
+    {
+      "aggregation": "multiplier_range",
+      "all_in": false,
+      "base_components": [
+        "C007",
+        "C008"
+      ],
+      "caveats": [
+        "Inferred arithmetic only; not a quote or commercial envelope."
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "inferred_arithmetic",
+      "label": "24-compound library inferred from public academic examples",
+      "multiplier": 24,
+      "stage": "synthesis",
+      "stage_total_id": "ST10"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Consumables and reagents excluded."
+      ],
+      "components": [
+        "C020",
+        "C021"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "MSK assay optimization plus data analysis",
+      "stage": "assay",
+      "stage_total_id": "ST11"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "F&A separate; BACE2 feasibility not established."
+      ],
+      "components": [
+        "C013",
+        "C015"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "ICCB academic setup plus first 5k wells",
+      "stage": "assay",
+      "stage_total_id": "ST12"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "F&A separate; BACE2 feasibility not established."
+      ],
+      "components": [
+        "C014",
+        "C016"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "ICCB industry setup plus first 5k wells",
+      "stage": "assay",
+      "stage_total_id": "ST13"
+    },
+    {
+      "aggregation": "unit_times_count",
+      "all_in": false,
+      "caveats": [
+        "Assumes four plates and a validated customer assay."
+      ],
+      "count": 4,
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "unit_times_count",
+      "label": "TAMU four 384-well plates, academic customer assay",
+      "stage": "assay",
+      "stage_total_id": "ST14",
+      "unit_component": "C018"
+    },
+    {
+      "aggregation": "fixed_plus_unit_times_count",
+      "all_in": false,
+      "caveats": [
+        "Assumes 4 x 384 wells; external rate and BACE2 feasibility require inquiry."
+      ],
+      "count": 1536,
+      "currency": "USD",
+      "execution_authorized": false,
+      "fixed_components": [
+        "C011"
+      ],
+      "gate": "planning_only_no_order",
+      "kind": "fixed_plus_unit",
+      "label": "OSU setup plus four 384-well plates",
+      "stage": "assay",
+      "stage_total_id": "ST15",
+      "unit_component": "C012"
+    },
+    {
+      "aggregation": "min_max",
+      "all_in": false,
+      "caveats": [
+        "Range across facility scenarios, not a sum and not BACE2-specific."
+      ],
+      "component_stage_totals": true,
+      "components": [
+        "ST11",
+        "ST13"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "range_envelope",
+      "label": "Assay single-facility proxy envelope",
+      "stage": "assay",
+      "stage_total_id": "ST16"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Taxes excluded; commercial projects pay x2; no USD conversion."
+      ],
+      "components": [
+        "C026",
+        "C027"
+      ],
+      "currency": "EUR",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "CeMM assay development plus adaptation",
+      "stage": "assay",
+      "stage_total_id": "ST17"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Illustrative bundle: iris pigment epithelium, iris fibroblasts, epidermal melanocytes and one PMEL ELISA kit; not iris stromal melanocytes and not a full experiment."
+      ],
+      "components": [
+        "C032",
+        "C033",
+        "C034",
+        "C036"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "One-vial cell and PMEL readout bundle",
+      "stage": "cell_models",
+      "stage_total_id": "ST18"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Skin model, not iris; tax excluded; no USD conversion."
+      ],
+      "components": [
+        "C037",
+        "C039"
+      ],
+      "currency": "JPY",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "MelanoDerm 24-tissue kit plus delivery, Asian donor",
+      "stage": "cell_models_3d",
+      "stage_total_id": "ST19"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Skin model, not iris; tax excluded; no USD conversion."
+      ],
+      "components": [
+        "C038",
+        "C039"
+      ],
+      "currency": "JPY",
+      "execution_authorized": false,
+      "gate": "planning_only_no_order",
+      "kind": "subtotal",
+      "label": "MelanoDerm 24-tissue kit plus delivery, Black donor",
+      "stage": "cell_models_3d",
+      "stage_total_id": "ST20"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Per animal plus one protocol service; not a study total; IACUC and institutional approval required."
+      ],
+      "components": [
+        "C041",
+        "C043"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "animal_not_ready_not_authorized",
+      "kind": "subtotal",
+      "label": "Purdue rodent study plus protocol, nonprofit unit scenario",
+      "stage": "animal_future",
+      "stage_total_id": "ST21"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Per animal plus one protocol service; not a study total."
+      ],
+      "components": [
+        "C042",
+        "C044"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "animal_not_ready_not_authorized",
+      "kind": "subtotal",
+      "label": "Purdue rodent study plus protocol, for-profit unit scenario",
+      "stage": "animal_future",
+      "stage_total_id": "ST22"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "Anesthesia, fundus imaging and eye dissection only; intraocular injection, PERG/VEP and greater-than-weekly IOP are priced in the register but excluded from this scoped bundle; housing is unpriced."
+      ],
+      "components": [
+        "C045",
+        "C046",
+        "C048"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "animal_not_ready_not_authorized",
+      "kind": "subtotal",
+      "label": "UNT selected eye procedure bundle",
+      "stage": "animal_future",
+      "stage_total_id": "ST23"
+    },
+    {
+      "aggregation": "none",
+      "all_in": false,
+      "caveats": [
+        "No study design; no false all-in animal total."
+      ],
+      "components": [],
+      "currency": null,
+      "execution_authorized": false,
+      "gate": "animal_not_ready_not_authorized",
+      "kind": "not_estimated",
+      "label": "Full animal study",
+      "stage": "animal_future",
+      "stage_total_id": "ST24"
+    },
+    {
+      "aggregation": "sum",
+      "all_in": false,
+      "caveats": [
+        "2016 historical benchmark, not current; current tissue quote-only."
+      ],
+      "components": [
+        "C054"
+      ],
+      "currency": "USD",
+      "execution_authorized": false,
+      "gate": "planning_only_no_tissue_request",
+      "kind": "subtotal",
+      "label": "2016 historical research globe benchmark",
+      "stage": "tissue_future",
+      "stage_total_id": "ST25"
+    }
+  ],
+  "status": "PROGRAM_COST_PLANNING_ONLY_NO_PURCHASE",
+  "wave": 26
+}

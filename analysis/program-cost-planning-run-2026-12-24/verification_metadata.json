@@ -1,0 +1,82 @@
+{
+  "access_date": "2026-12-24",
+  "date": "2026-12-24",
+  "deterministic_regeneration": {
+    "canonical_serialization": {
+      "csv": "lineterminator=\\n, UTF-8, fixed header order",
+      "json": "indent=2, sort_keys=True, UTF-8, trailing newline",
+      "markdown": "UTF-8, LF, no wall-clock fields"
+    },
+    "command": "python3 -B analysis/run_program_cost_planning.py --out-dir analysis/program-cost-planning-run-2026-12-24",
+    "verified_by": "python3 -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 <pinned> --mutation-tests --json"
+  },
+  "generator": "analysis/run_program_cost_planning.py",
+  "network_access_during_generation": false,
+  "no_wall_clock_fields": true,
+  "required_mutations": [
+    "erased_purchaser_restriction",
+    "flipped_purchase_flag",
+    "flipped_vendor_flag",
+    "flipped_animal_flag",
+    "mixed_currency_stage_total",
+    "fabricated_all_in_total",
+    "unsupported_colab_purchase",
+    "unsupported_colab_usage",
+    "changed_historical_receipt_hash",
+    "changed_scientific_gate",
+    "removed_quote_only_gap",
+    "changed_colab_cap",
+    "fabricated_report_price",
+    "duplicate_stage_component"
+  ],
+  "research_input": {
+    "biochemical_cellular_result_slots": 240,
+    "colab_result_slots": 110,
+    "note": "These are reviewed search-result slots reported by the orchestrator's four research-agent summaries, not independently validated sources. They are leads only; every cited source is separately listed and validated in source_register.json.",
+    "source": "orchestrator_provided_four_research_agent_summaries",
+    "synthesis_procurement_result_slots": 180,
+    "tissue_animal_result_slots": 306,
+    "total_reviewed_result_slots": 836,
+    "treated_as_leads_only": true
+  },
+  "schema": "reversible-iris-color-change/program-cost-verification-metadata/1",
+  "source_counts": {
+    "by_currency": {
+      "EUR": 1,
+      "JPY": 1,
+      "USD": 20,
+      "not_applicable": 1
+    },
+    "by_validation_status": {
+      "historical_receipt_pinned": 1,
+      "validated_official_page": 1,
+      "validated_official_page_search_snippet": 1,
+      "validated_public_abstract_plus_indexed_fulltext_snippet": 1,
+      "validated_public_page": 16,
+      "validated_public_pdf": 3
+    },
+    "historical_baseline_pins": 1,
+    "limited_validation_sources": 1,
+    "revalidated_public_sources": 21,
+    "sources_cited": 23,
+    "unvalidated_leads_omitted": 10
+  },
+  "validation_limitations": [
+    "S01 (Wave23 baseline) is a historical receipt pin, not a Wave26 re-quote; it remains the program baseline and was not replaced.",
+    "S19 (2016 eye globe) is an indexed full-text snippet from a paywalled article; it is a dated historical benchmark, not a current quote.",
+    "S20 (Colab signup pricing) is an official login-gated page; its plan prices and 90-day expiry are from the official public search-result snippet only.",
+    "S21 (Google AI plans) was re-fetched, but the Google AI Plus $4.99/50-unit price is region-dependent and was not visible on the rendered page; it is retained only as a caveated official indexed snippet.",
+    "S22/S23 (Colab FAQ and Enterprise pricing) are public official pages; Enterprise per-hour rates are not consumer compute-unit rates.",
+    "Public assay, histology and animal rates are facility proxies, not BACE2-specific CRO quotes.",
+    "No FX conversion is performed; USD, EUR and JPY remain separate."
+  ],
+  "verification_boundaries": [
+    "No generator import in the verifier's semantic checks.",
+    "Policy, planning-report and receipt hashes are recomputed from bytes.",
+    "Historical Wave22-25 receipt hashes are recomputed and compared to pins.",
+    "The receipt pin is checked before other checks when supplied.",
+    "Mutation tests run on an isolated temporary copy and must fail closed."
+  ],
+  "verifier": "analysis/verify_program_cost_planning.py",
+  "wave": 26
+}
