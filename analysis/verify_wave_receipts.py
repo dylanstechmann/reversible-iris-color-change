@@ -138,7 +138,7 @@ ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS = (
         "name": "bace_wave27_native_control",
         "run": "bace-wave27-native-control-run-2026-12-24",
         "verifier": "verify_bace_wave27_native_control.py",
-        "receipt_sha256": "c15d8d324a05f2ec32cfc94483dae12307aa392722383b2bbd27df0920573119",
+        "receipt_sha256": "6be5de42d7a287f3e8305c9717f29db085176a3535f1abca427db04118d86617",
     },
 )
 
