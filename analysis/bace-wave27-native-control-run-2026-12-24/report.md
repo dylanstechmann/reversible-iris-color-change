@@ -26,8 +26,26 @@
 - Failure detail 7D5B seed 20261218: best RMSD `1.1319` A, contacts `5/6`; ASP:48:OD1 4.126 A > 4.0 A
 
 ## Compute
-- Usage total: `0.06` units; caps `{'audit': 3, 'contingency': 4, 'native': 40, 'operational_stop_at_cumulative': 45, 'reserve_floor': 20, 'retrieval_idle': 2, 'smoke': 1, 'total': 50}`.
+- Total observed usage: `0.06` units (start balance minus final reconciliation balance); caps `{'audit': 3, 'contingency': 4, 'native': 40, 'operational_stop_at_cumulative': 45, 'reserve_floor': 20, 'retrieval_idle': 2, 'smoke': 1, 'total': 50}`.
+- Stage deltas are `observed_balance_delta_at_measurement`, not stage-synchronous billing events. The byte-identical 2233.91 smoke/audit snapshots do not prove true zero stage cost; delayed reconciliation may move units between stages.
+- Final balance: `2233.85` units; reserve floor `20` units enforced.
 - Final active assignments: `0`.
+- Read-only final reconciliation at `2026-12-24T19:05:10Z` showed unchanged balance `2233.85` and active assignments `0`; no new scientific jobs were executed. Original raw stage rows are preserved and the final reconciliation is a separate record.
+
+## Execution evidence
+- Smoke actual command: `colab --auth adc run --timeout 900 /tmp/wave27_smoke_runner.py`; session `run-83316a`; wrapper `/tmp/wave27_smoke_runner.py`.
+- The simplified documented command was not the actual smoke; the fresh auto-released `build-smoke` wrapper was used.
+- Native chunk1: session `wave27-native-1`, exec/down/stop commands recorded; exec transcript retained.
+- Native chunk2: session `wave27-native-2`, exec/down/stop commands recorded; exec transcript retained.
+- Native chunk3: session `wave27-native-3`, exec/down/stop commands recorded; exec transcript retained.
+- Native chunk4: session `wave27-native-4`, exec/down/stop commands recorded; exec transcript retained.
+- Cleanup: final active assignments `0`; final sessions output `No active sessions found on server.`.
+- Per-session create/download/stop transcripts were not all retained; cleanup is evidenced by final active_assignments=0 and no active sessions, not by invented logs.
+
+## Provenance
+- Original remote ZIPs are retained byte-for-byte under `provenance/remote_zips/` with hashes and bounded member/expansion limits.
+- Remote ZIP bytes are original downloads; they are not claimed to be reconstructible from dossier text.
+- Canonical environment output is normalized and portable; raw remote package/platform evidence remains in each audit/chunk environment.json.
 
 ## Selectors
 - Four existing 7D5B ILE134/THR245 AA/AB/BA/BB selectors are declared only; `generated_coordinates=false`, `sidechain_invention=false`.

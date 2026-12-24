@@ -1,12 +1,12 @@
 {
   "analysis_sources": {
     "analysis/bace_wave27_native_control_policy.json": "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1",
-    "analysis/run_bace_wave27_native_control.py": "321d186d0f8c8bd1bd6987587dfe2b6f3c6510924371d598367dc55bc689ddf3",
-    "analysis/test_bace_wave27_native_control.py": "ee79a11b329f6d5cd75a83739ff1afd54cf9fa195febb3304d4cee951140e247",
-    "analysis/verify_bace_wave27_native_control.py": "77ec864a048495b3187fdd1442b9715f8474d1b9729e8fb94f495ab585ac1bd4",
+    "analysis/run_bace_wave27_native_control.py": "063df216d5d1ecbe40a1667b10f9059129b93e9e8daeb140710e942b6c0df118",
+    "analysis/test_bace_wave27_native_control.py": "a8e793f72a4609616d09bd495a5786fdc7741e4a06fc4dcfd5e6684d0fcedbb1",
+    "analysis/verify_bace_wave27_native_control.py": "42562ff8ec190f19e105a5b5509a4c570886eaf5d2e3031e1694cee272f0b9f9",
     "analysis/wave27-colab-requirements.txt": "f728e550a214f3979b2931db1fcfc7b7453db7014f84e95649dc6253f786ba71",
     "analysis/wave27_colab_smoke.py": "5594e6a74c612d963cb59a51e06e5bd4feeda9834cfbbe1816f6e3aec18e7a44",
-    "analysis/wave27_colab_stage.py": "074272adcbb18f85447d2ad5087c2e210e120c8a0a99f7dfe8806bec3482fbb6"
+    "analysis/wave27_colab_stage.py": "227c61b95367ffc4892746771c51d28edead3a1ce296c53ccf3a2c2073a58084"
   },
   "audit": {
     "audit_gates_passed": true,
@@ -72,6 +72,76 @@
   },
   "date": "2026-12-24",
   "errors": [],
+  "execution_sessions": {
+    "audit": {
+      "build_command": "python3 analysis/run_bace_wave27_native_control.py build-remote --stage audit --out /tmp/wave27_audit_runner.py",
+      "create_download_stop_transcripts_retained": false,
+      "download_command": "colab --auth adc download -s wave27-audit-1 /content/wave27/wave27_audit.zip /tmp/wave27_downloads/wave27_audit.zip",
+      "exec_command": "colab --auth adc exec -s wave27-audit-1 -f /tmp/wave27_audit_runner.py --timeout 1200",
+      "exec_transcript_retained": "provenance/colab_logs/wave27_audit_exec_output.txt",
+      "session": "wave27-audit-1",
+      "stop_command": "colab --auth adc stop -s wave27-audit-1"
+    },
+    "cleanup_evidence": {
+      "final_active_assignments": 0,
+      "final_sessions_output": "No active sessions found on server.",
+      "note": "Per-session create/download/stop transcripts were not all retained. Cleanup is evidenced by final active_assignments=0 and no active sessions; no logs were invented.",
+      "sessions_log_retained": "provenance/colab_logs/wave27_sessions_final.txt",
+      "usage_reconciliation_retained": "provenance/colab_logs/wave27_usage_reconciliation.txt"
+    },
+    "native_chunks": [
+      {
+        "build_command": "python3 analysis/run_bace_wave27_native_control.py build-remote --stage native --chunk 0 --out /tmp/wave27_native_chunk1_runner.py",
+        "chunk": "chunk1",
+        "create_download_stop_transcripts_retained": false,
+        "download_command": "colab --auth adc download -s wave27-native-1 /content/wave27/wave27_native.zip /tmp/wave27_downloads/wave27_native_chunk1.zip",
+        "exec_command": "colab --auth adc exec -s wave27-native-1 -f /tmp/wave27_native_chunk1_runner.py --timeout 1800",
+        "exec_transcript_retained": "provenance/colab_logs/wave27_native_chunk1_exec.txt",
+        "session": "wave27-native-1",
+        "stop_command": "colab --auth adc stop -s wave27-native-1"
+      },
+      {
+        "build_command": "python3 analysis/run_bace_wave27_native_control.py build-remote --stage native --chunk 1 --out /tmp/wave27_native_chunk2_runner.py",
+        "chunk": "chunk2",
+        "create_download_stop_transcripts_retained": false,
+        "download_command": "colab --auth adc download -s wave27-native-2 /content/wave27/wave27_native.zip /tmp/wave27_downloads/wave27_native_chunk2.zip",
+        "exec_command": "colab --auth adc exec -s wave27-native-2 -f /tmp/wave27_native_chunk2_runner.py --timeout 1800",
+        "exec_transcript_retained": "provenance/colab_logs/wave27_native_chunk2_exec.txt",
+        "session": "wave27-native-2",
+        "stop_command": "colab --auth adc stop -s wave27-native-2"
+      },
+      {
+        "build_command": "python3 analysis/run_bace_wave27_native_control.py build-remote --stage native --chunk 2 --out /tmp/wave27_native_chunk3_runner.py",
+        "chunk": "chunk3",
+        "create_download_stop_transcripts_retained": false,
+        "download_command": "colab --auth adc download -s wave27-native-3 /content/wave27/wave27_native.zip /tmp/wave27_downloads/wave27_native_chunk3.zip",
+        "exec_command": "colab --auth adc exec -s wave27-native-3 -f /tmp/wave27_native_chunk3_runner.py --timeout 1800",
+        "exec_transcript_retained": "provenance/colab_logs/wave27_native_chunk3_exec.txt",
+        "session": "wave27-native-3",
+        "stop_command": "colab --auth adc stop -s wave27-native-3"
+      },
+      {
+        "build_command": "python3 analysis/run_bace_wave27_native_control.py build-remote --stage native --chunk 3 --out /tmp/wave27_native_chunk4_runner.py",
+        "chunk": "chunk4",
+        "create_download_stop_transcripts_retained": false,
+        "download_command": "colab --auth adc download -s wave27-native-4 /content/wave27/wave27_native.zip /tmp/wave27_downloads/wave27_native_chunk4.zip",
+        "exec_command": "colab --auth adc exec -s wave27-native-4 -f /tmp/wave27_native_chunk4_runner.py --timeout 1800",
+        "exec_transcript_retained": "provenance/colab_logs/wave27_native_chunk4_exec.txt",
+        "session": "wave27-native-4",
+        "stop_command": "colab --auth adc stop -s wave27-native-4"
+      }
+    ],
+    "schema": "reversible-iris-color-change/bace-wave27-execution-sessions/1",
+    "smoke": {
+      "actual_command": "colab --auth adc run --timeout 900 /tmp/wave27_smoke_runner.py",
+      "auto_released": true,
+      "note": "The actual smoke used the build-smoke wrapper. The simplified documented command was not executed.",
+      "session": "run-83316a",
+      "transcript_retained": "provenance/colab_logs/wave27_smoke_output12.txt",
+      "wrapper": "/tmp/wave27_smoke_runner.py",
+      "wrapper_build_command": "python3 analysis/run_bace_wave27_native_control.py build-smoke --out /tmp/wave27_smoke_runner.py"
+    }
+  },
   "historical_preservation": {
     "historical_outputs": 85,
     "historical_runs": 14,
@@ -137,8 +207,8 @@
       "sha256": "fe283d55059939d4c42e248e53ec8107375fc55c6a05f063427e614ba904b56f"
     },
     "native_control/native_metrics.json": {
-      "bytes": 1087447,
-      "sha256": "968eb06d2aec3ea43abb8f24d47ea197de63b41113f402b7ebe520a5c9b49d92"
+      "bytes": 1088519,
+      "sha256": "84410cabc8d6afad6f735733013d6be836fe7703a1ba340579e0c2b4a56bf6d2"
     },
     "native_control/wave27_native_chunk1/commands.json": {
       "bytes": 709,
@@ -289,8 +359,8 @@
       "sha256": "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1"
     },
     "provenance/colab_logs/index.json": {
-      "bytes": 844,
-      "sha256": "927b320b1d302b99d1e5c476bb7740e6304365aa61a9044abc22e4de857f0e52"
+      "bytes": 1122,
+      "sha256": "a32b6e6d73e80dd1cd56fdf59d6cbd4b974f4d78f178c6b9db05a04ca67143f8"
     },
     "provenance/colab_logs/wave27_audit_exec_output.txt": {
       "bytes": 304,
@@ -312,48 +382,91 @@
       "bytes": 309,
       "sha256": "8d937da50fd5b80b4cadc93015e7df7ac60c44f1d2635285e937005db472da30"
     },
+    "provenance/colab_logs/wave27_sessions_final.txt": {
+      "bytes": 44,
+      "sha256": "dec807c11992d9001acb723d969c49727402fe62c5e6cbd3899944bfdd03c140"
+    },
     "provenance/colab_logs/wave27_smoke_output12.txt": {
       "bytes": 564,
       "sha256": "85d66c6174798ba37da5f85f8cab2bb34a04b2f04791a9b908120fcd3dc2b4b4"
     },
+    "provenance/colab_logs/wave27_usage_reconciliation.txt": {
+      "bytes": 81,
+      "sha256": "c9bb16c6650e3ae2b847a88b9c7d5271ae8c8b848b38ce176b43b8f2a5a7a047"
+    },
     "provenance/commands.json": {
-      "bytes": 799,
-      "sha256": "038717c635d8458db26f948fbd0ad1bd99478e7400d095b013f12a41d005fe29"
+      "bytes": 4235,
+      "sha256": "f51c37487961f403d3dcb0ff1893e7aba6ba7bcd141fb5dcf8346c22f4d98bba"
     },
     "provenance/downloaded_artifacts.json": {
-      "bytes": 1020,
-      "sha256": "57375a8e91413fde529b5293b92193681234030758ac02cb17dc67bc2b610dd1"
+      "bytes": 2540,
+      "sha256": "ac03bf587ac6b7260fa08e39537fe7ce3438bce8874f214385476239e31f4f4b"
     },
     "provenance/environment.json": {
-      "bytes": 256,
-      "sha256": "8d9f72dc03d2d2b03719216f922df12220530ef4024982634522bed04766e336"
+      "bytes": 907,
+      "sha256": "c50c29c53f0496268eb55d54f3b975043fe71a82a6b9ef8cbe0c475c73b9c54c"
+    },
+    "provenance/execution_sessions.json": {
+      "bytes": 4634,
+      "sha256": "a327e40a67ea53bb00712ae67aa82294c5ec9150ba752cf85b13edaf87a40360"
+    },
+    "provenance/remote_zips/wave27_audit.zip": {
+      "bytes": 48073,
+      "sha256": "0de28f1f1a77d1b4848b29f0e23bd990a51446ca458e054551a77731e3165a47"
+    },
+    "provenance/remote_zips/wave27_native_chunk1.zip": {
+      "bytes": 76628,
+      "sha256": "274582b8b40f28f24d006983c665c82f4e58e8902f8b3737c167b5e2d16185e6"
+    },
+    "provenance/remote_zips/wave27_native_chunk2.zip": {
+      "bytes": 78365,
+      "sha256": "66ccd85b475e521d614da176c2e8b8620a0e6b77415ad5abc79cbe70c11ecd08"
+    },
+    "provenance/remote_zips/wave27_native_chunk3.zip": {
+      "bytes": 77821,
+      "sha256": "13f8a765028dbfcf830f7a0b61e6027dc69242af7a84b409a7879a4b91e3cbf3"
+    },
+    "provenance/remote_zips/wave27_native_chunk4.zip": {
+      "bytes": 77382,
+      "sha256": "c9c6437d529f6cbb2c63b6b70c66d3396ec381af6ff551e9d32a74370f81352e"
     },
     "provenance/source_hashes.json": {
       "bytes": 3320,
       "sha256": "ed3a3547661c1c25b661b87e4007ac25f71979e0b0997059557def18afb9d49f"
     },
     "report.md": {
-      "bytes": 2841,
-      "sha256": "96ffad8fbb21901763f83df8e9f758305097fa2ce36257c6e3aaaf9fee915191"
+      "bytes": 4825,
+      "sha256": "637ad2bb1cd503f577e18b6705bb175b9e8d2ccef92d56373f9c01b10e41b4d2"
     },
     "run_manifest.json": {
-      "bytes": 10148,
-      "sha256": "8e0ddef2f32eb1f5453a4633973dc029890b43a7fbe1242b6ca504bb66b60f06"
+      "bytes": 11480,
+      "sha256": "534a36983182e122aea8f0237b776c132b41401dafac1e29f41a3bb97234a2e3"
     },
     "selectors/wave27_selectors.json": {
       "bytes": 2876,
       "sha256": "eec35461145fbb608f718c1527c1441c7d2085fd0bf75ad4d51e2cd9ddba7a40"
     },
     "usage/usage_records.json": {
-      "bytes": 2290,
-      "sha256": "c7b03c20e9708df7176925648e24242e45d4ebe95db445bdd48f57e6b0d21cd1"
+      "bytes": 4585,
+      "sha256": "7591f9ae1557b7b6e39e212fa440011077c724e12df33960b63e672fa45375b0"
     },
     "verification/metadata.json": {
-      "bytes": 521,
-      "sha256": "339cae3315ec13664ca4b0883459aeba642a1578953df0a97fc1988e53892031"
+      "bytes": 650,
+      "sha256": "2accd262d869e24dcb81bc0bf5158e137f206d41613354cd4600528938ccb9dd"
     }
   },
   "policy_sha256": "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1",
+  "remote_zip_retention": {
+    "original_remote_zips_retained": true,
+    "reconstructible_from_dossier_text": false,
+    "retained_paths": [
+      "provenance/remote_zips/wave27_audit.zip",
+      "provenance/remote_zips/wave27_native_chunk1.zip",
+      "provenance/remote_zips/wave27_native_chunk2.zip",
+      "provenance/remote_zips/wave27_native_chunk3.zip",
+      "provenance/remote_zips/wave27_native_chunk4.zip"
+    ]
+  },
   "schema": "reversible-iris-color-change/bace-wave27-receipt/1",
   "selectors": {
     "combinations": [
@@ -390,7 +503,40 @@
     },
     "errors": [],
     "final_active_assignments": 0,
+    "final_balance_compute_units": 2233.85,
+    "final_reconciliation": {
+      "balance_changed_since_native_after": false,
+      "command": "colab --auth adc usage",
+      "new_scientific_jobs_executed": false,
+      "parsed": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.85,
+        "usage_rate_per_hour": 0.0
+      },
+      "raw": "Current balance: 2233.85 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "timestamp_utc": "2026-12-24T19:05:10Z"
+    },
+    "measurement_caveat": "Stage rows are observed balance snapshots at measurement time, not stage-synchronous billing events. The smoke and audit before/after rows are byte-identical 2233.91 snapshots and do not prove true zero stage cost; delayed reconciliation may move charges between stages.",
+    "native_chunk_balance_observations": [
+      {
+        "after_balance_compute_units": 2233.89,
+        "chunk": "chunk1"
+      },
+      {
+        "after_balance_compute_units": 2233.88,
+        "chunk": "chunk2"
+      },
+      {
+        "after_balance_compute_units": 2233.86,
+        "chunk": "chunk3"
+      },
+      {
+        "after_balance_compute_units": 2233.85,
+        "chunk": "chunk4"
+      }
+    ],
     "negative_delta": false,
+    "original_record_count": 3,
     "records": [
       {
         "after": {
@@ -404,7 +550,8 @@
           "usage_rate_per_hour": 0.0
         },
         "command": "colab --auth adc usage",
-        "delta_compute_units": 0.0,
+        "measurement_kind": "stage_boundary_observation",
+        "observed_balance_delta_at_measurement": 0.0,
         "raw_after": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
         "raw_before": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
         "stage": "smoke"
@@ -421,7 +568,8 @@
           "usage_rate_per_hour": 0.0
         },
         "command": "colab --auth adc usage",
-        "delta_compute_units": 0.0,
+        "measurement_kind": "stage_boundary_observation",
+        "observed_balance_delta_at_measurement": 0.0,
         "raw_after": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
         "raw_before": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
         "stage": "audit"
@@ -438,14 +586,35 @@
           "usage_rate_per_hour": 0.0
         },
         "command": "colab --auth adc usage",
-        "delta_compute_units": 0.06,
+        "measurement_kind": "stage_boundary_observation",
+        "observed_balance_delta_at_measurement": 0.06,
         "raw_after": "Current balance: 2233.85 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
         "raw_before": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
         "stage": "native"
+      },
+      {
+        "after": {
+          "active_assignments": 0,
+          "balance_compute_units": 2233.85,
+          "usage_rate_per_hour": 0.0
+        },
+        "before": {
+          "active_assignments": 0,
+          "balance_compute_units": 2233.85,
+          "usage_rate_per_hour": 0.0
+        },
+        "command": "colab --auth adc usage",
+        "measurement_kind": "delayed_read_only_reconciliation",
+        "note": "Read-only delayed reconciliation after all sessions were stopped; no new scientific jobs were executed.",
+        "observed_balance_delta_at_measurement": 0.0,
+        "raw_after": "Current balance: 2233.85 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "raw_before": "Current balance: 2233.85 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "stage": "final_reconciliation"
       }
     ],
-    "schema": "reversible-iris-color-change/bace-wave27-usage/1",
-    "total_delta_compute_units": 0.06
+    "schema": "reversible-iris-color-change/bace-wave27-usage/2",
+    "stage_delta_field": "observed_balance_delta_at_measurement",
+    "total_observed_usage_compute_units": 0.06
   },
   "wave": 27
 }

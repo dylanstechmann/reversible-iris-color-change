@@ -163,11 +163,7 @@ def run_audit(payload: dict, inputs: Path) -> dict:
                 value = row[column]
                 converted = py_value(value)
                 checks[column] = converted
-                if converted is None and column not in {
-                    "double_bond_maximum_distance_from_plane",
-                    "aromatic_ring_maximum_distance_from_plane",
-                    "non-aromatic_ring_maximum_distance_from_plane",
-                }:
+                if converted is None:
                     nonfinite.append(column)
             checked_zero = {
                 "double_bond_maximum_distance_from_plane": int(checks.get("number_double_bonds_checked") or 0) == 0,

@@ -3,28 +3,64 @@
     "audit": {
       "bytes": 48073,
       "filename": "wave27_audit.zip",
-      "sha256": "0de28f1f1a77d1b4848b29f0e23bd990a51446ca458e054551a77731e3165a47"
+      "members": 6,
+      "original_download_bytes": true,
+      "reconstructible_from_dossier_text": false,
+      "retained_path": "provenance/remote_zips/wave27_audit.zip",
+      "sha256": "0de28f1f1a77d1b4848b29f0e23bd990a51446ca458e054551a77731e3165a47",
+      "uncompressed_bytes": 910296
     },
     "wave27_native_chunk1": {
       "bytes": 76628,
       "filename": "wave27_native_chunk1.zip",
-      "sha256": "274582b8b40f28f24d006983c665c82f4e58e8902f8b3737c167b5e2d16185e6"
+      "members": 9,
+      "original_download_bytes": true,
+      "reconstructible_from_dossier_text": false,
+      "retained_path": "provenance/remote_zips/wave27_native_chunk1.zip",
+      "sha256": "274582b8b40f28f24d006983c665c82f4e58e8902f8b3737c167b5e2d16185e6",
+      "uncompressed_bytes": 552307
     },
     "wave27_native_chunk2": {
       "bytes": 78365,
       "filename": "wave27_native_chunk2.zip",
-      "sha256": "66ccd85b475e521d614da176c2e8b8620a0e6b77415ad5abc79cbe70c11ecd08"
+      "members": 9,
+      "original_download_bytes": true,
+      "reconstructible_from_dossier_text": false,
+      "retained_path": "provenance/remote_zips/wave27_native_chunk2.zip",
+      "sha256": "66ccd85b475e521d614da176c2e8b8620a0e6b77415ad5abc79cbe70c11ecd08",
+      "uncompressed_bytes": 566454
     },
     "wave27_native_chunk3": {
       "bytes": 77821,
       "filename": "wave27_native_chunk3.zip",
-      "sha256": "13f8a765028dbfcf830f7a0b61e6027dc69242af7a84b409a7879a4b91e3cbf3"
+      "members": 9,
+      "original_download_bytes": true,
+      "reconstructible_from_dossier_text": false,
+      "retained_path": "provenance/remote_zips/wave27_native_chunk3.zip",
+      "sha256": "13f8a765028dbfcf830f7a0b61e6027dc69242af7a84b409a7879a4b91e3cbf3",
+      "uncompressed_bytes": 563296
     },
     "wave27_native_chunk4": {
       "bytes": 77382,
       "filename": "wave27_native_chunk4.zip",
-      "sha256": "c9c6437d529f6cbb2c63b6b70c66d3396ec381af6ff551e9d32a74370f81352e"
+      "members": 9,
+      "original_download_bytes": true,
+      "reconstructible_from_dossier_text": false,
+      "retained_path": "provenance/remote_zips/wave27_native_chunk4.zip",
+      "sha256": "c9c6437d529f6cbb2c63b6b70c66d3396ec381af6ff551e9d32a74370f81352e",
+      "uncompressed_bytes": 559722
     }
   },
-  "schema": "reversible-iris-color-change/bace-wave27-downloaded-artifacts/1"
+  "retention": {
+    "limits": {
+      "max_compression_ratio": 100.0,
+      "max_member_uncompressed_bytes": 20971520,
+      "max_members": 500,
+      "max_total_uncompressed_bytes": 209715200
+    },
+    "note": "When retained, these are the original Colab download bytes. They are not claimed to be reconstructible from dossier text.",
+    "original_remote_zips_retained": true,
+    "reconstructible_from_dossier_text": false
+  },
+  "schema": "reversible-iris-color-change/bace-wave27-downloaded-artifacts/2"
 }

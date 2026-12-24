@@ -597,66 +597,140 @@ def selectors(policy: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def parse_usage_text(text: str) -> dict[str, Any]:
+    balances = re.findall(r"Current balance:\s*([0-9]+(?:\.[0-9]+)?)", text)
+    rates = re.findall(r"Usage rate:\s*([0-9]+(?:\.[0-9]+)?)/hr", text)
+    actives = re.findall(r"Active assignments:\s*([0-9]+)", text)
+    if not (len(balances) == len(rates) == len(actives) == 1):
+        raise ValueError("raw usage text is missing or ambiguous")
+    return {
+        "balance_compute_units": float(balances[0]),
+        "usage_rate_per_hour": float(rates[0]),
+        "active_assignments": int(actives[0]),
+    }
+
+
 def parse_usage_records(path: Path | None, policy: dict[str, Any]) -> dict[str, Any]:
     caps = policy["authorization"]["caps_compute_units"]
     if path is None or not Path(path).is_file():
         return {
-            "schema": "reversible-iris-color-change/bace-wave27-usage/1",
+            "schema": "reversible-iris-color-change/bace-wave27-usage/2",
             "records": [],
             "all_readable": False,
             "negative_delta": False,
             "cap_exceeded": False,
             "active_assignment_remaining": True,
-            "total_delta_compute_units": None,
+            "total_observed_usage_compute_units": None,
             "caps": caps,
             "errors": ["usage records missing; fail closed"],
         }
     data = strict_json_load(path)
     records = data.get("records", [])
-    errors = []
-    total = 0.0
+    errors: list[str] = []
     negative = False
     for record in records:
         stage = record.get("stage")
-        before = record.get("before", {})
-        after = record.get("after", {})
-        if not isinstance(before.get("balance_compute_units"), (int, float)) or not isinstance(after.get("balance_compute_units"), (int, float)):
-            errors.append(f"usage unreadable for stage {stage}")
+        try:
+            raw_before = parse_usage_text(record.get("raw_before", ""))
+            raw_after = parse_usage_text(record.get("raw_after", ""))
+        except ValueError as exc:
+            errors.append(f"raw usage unreadable for stage {stage}: {exc}")
             continue
-        delta = round(float(before["balance_compute_units"]) - float(after["balance_compute_units"]), 6)
-        record["delta_compute_units"] = delta
+        for label, stored, parsed in (("before", record.get("before", {}), raw_before), ("after", record.get("after", {}), raw_after)):
+            for key in ("balance_compute_units", "usage_rate_per_hour", "active_assignments"):
+                if stored.get(key) != parsed[key]:
+                    errors.append(f"parsed usage does not match raw text for stage {stage} {label} {key}")
+        record["before"] = raw_before
+        record["after"] = raw_after
+        delta = round(raw_before["balance_compute_units"] - raw_after["balance_compute_units"], 6)
+        record["observed_balance_delta_at_measurement"] = delta
         if delta < 0:
             negative = True
-            errors.append(f"negative usage delta for stage {stage}")
-        total += delta
+            errors.append(f"negative observed balance delta for stage {stage}")
         cap = caps.get(stage)
         if cap is not None and delta > float(cap) + 1e-9:
             errors.append(f"stage cap exceeded for {stage}: {delta} > {cap}")
-        if int(before.get("active_assignments", 0)) != 0 or int(after.get("active_assignments", 0)) != 0:
+        if raw_before["active_assignments"] != 0 or raw_after["active_assignments"] != 0:
             errors.append(f"active assignments nonzero for stage {stage}")
-    total = round(total, 6)
-    if total > float(caps["total"]) + 1e-9:
-        errors.append(f"total cap exceeded: {total} > {caps['total']}")
-    if total > float(caps["operational_stop_at_cumulative"]) + 1e-9:
-        errors.append(f"operational stop exceeded: {total} > {caps['operational_stop_at_cumulative']}")
-    final_active = int(records[-1]["after"].get("active_assignments", 0)) if records else 1
-    if final_active != 0:
-        errors.append("final active assignments nonzero")
+        if record.get("measurement_kind") not in {"stage_boundary_observation", "delayed_read_only_reconciliation"}:
+            errors.append(f"usage measurement kind missing or invalid for stage {stage}")
+    if not records:
+        errors.append("no usage records")
+        total = None
+        final_active = 1
+        final_balance = None
+    else:
+        total = round(records[0]["before"]["balance_compute_units"] - records[-1]["after"]["balance_compute_units"], 6)
+        stage_sum = round(sum(record.get("observed_balance_delta_at_measurement", 0.0) for record in records), 6)
+        if abs(total - stage_sum) > 1e-9:
+            errors.append(f"usage reconciliation mismatch: start-to-final {total} != summed observed deltas {stage_sum}")
+        final_active = int(records[-1]["after"]["active_assignments"])
+        final_balance = float(records[-1]["after"]["balance_compute_units"])
+        if final_active != 0:
+            errors.append("final active assignments nonzero")
+        if final_balance < float(caps["reserve_floor"]) - 1e-9:
+            errors.append(f"final balance reserve floor breach: {final_balance} < {caps['reserve_floor']}")
+        if total > float(caps["total"]) + 1e-9:
+            errors.append(f"total cap exceeded: {total} > {caps['total']}")
+        if total > float(caps["operational_stop_at_cumulative"]) + 1e-9:
+            errors.append(f"operational stop exceeded: {total} > {caps['operational_stop_at_cumulative']}")
     return {
-        "schema": "reversible-iris-color-change/bace-wave27-usage/1",
+        "schema": "reversible-iris-color-change/bace-wave27-usage/2",
         "records": records,
-        "all_readable": not any("unreadable" in error for error in errors),
+        "measurement_caveat": data.get("measurement_caveat"),
+        "stage_delta_field": "observed_balance_delta_at_measurement",
+        "original_record_count": data.get("original_record_count"),
+        "final_reconciliation": data.get("final_reconciliation"),
+        "native_chunk_balance_observations": data.get("native_chunk_balance_observations", []),
+        "all_readable": not any("unreadable" in error or "does not match raw text" in error for error in errors),
         "negative_delta": negative,
         "cap_exceeded": any("cap exceeded" in error or "operational stop" in error for error in errors),
         "active_assignment_remaining": final_active != 0,
-        "total_delta_compute_units": total,
+        "total_observed_usage_compute_units": total,
+        "final_balance_compute_units": final_balance,
         "final_active_assignments": final_active,
         "caps": caps,
         "errors": errors,
     }
 
 
+ZIP_LIMITS = {
+    "max_members": 500,
+    "max_member_uncompressed_bytes": 20 * 1024 * 1024,
+    "max_total_uncompressed_bytes": 200 * 1024 * 1024,
+    "max_compression_ratio": 100.0,
+}
+
+
+def validate_zip(path: Path) -> dict[str, Any]:
+    path = Path(path)
+    info = {"path": str(path), "sha256": sha256_file(path), "bytes": path.stat().st_size, "members": 0, "uncompressed_bytes": 0, "limits": ZIP_LIMITS}
+    with zipfile.ZipFile(path) as zf:
+        members = zf.infolist()
+        info["members"] = len(members)
+        if len(members) > ZIP_LIMITS["max_members"]:
+            raise ValueError(f"zip member count {len(members)} exceeds {ZIP_LIMITS['max_members']}")
+        total = 0
+        for member in members:
+            name = member.filename.replace("\\", "/")
+            if name.startswith("/") or ".." in Path(name).parts:
+                raise ValueError(f"unsafe zip member path: {member.filename}")
+            if (member.external_attr >> 16) & 0o170000 == 0o120000:
+                raise ValueError(f"zip symlink member rejected: {member.filename}")
+            if member.file_size > ZIP_LIMITS["max_member_uncompressed_bytes"]:
+                raise ValueError(f"zip member too large: {member.filename}: {member.file_size}")
+            total += member.file_size
+            compressed = max(int(member.compress_size), 1)
+            if member.file_size > 0 and member.file_size / compressed > ZIP_LIMITS["max_compression_ratio"]:
+                raise ValueError(f"zip member compression ratio too high: {member.filename}")
+        info["uncompressed_bytes"] = total
+        if total > ZIP_LIMITS["max_total_uncompressed_bytes"]:
+            raise ValueError(f"zip total uncompressed size {total} exceeds {ZIP_LIMITS['max_total_uncompressed_bytes']}")
+    return info
+
+
 def extract_zip(path: Path, dest: Path) -> None:
+    validate_zip(Path(path))
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True, exist_ok=True)
@@ -681,6 +755,12 @@ def native_metrics_from_dir(directory: Path, policy: dict[str, Any]) -> dict[str
         contact_report = strict_json_load(REPO_ROOT / policy["native_control"]["targets"][pid]["contact_report"])
         pose_path = directory / "poses" / run["pose_file"]
         models = parse_pdbqt_models(pose_path)
+        log_path = directory / "logs" / f"{pid}_seed{seed}.log"
+        vina_log = strict_json_load(log_path)
+        vina_log_mode_count = int(vina_log.get("mode_count", -1))
+        vina_log_energy_count = len(vina_log.get("energies", []))
+        summary_mode_count = int(run.get("mode_count", -1))
+        summary_energy_count = len(run.get("energies", []))
         per_mode = []
         crosschecks = []
         for index, model in enumerate(models, start=1):
@@ -706,7 +786,14 @@ def native_metrics_from_dir(directory: Path, policy: dict[str, Any]) -> dict[str
                 "pose_sha256": run["pose_sha256"],
                 "mode_count": len(models),
                 "requested_n_poses": int(policy["native_control"]["vina"]["n_poses"]),
-                "all_modes_retained": len(models) == int(run.get("mode_count", len(models))) and len(models) > 0,
+                "summary_mode_count": summary_mode_count,
+                "summary_energy_count": summary_energy_count,
+                "vina_log_mode_count": vina_log_mode_count,
+                "vina_log_energy_count": vina_log_energy_count,
+                "all_modes_retained": bool(
+                    len(models) > 0
+                    and len(models) == summary_mode_count == summary_energy_count == vina_log_mode_count == vina_log_energy_count
+                ),
                 "passing_mode_indices": passing_modes,
                 "seed_passed": bool(passing_modes),
                 "best_rmsd_mode": best,
@@ -727,9 +814,11 @@ def native_metrics_from_dir(directory: Path, policy: dict[str, Any]) -> dict[str
             "best_rmsd_angstrom": min(best_values) if best_values else None,
         }
     all_passed = all(run["seed_passed"] and run["all_modes_retained"] and run["status"] == "completed" for run in all_runs)
+    environment = strict_json_load(directory / "environment.json") if (directory / "environment.json").is_file() else {}
     return {
         "schema": "reversible-iris-color-change/bace-wave27-native-metrics/1",
         "runs": all_runs,
+        "remote_environment": environment,
         "by_target": by_target,
         "all_eight_runs_passed": bool(len(all_runs) == 8 and all_passed),
         "acceptance_rule": policy["native_control"]["acceptance"]["per_target_seed"],
@@ -738,7 +827,7 @@ def native_metrics_from_dir(directory: Path, policy: dict[str, Any]) -> dict[str
     }
 
 
-def build_report(policy, status, audit_summary, native_summary, usage, selectors_doc, claims) -> str:
+def build_report(policy, status, audit_summary, native_summary, usage, selectors_doc, claims, execution=None, zip_info=None) -> str:
     lines = [
         "# Wave27 additive PoseBusters audit and predeclared proxy native-control repair",
         "",
@@ -785,8 +874,40 @@ def build_report(policy, status, audit_summary, native_summary, usage, selectors
         [
             "",
             "## Compute",
-            f"- Usage total: `{usage['total_delta_compute_units']}` units; caps `{usage['caps']}`.",
+            f"- Total observed usage: `{usage.get('total_observed_usage_compute_units')}` units (start balance minus final reconciliation balance); caps `{usage['caps']}`.",
+            "- Stage deltas are `observed_balance_delta_at_measurement`, not stage-synchronous billing events. The byte-identical 2233.91 smoke/audit snapshots do not prove true zero stage cost; delayed reconciliation may move units between stages.",
+            f"- Final balance: `{usage.get('final_balance_compute_units')}` units; reserve floor `{usage['caps']['reserve_floor']}` units enforced.",
             f"- Final active assignments: `{usage.get('final_active_assignments')}`.",
+            f"- Read-only final reconciliation at `{(usage.get('final_reconciliation') or {}).get('timestamp_utc')}` showed unchanged balance `{usage.get('final_balance_compute_units')}` and active assignments `{usage.get('final_active_assignments')}`; no new scientific jobs were executed. Original raw stage rows are preserved and the final reconciliation is a separate record.",
+            "",
+            "## Execution evidence",
+        ]
+    )
+    if execution:
+        smoke = execution.get("smoke", {})
+        lines.append(f"- Smoke actual command: `{smoke.get('actual_command')}`; session `{smoke.get('session')}`; wrapper `{smoke.get('wrapper')}`.")
+        lines.append("- The simplified documented command was not the actual smoke; the fresh auto-released `build-smoke` wrapper was used.")
+        for chunk in execution.get("native_chunks", []):
+            lines.append(f"- Native {chunk.get('chunk')}: session `{chunk.get('session')}`, exec/down/stop commands recorded; exec transcript retained.")
+        cleanup = execution.get("cleanup_evidence", {})
+        lines.append(f"- Cleanup: final active assignments `{cleanup.get('final_active_assignments')}`; final sessions output `{cleanup.get('final_sessions_output')}`.")
+        lines.append("- Per-session create/download/stop transcripts were not all retained; cleanup is evidenced by final active_assignments=0 and no active sessions, not by invented logs.")
+    else:
+        lines.append("- Execution transcript metadata not supplied.")
+    lines.extend(
+        [
+            "",
+            "## Provenance",
+        ]
+    )
+    if zip_info:
+        lines.append("- Original remote ZIPs are retained byte-for-byte under `provenance/remote_zips/` with hashes and bounded member/expansion limits.")
+        lines.append("- Remote ZIP bytes are original downloads; they are not claimed to be reconstructible from dossier text.")
+    else:
+        lines.append("- Original remote ZIPs were not supplied and are explicitly unretained.")
+    lines.append("- Canonical environment output is normalized and portable; raw remote package/platform evidence remains in each audit/chunk environment.json.")
+    lines.extend(
+        [
             "",
             "## Selectors",
             "- Four existing 7D5B ILE134/THR245 AA/AB/BA/BB selectors are declared only; `generated_coordinates=false`, `sidechain_invention=false`.",
@@ -900,33 +1021,107 @@ def finalize(args) -> dict[str, Any]:
         write_json(out / "native_control" / "native_metrics.json", native_summary)
     if audit_summary is not None:
         write_json(out / "audit" / "audit_summary.json", audit_summary)
-    report = build_report(policy, status, audit_summary, native_summary, usage, selectors_doc, claims)
-    write_bytes_atomic(out / "report.md", report.encode("utf-8"))
+    execution = strict_json_load(Path(args.execution_evidence)) if getattr(args, "execution_evidence", None) else None
+    if execution is not None:
+        write_json(out / "provenance" / "execution_sessions.json", execution)
+    zip_info: dict[str, Any] = {}
+    downloaded: dict[str, Any] = {}
+    if getattr(args, "retain_remote_zips", False):
+        (out / "provenance" / "remote_zips").mkdir(parents=True, exist_ok=True)
+        supplied = [("audit", args.audit_zip)] if args.audit_zip else []
+        supplied.extend((Path(path).stem, path) for path in (args.native_chunk or []))
+        for label, path in supplied:
+            path = Path(path)
+            info = validate_zip(path)
+            target = out / "provenance" / "remote_zips" / path.name
+            shutil.copy2(path, target)
+            info["retained_path"] = str(target.relative_to(out))
+            info["retained_sha256"] = sha256_file(target)
+            info["original_download_bytes"] = True
+            info["reconstructible_from_dossier_text"] = False
+            zip_info[label] = info
+            downloaded[label] = {
+                "filename": path.name,
+                "sha256": info["sha256"],
+                "bytes": info["bytes"],
+                "retained_path": info["retained_path"],
+                "members": info["members"],
+                "uncompressed_bytes": info["uncompressed_bytes"],
+                "original_download_bytes": True,
+                "reconstructible_from_dossier_text": False,
+            }
+    write_json(
+        out / "provenance" / "downloaded_artifacts.json",
+        {
+            "schema": "reversible-iris-color-change/bace-wave27-downloaded-artifacts/2",
+            "retention": {
+                "original_remote_zips_retained": bool(zip_info),
+                "reconstructible_from_dossier_text": False,
+                "note": "When retained, these are the original Colab download bytes. They are not claimed to be reconstructible from dossier text.",
+                "limits": ZIP_LIMITS,
+            },
+            "artifacts": downloaded,
+        },
+    )
     write_json(out / "provenance" / "source_hashes.json", {"policy_sha256": sha256_file(REPO_ROOT / POLICY_REL), "inputs": {name: item for name, item in sorted(policy["inputs"].items())}})
-    write_json(out / "provenance" / "environment.json", {"schema": "reversible-iris-color-change/bace-wave27-environment/1", "python": sys.version, "platform": sys.platform, "local_tools_note": "remote versions are recorded in each chunk/audit environment.json"})
+    normalized_toolchain = {
+        "posebusters": policy["tools"]["posebusters"],
+        "meeko": policy["tools"]["meeko"],
+        "rdkit": policy["tools"]["rdkit"],
+        "numpy": policy["tools"]["numpy"],
+        "pandas": policy["tools"]["pandas"],
+        "scipy": policy["tools"]["scipy"],
+        "pyyaml": policy["tools"]["pyyaml"],
+        "gemmi": policy["tools"]["gemmi"],
+        "vina": policy["tools"]["vina"],
+    }
+    write_json(
+        out / "provenance" / "environment.json",
+        {
+            "schema": "reversible-iris-color-change/bace-wave27-environment/2",
+            "canonical_portable_toolchain": True,
+            "python_requires": policy["tools"]["python"],
+            "toolchain": normalized_toolchain,
+            "raw_remote_environment_paths": [
+                "audit/environment.json",
+                "native_control/wave27_native_chunk1/environment.json",
+                "native_control/wave27_native_chunk2/environment.json",
+                "native_control/wave27_native_chunk3/environment.json",
+                "native_control/wave27_native_chunk4/environment.json",
+            ],
+            "host_specific_fields_excluded": ["sys.version", "sys.platform"],
+            "note": "Canonical environment output is normalized; raw remote Python/platform/package evidence is preserved separately in the cited files.",
+        },
+    )
     commands = {
-        "schema": "reversible-iris-color-change/bace-wave27-commands/1",
-        "build_remote": [
-            "python3 analysis/run_bace_wave27_native_control.py build-remote --stage audit --out /tmp/wave27_audit.py",
-            "python3 analysis/run_bace_wave27_native_control.py build-remote --stage native --chunk N --out /tmp/wave27_native_chunkN.py",
+        "schema": "reversible-iris-color-change/bace-wave27-commands/2",
+        "smoke": {
+            "actual_command": "colab --auth adc run --timeout 900 /tmp/wave27_smoke_runner.py",
+            "wrapper_build_command": "python3 analysis/run_bace_wave27_native_control.py build-smoke --out /tmp/wave27_smoke_runner.py",
+            "note": "The fresh auto-released smoke used the build-smoke wrapper, not the simplified documented command.",
+        },
+        "audit": {
+            "build_command": "python3 analysis/run_bace_wave27_native_control.py build-remote --stage audit --out /tmp/wave27_audit_runner.py",
+            "session": "wave27-audit-1",
+            "exec_command": "colab --auth adc exec -s wave27-audit-1 -f /tmp/wave27_audit_runner.py --timeout 1200",
+            "download_command": "colab --auth adc download -s wave27-audit-1 /content/wave27/wave27_audit.zip /tmp/wave27_downloads/wave27_audit.zip",
+            "stop_command": "colab --auth adc stop -s wave27-audit-1",
+        },
+        "native_chunks": [
+            {
+                "chunk": f"chunk{index + 1}",
+                "build_command": f"python3 analysis/run_bace_wave27_native_control.py build-remote --stage native --chunk {index} --out /tmp/wave27_native_chunk{index + 1}_runner.py",
+                "session": f"wave27-native-{index + 1}",
+                "exec_command": f"colab --auth adc exec -s wave27-native-{index + 1} -f /tmp/wave27_native_chunk{index + 1}_runner.py --timeout 1800",
+                "download_command": f"colab --auth adc download -s wave27-native-{index + 1} /content/wave27/wave27_native.zip /tmp/wave27_downloads/wave27_native_chunk{index + 1}.zip",
+                "stop_command": f"colab --auth adc stop -s wave27-native-{index + 1}",
+            }
+            for index in range(4)
         ],
-        "colab": [
-            "colab --auth adc run analysis/wave27_colab_smoke.py",
-            "colab --auth adc new -s <session>",
-            "colab --auth adc exec -s <session> -f <generated-stage.py> --timeout 600",
-            "colab --auth adc download -s <session> /content/wave27_<stage>.zip <local.zip>",
-            "colab --auth adc stop -s <session>",
-        ],
-        "finalize": "python3 analysis/run_bace_wave27_native_control.py finalize --audit-zip <zip> --native-chunk <zip> --usage <usage.json>",
+        "reconciliation": "colab --auth adc usage",
+        "finalize": "python3 analysis/run_bace_wave27_native_control.py finalize --audit-zip provenance/remote_zips/wave27_audit.zip --native-chunk provenance/remote_zips/wave27_native_chunk1.zip --native-chunk provenance/remote_zips/wave27_native_chunk2.zip --native-chunk provenance/remote_zips/wave27_native_chunk3.zip --native-chunk provenance/remote_zips/wave27_native_chunk4.zip --usage usage/usage_records.json --execution-evidence provenance/execution_sessions.json --retain-remote-zips --remote-log provenance/colab_logs/wave27_smoke_output12.txt --remote-log provenance/colab_logs/wave27_audit_exec_output.txt --remote-log provenance/colab_logs/wave27_native_chunk1_exec.txt --remote-log provenance/colab_logs/wave27_native_chunk2_exec.txt --remote-log provenance/colab_logs/wave27_native_chunk3_exec.txt --remote-log provenance/colab_logs/wave27_native_chunk4_exec.txt --remote-log provenance/colab_logs/wave27_sessions_final.txt --out <new-dossier-dir>",
     }
     write_json(out / "provenance" / "commands.json", commands)
-    downloaded = {}
-    if args.audit_zip:
-        downloaded["audit"] = {"filename": Path(args.audit_zip).name, "sha256": sha256_file(Path(args.audit_zip)), "bytes": Path(args.audit_zip).stat().st_size}
-    for chunk_zip in args.native_chunk or []:
-        path = Path(chunk_zip)
-        downloaded[path.stem] = {"filename": path.name, "sha256": sha256_file(path), "bytes": path.stat().st_size}
-    write_json(out / "provenance" / "downloaded_artifacts.json", {"schema": "reversible-iris-color-change/bace-wave27-downloaded-artifacts/1", "artifacts": downloaded})
     if getattr(args, "remote_log", None):
         log_index = {}
         for log_path in args.remote_log:
@@ -936,13 +1131,15 @@ def finalize(args) -> dict[str, Any]:
             shutil.copy2(source, target)
             log_index[source.name] = {"sha256": sha256_file(target), "bytes": target.stat().st_size}
         write_json(out / "provenance" / "colab_logs" / "index.json", log_index)
+    report = build_report(policy, status, audit_summary, native_summary, usage, selectors_doc, claims, execution=execution, zip_info=zip_info)
+    write_bytes_atomic(out / "report.md", report.encode("utf-8"))
     write_json(
         out / "verification" / "metadata.json",
         {
             "schema": "reversible-iris-color-change/bace-wave27-verification-metadata/1",
             "standalone_verifier": "analysis/verify_bace_wave27_native_control.py",
             "focused_tests": "analysis/test_bace_wave27_native_control.py",
-            "independent_checks": ["input hashes", "output hashes", "321 audit record coverage", "8 runs and 80 modes", "symmetry-aware RMSD", "six required contacts", "usage deltas and caps", "fail-closed claims", "historical 14/85/21 preservation"],
+            "independent_checks": ["input hashes", "output hashes", "321 audit records and all 44 PoseBusters fields", "8 runs with requested n_poses=80 and all produced modes retained", "symmetry-aware RMSD", "six required contacts", "raw-usage observed deltas, caps and reserve floor", "fail-closed claims", "retained remote ZIP bounds", "historical 14/85/21 preservation"],
             "errors": errors,
         },
     )
@@ -999,6 +1196,12 @@ def finalize(args) -> dict[str, Any]:
             "sidechain_invention": False,
         },
         "usage": usage,
+        "remote_zip_retention": {
+            "original_remote_zips_retained": bool(zip_info),
+            "retained_paths": sorted(info.get("retained_path") for info in zip_info.values()),
+            "reconstructible_from_dossier_text": False,
+        },
+        "execution_sessions": execution,
         "historical_preservation": {
             "historical_runs": 14,
             "historical_outputs": 85,
@@ -1048,6 +1251,8 @@ def main(argv=None) -> int:
     p_fin.add_argument("--native-chunk", type=Path, action="append")
     p_fin.add_argument("--usage", type=Path)
     p_fin.add_argument("--remote-log", type=Path, action="append")
+    p_fin.add_argument("--execution-evidence", type=Path)
+    p_fin.add_argument("--retain-remote-zips", action="store_true")
     p_fin.add_argument("--out", type=Path, default=REPO_ROOT / DOSSIER_REL)
     args = parser.parse_args(argv)
     if args.command == "preflight":

@@ -138,7 +138,7 @@ ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS = (
         "name": "bace_wave27_native_control",
         "run": "bace-wave27-native-control-run-2026-12-24",
         "verifier": "verify_bace_wave27_native_control.py",
-        "receipt_sha256": "b59cd3f3150082bbfc3dc0c80b62692c89bb64e7e3888eac2d8f044cba521143",
+        "receipt_sha256": "a1b201df4b1f99564fe3bcdc045272329e7783d6006646876e7c8ef2dd8e5870",
     },
 )
 
@@ -1276,7 +1276,6 @@ def verify_additive_wave27_native_control(
         command = [
             sys.executable, "-B", str(verifier_path), "--repo-root", str(repo_root),
             "--dossier", str(dossier_path), "--offline", "--receipt-sha256", expected, "--json",
-            "--skip-audit-recompute",
         ]
         try:
             proc = subprocess.run(command, cwd=repo_root, capture_output=True, text=True, timeout=timeout_seconds, check=False)

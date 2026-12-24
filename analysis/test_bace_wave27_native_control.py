@@ -119,38 +119,96 @@ class AuditRecomputeTests(unittest.TestCase):
 
 
 class UsageTests(unittest.TestCase):
-    def test_usage_caps_and_negative_delta(self) -> None:
-        policy = RUN.load_policy()
-        good = {
-            "records": [
-                {"stage": "smoke", "before": {"balance_compute_units": 100.0, "active_assignments": 0}, "after": {"balance_compute_units": 99.5, "active_assignments": 0}},
-                {"stage": "audit", "before": {"balance_compute_units": 99.5, "active_assignments": 0}, "after": {"balance_compute_units": 98.0, "active_assignments": 0}},
-            ]
+    @staticmethod
+    def usage_doc(balances, stages=("smoke", "audit", "native")):
+        records = []
+        for index, stage in enumerate(stages):
+            before = balances[index]
+            after = balances[index + 1]
+            raw_before = f"Current balance: {before:.2f} compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+            raw_after = f"Current balance: {after:.2f} compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+            records.append(
+                {
+                    "stage": stage,
+                    "measurement_kind": "stage_boundary_observation",
+                    "command": "colab --auth adc usage",
+                    "raw_before": raw_before,
+                    "raw_after": raw_after,
+                    "before": {"balance_compute_units": before, "usage_rate_per_hour": 0.0, "active_assignments": 0},
+                    "after": {"balance_compute_units": after, "usage_rate_per_hour": 0.0, "active_assignments": 0},
+                }
+            )
+        return {
+            "schema": "reversible-iris-color-change/bace-wave27-usage/2",
+            "measurement_caveat": "Stage rows are observed snapshots, not stage-synchronous billing events; identical snapshots do not prove true zero stage cost.",
+            "stage_delta_field": "observed_balance_delta_at_measurement",
+            "original_record_count": len(records),
+            "records": records,
         }
+
+    def test_usage_raw_parsing_caps_and_reserve(self) -> None:
+        policy = RUN.load_policy()
+        good = self.usage_doc([100.0, 99.5, 98.0, 98.0], stages=("smoke", "audit", "native"))
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "usage.json"
             path.write_text(json.dumps(good))
             parsed = RUN.parse_usage_records(path, policy)
-            self.assertTrue(parsed["all_readable"])
+            self.assertTrue(parsed["all_readable"], parsed["errors"])
             self.assertFalse(parsed["negative_delta"])
             self.assertFalse(parsed["cap_exceeded"])
-            self.assertEqual(parsed["total_delta_compute_units"], 2.0)
+            self.assertEqual(parsed["total_observed_usage_compute_units"], 2.0)
+            self.assertEqual(parsed["final_balance_compute_units"], 98.0)
             bad = copy.deepcopy(good)
-            bad["records"][0]["after"]["balance_compute_units"] = 101.0
+            bad["records"][0]["raw_after"] = bad["records"][0]["raw_after"].replace("99.50", "102.00")
             path.write_text(json.dumps(bad))
             parsed = RUN.parse_usage_records(path, policy)
             self.assertTrue(parsed["negative_delta"])
             self.assertTrue(parsed["errors"])
             capped = copy.deepcopy(good)
+            capped["records"][1]["raw_after"] = capped["records"][1]["raw_after"].replace("98.00", "90.00")
             capped["records"][1]["after"]["balance_compute_units"] = 90.0
             path.write_text(json.dumps(capped))
             parsed = RUN.parse_usage_records(path, policy)
             self.assertTrue(parsed["cap_exceeded"])
+            reserve = copy.deepcopy(good)
+            reserve["records"][-1]["raw_after"] = reserve["records"][-1]["raw_after"].replace("98.00", "15.00")
+            reserve["records"][-1]["after"]["balance_compute_units"] = 15.0
+            path.write_text(json.dumps(reserve))
+            parsed = RUN.parse_usage_records(path, policy)
+            self.assertTrue(any("reserve floor" in error for error in parsed["errors"]))
 
     def test_missing_usage_fails_closed(self) -> None:
         parsed = RUN.parse_usage_records(None, RUN.load_policy())
         self.assertFalse(parsed["all_readable"])
         self.assertTrue(parsed["errors"])
+
+
+class NotebookAndProvenanceTests(unittest.TestCase):
+    def test_notebook_fetches_wave27_branch(self) -> None:
+        text = "".join(
+            "".join(cell.get("source", []))
+            for cell in json.loads((REPO_ROOT / "notebooks/bace-compound-triage-colab.ipynb").read_text())["cells"]
+        )
+        self.assertIn('WAVE22_BRANCH = "wave27-native-control-colab-2026-12-24"', text)
+        self.assertIn("publicly resolvable only after this branch is pushed", text)
+        self.assertRegex(text, r'WAVE22_PIPELINE_COMMIT\s*=\s*"[0-9a-f]{40}"')
+
+    def test_zip_bounds_reject_excess_members(self) -> None:
+        import zipfile
+
+        limits = dict(RUN.ZIP_LIMITS)
+        try:
+            RUN.ZIP_LIMITS["max_members"] = 1
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "test.zip"
+                with zipfile.ZipFile(path, "w") as zf:
+                    zf.writestr("a.txt", "a")
+                    zf.writestr("b.txt", "b")
+                with self.assertRaises(ValueError):
+                    RUN.validate_zip(path)
+        finally:
+            RUN.ZIP_LIMITS.clear()
+            RUN.ZIP_LIMITS.update(limits)
 
 
 if __name__ == "__main__":
