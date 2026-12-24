@@ -25,25 +25,38 @@
       "usage_rate_per_hour": 0.0
     },
     "raw": "Current balance: 2233.85 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
-    "timestamp_utc": "2026-12-24T19:05:10Z"
+    "timestamp_provenance": "The raw colab usage output contains no timestamp; no authoritative reconciliation timestamp is asserted. This record was added during remediation."
   },
   "measurement_caveat": "Stage rows are observed balance snapshots at measurement time, not stage-synchronous billing events. The smoke and audit before/after rows are byte-identical 2233.91 snapshots and do not prove true zero stage cost; delayed reconciliation may move charges between stages.",
+  "native_chunk_balance_observation_policy": "Per-chunk balances are unverified observations without retained raw CLI text and are excluded from authoritative total usage.",
   "native_chunk_balance_observations": [
     {
       "after_balance_compute_units": 2233.89,
-      "chunk": "chunk1"
+      "authoritative_for_accounting": false,
+      "chunk": "chunk1",
+      "raw_cli_text_retained": false,
+      "verification_status": "unverified_observation_without_raw_cli_text"
     },
     {
       "after_balance_compute_units": 2233.88,
-      "chunk": "chunk2"
+      "authoritative_for_accounting": false,
+      "chunk": "chunk2",
+      "raw_cli_text_retained": false,
+      "verification_status": "unverified_observation_without_raw_cli_text"
     },
     {
       "after_balance_compute_units": 2233.86,
-      "chunk": "chunk3"
+      "authoritative_for_accounting": false,
+      "chunk": "chunk3",
+      "raw_cli_text_retained": false,
+      "verification_status": "unverified_observation_without_raw_cli_text"
     },
     {
       "after_balance_compute_units": 2233.85,
-      "chunk": "chunk4"
+      "authoritative_for_accounting": false,
+      "chunk": "chunk4",
+      "raw_cli_text_retained": false,
+      "verification_status": "unverified_observation_without_raw_cli_text"
     }
   ],
   "negative_delta": false,

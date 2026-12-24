@@ -35,6 +35,7 @@ TRUSTED_POLICY_SHA256 = "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb98
 TRUSTED_WAVE22_RECEIPT = "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
 TRUSTED_WAVE20_LOCAL_STATE = "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c"
 TRUSTED_WAVE26_RECEIPT = "bb72bb525db382b6097bbacbe08a3812bf452b4fe2b89639e06d04b8404976c5"
+TRUSTED_ORIGINAL_STAGE_SHA256 = "074272adcbb18f85447d2ad5087c2e210e120c8a0a99f7dfe8806bec3482fbb6"
 EXPECTED_POSEBBUSTERS_COLUMNS = [
     "mol_pred_loaded", "sanitization", "inchi_convertible", "all_atoms_connected", "no_radicals",
     "bond_lengths", "bond_angles", "internal_steric_clash", "aromatic_ring_flatness",
@@ -369,6 +370,8 @@ def verify_zip_retention(dossier: Path, receipt: dict[str, Any], policy: dict[st
                     name = member.filename.replace("\\", "/")
                     if name.startswith("/") or ".." in Path(name).parts:
                         errors.append(f"unsafe retained zip member: {label}:{member.filename}")
+                    if (member.external_attr >> 16) & 0o170000 == 0o120000:
+                        errors.append(f"retained zip symlink member rejected: {label}:{member.filename}")
                     if member.file_size > limits["max_member_uncompressed_bytes"]:
                         errors.append(f"retained zip member too large: {label}:{member.filename}")
                     total += member.file_size
@@ -435,6 +438,8 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recomput
     receipt = strict_json_load(receipt_path)
     if receipt.get("policy_sha256") != policy_sha:
         errors.append("receipt policy hash mismatch")
+    if receipt.get("original_producer", {}).get("sha256") != TRUSTED_ORIGINAL_STAGE_SHA256:
+        errors.append("receipt original producer SHA-256 mismatch")
     status = receipt.get("status")
     # Output inventory.
     outputs = receipt.get("outputs", {})
@@ -501,6 +506,31 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recomput
             errors.append("commands provenance does not record actual smoke wrapper")
         if "/tmp/wave27_smoke_runner.py" not in commands.get("smoke", {}).get("actual_command", ""):
             errors.append("commands provenance smoke actual command mismatch")
+    producer_path = dossier / "provenance" / "original_producer.json"
+    if not producer_path.is_file():
+        errors.append("original producer provenance missing")
+    else:
+        producer = strict_json_load(producer_path)
+        if producer.get("sha256") != TRUSTED_ORIGINAL_STAGE_SHA256:
+            errors.append("original producer SHA-256 mismatch")
+        if producer.get("current_sha256") != sha256_file(repo_root / "analysis/wave27_colab_stage.py"):
+            errors.append("current stage SHA-256 mismatch")
+        if "not claimed to have produced the original records" not in producer.get("remediation_note", ""):
+            errors.append("original producer remediation note missing")
+    commands_path = dossier / "provenance" / "commands.json"
+    if commands_path.is_file():
+        finalize_command = strict_json_load(commands_path).get("finalize", "")
+        required_fragments = [
+            "analysis/bace-wave27-native-control-run-2026-12-24/provenance/remote_zips/wave27_audit.zip",
+            "analysis/bace-wave27-native-control-run-2026-12-24/provenance/remote_zips/wave27_native_chunk4.zip",
+            "analysis/bace-wave27-native-control-run-2026-12-24/provenance/colab_logs/wave27_usage_reconciliation.txt",
+            "--out /tmp/wave27-regeneration",
+        ]
+        for fragment in required_fragments:
+            if fragment not in finalize_command:
+                errors.append(f"finalize command provenance missing: {fragment}")
+        if "<new-dossier-dir>" in finalize_command:
+            errors.append("finalize command provenance still contains placeholder output")
     # Audit.
     audit_dir = dossier / "audit"
     audit_records = []
@@ -819,8 +849,10 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recomput
             if usage.get("original_record_count") != 3:
                 errors.append("original raw usage record count changed")
             reconciliation = usage.get("final_reconciliation", {})
-            if reconciliation.get("timestamp_utc") != "2026-12-24T19:05:10Z":
-                errors.append("final reconciliation timestamp mismatch")
+            if "timestamp_utc" in reconciliation:
+                errors.append("final reconciliation asserts a timestamp not present in raw output")
+            if "no timestamp" not in str(reconciliation.get("timestamp_provenance", "")).lower():
+                errors.append("final reconciliation timestamp provenance label missing")
             try:
                 parsed_reconciliation = parse_usage_text(reconciliation.get("raw", ""))
             except ValueError as exc:
@@ -828,6 +860,13 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recomput
             else:
                 if parsed_reconciliation != reconciliation.get("parsed"):
                     errors.append("final reconciliation parsed value does not match raw text")
+            for observation in usage.get("native_chunk_balance_observations", []):
+                if observation.get("authoritative_for_accounting") is not False:
+                    errors.append(f"per-chunk balance incorrectly authoritative: {observation.get('chunk')}")
+                if observation.get("raw_cli_text_retained") is not False:
+                    errors.append(f"per-chunk balance claims raw CLI text: {observation.get('chunk')}")
+                if observation.get("verification_status") != "unverified_observation_without_raw_cli_text":
+                    errors.append(f"per-chunk balance verification label missing: {observation.get('chunk')}")
         receipt_usage = receipt.get("usage", {})
         if receipt_usage.get("total_observed_usage_compute_units") != total:
             errors.append("receipt usage total observed mismatch")

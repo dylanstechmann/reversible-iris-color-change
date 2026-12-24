@@ -19,6 +19,7 @@ import io
 import json
 import math
 import re
+import shlex
 import shutil
 import sys
 import tempfile
@@ -38,6 +39,8 @@ TARGETS = ("7D2V", "7D5B")
 PASS_STATUS = "proxy_control_repaired_under_predeclared_sampling_increase"
 FAIL_STATUS = "proxy_control_not_repaired_sampling_only"
 AUDIT_FAIL_STATUS = "audit_gate_failed_fail_closed"
+ORIGINAL_PRODUCER_COMMIT = "31142e4869b085b435fd4eda60ff9180ce41c648"
+ORIGINAL_PRODUCER_STAGE_SHA256 = "074272adcbb18f85447d2ad5087c2e210e120c8a0a99f7dfe8806bec3482fbb6"
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -682,6 +685,7 @@ def parse_usage_records(path: Path | None, policy: dict[str, Any]) -> dict[str, 
         "original_record_count": data.get("original_record_count"),
         "final_reconciliation": data.get("final_reconciliation"),
         "native_chunk_balance_observations": data.get("native_chunk_balance_observations", []),
+        "native_chunk_balance_observation_policy": data.get("native_chunk_balance_observation_policy"),
         "all_readable": not any("unreadable" in error or "does not match raw text" in error for error in errors),
         "negative_delta": negative,
         "cap_exceeded": any("cap exceeded" in error or "operational stop" in error for error in errors),
@@ -878,7 +882,8 @@ def build_report(policy, status, audit_summary, native_summary, usage, selectors
             "- Stage deltas are `observed_balance_delta_at_measurement`, not stage-synchronous billing events. The byte-identical 2233.91 smoke/audit snapshots do not prove true zero stage cost; delayed reconciliation may move units between stages.",
             f"- Final balance: `{usage.get('final_balance_compute_units')}` units; reserve floor `{usage['caps']['reserve_floor']}` units enforced.",
             f"- Final active assignments: `{usage.get('final_active_assignments')}`.",
-            f"- Read-only final reconciliation at `{(usage.get('final_reconciliation') or {}).get('timestamp_utc')}` showed unchanged balance `{usage.get('final_balance_compute_units')}` and active assignments `{usage.get('final_active_assignments')}`; no new scientific jobs were executed. Original raw stage rows are preserved and the final reconciliation is a separate record.",
+            f"- Read-only final reconciliation showed unchanged balance `{usage.get('final_balance_compute_units')}` and active assignments `{usage.get('final_active_assignments')}`; no new scientific jobs were executed. The raw CLI output has no timestamp, so no reconciliation timestamp is asserted. Original raw stage rows are preserved and the final reconciliation is a separate record.",
+            "- Per-chunk balances without retained raw CLI text are labeled unverified observations and excluded from authoritative accounting.",
             "",
             "## Execution evidence",
         ]
@@ -906,6 +911,7 @@ def build_report(policy, status, audit_summary, native_summary, usage, selectors
     else:
         lines.append("- Original remote ZIPs were not supplied and are explicitly unretained.")
     lines.append("- Canonical environment output is normalized and portable; raw remote package/platform evidence remains in each audit/chunk environment.json.")
+    lines.append(f"- Original data producer: `analysis/wave27_colab_stage.py` at commit `31142e4` SHA-256 `{ORIGINAL_PRODUCER_STAGE_SHA256}`. The current stage SHA-256 is `{sha256_file(REPO_ROOT / 'analysis/wave27_colab_stage.py')}`; remediation changed nonfinite bookkeeping only after data production, and the current code is not claimed to have produced the original records.")
     lines.extend(
         [
             "",
@@ -1064,6 +1070,15 @@ def finalize(args) -> dict[str, Any]:
         },
     )
     write_json(out / "provenance" / "source_hashes.json", {"policy_sha256": sha256_file(REPO_ROOT / POLICY_REL), "inputs": {name: item for name, item in sorted(policy["inputs"].items())}})
+    original_producer = {
+        "schema": "reversible-iris-color-change/bace-wave27-original-producer/1",
+        "path": "analysis/wave27_colab_stage.py",
+        "commit": ORIGINAL_PRODUCER_COMMIT,
+        "sha256": ORIGINAL_PRODUCER_STAGE_SHA256,
+        "current_sha256": sha256_file(REPO_ROOT / "analysis/wave27_colab_stage.py"),
+        "remediation_note": "The original 321 audit records and eight native-control runs were produced by wave27_colab_stage.py at commit 31142e4. The current stage code differs from that producer in nonfinite bookkeeping added after data production; the current stage code is not claimed to have produced the original records.",
+    }
+    write_json(out / "provenance" / "original_producer.json", original_producer)
     normalized_toolchain = {
         "posebusters": policy["tools"]["posebusters"],
         "meeko": policy["tools"]["meeko"],
@@ -1119,8 +1134,48 @@ def finalize(args) -> dict[str, Any]:
             for index in range(4)
         ],
         "reconciliation": "colab --auth adc usage",
-        "finalize": "python3 analysis/run_bace_wave27_native_control.py finalize --audit-zip provenance/remote_zips/wave27_audit.zip --native-chunk provenance/remote_zips/wave27_native_chunk1.zip --native-chunk provenance/remote_zips/wave27_native_chunk2.zip --native-chunk provenance/remote_zips/wave27_native_chunk3.zip --native-chunk provenance/remote_zips/wave27_native_chunk4.zip --usage usage/usage_records.json --execution-evidence provenance/execution_sessions.json --retain-remote-zips --remote-log provenance/colab_logs/wave27_smoke_output12.txt --remote-log provenance/colab_logs/wave27_audit_exec_output.txt --remote-log provenance/colab_logs/wave27_native_chunk1_exec.txt --remote-log provenance/colab_logs/wave27_native_chunk2_exec.txt --remote-log provenance/colab_logs/wave27_native_chunk3_exec.txt --remote-log provenance/colab_logs/wave27_native_chunk4_exec.txt --remote-log provenance/colab_logs/wave27_sessions_final.txt --out <new-dossier-dir>",
     }
+    dossier = "analysis/bace-wave27-native-control-run-2026-12-24"
+    commands["finalize"] = shlex.join(
+        [
+            "python3",
+            "analysis/run_bace_wave27_native_control.py",
+            "finalize",
+            "--audit-zip",
+            f"{dossier}/provenance/remote_zips/wave27_audit.zip",
+            "--native-chunk",
+            f"{dossier}/provenance/remote_zips/wave27_native_chunk1.zip",
+            "--native-chunk",
+            f"{dossier}/provenance/remote_zips/wave27_native_chunk2.zip",
+            "--native-chunk",
+            f"{dossier}/provenance/remote_zips/wave27_native_chunk3.zip",
+            "--native-chunk",
+            f"{dossier}/provenance/remote_zips/wave27_native_chunk4.zip",
+            "--usage",
+            f"{dossier}/usage/usage_records.json",
+            "--execution-evidence",
+            f"{dossier}/provenance/execution_sessions.json",
+            "--retain-remote-zips",
+            "--remote-log",
+            f"{dossier}/provenance/colab_logs/wave27_smoke_output12.txt",
+            "--remote-log",
+            f"{dossier}/provenance/colab_logs/wave27_audit_exec_output.txt",
+            "--remote-log",
+            f"{dossier}/provenance/colab_logs/wave27_native_chunk1_exec.txt",
+            "--remote-log",
+            f"{dossier}/provenance/colab_logs/wave27_native_chunk2_exec.txt",
+            "--remote-log",
+            f"{dossier}/provenance/colab_logs/wave27_native_chunk3_exec.txt",
+            "--remote-log",
+            f"{dossier}/provenance/colab_logs/wave27_native_chunk4_exec.txt",
+            "--remote-log",
+            f"{dossier}/provenance/colab_logs/wave27_sessions_final.txt",
+            "--remote-log",
+            f"{dossier}/provenance/colab_logs/wave27_usage_reconciliation.txt",
+            "--out",
+            "/tmp/wave27-regeneration",
+        ]
+    )
     write_json(out / "provenance" / "commands.json", commands)
     if getattr(args, "remote_log", None):
         log_index = {}
@@ -1139,7 +1194,8 @@ def finalize(args) -> dict[str, Any]:
             "schema": "reversible-iris-color-change/bace-wave27-verification-metadata/1",
             "standalone_verifier": "analysis/verify_bace_wave27_native_control.py",
             "focused_tests": "analysis/test_bace_wave27_native_control.py",
-            "independent_checks": ["input hashes", "output hashes", "321 audit records and all 44 PoseBusters fields", "8 runs with requested n_poses=80 and all produced modes retained", "symmetry-aware RMSD", "six required contacts", "raw-usage observed deltas, caps and reserve floor", "fail-closed claims", "retained remote ZIP bounds", "historical 14/85/21 preservation"],
+            "independent_checks": ["input hashes", "output hashes", "321 audit records and all 44 PoseBusters fields", "8 runs with requested n_poses=80 and all produced modes retained", "symmetry-aware RMSD", "six required contacts", "raw-usage observed deltas, caps and reserve floor", "fail-closed claims", "retained remote ZIP bounds and symlink rejection", "original producer SHA-256", "historical 14/85/21 preservation"],
+            "original_producer_note": "The original records were produced by analysis/wave27_colab_stage.py at commit 31142e4; current stage code is separately hashed and not claimed as the original producer.",
             "errors": errors,
         },
     )
@@ -1210,6 +1266,7 @@ def finalize(args) -> dict[str, Any]:
             "wave22_receipt_sha256": policy["inputs"]["wave22_receipt"]["sha256"],
             "wave20_local_state_geometry_sha256": policy["inputs"]["wave20_local_state_geometry"]["sha256"],
         },
+        "original_producer": original_producer,
         "analysis_sources": {
             POLICY_REL: sha256_file(REPO_ROOT / POLICY_REL),
             "analysis/run_bace_wave27_native_control.py": sha256_file(REPO_ROOT / "analysis/run_bace_wave27_native_control.py"),

@@ -30,7 +30,8 @@
 - Stage deltas are `observed_balance_delta_at_measurement`, not stage-synchronous billing events. The byte-identical 2233.91 smoke/audit snapshots do not prove true zero stage cost; delayed reconciliation may move units between stages.
 - Final balance: `2233.85` units; reserve floor `20` units enforced.
 - Final active assignments: `0`.
-- Read-only final reconciliation at `2026-12-24T19:05:10Z` showed unchanged balance `2233.85` and active assignments `0`; no new scientific jobs were executed. Original raw stage rows are preserved and the final reconciliation is a separate record.
+- Read-only final reconciliation showed unchanged balance `2233.85` and active assignments `0`; no new scientific jobs were executed. The raw CLI output has no timestamp, so no reconciliation timestamp is asserted. Original raw stage rows are preserved and the final reconciliation is a separate record.
+- Per-chunk balances without retained raw CLI text are labeled unverified observations and excluded from authoritative accounting.
 
 ## Execution evidence
 - Smoke actual command: `colab --auth adc run --timeout 900 /tmp/wave27_smoke_runner.py`; session `run-83316a`; wrapper `/tmp/wave27_smoke_runner.py`.
@@ -46,6 +47,7 @@
 - Original remote ZIPs are retained byte-for-byte under `provenance/remote_zips/` with hashes and bounded member/expansion limits.
 - Remote ZIP bytes are original downloads; they are not claimed to be reconstructible from dossier text.
 - Canonical environment output is normalized and portable; raw remote package/platform evidence remains in each audit/chunk environment.json.
+- Original data producer: `analysis/wave27_colab_stage.py` at commit `31142e4` SHA-256 `074272adcbb18f85447d2ad5087c2e210e120c8a0a99f7dfe8806bec3482fbb6`. The current stage SHA-256 is `227c61b95367ffc4892746771c51d28edead3a1ce296c53ccf3a2c2073a58084`; remediation changed nonfinite bookkeeping only after data production, and the current code is not claimed to have produced the original records.
 
 ## Selectors
 - Four existing 7D5B ILE134/THR245 AA/AB/BA/BB selectors are declared only; `generated_coordinates=false`, `sidechain_invention=false`.

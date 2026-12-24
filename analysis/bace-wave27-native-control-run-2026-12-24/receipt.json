@@ -1,9 +1,9 @@
 {
   "analysis_sources": {
     "analysis/bace_wave27_native_control_policy.json": "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1",
-    "analysis/run_bace_wave27_native_control.py": "063df216d5d1ecbe40a1667b10f9059129b93e9e8daeb140710e942b6c0df118",
-    "analysis/test_bace_wave27_native_control.py": "a8e793f72a4609616d09bd495a5786fdc7741e4a06fc4dcfd5e6684d0fcedbb1",
-    "analysis/verify_bace_wave27_native_control.py": "42562ff8ec190f19e105a5b5509a4c570886eaf5d2e3031e1694cee272f0b9f9",
+    "analysis/run_bace_wave27_native_control.py": "bdefa4697ac25953cc6b4950008e3236731f75c44bd1e656946c285c54751940",
+    "analysis/test_bace_wave27_native_control.py": "6aecaefcbc2d0b6ef142e95dacbd84eb58f08c56b3cb05ee2ab71cb5f800c975",
+    "analysis/verify_bace_wave27_native_control.py": "7e9c0b1d8e0456180e4e0dc9f213da47359d203c5de83133fb50eaef77adb287",
     "analysis/wave27-colab-requirements.txt": "f728e550a214f3979b2931db1fcfc7b7453db7014f84e95649dc6253f786ba71",
     "analysis/wave27_colab_smoke.py": "5594e6a74c612d963cb59a51e06e5bd4feeda9834cfbbe1816f6e3aec18e7a44",
     "analysis/wave27_colab_stage.py": "227c61b95367ffc4892746771c51d28edead3a1ce296c53ccf3a2c2073a58084"
@@ -180,6 +180,14 @@
       "n_poses": 80,
       "seed_from_list": true
     }
+  },
+  "original_producer": {
+    "commit": "31142e4869b085b435fd4eda60ff9180ce41c648",
+    "current_sha256": "227c61b95367ffc4892746771c51d28edead3a1ce296c53ccf3a2c2073a58084",
+    "path": "analysis/wave27_colab_stage.py",
+    "remediation_note": "The original 321 audit records and eight native-control runs were produced by wave27_colab_stage.py at commit 31142e4. The current stage code differs from that producer in nonfinite bookkeeping added after data production; the current stage code is not claimed to have produced the original records.",
+    "schema": "reversible-iris-color-change/bace-wave27-original-producer/1",
+    "sha256": "074272adcbb18f85447d2ad5087c2e210e120c8a0a99f7dfe8806bec3482fbb6"
   },
   "outputs": {
     "audit/audit_records.csv": {
@@ -395,8 +403,8 @@
       "sha256": "c9bb16c6650e3ae2b847a88b9c7d5271ae8c8b848b38ce176b43b8f2a5a7a047"
     },
     "provenance/commands.json": {
-      "bytes": 4235,
-      "sha256": "f51c37487961f403d3dcb0ff1893e7aba6ba7bcd141fb5dcf8346c22f4d98bba"
+      "bytes": 5074,
+      "sha256": "9222c36b9eae894456bd36046f5a4404b885a56c8e1011d510286007c83c065e"
     },
     "provenance/downloaded_artifacts.json": {
       "bytes": 2540,
@@ -409,6 +417,10 @@
     "provenance/execution_sessions.json": {
       "bytes": 4634,
       "sha256": "a327e40a67ea53bb00712ae67aa82294c5ec9150ba752cf85b13edaf87a40360"
+    },
+    "provenance/original_producer.json": {
+      "bytes": 672,
+      "sha256": "1af05bc492e3248a8edc1c2bb6cc3163dcd8b85e0fd292289ed9b2bcc0c41ce3"
     },
     "provenance/remote_zips/wave27_audit.zip": {
       "bytes": 48073,
@@ -435,24 +447,24 @@
       "sha256": "ed3a3547661c1c25b661b87e4007ac25f71979e0b0997059557def18afb9d49f"
     },
     "report.md": {
-      "bytes": 4825,
-      "sha256": "637ad2bb1cd503f577e18b6705bb175b9e8d2ccef92d56373f9c01b10e41b4d2"
+      "bytes": 5408,
+      "sha256": "13fd692d51dac15fe1f700368dec3173224897a460695749189668ed1d82867a"
     },
     "run_manifest.json": {
-      "bytes": 11480,
-      "sha256": "534a36983182e122aea8f0237b776c132b41401dafac1e29f41a3bb97234a2e3"
+      "bytes": 11633,
+      "sha256": "9c0843cdb06040b7199539c551531d733f01f38d9f5524b387560ab098c4939b"
     },
     "selectors/wave27_selectors.json": {
       "bytes": 2876,
       "sha256": "eec35461145fbb608f718c1527c1441c7d2085fd0bf75ad4d51e2cd9ddba7a40"
     },
     "usage/usage_records.json": {
-      "bytes": 4585,
-      "sha256": "7591f9ae1557b7b6e39e212fa440011077c724e12df33960b63e672fa45375b0"
+      "bytes": 5528,
+      "sha256": "bb39803dbc8ef3aeb782252a3f15f4de10f44f10fd4c7356c8e2d34e96bc96da"
     },
     "verification/metadata.json": {
-      "bytes": 650,
-      "sha256": "2accd262d869e24dcb81bc0bf5158e137f206d41613354cd4600528938ccb9dd"
+      "bytes": 906,
+      "sha256": "713fa660feaa08876a9db7e38a0b5f331dfe1f05240ef2c57da323522efc2953"
     }
   },
   "policy_sha256": "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1",
@@ -514,25 +526,38 @@
         "usage_rate_per_hour": 0.0
       },
       "raw": "Current balance: 2233.85 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
-      "timestamp_utc": "2026-12-24T19:05:10Z"
+      "timestamp_provenance": "The raw colab usage output contains no timestamp; no authoritative reconciliation timestamp is asserted. This record was added during remediation."
     },
     "measurement_caveat": "Stage rows are observed balance snapshots at measurement time, not stage-synchronous billing events. The smoke and audit before/after rows are byte-identical 2233.91 snapshots and do not prove true zero stage cost; delayed reconciliation may move charges between stages.",
+    "native_chunk_balance_observation_policy": "Per-chunk balances are unverified observations without retained raw CLI text and are excluded from authoritative total usage.",
     "native_chunk_balance_observations": [
       {
         "after_balance_compute_units": 2233.89,
-        "chunk": "chunk1"
+        "authoritative_for_accounting": false,
+        "chunk": "chunk1",
+        "raw_cli_text_retained": false,
+        "verification_status": "unverified_observation_without_raw_cli_text"
       },
       {
         "after_balance_compute_units": 2233.88,
-        "chunk": "chunk2"
+        "authoritative_for_accounting": false,
+        "chunk": "chunk2",
+        "raw_cli_text_retained": false,
+        "verification_status": "unverified_observation_without_raw_cli_text"
       },
       {
         "after_balance_compute_units": 2233.86,
-        "chunk": "chunk3"
+        "authoritative_for_accounting": false,
+        "chunk": "chunk3",
+        "raw_cli_text_retained": false,
+        "verification_status": "unverified_observation_without_raw_cli_text"
       },
       {
         "after_balance_compute_units": 2233.85,
-        "chunk": "chunk4"
+        "authoritative_for_accounting": false,
+        "chunk": "chunk4",
+        "raw_cli_text_retained": false,
+        "verification_status": "unverified_observation_without_raw_cli_text"
       }
     ],
     "negative_delta": false,

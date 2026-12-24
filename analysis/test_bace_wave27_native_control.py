@@ -193,7 +193,7 @@ class NotebookAndProvenanceTests(unittest.TestCase):
         self.assertIn("publicly resolvable only after this branch is pushed", text)
         self.assertRegex(text, r'WAVE22_PIPELINE_COMMIT\s*=\s*"[0-9a-f]{40}"')
 
-    def test_zip_bounds_reject_excess_members(self) -> None:
+    def test_zip_bounds_reject_excess_members_and_symlinks(self) -> None:
         import zipfile
 
         limits = dict(RUN.ZIP_LIMITS)
@@ -206,9 +206,29 @@ class NotebookAndProvenanceTests(unittest.TestCase):
                     zf.writestr("b.txt", "b")
                 with self.assertRaises(ValueError):
                     RUN.validate_zip(path)
+            RUN.ZIP_LIMITS["max_members"] = 10
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "symlink.zip"
+                with zipfile.ZipFile(path, "w") as zf:
+                    info = zipfile.ZipInfo("link")
+                    info.external_attr = (0o120777 << 16)
+                    zf.writestr(info, "target")
+                with self.assertRaises(ValueError):
+                    RUN.validate_zip(path)
         finally:
             RUN.ZIP_LIMITS.clear()
             RUN.ZIP_LIMITS.update(limits)
+
+    def test_original_producer_and_exact_finalize_command(self) -> None:
+        producer = json.loads((REPO_ROOT / "analysis/bace-wave27-native-control-run-2026-12-24/provenance/original_producer.json").read_text())
+        self.assertEqual(producer["sha256"], RUN.ORIGINAL_PRODUCER_STAGE_SHA256)
+        self.assertEqual(producer["commit"], RUN.ORIGINAL_PRODUCER_COMMIT)
+        commands = json.loads((REPO_ROOT / "analysis/bace-wave27-native-control-run-2026-12-24/provenance/commands.json").read_text())
+        finalize = commands["finalize"]
+        self.assertIn("analysis/bace-wave27-native-control-run-2026-12-24/provenance/remote_zips/wave27_audit.zip", finalize)
+        self.assertIn("analysis/bace-wave27-native-control-run-2026-12-24/provenance/colab_logs/wave27_usage_reconciliation.txt", finalize)
+        self.assertIn("--out /tmp/wave27-regeneration", finalize)
+        self.assertNotIn("<new-dossier-dir>", finalize)
 
 
 if __name__ == "__main__":

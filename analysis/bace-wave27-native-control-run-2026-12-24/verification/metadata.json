@@ -10,9 +10,11 @@
     "six required contacts",
     "raw-usage observed deltas, caps and reserve floor",
     "fail-closed claims",
-    "retained remote ZIP bounds",
+    "retained remote ZIP bounds and symlink rejection",
+    "original producer SHA-256",
     "historical 14/85/21 preservation"
   ],
+  "original_producer_note": "The original records were produced by analysis/wave27_colab_stage.py at commit 31142e4; current stage code is separately hashed and not claimed as the original producer.",
   "schema": "reversible-iris-color-change/bace-wave27-verification-metadata/1",
   "standalone_verifier": "analysis/verify_bace_wave27_native_control.py"
 }

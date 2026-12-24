@@ -1,0 +1,8 @@
+{
+  "commit": "31142e4869b085b435fd4eda60ff9180ce41c648",
+  "current_sha256": "227c61b95367ffc4892746771c51d28edead3a1ce296c53ccf3a2c2073a58084",
+  "path": "analysis/wave27_colab_stage.py",
+  "remediation_note": "The original 321 audit records and eight native-control runs were produced by wave27_colab_stage.py at commit 31142e4. The current stage code differs from that producer in nonfinite bookkeeping added after data production; the current stage code is not claimed to have produced the original records.",
+  "schema": "reversible-iris-color-change/bace-wave27-original-producer/1",
+  "sha256": "074272adcbb18f85447d2ad5087c2e210e120c8a0a99f7dfe8806bec3482fbb6"
+}

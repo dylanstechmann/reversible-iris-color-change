@@ -24,6 +24,8 @@ jobs:
       - name: Install offline scientific dependencies
         run: |
           python -m pip install --only-binary=:all: numpy==2.5.4 scipy==1.18.1 matplotlib==3.11.2 rdkit==2026.9.3 pypdf==7.3.1
+      - name: Install exact Wave27 hashed offline-verification requirements
+        run: python -m pip install --no-deps --require-hashes -r analysis/wave27-colab-requirements.txt
       - name: Assert mandatory RDKit and InChI availability
         run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; assert inchi.INCHI_AVAILABLE; mol=Chem.MolFromSmiles('CC'); assert Chem.MolToInchi(mol) == 'InChI=1S/C2H6/c1-2/h1-2H3'; assert Chem.MolToInchiKey(mol) == 'OTMSDBZUPAUEDD-UHFFFAOYSA-N'; print(rdkit.__version__)"
       - name: Verify pinned artifact SHA-256 receipts
@@ -39,7 +41,7 @@ jobs:
       - name: Run Wave 26 program cost planning focused tests
         run: python -B -m unittest analysis.test_program_cost_planning -v
       - name: Verify Wave 27 native control standalone with mutation tests
-        run: python -B analysis/verify_bace_wave27_native_control.py --offline --receipt-sha256 a1b201df4b1f99564fe3bcdc045272329e7783d6006646876e7c8ef2dd8e5870 --mutation-tests --json
+        run: python -B analysis/verify_bace_wave27_native_control.py --offline --receipt-sha256 c15d8d324a05f2ec32cfc94483dae12307aa392722383b2bbd27df0920573119 --mutation-tests --json
       - name: Run Wave 27 native control focused tests
         run: python -B -m unittest analysis.test_bace_wave27_native_control -v
       - name: Verify Wave 9 synthetic washout-identifiability receipt independently
