@@ -35,7 +35,7 @@ jobs:
       - name: Run Wave 25 iris reversal power focused tests
         run: python -B -m unittest analysis.test_iris_reversal_power -v
       - name: Verify Wave 26 program cost planning standalone with mutation tests
-        run: python -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 441720215c8c415f1be2293a72664a2baac663322c6e5e86945ef63d7dc7f3ef --mutation-tests --json
+        run: python -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 bb72bb525db382b6097bbacbe08a3812bf452b4fe2b89639e06d04b8404976c5 --mutation-tests --json
       - name: Run Wave 26 program cost planning focused tests
         run: python -B -m unittest analysis.test_program_cost_planning -v
       - name: Verify Wave 9 synthetic washout-identifiability receipt independently

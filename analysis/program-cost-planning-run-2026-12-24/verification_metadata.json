@@ -25,13 +25,15 @@
     "changed_historical_receipt_hash",
     "changed_scientific_gate",
     "removed_quote_only_gap",
-    "changed_colab_cap"
+    "changed_colab_cap",
+    "fabricated_report_price",
+    "duplicate_stage_component"
   ],
   "research_input": {
     "biochemical_cellular_result_slots": 240,
     "colab_result_slots": 110,
-    "note": "These are reviewed search-result slots from four Exa research agents, not validated sources. Only sources explicitly re-fetched and listed in source_register.json are cited.",
-    "source": "user_supplied_research_log_summary",
+    "note": "These are reviewed search-result slots reported by the orchestrator's four research-agent summaries, not independently validated sources. They are leads only; every cited source is separately listed and validated in source_register.json.",
+    "source": "orchestrator_provided_four_research_agent_summaries",
     "synthesis_procurement_result_slots": 180,
     "tissue_animal_result_slots": 306,
     "total_reviewed_result_slots": 836,
@@ -60,15 +62,17 @@
     "unvalidated_leads_omitted": 10
   },
   "validation_limitations": [
-    "Wave23 baseline prices are historical receipt pins, not Wave26 re-quotes; they remain the program baseline and were not replaced.",
-    "The 2016 eye-globe cost is an indexed full-text snippet from a paywalled article; it is a dated historical benchmark, not a current quote.",
-    "The Colab signup pricing page is login-gated; plan prices and 90-day expiry are from the official public search-result snippet and the public Google One page.",
+    "S01 (Wave23 baseline) is a historical receipt pin, not a Wave26 re-quote; it remains the program baseline and was not replaced.",
+    "S19 (2016 eye globe) is an indexed full-text snippet from a paywalled article; it is a dated historical benchmark, not a current quote.",
+    "S20 (Colab signup pricing) is an official login-gated page; its plan prices and 90-day expiry are from the official public search-result snippet only.",
+    "S21 (Google AI plans) was re-fetched, but the Google AI Plus $4.99/50-unit price is region-dependent and was not visible on the rendered page; it is retained only as a caveated official indexed snippet.",
+    "S22/S23 (Colab FAQ and Enterprise pricing) are public official pages; Enterprise per-hour rates are not consumer compute-unit rates.",
     "Public assay, histology and animal rates are facility proxies, not BACE2-specific CRO quotes.",
     "No FX conversion is performed; USD, EUR and JPY remain separate."
   ],
   "verification_boundaries": [
     "No generator import in the verifier's semantic checks.",
-    "Policy and receipt hashes are recomputed from bytes.",
+    "Policy, planning-report and receipt hashes are recomputed from bytes.",
     "Historical Wave22-25 receipt hashes are recomputed and compared to pins.",
     "The receipt pin is checked before other checks when supplied.",
     "Mutation tests run on an isolated temporary copy and must fail closed."

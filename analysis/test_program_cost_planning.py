@@ -15,6 +15,7 @@ REPO_ROOT = ANALYSIS.parent
 if str(ANALYSIS) not in sys.path:
     sys.path.insert(0, str(ANALYSIS))
 
+import run_program_cost_planning as wave26_generator
 import verify_program_cost_planning as wave26_verifier
 
 DOSSIER = REPO_ROOT / "analysis/program-cost-planning-run-2026-12-24"
@@ -28,7 +29,7 @@ STAGE_PATH = DOSSIER / "stage_totals.json"
 AUTH_PATH = DOSSIER / "authorization_scope.json"
 LEDGER_PATH = DOSSIER / "compute_credit_ledger.json"
 VERIFY_META_PATH = DOSSIER / "verification_metadata.json"
-RECEIPT_SHA = "441720215c8c415f1be2293a72664a2baac663322c6e5e86945ef63d7dc7f3ef"
+RECEIPT_SHA = "bb72bb525db382b6097bbacbe08a3812bf452b4fe2b89639e06d04b8404976c5"
 
 
 def load(path: Path):
@@ -49,6 +50,7 @@ class PolicyAndAuthorizationTests(unittest.TestCase):
         self.assertEqual(policy["access_date"], "2026-12-24")
         self.assertEqual(policy["branch"], "wave26-program-cost-planning-2026-12-24")
         self.assertEqual(policy["base_commit"], "e5267badd6ac436510984e2866774eb6573fd398")
+        self.assertEqual(policy["planning_report_sha256"], sha256(REPORT_PATH))
         research = policy["research_input"]
         self.assertEqual(research["total_reviewed_result_slots"], 836)
         self.assertEqual(
@@ -59,6 +61,9 @@ class PolicyAndAuthorizationTests(unittest.TestCase):
             836,
         )
         self.assertTrue(research["treated_as_leads_only"])
+        self.assertEqual(research["source"], "orchestrator_provided_four_research_agent_summaries")
+        self.assertIn("not independently validated sources", research["note"])
+        self.assertIn("leads only", research["note"])
 
     def test_authorization_scope_planning_only_and_no_external_action(self) -> None:
         auth = load(AUTH_PATH)
@@ -170,6 +175,10 @@ class CostRegisterTests(unittest.TestCase):
         policy = load(POLICY_PATH)
         expected = wave26_verifier.expected_stage_totals(policy)
         self.assertEqual(data, expected)
+        self.assertEqual(data["near_term_view"]["amount_basis"], "referenced_stage_total_low")
+        lookup = {row["stage_total_id"]: row for rows in data["currency_groups"].values() for row in rows}
+        for item in data["near_term_view"]["items"]:
+            self.assertEqual(item["amount"], lookup[item["stage_total_id"]]["low"])
 
     def test_purchaser_restrictions_and_cell_scope_are_visible(self) -> None:
         data = load(COST_JSON_PATH)
@@ -223,6 +232,13 @@ class SourceAndComputeTests(unittest.TestCase):
             self.assertTrue(source["evidence_quote"])
             self.assertTrue(source["limitations"])
         self.assertIn("No FX conversion is performed; USD, EUR and JPY remain separate.", data["validation_limitations"])
+        by_source = {source["source_id"]: source for source in data["sources"]}
+        self.assertIn("intraocular injection $100", by_source["S03"]["evidence_quote"])
+        self.assertIn("PERG/VEP in rat $250", by_source["S03"]["evidence_quote"])
+        self.assertIn("greater-than-weekly IOP measurement $100", by_source["S03"]["evidence_quote"])
+        self.assertIn("present but deliberately excluded", by_source["S03"]["limitations"])
+        self.assertIn("not visible on the rendered page", by_source["S21"]["retrieval_method"])
+        self.assertIn("region-dependent", by_source["S21"]["notes"])
 
     def test_compute_credit_ledger_is_empty_with_caps_only(self) -> None:
         data = load(LEDGER_PATH)
@@ -238,6 +254,12 @@ class SourceAndComputeTests(unittest.TestCase):
         self.assertEqual(data["caps"]["gpu_retry_multiplier_max"], 1.5)
         self.assertFalse(data["caps"]["runtime_cost_forecast_allowed"])
         self.assertFalse(data["caps"]["hardware_guaranteed"])
+        self.assertEqual(data["caps"]["caps_status"], "internal_program_policy_not_google_terms")
+        self.assertTrue(data["caps"]["reserve_and_retry_caps_are_internal_program_policy"])
+        self.assertTrue(data["caps"]["not_google_terms"])
+        self.assertEqual(data["rules"]["caps_status"], "internal_program_policy_not_google_terms")
+        self.assertTrue(data["rules"]["reserve_and_retry_caps_are_internal_program_policy"])
+        self.assertTrue(data["rules"]["not_google_terms"])
         self.assertTrue(data["rules"]["units_first"])
         self.assertTrue(data["rules"]["measured_balance_delta_required"])
         self.assertTrue(data["rules"]["no_actual_usage_rows_without_separate_execution_authorization"])
@@ -265,6 +287,11 @@ class ReportAndVerifierTests(unittest.TestCase):
         self.assertIn("native gate is unchanged", text)
         self.assertIn("USD, EUR and JPY remain separate", text)
         self.assertIn("No FX conversion", text)
+        self.assertIn("research leads, not independently validated sources and not a source count", text)
+        self.assertIn("S20 Colab signup pricing", text)
+        self.assertIn("internal program policy, not Google terms", text)
+        self.assertIn("Google AI Plus $4.99/50-unit price is region-dependent", text)
+        self.assertIn("present on the source page but deliberately excluded", text)
         self.assertNotIn("all-in program total: $", text.lower())
         self.assertNotIn("purchases were made", text.lower())
 
@@ -280,6 +307,7 @@ class ReportAndVerifierTests(unittest.TestCase):
             self.assertEqual(receipt["counts"][key], 0, key)
         self.assertEqual(receipt["counts"]["stage_totals"], 24)
         self.assertEqual(receipt["counts"]["missing_cost_items"], 12)
+        self.assertEqual(receipt["counts"]["cost_items"], 76)
 
     def test_independent_verifier_passes(self) -> None:
         expected = None if RECEIPT_SHA.startswith("__") else RECEIPT_SHA
@@ -301,8 +329,41 @@ class ReportAndVerifierTests(unittest.TestCase):
             "unsupported_colab_purchase", "unsupported_colab_usage",
             "changed_historical_receipt_hash", "changed_scientific_gate",
             "removed_quote_only_gap", "changed_colab_cap",
+            "fabricated_report_price", "duplicate_stage_component",
         ):
             self.assertIn(required, names)
+
+    def test_duplicate_stage_component_mutation_is_rejected(self) -> None:
+        policy = load(POLICY_PATH)
+        mutated = json.loads(json.dumps(policy))
+        for spec in mutated["stage_total_specs"]:
+            if spec["stage_total_id"] == "ST01":
+                spec["components"].append("C001")
+                break
+        errors = wave26_verifier.validate_policy(mutated, REPO_ROOT, check_trusted_pin=False)
+        self.assertTrue(any("stage component duplicate" in error for error in errors), errors[:10])
+        with self.assertRaises(SystemExit):
+            wave26_generator.validate_policy(mutated, REPO_ROOT)
+
+    def test_fabricated_report_price_is_rejected_without_regeneration_or_release_pins(self) -> None:
+        self.assertTrue(sha256(REPORT_PATH) == load(POLICY_PATH)["planning_report_sha256"])
+        with tempfile.TemporaryDirectory(prefix="wave26-report-mut-") as tmp:
+            copy = Path(tmp) / "dossier"
+            shutil.copytree(DOSSIER, copy)
+            report = copy / "planning_report.md"
+            report.write_text(report.read_text(encoding="utf-8").replace("312.00", "999.00"), encoding="utf-8")
+            receipt = load(copy / "receipt.json")
+            for name, info in receipt["outputs"].items():
+                path = copy / name
+                info["bytes"] = path.stat().st_size
+                info["sha256"] = sha256(path)
+            (copy / "receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            result = wave26_verifier.verify_dossier(
+                REPO_ROOT, copy, expected_receipt_sha=None,
+                check_regeneration=False, check_release_pins=False, check_trusted_policy=False,
+            )
+            self.assertFalse(result["ok"])
+            self.assertIn("planning report hash pin", result["errors"])
 
     def test_deterministic_regeneration_matches_byte_for_byte(self) -> None:
         with tempfile.TemporaryDirectory(prefix="wave26-test-regen-") as tmp:
@@ -325,8 +386,12 @@ class ReportAndVerifierTests(unittest.TestCase):
         workflow = (REPO_ROOT / ".github/workflows/wave-analysis-checks.yml").read_text(encoding="utf-8")
         readme = (REPO_ROOT / "analysis/README.md").read_text(encoding="utf-8")
         self.assertIn("wave26-program-cost-planning-2026-12-24", workflow)
-        self.assertIn("verify_program_cost_planning.py", workflow)
-        self.assertIn("test_program_cost_planning", workflow)
+        exact_verify = (
+            f"python -B analysis/verify_program_cost_planning.py --offline "
+            f"--receipt-sha256 {RECEIPT_SHA} --mutation-tests --json"
+        )
+        self.assertIn(exact_verify, workflow)
+        self.assertIn("python -B -m unittest analysis.test_program_cost_planning -v", workflow)
         self.assertIn("Wave 26", readme)
 
 

@@ -12,7 +12,7 @@ No purchases, vendor contacts, experiments, animal work, Colab jobs, credit purc
 
 ## Research input and validation
 
-Four Exa research agents reviewed 836 result slots (180 synthesis/procurement, 240 biochemical/cellular, 306 tissue/animal, 110 Colab). Those slots were treated as leads only. Every source cited below was re-fetched with public read-only retrieval, except the Wave23 historical baseline pin (retained by its exact receipt hash) and the 2016 eye-globe paper, whose full text is paywalled but whose abstract and indexed cost sentence were retrieved. Unvalidated leads were omitted rather than converted into prices.
+The orchestrator's four research-agent summaries reported 836 reviewed result slots (180 synthesis/procurement, 240 biochemical/cellular, 306 tissue/animal, 110 Colab). These are research leads, not independently validated sources and not a source count. Every source cited below was re-fetched or retrieved as a public snippet; the exact validation level is recorded per source in `source_register.json`. Exceptions are the Wave23 historical baseline pin (retained by its exact receipt hash), the 2016 eye-globe paper (paywalled full text; abstract plus indexed cost sentence retrieved), and S20 Colab signup pricing (official page is login-gated; public official snippet only). Unvalidated leads were omitted rather than converted into prices.
 
 Cited sources: 23; revalidated public sources: 21; limited-validation sources: 1; historical baseline pins: 1.
 
@@ -76,6 +76,10 @@ These are public facility proxies, not BACE2-specific CRO quotes. ScienCell requ
 | UNT animal anesthesia | observed_public_price | 30.00 | USD | per animal | S03 |
 | UNT fundus imaging | observed_public_price | 150.00 | USD | per animal | S03 |
 | UNT eye dissection | observed_public_price | 50.00 | USD | per animal | S03 |
+| UNT intraocular injection | observed_public_price | 100.00 | USD | per animal | S03 |
+| UNT PERG/VEP in rat, including baseline and one testing session | observed_public_price | 250.00 | USD | per animal | S03 |
+| UNT PERG/VEP in mouse, including baseline and one testing session | observed_public_price | 250.00 | USD | per animal | S03 |
+| UNT greater-than-weekly IOP measurement | observed_public_price | 100.00 | USD | per animal measurement beyond weekly | S03 |
 | UW paraffin sectioning per slide, nonprofit | observed_public_price | 13.94 | USD | per slide | S17 |
 | UW immunohistochemistry per slide, nonprofit | observed_public_price | 47.08 | USD | per slide | S17 |
 | 2016 invoice-based research eye globe benchmark | dated_planning_range | 400.00 | USD | per globe | S19 |
@@ -83,11 +87,11 @@ These are public facility proxies, not BACE2-specific CRO quotes. ScienCell requ
 | Custom human iris stromal melanocyte isolation | quote_only |  |  | per isolation | none |
 | Full animal study, including housing, procedures, histology and repeats | not_estimated |  |  | per study | none |
 
-Animal work is not ready or authorized. The 2016 $400/globe figure is a historical invoice-based benchmark with itemized donor costs in the paywalled article; it is not a current eye-bank quote. Current iris-only donor tissue and custom iris stromal melanocyte isolation remain quote-only. No full animal study is designed and no all-in animal total is given.
+Animal work is not ready or authorized. The UNT intraocular injection ($100), PERG/VEP rat and mouse ($250 each) and greater-than-weekly IOP ($100) rates are present on the source page but deliberately excluded from the current scoped subtotal. The 2016 $400/globe figure is a historical invoice-based benchmark with itemized donor costs in the paywalled article; it is not a current eye-bank quote. Current iris-only donor tissue and custom iris stromal melanocyte isolation remain quote-only. No full animal study is designed and no all-in animal total is given.
 
 ## Compute credit ledger
 
-The ledger is empty: `sessions=[]`, `purchases=[]`, `actual_usage_rows=0`, `units_purchased=0`, `units_consumed=0`. Published plan prices are recorded in the cost register only as reference plan prices, not as spend or usage. Colab does not publish runtime burn rates and does not guarantee hardware. Caps: 15% or at least 20 units reserve; CPU retry multiplier <= 1.15; GPU retry multiplier <= 1.5; no runtime cost forecast; purchases require separate owner action.
+The ledger is empty: `sessions=[]`, `purchases=[]`, `actual_usage_rows=0`, `units_purchased=0`, `units_consumed=0`. Published plan prices are recorded in the cost register only as reference plan prices, not as spend or usage. Colab does not publish runtime burn rates and does not guarantee hardware. The 15% or at least 20 unit reserve, CPU retry multiplier <= 1.15 and GPU retry multiplier <= 1.5 are internal program policy, not Google terms. The Google AI Plus $4.99/50-unit price is region-dependent and was not visible on the rendered official page; it is retained only as a caveated official indexed snippet. No runtime cost forecast is made; purchases require separate owner action.
 
 ## Stage totals
 
@@ -144,9 +148,11 @@ Native gate cleared: `false`. Unresolved structural blockers: 19. Wave12 planned
 
 ## Source validation limitations
 
-- Wave23 baseline prices are historical receipt pins, not Wave26 re-quotes; they remain the program baseline and were not replaced.
-- The 2016 eye-globe cost is an indexed full-text snippet from a paywalled article; it is a dated historical benchmark, not a current quote.
-- The Colab signup pricing page is login-gated; plan prices and 90-day expiry are from the official public search-result snippet and the public Google One page.
+- S01 (Wave23 baseline) is a historical receipt pin, not a Wave26 re-quote; it remains the program baseline and was not replaced.
+- S19 (2016 eye globe) is an indexed full-text snippet from a paywalled article; it is a dated historical benchmark, not a current quote.
+- S20 (Colab signup pricing) is an official login-gated page; its plan prices and 90-day expiry are from the official public search-result snippet only.
+- S21 (Google AI plans) was re-fetched, but the Google AI Plus $4.99/50-unit price is region-dependent and was not visible on the rendered page; it is retained only as a caveated official indexed snippet.
+- S22/S23 (Colab FAQ and Enterprise pricing) are public official pages; Enterprise per-hour rates are not consumer compute-unit rates.
 - Public assay, histology and animal rates are facility proxies, not BACE2-specific CRO quotes.
 - No FX conversion is performed; USD, EUR and JPY remain separate.
 
@@ -160,7 +166,7 @@ Native gate cleared: `false`. Unresolved structural blockers: 19. Wave12 planned
 | TAMU plate reader $41.25 external UH | not_validated_omitted | Omitted the UH plate-reader rate; used UCSC's published hourly rates instead. |
 | ECU quantitative LC-MS/MS $155/sample plus $6,300 method development | partially_confirmed | Used method development only; omitted the unconfirmed per-sample rate. |
 | EpiOcular six tissues JPY 251,000 | not_confirmed_quote_only | Used MelanoDerm prices and marked EpiOcular six-tissue as quote-only. |
-| UNT intravitreal $100, ERG $250, IOP extra $100 | not_confirmed_omitted | Used only confirmed per-procedure rates; marked the rest unpriced. |
+| UNT intraocular injection $100, PERG/VEP $250, greater-than-weekly IOP $100 | confirmed_but_excluded_from_scoped_subtotal | Added the confirmed rates to the cost register but excluded them from the current scoped subtotal; no nonconfirmation claim is made. |
 | Arizona external IACUC review $3,000/$3,500 | not_validated_omitted | Omitted the Arizona IACUC fee; used Purdue's published protocol/IACUC service fee as a unit example. |
 | Commercial synthesis step tiers $1.5k-$40k and $48k-$180k library envelope | not_validated_omitted | Kept commercial synthesis quote-only; used only public academic-core examples and labeled the 24-compound figure inferred. |
 | MB Research OECD 492 $3,520/$1,760 and OECD 437 tiers | not_validated_omitted | Omitted the MB Research tier prices. |

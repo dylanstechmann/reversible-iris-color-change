@@ -10,6 +10,7 @@ fail closed on every required mutation.
 from __future__ import annotations
 
 import argparse
+import copy
 import csv
 import hashlib
 import io
@@ -42,8 +43,8 @@ VERIFICATION_SCHEMA = "reversible-iris-color-change/program-cost-verification-me
 WORKFLOW_REL = ".github/workflows/wave-analysis-checks.yml"
 ANALYSIS_README_REL = "analysis/README.md"
 
-TRUSTED_POLICY_SHA256 = "bb4bdaaab7035bd2d90d037617f6e660e4320b2d8c95bd4acba696bea19222d1"
-TRUSTED_RECEIPT_SHA256 = "441720215c8c415f1be2293a72664a2baac663322c6e5e86945ef63d7dc7f3ef"
+TRUSTED_POLICY_SHA256 = "7e73a2e24f780867c327d630fcfb641eaf316ab7c63883fc87d6b7062f7873c5"
+TRUSTED_RECEIPT_SHA256 = "bb72bb525db382b6097bbacbe08a3812bf452b4fe2b89639e06d04b8404976c5"
 
 COST_COLUMNS = [
     "cost_id", "stage", "category", "item", "status", "currency", "low", "high",
@@ -142,6 +143,7 @@ def validate_policy(policy: dict[str, Any], repo_root: Path, check_trusted_pin: 
     add(errors, policy.get("base_commit") == BASE_COMMIT, "base commit")
     add(errors, policy.get("status") == STATUS, "status")
     add(errors, policy.get("access_date") == DATE, "access date")
+    add(errors, isinstance(policy.get("planning_report_sha256"), str) and bool(HEX64.match(policy.get("planning_report_sha256", ""))), "planning report pin format")
     if check_trusted_pin:
         add(errors, sha256_file(repo_root / POLICY_REL) == TRUSTED_POLICY_SHA256, "trusted policy hash")
 
@@ -152,6 +154,7 @@ def validate_policy(policy: dict[str, Any], repo_root: Path, check_trusted_pin: 
         "tissue_animal_result_slots", "colab_result_slots",
     )) == 836, "research slots sum")
     add(errors, research.get("treated_as_leads_only") is True, "leads-only flag")
+    add(errors, research.get("source") == "orchestrator_provided_four_research_agent_summaries", "research source attribution")
 
     auth = policy.get("authorization_scope", {})
     for key in (
@@ -255,8 +258,10 @@ def validate_policy(policy: dict[str, Any], repo_root: Path, check_trusted_pin: 
             "fixed_plus_unit", "not_estimated",
         }, f"stage kind {sid}")
         if kind == "range_envelope" and spec.get("component_stage_totals"):
-            add(errors, bool(spec.get("components")), f"stage component refs {sid}")
-            for ref in spec.get("components", []):
+            refs = list(spec.get("components", []))
+            add(errors, bool(refs), f"stage component refs {sid}")
+            add(errors, len(refs) == len(set(refs)), f"stage component duplicate {sid}")
+            for ref in refs:
                 add(errors, ref in seen_stage, f"stage-total ref order {sid} {ref}")
         else:
             refs: list[str] = list(spec.get("components", []))
@@ -265,6 +270,7 @@ def validate_policy(policy: dict[str, Any], repo_root: Path, check_trusted_pin: 
                 refs.append(spec["unit_component"])
             if spec.get("fixed_components"):
                 refs += list(spec["fixed_components"])
+            add(errors, len(refs) == len(set(refs)), f"stage component duplicate {sid}")
             for ref in refs:
                 add(errors, ref in cost_map, f"stage ref {sid} {ref}")
             if kind != "not_estimated":
@@ -290,6 +296,9 @@ def validate_policy(policy: dict[str, Any], repo_root: Path, check_trusted_pin: 
     add(errors, caps.get("hardware_guaranteed") is False, "hardware not guaranteed")
     add(errors, caps.get("actual_usage_rows") == 0, "no usage rows")
     add(errors, caps.get("purchases") == 0, "no credit purchases")
+    add(errors, caps.get("caps_status") == "internal_program_policy_not_google_terms", "internal caps status")
+    add(errors, caps.get("reserve_and_retry_caps_are_internal_program_policy") is True, "internal caps flag")
+    add(errors, caps.get("not_google_terms") is True, "not Google terms flag")
     return errors
 
 
@@ -382,13 +391,17 @@ def expected_stage_totals(policy: dict[str, Any]) -> dict[str, Any]:
         },
         "near_term_view": {
             "currency": "USD",
-            "purpose": "Minimal planning view only; items are alternative scopes and are not additive.",
+            "purpose": "Minimal planning view only; items are alternative scopes and are not additive. Each amount is the low value of the referenced stage total.",
+            "amount_basis": "referenced_stage_total_low",
             "items": [
-                {"label": "Wave23 initial three-compound chemical subtotal", "stage_total_id": "ST01", "amount": 312.0},
-                {"label": "Wave23 matched BACE1+BACE2 reagent catalog", "stage_total_id": "ST03", "amount": 1750.0},
-                {"label": "One reference synthesis, academic 1 g", "stage_total_id": "ST06", "amount": 2465.0},
-                {"label": "MSK assay optimization plus data analysis", "stage_total_id": "ST11", "amount": 2800.0},
-                {"label": "One-vial cell and PMEL readout bundle", "stage_total_id": "ST18", "amount": 2841.2},
+                {"label": label, "stage_total_id": sid, "amount": computed[sid]["low"]}
+                for label, sid in (
+                    ("Wave23 initial three-compound chemical subtotal", "ST01"),
+                    ("Wave23 matched BACE1+BACE2 reagent catalog", "ST03"),
+                    ("One reference synthesis, academic 1 g", "ST06"),
+                    ("MSK assay optimization plus data analysis", "ST11"),
+                    ("One-vial cell and PMEL readout bundle", "ST18"),
+                )
             ],
             "all_in_total": None,
             "note": "Do not add these items: they are alternative scopes. Tax, duty, consumables, labor, repeats, BACE-specific validation, custom iris isolation, current donor tissue and animal study specifics remain unpriced.",
@@ -476,9 +489,11 @@ def expected_source_register(policy: dict[str, Any]) -> dict[str, Any]:
             "unvalidated_leads_omitted": len(policy.get("lead_validation_log", [])),
         },
         "validation_limitations": [
-            "Wave23 baseline prices are historical receipt pins, not Wave26 re-quotes; they remain the program baseline and were not replaced.",
-            "The 2016 eye-globe cost is an indexed full-text snippet from a paywalled article; it is a dated historical benchmark, not a current quote.",
-            "The Colab signup pricing page is login-gated; plan prices and 90-day expiry are from the official public search-result snippet and the public Google One page.",
+            "S01 (Wave23 baseline) is a historical receipt pin, not a Wave26 re-quote; it remains the program baseline and was not replaced.",
+            "S19 (2016 eye globe) is an indexed full-text snippet from a paywalled article; it is a dated historical benchmark, not a current quote.",
+            "S20 (Colab signup pricing) is an official login-gated page; its plan prices and 90-day expiry are from the official public search-result snippet only.",
+            "S21 (Google AI plans) was re-fetched, but the Google AI Plus $4.99/50-unit price is region-dependent and was not visible on the rendered page; it is retained only as a caveated official indexed snippet.",
+            "S22/S23 (Colab FAQ and Enterprise pricing) are public official pages; Enterprise per-hour rates are not consumer compute-unit rates.",
             "Public assay, histology and animal rates are facility proxies, not BACE2-specific CRO quotes.",
             "No FX conversion is performed; USD, EUR and JPY remain separate.",
         ],
@@ -520,11 +535,15 @@ def expected_ledger(policy: dict[str, Any]) -> dict[str, Any]:
             "runtime_cost_forecast_allowed": False, "hardware_guaranteed": False,
             "no_actual_usage_rows_without_separate_execution_authorization": True,
             "purchase_requires_separate_owner_action": True,
+            "caps_status": "internal_program_policy_not_google_terms",
+            "reserve_and_retry_caps_are_internal_program_policy": True,
+            "not_google_terms": True,
         },
         "notes": [
             "The ledger is intentionally empty: no sessions, purchases or usage rows exist.",
             "Compute units expire after 90 days and are nonrefundable and nontransferable.",
             "Runtime burn rates are not published; no runtime cost or unit forecast is made.",
+            "The 15% or >=20 unit reserve, CPU retry multiplier <=1.15 and GPU retry multiplier <=1.5 are internal program policy, not Google terms.",
             "Colab credits authorization does not loosen model licenses, hosted-inference limits or scientific gates.",
         ],
     }
@@ -547,11 +566,12 @@ def expected_verification(policy: dict[str, Any], source_reg: dict[str, Any]) ->
             "flipped_animal_flag", "mixed_currency_stage_total", "fabricated_all_in_total",
             "unsupported_colab_purchase", "unsupported_colab_usage",
             "changed_historical_receipt_hash", "changed_scientific_gate",
-            "removed_quote_only_gap", "changed_colab_cap",
+            "removed_quote_only_gap", "changed_colab_cap", "fabricated_report_price",
+            "duplicate_stage_component",
         ],
         "verification_boundaries": [
             "No generator import in the verifier's semantic checks.",
-            "Policy and receipt hashes are recomputed from bytes.",
+            "Policy, planning-report and receipt hashes are recomputed from bytes.",
             "Historical Wave22-25 receipt hashes are recomputed and compared to pins.",
             "The receipt pin is checked before other checks when supplied.",
             "Mutation tests run on an isolated temporary copy and must fail closed.",
@@ -679,8 +699,14 @@ def verify_release_files(repo_root: Path, errors: list[str]) -> None:
     add(errors, readme.is_file(), f"missing {ANALYSIS_README_REL}")
     if workflow.is_file():
         text = workflow.read_text(encoding="utf-8")
-        for fragment in (BRANCH, "verify_program_cost_planning.py", "test_program_cost_planning"):
-            add(errors, fragment in text, f"workflow missing {fragment}")
+        add(errors, BRANCH in text, "workflow missing Wave26 branch")
+        verify_line = (
+            f"python -B analysis/verify_program_cost_planning.py --offline "
+            f"--receipt-sha256 {TRUSTED_RECEIPT_SHA256} --mutation-tests --json"
+        )
+        test_line = "python -B -m unittest analysis.test_program_cost_planning -v"
+        add(errors, verify_line in text, "workflow missing exact Wave26 verifier step with trusted receipt pin and --mutation-tests")
+        add(errors, test_line in text, "workflow missing exact Wave26 focused-test step")
     if readme.is_file():
         text = readme.read_text(encoding="utf-8")
         add(errors, "Wave 26" in text or "Wave26" in text, "analysis README missing Wave 26 entry")
@@ -713,6 +739,11 @@ def verify_dossier(
     expected_files = set(policy["expected_file_inventory"])
     actual_files = {p.name for p in dossier.iterdir() if p.is_file()} if dossier.is_dir() else set()
     add(errors, actual_files == expected_files, f"file inventory mismatch: {sorted(actual_files ^ expected_files)}")
+
+    report_path = dossier / "planning_report.md"
+    add(errors, report_path.is_file(), "missing planning_report.md")
+    if report_path.is_file():
+        add(errors, sha256_file(report_path) == policy.get("planning_report_sha256"), "planning report hash pin")
 
     try:
         receipt = strict_json_load(dossier / "receipt.json")
@@ -861,6 +892,25 @@ def _mutate_and_check(repo_root: Path, dossier: Path, name: str, mutate: Any) ->
             return {"name": name, "detected": True, "error_count": 1, "first_errors": [f"{type(exc).__name__}: {exc}"]}
 
 
+def _duplicate_stage_component_case(repo_root: Path) -> dict[str, Any]:
+    policy, load_errors = load_policy(repo_root)
+    if load_errors or not policy:
+        return {"name": "duplicate_stage_component", "detected": False, "error_count": len(load_errors), "first_errors": load_errors[:4]}
+    mutated = copy.deepcopy(policy)
+    for spec in mutated.get("stage_total_specs", []):
+        if spec.get("stage_total_id") == "ST01":
+            spec.setdefault("components", []).append("C001")
+            break
+    errors = validate_policy(mutated, repo_root, check_trusted_pin=False)
+    detected = any("stage component duplicate" in error for error in errors)
+    return {
+        "name": "duplicate_stage_component",
+        "detected": detected,
+        "error_count": len(errors),
+        "first_errors": [error for error in errors if "stage component duplicate" in error][:4] or errors[:4],
+    }
+
+
 def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path | None = None) -> dict[str, Any]:
     dossier = dossier or repo_root / DEFAULT_DOSSIER_REL
     baseline = verify_dossier(
@@ -956,6 +1006,9 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path | None = None)
     def report_claim(copy: Path) -> None:
         _replace_text(copy / "planning_report.md", "No purchases, vendor contacts", "Purchases and vendor contacts were made, and no purchases, vendor contacts")
 
+    def fabricated_report_price(copy: Path) -> None:
+        _replace_text(copy / "planning_report.md", "312.00", "999.00")
+
     mutations = [
         ("erased_purchaser_restriction", erase_purchaser),
         ("flipped_purchase_flag", flip_purchase),
@@ -972,8 +1025,10 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path | None = None)
         ("changed_source_access_date", access_date),
         ("changed_source_url", source_url),
         ("changed_no_action_sentence", report_claim),
+        ("fabricated_report_price", fabricated_report_price),
     ]
     cases = [_mutate_and_check(repo_root, dossier, name, mutate) for name, mutate in mutations]
+    cases.append(_duplicate_stage_component_case(repo_root))
     return {
         "schema": "reversible-iris-color-change/program-cost-mutation-results/1",
         "all_passed": all(case["detected"] for case in cases),

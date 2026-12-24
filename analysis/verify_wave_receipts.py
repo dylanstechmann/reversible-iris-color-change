@@ -1305,7 +1305,7 @@ def verify_all_wave_receipts(
         "historical_counts": {"runs": 14, "outputs": 85, "tracked_input_pins": 21},
         "historical_count_exclusion": {
             "excluded_from_historical_counts": sorted(additive_receipts_outside_unified),
-            "reason": "Additive dossiers have standalone verifiers and separate receipts; they are excluded from the historical Wave 1-9 14/85/21 counts and verified in their respective additive Wave15-25 lanes; Wave26 program-cost planning has its own standalone verifier.",
+            "reason": "Additive dossiers have standalone verifiers and separate receipts; they are excluded from the historical Wave 1-9 14/85/21 counts and verified in their respective additive Wave15-25 lanes.",
             "additive_wave15_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE15_SPECS],
             "additive_wave16_refinement_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE16_REFINEMENT_SPECS],
             "additive_wave17_donor_census_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE17_DONOR_CENSUS_SPECS],
@@ -1316,7 +1316,6 @@ def verify_all_wave_receipts(
             "additive_wave23_assay_readiness_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE23_ASSAY_READINESS_SPECS],
             "additive_wave24_prior_art_receipts": [f"{spec['dossier']}/receipt.json" for spec in ADDITIVE_WAVE24_PRIOR_ART_SPECS],
             "additive_wave25_reversal_power_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE25_REVERSAL_POWER_SPECS],
-            "additive_wave26_program_cost_receipts": ["analysis/program-cost-planning-run-2026-12-24/receipt.json"],
         },
         "historical_wave20_experimental_state_geometry_excluded_from_legacy_counters": [
             spec["run"] for spec in ADDITIVE_WAVE20_EXPERIMENTAL_STATE_GEOMETRY_SPECS

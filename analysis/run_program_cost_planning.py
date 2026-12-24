@@ -126,6 +126,7 @@ def validate_policy(policy: dict[str, Any], repo_root: Path) -> None:
         "tissue_animal_result_slots", "colab_result_slots",
     )) == 836, "research slots sum")
     fail(errors, research.get("treated_as_leads_only") is True, "leads-only flag")
+    fail(errors, research.get("source") == "orchestrator_provided_four_research_agent_summaries", "research source attribution")
 
     auth = policy.get("authorization_scope", {})
     required_true = [
@@ -228,8 +229,10 @@ def validate_policy(policy: dict[str, Any], repo_root: Path) -> None:
             "fixed_plus_unit", "not_estimated",
         }, f"stage kind {sid}")
         if kind == "range_envelope" and spec.get("component_stage_totals"):
-            fail(errors, bool(spec.get("components")), f"stage component refs {sid}")
-            for ref in spec.get("components", []):
+            refs = list(spec.get("components", []))
+            fail(errors, bool(refs), f"stage component refs {sid}")
+            fail(errors, len(refs) == len(set(refs)), f"stage component duplicate {sid}")
+            for ref in refs:
                 fail(errors, ref in seen_stage, f"stage-total ref order {sid} {ref}")
         else:
             refs: list[str] = list(spec.get("components", []))
@@ -238,6 +241,7 @@ def validate_policy(policy: dict[str, Any], repo_root: Path) -> None:
                 refs.append(spec["unit_component"])
             if spec.get("fixed_components"):
                 refs += list(spec["fixed_components"])
+            fail(errors, len(refs) == len(set(refs)), f"stage component duplicate {sid}")
             for ref in refs:
                 fail(errors, ref in cost_map, f"stage ref {sid} {ref}")
             if kind != "not_estimated":
@@ -263,6 +267,9 @@ def validate_policy(policy: dict[str, Any], repo_root: Path) -> None:
     fail(errors, caps.get("hardware_guaranteed") is False, "hardware not guaranteed")
     fail(errors, caps.get("actual_usage_rows") == 0, "no usage rows")
     fail(errors, caps.get("purchases") == 0, "no credit purchases")
+    fail(errors, caps.get("caps_status") == "internal_program_policy_not_google_terms", "internal caps status")
+    fail(errors, caps.get("reserve_and_retry_caps_are_internal_program_policy") is True, "internal caps flag")
+    fail(errors, caps.get("not_google_terms") is True, "not Google terms flag")
 
     if errors:
         raise SystemExit("policy validation failed:\n- " + "\n- ".join(errors))
@@ -388,13 +395,17 @@ def compute_stage_totals(policy: dict[str, Any]) -> tuple[dict[str, Any], dict[s
         },
         "near_term_view": {
             "currency": "USD",
-            "purpose": "Minimal planning view only; items are alternative scopes and are not additive.",
+            "purpose": "Minimal planning view only; items are alternative scopes and are not additive. Each amount is the low value of the referenced stage total.",
+            "amount_basis": "referenced_stage_total_low",
             "items": [
-                {"label": "Wave23 initial three-compound chemical subtotal", "stage_total_id": "ST01", "amount": 312.0},
-                {"label": "Wave23 matched BACE1+BACE2 reagent catalog", "stage_total_id": "ST03", "amount": 1750.0},
-                {"label": "One reference synthesis, academic 1 g", "stage_total_id": "ST06", "amount": 2465.0},
-                {"label": "MSK assay optimization plus data analysis", "stage_total_id": "ST11", "amount": 2800.0},
-                {"label": "One-vial cell and PMEL readout bundle", "stage_total_id": "ST18", "amount": 2841.2},
+                {"label": label, "stage_total_id": sid, "amount": computed[sid]["low"]}
+                for label, sid in (
+                    ("Wave23 initial three-compound chemical subtotal", "ST01"),
+                    ("Wave23 matched BACE1+BACE2 reagent catalog", "ST03"),
+                    ("One reference synthesis, academic 1 g", "ST06"),
+                    ("MSK assay optimization plus data analysis", "ST11"),
+                    ("One-vial cell and PMEL readout bundle", "ST18"),
+                )
             ],
             "all_in_total": None,
             "note": "Do not add these items: they are alternative scopes. Tax, duty, consumables, labor, repeats, BACE-specific validation, custom iris isolation, current donor tissue and animal study specifics remain unpriced.",
@@ -472,9 +483,11 @@ def source_register(policy: dict[str, Any]) -> dict[str, Any]:
             "unvalidated_leads_omitted": len(policy.get("lead_validation_log", [])),
         },
         "validation_limitations": [
-            "Wave23 baseline prices are historical receipt pins, not Wave26 re-quotes; they remain the program baseline and were not replaced.",
-            "The 2016 eye-globe cost is an indexed full-text snippet from a paywalled article; it is a dated historical benchmark, not a current quote.",
-            "The Colab signup pricing page is login-gated; plan prices and 90-day expiry are from the official public search-result snippet and the public Google One page.",
+            "S01 (Wave23 baseline) is a historical receipt pin, not a Wave26 re-quote; it remains the program baseline and was not replaced.",
+            "S19 (2016 eye globe) is an indexed full-text snippet from a paywalled article; it is a dated historical benchmark, not a current quote.",
+            "S20 (Colab signup pricing) is an official login-gated page; its plan prices and 90-day expiry are from the official public search-result snippet only.",
+            "S21 (Google AI plans) was re-fetched, but the Google AI Plus $4.99/50-unit price is region-dependent and was not visible on the rendered page; it is retained only as a caveated official indexed snippet.",
+            "S22/S23 (Colab FAQ and Enterprise pricing) are public official pages; Enterprise per-hour rates are not consumer compute-unit rates.",
             "Public assay, histology and animal rates are facility proxies, not BACE2-specific CRO quotes.",
             "No FX conversion is performed; USD, EUR and JPY remain separate.",
         ],
@@ -546,11 +559,15 @@ def compute_ledger(policy: dict[str, Any]) -> dict[str, Any]:
             "hardware_guaranteed": False,
             "no_actual_usage_rows_without_separate_execution_authorization": True,
             "purchase_requires_separate_owner_action": True,
+            "caps_status": "internal_program_policy_not_google_terms",
+            "reserve_and_retry_caps_are_internal_program_policy": True,
+            "not_google_terms": True,
         },
         "notes": [
             "The ledger is intentionally empty: no sessions, purchases or usage rows exist.",
             "Compute units expire after 90 days and are nonrefundable and nontransferable.",
             "Runtime burn rates are not published; no runtime cost or unit forecast is made.",
+            "The 15% or >=20 unit reserve, CPU retry multiplier <=1.15 and GPU retry multiplier <=1.5 are internal program policy, not Google terms.",
             "Colab credits authorization does not loosen model licenses, hosted-inference limits or scientific gates.",
         ],
     }
@@ -573,7 +590,7 @@ def report_markdown(policy: dict[str, Any], stage_totals: dict[str, Any], source
     lines.append("")
     lines.append("## Research input and validation")
     lines.append("")
-    lines.append("Four Exa research agents reviewed 836 result slots (180 synthesis/procurement, 240 biochemical/cellular, 306 tissue/animal, 110 Colab). Those slots were treated as leads only. Every source cited below was re-fetched with public read-only retrieval, except the Wave23 historical baseline pin (retained by its exact receipt hash) and the 2016 eye-globe paper, whose full text is paywalled but whose abstract and indexed cost sentence were retrieved. Unvalidated leads were omitted rather than converted into prices.")
+    lines.append("The orchestrator's four research-agent summaries reported 836 reviewed result slots (180 synthesis/procurement, 240 biochemical/cellular, 306 tissue/animal, 110 Colab). These are research leads, not independently validated sources and not a source count. Every source cited below was re-fetched or retrieved as a public snippet; the exact validation level is recorded per source in `source_register.json`. Exceptions are the Wave23 historical baseline pin (retained by its exact receipt hash), the 2016 eye-globe paper (paywalled full text; abstract plus indexed cost sentence retrieved), and S20 Colab signup pricing (official page is login-gated; public official snippet only). Unvalidated leads were omitted rather than converted into prices.")
     lines.append("")
     lines.append(f"Cited sources: {source_reg['counts']['sources_cited']}; revalidated public sources: {source_reg['counts']['revalidated_public_sources']}; limited-validation sources: {source_reg['counts']['limited_validation_sources']}; historical baseline pins: {source_reg['counts']['historical_baseline_pins']}.")
     lines.append("")
@@ -613,16 +630,16 @@ def report_markdown(policy: dict[str, Any], stage_totals: dict[str, Any], source
     lines.append("")
     lines.append("| Item | Status | Amount | Currency | Unit | Source |")
     lines.append("| --- | --- | ---: | --- | --- | --- |")
-    for cid in ("C041", "C043", "C045", "C046", "C048", "C050", "C052", "C054", "C055", "C056", "C057"):
+    for cid in ("C041", "C043", "C045", "C046", "C048", "C073", "C074", "C075", "C076", "C050", "C052", "C054", "C055", "C056", "C057"):
         row = cost_map[cid]
         amount = "" if row["low"] is None else fmt(row["low"], row.get("currency"))
         lines.append(f"| {row['item']} | {row['status']} | {amount} | {row.get('currency') or ''} | {row['unit']} | {';'.join(row['source_ids']) or 'none'} |")
     lines.append("")
-    lines.append("Animal work is not ready or authorized. The 2016 $400/globe figure is a historical invoice-based benchmark with itemized donor costs in the paywalled article; it is not a current eye-bank quote. Current iris-only donor tissue and custom iris stromal melanocyte isolation remain quote-only. No full animal study is designed and no all-in animal total is given.")
+    lines.append("Animal work is not ready or authorized. The UNT intraocular injection ($100), PERG/VEP rat and mouse ($250 each) and greater-than-weekly IOP ($100) rates are present on the source page but deliberately excluded from the current scoped subtotal. The 2016 $400/globe figure is a historical invoice-based benchmark with itemized donor costs in the paywalled article; it is not a current eye-bank quote. Current iris-only donor tissue and custom iris stromal melanocyte isolation remain quote-only. No full animal study is designed and no all-in animal total is given.")
     lines.append("")
     lines.append("## Compute credit ledger")
     lines.append("")
-    lines.append("The ledger is empty: `sessions=[]`, `purchases=[]`, `actual_usage_rows=0`, `units_purchased=0`, `units_consumed=0`. Published plan prices are recorded in the cost register only as reference plan prices, not as spend or usage. Colab does not publish runtime burn rates and does not guarantee hardware. Caps: 15% or at least 20 units reserve; CPU retry multiplier <= 1.15; GPU retry multiplier <= 1.5; no runtime cost forecast; purchases require separate owner action.")
+    lines.append("The ledger is empty: `sessions=[]`, `purchases=[]`, `actual_usage_rows=0`, `units_purchased=0`, `units_consumed=0`. Published plan prices are recorded in the cost register only as reference plan prices, not as spend or usage. Colab does not publish runtime burn rates and does not guarantee hardware. The 15% or at least 20 unit reserve, CPU retry multiplier <= 1.15 and GPU retry multiplier <= 1.5 are internal program policy, not Google terms. The Google AI Plus $4.99/50-unit price is region-dependent and was not visible on the rendered official page; it is retained only as a caveated official indexed snippet. No runtime cost forecast is made; purchases require separate owner action.")
     lines.append("")
     lines.append("## Stage totals")
     lines.append("")
@@ -699,10 +716,12 @@ def verification_metadata(policy: dict[str, Any], source_reg: dict[str, Any]) ->
             "changed_scientific_gate",
             "removed_quote_only_gap",
             "changed_colab_cap",
+            "fabricated_report_price",
+            "duplicate_stage_component",
         ],
         "verification_boundaries": [
             "No generator import in the verifier's semantic checks.",
-            "Policy and receipt hashes are recomputed from bytes.",
+            "Policy, planning-report and receipt hashes are recomputed from bytes.",
             "Historical Wave22-25 receipt hashes are recomputed and compared to pins.",
             "The receipt pin is checked before other checks when supplied.",
             "Mutation tests run on an isolated temporary copy and must fail closed.",

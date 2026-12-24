@@ -490,7 +490,7 @@
         "all_in": false,
         "basis": "Sum of directly priced components in one currency.",
         "caveats": [
-          "Anesthesia, fundus imaging and eye dissection only; ERG, IOP, intravitreal and housing are unpriced."
+          "Anesthesia, fundus imaging and eye dissection only; intraocular injection, PERG/VEP and greater-than-weekly IOP are priced in the register but excluded from this scoped bundle; housing is unpriced."
         ],
         "currency": "USD",
         "execution_authorized": false,
@@ -621,6 +621,7 @@
   },
   "near_term_view": {
     "all_in_total": null,
+    "amount_basis": "referenced_stage_total_low",
     "currency": "USD",
     "items": [
       {
@@ -650,7 +651,7 @@
       }
     ],
     "note": "Do not add these items: they are alternative scopes. Tax, duty, consumables, labor, repeats, BACE-specific validation, custom iris isolation, current donor tissue and animal study specifics remain unpriced.",
-    "purpose": "Minimal planning view only; items are alternative scopes and are not additive."
+    "purpose": "Minimal planning view only; items are alternative scopes and are not additive. Each amount is the low value of the referenced stage total."
   },
   "schema": "reversible-iris-color-change/program-cost-stage-totals/1",
   "unpriced_stage_totals": [

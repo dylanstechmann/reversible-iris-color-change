@@ -75,13 +75,16 @@
   "branch": "wave26-program-cost-planning-2026-12-24",
   "compute_credit_caps": {
     "actual_usage_rows": 0,
+    "caps_status": "internal_program_policy_not_google_terms",
     "cpu_retry_multiplier_max": 1.15,
     "gpu_retry_multiplier_max": 1.5,
     "hardware_guaranteed": false,
     "max_monthly_units": null,
     "max_session_units": null,
     "measured_balance_delta_required": true,
+    "not_google_terms": true,
     "purchases": 0,
+    "reserve_and_retry_caps_are_internal_program_policy": true,
     "reserve_fraction": 0.15,
     "reserve_min_units": 20,
     "runtime_cost_forecast_allowed": false,
@@ -1544,6 +1547,90 @@
       "stage": "compute_plan_prices",
       "status": "observed_public_price",
       "unit": "per month with 2,000 compute units"
+    },
+    {
+      "category": "procedure",
+      "caveats": [
+        "Priced but deliberately excluded from the current scoped subtotal.",
+        "Not a study design."
+      ],
+      "cost_id": "C073",
+      "currency": "USD",
+      "high": 100.0,
+      "included_in_all_in": false,
+      "item": "UNT intraocular injection",
+      "low": 100.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Animal work is not authorized; future IACUC and institutional approval required.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal"
+    },
+    {
+      "category": "procedure",
+      "caveats": [
+        "Priced but deliberately excluded from the current scoped subtotal.",
+        "Not a study design."
+      ],
+      "cost_id": "C074",
+      "currency": "USD",
+      "high": 250.0,
+      "included_in_all_in": false,
+      "item": "UNT PERG/VEP in rat, including baseline and one testing session",
+      "low": 250.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Animal work is not authorized; future IACUC and institutional approval required.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal"
+    },
+    {
+      "category": "procedure",
+      "caveats": [
+        "Priced but deliberately excluded from the current scoped subtotal.",
+        "Not a study design."
+      ],
+      "cost_id": "C075",
+      "currency": "USD",
+      "high": 250.0,
+      "included_in_all_in": false,
+      "item": "UNT PERG/VEP in mouse, including baseline and one testing session",
+      "low": 250.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Animal work is not authorized; future IACUC and institutional approval required.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal"
+    },
+    {
+      "category": "procedure",
+      "caveats": [
+        "Priced but deliberately excluded from the current scoped subtotal.",
+        "Not a study design."
+      ],
+      "cost_id": "C076",
+      "currency": "USD",
+      "high": 100.0,
+      "included_in_all_in": false,
+      "item": "UNT greater-than-weekly IOP measurement",
+      "low": 100.0,
+      "price_year": 2026,
+      "purchaser_restriction": "Animal work is not authorized; future IACUC and institutional approval required.",
+      "source_ids": [
+        "S03"
+      ],
+      "stage": "animal_future",
+      "status": "observed_public_price",
+      "unit": "per animal measurement beyond weekly"
     }
   ],
   "date": "2026-12-24",
@@ -1626,10 +1713,10 @@
       "outcome": "not_confirmed_quote_only"
     },
     {
-      "action": "Used only confirmed per-procedure rates; marked the rest unpriced.",
-      "lead": "UNT intravitreal $100, ERG $250, IOP extra $100",
-      "observed": "The retrieved UNT page lists anesthesia, imaging, eye dissection and IHC, but not those three line items.",
-      "outcome": "not_confirmed_omitted"
+      "action": "Added the confirmed rates to the cost register but excluded them from the current scoped subtotal; no nonconfirmation claim is made.",
+      "lead": "UNT intraocular injection $100, PERG/VEP $250, greater-than-weekly IOP $100",
+      "observed": "The retrieved UNT page lists intraocular injection $100, PERG/VEP in rat and mouse $250 each, and greater-than-weekly IOP measurement $100.",
+      "outcome": "confirmed_but_excluded_from_scoped_subtotal"
     },
     {
       "action": "Omitted the Arizona IACUC fee; used Purdue's published protocol/IACUC service fee as a unit example.",
@@ -1664,6 +1751,7 @@
     "C063",
     "C064"
   ],
+  "planning_report_sha256": "2faac92752b79bff2b8945da9175fbc74c5b9daae28c22dff7f640fa71b9661d",
   "price_status_definitions": {
     "dated_planning_range": "A historical or dated price used only as a planning range; it is not a current quote and its year is recorded.",
     "inferred_arithmetic": "Arithmetic derived from observed public prices, with the multiplier and basis disclosed; it is not a quote.",
@@ -1674,8 +1762,8 @@
   "research_input": {
     "biochemical_cellular_result_slots": 240,
     "colab_result_slots": 110,
-    "note": "These are reviewed search-result slots from four Exa research agents, not validated sources. Only sources explicitly re-fetched and listed in source_register.json are cited.",
-    "source": "user_supplied_research_log_summary",
+    "note": "These are reviewed search-result slots reported by the orchestrator's four research-agent summaries, not independently validated sources. They are leads only; every cited source is separately listed and validated in source_register.json.",
+    "source": "orchestrator_provided_four_research_agent_summaries",
     "synthesis_procurement_result_slots": 180,
     "tissue_animal_result_slots": 306,
     "total_reviewed_result_slots": 836,
@@ -1737,9 +1825,9 @@
     {
       "access_date": "2026-12-24",
       "currency": "USD",
-      "evidence_quote": "Baseline cost examples: 1.0 gram $2,465; 2.5 grams $3,664; 5.0 grams $5,661; 7.5 grams $7,658; 10 grams $9,656. The same page lists animal anesthesia $30, fundus imaging $150 and eye dissection $50.",
-      "limitations": "Not a BACE inhibitor quote; no intravitreal, ERG or IOP line item was present on the retrieved page.",
-      "notes": "Synthesis estimate includes stated reagents, technician baseline and faculty review; animal procedures are public unit rates, not an authorized study design.",
+      "evidence_quote": "Baseline cost examples: 1.0 gram $2,465; 2.5 grams $3,664; 5.0 grams $5,661; 7.5 grams $7,658; 10 grams $9,656. The page also lists animal anesthesia $30, fundus imaging $150, eye dissection $50, intraocular injection $100, PERG/VEP in rat $250, PERG/VEP in mouse $250 and greater-than-weekly IOP measurement $100.",
+      "limitations": "Not a BACE inhibitor quote; the listed intraocular injection, PERG/VEP and greater-than-weekly IOP rates are present but deliberately excluded from the current scoped subtotal; no animal study is authorized.",
+      "notes": "Synthesis estimate includes stated reagents, technician baseline and faculty review; animal procedures are public unit rates, not an authorized study design. Intraocular injection, PERG/VEP and greater-than-weekly IOP are priced in the register but excluded from the current scoped subtotal.",
       "price_year": 2026,
       "publisher": "University of North Texas Health Science Center College of Pharmacy",
       "retrieval_method": "public read-only page retrieval",
@@ -2007,12 +2095,12 @@
     {
       "access_date": "2026-12-24",
       "currency": "USD",
-      "evidence_quote": "Google AI Plus $4.99/month with 50 compute units/month; Google AI Pro $19.99/month with 200 compute units/month; Google AI Ultra $99.99/month with 1,000 compute units/month and $199.99/month with 2,000 compute units/month. Hardware remains subject to availability.",
-      "limitations": "Regional pricing and eligibility can vary; no plan was purchased.",
-      "notes": "Eligible paid Google AI plans include Colab compute units; benefits are not included in storage-only Google One plans.",
+      "evidence_quote": "Google AI Pro $19.99/month with 200 compute units/month; Google AI Ultra $99.99/month with 1,000 compute units/month and $199.99/month with 2,000 compute units/month. Google AI Plus is listed at $4.99/month with 50 compute units in an indexed official snippet, but the rendered page did not expose that price at retrieval.",
+      "limitations": "Regional pricing and eligibility can vary; the Google AI Plus price is an indexed official snippet only, not a rendered-page confirmation; no plan was purchased.",
+      "notes": "Eligible paid Google AI plans include Colab compute units; benefits are not included in storage-only Google One plans. The Google AI Plus price is region-dependent and was not independently visible on the rendered page.",
       "price_year": 2026,
       "publisher": "Google One",
-      "retrieval_method": "public official page retrieval plus indexed price snippet",
+      "retrieval_method": "public official page retrieval plus indexed official price snippet; the Google AI Plus price was not visible on the rendered page at retrieval",
       "source_id": "S21",
       "source_type": "official_compute_pricing",
       "title": "Google AI plans with Cloud Storage",
@@ -2446,7 +2534,7 @@
       "aggregation": "sum",
       "all_in": false,
       "caveats": [
-        "Anesthesia, fundus imaging and eye dissection only; ERG, IOP, intravitreal and housing are unpriced."
+        "Anesthesia, fundus imaging and eye dissection only; intraocular injection, PERG/VEP and greater-than-weekly IOP are priced in the register but excluded from this scoped bundle; housing is unpriced."
       ],
       "components": [
         "C045",
