@@ -1,0 +1,678 @@
+{
+  "access_date": "2026-12-24",
+  "all_in_program_total": null,
+  "all_in_program_total_reason": "No all-in total is reported: currencies are not converted, alternative scopes are not added, and quote-only or not-estimated gaps (tax, duty, consumables, labor, repeats, BACE-specific assay development, custom iris isolation, current donor tissue and animal study specifics) remain unpriced.",
+  "currency_groups": {
+    "EUR": [
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Taxes excluded; commercial projects pay x2; no USD conversion."
+        ],
+        "currency": "EUR",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 8370.0,
+        "included_cost_ids": [
+          "C026",
+          "C027"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "CeMM assay development plus adaptation",
+        "low": 8370.0,
+        "stage": "assay",
+        "stage_total_id": "ST17"
+      }
+    ],
+    "JPY": [
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Skin model, not iris; tax excluded; no USD conversion."
+        ],
+        "currency": "JPY",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 474000.0,
+        "included_cost_ids": [
+          "C037",
+          "C039"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "MelanoDerm 24-tissue kit plus delivery, Asian donor",
+        "low": 474000.0,
+        "stage": "cell_models_3d",
+        "stage_total_id": "ST19"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Skin model, not iris; tax excluded; no USD conversion."
+        ],
+        "currency": "JPY",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 476000.0,
+        "included_cost_ids": [
+          "C038",
+          "C039"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "MelanoDerm 24-tissue kit plus delivery, Black donor",
+        "low": 476000.0,
+        "stage": "cell_models_3d",
+        "stage_total_id": "ST20"
+      }
+    ],
+    "USD": [
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Historical Wave23 baseline; excludes tax, duty and compound6."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 312.0,
+        "included_cost_ids": [
+          "C001"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "Initial three-compound chemical subtotal",
+        "low": 312.0,
+        "stage": "procurement_baseline",
+        "stage_total_id": "ST01"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Excludes plates, shipping, tax and duty."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 1138.0,
+        "included_cost_ids": [
+          "C002"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "BACE2-only reagent catalog subtotal",
+        "low": 1138.0,
+        "stage": "procurement_baseline",
+        "stage_total_id": "ST02"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Excludes plates, shipping, tax and duty."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 1750.0,
+        "included_cost_ids": [
+          "C003"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "Matched BACE1+BACE2 reagent catalog subtotal",
+        "low": 1750.0,
+        "stage": "procurement_baseline",
+        "stage_total_id": "ST03"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Identity, COA and shipping unresolved."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 1142.9,
+        "included_cost_ids": [
+          "C004"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "Compound6 minimum exact list price",
+        "low": 1142.9,
+        "stage": "procurement_baseline",
+        "stage_total_id": "ST04"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Non-matched readout; shipping and tax excluded."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 555.0,
+        "included_cost_ids": [
+          "C005"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "BPS 71656 BACE1 kit alternative",
+        "low": 555.0,
+        "stage": "procurement_baseline",
+        "stage_total_id": "ST05"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Public academic example; not a BACE quote."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 2465.0,
+        "included_cost_ids": [
+          "C007"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "One reference synthesis, UNT 1.0 g academic example",
+        "low": 2465.0,
+        "stage": "synthesis",
+        "stage_total_id": "ST06"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Public academic example; not a BACE quote."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 3664.0,
+        "included_cost_ids": [
+          "C008"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "One reference synthesis, UNT 2.5 g academic example",
+        "low": 3664.0,
+        "stage": "synthesis",
+        "stage_total_id": "ST07"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Excludes starting materials and special reagents."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 2985.0,
+        "included_cost_ids": [
+          "C006"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "One reference synthesis, UTHSC 5-step 20-50 mg example",
+        "low": 2985.0,
+        "stage": "synthesis",
+        "stage_total_id": "ST08"
+      },
+      {
+        "additive": false,
+        "all_in": false,
+        "basis": "Minimum low and maximum high across mutually alternative public examples; not a sum.",
+        "caveats": [
+          "Range across two UNT public scale examples; not a sum."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 3664.0,
+        "included_cost_ids": [
+          "C007",
+          "C008"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "range_envelope",
+        "label": "One reference synthesis academic envelope",
+        "low": 2465.0,
+        "stage": "synthesis",
+        "stage_total_id": "ST09"
+      },
+      {
+        "additive": false,
+        "all_in": false,
+        "basis": "Inferred arithmetic: 24 x the lowest and highest public per-compound examples; not a quote.",
+        "caveats": [
+          "Inferred arithmetic only; not a quote or commercial envelope."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 87936.0,
+        "included_cost_ids": [
+          "C007",
+          "C008"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "inferred_arithmetic",
+        "label": "24-compound library inferred from public academic examples",
+        "low": 59160.0,
+        "stage": "synthesis",
+        "stage_total_id": "ST10"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Consumables and reagents excluded."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 2800.0,
+        "included_cost_ids": [
+          "C020",
+          "C021"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "MSK assay optimization plus data analysis",
+        "low": 2800.0,
+        "stage": "assay",
+        "stage_total_id": "ST11"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "F&A separate; BACE2 feasibility not established."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 9812.0,
+        "included_cost_ids": [
+          "C013",
+          "C015"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "ICCB academic setup plus first 5k wells",
+        "low": 9812.0,
+        "stage": "assay",
+        "stage_total_id": "ST12"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "F&A separate; BACE2 feasibility not established."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 22078.0,
+        "included_cost_ids": [
+          "C014",
+          "C016"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "ICCB industry setup plus first 5k wells",
+        "low": 22078.0,
+        "stage": "assay",
+        "stage_total_id": "ST13"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Inferred arithmetic: 4 x the published unit price; not a quote.",
+        "caveats": [
+          "Assumes four plates and a validated customer assay."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 8000.0,
+        "included_cost_ids": [
+          "C018"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "unit_times_count",
+        "label": "TAMU four 384-well plates, academic customer assay",
+        "low": 8000.0,
+        "stage": "assay",
+        "stage_total_id": "ST14"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Fixed priced setup plus 1536 x the published unit price; not a quote.",
+        "caveats": [
+          "Assumes 4 x 384 wells; external rate and BACE2 feasibility require inquiry."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 13840.0,
+        "included_cost_ids": [
+          "C011",
+          "C012"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "fixed_plus_unit",
+        "label": "OSU setup plus four 384-well plates",
+        "low": 13840.0,
+        "stage": "assay",
+        "stage_total_id": "ST15"
+      },
+      {
+        "additive": false,
+        "all_in": false,
+        "basis": "Minimum low and maximum high across mutually alternative stage scenarios; not a sum.",
+        "caveats": [
+          "Range across facility scenarios, not a sum and not BACE2-specific."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 22078.0,
+        "included_cost_ids": [],
+        "included_stage_total_ids": [
+          "ST11",
+          "ST13"
+        ],
+        "kind": "range_envelope",
+        "label": "Assay single-facility proxy envelope",
+        "low": 2800.0,
+        "stage": "assay",
+        "stage_total_id": "ST16"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Illustrative bundle: iris pigment epithelium, iris fibroblasts, epidermal melanocytes and one PMEL ELISA kit; not iris stromal melanocytes and not a full experiment."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "high": 2841.2,
+        "included_cost_ids": [
+          "C032",
+          "C033",
+          "C034",
+          "C036"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "One-vial cell and PMEL readout bundle",
+        "low": 2841.2,
+        "stage": "cell_models",
+        "stage_total_id": "ST18"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Per animal plus one protocol service; not a study total; IACUC and institutional approval required."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "animal_not_ready_not_authorized",
+        "high": 5106.13,
+        "included_cost_ids": [
+          "C041",
+          "C043"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "Purdue rodent study plus protocol, nonprofit unit scenario",
+        "low": 5106.13,
+        "stage": "animal_future",
+        "stage_total_id": "ST21"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Per animal plus one protocol service; not a study total."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "animal_not_ready_not_authorized",
+        "high": 5756.59,
+        "included_cost_ids": [
+          "C042",
+          "C044"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "Purdue rodent study plus protocol, for-profit unit scenario",
+        "low": 5756.59,
+        "stage": "animal_future",
+        "stage_total_id": "ST22"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "Anesthesia, fundus imaging and eye dissection only; ERG, IOP, intravitreal and housing are unpriced."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "animal_not_ready_not_authorized",
+        "high": 230.0,
+        "included_cost_ids": [
+          "C045",
+          "C046",
+          "C048"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "UNT selected eye procedure bundle",
+        "low": 230.0,
+        "stage": "animal_future",
+        "stage_total_id": "ST23"
+      },
+      {
+        "additive": true,
+        "all_in": false,
+        "basis": "Sum of directly priced components in one currency.",
+        "caveats": [
+          "2016 historical benchmark, not current; current tissue quote-only."
+        ],
+        "currency": "USD",
+        "execution_authorized": false,
+        "gate": "planning_only_no_tissue_request",
+        "high": 400.0,
+        "included_cost_ids": [
+          "C054"
+        ],
+        "included_stage_total_ids": [],
+        "kind": "subtotal",
+        "label": "2016 historical research globe benchmark",
+        "low": 400.0,
+        "stage": "tissue_future",
+        "stage_total_id": "ST25"
+      }
+    ]
+  },
+  "date": "2026-12-24",
+  "forbidden_sums": {
+    "alternative_subtotals_added": false,
+    "quote_only_as_zero": false,
+    "runtime_cost_forecast": false,
+    "usd_plus_eur": false,
+    "usd_plus_jpy": false
+  },
+  "full_program_view": {
+    "all_in_total": null,
+    "purpose": "Stage-gated planning view; no stage is execution-authorized.",
+    "stages": [
+      {
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "stage": "procurement_baseline",
+        "stage_total_ids": [
+          "ST01",
+          "ST02",
+          "ST03",
+          "ST04",
+          "ST05"
+        ]
+      },
+      {
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "stage": "synthesis",
+        "stage_total_ids": [
+          "ST06",
+          "ST07",
+          "ST08",
+          "ST09",
+          "ST10"
+        ]
+      },
+      {
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "stage": "assay",
+        "stage_total_ids": [
+          "ST11",
+          "ST12",
+          "ST13",
+          "ST14",
+          "ST15",
+          "ST16",
+          "ST17"
+        ]
+      },
+      {
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "stage": "cell_models",
+        "stage_total_ids": [
+          "ST18"
+        ]
+      },
+      {
+        "execution_authorized": false,
+        "gate": "planning_only_no_order",
+        "stage": "cell_models_3d",
+        "stage_total_ids": [
+          "ST19",
+          "ST20"
+        ]
+      },
+      {
+        "execution_authorized": false,
+        "gate": "animal_not_ready_not_authorized",
+        "stage": "animal_future",
+        "stage_total_ids": [
+          "ST21",
+          "ST22",
+          "ST23",
+          "ST24"
+        ]
+      },
+      {
+        "execution_authorized": false,
+        "gate": "planning_only_no_tissue_request",
+        "stage": "tissue_future",
+        "stage_total_ids": [
+          "ST25"
+        ]
+      }
+    ]
+  },
+  "near_term_view": {
+    "all_in_total": null,
+    "currency": "USD",
+    "items": [
+      {
+        "amount": 312.0,
+        "label": "Wave23 initial three-compound chemical subtotal",
+        "stage_total_id": "ST01"
+      },
+      {
+        "amount": 1750.0,
+        "label": "Wave23 matched BACE1+BACE2 reagent catalog",
+        "stage_total_id": "ST03"
+      },
+      {
+        "amount": 2465.0,
+        "label": "One reference synthesis, academic 1 g",
+        "stage_total_id": "ST06"
+      },
+      {
+        "amount": 2800.0,
+        "label": "MSK assay optimization plus data analysis",
+        "stage_total_id": "ST11"
+      },
+      {
+        "amount": 2841.2,
+        "label": "One-vial cell and PMEL readout bundle",
+        "stage_total_id": "ST18"
+      }
+    ],
+    "note": "Do not add these items: they are alternative scopes. Tax, duty, consumables, labor, repeats, BACE-specific validation, custom iris isolation, current donor tissue and animal study specifics remain unpriced.",
+    "purpose": "Minimal planning view only; items are alternative scopes and are not additive."
+  },
+  "schema": "reversible-iris-color-change/program-cost-stage-totals/1",
+  "unpriced_stage_totals": [
+    {
+      "additive": false,
+      "all_in": false,
+      "basis": "Explicit not-estimated gap; not treated as zero.",
+      "caveats": [
+        "No study design; no false all-in animal total."
+      ],
+      "currency": null,
+      "execution_authorized": false,
+      "gate": "animal_not_ready_not_authorized",
+      "high": null,
+      "included_cost_ids": [],
+      "included_stage_total_ids": [],
+      "kind": "not_estimated",
+      "label": "Full animal study",
+      "low": null,
+      "stage": "animal_future",
+      "stage_total_id": "ST24"
+    }
+  ],
+  "wave": 26
+}

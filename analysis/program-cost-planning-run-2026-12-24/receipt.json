@@ -1,0 +1,242 @@
+{
+  "access_date": "2026-12-24",
+  "authorization": {
+    "action_counts": {
+      "actual_spend_usd": 0,
+      "animal_work": 0,
+      "colab_jobs": 0,
+      "credit_purchases": 0,
+      "experiments": 0,
+      "purchases": 0,
+      "vendor_contacts": 0
+    },
+    "animal_ready": false,
+    "animal_work_authorized": false,
+    "authorization_change_date": "2026-12-24",
+    "automatic_vendor_action_authorized": false,
+    "claim_flags": {
+      "animal_ready": false,
+      "clinical": false,
+      "hosted_model_inference": false
+    },
+    "clinical_claim_authorized": false,
+    "colab_actual_usage_authorized_in_this_wave": false,
+    "colab_compute_credits_authorized": true,
+    "colab_compute_credits_authorized_for": [
+      "future_computational_work"
+    ],
+    "colab_credit_purchase_authorized": false,
+    "contract_authorized": false,
+    "external_order_authorized": false,
+    "hosted_model_inference_authorized": false,
+    "iacuc_submission_authorized": false,
+    "institutional_requirements_ignored_for": [
+      "planning",
+      "computational_design",
+      "cost_research"
+    ],
+    "institutional_requirements_ignored_for_planning_only": true,
+    "institutional_requirements_remain_relevant_for": [
+      "execution",
+      "purchasing",
+      "vendor_orders",
+      "tissue_acquisition",
+      "IRB",
+      "IACUC",
+      "wet_lab",
+      "animal_work"
+    ],
+    "institutional_requirements_remain_relevant_for_execution": true,
+    "irb_submission_authorized": false,
+    "not_authorized": [
+      "purchases",
+      "contracts",
+      "vendor contact",
+      "external orders",
+      "credit purchases",
+      "tissue acquisition",
+      "IRB submissions",
+      "IACUC submissions",
+      "wet-lab work",
+      "animal work",
+      "scientific gate bypass",
+      "hosted model inference",
+      "clinical claims"
+    ],
+    "purchase_authorized": false,
+    "scientific_gate_bypass_authorized": false,
+    "scientific_gate_unchanged": true,
+    "tissue_acquisition_authorized": false,
+    "vendor_contact_authorized": false,
+    "vendor_purchaser_restrictions_remain_in_force": true,
+    "wet_lab_authorized": false
+  },
+  "base_commit": "e5267badd6ac436510984e2866774eb6573fd398",
+  "branch": "wave26-program-cost-planning-2026-12-24",
+  "claim_flags": {
+    "actual_spend_usd": 0,
+    "animal_ready": false,
+    "animal_work": 0,
+    "clinical": false,
+    "colab_jobs": 0,
+    "credit_purchases": 0,
+    "experiments": 0,
+    "hosted_model_inference": false,
+    "purchases": 0,
+    "vendor_contacts": 0
+  },
+  "counts": {
+    "actual_spend_usd": 0,
+    "animal_work": 0,
+    "colab_jobs": 0,
+    "cost_items": 72,
+    "credit_purchases": 0,
+    "dated_planning_range_items": 1,
+    "experiments": 0,
+    "historical_baseline_pins": 1,
+    "inferred_arithmetic_items": 1,
+    "limited_validation_sources": 1,
+    "missing_cost_items": 12,
+    "not_estimated_items": 6,
+    "observed_public_price_items": 58,
+    "purchases": 0,
+    "quote_only_items": 6,
+    "revalidated_public_sources": 21,
+    "sources_cited": 23,
+    "stage_totals": 24,
+    "unpriced_stage_totals": 1,
+    "vendor_contacts": 0
+  },
+  "date": "2026-12-24",
+  "deterministic_regeneration": {
+    "canonical_serialization": {
+      "csv": "lineterminator=\\n, UTF-8, fixed header order",
+      "json": "indent=2, sort_keys=True, UTF-8, trailing newline",
+      "markdown": "UTF-8, LF, no wall-clock fields"
+    },
+    "command": "python3 -B analysis/run_program_cost_planning.py --out-dir analysis/program-cost-planning-run-2026-12-24",
+    "verified_by": "python3 -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 <pinned> --mutation-tests --json"
+  },
+  "expected_file_inventory": [
+    "authorization_scope.json",
+    "compute_credit_ledger.json",
+    "cost_register.csv",
+    "cost_register.json",
+    "planning_report.md",
+    "receipt.json",
+    "source_register.json",
+    "stage_totals.json",
+    "verification_metadata.json"
+  ],
+  "historical_preservation": {
+    "pins": {
+      "wave22_receipt": {
+        "path": "analysis/bace-compound-triage-run-2026-12-22/receipt.json",
+        "sha256": "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
+      },
+      "wave23_readiness_packet": {
+        "path": "analysis/bace-assay-readiness-run-2026-12-22/readiness_packet.md",
+        "sha256": "f6d14d8cdd18a8d638144dba546720c229a48dcaba13d24d978e9703e64bbc13"
+      },
+      "wave23_receipt": {
+        "path": "analysis/bace-assay-readiness-run-2026-12-22/receipt.json",
+        "sha256": "f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182"
+      },
+      "wave24_receipt": {
+        "path": "research/bace2-pmel-prior-art-2026-12-22/receipt.json",
+        "sha256": "3d5c1261c53d7957192b0e461bd095068497e8b26a5a4d89af334b015ba7fbae"
+      },
+      "wave24_review": {
+        "path": "research/bace2-pmel-prior-art-2026-12-22/PRIOR_ART_REVIEW.md",
+        "sha256": "1410f529aeffe529f59638f96bad70748a751178d67e74337a891e21d4c59f92"
+      },
+      "wave25_protocol": {
+        "path": "analysis/iris-reversal-power-run-2026-12-23/REVERSAL_POWER_PROTOCOL.md",
+        "sha256": "1dec3f4a46eb024c8ea20a0ee8cc01ef5d1e575dbe5c2f40f07a88f524d2a9e3"
+      },
+      "wave25_receipt": {
+        "path": "analysis/iris-reversal-power-run-2026-12-23/receipt.json",
+        "sha256": "bc06eae9b39e47a037f0102207b936bd50b99319c32d4116f700be1dcefbde1b"
+      }
+    },
+    "preserved_unchanged": true,
+    "unified_historical_counts_unchanged": true
+  },
+  "limitations": [
+    "Wave23 baseline prices are historical receipt pins, not Wave26 re-quotes; they remain the program baseline and were not replaced.",
+    "The 2016 eye-globe cost is an indexed full-text snippet from a paywalled article; it is a dated historical benchmark, not a current quote.",
+    "The Colab signup pricing page is login-gated; plan prices and 90-day expiry are from the official public search-result snippet and the public Google One page.",
+    "Public assay, histology and animal rates are facility proxies, not BACE2-specific CRO quotes.",
+    "No FX conversion is performed; USD, EUR and JPY remain separate."
+  ],
+  "outputs": {
+    "authorization_scope.json": {
+      "bytes": 2740,
+      "sha256": "67733d8e8afc47a744f42e3022161cfe8c23486521f9dc8a5df261872918e5e5"
+    },
+    "compute_credit_ledger.json": {
+      "bytes": 1850,
+      "sha256": "038d47f44dc21f731ab4d558866c92d6550702be15e4fe23f9ef5df4f034f6a2"
+    },
+    "cost_register.csv": {
+      "bytes": 20987,
+      "sha256": "abae0435b1f78740d881f093355e96e97fb3ba69b78dcbbe1418da7f16eb1f40"
+    },
+    "cost_register.json": {
+      "bytes": 45479,
+      "sha256": "468fb1b18a003e2cc6d3bda316ebef345eefb2f2f4b067d6ba3f981fe13095fb"
+    },
+    "planning_report.md": {
+      "bytes": 15673,
+      "sha256": "e0c929fbd30250ec3f8ef9199e9f972afc02d61d407938f409c7b85a07f1af01"
+    },
+    "source_register.json": {
+      "bytes": 23459,
+      "sha256": "3846460885df493b37e4ab2f59c7baef808d9cd89df884b90f127825f972b6fd"
+    },
+    "stage_totals.json": {
+      "bytes": 20573,
+      "sha256": "41af7db09c1e2f4b47b5a308668a64ee32b46008bf0a3c9f25ae5cf377375328"
+    },
+    "verification_metadata.json": {
+      "bytes": 3406,
+      "sha256": "7ad4490aa57bc1197d5bc4259846fed80a2abd25757d2db11a0e03f110e6917f"
+    }
+  },
+  "policy": "analysis/program-cost-planning-policy.json",
+  "policy_sha256": "bb4bdaaab7035bd2d90d037617f6e660e4320b2d8c95bd4acba696bea19222d1",
+  "research_input": {
+    "biochemical_cellular_result_slots": 240,
+    "colab_result_slots": 110,
+    "note": "These are reviewed search-result slots from four Exa research agents, not validated sources. Only sources explicitly re-fetched and listed in source_register.json are cited.",
+    "source": "user_supplied_research_log_summary",
+    "synthesis_procurement_result_slots": 180,
+    "tissue_animal_result_slots": 306,
+    "total_reviewed_result_slots": 836,
+    "treated_as_leads_only": true
+  },
+  "schema": "reversible-iris-color-change/program-cost-planning-receipt/1",
+  "scientific_gate": {
+    "additive_wave26_included_in_unified_numerical_wave_count": false,
+    "candidate_promotions": 0,
+    "eligible_receptor_states": 0,
+    "native_gate_cleared": false,
+    "scientific_gate_unchanged": true,
+    "unified_historical_counts": {
+      "outputs": 85,
+      "runs": 14,
+      "tracked_input_pins": 21
+    },
+    "unresolved_structural_blockers": 19,
+    "wave12_actual_native_runs": 0,
+    "wave12_planned_native_configurations": 80
+  },
+  "script": "analysis/run_program_cost_planning.py",
+  "script_sha256": "b0a39af4f51f75fa425807f184d935d6a25c6dce404fd6b4449487573bad89cf",
+  "status": "PROGRAM_COST_PLANNING_ONLY_NO_PURCHASE",
+  "verification_metadata": {
+    "path": "verification_metadata.json",
+    "sha256": "7ad4490aa57bc1197d5bc4259846fed80a2abd25757d2db11a0e03f110e6917f"
+  },
+  "wave": 26
+}
