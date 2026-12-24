@@ -36,6 +36,8 @@ jobs:
       - name: Install offline scientific dependencies
         run: |
           python -m pip install --only-binary=:all: numpy scipy rdkit
+      - name: Install exact Wave27 hashed offline-verification requirements
+        run: python -m pip install --no-deps --require-hashes -r analysis/wave27-colab-requirements.txt
       - name: Verify Wave receipts and explorer determinism
         run: python -B analysis/verify_wave_receipts.py --check-explorer
       - name: Stage static GitHub Pages bundle
