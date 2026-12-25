@@ -1,0 +1,714 @@
+{
+  "authorization": {
+    "adc_transport_is_gcp_execution": false,
+    "caps_compute_units": {
+      "audit": 0,
+      "contingency": 4,
+      "native": 20,
+      "operational_stop_at_cumulative": 45,
+      "reserve_floor": 20,
+      "retrieval_idle": 2,
+      "smoke": 1,
+      "total": 50
+    },
+    "category_for_stage": {
+      "audit": "audit",
+      "contingency": "contingency",
+      "final_reconciliation": null,
+      "native_chunk1": "native",
+      "native_chunk2": "native",
+      "native_chunk3": "native",
+      "post_run_balance": null,
+      "retrieval_idle": "retrieval_idle",
+      "smoke": "smoke"
+    },
+    "colab_cli_version": "0.8.1",
+    "compute_auth_transport": "colab --auth adc",
+    "compute_provider": "Google Colab",
+    "external_unattributed_readings": [
+      {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.85,
+        "disposition": "EXTERNAL_UNATTRIBUTED_NOT_WAVE28",
+        "label": "Wave27 final observed balance / prior Wave28 pinned start",
+        "observed_at_utc": "2026-12-25T06:51Z"
+      },
+      {
+        "active_assignments": 1,
+        "balance_compute_units": 2217.96,
+        "disposition": "EXTERNAL_UNATTRIBUTED_NOT_WAVE28",
+        "label": "Wave28 blocked preflight observation with foreign session active",
+        "observed_at_utc": "2026-12-25T08:06Z"
+      },
+      {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.78,
+        "disposition": "EXTERNAL_UNATTRIBUTED_NOT_WAVE28",
+        "label": "Wave28 blocked final observation after foreign session ended",
+        "observed_at_utc": "2026-12-25T08:18Z"
+      }
+    ],
+    "external_unattributed_usage_compute_units": 16.07,
+    "external_unattributed_usage_excluded_from_wave28_caps": true,
+    "fail_closed_conditions": [
+      "usage_unreadable",
+      "usage_missing",
+      "negative_delta",
+      "cap_exceeded",
+      "operational_stop_exceeded",
+      "reserve_floor_breach",
+      "active_assignment_remaining",
+      "smoke_missing_or_failed",
+      "aa_rebuild_hash_mismatch",
+      "local_atom_missing_or_moved",
+      "hash_mismatch",
+      "mode_count_mismatch",
+      "tool_hash_mismatch"
+    ],
+    "gcp_credits_or_apis_allowed": false,
+    "prohibited": [
+      "push",
+      "tag",
+      "pull_request",
+      "google_cloud_credits_or_apis",
+      "drive",
+      "hosted_inference",
+      "vendors",
+      "purchases",
+      "wet_lab",
+      "animal_work",
+      "upload"
+    ],
+    "rebaseline": {
+      "authorized_by_owner": true,
+      "caps_unchanged": true,
+      "external_unattributed_usage_compute_units": 16.07,
+      "external_unattributed_usage_excluded": true,
+      "fresh_start_balance_compute_units": 2217.78,
+      "previous_start_balance_compute_units": 2233.85,
+      "reason": "Foreign active Colab session and external account consumption reduced observed balance from 2233.85 to 2217.78 before any Wave28 remote job; fresh reading showed 0 active assignments and balance safely above caps/reserve floor. Caps remain total 50, operational stop 45, reserve floor 20 relative to the fresh baseline."
+    },
+    "required_stages": [
+      "smoke",
+      "native_chunk1",
+      "native_chunk2",
+      "native_chunk3",
+      "retrieval_idle",
+      "post_run_balance"
+    ],
+    "starting_usage": {
+      "active_assignments": 0,
+      "balance_compute_units": 2217.78,
+      "observed_at_utc": "2026-12-25T08:28:28Z",
+      "observed_by": "Fresh pre-smoke Colab usage reading after the foreign session ended; owner-authorized Wave28 rebaseline. Earlier 2233.85 -> 2217.96 -> 2217.78 change is EXTERNAL_UNATTRIBUTED_NOT_WAVE28 and is not Wave28 project consumption.",
+      "usage_rate_per_hour": 0.0
+    },
+    "usage_record_policy": "record raw before/after usage per stage and per native chunk plus post-run balance; never record raw account identifiers or tokens; wave27 observed usage is not used as a forecast",
+    "wave27_observed_usage_is_not_forecast": true
+  },
+  "base_commit": "349ea3a7a6a2459c4b684a8e8eea1c677beb0024",
+  "branch": "wave28-four-state-control-2026-12-25",
+  "claims": {
+    "affinity_or_selectivity_claim": false,
+    "altloc_averaging": false,
+    "altloc_union": false,
+    "animal_ready": false,
+    "candidate_2_pow_15_generation": false,
+    "candidate_docking_performed": false,
+    "candidate_promotion_allowed": false,
+    "clinical_claim": false,
+    "combinations_are_not_observed_global_conformers": true,
+    "human_use_claim": false,
+    "iris_efficacy_or_safety_claim": false,
+    "local_altloc_selector_coordinate_generation": false,
+    "local_altloc_selector_generated_coordinates": false,
+    "local_altloc_selector_sidechain_invention": false,
+    "native_gate_cleared": false,
+    "occupancy_rewritten_by_preparation": true,
+    "pdb2pqr_coordinate_rebuilding_performed": true,
+    "pdb2pqr_meeko_repairs_recorded": true,
+    "pdb2pqr_moved_retained_heavy_atoms_recorded": true,
+    "pdb2pqr_rebuilt_missing_heavy_atoms_recorded": true,
+    "ph7_single_protonation": true,
+    "preparation_repairs_disclosed": true,
+    "state_receptor_construction_performed": true,
+    "state_receptor_construction_scope": "AB, BA, BB state receptors only; AA reused from Wave27; AA rebuild only validates byte-identical smoke",
+    "vina_score_is_measured_affinity": false,
+    "waters_excluded": true,
+    "wave22_candidate_results_are_diagnostic": true
+  },
+  "date": "2026-12-25",
+  "dossier": {
+    "atomic_writes": true,
+    "content_hash_decisions_exclude_timestamps": true,
+    "deterministic_json": true,
+    "deterministic_regeneration_excludes": [
+      "live_colab_assignment_ids",
+      "live_balances",
+      "timestamps"
+    ],
+    "path": "analysis/bace-wave28-four-state-control-run-2026-12-25",
+    "required_paths": [
+      "policy.json",
+      "requirements.txt",
+      "run_manifest.json",
+      "run_usage.json",
+      "usage_receipts.json",
+      "colab_active_assignments.json",
+      "native_gate_status.json",
+      "receipt.json",
+      "reproduction_manifest.json",
+      "colab_stage.py",
+      "colab_stage_source_hash.txt",
+      "tool_source_hashes.json",
+      "selectors/wave28_selectors.json",
+      "colab_inputs/",
+      "native_controls/",
+      "native_pose_archive/"
+    ]
+  },
+  "inputs": {
+    "boxes": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/box_definitions.json",
+      "sha256": "043961d946738bba688aefa2e2854728bd6547ce9ce915ab0a4740f1d9d8c335"
+    },
+    "native_contact_report_7D5B": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/native-contact-reports/7D5B-native-contact-report.json",
+      "sha256": "3a9640fadd53692c04955b7e01edaff00a658a0ac28c418f9299a46aaa18ff8a"
+    },
+    "native_ligand_7D5B": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D5B_66F_native.pdbqt",
+      "sha256": "5eefe48709126e69eb5fb9ddcc49531e337a5f80ac582c9a0941b08d5ceb0560"
+    },
+    "raw_cif_7D5B": {
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif",
+      "sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f"
+    },
+    "reference_json_7D5B": {
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.json",
+      "sha256": "044c13e7b9824f8deb0217b3b2d683e4bf60b5e502a6d0bf7c04f2ca3d3f49bd"
+    },
+    "reference_sdf_7D5B": {
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.sdf",
+      "sha256": "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037"
+    },
+    "wave20_local_state_geometry": {
+      "path": "analysis/bace2-experimental-state-geometry-run-2026-12-21/local_state_geometry.json",
+      "sha256": "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c"
+    },
+    "wave22_compound_triage_script": {
+      "path": "analysis/run_bace_compound_triage.py",
+      "sha256": "9dd70a98c71653aac5e17eb0177ecddf96f3dca61db326fea2cea2714bc0603a"
+    },
+    "wave22_policy": {
+      "path": "analysis/bace-compound-triage-policy.json",
+      "sha256": "8d8493433348fab87838e70a4f9e8dbd4d2520e91822311f61b8a0f6abc51e49"
+    },
+    "wave22_receipt": {
+      "path": "analysis/bace-compound-triage-run-2026-12-22/receipt.json",
+      "sha256": "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
+    },
+    "wave26_receipt": {
+      "path": "analysis/program-cost-planning-run-2026-12-24/receipt.json",
+      "sha256": "bb72bb525db382b6097bbacbe08a3812bf452b4fe2b89639e06d04b8404976c5"
+    },
+    "wave27_aa_log_seed20261215": {
+      "path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/logs/7D5B_seed20261215.log",
+      "sha256": "4604b6f971c38a917762b2b5b001a151136c28963b30f50fc77a9ba585166d67"
+    },
+    "wave27_aa_log_seed20261216": {
+      "path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/logs/7D5B_seed20261216.log",
+      "sha256": "2e2a2afc82424f49c0f4dce02cb0997b07ee7e9e8127a1a05c5dbd6bcde2cae4"
+    },
+    "wave27_aa_log_seed20261217": {
+      "path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/logs/7D5B_seed20261217.log",
+      "sha256": "985b688b11c43a8591ffbeefd8b2fc329db1ef6dca8d00a3d199089bf12598c1"
+    },
+    "wave27_aa_log_seed20261218": {
+      "path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/logs/7D5B_seed20261218.log",
+      "sha256": "3416043e83560ba81cd16c85e804f0491c6b82092b880155b7c3fb62413d19a1"
+    },
+    "wave27_aa_pose_seed20261215": {
+      "path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/poses/7D5B_seed20261215_poses.pdbqt",
+      "sha256": "3e0b5a043c8e3e98cacec83fc0ca8b2d48a6efcc1faa08ef31dff7f88f1e8324"
+    },
+    "wave27_aa_pose_seed20261216": {
+      "path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/poses/7D5B_seed20261216_poses.pdbqt",
+      "sha256": "7a9dc541ba6e372858d643fcb7592180ea34fe7cdc74d7218f9cbb01e134a999"
+    },
+    "wave27_aa_pose_seed20261217": {
+      "path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/poses/7D5B_seed20261217_poses.pdbqt",
+      "sha256": "d3e70c61c6c108bf3de2837c314943f1f3e75e86870c33db4c7c08154857fbc5"
+    },
+    "wave27_aa_pose_seed20261218": {
+      "path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/poses/7D5B_seed20261218_poses.pdbqt",
+      "sha256": "67dadaa14503ac1fae69e28a20db8fe8530237168feca8e4a6d5b8956ffde1c0"
+    },
+    "wave27_aa_receptor": {
+      "path": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/receptors/7D5B_proxy.pdbqt",
+      "sha256": "acc58a5913d9f05c21ac310f315d80145e1905dbb151b9d2cec2bffe55d8aecc"
+    },
+    "wave27_native_summary_chunk3": {
+      "path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/native_summary.json",
+      "sha256": "eb1886895aff01f20108abd24b6a66e58b81c9b45ca67fd8bddd29a7a22b2cb3"
+    },
+    "wave27_native_summary_chunk4": {
+      "path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/native_summary.json",
+      "sha256": "73b187363c4a6ec5cb48774a483e716798f7d033e9816bf2496e745c599439b1"
+    },
+    "wave27_policy": {
+      "path": "analysis/bace_wave27_native_control_policy.json",
+      "sha256": "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1"
+    },
+    "wave27_receipt": {
+      "path": "analysis/bace-wave27-native-control-run-2026-12-24/receipt.json",
+      "sha256": "4dc6cfeba5da41e677b606352db4a43100a2ccd50473dd765a61c987e50b7e5a"
+    },
+    "wave27_stage": {
+      "path": "analysis/wave27_colab_stage.py",
+      "sha256": "227c61b95367ffc4892746771c51d28edead3a1ce296c53ccf3a2c2073a58084"
+    }
+  },
+  "labels": {
+    "combinations_are_not_observed_global_conformers": true,
+    "local_altloc_selector_coordinate_generation": false,
+    "local_altloc_selector_sidechain_invention": false,
+    "occupancy_rewritten_by_preparation": true,
+    "other_13_altlocs_policy": "all other 13 deposited 7D5B chain-A altloc residues remain A-selected complete proxy; no union or averaging",
+    "pdb2pqr_coordinate_rebuilding_performed": true,
+    "pdb2pqr_meeko_repairs_recorded": true,
+    "ph7_single_protonation": true,
+    "preparation_repairs_disclosed": true,
+    "waters_excluded": true
+  },
+  "native_control": {
+    "acceptance": {
+      "all_modes_retained": true,
+      "all_produced_modes_retained": true,
+      "contact_cutoff_angstrom": 4.0,
+      "cutoff_relaxation_allowed": false,
+      "per_state_all_four_seeds_required": true,
+      "per_state_seed": "at least one retained mode with same-frame symmetry-aware heavy-atom RMSD <= 2.0 A AND all six required catalytic contacts <= 4.0 A",
+      "posthoc_filtering_allowed": false,
+      "required_catalytic_contacts_per_state": 6,
+      "rmsd_max_angstrom": 2.0,
+      "seed_relaxation_allowed": false
+    },
+    "box_center_angstrom": [
+      21.340535714285714,
+      -8.62042857142857,
+      -17.580964285714284
+    ],
+    "box_size_angstrom": [
+      26.0,
+      26.0,
+      26.0
+    ],
+    "chunking": {
+      "chunks": [
+        {
+          "chunk": "native_chunk1",
+          "seeds": [
+            20261215,
+            20261216,
+            20261217,
+            20261218
+          ],
+          "state": "AB"
+        },
+        {
+          "chunk": "native_chunk2",
+          "seeds": [
+            20261215,
+            20261216,
+            20261217,
+            20261218
+          ],
+          "state": "BA"
+        },
+        {
+          "chunk": "native_chunk3",
+          "seeds": [
+            20261215,
+            20261216,
+            20261217,
+            20261218
+          ],
+          "state": "BB"
+        }
+      ],
+      "four_seeds_per_chunk": true,
+      "new_run_count": 12,
+      "new_runs_in_chunks": 3,
+      "one_state_per_chunk": true,
+      "reused_aa_run_count": 4,
+      "total_runs": 16
+    },
+    "contact_report": "analysis/bace-verubecestat-redocking-run-2026-12-15/native-contact-reports/7D5B-native-contact-report.json",
+    "contact_report_sha256": "3a9640fadd53692c04955b7e01edaff00a658a0ac28c418f9299a46aaa18ff8a",
+    "ligand": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D5B_66F_native.pdbqt",
+    "ligand_sha256": "5eefe48709126e69eb5fb9ddcc49531e337a5f80ac582c9a0941b08d5ceb0560",
+    "reference_json": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.json",
+    "reference_json_sha256": "044c13e7b9824f8deb0217b3b2d683e4bf60b5e502a6d0bf7c04f2ca3d3f49bd",
+    "reference_sdf": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.sdf",
+    "reference_sdf_sha256": "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037",
+    "required_catalytic_contacts": [
+      {
+        "ligand_atom": "N9",
+        "receptor_atom": "OD1",
+        "receptor_resname": "ASP",
+        "receptor_resseq": 241
+      },
+      {
+        "ligand_atom": "N9",
+        "receptor_atom": "OD2",
+        "receptor_resname": "ASP",
+        "receptor_resseq": 241
+      },
+      {
+        "ligand_atom": "N8",
+        "receptor_atom": "OD1",
+        "receptor_resname": "ASP",
+        "receptor_resseq": 48
+      },
+      {
+        "ligand_atom": "N9",
+        "receptor_atom": "OD1",
+        "receptor_resname": "ASP",
+        "receptor_resseq": 48
+      },
+      {
+        "ligand_atom": "N8",
+        "receptor_atom": "OD2",
+        "receptor_resname": "ASP",
+        "receptor_resseq": 48
+      },
+      {
+        "ligand_atom": "N9",
+        "receptor_atom": "OD2",
+        "receptor_resname": "ASP",
+        "receptor_resseq": 48
+      }
+    ],
+    "seeds": [
+      20261215,
+      20261216,
+      20261217,
+      20261218
+    ],
+    "states": {
+      "AA": {
+        "compositions": {
+          "ILE134_altloc": "A",
+          "THR245_altloc": "A"
+        },
+        "reused_from_wave27": true
+      },
+      "AB": {
+        "compositions": {
+          "ILE134_altloc": "A",
+          "THR245_altloc": "B"
+        },
+        "reused_from_wave27": false
+      },
+      "BA": {
+        "compositions": {
+          "ILE134_altloc": "B",
+          "THR245_altloc": "A"
+        },
+        "reused_from_wave27": false
+      },
+      "BB": {
+        "compositions": {
+          "ILE134_altloc": "B",
+          "THR245_altloc": "B"
+        },
+        "reused_from_wave27": false
+      }
+    },
+    "target": "7D5B",
+    "target_protein": "BACE2",
+    "vina": {
+      "all_modes_retained": true,
+      "cpu": 1,
+      "energy_range": 1000.0,
+      "exhaustiveness": 64,
+      "min_rmsd": 1.0,
+      "n_poses": 80,
+      "seed_from_list": true,
+      "sf_name": "vina",
+      "version": "1.2.7"
+    }
+  },
+  "outcomes": {
+    "candidate_promotion_allowed_in_all_cases": false,
+    "clinical_human_use_animal_ready_in_all_cases": false,
+    "integrity_fail_status": "integrity_or_budget_fail_closed",
+    "native_gate_cleared_in_all_cases": false,
+    "pass_status": "four_state_control_passed_under_predeclared_settings",
+    "pending_status": "pending_preflight_colab_not_executed",
+    "scientific_fail_status": "four_state_control_completed_with_state_failures",
+    "smoke_fail_status": "smoke_failed_fail_closed",
+    "wave22_candidate_results_remain_diagnostic_in_all_cases": true
+  },
+  "preparation": {
+    "altloc_policy": "blank altloc retained; variable 7D5B chain-A ILE134 and THR245 use the state-selected deposited altloc; all other 13 deposited altlocs remain A-selected complete proxy; the local altloc selector performs no union, averaging, synthetic coordinate generation or 2^15 enumeration. PDB2PQR subsequently rebuilds missing heavy atoms and moves retained heavy atoms in the proxy receptor; these preparation repairs are disclosed in per-state ledgers, receipts and report.",
+    "local_atom_preservation": {
+      "fail_closed": true,
+      "max_displacement_angstrom": 0.001,
+      "no_local_atom_missing": true
+    },
+    "meeko_command": [
+      "mk_prepare_receptor.py",
+      "--read_pdb",
+      "<hydrogenated_pdb>",
+      "-o",
+      "<receptor_prefix>",
+      "-p"
+    ],
+    "meeko_version": "0.8.0",
+    "occupancy_note": "Deposited selected altloc occupancy 0.50 is rewritten to 1.00 in the Meeko receptor PDBQT; input, PDB2PQR and PDBQT occupancy ledgers are saved and checked.",
+    "occupancy_rewritten_by_preparation": true,
+    "pdb2pqr_arguments": [
+      "--ff=PARSE",
+      "--with-ph=7.0",
+      "--keep-chain",
+      "--pdb-output"
+    ],
+    "pdb2pqr_version": "3.8.0",
+    "pdb2pqr_wheel_sha256": "e4bb6a51bd40faaf3a9c012c2a5057cb4e0afbb927c7e6706852172d115a253e",
+    "ph": 7.0,
+    "protonation": "single protonation state at pH 7.0 using PARSE via PDB2PQR",
+    "raw_selection": "model 1, auth chain A, entity 1 polymer ATOM rows only; exact selection logic copied from analysis/run_bace_compound_triage.py pure functions; heteroatoms, native ligand, waters and chain D excluded",
+    "repairs_disclosure": {
+      "local_altloc_selector_generated_coordinates": false,
+      "local_altloc_selector_sidechain_invention": false,
+      "note": "PDB2PQR generates/rebuilds missing heavy atoms and moves some retained heavy atoms during proxy preparation; scientific poses are unchanged and these repairs are recorded explicitly.",
+      "pdb2pqr_added_oxt_count": 1,
+      "pdb2pqr_coordinate_rebuilding_performed": true,
+      "pdb2pqr_moved_retained_heavy_atom_count_gt_0.001A": 6,
+      "pdb2pqr_rebuilt_missing_heavy_atom_count_excluding_oxt": 55
+    },
+    "repairs_recorded": true,
+    "selection_source": "analysis/run_bace_compound_triage.py",
+    "selection_source_sha256": "9dd70a98c71653aac5e17eb0177ecddf96f3dca61db326fea2cea2714bc0603a",
+    "waters_excluded": true
+  },
+  "reuse_wave27_aa": {
+    "bound_receptor_sha256": "acc58a5913d9f05c21ac310f315d80145e1905dbb151b9d2cec2bffe55d8aecc",
+    "must_be_copied_not_relabeled_or_recomputed": true,
+    "runs": [
+      {
+        "chunk": "wave27_native_chunk3",
+        "log_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/logs/7D5B_seed20261215.log",
+        "log_sha256": "4604b6f971c38a917762b2b5b001a151136c28963b30f50fc77a9ba585166d67",
+        "pose_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/poses/7D5B_seed20261215_poses.pdbqt",
+        "pose_sha256": "3e0b5a043c8e3e98cacec83fc0ca8b2d48a6efcc1faa08ef31dff7f88f1e8324",
+        "seed": 20261215,
+        "source_summary_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/native_summary.json",
+        "source_summary_sha256": "eb1886895aff01f20108abd24b6a66e58b81c9b45ca67fd8bddd29a7a22b2cb3"
+      },
+      {
+        "chunk": "wave27_native_chunk3",
+        "log_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/logs/7D5B_seed20261216.log",
+        "log_sha256": "2e2a2afc82424f49c0f4dce02cb0997b07ee7e9e8127a1a05c5dbd6bcde2cae4",
+        "pose_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/poses/7D5B_seed20261216_poses.pdbqt",
+        "pose_sha256": "7a9dc541ba6e372858d643fcb7592180ea34fe7cdc74d7218f9cbb01e134a999",
+        "seed": 20261216,
+        "source_summary_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/native_summary.json",
+        "source_summary_sha256": "eb1886895aff01f20108abd24b6a66e58b81c9b45ca67fd8bddd29a7a22b2cb3"
+      },
+      {
+        "chunk": "wave27_native_chunk4",
+        "log_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/logs/7D5B_seed20261217.log",
+        "log_sha256": "985b688b11c43a8591ffbeefd8b2fc329db1ef6dca8d00a3d199089bf12598c1",
+        "pose_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/poses/7D5B_seed20261217_poses.pdbqt",
+        "pose_sha256": "d3e70c61c6c108bf3de2837c314943f1f3e75e86870c33db4c7c08154857fbc5",
+        "seed": 20261217,
+        "source_summary_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/native_summary.json",
+        "source_summary_sha256": "73b187363c4a6ec5cb48774a483e716798f7d033e9816bf2496e745c599439b1"
+      },
+      {
+        "chunk": "wave27_native_chunk4",
+        "log_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/logs/7D5B_seed20261218.log",
+        "log_sha256": "3416043e83560ba81cd16c85e804f0491c6b82092b880155b7c3fb62413d19a1",
+        "pose_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/poses/7D5B_seed20261218_poses.pdbqt",
+        "pose_sha256": "67dadaa14503ac1fae69e28a20db8fe8530237168feca8e4a6d5b8956ffde1c0",
+        "seed": 20261218,
+        "source_summary_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/native_summary.json",
+        "source_summary_sha256": "73b187363c4a6ec5cb48774a483e716798f7d033e9816bf2496e745c599439b1"
+      }
+    ],
+    "source_dossier": "analysis/bace-wave27-native-control-run-2026-12-24",
+    "source_policy_path": "analysis/bace_wave27_native_control_policy.json",
+    "source_policy_sha256": "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1",
+    "source_receipt_path": "analysis/bace-wave27-native-control-run-2026-12-24/receipt.json",
+    "source_receipt_sha256": "4dc6cfeba5da41e677b606352db4a43100a2ccd50473dd765a61c987e50b7e5a"
+  },
+  "schema": "reversible-iris-color-change/bace-wave28-four-state-control-policy/1",
+  "scope": {
+    "altloc_averaging": false,
+    "altloc_union": false,
+    "candidate_2_pow_15_generation": false,
+    "candidate_docking": false,
+    "candidate_promotion": false,
+    "clinical_human_animal_claims": false,
+    "computed_on": "Google Colab CPU only; no GCP inference or credits",
+    "local_altloc_selector_coordinate_generation": false,
+    "local_altloc_selector_sidechain_invention": false,
+    "modify_historical_dossiers": false,
+    "native_gate_clearing": false,
+    "new_docking_states": [
+      "AB",
+      "BA",
+      "BB"
+    ],
+    "preparation_pdb2pqr_moves_retained_heavy_atoms": true,
+    "preparation_pdb2pqr_rebuilds_missing_heavy_atoms": true,
+    "receptor_construction_for_new_states": true,
+    "reuse_wave27_aa_runs": true,
+    "target_pdb": "7D5B",
+    "target_protein": "BACE2",
+    "wave22_candidate_results_remain_diagnostic": true
+  },
+  "selectors": {
+    "candidate_2_pow_15_generation": false,
+    "combinations": [
+      {
+        "id": "AA",
+        "ile134_altloc": "A",
+        "reused_from_wave27": true,
+        "thr245_altloc": "A"
+      },
+      {
+        "id": "AB",
+        "ile134_altloc": "A",
+        "reused_from_wave27": false,
+        "thr245_altloc": "B"
+      },
+      {
+        "id": "BA",
+        "ile134_altloc": "B",
+        "reused_from_wave27": false,
+        "thr245_altloc": "A"
+      },
+      {
+        "id": "BB",
+        "ile134_altloc": "B",
+        "reused_from_wave27": false,
+        "thr245_altloc": "B"
+      }
+    ],
+    "combinations_are_not_observed_global_conformers": true,
+    "core_proxy_altloc": "A",
+    "declarative_only": true,
+    "local_altloc_selector_coordinate_generation": false,
+    "local_altloc_selector_generated_coordinates": false,
+    "local_altloc_selector_sidechain_invention": false,
+    "no_2_pow_15": true,
+    "other_altloc_count": 13,
+    "other_altloc_policy": "A-selected complete proxy for all 13 other deposited altlocs",
+    "source": "analysis/bace2-experimental-state-geometry-run-2026-12-21/local_state_geometry.json",
+    "source_sha256": "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c",
+    "variable_residues": [
+      {
+        "altloc_coordinate_sha256": {
+          "A": "d994461bfce817adb1d14bd7156cb6d56d0f90c4c69e931a7f267ae32f011690",
+          "B": "e0599ed6edbf2e72a6e37a529689ba53e9f5b4923118f5642b2bb4e718da3e54"
+        },
+        "atom_count_per_altloc": 8,
+        "auth_chain": "A",
+        "auth_resname": "ILE",
+        "auth_seq": 134,
+        "id": "ILE134",
+        "label_seq": 122,
+        "required_heavy_atom_names": [
+          "C",
+          "CA",
+          "CB",
+          "CD1",
+          "CG1",
+          "CG2",
+          "N",
+          "O"
+        ]
+      },
+      {
+        "altloc_coordinate_sha256": {
+          "A": "49e9ca7bfa26b6f2191cc5b93ec0563fbeaf7107aede8063f4440d780feb4a66",
+          "B": "01cdc7aa1f43d2fb3480965de087abe148b0b7e846507514ed9ed641f847a9fd"
+        },
+        "atom_count_per_altloc": 7,
+        "auth_chain": "A",
+        "auth_resname": "THR",
+        "auth_seq": 245,
+        "id": "THR245",
+        "label_seq": 233,
+        "required_heavy_atom_names": [
+          "C",
+          "CA",
+          "CB",
+          "CG2",
+          "N",
+          "O",
+          "OG1"
+        ]
+      }
+    ]
+  },
+  "title": "Four-state deposited-altloc BACE2 native-ligand control with Wave27 AA reuse",
+  "tools": {
+    "gemmi": "0.7.5",
+    "meeko": "0.8.0",
+    "numpy": "2.5.4",
+    "pdb2pqr": "3.8.0",
+    "pdb2pqr_wheel_sha256": "e4bb6a51bd40faaf3a9c012c2a5057cb4e0afbb927c7e6706852172d115a253e",
+    "python": "3.12",
+    "rdkit": "2026.9.3",
+    "requirements": "analysis/wave28-colab-requirements.txt",
+    "scipy": "1.18.1",
+    "vina": "1.2.7",
+    "wheel_sha256": {
+      "Pillow-12.1.0-cp312-cp312-manylinux_2_28_x86_64.manylinux_2_28_x86_64.whl": "a6dfc2af5b082b635af6e08e0d1f9f1c4e04d17d4e2ca0ef96131e85eda6eb17",
+      "PyYAML-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc",
+      "certifi-2026.11.20-py3-none-any.whl": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6",
+      "gemmi-0.7.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "217bb9ac9da7c90704026dacfc0a0652a38f4df1e318225d8f35c75f1f8c7ebf",
+      "idna-3.22-py3-none-any.whl": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+      "meeko-0.8.0-py3-none-any.whl": "38e73da7f0b11f7f8f0bfb2c481ccd148b8dfb9957522655b5cb0c4f6d68d1d6",
+      "mmcif_pdbx-2.1.0-py3-none-any.whl": "b52cc4063f57fa5f982c693a3dc394aaf7104054d68d7a2b4d26920950ea01a7",
+      "numpy-2.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "fbde6962867ee75b48b0ee29b2b9372ec5d617799dbaf38e82dc0596f2f7738a",
+      "pdb2pqr-3.8.0-py3-none-any.whl": "e4bb6a51bd40faaf3a9c012c2a5057cb4e0afbb927c7e6706852172d115a253e",
+      "propka-3.5.1-py3-none-any.whl": "2df2d81adc9205113a0e6f9d96b06b46e29716bc3a71223075dd396e0eefdfc3",
+      "python_dateutil-2.9.0.post0-py2.py3-none-any.whl": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+      "rdkit-2026.9.3-cp312-cp312-manylinux_2_28_x86_64.whl": "1c983ae349d85e1947df9dd66a4406177f9a8515bf0f0752f94b39857e910020",
+      "requests-2.34.2-py3-none-any.whl": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218",
+      "six-1.17.0-py2.py3-none-any.whl": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+      "typing_extensions-4.16.0-py3-none-any.whl": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "urllib3-2.8.1-py3-none-any.whl": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435",
+      "vina-1.2.7-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "a6e46560e50e693fb29883b82be8d9a4d74207b4464cfedf2bd5235192f4eb3d"
+    }
+  },
+  "verification": {
+    "focused_tests": "analysis/test_bace_wave28_four_state_control.py",
+    "historical_accounting": {
+      "outputs": 85,
+      "runs": 14,
+      "tracked_input_pins": 21
+    },
+    "independent_recomputation": [
+      "input/output hashes",
+      "raw CIF selection and other-13 A policy",
+      "Wave20 local state coordinate hashes",
+      "AA smoke byte-identical PDBQT hash",
+      "state receptor/local atom/contact atom coordinates",
+      "all 16 runs and every produced mode",
+      "per-mode symmetry-aware RMSD and six contacts including ASP48 OD1",
+      "per-chunk usage, caps, reserve floor and zero active assignments",
+      "fail-closed claims and historical pins"
+    ],
+    "standalone": "analysis/verify_bace_wave28_four_state_control.py"
+  },
+  "wave": 28
+}

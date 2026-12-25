@@ -668,6 +668,56 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertFalse(bad["dossiers"][0]["hash_matches"])
         self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
 
+    def test_additive_wave28_fail_closed_statuses_are_exact(self) -> None:
+        self.assertEqual(
+            mod.WAVE28_FOUR_STATE_CONTROL_ACCEPTED_STATUSES,
+            frozenset({
+                "four_state_control_passed_under_predeclared_settings",
+                "four_state_control_completed_with_state_failures",
+                "smoke_failed_fail_closed",
+                "integrity_or_budget_fail_closed",
+            }),
+        )
+        self.assertNotIn("aa_smoke_failed_fail_closed", mod.WAVE28_FOUR_STATE_CONTROL_ACCEPTED_STATUSES)
+        self.assertNotIn("integrity_or_provenance_failure_fail_closed", mod.WAVE28_FOUR_STATE_CONTROL_ACCEPTED_STATUSES)
+        self.assertIn("smoke_failed_fail_closed", mod.WAVE28_FOUR_STATE_CONTROL_ACCEPTED_STATUSES)
+        self.assertIn("integrity_or_budget_fail_closed", mod.WAVE28_FOUR_STATE_CONTROL_ACCEPTED_STATUSES)
+
+    def test_additive_wave28_four_state_control_lane(self) -> None:
+        spec = mod.ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS[0]
+        self.assertEqual(spec["name"], "bace_wave28_four_state_control")
+        self.assertEqual(spec["run"], "bace-wave28-four-state-control-run-2026-12-25")
+        self.assertEqual(spec["verifier"], "verify_bace_wave28_four_state_control.py")
+        self.assertRegex(spec["receipt_sha256"], r"^[0-9a-f]{64}$")
+        workflow = (REPO_ROOT / ".github/workflows/bace-wave28-four-state-control.yml").read_text(encoding="utf-8")
+        self.assertIn(spec["receipt_sha256"], workflow)
+        receipt_path = ANALYSIS_DIR / spec["run"] / "receipt.json"
+        self.assertEqual(hashlib.sha256(receipt_path.read_bytes()).hexdigest(), spec["receipt_sha256"])
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertIn(receipt["status"], {
+            "four_state_control_passed_under_predeclared_settings",
+            "four_state_control_completed_with_state_failures",
+            "aa_smoke_failed_fail_closed",
+            "integrity_or_provenance_failure_fail_closed",
+        })
+        self.assertFalse(receipt["claims"]["native_gate_cleared"])
+        self.assertFalse(receipt["claims"]["candidate_promotion_allowed"])
+        self.assertTrue(receipt["claims"]["pdb2pqr_coordinate_rebuilding_performed"])
+        lane = mod.verify_additive_wave28_four_state_control(ANALYSIS_DIR, REPO_ROOT)
+        self.assertTrue(lane["ok"], msg=lane["errors"])
+        self.assertEqual(len(lane["dossiers"]), 1)
+        dossier = lane["dossiers"][0]
+        self.assertTrue(dossier["hash_matches"])
+        self.assertTrue(dossier["verifier_ok"])
+        self.assertEqual(dossier["verifier_returncode"], 0)
+        bad_specs = copy.deepcopy(mod.ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS)
+        bad_specs[0]["receipt_sha256"] = "0" * 64
+        with mock.patch.object(mod, "ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS", tuple(bad_specs)):
+            bad = mod.verify_additive_wave28_four_state_control(ANALYSIS_DIR, REPO_ROOT)
+        self.assertFalse(bad["ok"])
+        self.assertFalse(bad["dossiers"][0]["hash_matches"])
+        self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
+
     def test_wave20_relocated_launcher_forwards_only_relocated_paths(self) -> None:
         with tempfile.TemporaryDirectory(prefix="wave21-unified-relocation-") as temporary:
             moved = Path(temporary) / "checkout"

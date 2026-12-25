@@ -255,12 +255,12 @@ class UsageTests(unittest.TestCase):
 
 
 class NotebookAndProvenanceTests(unittest.TestCase):
-    def test_notebook_fetches_wave27_branch(self) -> None:
+    def test_notebook_fetches_current_release_branch(self) -> None:
         text = "".join(
             "".join(cell.get("source", []))
             for cell in json.loads((REPO_ROOT / "notebooks/bace-compound-triage-colab.ipynb").read_text())["cells"]
         )
-        self.assertIn('WAVE22_BRANCH = "wave27-native-control-colab-2026-12-24"', text)
+        self.assertIn('WAVE22_BRANCH = "wave28-four-state-control-2026-12-25"', text)
         self.assertIn("publicly resolvable only after this branch is pushed", text)
         self.assertRegex(text, r'WAVE22_PIPELINE_COMMIT\s*=\s*"[0-9a-f]{40}"')
 

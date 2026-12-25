@@ -1,0 +1,451 @@
+{
+  "affinity_or_selectivity_claim": false,
+  "all_16_runs_passed": false,
+  "all_new_states_passed": false,
+  "animal_ready": false,
+  "asp48_od1_tracking": "per-mode required_contact_details and asp48_od1_details; all-mode failure mechanism summaries derived per state/seed",
+  "candidate_docking_performed": false,
+  "candidate_promotion_allowed": false,
+  "clinical_claim": false,
+  "combinations_are_not_observed_global_conformers": true,
+  "human_use_claim": false,
+  "iris_efficacy_or_safety_claim": false,
+  "local_altloc_selector_coordinate_generation": false,
+  "local_altloc_selector_generated_coordinates": false,
+  "local_altloc_selector_sidechain_invention": false,
+  "native_gate_cleared": false,
+  "occupancy_rewritten_by_preparation": true,
+  "pdb2pqr_coordinate_rebuilding_performed": true,
+  "pdb2pqr_meeko_repairs_recorded": true,
+  "ph7_single_protonation": true,
+  "preparation_repairs_disclosed": true,
+  "runs_reused": 4,
+  "schema": "reversible-iris-color-change/bace-wave28-native-gate-status/1",
+  "state_receptor_construction_performed": true,
+  "states": {
+    "AA": {
+      "all_modes_retained": true,
+      "all_seeds_passed": false,
+      "altloc_composition": {
+        "ILE134_altloc": "A",
+        "THR245_altloc": "A",
+        "other_13_altlocs": "A-selected complete proxy"
+      },
+      "mechanism_summary": {
+        "any_all_six_contacts": false,
+        "any_joint": false,
+        "any_rmsd_le2": true,
+        "contact_capable_mode_count": 0,
+        "contact_capable_mode_indices": [],
+        "contact_capable_rmsd_max_angstrom": null,
+        "contact_capable_rmsd_min_angstrom": null,
+        "contact_capable_rmsd_range_angstrom": null,
+        "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+        "rmsd_capable_mode_count": 6,
+        "rmsd_capable_mode_indices": [
+          1,
+          9,
+          1,
+          6,
+          1,
+          1
+        ]
+      },
+      "modes_produced": 311,
+      "modes_retained": 311,
+      "reused_from_wave27": true,
+      "runs": 4,
+      "runs_passed": 0,
+      "seed_mechanisms": {
+        "20261215": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 2,
+          "rmsd_capable_mode_indices": [
+            1,
+            9
+          ]
+        },
+        "20261216": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 2,
+          "rmsd_capable_mode_indices": [
+            1,
+            6
+          ]
+        },
+        "20261217": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 1,
+          "rmsd_capable_mode_indices": [
+            1
+          ]
+        },
+        "20261218": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 1,
+          "rmsd_capable_mode_indices": [
+            1
+          ]
+        }
+      }
+    },
+    "AB": {
+      "all_modes_retained": true,
+      "all_seeds_passed": false,
+      "altloc_composition": {
+        "ILE134_altloc": "A",
+        "THR245_altloc": "B",
+        "other_13_altlocs": "A-selected complete proxy"
+      },
+      "mechanism_summary": {
+        "any_all_six_contacts": false,
+        "any_joint": false,
+        "any_rmsd_le2": true,
+        "contact_capable_mode_count": 0,
+        "contact_capable_mode_indices": [],
+        "contact_capable_rmsd_max_angstrom": null,
+        "contact_capable_rmsd_min_angstrom": null,
+        "contact_capable_rmsd_range_angstrom": null,
+        "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+        "rmsd_capable_mode_count": 4,
+        "rmsd_capable_mode_indices": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "modes_produced": 309,
+      "modes_retained": 309,
+      "reused_from_wave27": false,
+      "runs": 4,
+      "runs_passed": 0,
+      "seed_mechanisms": {
+        "20261215": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 1,
+          "rmsd_capable_mode_indices": [
+            1
+          ]
+        },
+        "20261216": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 1,
+          "rmsd_capable_mode_indices": [
+            1
+          ]
+        },
+        "20261217": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 1,
+          "rmsd_capable_mode_indices": [
+            1
+          ]
+        },
+        "20261218": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 1,
+          "rmsd_capable_mode_indices": [
+            1
+          ]
+        }
+      }
+    },
+    "BA": {
+      "all_modes_retained": true,
+      "all_seeds_passed": false,
+      "altloc_composition": {
+        "ILE134_altloc": "B",
+        "THR245_altloc": "A",
+        "other_13_altlocs": "A-selected complete proxy"
+      },
+      "mechanism_summary": {
+        "any_all_six_contacts": false,
+        "any_joint": false,
+        "any_rmsd_le2": true,
+        "contact_capable_mode_count": 0,
+        "contact_capable_mode_indices": [],
+        "contact_capable_rmsd_max_angstrom": null,
+        "contact_capable_rmsd_min_angstrom": null,
+        "contact_capable_rmsd_range_angstrom": null,
+        "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+        "rmsd_capable_mode_count": 6,
+        "rmsd_capable_mode_indices": [
+          1,
+          1,
+          1,
+          8,
+          1,
+          8
+        ]
+      },
+      "modes_produced": 304,
+      "modes_retained": 304,
+      "reused_from_wave27": false,
+      "runs": 4,
+      "runs_passed": 0,
+      "seed_mechanisms": {
+        "20261215": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 1,
+          "rmsd_capable_mode_indices": [
+            1
+          ]
+        },
+        "20261216": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 1,
+          "rmsd_capable_mode_indices": [
+            1
+          ]
+        },
+        "20261217": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 2,
+          "rmsd_capable_mode_indices": [
+            1,
+            8
+          ]
+        },
+        "20261218": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 2,
+          "rmsd_capable_mode_indices": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "BB": {
+      "all_modes_retained": true,
+      "all_seeds_passed": false,
+      "altloc_composition": {
+        "ILE134_altloc": "B",
+        "THR245_altloc": "B",
+        "other_13_altlocs": "A-selected complete proxy"
+      },
+      "mechanism_summary": {
+        "any_all_six_contacts": true,
+        "any_joint": false,
+        "any_rmsd_le2": true,
+        "contact_capable_mode_count": 4,
+        "contact_capable_mode_indices": [
+          60,
+          56,
+          51,
+          50
+        ],
+        "contact_capable_rmsd_max_angstrom": 4.2468,
+        "contact_capable_rmsd_min_angstrom": 3.9572,
+        "contact_capable_rmsd_range_angstrom": [
+          3.9572,
+          4.2468
+        ],
+        "failure_mechanism": "rmsd_above_2A_with_contact_capable_modes",
+        "rmsd_capable_mode_count": 8,
+        "rmsd_capable_mode_indices": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "modes_produced": 306,
+      "modes_retained": 306,
+      "reused_from_wave27": false,
+      "runs": 4,
+      "runs_passed": 0,
+      "seed_mechanisms": {
+        "20261215": {
+          "any_all_six_contacts": true,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 1,
+          "contact_capable_mode_indices": [
+            60
+          ],
+          "contact_capable_rmsd_max_angstrom": 4.2239,
+          "contact_capable_rmsd_min_angstrom": 4.2239,
+          "contact_capable_rmsd_range_angstrom": [
+            4.2239,
+            4.2239
+          ],
+          "failure_mechanism": "rmsd_above_2A_with_contact_capable_modes",
+          "rmsd_capable_mode_count": 2,
+          "rmsd_capable_mode_indices": [
+            1,
+            2
+          ]
+        },
+        "20261216": {
+          "any_all_six_contacts": true,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 1,
+          "contact_capable_mode_indices": [
+            56
+          ],
+          "contact_capable_rmsd_max_angstrom": 4.2468,
+          "contact_capable_rmsd_min_angstrom": 4.2468,
+          "contact_capable_rmsd_range_angstrom": [
+            4.2468,
+            4.2468
+          ],
+          "failure_mechanism": "rmsd_above_2A_with_contact_capable_modes",
+          "rmsd_capable_mode_count": 2,
+          "rmsd_capable_mode_indices": [
+            1,
+            2
+          ]
+        },
+        "20261217": {
+          "any_all_six_contacts": true,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 1,
+          "contact_capable_mode_indices": [
+            51
+          ],
+          "contact_capable_rmsd_max_angstrom": 3.9572,
+          "contact_capable_rmsd_min_angstrom": 3.9572,
+          "contact_capable_rmsd_range_angstrom": [
+            3.9572,
+            3.9572
+          ],
+          "failure_mechanism": "rmsd_above_2A_with_contact_capable_modes",
+          "rmsd_capable_mode_count": 2,
+          "rmsd_capable_mode_indices": [
+            1,
+            2
+          ]
+        },
+        "20261218": {
+          "any_all_six_contacts": true,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 1,
+          "contact_capable_mode_indices": [
+            50
+          ],
+          "contact_capable_rmsd_max_angstrom": 3.9802,
+          "contact_capable_rmsd_min_angstrom": 3.9802,
+          "contact_capable_rmsd_range_angstrom": [
+            3.9802,
+            3.9802
+          ],
+          "failure_mechanism": "rmsd_above_2A_with_contact_capable_modes",
+          "rmsd_capable_mode_count": 2,
+          "rmsd_capable_mode_indices": [
+            1,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "status": "four_state_control_completed_with_state_failures",
+  "vina_score_is_measured_affinity": false,
+  "waters_excluded": true,
+  "wave22_candidate_results_are_diagnostic": true
+}

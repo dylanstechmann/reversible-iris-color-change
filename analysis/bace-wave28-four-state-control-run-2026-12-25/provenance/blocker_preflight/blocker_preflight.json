@@ -1,0 +1,149 @@
+{
+  "blockers": [
+    "observed balance 2217.96 compute units does not equal pinned starting balance 2233.85; shortfall 15.89 compute units",
+    "observed active assignments 1 != 0; active session output is retained verbatim in colab_sessions_before_smoke.txt",
+    "foreign active Colab session belongs to local PID <FOREIGN_PID> running an unrelated <HOST_LOCAL_TOOL_PATH> job; this agent did not stop, modify, or claim that session",
+    "starting usage and zero-active-assignment gates are fail-closed in the pinned verifier; proceeding would require fabricating balances/sessions or relaxing budget gates, which is forbidden",
+    "no Wave28 smoke or native session was started; no compute units were consumed by this task"
+  ],
+  "commands": [
+    {
+      "command": "colab --auth adc usage",
+      "ended_at_utc": "2026-12-25T08:06:33Z",
+      "exit_code": 0,
+      "name": "colab_usage_before_smoke",
+      "started_at_utc": "2026-12-25T08:06:31Z",
+      "stderr": null,
+      "stderr_file": null,
+      "stderr_sha256": null,
+      "stdout": "Current balance: 2217.96 compute units\nUsage rate: 2.17/hr\nActive assignments: 1\n",
+      "stdout_file": "colab_usage_before_smoke.txt",
+      "stdout_sha256": "3c0f9add11694f056475c71c17f152c9dfd21f281d47c814b85c5207fae68b3b"
+    },
+    {
+      "command": "colab --auth adc sessions",
+      "ended_at_utc": "2026-12-25T08:06:34Z",
+      "exit_code": 0,
+      "name": "colab_sessions_before_smoke",
+      "started_at_utc": "2026-12-25T08:06:33Z",
+      "stderr": null,
+      "stderr_file": null,
+      "stderr_sha256": null,
+      "stdout": "[<FOREIGN_SESSION_NAME>] <FOREIGN_GPU_ASSIGNMENT_ID> | Hardware: T4 | Shape: High-RAM | Variant: GPU\n",
+      "stdout_file": "colab_sessions_before_smoke.txt",
+      "stdout_sha256": "a0585b2b6e992182761d93c0bb86b7567ea6db54ae8c3dbe5a445dc598ff8a42"
+    },
+    {
+      "command": "colab --auth adc version",
+      "ended_at_utc": "2026-12-25T08:06:34Z",
+      "exit_code": 0,
+      "name": "colab_version",
+      "started_at_utc": "2026-12-25T08:06:34Z",
+      "stderr": null,
+      "stderr_file": null,
+      "stderr_sha256": null,
+      "stdout": "Version: 0.8.1\n",
+      "stdout_file": "colab_version.txt",
+      "stdout_sha256": "1f7bce4faf5de7ab07bd14390272da93e0a0a14ca5cb58432e95cb61cb57a86d"
+    },
+    {
+      "command": "colab --auth adc status",
+      "ended_at_utc": "2026-12-25T08:06:35Z",
+      "exit_code": 0,
+      "name": "colab_status",
+      "started_at_utc": "2026-12-25T08:06:34Z",
+      "stderr": null,
+      "stderr_file": null,
+      "stderr_sha256": null,
+      "stdout": "[<FOREIGN_SESSION_NAME>] <FOREIGN_GPU_ASSIGNMENT_ID> | Hardware: T4 | Shape: High-RAM | Variant: GPU | Status: BUSY (exec(<HOST_LOCAL_TOOL_PATH>\n  Last Execution: <HOST_LOCAL_TOOL_PATH> at 2026-12-25 07:12:25\n",
+      "stdout_file": "colab_status.txt",
+      "stdout_sha256": "5e7e060afd99f3cb0143517772846f1d305f1de5e3240159e4791a814a240910"
+    }
+  ],
+  "disposition": "EXTERNAL_UNATTRIBUTED_NOT_WAVE28",
+  "expected_starting_state": {
+    "active_assignments": 0,
+    "balance_compute_units": 2233.85
+  },
+  "external_unattributed_readings": [
+    {
+      "active_assignments": 0,
+      "balance_compute_units": 2233.85,
+      "disposition": "EXTERNAL_UNATTRIBUTED_NOT_WAVE28",
+      "label": "Wave27 final observed balance / prior Wave28 pinned start"
+    },
+    {
+      "active_assignments": 1,
+      "balance_compute_units": 2217.96,
+      "disposition": "EXTERNAL_UNATTRIBUTED_NOT_WAVE28",
+      "label": "Wave28 blocked preflight observation with foreign session active"
+    },
+    {
+      "active_assignments": 0,
+      "balance_compute_units": 2217.78,
+      "disposition": "EXTERNAL_UNATTRIBUTED_NOT_WAVE28",
+      "label": "Wave28 blocked final observation after foreign session ended"
+    }
+  ],
+  "final_observation": {
+    "commands": [
+      {
+        "command": "colab --auth adc usage",
+        "ended_at_utc": "2026-12-25T08:26:11Z",
+        "exit_code": 0,
+        "name": "colab_usage_final",
+        "started_at_utc": "2026-12-25T08:26:08Z",
+        "stderr_file": null,
+        "stderr_sha256": null,
+        "stdout": "Current balance: 2217.78 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "stdout_file": "colab_usage_final.txt",
+        "stdout_sha256": "f89cfa05d07380786ff72a4811a9afeb807f690c373861915185a40cebaa2206"
+      },
+      {
+        "command": "colab --auth adc sessions",
+        "ended_at_utc": "2026-12-25T08:26:13Z",
+        "exit_code": 0,
+        "name": "colab_sessions_final",
+        "started_at_utc": "2026-12-25T08:26:11Z",
+        "stderr_file": null,
+        "stderr_sha256": null,
+        "stdout": "[colab] No active sessions found on server.\n",
+        "stdout_file": "colab_sessions_final.txt",
+        "stdout_sha256": "dec807c11992d9001acb723d969c49727402fe62c5e6cbd3899944bfdd03c140"
+      }
+    ],
+    "observed_usage": {
+      "active_assignments": 0,
+      "balance_compute_units": 2217.78,
+      "usage_rate_per_hour": 0.0
+    },
+    "raw_sessions_stdout": "[colab] No active sessions found on server.\n",
+    "raw_usage_stdout": "Current balance: 2217.78 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+    "sessions_sha256": "dec807c11992d9001acb723d969c49727402fe62c5e6cbd3899944bfdd03c140"
+  },
+  "native_executed": false,
+  "observed_usage": {
+    "active_assignments": 1,
+    "balance_compute_units": 2217.96,
+    "usage_rate_per_hour": 2.17
+  },
+  "policy_sha256": "63c7732e24c93a9e6afec35fe46fa154051628b9536dd16cf46e6e59f3673dc6",
+  "privacy_redaction": "provenance/redaction_ledger.json",
+  "raw_sessions_stdout": "[<FOREIGN_SESSION_NAME>] <FOREIGN_GPU_ASSIGNMENT_ID> | Hardware: T4 | Shape: High-RAM | Variant: GPU\n",
+  "raw_status_stdout": "[<FOREIGN_SESSION_NAME>] <FOREIGN_GPU_ASSIGNMENT_ID> | Hardware: T4 | Shape: High-RAM | Variant: GPU | Status: BUSY (exec(<HOST_LOCAL_TOOL_PATH>\n  Last Execution: <HOST_LOCAL_TOOL_PATH> at 2026-12-25 07:12:25\n",
+  "raw_usage_stdout": "Current balance: 2217.96 compute units\nUsage rate: 2.17/hr\nActive assignments: 1\n",
+  "schema": "reversible-iris-color-change/bace-wave28-preflight-blocker/1",
+  "smoke_executed": false,
+  "status": "preflight_blocked_before_smoke_no_colab_job_started",
+  "subsequent_rebaseline": {
+    "authorized_by_owner": true,
+    "caps_unchanged": true,
+    "external_unattributed_usage_compute_units": 16.07,
+    "fresh_observation_at_utc": "2026-12-25T08:28:28Z",
+    "fresh_start_active_assignments": 0,
+    "fresh_start_balance_compute_units": 2217.78,
+    "note": "Owner authorized fresh-baseline execution; earlier 2233.85 -> 2217.96 -> 2217.78 readings remain EXTERNAL_UNATTRIBUTED_NOT_WAVE28 and were never project consumption."
+  },
+  "wave": 28,
+  "wave28_consumption_attributed": false
+}

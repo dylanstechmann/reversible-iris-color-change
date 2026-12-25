@@ -141,6 +141,20 @@ ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS = (
         "receipt_sha256": "4dc6cfeba5da41e677b606352db4a43100a2ccd50473dd765a61c987e50b7e5a",
     },
 )
+ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS = (
+    {
+        "name": "bace_wave28_four_state_control",
+        "run": "bace-wave28-four-state-control-run-2026-12-25",
+        "verifier": "verify_bace_wave28_four_state_control.py",
+        "receipt_sha256": "6babd8ae37a37a9a2b2694990d21961c3872337bbb6dc2ff46488460793c71d9",
+    },
+)
+WAVE28_FOUR_STATE_CONTROL_ACCEPTED_STATUSES = frozenset({
+    "four_state_control_passed_under_predeclared_settings",
+    "four_state_control_completed_with_state_failures",
+    "smoke_failed_fail_closed",
+    "integrity_or_budget_fail_closed",
+})
 
 ESMFOLD_VERIFIER_WRAPPER = """
 import sys
@@ -1329,6 +1343,96 @@ def verify_additive_wave27_native_control(
     }
 
 
+def verify_additive_wave28_four_state_control(
+    analysis_dir: Path,
+    repo_root: Path,
+    *,
+    timeout_seconds: int = 1800,
+) -> dict[str, Any]:
+    analysis_dir, repo_root = analysis_dir.resolve(), repo_root.resolve()
+    errors: list[str] = []
+    dossiers: list[dict[str, Any]] = []
+    receipt_hashes: dict[str, str] = {}
+    for spec in ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS:
+        name = spec["name"]
+        dossier_path = (analysis_dir / spec["run"]).resolve()
+        receipt_path = dossier_path / "receipt.json"
+        verifier_path = analysis_dir / spec["verifier"]
+        expected = spec["receipt_sha256"]
+        item: dict[str, Any] = {
+            "name": name,
+            "run": spec["run"],
+            "receipt": f"analysis/{spec['run']}/receipt.json",
+            "verifier": f"analysis/{spec['verifier']}",
+            "expected_receipt_sha256": expected,
+            "receipt_sha256": None,
+            "hash_matches": False,
+            "verifier_returncode": None,
+            "verifier_ok": False,
+            "verifier_status": None,
+            "ok": False,
+        }
+        if not receipt_path.is_file():
+            errors.append(f"additive Wave28 four-state-control receipt missing: {name}: {receipt_path}")
+            dossiers.append(item)
+            continue
+        actual = sha256_file(receipt_path)
+        item["receipt_sha256"] = actual
+        receipt_hashes[name] = actual
+        item["hash_matches"] = actual == expected
+        if not item["hash_matches"]:
+            errors.append(f"additive Wave28 four-state-control receipt SHA-256 mismatch: {name} (expected {expected}, got {actual})")
+        try:
+            receipt = _load_strict_json(receipt_path)
+        except Exception as exc:
+            errors.append(f"additive Wave28 four-state-control receipt parse failure: {name}: {exc}")
+            dossiers.append(item)
+            continue
+        if receipt.get("status") not in WAVE28_FOUR_STATE_CONTROL_ACCEPTED_STATUSES:
+            errors.append(f"additive Wave28 four-state-control unexpected status: {receipt.get('status')}")
+        for claim_key in ("native_gate_cleared", "candidate_promotion_allowed", "candidate_docking_performed", "clinical_claim", "human_use_claim", "animal_ready"):
+            if receipt.get("claims", {}).get(claim_key) is not False:
+                errors.append(f"additive Wave28 four-state-control claim must be false: {claim_key}")
+        if receipt.get("claims", {}).get("pdb2pqr_coordinate_rebuilding_performed") is not True:
+            errors.append("additive Wave28 four-state-control must disclose PDB2PQR coordinate rebuilding")
+        if not verifier_path.is_file():
+            errors.append(f"additive Wave28 four-state-control standalone verifier missing: {name}: {verifier_path}")
+            dossiers.append(item)
+            continue
+        command = [
+            sys.executable, "-B", str(verifier_path), "--repo-root", str(repo_root),
+            "--dossier", str(dossier_path), "--offline", "--receipt-sha256", expected, "--json",
+        ]
+        try:
+            proc = subprocess.run(command, cwd=repo_root, capture_output=True, text=True, timeout=timeout_seconds, check=False)
+        except subprocess.TimeoutExpired:
+            errors.append(f"additive Wave28 four-state-control standalone verifier timed out: {name}")
+            dossiers.append(item)
+            continue
+        item["verifier_returncode"] = proc.returncode
+        payload: Any = None
+        try:
+            payload = json.loads(proc.stdout)
+        except (ValueError, json.JSONDecodeError) as exc:
+            errors.append(f"additive Wave28 four-state-control standalone verifier JSON parse failure: {name}: {exc}")
+        if isinstance(payload, dict):
+            item["verifier_ok"] = payload.get("ok") is True
+            item["verifier_status"] = payload.get("status")
+            if not item["verifier_ok"]:
+                errors.append(f"additive Wave28 four-state-control standalone verifier failed: {name}: {payload.get('errors', [])[:5]}")
+        else:
+            errors.append(f"additive Wave28 four-state-control standalone verifier produced no JSON object: {name}")
+        item["ok"] = bool(item["hash_matches"] and item["verifier_ok"] and proc.returncode == 0)
+        dossiers.append(item)
+    return {
+        "schema": "reversible-iris-color-change/wave-receipt-additive-wave28-four-state-control-verification/1",
+        "ok": len(errors) == 0,
+        "dossiers": dossiers,
+        "receipt_hashes": receipt_hashes,
+        "errors": errors,
+    }
+
+
 def verify_all_wave_receipts(
     analysis_dir: Path = DEFAULT_ANALYSIS_DIR,
     repo_root: Path = REPO_ROOT,
@@ -1342,7 +1446,7 @@ def verify_all_wave_receipts(
     # (14 runs / 85 outputs / 21 tracked input pins). These dossiers have their
     # own standalone verifiers and receipts and are verified separately in the
     # additive Wave15-27 lanes below.
-    additive_receipts_outside_unified = {'bace-pair-readiness-run-2026-12-15', 'bace-verubecestat-redocking-run-2026-12-15', 'bace-receptor-state-policy-run-2026-12-16', 'bace-template-feasibility-run-2026-12-16', 'bace-expanded-donor-run-2026-12-16', 'bace-human-iris-expression-run-2026-12-17', 'bace-esmfold2-hypotheses-run-2026-12-17', 'bace-esmfold2-refinement-run-2026-12-17', 'bace2-donor-census-run-2026-12-18', 'bace-missing-segment-envelope-run-2026-12-18', 'bace2-raw-state-audit-run-2026-12-19', 'bace2-experimental-state-geometry-run-2026-12-21', 'bace-compound-triage-run-2026-12-22', 'bace-assay-readiness-run-2026-12-22', 'bace2-pmel-prior-art-2026-12-22', 'iris-reversal-power-run-2026-12-23', 'program-cost-planning-run-2026-12-24', 'bace-wave27-native-control-run-2026-12-24'}
+    additive_receipts_outside_unified = {'bace-pair-readiness-run-2026-12-15', 'bace-verubecestat-redocking-run-2026-12-15', 'bace-receptor-state-policy-run-2026-12-16', 'bace-template-feasibility-run-2026-12-16', 'bace-expanded-donor-run-2026-12-16', 'bace-human-iris-expression-run-2026-12-17', 'bace-esmfold2-hypotheses-run-2026-12-17', 'bace-esmfold2-refinement-run-2026-12-17', 'bace2-donor-census-run-2026-12-18', 'bace-missing-segment-envelope-run-2026-12-18', 'bace2-raw-state-audit-run-2026-12-19', 'bace2-experimental-state-geometry-run-2026-12-21', 'bace-compound-triage-run-2026-12-22', 'bace-assay-readiness-run-2026-12-22', 'bace2-pmel-prior-art-2026-12-22', 'iris-reversal-power-run-2026-12-23', 'program-cost-planning-run-2026-12-24', 'bace-wave27-native-control-run-2026-12-24', 'bace-wave28-four-state-control-run-2026-12-25'}
     receipt_paths = sorted(path for path in analysis_dir.glob(glob_pattern) if path.parent.name not in additive_receipts_outside_unified)
     errors: list[str] = []
     if len(receipt_paths) < min_runs:
@@ -1391,6 +1495,8 @@ def verify_all_wave_receipts(
                    for spec in ADDITIVE_WAVE25_REVERSAL_POWER_SPECS)
             or any((analysis_dir / spec["run"] / "receipt.json").is_file()
                    for spec in ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS)
+            or any((analysis_dir / spec["run"] / "receipt.json").is_file()
+                   for spec in ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS)
         )
     additive_report: dict[str, Any] | None = None
     additive_wave16_report: dict[str, Any] | None = None
@@ -1403,6 +1509,7 @@ def verify_all_wave_receipts(
     additive_wave24_report: dict[str, Any] | None = None
     additive_wave25_report: dict[str, Any] | None = None
     additive_wave27_report: dict[str, Any] | None = None
+    additive_wave28_report: dict[str, Any] | None = None
     if verify_additive:
         additive_report = verify_additive_wave15(analysis_dir, repo_root)
         errors.extend(additive_report["errors"])
@@ -1426,6 +1533,8 @@ def verify_all_wave_receipts(
         errors.extend(additive_wave25_report["errors"])
         additive_wave27_report = verify_additive_wave27_native_control(analysis_dir, repo_root)
         errors.extend(additive_wave27_report["errors"])
+        additive_wave28_report = verify_additive_wave28_four_state_control(analysis_dir, repo_root)
+        errors.extend(additive_wave28_report["errors"])
 
     return {
         "schema": "reversible-iris-color-change/wave-receipt-verification/1",
@@ -1448,6 +1557,7 @@ def verify_all_wave_receipts(
             "additive_wave24_prior_art_receipts": [f"{spec['dossier']}/receipt.json" for spec in ADDITIVE_WAVE24_PRIOR_ART_SPECS],
             "additive_wave25_reversal_power_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE25_REVERSAL_POWER_SPECS],
             "additive_wave27_native_control_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS],
+            "additive_wave28_four_state_control_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS],
         },
         "historical_wave20_experimental_state_geometry_excluded_from_legacy_counters": [
             spec["run"] for spec in ADDITIVE_WAVE20_EXPERIMENTAL_STATE_GEOMETRY_SPECS
@@ -1467,6 +1577,9 @@ def verify_all_wave_receipts(
         "historical_wave27_native_control_excluded_from_legacy_counters": [
             spec["run"] for spec in ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS
         ],
+        "historical_wave28_four_state_control_excluded_from_legacy_counters": [
+            spec["run"] for spec in ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS
+        ],
         "runs": runs,
         "additive_wave15": additive_report,
         "additive_wave16_refinement": additive_wave16_report,
@@ -1479,6 +1592,7 @@ def verify_all_wave_receipts(
         "additive_wave24_prior_art": additive_wave24_report,
         "additive_wave25_reversal_power": additive_wave25_report,
         "additive_wave27_native_control": additive_wave27_report,
+        "additive_wave28_four_state_control": additive_wave28_report,
         "explorer": explorer_report,
         "errors": errors,
     }
@@ -1492,7 +1606,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--min-runs", type=int, default=14)
     parser.add_argument("--check-explorer", action="store_true")
     parser.add_argument("--skip-additive", "--skip-additive-wave15", dest="skip_additive", action="store_true",
-                        help="Skip all additive Wave15-27 lanes; --skip-additive-wave15 is retained as a compatibility alias.")
+                        help="Skip all additive Wave15-28 lanes; --skip-additive-wave15 is retained as a compatibility alias.")
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args(argv)
 

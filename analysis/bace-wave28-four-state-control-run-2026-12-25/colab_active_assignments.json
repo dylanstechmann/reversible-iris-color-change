@@ -1,0 +1,277 @@
+{
+  "all_assignments_stopped": true,
+  "explicitly_stopped_wave28_sessions": [
+    "wave28-smoke-1",
+    "wave28-native-ab",
+    "wave28-native-ba",
+    "wave28-native-bb"
+  ],
+  "final_active_assignments": 0,
+  "final_sessions_stdout": "[colab] No active sessions found on server.\n",
+  "foreign_sessions_observed_before_rebaseline": [
+    "<FOREIGN_SESSION_NAME> (not touched; ended naturally before fresh baseline)"
+  ],
+  "freshly_created_wave28_assignments": 5,
+  "observations": [
+    {
+      "active_assignments": 0,
+      "observed_at_utc": "2026-12-25T08:28:28Z",
+      "raw_sessions": "[colab] No active sessions found on server.\n",
+      "stage": "preflight_fresh_baseline"
+    },
+    {
+      "active_assignments": 0,
+      "observed_at_utc": "2026-12-25T08:32:41Z",
+      "raw_sessions": "[colab] No active sessions found on server.\n",
+      "stage": "sessions_before_smoke"
+    },
+    {
+      "active_assignments": 0,
+      "observed_at_utc": "2026-12-25T08:34:33Z",
+      "raw_sessions": "[colab] No active sessions found on server.\n",
+      "stage": "sessions_after_smoke"
+    },
+    {
+      "active_assignments": 0,
+      "observed_at_utc": "2026-12-25T08:35:05Z",
+      "raw_sessions": "[colab] No active sessions found on server.\n",
+      "stage": "sessions_before_native_chunk1"
+    },
+    {
+      "active_assignments": 0,
+      "observed_at_utc": "2026-12-25T09:00:22Z",
+      "raw_sessions": "[colab] No active sessions found on server.\n",
+      "stage": "sessions_after_native_chunk1"
+    },
+    {
+      "active_assignments": 0,
+      "observed_at_utc": "2026-12-25T09:39:01Z",
+      "raw_sessions": "[colab] No active sessions found on server.\n",
+      "stage": "sessions_after_native_chunk2_retry"
+    },
+    {
+      "active_assignments": 0,
+      "observed_at_utc": "2026-12-25T09:39:11Z",
+      "raw_sessions": "[colab] No active sessions found on server.\n",
+      "stage": "sessions_before_native_chunk3"
+    },
+    {
+      "active_assignments": 0,
+      "observed_at_utc": "2026-12-25T09:59:35Z",
+      "raw_sessions": "[colab] No active sessions found on server.\n",
+      "stage": "sessions_after_native_chunk3"
+    },
+    {
+      "active_assignments": 0,
+      "observed_at_utc": "2026-12-25T09:59:54Z",
+      "raw_sessions": "[colab] No active sessions found on server.\n",
+      "stage": "sessions_after_retrieval_idle"
+    },
+    {
+      "active_assignments": 0,
+      "observed_at_utc": "2026-12-25T10:00:04Z",
+      "raw_sessions": "[colab] No active sessions found on server.\n",
+      "stage": "sessions_final_wave28"
+    }
+  ],
+  "raw_sessions_outputs": [
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T08:32:43Z",
+      "exit_code": 0,
+      "name": "sessions_before_smoke",
+      "started_at_utc": "2026-12-25T08:32:41Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T08:34:35Z",
+      "exit_code": 0,
+      "name": "sessions_after_smoke",
+      "started_at_utc": "2026-12-25T08:34:33Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T08:35:07Z",
+      "exit_code": 0,
+      "name": "sessions_before_native_chunk1",
+      "started_at_utc": "2026-12-25T08:35:05Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:00:23Z",
+      "exit_code": 0,
+      "name": "sessions_after_native_chunk1",
+      "started_at_utc": "2026-12-25T09:00:22Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:00:32Z",
+      "exit_code": 0,
+      "name": "sessions_before_native_chunk2",
+      "started_at_utc": "2026-12-25T09:00:31Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:13:05Z",
+      "exit_code": 0,
+      "name": "sessions_after_native_chunk2",
+      "started_at_utc": "2026-12-25T09:13:04Z",
+      "stderr": "",
+      "stdout": "[colab] Pruned 1 stale local session(s).\n[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:13:17Z",
+      "exit_code": 0,
+      "name": "sessions_before_native_chunk2_retry",
+      "started_at_utc": "2026-12-25T09:13:16Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:39:02Z",
+      "exit_code": 0,
+      "name": "sessions_after_native_chunk2_retry",
+      "started_at_utc": "2026-12-25T09:39:01Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:39:11Z",
+      "exit_code": 0,
+      "name": "sessions_before_native_chunk3",
+      "started_at_utc": "2026-12-25T09:39:11Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:59:36Z",
+      "exit_code": 0,
+      "name": "sessions_after_native_chunk3",
+      "started_at_utc": "2026-12-25T09:59:35Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:59:55Z",
+      "exit_code": 0,
+      "name": "sessions_after_retrieval_idle",
+      "started_at_utc": "2026-12-25T09:59:54Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T10:00:05Z",
+      "exit_code": 0,
+      "name": "sessions_final_wave28",
+      "started_at_utc": "2026-12-25T10:00:04Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    }
+  ],
+  "schema": "reversible-iris-color-change/bace-wave28-colab-active-assignments/1",
+  "status": "all_wave28_sessions_stopped",
+  "wave28_sessions": [
+    {
+      "purpose": "AA reconstruction smoke",
+      "session": "wave28-smoke-1",
+      "stopped": true
+    },
+    {
+      "purpose": "AB native chunk1",
+      "session": "wave28-native-ab",
+      "stopped": true
+    },
+    {
+      "purpose": "BA native chunk2 attempt1 transient connection loss",
+      "scientific_output": false,
+      "session": "wave28-native-ba",
+      "stopped_by_remote_stale_prune": true
+    },
+    {
+      "purpose": "BA native chunk2 retry",
+      "session": "wave28-native-ba",
+      "stopped": true
+    },
+    {
+      "purpose": "BB native chunk3",
+      "session": "wave28-native-bb",
+      "stopped": true
+    }
+  ]
+}
