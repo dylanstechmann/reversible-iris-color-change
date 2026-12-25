@@ -91,8 +91,9 @@ class FallbackEligibilityTests(unittest.TestCase):
         finally:
             importlib.util.find_spec = original_find
 
-    def test_wave25_scipy_fallback_only_for_unavailable_import(self) -> None:
+    def test_wave25_scipy_fallback_only_for_genuinely_absent_package(self) -> None:
         original_import = builtins.__import__
+        original_find = importlib.util.find_spec
 
         def raising(exc):
             def importer(name, *args, **kwargs):
@@ -102,26 +103,44 @@ class FallbackEligibilityTests(unittest.TestCase):
             return importer
 
         try:
-            builtins.__import__ = raising(ModuleNotFoundError("absent"))
-            self.assertTrue(VERIFY_WAVE25_UNIFIED._scipy_import_unavailable())
-            builtins.__import__ = raising(ImportError("absent"))
-            self.assertTrue(VERIFY_WAVE25_UNIFIED._scipy_import_unavailable())
-            builtins.__import__ = raising(RuntimeError("installed but broken"))
+            for spec in (None, object()):
+                importlib.util.find_spec = lambda name, *args, _spec=spec: _spec if name == "scipy" else original_find(name, *args)
+                for exc in (ImportError("absent"), ModuleNotFoundError("absent")):
+                    builtins.__import__ = raising(exc)
+                    self.assertEqual(VERIFY_WAVE25_UNIFIED._scipy_import_unavailable(), spec is None)
+                builtins.__import__ = raising(RuntimeError("installed but broken"))
+                self.assertFalse(VERIFY_WAVE25_UNIFIED._scipy_import_unavailable())
+            importlib.util.find_spec = lambda name, *args: None if name == "scipy" else original_find(name, *args)
+            builtins.__import__ = raising(RuntimeError("non-import failure"))
             self.assertFalse(VERIFY_WAVE25_UNIFIED._scipy_import_unavailable())
         finally:
             builtins.__import__ = original_import
+            importlib.util.find_spec = original_find
 
-    def test_wave25_fallback_skips_only_scipy_comparisons(self) -> None:
-        dossier = REPO_ROOT / "analysis/iris-reversal-power-run-2026-12-23"
-        original = VERIFY_WAVE25.scipy_available
+    def test_wave25_verifier_requires_absent_scipy_spec(self) -> None:
+        original_find = importlib.util.find_spec
+        original_available = VERIFY_WAVE25.scipy_available
         try:
+            importlib.util.find_spec = lambda name, *args: None if name == "scipy" else original_find(name, *args)
+            self.assertTrue(VERIFY_WAVE25_VERIFY.scipy_missing_fallback_eligible(True))
+            self.assertFalse(VERIFY_WAVE25_VERIFY.scipy_missing_fallback_eligible(False))
+            importlib.util.find_spec = lambda name, *args: object() if name == "scipy" else original_find(name, *args)
+            self.assertFalse(VERIFY_WAVE25_VERIFY.scipy_missing_fallback_eligible(True))
             VERIFY_WAVE25.scipy_available = lambda: False
-            strict = VERIFY_WAVE25_VERIFY.verify_sensitivity(dossier, allow_missing_scipy=False)
-            relaxed = VERIFY_WAVE25_VERIFY.verify_sensitivity(dossier, allow_missing_scipy=True)
+            result = VERIFY_WAVE25_VERIFY.verify_dossier(
+                repo_root=REPO_ROOT,
+                dossier=REPO_ROOT / "analysis/iris-reversal-power-run-2026-12-23",
+                expected_receipt_sha=VERIFY_WAVE25_VERIFY.TRUSTED_RECEIPT_SHA256,
+                check_regeneration=False,
+                check_trusted_pins=True,
+                allow_missing_scipy=True,
+            )
         finally:
-            VERIFY_WAVE25.scipy_available = original
-        self.assertTrue(any("must label exact unavailable" in error for error in strict))
-        self.assertFalse([error for error in relaxed if "exact" in error])
+            importlib.util.find_spec = original_find
+            VERIFY_WAVE25.scipy_available = original_available
+        self.assertFalse(result["ok"])
+        self.assertFalse(result["scipy_fallback_used"])
+        self.assertTrue(any("specification exists but import failed" in error for error in result["errors"]))
 
 
 class MetricRecomputationTests(unittest.TestCase):

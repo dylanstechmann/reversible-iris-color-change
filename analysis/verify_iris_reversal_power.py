@@ -888,6 +888,14 @@ def verify_regeneration(repo_root: Path, dossier: Path) -> list[str]:
     return errors
 
 
+def scipy_missing_fallback_eligible(allow_missing_scipy: bool) -> bool:
+    if not allow_missing_scipy:
+        return False
+    import importlib.util
+
+    return importlib.util.find_spec("scipy") is None
+
+
 def verify_dossier(
     repo_root: Path = REPO_ROOT,
     dossier: Path | None = None,
@@ -923,13 +931,16 @@ def verify_dossier(
             errors.append(f"receipt JSON parse failure: {exc}")
     if receipt is not None:
         errors.extend(verify_receipt_content(receipt, dossier, repo_root))
-    errors.extend(verify_content_files(dossier, policy, allow_missing_scipy=allow_missing_scipy))
     warnings: list[str] = []
     scipy_available = irp.scipy_available()
-    scipy_fallback_used = bool(allow_missing_scipy and not scipy_available)
+    scipy_fallback_eligible = scipy_missing_fallback_eligible(allow_missing_scipy)
+    if allow_missing_scipy and not scipy_fallback_eligible and not scipy_available:
+        errors.append("SciPy package specification exists but import failed; missing-SciPy fallback is not eligible")
+    errors.extend(verify_content_files(dossier, policy, allow_missing_scipy=scipy_fallback_eligible))
+    scipy_fallback_used = bool(scipy_fallback_eligible and not scipy_available)
     if scipy_fallback_used:
         warnings.append(
-            "SciPy is unavailable; skipped SciPy-only exact-noncentral-t grid/worked-example comparisons and SciPy-dependent deterministic regeneration drift. All other receipt/policy/output/claim/pin checks remain enforced."
+            "SciPy is genuinely absent; skipped SciPy-only exact-noncentral-t grid/worked-example comparisons and SciPy-dependent deterministic regeneration drift. All other receipt/policy/output/claim/pin checks remain enforced."
         )
     if check_regeneration and not scipy_fallback_used:
         errors.extend(verify_regeneration(repo_root, dossier))
@@ -943,6 +954,7 @@ def verify_dossier(
         "trusted_policy_sha256": TRUSTED_POLICY_SHA256,
         "trusted_receipt_sha256": TRUSTED_RECEIPT_SHA256,
         "scipy_available": scipy_available,
+        "scipy_fallback_eligible": scipy_fallback_eligible,
         "scipy_fallback_used": scipy_fallback_used,
         "warnings": warnings,
         "errors": errors,

@@ -138,7 +138,7 @@ ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS = (
         "name": "bace_wave27_native_control",
         "run": "bace-wave27-native-control-run-2026-12-24",
         "verifier": "verify_bace_wave27_native_control.py",
-        "receipt_sha256": "10dea297be5a66f187ab6f7369cec0c240d5c539d5d1e29b47068b8cb8d3a430",
+        "receipt_sha256": "4dc6cfeba5da41e677b606352db4a43100a2ccd50473dd765a61c987e50b7e5a",
     },
 )
 
@@ -1121,6 +1121,10 @@ def _verify_wave25_receipt_manifest(dossier_path: Path, receipt: Any) -> tuple[b
 
 
 def _scipy_import_unavailable() -> bool:
+    import importlib.util
+
+    if importlib.util.find_spec("scipy") is not None:
+        return False
     try:
         import scipy  # noqa: F401
     except (ImportError, ModuleNotFoundError):
