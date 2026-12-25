@@ -138,7 +138,7 @@ ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS = (
         "name": "bace_wave27_native_control",
         "run": "bace-wave27-native-control-run-2026-12-24",
         "verifier": "verify_bace_wave27_native_control.py",
-        "receipt_sha256": "6be5de42d7a287f3e8305c9717f29db085176a3535f1abca427db04118d86617",
+        "receipt_sha256": "10dea297be5a66f187ab6f7369cec0c240d5c539d5d1e29b47068b8cb8d3a430",
     },
 )
 
@@ -1120,6 +1120,16 @@ def _verify_wave25_receipt_manifest(dossier_path: Path, receipt: Any) -> tuple[b
     return len(errors) == 0, errors
 
 
+def _scipy_import_unavailable() -> bool:
+    try:
+        import scipy  # noqa: F401
+    except (ImportError, ModuleNotFoundError):
+        return True
+    except Exception:
+        return False
+    return False
+
+
 def verify_additive_wave25_reversal_power(
     analysis_dir: Path,
     repo_root: Path,
@@ -1148,6 +1158,7 @@ def verify_additive_wave25_reversal_power(
             "verifier_returncode": None,
             "verifier_ok": False,
             "verifier_status": None,
+            "scipy_fallback": False,
             "ok": False,
         }
         if not receipt_path.is_file():
@@ -1177,6 +1188,9 @@ def verify_additive_wave25_reversal_power(
             sys.executable, "-B", str(verifier_path), "--repo-root", str(repo_root),
             "--dossier", str(dossier_path), "--offline", "--receipt-sha256", expected, "--json",
         ]
+        if _scipy_import_unavailable():
+            command.append("--allow-missing-scipy")
+            item["scipy_fallback"] = True
         try:
             proc = subprocess.run(command, cwd=repo_root, capture_output=True, text=True, timeout=timeout_seconds, check=False)
         except subprocess.TimeoutExpired:
@@ -1192,6 +1206,9 @@ def verify_additive_wave25_reversal_power(
         if isinstance(payload, dict):
             item["verifier_ok"] = payload.get("ok") is True
             item["verifier_status"] = payload.get("status")
+            item["scipy_available"] = payload.get("scipy_available")
+            item["scipy_fallback_used"] = payload.get("scipy_fallback_used")
+            item["warnings"] = payload.get("warnings", [])
             item["verifier_result"] = payload
         if proc.returncode != 0 or not item["verifier_ok"]:
             detail = proc.stderr.strip() or proc.stdout.strip()

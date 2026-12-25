@@ -412,6 +412,14 @@ def verify_remote_packages(dossier: Path, policy: dict[str, Any], errors: list[s
                 errors.append(f"remote package version mismatch: {path.relative_to(dossier)}:{name}: {actual} != {expected_version}")
 
 
+def posebusters_fallback_eligible(exc: BaseException, allow_missing_posebusters: bool) -> bool:
+    if not allow_missing_posebusters or not isinstance(exc, (ImportError, ModuleNotFoundError)):
+        return False
+    import importlib.util
+
+    return importlib.util.find_spec("posebusters") is None
+
+
 def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recompute_audit: bool = True, allow_missing_posebusters: bool = False) -> dict[str, Any]:
     repo_root, dossier = Path(repo_root).resolve(), Path(dossier).resolve()
     errors: list[str] = []
@@ -647,15 +655,19 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recomput
         if recompute_audit:
             try:
                 from posebusters import PoseBusters
-            except Exception as exc:
-                if allow_missing_posebusters:
-                    warnings.append(f"PoseBusters unavailable; deep audit recomputation skipped: {type(exc).__name__}: {exc}")
+            except (ImportError, ModuleNotFoundError) as exc:
+                if posebusters_fallback_eligible(exc, allow_missing_posebusters):
+                    warnings.append(f"PoseBusters genuinely absent; deep audit recomputation skipped: {type(exc).__name__}: {exc}")
                     deep_audit_recomputed = False
                     deep_audit_skip_reason = "pinned PoseBusters stack not installed in this verification environment; dedicated Wave27 CI performs deep recomputation"
                 else:
-                    errors.append(f"PoseBusters unavailable for independent audit recomputation: {type(exc).__name__}: {exc}")
+                    errors.append(f"PoseBusters import failed without an eligible missing-package fallback: {type(exc).__name__}: {exc}")
                     deep_audit_recomputed = False
-                    deep_audit_skip_reason = "PoseBusters unavailable"
+                    deep_audit_skip_reason = "PoseBusters import failure is not eligible for fallback"
+            except Exception as exc:
+                errors.append(f"PoseBusters verification error (fallback not allowed): {type(exc).__name__}: {exc}")
+                deep_audit_recomputed = False
+                deep_audit_skip_reason = "PoseBusters verification error"
             else:
                 deep_audit_recomputed = True
                 deep_audit_skip_reason = None

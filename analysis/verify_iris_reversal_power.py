@@ -340,7 +340,7 @@ def verify_anchors(dossier: Path) -> list[str]:
     return errors
 
 
-def verify_sensitivity(dossier: Path) -> list[str]:
+def verify_sensitivity(dossier: Path, allow_missing_scipy: bool = False) -> list[str]:
     errors: list[str] = []
     path = dossier / "sensitivity_grid.json"
     if not path.is_file():
@@ -398,7 +398,7 @@ def verify_sensitivity(dossier: Path) -> list[str]:
                     errors.append(f"grid cell {donor},{sd} exact conventional conversion mismatch")
                 if row.get("exact_minus_approx_mde") != irp.round_published(exact - recomputed):
                     errors.append(f"grid cell {donor},{sd} exact-minus-approx mismatch")
-            else:
+            elif not allow_missing_scipy:
                 if row.get("exact_noncentral_t_mde") != "not_available_scipy_missing":
                     errors.append(f"grid cell {donor},{sd} must label exact unavailable")
     worked = data.get("worked_example", {})
@@ -674,10 +674,10 @@ def verify_protocol(dossier: Path, policy: dict[str, Any]) -> list[str]:
     return errors
 
 
-def verify_content_files(dossier: Path, policy: dict[str, Any]) -> list[str]:
+def verify_content_files(dossier: Path, policy: dict[str, Any], allow_missing_scipy: bool = False) -> list[str]:
     errors: list[str] = []
     errors.extend(verify_anchors(dossier))
-    errors.extend(verify_sensitivity(dossier))
+    errors.extend(verify_sensitivity(dossier, allow_missing_scipy=allow_missing_scipy))
     errors.extend(verify_decision_rule_file(dossier))
     errors.extend(verify_raw_schema(dossier))
     errors.extend(verify_analysis_plan(dossier))
@@ -894,6 +894,7 @@ def verify_dossier(
     expected_receipt_sha: str | None = None,
     check_regeneration: bool = True,
     check_trusted_pins: bool = True,
+    allow_missing_scipy: bool = False,
 ) -> dict[str, Any]:
     repo_root = repo_root.resolve()
     dossier = (dossier or (repo_root / DOSSIER_REL)).resolve()
@@ -922,8 +923,15 @@ def verify_dossier(
             errors.append(f"receipt JSON parse failure: {exc}")
     if receipt is not None:
         errors.extend(verify_receipt_content(receipt, dossier, repo_root))
-    errors.extend(verify_content_files(dossier, policy))
-    if check_regeneration:
+    errors.extend(verify_content_files(dossier, policy, allow_missing_scipy=allow_missing_scipy))
+    warnings: list[str] = []
+    scipy_available = irp.scipy_available()
+    scipy_fallback_used = bool(allow_missing_scipy and not scipy_available)
+    if scipy_fallback_used:
+        warnings.append(
+            "SciPy is unavailable; skipped SciPy-only exact-noncentral-t grid/worked-example comparisons and SciPy-dependent deterministic regeneration drift. All other receipt/policy/output/claim/pin checks remain enforced."
+        )
+    if check_regeneration and not scipy_fallback_used:
         errors.extend(verify_regeneration(repo_root, dossier))
     return {
         "ok": len(errors) == 0,
@@ -934,7 +942,9 @@ def verify_dossier(
         "receipt_sha256": receipt_sha,
         "trusted_policy_sha256": TRUSTED_POLICY_SHA256,
         "trusted_receipt_sha256": TRUSTED_RECEIPT_SHA256,
-        "scipy_available": irp.scipy_available(),
+        "scipy_available": scipy_available,
+        "scipy_fallback_used": scipy_fallback_used,
+        "warnings": warnings,
         "errors": errors,
     }
 
@@ -1377,6 +1387,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--receipt-sha256", default=None)
     parser.add_argument("--mutation-tests", action="store_true")
+    parser.add_argument("--allow-missing-scipy", action="store_true")
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args(argv)
     repo_root = args.repo_root.resolve()
@@ -1390,6 +1401,7 @@ def main(argv: list[str] | None = None) -> int:
         expected_receipt_sha=expected_receipt,
         check_regeneration=True,
         check_trusted_pins=True,
+        allow_missing_scipy=args.allow_missing_scipy,
     )
     mutation = None
     if args.mutation_tests:

@@ -2,8 +2,10 @@
 """Focused Wave27 tests: policy, selectors, metrics, usage caps and verifier helpers."""
 from __future__ import annotations
 
+import builtins
 import copy
 import hashlib
+import importlib
 import importlib.util
 import json
 import math
@@ -25,6 +27,9 @@ def load_module(name: str, filename: str):
 
 RUN = load_module("wave27_run", "run_bace_wave27_native_control.py")
 VERIFY = load_module("wave27_verify", "verify_bace_wave27_native_control.py")
+VERIFY_WAVE25_VERIFY = load_module("wave25_verify", "verify_iris_reversal_power.py")
+VERIFY_WAVE25_UNIFIED = load_module("wave25_unified", "verify_wave_receipts.py")
+VERIFY_WAVE25 = VERIFY_WAVE25_VERIFY.irp
 
 
 class PolicyAndPreflightTests(unittest.TestCase):
@@ -70,6 +75,53 @@ class SelectorTests(unittest.TestCase):
         self.assertTrue(doc["declarative_only"])
         for key in ("generated_coordinates", "sidechain_invention", "candidate_2_pow_15_generation", "other_altlocs_used", "receptor_construction", "docking", "full_candidate_claim"):
             self.assertFalse(doc[key], key)
+
+
+class FallbackEligibilityTests(unittest.TestCase):
+    def test_wave27_posebusters_fallback_only_when_genuinely_absent(self) -> None:
+        original_find = importlib.util.find_spec
+        try:
+            importlib.util.find_spec = lambda name, *args: None if name == "posebusters" else original_find(name, *args)
+            self.assertTrue(VERIFY.posebusters_fallback_eligible(ModuleNotFoundError("absent"), True))
+            self.assertTrue(VERIFY.posebusters_fallback_eligible(ImportError("absent"), True))
+            self.assertFalse(VERIFY.posebusters_fallback_eligible(RuntimeError("broken"), True))
+            self.assertFalse(VERIFY.posebusters_fallback_eligible(ImportError("absent"), False))
+            importlib.util.find_spec = lambda name, *args: object() if name == "posebusters" else original_find(name, *args)
+            self.assertFalse(VERIFY.posebusters_fallback_eligible(ImportError("installed but broken"), True))
+        finally:
+            importlib.util.find_spec = original_find
+
+    def test_wave25_scipy_fallback_only_for_unavailable_import(self) -> None:
+        original_import = builtins.__import__
+
+        def raising(exc):
+            def importer(name, *args, **kwargs):
+                if name == "scipy":
+                    raise exc
+                return original_import(name, *args, **kwargs)
+            return importer
+
+        try:
+            builtins.__import__ = raising(ModuleNotFoundError("absent"))
+            self.assertTrue(VERIFY_WAVE25_UNIFIED._scipy_import_unavailable())
+            builtins.__import__ = raising(ImportError("absent"))
+            self.assertTrue(VERIFY_WAVE25_UNIFIED._scipy_import_unavailable())
+            builtins.__import__ = raising(RuntimeError("installed but broken"))
+            self.assertFalse(VERIFY_WAVE25_UNIFIED._scipy_import_unavailable())
+        finally:
+            builtins.__import__ = original_import
+
+    def test_wave25_fallback_skips_only_scipy_comparisons(self) -> None:
+        dossier = REPO_ROOT / "analysis/iris-reversal-power-run-2026-12-23"
+        original = VERIFY_WAVE25.scipy_available
+        try:
+            VERIFY_WAVE25.scipy_available = lambda: False
+            strict = VERIFY_WAVE25_VERIFY.verify_sensitivity(dossier, allow_missing_scipy=False)
+            relaxed = VERIFY_WAVE25_VERIFY.verify_sensitivity(dossier, allow_missing_scipy=True)
+        finally:
+            VERIFY_WAVE25.scipy_available = original
+        self.assertTrue(any("must label exact unavailable" in error for error in strict))
+        self.assertFalse([error for error in relaxed if "exact" in error])
 
 
 class MetricRecomputationTests(unittest.TestCase):

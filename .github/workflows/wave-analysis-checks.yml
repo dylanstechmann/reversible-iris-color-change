@@ -41,7 +41,7 @@ jobs:
       - name: Run Wave 26 program cost planning focused tests
         run: python -B -m unittest analysis.test_program_cost_planning -v
       - name: Verify Wave 27 native control standalone with mutation tests
-        run: python -B analysis/verify_bace_wave27_native_control.py --offline --receipt-sha256 6be5de42d7a287f3e8305c9717f29db085176a3535f1abca427db04118d86617 --mutation-tests --json
+        run: python -B analysis/verify_bace_wave27_native_control.py --offline --receipt-sha256 10dea297be5a66f187ab6f7369cec0c240d5c539d5d1e29b47068b8cb8d3a430 --mutation-tests --json
       - name: Run Wave 27 native control focused tests
         run: python -B -m unittest analysis.test_bace_wave27_native_control -v
       - name: Verify Wave 9 synthetic washout-identifiability receipt independently
