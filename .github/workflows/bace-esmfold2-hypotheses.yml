@@ -21,7 +21,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install verification dependencies
-        run: python -m pip install numpy==2.5.4 rdkit==2026.9.3
+        run: |
+          python -m pip install numpy rdkit
+          python -m pip install numpy==2.5.4 rdkit==2026.9.3
       - name: Assert mandatory RDKit availability
         run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; print(rdkit.__version__)"
       - name: Verify pinned additive ESMFold2 hypotheses receipt offline
