@@ -1,0 +1,38 @@
+{
+  "entries": [
+    {
+      "description": "host-local home directory path",
+      "placeholder": "<HOST_HOME>"
+    },
+    {
+      "description": "host-local tool/script path including foreign runner path",
+      "placeholder": "<HOST_LOCAL_TOOL_PATH>"
+    },
+    {
+      "description": "foreign Colab session display name",
+      "placeholder": "<FOREIGN_SESSION_NAME>"
+    },
+    {
+      "description": "foreign Colab GPU assignment identifier",
+      "placeholder": "<FOREIGN_GPU_ASSIGNMENT_ID>"
+    },
+    {
+      "description": "local PID of unrelated foreign process",
+      "placeholder": "<FOREIGN_PID>"
+    },
+    {
+      "description": "GPU endpoint/unassign URL instance identifier",
+      "placeholder": "<COLAB_ENDPOINT_ID>"
+    }
+  ],
+  "note": "Committed dossier redacts host-local tool paths, foreign session/assignment identifiers, foreign PID, GPU endpoint ID and unassign URL with explicit placeholders. Usage numbers, timing, error classes and evidence structure are preserved. Original sensitive values are not stored in the repository.",
+  "redacted_evidence_files": [
+    "policy.json",
+    "usage_receipts.json",
+    "colab_active_assignments.json",
+    "provenance/blocker_preflight/blocker_preflight.json",
+    "provenance/blocker_preflight/colab_sessions_before_smoke.txt",
+    "provenance/blocker_preflight/colab_status.txt"
+  ],
+  "schema": "reversible-iris-color-change/bace-wave28-redaction-ledger/1"
+}

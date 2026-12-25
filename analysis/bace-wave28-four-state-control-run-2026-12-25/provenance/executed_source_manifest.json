@@ -1,0 +1,48 @@
+{
+  "build_payload_pins": {
+    "build_AB": {
+      "bytes": 600011,
+      "payload_sha256": "cbc2e179c1adc6c37e1d864c408a794dde214030e56b8fda9b9c9cccbf4547d9",
+      "stage": "native",
+      "state": "AB",
+      "wrapper_sha256": "f278ebff3ce350b5cdf02857107f39ccbf8eb54b062341f752c19ebf4cbb674a"
+    },
+    "build_BA": {
+      "bytes": 600011,
+      "payload_sha256": "fb66cd69211eccd25eee0011a20a94f2ab53c240e831cede7377c3effc2e9cc9",
+      "stage": "native",
+      "state": "BA",
+      "wrapper_sha256": "7f7baaf436108fb7a5c2b8b4620d07d48d0d330d1140f2ef3f4fbee0badd1ab7"
+    },
+    "build_BA_retry": {
+      "bytes": 600011,
+      "payload_sha256": "fb66cd69211eccd25eee0011a20a94f2ab53c240e831cede7377c3effc2e9cc9",
+      "stage": "native",
+      "state": "BA",
+      "wrapper_sha256": "be1653fefffb69d4a181dc788f76f7c91eeb3a35f9f93906ed3e93ee803eabcd"
+    },
+    "build_BB": {
+      "bytes": 600011,
+      "payload_sha256": "66cf2b9e3961aab26fd7a8075f3ae881e1bcf69c6230939800eca441fef1e9f5",
+      "stage": "native",
+      "state": "BB",
+      "wrapper_sha256": "6e0b28709dd5edc3eb65170def05ea9becc7741e4974b0b3b9fadcad2fe00034"
+    },
+    "build_smoke": {
+      "bytes": 599823,
+      "payload_sha256": "101a7ab8d94c5c756e1e381c3fedabc10dc822c216b2198a25e7920cea53f3fc",
+      "stage": "smoke",
+      "state": null,
+      "wrapper_sha256": "3bafd8408406a919887ed903993dca5bec4520f2092f14a6014c9cf86796b998"
+    }
+  },
+  "current_reviewed_stage_source_note": "analysis/wave28_colab_stage.py received local fail-closed integrity fixes after remote execution; executed source bytes are retained here and pinned by SHA-256; scientific outputs unchanged.",
+  "executed_commit": "SQUASHED_INTO_RELEASE",
+  "executed_commit_label": "SQUASHED_INTO_RELEASE",
+  "executed_stage_source_path": "provenance/executed_stage_source.py",
+  "executed_stage_source_sha256": "2d1bc031803aa3928b67909a29f7e26a902045cbc407ff5caee8bf76ecce276f",
+  "release_squash_base_commit": "349ea3a7a6a2459c4b684a8e8eea1c677beb0024",
+  "release_squash_note": "Release will squash intermediate local history, which contained unredacted foreign identifiers, into a single public commit on base 349ea3a. Executed tool/source hashes and raw evidence are preserved; no intermediate commit dependency is retained.",
+  "schema": "reversible-iris-color-change/bace-wave28-executed-source-manifest/1",
+  "source_record_kind": "source_hash_pinned_evidence_no_intermediate_commit_dependency"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "command": "Vina(sf_name='vina', cpu=1, seed=20261215).set_receptor(7D5B_AB.pdbqt).set_ligand_from_file(7D5B_66F_native.pdbqt).compute_vina_maps(center=[21.340535714285714, -8.62042857142857, -17.580964285714284], box_size=[26.0, 26.0, 26.0]).dock(exhaustiveness=64, n_poses=80, min_rmsd=1.0).write_poses(n_poses=80, energy_range=1000.0)",
+    "seed": 20261215,
+    "state": "AB"
+  },
+  {
+    "command": "Vina(sf_name='vina', cpu=1, seed=20261216).set_receptor(7D5B_AB.pdbqt).set_ligand_from_file(7D5B_66F_native.pdbqt).compute_vina_maps(center=[21.340535714285714, -8.62042857142857, -17.580964285714284], box_size=[26.0, 26.0, 26.0]).dock(exhaustiveness=64, n_poses=80, min_rmsd=1.0).write_poses(n_poses=80, energy_range=1000.0)",
+    "seed": 20261216,
+    "state": "AB"
+  },
+  {
+    "command": "Vina(sf_name='vina', cpu=1, seed=20261217).set_receptor(7D5B_AB.pdbqt).set_ligand_from_file(7D5B_66F_native.pdbqt).compute_vina_maps(center=[21.340535714285714, -8.62042857142857, -17.580964285714284], box_size=[26.0, 26.0, 26.0]).dock(exhaustiveness=64, n_poses=80, min_rmsd=1.0).write_poses(n_poses=80, energy_range=1000.0)",
+    "seed": 20261217,
+    "state": "AB"
+  },
+  {
+    "command": "Vina(sf_name='vina', cpu=1, seed=20261218).set_receptor(7D5B_AB.pdbqt).set_ligand_from_file(7D5B_66F_native.pdbqt).compute_vina_maps(center=[21.340535714285714, -8.62042857142857, -17.580964285714284], box_size=[26.0, 26.0, 26.0]).dock(exhaustiveness=64, n_poses=80, min_rmsd=1.0).write_poses(n_poses=80, energy_range=1000.0)",
+    "seed": 20261218,
+    "state": "AB"
+  }
+]

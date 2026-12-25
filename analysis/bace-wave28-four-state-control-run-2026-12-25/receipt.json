@@ -1,0 +1,1302 @@
+{
+  "analysis_sources": {
+    "analysis/bace_wave28_four_state_control_policy.json": {
+      "bytes": 30761,
+      "sha256": "99853583dbd43a2ba6938cec8aa8d38abf4c4aa6acde57305c7bdf4734b7f544"
+    },
+    "analysis/run_bace_compound_triage.py": {
+      "bytes": 143191,
+      "sha256": "9dd70a98c71653aac5e17eb0177ecddf96f3dca61db326fea2cea2714bc0603a"
+    },
+    "analysis/run_bace_wave28_four_state_control.py": {
+      "bytes": 104662,
+      "sha256": "736b454a209715e0596b639f0b12bb2769ec23af2babd22bed9d9ad21e64e312"
+    },
+    "analysis/test_bace_wave28_four_state_control.py": {
+      "bytes": 30975,
+      "sha256": "7da5178aece16407866c1c7f05cd574ac75e7d0ee9eb7a3f7902426c712671ef"
+    },
+    "analysis/verify_bace_wave28_four_state_control.py": {
+      "bytes": 244619,
+      "sha256": "468fad75cf15d9586a47568204a91abce35155fe45af54c2375097cf77a36510"
+    },
+    "analysis/wave28-colab-requirements.txt": {
+      "bytes": 2048,
+      "sha256": "e8b8b79a7cb00788276b7f53c06eccfc96071f03ca93f9c2e53a698854b22e94"
+    },
+    "analysis/wave28_colab_stage.py": {
+      "bytes": 45696,
+      "sha256": "93acf116a5e4a7347b74ff751831cf3715d7d9b7a9555ecb83a49c4499f11c43"
+    }
+  },
+  "base_commit": "349ea3a7a6a2459c4b684a8e8eea1c677beb0024",
+  "branch": "wave28-four-state-control-2026-12-25",
+  "claims": {
+    "affinity_or_selectivity_claim": false,
+    "altloc_averaging": false,
+    "altloc_union": false,
+    "animal_ready": false,
+    "candidate_2_pow_15_generation": false,
+    "candidate_docking_performed": false,
+    "candidate_promotion_allowed": false,
+    "clinical_claim": false,
+    "combinations_are_not_observed_global_conformers": true,
+    "human_use_claim": false,
+    "iris_efficacy_or_safety_claim": false,
+    "local_altloc_selector_coordinate_generation": false,
+    "local_altloc_selector_generated_coordinates": false,
+    "local_altloc_selector_sidechain_invention": false,
+    "native_gate_cleared": false,
+    "occupancy_rewritten_by_preparation": true,
+    "pdb2pqr_coordinate_rebuilding_performed": true,
+    "pdb2pqr_meeko_repairs_recorded": true,
+    "pdb2pqr_moved_retained_heavy_atoms_recorded": true,
+    "pdb2pqr_rebuilt_missing_heavy_atoms_recorded": true,
+    "ph7_single_protonation": true,
+    "preparation_repairs_disclosed": true,
+    "state_receptor_construction_performed": true,
+    "state_receptor_construction_scope": "AB, BA, BB only; AA reused from Wave27",
+    "vina_score_is_measured_affinity": false,
+    "waters_excluded": true,
+    "wave22_candidate_results_are_diagnostic": true
+  },
+  "date": "2026-12-25",
+  "errors": [],
+  "executed": true,
+  "historical_preservation": {
+    "historical_dossiers_modified": false,
+    "historical_outputs": 85,
+    "historical_runs": 14,
+    "historical_tracked_input_pins": 21,
+    "wave20_local_state_geometry_sha256": "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c",
+    "wave22_receipt_sha256": "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc",
+    "wave26_receipt_sha256": "bb72bb525db382b6097bbacbe08a3812bf452b4fe2b89639e06d04b8404976c5",
+    "wave27_receipt_sha256": "4dc6cfeba5da41e677b606352db4a43100a2ccd50473dd765a61c987e50b7e5a"
+  },
+  "native_control": {
+    "all_16_runs_passed": false,
+    "all_new_states_passed": false,
+    "by_state": {
+      "AA": {
+        "all_modes_retained": true,
+        "all_seeds_passed": false,
+        "altloc_composition": {
+          "ILE134_altloc": "A",
+          "THR245_altloc": "A",
+          "other_13_altlocs": "A-selected complete proxy"
+        },
+        "mechanism_summary": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 6,
+          "rmsd_capable_mode_indices": [
+            1,
+            9,
+            1,
+            6,
+            1,
+            1
+          ]
+        },
+        "modes_produced": 311,
+        "modes_retained": 311,
+        "reused_from_wave27": true,
+        "runs": 4,
+        "runs_passed": 0,
+        "seed_mechanisms": {
+          "20261215": {
+            "any_all_six_contacts": false,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 0,
+            "contact_capable_mode_indices": [],
+            "contact_capable_rmsd_max_angstrom": null,
+            "contact_capable_rmsd_min_angstrom": null,
+            "contact_capable_rmsd_range_angstrom": null,
+            "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+            "rmsd_capable_mode_count": 2,
+            "rmsd_capable_mode_indices": [
+              1,
+              9
+            ]
+          },
+          "20261216": {
+            "any_all_six_contacts": false,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 0,
+            "contact_capable_mode_indices": [],
+            "contact_capable_rmsd_max_angstrom": null,
+            "contact_capable_rmsd_min_angstrom": null,
+            "contact_capable_rmsd_range_angstrom": null,
+            "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+            "rmsd_capable_mode_count": 2,
+            "rmsd_capable_mode_indices": [
+              1,
+              6
+            ]
+          },
+          "20261217": {
+            "any_all_six_contacts": false,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 0,
+            "contact_capable_mode_indices": [],
+            "contact_capable_rmsd_max_angstrom": null,
+            "contact_capable_rmsd_min_angstrom": null,
+            "contact_capable_rmsd_range_angstrom": null,
+            "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+            "rmsd_capable_mode_count": 1,
+            "rmsd_capable_mode_indices": [
+              1
+            ]
+          },
+          "20261218": {
+            "any_all_six_contacts": false,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 0,
+            "contact_capable_mode_indices": [],
+            "contact_capable_rmsd_max_angstrom": null,
+            "contact_capable_rmsd_min_angstrom": null,
+            "contact_capable_rmsd_range_angstrom": null,
+            "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+            "rmsd_capable_mode_count": 1,
+            "rmsd_capable_mode_indices": [
+              1
+            ]
+          }
+        }
+      },
+      "AB": {
+        "all_modes_retained": true,
+        "all_seeds_passed": false,
+        "altloc_composition": {
+          "ILE134_altloc": "A",
+          "THR245_altloc": "B",
+          "other_13_altlocs": "A-selected complete proxy"
+        },
+        "mechanism_summary": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 4,
+          "rmsd_capable_mode_indices": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "modes_produced": 309,
+        "modes_retained": 309,
+        "reused_from_wave27": false,
+        "runs": 4,
+        "runs_passed": 0,
+        "seed_mechanisms": {
+          "20261215": {
+            "any_all_six_contacts": false,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 0,
+            "contact_capable_mode_indices": [],
+            "contact_capable_rmsd_max_angstrom": null,
+            "contact_capable_rmsd_min_angstrom": null,
+            "contact_capable_rmsd_range_angstrom": null,
+            "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+            "rmsd_capable_mode_count": 1,
+            "rmsd_capable_mode_indices": [
+              1
+            ]
+          },
+          "20261216": {
+            "any_all_six_contacts": false,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 0,
+            "contact_capable_mode_indices": [],
+            "contact_capable_rmsd_max_angstrom": null,
+            "contact_capable_rmsd_min_angstrom": null,
+            "contact_capable_rmsd_range_angstrom": null,
+            "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+            "rmsd_capable_mode_count": 1,
+            "rmsd_capable_mode_indices": [
+              1
+            ]
+          },
+          "20261217": {
+            "any_all_six_contacts": false,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 0,
+            "contact_capable_mode_indices": [],
+            "contact_capable_rmsd_max_angstrom": null,
+            "contact_capable_rmsd_min_angstrom": null,
+            "contact_capable_rmsd_range_angstrom": null,
+            "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+            "rmsd_capable_mode_count": 1,
+            "rmsd_capable_mode_indices": [
+              1
+            ]
+          },
+          "20261218": {
+            "any_all_six_contacts": false,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 0,
+            "contact_capable_mode_indices": [],
+            "contact_capable_rmsd_max_angstrom": null,
+            "contact_capable_rmsd_min_angstrom": null,
+            "contact_capable_rmsd_range_angstrom": null,
+            "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+            "rmsd_capable_mode_count": 1,
+            "rmsd_capable_mode_indices": [
+              1
+            ]
+          }
+        }
+      },
+      "BA": {
+        "all_modes_retained": true,
+        "all_seeds_passed": false,
+        "altloc_composition": {
+          "ILE134_altloc": "B",
+          "THR245_altloc": "A",
+          "other_13_altlocs": "A-selected complete proxy"
+        },
+        "mechanism_summary": {
+          "any_all_six_contacts": false,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 0,
+          "contact_capable_mode_indices": [],
+          "contact_capable_rmsd_max_angstrom": null,
+          "contact_capable_rmsd_min_angstrom": null,
+          "contact_capable_rmsd_range_angstrom": null,
+          "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+          "rmsd_capable_mode_count": 6,
+          "rmsd_capable_mode_indices": [
+            1,
+            1,
+            1,
+            8,
+            1,
+            8
+          ]
+        },
+        "modes_produced": 304,
+        "modes_retained": 304,
+        "reused_from_wave27": false,
+        "runs": 4,
+        "runs_passed": 0,
+        "seed_mechanisms": {
+          "20261215": {
+            "any_all_six_contacts": false,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 0,
+            "contact_capable_mode_indices": [],
+            "contact_capable_rmsd_max_angstrom": null,
+            "contact_capable_rmsd_min_angstrom": null,
+            "contact_capable_rmsd_range_angstrom": null,
+            "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+            "rmsd_capable_mode_count": 1,
+            "rmsd_capable_mode_indices": [
+              1
+            ]
+          },
+          "20261216": {
+            "any_all_six_contacts": false,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 0,
+            "contact_capable_mode_indices": [],
+            "contact_capable_rmsd_max_angstrom": null,
+            "contact_capable_rmsd_min_angstrom": null,
+            "contact_capable_rmsd_range_angstrom": null,
+            "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+            "rmsd_capable_mode_count": 1,
+            "rmsd_capable_mode_indices": [
+              1
+            ]
+          },
+          "20261217": {
+            "any_all_six_contacts": false,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 0,
+            "contact_capable_mode_indices": [],
+            "contact_capable_rmsd_max_angstrom": null,
+            "contact_capable_rmsd_min_angstrom": null,
+            "contact_capable_rmsd_range_angstrom": null,
+            "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+            "rmsd_capable_mode_count": 2,
+            "rmsd_capable_mode_indices": [
+              1,
+              8
+            ]
+          },
+          "20261218": {
+            "any_all_six_contacts": false,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 0,
+            "contact_capable_mode_indices": [],
+            "contact_capable_rmsd_max_angstrom": null,
+            "contact_capable_rmsd_min_angstrom": null,
+            "contact_capable_rmsd_range_angstrom": null,
+            "failure_mechanism": "contacts_incomplete_with_rmsd_capable_modes",
+            "rmsd_capable_mode_count": 2,
+            "rmsd_capable_mode_indices": [
+              1,
+              8
+            ]
+          }
+        }
+      },
+      "BB": {
+        "all_modes_retained": true,
+        "all_seeds_passed": false,
+        "altloc_composition": {
+          "ILE134_altloc": "B",
+          "THR245_altloc": "B",
+          "other_13_altlocs": "A-selected complete proxy"
+        },
+        "mechanism_summary": {
+          "any_all_six_contacts": true,
+          "any_joint": false,
+          "any_rmsd_le2": true,
+          "contact_capable_mode_count": 4,
+          "contact_capable_mode_indices": [
+            60,
+            56,
+            51,
+            50
+          ],
+          "contact_capable_rmsd_max_angstrom": 4.2468,
+          "contact_capable_rmsd_min_angstrom": 3.9572,
+          "contact_capable_rmsd_range_angstrom": [
+            3.9572,
+            4.2468
+          ],
+          "failure_mechanism": "rmsd_above_2A_with_contact_capable_modes",
+          "rmsd_capable_mode_count": 8,
+          "rmsd_capable_mode_indices": [
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2
+          ]
+        },
+        "modes_produced": 306,
+        "modes_retained": 306,
+        "reused_from_wave27": false,
+        "runs": 4,
+        "runs_passed": 0,
+        "seed_mechanisms": {
+          "20261215": {
+            "any_all_six_contacts": true,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 1,
+            "contact_capable_mode_indices": [
+              60
+            ],
+            "contact_capable_rmsd_max_angstrom": 4.2239,
+            "contact_capable_rmsd_min_angstrom": 4.2239,
+            "contact_capable_rmsd_range_angstrom": [
+              4.2239,
+              4.2239
+            ],
+            "failure_mechanism": "rmsd_above_2A_with_contact_capable_modes",
+            "rmsd_capable_mode_count": 2,
+            "rmsd_capable_mode_indices": [
+              1,
+              2
+            ]
+          },
+          "20261216": {
+            "any_all_six_contacts": true,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 1,
+            "contact_capable_mode_indices": [
+              56
+            ],
+            "contact_capable_rmsd_max_angstrom": 4.2468,
+            "contact_capable_rmsd_min_angstrom": 4.2468,
+            "contact_capable_rmsd_range_angstrom": [
+              4.2468,
+              4.2468
+            ],
+            "failure_mechanism": "rmsd_above_2A_with_contact_capable_modes",
+            "rmsd_capable_mode_count": 2,
+            "rmsd_capable_mode_indices": [
+              1,
+              2
+            ]
+          },
+          "20261217": {
+            "any_all_six_contacts": true,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 1,
+            "contact_capable_mode_indices": [
+              51
+            ],
+            "contact_capable_rmsd_max_angstrom": 3.9572,
+            "contact_capable_rmsd_min_angstrom": 3.9572,
+            "contact_capable_rmsd_range_angstrom": [
+              3.9572,
+              3.9572
+            ],
+            "failure_mechanism": "rmsd_above_2A_with_contact_capable_modes",
+            "rmsd_capable_mode_count": 2,
+            "rmsd_capable_mode_indices": [
+              1,
+              2
+            ]
+          },
+          "20261218": {
+            "any_all_six_contacts": true,
+            "any_joint": false,
+            "any_rmsd_le2": true,
+            "contact_capable_mode_count": 1,
+            "contact_capable_mode_indices": [
+              50
+            ],
+            "contact_capable_rmsd_max_angstrom": 3.9802,
+            "contact_capable_rmsd_min_angstrom": 3.9802,
+            "contact_capable_rmsd_range_angstrom": [
+              3.9802,
+              3.9802
+            ],
+            "failure_mechanism": "rmsd_above_2A_with_contact_capable_modes",
+            "rmsd_capable_mode_count": 2,
+            "rmsd_capable_mode_indices": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "executed": true,
+    "new_runs_expected": 12,
+    "new_states": [
+      "AB",
+      "BA",
+      "BB"
+    ],
+    "reused_aa_runs": 4,
+    "runs_completed": 16,
+    "runs_expected": 16,
+    "runs_reused": 4,
+    "states": [
+      "AA",
+      "AB",
+      "BA",
+      "BB"
+    ]
+  },
+  "outputs": {
+    "colab_active_assignments.json": {
+      "bytes": 7716,
+      "sha256": "2b560d14fc480f6237d28aeebaccb9225a082f9024b7b5da911cdac1b577d5f3"
+    },
+    "colab_inputs/7D5B-native-contact-report.json": {
+      "bytes": 94030,
+      "sha256": "3a9640fadd53692c04955b7e01edaff00a658a0ac28c418f9299a46aaa18ff8a"
+    },
+    "colab_inputs/7D5B.cif": {
+      "bytes": 522054,
+      "sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f"
+    },
+    "colab_inputs/7D5B_66F.json": {
+      "bytes": 4973,
+      "sha256": "044c13e7b9824f8deb0217b3b2d683e4bf60b5e502a6d0bf7c04f2ca3d3f49bd"
+    },
+    "colab_inputs/7D5B_66F.sdf": {
+      "bytes": 2447,
+      "sha256": "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037"
+    },
+    "colab_inputs/7D5B_66F_native.pdbqt": {
+      "bytes": 3127,
+      "sha256": "5eefe48709126e69eb5fb9ddcc49531e337a5f80ac582c9a0941b08d5ceb0560"
+    },
+    "colab_inputs/box_definitions.json": {
+      "bytes": 1012,
+      "sha256": "043961d946738bba688aefa2e2854728bd6547ce9ce915ab0a4740f1d9d8c335"
+    },
+    "colab_inputs/local_state_geometry.json": {
+      "bytes": 1291978,
+      "sha256": "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c"
+    },
+    "colab_inputs/manifest.json": {
+      "bytes": 1998,
+      "sha256": "daa65ad0ea4c5960f1ef4802c816eb3dad59c21a09c840c8db88775f817f36ef"
+    },
+    "colab_inputs/wave28_selectors.json": {
+      "bytes": 13957,
+      "sha256": "084fc775303edae1a303e6979a17394f5a2e5586e4189bf75b30a9e788be45b9"
+    },
+    "colab_stage.py": {
+      "bytes": 45696,
+      "sha256": "93acf116a5e4a7347b74ff751831cf3715d7d9b7a9555ecb83a49c4499f11c43"
+    },
+    "colab_stage_source_hash.txt": {
+      "bytes": 65,
+      "sha256": "a4eacf8d89b6fe75167620ef41d1515e73ceea4017aa52b7cb3c895408d1e18a"
+    },
+    "native_controls/AA/reuse_binding.json": {
+      "bytes": 5621,
+      "sha256": "8f7f1cfb39e9d9f443fa7f7a28d3c135c0abd157547fee9b41bd27239b7057a1"
+    },
+    "native_controls/AA/source/wave27_native_chunk3_native_summary.json": {
+      "bytes": 19520,
+      "sha256": "eb1886895aff01f20108abd24b6a66e58b81c9b45ca67fd8bddd29a7a22b2cb3"
+    },
+    "native_controls/AA/source/wave27_native_chunk4_native_summary.json": {
+      "bytes": 19393,
+      "sha256": "73b187363c4a6ec5cb48774a483e716798f7d033e9816bf2496e745c599439b1"
+    },
+    "native_controls/AB/7D5B_AB.pdbqt": {
+      "bytes": 276240,
+      "sha256": "8a5f654971863c79a934fecda457cc945434f62d1d0375e4aa33d6281ad32dd4"
+    },
+    "native_controls/AB/7D5B_AB.pqr": {
+      "bytes": 395087,
+      "sha256": "9a41a3477068854204d0bc30fc50ea352d32a6f13f5a549e6bb70b62362f78eb"
+    },
+    "native_controls/AB/7D5B_AB_atom_origin_ledger.json": {
+      "bytes": 924268,
+      "sha256": "ec5fb81d29e243813c3b6d5288b3a3d2612f374512dcc0ef75d8c79f55e57a72"
+    },
+    "native_controls/AB/7D5B_AB_hydrogenated.pdb": {
+      "bytes": 457171,
+      "sha256": "ca96600a721c218a273c3c53d938b7090d5e5a08f262a941b8d2e0732161b5b8"
+    },
+    "native_controls/AB/7D5B_AB_meeko.log": {
+      "bytes": 374,
+      "sha256": "093ade069605170dcf17351813ed481b59e2a616e3e675cd9e2e365b947a1dac"
+    },
+    "native_controls/AB/7D5B_AB_occupancy_ledger.json": {
+      "bytes": 1328,
+      "sha256": "735ce5def1adfb9d76d9892857c88c7d07d4fd1fd3f0cd35e858a00cc5d1534d"
+    },
+    "native_controls/AB/7D5B_AB_pdb2pqr.log": {
+      "bytes": 13653,
+      "sha256": "8bb48ac1d201ab41fb0beef8703789b6bf0b2388676a0a3155a9174c4e5fff7b"
+    },
+    "native_controls/AB/7D5B_AB_rebuilt_atoms_ledger.json": {
+      "bytes": 7761,
+      "sha256": "b7a7321b493317fc139e1b326fd6553c22d500b5726e44b794fcf0b189e6fd5b"
+    },
+    "native_controls/AB/7D5B_AB_selected_input.pdb": {
+      "bytes": 221520,
+      "sha256": "a980a533f734716605cb05669985c55e6dcaba6adf4d71a149a9380b962a7b3d"
+    },
+    "native_controls/AB/commands.json": {
+      "bytes": 1575,
+      "sha256": "d5863ceb7d78d279a09681767cb5c2b0276b0b2e6c796d98985aa9fa8178aedd"
+    },
+    "native_controls/AB/environment.json": {
+      "bytes": 374,
+      "sha256": "952ce1b1de1bb44bc581b6a8ae6989a0102153935231886ac19f433b9cc9bf74"
+    },
+    "native_controls/AB/events.json": {
+      "bytes": 435,
+      "sha256": "283ed94e626c76c13a68d36dacaecea15033a09864247b09585b307e46796750"
+    },
+    "native_controls/AB/native_summary.json": {
+      "bytes": 61364,
+      "sha256": "4cad0381ddfdedb5af69ee45b214447ece667545aadfd9cc9219c41ce9d63d56"
+    },
+    "native_controls/AB/state.json": {
+      "bytes": 9551,
+      "sha256": "6c1d8198a92d4d8814cb85c928ebbb7c634bb1f968205ed70e720505915f1f9a"
+    },
+    "native_controls/BA/7D5B_BA.pdbqt": {
+      "bytes": 276240,
+      "sha256": "8497affe9fc896515fe6b00a462d89925c1718a2aa77ebf88325b30b7f53c71d"
+    },
+    "native_controls/BA/7D5B_BA.pqr": {
+      "bytes": 395087,
+      "sha256": "0ef37cee7a59e17e0fc81f4bc7268f697093c7ccdf4e6234995bbb464e4c55bd"
+    },
+    "native_controls/BA/7D5B_BA_atom_origin_ledger.json": {
+      "bytes": 924248,
+      "sha256": "fdce1a8cf1bfe754de98b180b12f482f63b8cb169b82fa6a0e47f9d04816a4c2"
+    },
+    "native_controls/BA/7D5B_BA_hydrogenated.pdb": {
+      "bytes": 457171,
+      "sha256": "eec3e3fc76e92acd11d68a49bde02127f09f23de465fa0252e8979acff166669"
+    },
+    "native_controls/BA/7D5B_BA_meeko.log": {
+      "bytes": 374,
+      "sha256": "ebf280cd77cc9c48fe7a9aded893cc78b9671bff9fe11d3acde30dd2ee5696e2"
+    },
+    "native_controls/BA/7D5B_BA_occupancy_ledger.json": {
+      "bytes": 1328,
+      "sha256": "966a55b397baa8fa9daa3a9c70d3ba1ef5bb71cedf0646d8a9d5e987cca874da"
+    },
+    "native_controls/BA/7D5B_BA_pdb2pqr.log": {
+      "bytes": 13653,
+      "sha256": "876215a56bad855fefb7f8dc5fc5b7c3788c792e67352af6d51c1b8c63a1a3e4"
+    },
+    "native_controls/BA/7D5B_BA_rebuilt_atoms_ledger.json": {
+      "bytes": 7761,
+      "sha256": "6106bb7e6a8ef0038a3dcc0a848ed5bbc706cc3ac5f40a7abd2713364c5c9265"
+    },
+    "native_controls/BA/7D5B_BA_selected_input.pdb": {
+      "bytes": 221520,
+      "sha256": "e2a8214fe6193f4821b725d1d3eec0dfc1b3f38c038111f17139822eb1beb649"
+    },
+    "native_controls/BA/commands.json": {
+      "bytes": 1575,
+      "sha256": "e839c905e8ad57d29dc57f0536af50c3c5135ecdc7171b557291db02852010e7"
+    },
+    "native_controls/BA/environment.json": {
+      "bytes": 374,
+      "sha256": "952ce1b1de1bb44bc581b6a8ae6989a0102153935231886ac19f433b9cc9bf74"
+    },
+    "native_controls/BA/events.json": {
+      "bytes": 435,
+      "sha256": "1152958ebfc69d13f305d469a67773cacc8e2633a5f3b9e7fbacc09ee07125c4"
+    },
+    "native_controls/BA/native_summary.json": {
+      "bytes": 60806,
+      "sha256": "29cd495abb02e4287c40aecf1fa9e5e176cd4f217c623c933eda12d1d56c0f34"
+    },
+    "native_controls/BA/state.json": {
+      "bytes": 9551,
+      "sha256": "d376f7feb9dc6d01598db5561b4de161faa885d3ca3a690665c21e43a4d8a6d8"
+    },
+    "native_controls/BB/7D5B_BB.pdbqt": {
+      "bytes": 276240,
+      "sha256": "3f41594166a20a4d81c716c8774991d94940a6577441d9a89b2203d4d969d813"
+    },
+    "native_controls/BB/7D5B_BB.pqr": {
+      "bytes": 395087,
+      "sha256": "6c25267c7c4d08013d6ee05f32356a39b8f810ff792dce7ea1e15d0fd33850a5"
+    },
+    "native_controls/BB/7D5B_BB_atom_origin_ledger.json": {
+      "bytes": 924260,
+      "sha256": "4461a99c6a1c8741eaf3f35c5b5cd8057a9e560c8ab5fd3c6a99f094c551be1c"
+    },
+    "native_controls/BB/7D5B_BB_hydrogenated.pdb": {
+      "bytes": 457171,
+      "sha256": "5f0a27c0ed259dd2abd49e2450e1839ec0788eb5b13aa3f09889df0fe12d18a3"
+    },
+    "native_controls/BB/7D5B_BB_meeko.log": {
+      "bytes": 374,
+      "sha256": "62103ed651d0f8429040f17e6caa61d241b5ca022abfecebe35ef314d4abbd3f"
+    },
+    "native_controls/BB/7D5B_BB_occupancy_ledger.json": {
+      "bytes": 1328,
+      "sha256": "fb77a7846dfe365c27a9a3c41a41fc043a6e8ec3ffeadc8ccec184d6e573e31d"
+    },
+    "native_controls/BB/7D5B_BB_pdb2pqr.log": {
+      "bytes": 13653,
+      "sha256": "312c7b5227833877a3816224ab6bc6e0794a8b1bca5b17fe7edcc49ccade28ce"
+    },
+    "native_controls/BB/7D5B_BB_rebuilt_atoms_ledger.json": {
+      "bytes": 7761,
+      "sha256": "cd0e9fff5d190c2a0d08b7ac25431dede5f6a830f4ff507b38e82977b269b2e2"
+    },
+    "native_controls/BB/7D5B_BB_selected_input.pdb": {
+      "bytes": 221520,
+      "sha256": "358b7d88b8ea497f32db9916d82a72b61bf4af53e0e427a2ae48b0c1432560cf"
+    },
+    "native_controls/BB/commands.json": {
+      "bytes": 1575,
+      "sha256": "446f39746733e3b0948df2ef7055a43a4ea63a9f73941cb3d9b4216ad3ac61a8"
+    },
+    "native_controls/BB/environment.json": {
+      "bytes": 374,
+      "sha256": "952ce1b1de1bb44bc581b6a8ae6989a0102153935231886ac19f433b9cc9bf74"
+    },
+    "native_controls/BB/events.json": {
+      "bytes": 435,
+      "sha256": "b73254930af6a56a7138c292ac42d04ed86e7de92e8b6f7cba874eec37109704"
+    },
+    "native_controls/BB/native_summary.json": {
+      "bytes": 61038,
+      "sha256": "61f2d9ae7bf463447892ef4abf50480debea756ed1c7b7d6a3895d6d35e9f923"
+    },
+    "native_controls/BB/state.json": {
+      "bytes": 9570,
+      "sha256": "d43f91b5d56e496fca921b6a55e748491767b446967db774131fc575433a69c8"
+    },
+    "native_controls/native_metrics.json": {
+      "bytes": 2780944,
+      "sha256": "8f46b3778172124290df885f3e79e19e39cb275ab814d6694d01e0df49673661"
+    },
+    "native_controls/smoke/7D5B_AA.pdbqt": {
+      "bytes": 276240,
+      "sha256": "acc58a5913d9f05c21ac310f315d80145e1905dbb151b9d2cec2bffe55d8aecc"
+    },
+    "native_controls/smoke/7D5B_AA.pqr": {
+      "bytes": 395087,
+      "sha256": "78f6979360fd31c39c17ddbeff0ea5bf1ca055599be9ae112d35c12ef747c88b"
+    },
+    "native_controls/smoke/7D5B_AA_atom_origin_ledger.json": {
+      "bytes": 924256,
+      "sha256": "171deaaf2f7a7564682834b6086acd9fd93da1c5521e829fae4d3478cd6cffff"
+    },
+    "native_controls/smoke/7D5B_AA_hydrogenated.pdb": {
+      "bytes": 457171,
+      "sha256": "b8b6cfd93a23f710809b2201eea11e2536465224ef05ba85322cd7019857bb80"
+    },
+    "native_controls/smoke/7D5B_AA_meeko.log": {
+      "bytes": 374,
+      "sha256": "22c88436b068919d5dca93e543bee6dd913c193dfea3a037c80fe24f44d4675b"
+    },
+    "native_controls/smoke/7D5B_AA_occupancy_ledger.json": {
+      "bytes": 1328,
+      "sha256": "33377b5d7f58becf85453690c4f0432ef1154701c58325e3039b5469bb39503f"
+    },
+    "native_controls/smoke/7D5B_AA_pdb2pqr.log": {
+      "bytes": 13653,
+      "sha256": "2a3e5a30d624404d4a6c83edbe5ac64d35131bc835024a09c051bd5c49fb150a"
+    },
+    "native_controls/smoke/7D5B_AA_rebuilt_atoms_ledger.json": {
+      "bytes": 7761,
+      "sha256": "9b5206b9ff3359259cebe1608f05d58ca6c28114e865f53e73a9e52d078e4c30"
+    },
+    "native_controls/smoke/7D5B_AA_selected_input.pdb": {
+      "bytes": 221520,
+      "sha256": "20ed1eded755917ae75cb903b7b6166d435b14b86612188ea27798859ae58a9a"
+    },
+    "native_controls/smoke/commands.json": {
+      "bytes": 619,
+      "sha256": "86161b2198c98858da638d310cc44afd77b9865cc6b29285637c6aa33170bbaa"
+    },
+    "native_controls/smoke/environment.json": {
+      "bytes": 374,
+      "sha256": "952ce1b1de1bb44bc581b6a8ae6989a0102153935231886ac19f433b9cc9bf74"
+    },
+    "native_controls/smoke/events.json": {
+      "bytes": 131,
+      "sha256": "23579ca7f536d6c97028dc7f280126d5afdf7dc2f84ad85ed85a2aac6554401f"
+    },
+    "native_controls/smoke/smoke_summary.json": {
+      "bytes": 23891,
+      "sha256": "f575e83cc1ba1e1a57e5ba285f696b31da29e836ab78306dc81d2ad48e5e7270"
+    },
+    "native_controls/smoke/state.json": {
+      "bytes": 9552,
+      "sha256": "47d741e389f0d98498a770b398934814fa939d6228e9e793907e9838ef7e430b"
+    },
+    "native_gate_status.json": {
+      "bytes": 15030,
+      "sha256": "005f0e73fe47ba3dcb16b44ee11ac85d1c6a31b328478a141d6644b73c7885fd"
+    },
+    "native_pose_archive/AA/seed20261215/7D5B_seed20261215.log": {
+      "bytes": 6899,
+      "sha256": "4604b6f971c38a917762b2b5b001a151136c28963b30f50fc77a9ba585166d67"
+    },
+    "native_pose_archive/AA/seed20261215/7D5B_seed20261215_poses.pdbqt": {
+      "bytes": 267751,
+      "sha256": "3e0b5a043c8e3e98cacec83fc0ca8b2d48a6efcc1faa08ef31dff7f88f1e8324"
+    },
+    "native_pose_archive/AA/seed20261216/7D5B_seed20261216.log": {
+      "bytes": 6572,
+      "sha256": "2e2a2afc82424f49c0f4dce02cb0997b07ee7e9e8127a1a05c5dbd6bcde2cae4"
+    },
+    "native_pose_archive/AA/seed20261216/7D5B_seed20261216_poses.pdbqt": {
+      "bytes": 254363,
+      "sha256": "7a9dc541ba6e372858d643fcb7592180ea34fe7cdc74d7218f9cbb01e134a999"
+    },
+    "native_pose_archive/AA/seed20261217/7D5B_seed20261217.log": {
+      "bytes": 6726,
+      "sha256": "985b688b11c43a8591ffbeefd8b2fc329db1ef6dca8d00a3d199089bf12598c1"
+    },
+    "native_pose_archive/AA/seed20261217/7D5B_seed20261217_poses.pdbqt": {
+      "bytes": 261057,
+      "sha256": "d3e70c61c6c108bf3de2837c314943f1f3e75e86870c33db4c7c08154857fbc5"
+    },
+    "native_pose_archive/AA/seed20261218/7D5B_seed20261218.log": {
+      "bytes": 6646,
+      "sha256": "3416043e83560ba81cd16c85e804f0491c6b82092b880155b7c3fb62413d19a1"
+    },
+    "native_pose_archive/AA/seed20261218/7D5B_seed20261218_poses.pdbqt": {
+      "bytes": 257710,
+      "sha256": "67dadaa14503ac1fae69e28a20db8fe8530237168feca8e4a6d5b8956ffde1c0"
+    },
+    "native_pose_archive/AB/seed20261215/7D5B_AB_seed20261215.log": {
+      "bytes": 6974,
+      "sha256": "0e615c7f56392c42be12f088bbe39d7e3acbb3e48955178353e8942e370ff1b6"
+    },
+    "native_pose_archive/AB/seed20261215/7D5B_AB_seed20261215_poses.pdbqt": {
+      "bytes": 261057,
+      "sha256": "2e4c18dc53cfcaac939f60c972c488fbd99a9424de414c97cea07d19ebf122a9"
+    },
+    "native_pose_archive/AB/seed20261216/7D5B_AB_seed20261216.log": {
+      "bytes": 6898,
+      "sha256": "189fff112594ea8f5e17652eb64ba7b9706bb06057fd45c7f7bce4e743b8853d"
+    },
+    "native_pose_archive/AB/seed20261216/7D5B_AB_seed20261216_poses.pdbqt": {
+      "bytes": 257710,
+      "sha256": "baf50bcbea20f6f2c362fc3bee6f26ee9b4d0a03aa1716f38baf6964b59e9c24"
+    },
+    "native_pose_archive/AB/seed20261217/7D5B_AB_seed20261217.log": {
+      "bytes": 6899,
+      "sha256": "f1f1bbe83198a1a986df7196e4f18ea34e053d33be26e79e358143bd4a8c1f64"
+    },
+    "native_pose_archive/AB/seed20261217/7D5B_AB_seed20261217_poses.pdbqt": {
+      "bytes": 257710,
+      "sha256": "b585db6c17e8dad90805d560cb06741a5d10297a199d4c9cbd694223a766fe39"
+    },
+    "native_pose_archive/AB/seed20261218/7D5B_AB_seed20261218.log": {
+      "bytes": 6891,
+      "sha256": "a699d2082fbe2d6a55d488b678580f7cb4a44bfad85534610186f5c3353a8308"
+    },
+    "native_pose_archive/AB/seed20261218/7D5B_AB_seed20261218_poses.pdbqt": {
+      "bytes": 257710,
+      "sha256": "827d0ac85bb89aefbd7bfeb3887d6e52008db81ea04459931fce27f06208b027"
+    },
+    "native_pose_archive/BA/seed20261215/7D5B_BA_seed20261215.log": {
+      "bytes": 6898,
+      "sha256": "ade28c1f92f163a93492c2cb7fdad4b32c358b1b322a1420ff6fe8a78185e88b"
+    },
+    "native_pose_archive/BA/seed20261215/7D5B_BA_seed20261215_poses.pdbqt": {
+      "bytes": 257710,
+      "sha256": "85d8c6a4c3419cd73db0246d8f26fd32db8067dd09e78ebbd8fd384cbb6d4c80"
+    },
+    "native_pose_archive/BA/seed20261216/7D5B_BA_seed20261216.log": {
+      "bytes": 6970,
+      "sha256": "a2c9453669679d2d9a63f626626aa281d38896997ba040fc7c9a60e269a0cbf2"
+    },
+    "native_pose_archive/BA/seed20261216/7D5B_BA_seed20261216_poses.pdbqt": {
+      "bytes": 261057,
+      "sha256": "8cf75d77ca6f120cfb63e458ad9becbb72428a46f7b955d9d09c5c2b8fa86f98"
+    },
+    "native_pose_archive/BA/seed20261217/7D5B_BA_seed20261217.log": {
+      "bytes": 6814,
+      "sha256": "79a74a2de8c62e5d9cc1103eda43f7117491cb70abbd4a92c217f47dc5d765bf"
+    },
+    "native_pose_archive/BA/seed20261217/7D5B_BA_seed20261217_poses.pdbqt": {
+      "bytes": 254363,
+      "sha256": "6cd7a962ac3d278f62b8c55abe2ce7930407d3edd4ff1f0eaae35027de84906c"
+    },
+    "native_pose_archive/BA/seed20261218/7D5B_BA_seed20261218.log": {
+      "bytes": 6572,
+      "sha256": "c49968f7311c59e077f85a90af9d0421e9b94f9e0c2cb94e205e718c9e223d52"
+    },
+    "native_pose_archive/BA/seed20261218/7D5B_BA_seed20261218_poses.pdbqt": {
+      "bytes": 244322,
+      "sha256": "31e7701a22d94ffd8ccfe6d5d88c2bb8a230a9018f96d10235e385ce86767dac"
+    },
+    "native_pose_archive/BB/seed20261215/7D5B_BB_seed20261215.log": {
+      "bytes": 6897,
+      "sha256": "3a34c3d79ab7d5e1ad298d027f1620b0f98fdfe01ba9df86f10a350b2f114e07"
+    },
+    "native_pose_archive/BB/seed20261215/7D5B_BB_seed20261215_poses.pdbqt": {
+      "bytes": 257710,
+      "sha256": "0b9c830229aaef2647a51211bf3f784d068282b5ae213485ea3b1f7a4d2d646d"
+    },
+    "native_pose_archive/BB/seed20261216/7D5B_BB_seed20261216.log": {
+      "bytes": 6748,
+      "sha256": "fe15a94fb90675f6f7634fdb7328e2a715e4cbf3fee8f2f71b9d5e0a2e814690"
+    },
+    "native_pose_archive/BB/seed20261216/7D5B_BB_seed20261216_poses.pdbqt": {
+      "bytes": 251016,
+      "sha256": "1f40149965a74dd692db8ae2d884753fb3f6153157f2be3d5c29d392b32932f0"
+    },
+    "native_pose_archive/BB/seed20261217/7D5B_BB_seed20261217.log": {
+      "bytes": 6890,
+      "sha256": "56e93673a08de99f31db3306002cc9c1f0842b3e03c88d625fbe9b86246ddcd0"
+    },
+    "native_pose_archive/BB/seed20261217/7D5B_BB_seed20261217_poses.pdbqt": {
+      "bytes": 257710,
+      "sha256": "f15a95bdd0cc0246d6702461a6e390b863dd4836a840ba0a8d24175863f313bf"
+    },
+    "native_pose_archive/BB/seed20261218/7D5B_BB_seed20261218.log": {
+      "bytes": 6889,
+      "sha256": "c6432254189f2d474cf8820eaee30efcf38e0afd21f09d6e941260c5b647e744"
+    },
+    "native_pose_archive/BB/seed20261218/7D5B_BB_seed20261218_poses.pdbqt": {
+      "bytes": 257710,
+      "sha256": "bc811c49f44e03c521dbba4cf41d0498e2778c1f34c2c0788b8d22308af7466c"
+    },
+    "native_pose_archive/manifest.json": {
+      "bytes": 8448,
+      "sha256": "0115949cdc7800f24057c5fb25720d47f45558480120c5d04668e8d9022955cb"
+    },
+    "policy.json": {
+      "bytes": 30761,
+      "sha256": "99853583dbd43a2ba6938cec8aa8d38abf4c4aa6acde57305c7bdf4734b7f544"
+    },
+    "provenance/blocker_preflight/blocker_preflight.json": {
+      "bytes": 6784,
+      "sha256": "c29a90be97cb33786ab6a1e4b1ede01e381e055c4b88815fc609fae7344b1ad2"
+    },
+    "provenance/blocker_preflight/colab_sessions_before_smoke.txt": {
+      "bytes": 101,
+      "sha256": "a080f9cafc962d9bad1556ad2216c74c9584ac362961cf10589328e99030546d"
+    },
+    "provenance/blocker_preflight/colab_sessions_final.txt": {
+      "bytes": 44,
+      "sha256": "dec807c11992d9001acb723d969c49727402fe62c5e6cbd3899944bfdd03c140"
+    },
+    "provenance/blocker_preflight/colab_status.txt": {
+      "bytes": 209,
+      "sha256": "db176c8c7c43457f2b0e69290627d4d16a3008e220bfb31e4eb4d7527d2bf68f"
+    },
+    "provenance/blocker_preflight/colab_usage_before_smoke.txt": {
+      "bytes": 81,
+      "sha256": "3c0f9add11694f056475c71c17f152c9dfd21f281d47c814b85c5207fae68b3b"
+    },
+    "provenance/blocker_preflight/colab_usage_final.txt": {
+      "bytes": 81,
+      "sha256": "f89cfa05d07380786ff72a4811a9afeb807f690c373861915185a40cebaa2206"
+    },
+    "provenance/blocker_preflight/colab_version.txt": {
+      "bytes": 15,
+      "sha256": "1f7bce4faf5de7ab07bd14390272da93e0a0a14ca5cb58432e95cb61cb57a86d"
+    },
+    "provenance/executed_source_manifest.json": {
+      "bytes": 2455,
+      "sha256": "432235ac67fbf7dea2638673cdf7e83b036c36b55288d02ccc45e053c510e165"
+    },
+    "provenance/executed_stage_source.py": {
+      "bytes": 42333,
+      "sha256": "2d1bc031803aa3928b67909a29f7e26a902045cbc407ff5caee8bf76ecce276f"
+    },
+    "provenance/redaction_ledger.json": {
+      "bytes": 1435,
+      "sha256": "ca0518739bc1a40f04f0391b684bafb348e22143705d241a065dce67f38750c1"
+    },
+    "provenance/remote_zips/manifest.json": {
+      "bytes": 9231,
+      "sha256": "710c92004ad56797807c08ed59a56805d6c2d2991f90eeeeb8fb356986dc3b5f"
+    },
+    "provenance/remote_zips/wave28_native_AB.zip": {
+      "bytes": 509179,
+      "sha256": "d2c5f37b02c4a34a03ff249d7a2dbbd891e65c51541265d6a27d24eaf4857eb0"
+    },
+    "provenance/remote_zips/wave28_native_BA.zip": {
+      "bytes": 506965,
+      "sha256": "f1c48006171ed9f3c1d16bf61009c4d88a2085efad44a727bfbc88aabaa22821"
+    },
+    "provenance/remote_zips/wave28_native_BB.zip": {
+      "bytes": 507694,
+      "sha256": "5afe1cc3c6671bbf2b6efef0f0ca74ff43aceb092ad447aba2573935290a1b44"
+    },
+    "provenance/remote_zips/wave28_smoke.zip": {
+      "bytes": 361429,
+      "sha256": "d564c9ae36999ec0963f52c1e50de8dc75536d4bf8a8a470b1a71761bdf1038e"
+    },
+    "provenance/review_corrections.json": {
+      "bytes": 18891,
+      "sha256": "bd72d413ec5eb35c0d4ddd8bf797b0c23ef3cd65a03af64ae84624a03ff123b5"
+    },
+    "report.md": {
+      "bytes": 8781,
+      "sha256": "48acfddcd62de93d563e1c02d07b4b96488e53203e6cee5f1a3cfe5a62d69efe"
+    },
+    "reproduction_manifest.json": {
+      "bytes": 5650,
+      "sha256": "9ec66b459bee2e8eb84a0c1ba219dda0c3b30f2640c6a055aaf45f1360c5f522"
+    },
+    "requirements.txt": {
+      "bytes": 2048,
+      "sha256": "e8b8b79a7cb00788276b7f53c06eccfc96071f03ca93f9c2e53a698854b22e94"
+    },
+    "run_usage.json": {
+      "bytes": 7160,
+      "sha256": "ce27615510fe0e227672e03e18261f82be2968b94e4a77c9fa265096f3d46b51"
+    },
+    "selectors/wave28_selectors.json": {
+      "bytes": 13957,
+      "sha256": "084fc775303edae1a303e6979a17394f5a2e5586e4189bf75b30a9e788be45b9"
+    },
+    "tool_source_hashes.json": {
+      "bytes": 1252,
+      "sha256": "c2452a0b35d945d9dda2ec5caa9614337eebd8895c3f3a8d70c216acaaef80f7"
+    },
+    "usage_receipts.json": {
+      "bytes": 48119,
+      "sha256": "9e57fad7a158812b6efedd5dada25f97a876a9a517af924df9c3dbd32d619c9b"
+    }
+  },
+  "policy_sha256": "99853583dbd43a2ba6938cec8aa8d38abf4c4aa6acde57305c7bdf4734b7f544",
+  "preflight_blocker_evidence": {
+    "disposition": "EXTERNAL_UNATTRIBUTED_NOT_WAVE28",
+    "evidence_path": "provenance/blocker_preflight/blocker_preflight.json",
+    "excluded_from_wave28_usage": true,
+    "final_observation": {
+      "observed_usage": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.78,
+        "usage_rate_per_hour": 0.0
+      }
+    },
+    "observed_usage": {
+      "active_assignments": 1,
+      "balance_compute_units": 2217.96,
+      "usage_rate_per_hour": 2.17
+    }
+  },
+  "reuse_wave27_aa": {
+    "bound_receptor_sha256": "acc58a5913d9f05c21ac310f315d80145e1905dbb151b9d2cec2bffe55d8aecc",
+    "copied_not_relabeled_or_recomputed": true,
+    "runs_reused": [
+      20261215,
+      20261216,
+      20261217,
+      20261218
+    ],
+    "source_dossier": "analysis/bace-wave27-native-control-run-2026-12-24",
+    "source_receipt_sha256": "4dc6cfeba5da41e677b606352db4a43100a2ccd50473dd765a61c987e50b7e5a"
+  },
+  "schema": "reversible-iris-color-change/bace-wave28-receipt/1",
+  "selectors": {
+    "altloc_averaging": false,
+    "altloc_union": false,
+    "combinations": [
+      "AA",
+      "AB",
+      "BA",
+      "BB"
+    ],
+    "combinations_are_not_observed_global_conformers": true,
+    "local_altloc_selector_coordinate_generation": false,
+    "local_altloc_selector_generated_coordinates": false,
+    "local_altloc_selector_sidechain_invention": false,
+    "source": "analysis/bace2-experimental-state-geometry-run-2026-12-21/local_state_geometry.json",
+    "source_sha256": "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c"
+  },
+  "smoke": {
+    "aa_rebuild_byte_identical": true,
+    "executed": true,
+    "expected_aa_pdbqt_sha256": "acc58a5913d9f05c21ac310f315d80145e1905dbb151b9d2cec2bffe55d8aecc"
+  },
+  "status": "four_state_control_completed_with_state_failures",
+  "statuses": {
+    "integrity_fail": "integrity_or_budget_fail_closed",
+    "pass": "four_state_control_passed_under_predeclared_settings",
+    "pending": "pending_preflight_colab_not_executed",
+    "scientific_fail": "four_state_control_completed_with_state_failures",
+    "smoke_fail": "smoke_failed_fail_closed"
+  },
+  "usage": {
+    "active_assignment_remaining": false,
+    "all_readable": true,
+    "cap_exceeded": false,
+    "caps": {
+      "audit": 0,
+      "contingency": 4,
+      "native": 20,
+      "operational_stop_at_cumulative": 45,
+      "reserve_floor": 20,
+      "retrieval_idle": 2,
+      "smoke": 1,
+      "total": 50
+    },
+    "category_usage": {
+      "native": 0.09,
+      "retrieval_idle": 0.0,
+      "smoke": 0.0
+    },
+    "errors": [],
+    "final_active_assignments": 0,
+    "final_balance_compute_units": 2217.69,
+    "measurement_caveat": "Stage rows are observed raw Colab usage snapshots at measurement time, not stage-synchronous billing events; Wave27 observed usage is not a forecast.",
+    "negative_delta": false,
+    "per_chunk_usage": [
+      {
+        "after_balance": 2217.75,
+        "before_balance": 2217.78,
+        "delta": 0.03,
+        "stage": "native_chunk1",
+        "state": "AB"
+      },
+      {
+        "after_balance": 2217.71,
+        "before_balance": 2217.75,
+        "delta": 0.04,
+        "stage": "native_chunk2",
+        "state": "BA"
+      },
+      {
+        "after_balance": 2217.69,
+        "before_balance": 2217.71,
+        "delta": 0.02,
+        "stage": "native_chunk3",
+        "state": "BB"
+      }
+    ],
+    "records": [
+      {
+        "after": {
+          "active_assignments": 0,
+          "balance_compute_units": 2217.78,
+          "usage_rate_per_hour": 0.0
+        },
+        "after_observed_at_utc": "2026-12-25T08:34:31Z",
+        "after_receipt": "usage_after_smoke",
+        "before": {
+          "active_assignments": 0,
+          "balance_compute_units": 2217.78,
+          "usage_rate_per_hour": 0.0
+        },
+        "before_observed_at_utc": "2026-12-25T08:32:40Z",
+        "before_receipt": "usage_before_smoke",
+        "command": "colab --auth adc usage",
+        "measurement_kind": "stage_boundary_observation",
+        "observed_balance_delta_at_measurement": 0.0,
+        "raw_after": "Current balance: 2217.78 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "raw_before": "Current balance: 2217.78 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "stage": "smoke"
+      },
+      {
+        "after": {
+          "active_assignments": 0,
+          "balance_compute_units": 2217.75,
+          "usage_rate_per_hour": 0.0
+        },
+        "after_observed_at_utc": "2026-12-25T09:00:21Z",
+        "after_receipt": "usage_after_native_chunk1",
+        "before": {
+          "active_assignments": 0,
+          "balance_compute_units": 2217.78,
+          "usage_rate_per_hour": 0.0
+        },
+        "before_observed_at_utc": "2026-12-25T08:35:04Z",
+        "before_receipt": "usage_before_native_chunk1",
+        "command": "colab --auth adc usage",
+        "measurement_kind": "stage_boundary_observation",
+        "observed_balance_delta_at_measurement": 0.03,
+        "raw_after": "Current balance: 2217.75 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "raw_before": "Current balance: 2217.78 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "stage": "native_chunk1",
+        "state": "AB"
+      },
+      {
+        "after": {
+          "active_assignments": 0,
+          "balance_compute_units": 2217.71,
+          "usage_rate_per_hour": 0.0
+        },
+        "after_observed_at_utc": "2026-12-25T09:39:00Z",
+        "after_receipt": "usage_after_native_chunk2_retry",
+        "before": {
+          "active_assignments": 0,
+          "balance_compute_units": 2217.75,
+          "usage_rate_per_hour": 0.0
+        },
+        "before_observed_at_utc": "2026-12-25T09:13:15Z",
+        "before_receipt": "usage_before_native_chunk2_retry",
+        "command": "colab --auth adc usage",
+        "measurement_kind": "stage_boundary_observation",
+        "observed_balance_delta_at_measurement": 0.04,
+        "raw_after": "Current balance: 2217.71 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "raw_before": "Current balance: 2217.75 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "stage": "native_chunk2",
+        "state": "BA"
+      },
+      {
+        "after": {
+          "active_assignments": 0,
+          "balance_compute_units": 2217.69,
+          "usage_rate_per_hour": 0.0
+        },
+        "after_observed_at_utc": "2026-12-25T09:59:34Z",
+        "after_receipt": "usage_after_native_chunk3",
+        "before": {
+          "active_assignments": 0,
+          "balance_compute_units": 2217.71,
+          "usage_rate_per_hour": 0.0
+        },
+        "before_observed_at_utc": "2026-12-25T09:39:10Z",
+        "before_receipt": "usage_before_native_chunk3",
+        "command": "colab --auth adc usage",
+        "measurement_kind": "stage_boundary_observation",
+        "observed_balance_delta_at_measurement": 0.02,
+        "raw_after": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "raw_before": "Current balance: 2217.71 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "stage": "native_chunk3",
+        "state": "BB"
+      },
+      {
+        "after": {
+          "active_assignments": 0,
+          "balance_compute_units": 2217.69,
+          "usage_rate_per_hour": 0.0
+        },
+        "after_observed_at_utc": "2026-12-25T09:59:53Z",
+        "after_receipt": "usage_after_retrieval_idle",
+        "before": {
+          "active_assignments": 0,
+          "balance_compute_units": 2217.69,
+          "usage_rate_per_hour": 0.0
+        },
+        "before_observed_at_utc": "2026-12-25T09:59:34Z",
+        "before_receipt": "usage_after_native_chunk3",
+        "command": "colab --auth adc usage",
+        "measurement_kind": "delayed_read_only_reconciliation",
+        "observed_balance_delta_at_measurement": 0.0,
+        "raw_after": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "raw_before": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "stage": "retrieval_idle"
+      },
+      {
+        "after": {
+          "active_assignments": 0,
+          "balance_compute_units": 2217.69,
+          "usage_rate_per_hour": 0.0
+        },
+        "after_observed_at_utc": "2026-12-25T10:00:04Z",
+        "after_receipt": "usage_final_wave28",
+        "before": {
+          "active_assignments": 0,
+          "balance_compute_units": 2217.69,
+          "usage_rate_per_hour": 0.0
+        },
+        "before_observed_at_utc": "2026-12-25T09:59:53Z",
+        "before_receipt": "usage_after_retrieval_idle",
+        "command": "colab --auth adc usage",
+        "measurement_kind": "post_run_balance_observation",
+        "observed_balance_delta_at_measurement": 0.0,
+        "raw_after": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "raw_before": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+        "stage": "post_run_balance"
+      }
+    ],
+    "schema": "reversible-iris-color-change/bace-wave28-run-usage/1",
+    "stage_delta_field": "observed_balance_delta_at_measurement",
+    "stage_to_category": {
+      "audit": "audit",
+      "contingency": "contingency",
+      "final_reconciliation": null,
+      "native_chunk1": "native",
+      "native_chunk2": "native",
+      "native_chunk3": "native",
+      "post_run_balance": null,
+      "retrieval_idle": "retrieval_idle",
+      "smoke": "smoke"
+    },
+    "starting_balance_compute_units": 2217.78,
+    "total_observed_usage_compute_units": 0.09
+  },
+  "wave": 28
+}
