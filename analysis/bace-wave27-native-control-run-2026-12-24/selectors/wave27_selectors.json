@@ -1,0 +1,90 @@
+{
+  "candidate_2_pow_15_generation": false,
+  "combinations": [
+    {
+      "ILE134_altloc": "A",
+      "THR245_altloc": "A",
+      "id": "AA"
+    },
+    {
+      "ILE134_altloc": "A",
+      "THR245_altloc": "B",
+      "id": "AB"
+    },
+    {
+      "ILE134_altloc": "B",
+      "THR245_altloc": "A",
+      "id": "BA"
+    },
+    {
+      "ILE134_altloc": "B",
+      "THR245_altloc": "B",
+      "id": "BB"
+    }
+  ],
+  "declarative_only": true,
+  "docking": false,
+  "full_candidate_claim": false,
+  "generated_coordinates": false,
+  "interpretation": "Declaration of four existing Wave20 altloc selectors only; not a receptor candidate, not native-state resolution, and not a docking model.",
+  "other_altlocs_used": false,
+  "receptor_construction": false,
+  "records": [
+    {
+      "all_atom_geometry_status": "UNRESOLVED_HYDROGENS_NOT_GENERATED",
+      "altloc": "A",
+      "atom_count": 8,
+      "auth_resname": "ILE",
+      "auth_seq": "134",
+      "entry": "7D5B",
+      "label_resname": "ILE",
+      "label_seq": "122",
+      "local_status": "MEASURED_NOT_INDEPENDENTLY_VALIDATED",
+      "source_record_index": 10,
+      "source_record_sha256": "260d4d99a21f8c80b61b1bc1372c16926aad9bb0317b89a3f8bc35d9f7efb1f8"
+    },
+    {
+      "all_atom_geometry_status": "UNRESOLVED_HYDROGENS_NOT_GENERATED",
+      "altloc": "B",
+      "atom_count": 8,
+      "auth_resname": "ILE",
+      "auth_seq": "134",
+      "entry": "7D5B",
+      "label_resname": "ILE",
+      "label_seq": "122",
+      "local_status": "MEASURED_NOT_INDEPENDENTLY_VALIDATED",
+      "source_record_index": 11,
+      "source_record_sha256": "faa81182ac22e9b3f2bdfa7eeecce13ef660a0422b5dbe271dbfe38c54bb360c"
+    },
+    {
+      "all_atom_geometry_status": "UNRESOLVED_HYDROGENS_NOT_GENERATED",
+      "altloc": "A",
+      "atom_count": 7,
+      "auth_resname": "THR",
+      "auth_seq": "245",
+      "entry": "7D5B",
+      "label_resname": "THR",
+      "label_seq": "233",
+      "local_status": "MEASURED_NOT_INDEPENDENTLY_VALIDATED",
+      "source_record_index": 26,
+      "source_record_sha256": "69be7fa4161a866907e9c03e123c53c0e19107cc6ac565c09ab27a3c3a452ef2"
+    },
+    {
+      "all_atom_geometry_status": "UNRESOLVED_HYDROGENS_NOT_GENERATED",
+      "altloc": "B",
+      "atom_count": 7,
+      "auth_resname": "THR",
+      "auth_seq": "245",
+      "entry": "7D5B",
+      "label_resname": "THR",
+      "label_seq": "233",
+      "local_status": "MEASURED_NOT_INDEPENDENTLY_VALIDATED",
+      "source_record_index": 27,
+      "source_record_sha256": "eb2f0441718f8ba47add5d1523cbb1330bb53a98277c173a5d5d9c2ce5b165ab"
+    }
+  ],
+  "schema": "reversible-iris-color-change/bace-wave27-selectors/1",
+  "sidechain_invention": false,
+  "source": "analysis/bace2-experimental-state-geometry-run-2026-12-21/local_state_geometry.json",
+  "source_sha256": "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c"
+}

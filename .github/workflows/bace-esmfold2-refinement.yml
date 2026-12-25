@@ -26,8 +26,12 @@ jobs:
         run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; print(rdkit.__version__)"
       - name: Verify pinned additive Wave 16 refinement receipt offline
         run: python -B analysis/verify_bace_esmfold2_refinement.py --receipt-sha256 92f3fbaf8b02cf045db85461e31f6cdf59f9a881f92b68192391852fb7f9d68a --json
+      - name: Install exact Wave27 hashed offline-verification requirements
+        run: python -m pip install --no-deps --require-hashes -r analysis/wave27-colab-requirements.txt
       - name: Run Wave 16 refinement focused mutation and adversarial tests
         run: python -B -m unittest discover -s analysis -p 'test_bace_esmfold2_refinement.py' -v
+      - name: Install exact Wave27 hashed offline-verification requirements
+        run: python -m pip install --no-deps --require-hashes -r analysis/wave27-colab-requirements.txt
       - name: Verify unified historical receipts, additive Wave 16 refinement lane and explorer
         run: python -B analysis/verify_wave_receipts.py --check-explorer --json
       - name: Run unified receipt verifier tests

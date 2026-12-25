@@ -2,7 +2,7 @@ name: Wave analysis & artifact checks
 
 on:
   push:
-    branches: [main, wave21-wave20-review-remediation-2026-12-21, wave22-compound-triage-colab-2026-12-22, wave23-assay-readiness-2026-12-22, wave24-bace2-pmel-prior-art-2026-12-22, wave26-program-cost-planning-2026-12-24]
+    branches: [main, wave21-wave20-review-remediation-2026-12-21, wave22-compound-triage-colab-2026-12-22, wave23-assay-readiness-2026-12-22, wave24-bace2-pmel-prior-art-2026-12-22, wave26-program-cost-planning-2026-12-24, wave27-native-control-colab-2026-12-24]
   pull_request:
   workflow_dispatch:
 
@@ -24,6 +24,8 @@ jobs:
       - name: Install offline scientific dependencies
         run: |
           python -m pip install --only-binary=:all: numpy==2.5.4 scipy==1.18.1 matplotlib==3.11.2 rdkit==2026.9.3 pypdf==7.3.1
+      - name: Install exact Wave27 hashed offline-verification requirements
+        run: python -m pip install --no-deps --require-hashes -r analysis/wave27-colab-requirements.txt
       - name: Assert mandatory RDKit and InChI availability
         run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; assert inchi.INCHI_AVAILABLE; mol=Chem.MolFromSmiles('CC'); assert Chem.MolToInchi(mol) == 'InChI=1S/C2H6/c1-2/h1-2H3'; assert Chem.MolToInchiKey(mol) == 'OTMSDBZUPAUEDD-UHFFFAOYSA-N'; print(rdkit.__version__)"
       - name: Verify pinned artifact SHA-256 receipts
@@ -38,6 +40,10 @@ jobs:
         run: python -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 bb72bb525db382b6097bbacbe08a3812bf452b4fe2b89639e06d04b8404976c5 --mutation-tests --json
       - name: Run Wave 26 program cost planning focused tests
         run: python -B -m unittest analysis.test_program_cost_planning -v
+      - name: Verify Wave 27 native control standalone with mutation tests
+        run: python -B analysis/verify_bace_wave27_native_control.py --offline --receipt-sha256 4dc6cfeba5da41e677b606352db4a43100a2ccd50473dd765a61c987e50b7e5a --mutation-tests --json
+      - name: Run Wave 27 native control focused tests
+        run: python -B -m unittest analysis.test_bace_wave27_native_control -v
       - name: Verify Wave 9 synthetic washout-identifiability receipt independently
         run: |
           python -B analysis/verify_washout_identifiability.py \

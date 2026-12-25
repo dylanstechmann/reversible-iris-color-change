@@ -1,0 +1,70 @@
+{
+  "audit": {
+    "build_command": "python3 analysis/run_bace_wave27_native_control.py build-remote --stage audit --out /tmp/wave27_audit_runner.py",
+    "create_download_stop_transcripts_retained": false,
+    "download_command": "colab --auth adc download -s wave27-audit-1 /content/wave27/wave27_audit.zip /tmp/wave27_downloads/wave27_audit.zip",
+    "exec_command": "colab --auth adc exec -s wave27-audit-1 -f /tmp/wave27_audit_runner.py --timeout 1200",
+    "exec_transcript_retained": "provenance/colab_logs/wave27_audit_exec_output.txt",
+    "session": "wave27-audit-1",
+    "stop_command": "colab --auth adc stop -s wave27-audit-1"
+  },
+  "cleanup_evidence": {
+    "final_active_assignments": 0,
+    "final_sessions_output": "No active sessions found on server.",
+    "note": "Per-session create/download/stop transcripts were not all retained. Cleanup is evidenced by final active_assignments=0 and no active sessions; no logs were invented.",
+    "sessions_log_retained": "provenance/colab_logs/wave27_sessions_final.txt",
+    "usage_reconciliation_retained": "provenance/colab_logs/wave27_usage_reconciliation.txt"
+  },
+  "native_chunks": [
+    {
+      "build_command": "python3 analysis/run_bace_wave27_native_control.py build-remote --stage native --chunk 0 --out /tmp/wave27_native_chunk1_runner.py",
+      "chunk": "chunk1",
+      "create_download_stop_transcripts_retained": false,
+      "download_command": "colab --auth adc download -s wave27-native-1 /content/wave27/wave27_native.zip /tmp/wave27_downloads/wave27_native_chunk1.zip",
+      "exec_command": "colab --auth adc exec -s wave27-native-1 -f /tmp/wave27_native_chunk1_runner.py --timeout 1800",
+      "exec_transcript_retained": "provenance/colab_logs/wave27_native_chunk1_exec.txt",
+      "session": "wave27-native-1",
+      "stop_command": "colab --auth adc stop -s wave27-native-1"
+    },
+    {
+      "build_command": "python3 analysis/run_bace_wave27_native_control.py build-remote --stage native --chunk 1 --out /tmp/wave27_native_chunk2_runner.py",
+      "chunk": "chunk2",
+      "create_download_stop_transcripts_retained": false,
+      "download_command": "colab --auth adc download -s wave27-native-2 /content/wave27/wave27_native.zip /tmp/wave27_downloads/wave27_native_chunk2.zip",
+      "exec_command": "colab --auth adc exec -s wave27-native-2 -f /tmp/wave27_native_chunk2_runner.py --timeout 1800",
+      "exec_transcript_retained": "provenance/colab_logs/wave27_native_chunk2_exec.txt",
+      "session": "wave27-native-2",
+      "stop_command": "colab --auth adc stop -s wave27-native-2"
+    },
+    {
+      "build_command": "python3 analysis/run_bace_wave27_native_control.py build-remote --stage native --chunk 2 --out /tmp/wave27_native_chunk3_runner.py",
+      "chunk": "chunk3",
+      "create_download_stop_transcripts_retained": false,
+      "download_command": "colab --auth adc download -s wave27-native-3 /content/wave27/wave27_native.zip /tmp/wave27_downloads/wave27_native_chunk3.zip",
+      "exec_command": "colab --auth adc exec -s wave27-native-3 -f /tmp/wave27_native_chunk3_runner.py --timeout 1800",
+      "exec_transcript_retained": "provenance/colab_logs/wave27_native_chunk3_exec.txt",
+      "session": "wave27-native-3",
+      "stop_command": "colab --auth adc stop -s wave27-native-3"
+    },
+    {
+      "build_command": "python3 analysis/run_bace_wave27_native_control.py build-remote --stage native --chunk 3 --out /tmp/wave27_native_chunk4_runner.py",
+      "chunk": "chunk4",
+      "create_download_stop_transcripts_retained": false,
+      "download_command": "colab --auth adc download -s wave27-native-4 /content/wave27/wave27_native.zip /tmp/wave27_downloads/wave27_native_chunk4.zip",
+      "exec_command": "colab --auth adc exec -s wave27-native-4 -f /tmp/wave27_native_chunk4_runner.py --timeout 1800",
+      "exec_transcript_retained": "provenance/colab_logs/wave27_native_chunk4_exec.txt",
+      "session": "wave27-native-4",
+      "stop_command": "colab --auth adc stop -s wave27-native-4"
+    }
+  ],
+  "schema": "reversible-iris-color-change/bace-wave27-execution-sessions/1",
+  "smoke": {
+    "actual_command": "colab --auth adc run --timeout 900 /tmp/wave27_smoke_runner.py",
+    "auto_released": true,
+    "note": "The actual smoke used the build-smoke wrapper. The simplified documented command was not executed.",
+    "session": "run-83316a",
+    "transcript_retained": "provenance/colab_logs/wave27_smoke_output12.txt",
+    "wrapper": "/tmp/wave27_smoke_runner.py",
+    "wrapper_build_command": "python3 analysis/run_bace_wave27_native_control.py build-smoke --out /tmp/wave27_smoke_runner.py"
+  }
+}

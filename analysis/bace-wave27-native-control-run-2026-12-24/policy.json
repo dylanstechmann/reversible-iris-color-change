@@ -1,0 +1,420 @@
+{
+  "audit": {
+    "docked_mode_failure_policy": "report every failure; never hide or filter docked-mode failures",
+    "docked_modes_expected": 319,
+    "docked_pose_files": [
+      {
+        "mode_count": 40,
+        "path": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/native_redocking/7D2V_seed20261215_poses.pdbqt",
+        "seed": 20261215,
+        "sha256": "66ca2f7f730620ad073839929b81ad85c3f2988202f04bb3babc71b8e6d57c0c",
+        "target": "7D2V"
+      },
+      {
+        "mode_count": 40,
+        "path": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/native_redocking/7D2V_seed20261216_poses.pdbqt",
+        "seed": 20261216,
+        "sha256": "8d9e6531ac62c64a762aa6d90e9c3aa8e9033bae9bddd0ad36f1aa7466c21b65",
+        "target": "7D2V"
+      },
+      {
+        "mode_count": 40,
+        "path": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/native_redocking/7D2V_seed20261217_poses.pdbqt",
+        "seed": 20261217,
+        "sha256": "9503bc421040189e7dafee693b7230694d8751dcc3360fe116410cbfc5529d52",
+        "target": "7D2V"
+      },
+      {
+        "mode_count": 40,
+        "path": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/native_redocking/7D2V_seed20261218_poses.pdbqt",
+        "seed": 20261218,
+        "sha256": "b009d94513ab604ccd3b58dae18a08b5a5060223ea15acf16695ed964c9e5573",
+        "target": "7D2V"
+      },
+      {
+        "mode_count": 40,
+        "path": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/native_redocking/7D5B_seed20261215_poses.pdbqt",
+        "seed": 20261215,
+        "sha256": "95fa98d09a99875241ba56a7128bed28c49e14b3f29f1a2ac1cc2f6e6cf5da6a",
+        "target": "7D5B"
+      },
+      {
+        "mode_count": 40,
+        "path": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/native_redocking/7D5B_seed20261216_poses.pdbqt",
+        "seed": 20261216,
+        "sha256": "8e15a62dc318672808968d9c5623a1fd22c973469162f13ba0f0c02887fb36d9",
+        "target": "7D5B"
+      },
+      {
+        "mode_count": 40,
+        "path": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/native_redocking/7D5B_seed20261217_poses.pdbqt",
+        "seed": 20261217,
+        "sha256": "980724d367d81ddeb0a823b87f239e1910367ee0feb189255b0edc3a0fa04f26",
+        "target": "7D5B"
+      },
+      {
+        "mode_count": 39,
+        "path": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/native_redocking/7D5B_seed20261218_poses.pdbqt",
+        "seed": 20261218,
+        "sha256": "e345f2786e887160a8c1f3b4506244cba6ea1e72cfcffe682f8485690ac39d52",
+        "target": "7D5B"
+      }
+    ],
+    "gate_g2_reference_sanity": "reference_sanity",
+    "gate_g3_audit_integrity": "exactly 321 committed records with no omitted or filtered modes and deterministic complete check records",
+    "mode_counts_rule": "40 modes for every target/seed except 7D5B seed 20261218 = 39; total 319; no filtering or mode selection",
+    "posebusters_config": "mol",
+    "posebusters_full_report": true,
+    "record_scope": [
+      "conversion_status",
+      "every configured molecular check",
+      "full-report numeric fields",
+      "source hash",
+      "target",
+      "seed",
+      "mode index"
+    ],
+    "records_expected": 321,
+    "reference_ligand_records": [
+      {
+        "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D2V_66F_native.pdbqt",
+        "sha256": "156c6cbc6b67eebd49e66cbd4a3e4fb778c30ba951d2635e8fcd82e64f030314",
+        "source_mode_index": 1,
+        "target": "7D2V"
+      },
+      {
+        "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D5B_66F_native.pdbqt",
+        "sha256": "5eefe48709126e69eb5fb9ddcc49531e337a5f80ac582c9a0941b08d5ceb0560",
+        "source_mode_index": 1,
+        "target": "7D5B"
+      }
+    ],
+    "reference_ligands_expected": 2,
+    "reference_sanity": {
+      "failure_action": "stop before native_control and report fail-closed; no docking",
+      "posebusters_column_mapping": {
+        "energy_ratio": "internal_energy",
+        "energy_ratio_numeric": "energy_ratio",
+        "no_internal_clash": "internal_steric_clash"
+      },
+      "required_checks": [
+        "bond_lengths",
+        "bond_angles",
+        "no_internal_clash",
+        "energy_ratio"
+      ],
+      "required_condition": "all four pass and all reported numeric full-report values are finite for both native 66F reference ligands"
+    }
+  },
+  "authorization": {
+    "adc_transport_is_gcp_execution": false,
+    "caps_compute_units": {
+      "audit": 3,
+      "contingency": 4,
+      "native": 40,
+      "operational_stop_at_cumulative": 45,
+      "reserve_floor": 20,
+      "retrieval_idle": 2,
+      "smoke": 1,
+      "total": 50
+    },
+    "colab_cli_version": "0.8.1",
+    "compute_auth_transport": "colab --auth adc",
+    "compute_provider": "Google Colab",
+    "fail_closed_conditions": [
+      "usage_unreadable",
+      "negative_delta",
+      "cap_exceeded",
+      "active_assignment_remaining",
+      "reference_sanity_failure",
+      "hash_mismatch",
+      "mode_count_mismatch",
+      "tool_hash_mismatch"
+    ],
+    "gcp_credits_or_apis_allowed": false,
+    "prohibited": [
+      "push",
+      "tag",
+      "pull_request",
+      "google_cloud_credits_or_apis",
+      "drive",
+      "hosted_inference",
+      "vendors",
+      "purchases",
+      "wet_lab",
+      "animal_work",
+      "upload"
+    ],
+    "starting_usage": {
+      "active_assignments": 0,
+      "balance_compute_units": 2233.91,
+      "observed_by": "colab --auth adc usage",
+      "usage_rate_per_hour": 0.0
+    },
+    "usage_record_policy": "record before/after usage per stage with parsed balance, rate and active assignments; raw account identifiers and tokens never recorded"
+  },
+  "base_commit": "d75b614b1b5454d50087e91410de863cc4d1df7d",
+  "branch": "wave27-native-control-colab-2026-12-24",
+  "claims": {
+    "affinity_or_selectivity_claim": false,
+    "animal_ready": false,
+    "candidate_promotion_allowed": false,
+    "clinical_claim": false,
+    "human_use_claim": false,
+    "iris_efficacy_or_safety_claim": false,
+    "native_gate_cleared": false,
+    "vina_score_is_measured_affinity": false,
+    "wave22_candidate_results_are_diagnostic": true
+  },
+  "date": "2026-12-24",
+  "dossier": {
+    "atomic_writes": true,
+    "content_hash_decisions_exclude_timestamps": true,
+    "deterministic_json": true,
+    "path": "analysis/bace-wave27-native-control-run-2026-12-24",
+    "required_content": [
+      "policy copy",
+      "report",
+      "receipt",
+      "run_manifest",
+      "complete audit CSV/JSON",
+      "per-seed/per-run poses/logs/state/events",
+      "source hashes",
+      "commands/environment",
+      "raw usage records with parsed JSON",
+      "verification metadata"
+    ]
+  },
+  "inputs": {
+    "boxes": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/box_definitions.json",
+      "sha256": "043961d946738bba688aefa2e2854728bd6547ce9ce915ab0a4740f1d9d8c335"
+    },
+    "native_contact_report_7D2V": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/native-contact-reports/7D2V-native-contact-report.json",
+      "sha256": "ce8e2fd3cd701287c0ba513ea813a48e9dfba94561589aa1442fb7de2087ccdb"
+    },
+    "native_contact_report_7D5B": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/native-contact-reports/7D5B-native-contact-report.json",
+      "sha256": "3a9640fadd53692c04955b7e01edaff00a658a0ac28c418f9299a46aaa18ff8a"
+    },
+    "native_ligand_7D2V": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D2V_66F_native.pdbqt",
+      "role": "native 66F reference ligand PDBQT",
+      "sha256": "156c6cbc6b67eebd49e66cbd4a3e4fb778c30ba951d2635e8fcd82e64f030314"
+    },
+    "native_ligand_7D5B": {
+      "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D5B_66F_native.pdbqt",
+      "role": "native 66F reference ligand PDBQT",
+      "sha256": "5eefe48709126e69eb5fb9ddcc49531e337a5f80ac582c9a0941b08d5ceb0560"
+    },
+    "proxy_receptor_7D2V": {
+      "path": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/receptors/7D2V_proxy.pdbqt",
+      "role": "exact committed proxy receptor",
+      "sha256": "acf6159a336de8b9deeabf908b6f5620aa5a6e1385ec864734ddbfec091db5ce"
+    },
+    "proxy_receptor_7D5B": {
+      "path": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/receptors/7D5B_proxy.pdbqt",
+      "role": "exact committed proxy receptor",
+      "sha256": "acc58a5913d9f05c21ac310f315d80145e1905dbb151b9d2cec2bffe55d8aecc"
+    },
+    "reference_json_7D2V": {
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D2V_66F.json",
+      "sha256": "94bb2707673801b032aaed94fb67c883447cec22537771a822584f30ec0a0f55"
+    },
+    "reference_json_7D5B": {
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.json",
+      "sha256": "044c13e7b9824f8deb0217b3b2d683e4bf60b5e502a6d0bf7c04f2ca3d3f49bd"
+    },
+    "reference_sdf_7D2V": {
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D2V_66F.sdf",
+      "sha256": "ff026450faa07cba75e3541347a2061e70ca757ec009939c1e5ed33dee3dc946"
+    },
+    "reference_sdf_7D5B": {
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.sdf",
+      "sha256": "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037"
+    },
+    "wave20_local_state_geometry": {
+      "path": "analysis/bace2-experimental-state-geometry-run-2026-12-21/local_state_geometry.json",
+      "sha256": "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c"
+    },
+    "wave22_policy": {
+      "path": "analysis/bace-compound-triage-policy.json",
+      "sha256": "8d8493433348fab87838e70a4f9e8dbd4d2520e91822311f61b8a0f6abc51e49"
+    },
+    "wave22_receipt": {
+      "path": "analysis/bace-compound-triage-run-2026-12-22/receipt.json",
+      "sha256": "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
+    }
+  },
+  "native_control": {
+    "acceptance": {
+      "all_eight_required": true,
+      "all_modes_retained": true,
+      "contact_cutoff_angstrom": 4.0,
+      "cutoff_relaxation_allowed": false,
+      "per_target_seed": "at least one retained mode with same-frame symmetry-aware heavy-atom RMSD <= 2.0 A AND all six required catalytic contacts <= 4.0 A",
+      "posthoc_filtering_allowed": false,
+      "required_catalytic_contacts_per_target": 6,
+      "rmsd_max_angstrom": 2.0,
+      "seed_relaxation_allowed": false
+    },
+    "chunking": "two runs per chunk; four chunks",
+    "outcomes": {
+      "candidate_promotion_allowed_in_both_cases": false,
+      "clinical_human_use_animal_ready_in_both_cases": false,
+      "fail_status": "proxy_control_not_repaired_sampling_only",
+      "native_gate_cleared_in_both_cases": false,
+      "pass_status": "proxy_control_repaired_under_predeclared_sampling_increase",
+      "wave22_candidate_results_remain_diagnostic_in_both_cases": true
+    },
+    "predeclared_change": "sampling-only: exhaustiveness 32->64 and n_poses 40->80; every other setting unchanged",
+    "run_count": 8,
+    "seeds": [
+      20261215,
+      20261216,
+      20261217,
+      20261218
+    ],
+    "targets": {
+      "7D2V": {
+        "altloc_key": "blank",
+        "box_center_angstrom": [
+          18.90157142857143,
+          40.820035714285716,
+          -6.634607142857143
+        ],
+        "box_size_angstrom": [
+          26.0,
+          26.0,
+          26.0
+        ],
+        "contact_report": "analysis/bace-verubecestat-redocking-run-2026-12-15/native-contact-reports/7D2V-native-contact-report.json",
+        "contact_report_sha256": "ce8e2fd3cd701287c0ba513ea813a48e9dfba94561589aa1442fb7de2087ccdb",
+        "ligand": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D2V_66F_native.pdbqt",
+        "ligand_sha256": "156c6cbc6b67eebd49e66cbd4a3e4fb778c30ba951d2635e8fcd82e64f030314",
+        "receptor": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/receptors/7D2V_proxy.pdbqt",
+        "receptor_sha256": "acf6159a336de8b9deeabf908b6f5620aa5a6e1385ec864734ddbfec091db5ce",
+        "reference_json": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D2V_66F.json",
+        "reference_json_sha256": "94bb2707673801b032aaed94fb67c883447cec22537771a822584f30ec0a0f55",
+        "reference_sdf": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D2V_66F.sdf",
+        "reference_sdf_sha256": "ff026450faa07cba75e3541347a2061e70ca757ec009939c1e5ed33dee3dc946"
+      },
+      "7D5B": {
+        "altloc_key": "A",
+        "box_center_angstrom": [
+          21.340535714285714,
+          -8.62042857142857,
+          -17.580964285714284
+        ],
+        "box_size_angstrom": [
+          26.0,
+          26.0,
+          26.0
+        ],
+        "contact_report": "analysis/bace-verubecestat-redocking-run-2026-12-15/native-contact-reports/7D5B-native-contact-report.json",
+        "contact_report_sha256": "3a9640fadd53692c04955b7e01edaff00a658a0ac28c418f9299a46aaa18ff8a",
+        "ligand": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D5B_66F_native.pdbqt",
+        "ligand_sha256": "5eefe48709126e69eb5fb9ddcc49531e337a5f80ac582c9a0941b08d5ceb0560",
+        "receptor": "analysis/bace-compound-triage-run-2026-12-22/proxy_docking/receptors/7D5B_proxy.pdbqt",
+        "receptor_sha256": "acc58a5913d9f05c21ac310f315d80145e1905dbb151b9d2cec2bffe55d8aecc",
+        "reference_json": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.json",
+        "reference_json_sha256": "044c13e7b9824f8deb0217b3b2d683e4bf60b5e502a6d0bf7c04f2ca3d3f49bd",
+        "reference_sdf": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.sdf",
+        "reference_sdf_sha256": "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037"
+      }
+    },
+    "vina": {
+      "all_modes_retained": true,
+      "cpu": 1,
+      "energy_range": 1000.0,
+      "exhaustiveness": 64,
+      "min_rmsd": 1.0,
+      "n_poses": 80,
+      "seed_from_list": true
+    }
+  },
+  "schema": "reversible-iris-color-change/bace-wave27-native-control-policy/1",
+  "scope": {
+    "candidate_docking": false,
+    "candidate_promotion": false,
+    "clinical_human_animal_claims": false,
+    "coordinate_generation": false,
+    "modify_wave20_wave22_wave26_canonical_artifacts": false,
+    "native_gate_clearing": false,
+    "receptor_construction": false,
+    "sidechain_invention": false,
+    "wave22_candidate_results_remain_diagnostic": true
+  },
+  "selectors": {
+    "candidate_2_pow_15_generation": false,
+    "combinations": [
+      "AA",
+      "AB",
+      "BA",
+      "BB"
+    ],
+    "declarative_only": true,
+    "docking": false,
+    "full_candidate_claim": false,
+    "generated_coordinates": false,
+    "other_altlocs": false,
+    "receptor_construction": false,
+    "records": [
+      "7D5B ILE134 altloc A",
+      "7D5B ILE134 altloc B",
+      "7D5B THR245 altloc A",
+      "7D5B THR245 altloc B"
+    ],
+    "sidechain_invention": false,
+    "source": "analysis/bace2-experimental-state-geometry-run-2026-12-21/local_state_geometry.json",
+    "source_sha256": "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c"
+  },
+  "title": "Additive PoseBusters audit and predeclared sampling-only proxy native-control repair",
+  "tools": {
+    "gemmi": "0.7.5",
+    "meeko": "0.8.0",
+    "meeko_conversion": "PDBQTMolecule -> RDKitMolCreate; one single-conformer RDKit mol per PDBQT model",
+    "numpy": "2.5.4",
+    "pandas": "3.1.2",
+    "posebusters": "0.6.5",
+    "posebusters_install_mode": "no-deps after the pinned RDKit stack",
+    "posebusters_wheel_sha256": "3e0cbca6481079d5ab7d1989a8a8f184dbba27366613c4b515658ea52fb95ea3",
+    "python": "3.12",
+    "pyyaml": "6.0.3",
+    "rdkit": "2026.9.3",
+    "requirements": "analysis/wave27-colab-requirements.txt",
+    "scipy": "1.18.1",
+    "vina": "1.2.7",
+    "wheel_sha256": {
+      "gemmi-0.7.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "217bb9ac9da7c90704026dacfc0a0652a38f4df1e318225d8f35c75f1f8c7ebf",
+      "meeko-0.8.0-py3-none-any.whl": "38e73da7f0b11f7f8f0bfb2c481ccd148b8dfb9957522655b5cb0c4f6d68d1d6",
+      "numpy-2.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "fbde6962867ee75b48b0ee29b2b9372ec5d617799dbaf38e82dc0596f2f7738a",
+      "pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl": "fd9db4e343bdea7949c1daa8c532839ebf3ab00176b435b51cd8528af1e3d045",
+      "posebusters-0.6.5-py3-none-any.whl": "3e0cbca6481079d5ab7d1989a8a8f184dbba27366613c4b515658ea52fb95ea3",
+      "pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc",
+      "rdkit-2026.9.3-cp312-cp312-manylinux_2_28_x86_64.whl": "1c983ae349d85e1947df9dd66a4406177f9a8515bf0f0752f94b39857e910020",
+      "scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218",
+      "vina-1.2.7-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "a6e46560e50e693fb29883b82be8d9a4d74207b4464cfedf2bd5235192f4eb3d"
+    }
+  },
+  "verification": {
+    "focused_tests": "analysis/test_bace_wave27_native_control.py",
+    "historical_accounting": {
+      "outputs": 85,
+      "runs": 14,
+      "tracked_input_pins": 21
+    },
+    "independent_recomputation": [
+      "input/output hashes",
+      "321 audit records",
+      "8 runs/80 modes when executed",
+      "RMSD and six-contact acceptance",
+      "compute deltas and caps",
+      "fail-closed claims",
+      "historical preservation"
+    ],
+    "standalone": "analysis/verify_bace_wave27_native_control.py"
+  },
+  "wave": 27
+}
