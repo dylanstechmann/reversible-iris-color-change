@@ -32,6 +32,8 @@ jobs:
     steps:
       - *checkout
       - *setup-python
+      - name: Install exact Wave27 hashed offline-verification requirements
+        run: python -m pip install --no-deps --require-hashes -r analysis/wave27-colab-requirements.txt
       - name: Run Wave 24 focused prior-art tests
         run: python -B -m unittest discover -s analysis -p 'test_bace2_pmel_prior_art.py' -v
 

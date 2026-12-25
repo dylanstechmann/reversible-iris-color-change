@@ -39,6 +39,8 @@ jobs:
       - *setup-python
       - *install-verification-dependencies
       - *assert-rdkit
+      - name: Install exact Wave27 hashed offline-verification requirements
+        run: python -m pip install --no-deps --require-hashes -r analysis/wave27-colab-requirements.txt
       - name: Run Wave 19 focused scientific and mutation tests
         run: python -B -m unittest discover -s analysis -p 'test_bace2_raw_state_audit.py' -v
 

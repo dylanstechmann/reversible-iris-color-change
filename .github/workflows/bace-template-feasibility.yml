@@ -25,6 +25,8 @@ jobs:
           python -m pip install --only-binary=:all: numpy scipy matplotlib rdkit pypdf==7.3.1
       - name: Verify exact Wave 14 feasibility receipt offline
         run: python -B analysis/verify_bace_template_feasibility.py --receipt-sha256 1dd55035fcc2039378de45c08c77f0bd65d803433b95e664e9b5a8240b2dc6c5 --json
+      - name: Install exact Wave27 hashed offline-verification requirements
+        run: python -m pip install --no-deps --require-hashes -r analysis/wave27-colab-requirements.txt
       - name: Run Wave 14 adversarial verifier tests
         run: python -B -m unittest analysis.test_bace_template_feasibility -v
       - name: Verify pinned Wave 13 state semantics offline
