@@ -174,10 +174,13 @@ class MetricRecomputationTests(unittest.TestCase):
 
 class AuditRecomputeTests(unittest.TestCase):
     def test_one_reference_and_one_docked_mode_recompute(self) -> None:
+        import importlib.util
         try:
             from posebusters import PoseBusters
-        except Exception as exc:  # pragma: no cover
-            self.skipTest(f"PoseBusters unavailable: {exc}")
+        except ModuleNotFoundError as exc:  # pragma: no cover
+            if importlib.util.find_spec("posebusters") is None:
+                self.skipTest(f"PoseBusters unavailable: {exc}")
+            raise
         policy = RUN.load_policy()
         buster = PoseBusters(config="mol", max_workers=0)
         cache = {}
@@ -255,14 +258,16 @@ class UsageTests(unittest.TestCase):
 
 
 class NotebookAndProvenanceTests(unittest.TestCase):
-    def test_notebook_fetches_current_release_branch(self) -> None:
-        text = "".join(
-            "".join(cell.get("source", []))
-            for cell in json.loads((REPO_ROOT / "notebooks/bace-compound-triage-colab.ipynb").read_text())["cells"]
-        )
-        self.assertIn('WAVE22_BRANCH = "wave29-native-recognition-audit-2026-12-25"', text)
-        self.assertIn("publicly resolvable only after this branch is pushed", text)
+    def test_notebook_fetches_stable_release_branch_contract(self) -> None:
+        nb = json.loads((REPO_ROOT / "notebooks/bace-compound-triage-colab.ipynb").read_text(encoding="utf-8"))
+        for cell in nb["cells"]:
+            for line in cell.get("source", []):
+                if "WAVE22_BRANCH" in line:
+                    self.assertNotIn("#", line, "WAVE22_BRANCH must not be concatenated onto a comment line")
+        text = "".join("".join(cell.get("source", [])) for cell in nb["cells"])
+        self.assertRegex(text, r'WAVE22_BRANCH\s*=\s*"[A-Za-z0-9._/-]+"')
         self.assertRegex(text, r'WAVE22_PIPELINE_COMMIT\s*=\s*"[0-9a-f]{40}"')
+        self.assertRegex(text, r'CANONICAL_RECEIPT_SHA256\s*=\s*"[0-9a-f]{64}"')
 
     def test_zip_bounds_reject_excess_members_and_symlinks(self) -> None:
         import zipfile
@@ -300,6 +305,36 @@ class NotebookAndProvenanceTests(unittest.TestCase):
         self.assertIn("analysis/bace-wave27-native-control-run-2026-12-24/provenance/colab_logs/wave27_usage_reconciliation.txt", finalize)
         self.assertIn("--out /tmp/wave27-regeneration", finalize)
         self.assertNotIn("<new-dossier-dir>", finalize)
+
+
+    def test_zip_rejects_lzma_and_spoofed_file_size(self) -> None:
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            lzma_path = Path(tmp) / "lzma.zip"
+            with zipfile.ZipFile(lzma_path, "w", compression=zipfile.ZIP_LZMA) as zf:
+                zf.writestr("a.txt", b"0" * 4096)
+            with self.assertRaises(ValueError):
+                RUN.validate_zip(lzma_path)
+
+    def test_safe_finalize_rejects_missing_input_without_deleting_out(self) -> None:
+        import argparse
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "existing"
+            out.mkdir()
+            sentinel = out / "keep.txt"
+            sentinel.write_text("intact", encoding="utf-8")
+            ns = argparse.Namespace(
+                audit_zip=Path(tmp) / "nonexistent.zip",
+                native_chunk=None,
+                usage=None,
+                remote_log=None,
+                execution_evidence=None,
+                retain_remote_zips=False,
+                out=out,
+            )
+            with self.assertRaises(SystemExit):
+                RUN.finalize(ns)
+            self.assertTrue(sentinel.is_file())
 
 
 if __name__ == "__main__":

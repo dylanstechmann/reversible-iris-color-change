@@ -15,6 +15,7 @@ import base64
 import gzip
 import hashlib
 import json
+import os
 import math
 import re
 import shlex
@@ -23,6 +24,11 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+
+_ANALYSIS_DIR = Path(__file__).resolve().parent
+if str(_ANALYSIS_DIR) not in sys.path:
+    sys.path.insert(0, str(_ANALYSIS_DIR))
+from wave_common import inspect_zip_bounded, safe_extract_zip, safe_relative_path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -434,29 +440,37 @@ WRAPPER_TEMPLATE = """#!/usr/bin/env python3
 import base64
 import os
 import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 BODY = base64.b64decode({body!r})
 
 def main() -> int:
-    venv = Path("/tmp/wave28-exec-venv")
+    work_root = Path(tempfile.mkdtemp(prefix="wave28-exec-"))
+    os.chmod(work_root, 0o700)
+    venv = work_root / "venv"
     py = venv / "bin" / "python"
-    if not py.is_file():
-        apt = subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], capture_output=True, text=True, check=False, timeout=300)
-        print("wave28 apt exit", apt.returncode, flush=True)
+    apt_env = {{**os.environ, "DEBIAN_FRONTEND": "noninteractive"}}
+    apt = subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], env=apt_env, capture_output=True, text=True, check=False, timeout=300)
+    print("wave28 apt exit", apt.returncode, flush=True)
+    if apt.returncode != 0:
+        subprocess.run(["apt-get", "update", "-qq"], env=apt_env, capture_output=True, text=True, check=False, timeout=180)
+        apt = subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], env=apt_env, capture_output=True, text=True, check=False, timeout=300)
         if apt.returncode != 0:
             print(apt.stdout[-2000:], apt.stderr[-2000:], flush=True)
-        proc = subprocess.run(["/usr/bin/python3.12", "-m", "venv", str(venv)], capture_output=True, text=True, check=False, timeout=300)
-        if proc.returncode != 0 or not py.is_file():
-            print("wave28 python3.12 venv creation failed", proc.returncode, proc.stdout[-2000:], proc.stderr[-2000:], flush=True)
-            return 1
-    body = Path("/tmp/wave28-exec-body.py")
+    proc = subprocess.run(["/usr/bin/python3.12", "-m", "venv", str(venv)], capture_output=True, text=True, check=False, timeout=300)
+    if proc.returncode != 0 or not py.is_file():
+        print("wave28 python3.12 venv creation failed", proc.returncode, proc.stdout[-2000:], proc.stderr[-2000:], flush=True)
+        return 1
+    body = work_root / "exec_body.py"
     body.write_bytes(BODY)
     env = {{**os.environ, "WAVE28_STAGE_VENV": "1"}}
-    proc = subprocess.run([str(py), str(body)], env=env, capture_output=True, text=True, check=False)
-    print(proc.stdout, flush=True)
-    if proc.stderr:
-        print(proc.stderr[-8000:], flush=True)
+    try:
+        proc = subprocess.run([str(py), str(body)], env=env, stdout=sys.stdout, stderr=sys.stderr, check=False, timeout=1650)
+    except subprocess.TimeoutExpired:
+        print("wave28 child timed out after 1650s", flush=True)
+        return 124
     print("wave28 child exit", proc.returncode, flush=True)
     return int(proc.returncode)
 
@@ -734,13 +748,30 @@ def validate_pose_identity(model: dict[str, Any], identity: dict[str, Any], heav
         raise ValueError("pinned ligand INDEX MAP does not injectively map heavy atoms 1..heavy_count")
 
 
-def compute_mode_metrics(model: dict[str, Any], ref, receptor_coords, contact_report, policy, mode_index: int) -> dict[str, Any]:
+def state_native_contacts(contact_report: dict[str, Any], state: str) -> list[dict[str, Any]]:
+    if state not in STATES:
+        raise ValueError(f"unexpected 7D5B state for native contacts: {state!r}")
+    ile_alt, thr_alt = state[0], state[1]
+    sets = contact_report["native_contact_sets"]
+    base = [
+        c for c in sets["A"]
+        if (str(c["receptor"].get("resname")), str(c["receptor"].get("resseq"))) not in {("ILE", "134"), ("THR", "245")}
+    ]
+    ile_contacts = [
+        c for c in sets[ile_alt]
+        if (str(c["receptor"].get("resname")), str(c["receptor"].get("resseq"))) == ("ILE", "134")
+    ]
+    thr_contacts = [
+        c for c in sets[thr_alt]
+        if (str(c["receptor"].get("resname")), str(c["receptor"].get("resseq"))) == ("THR", "245")
+    ]
+    return base + ile_contacts + thr_contacts
+
+
+def compute_mode_metrics(model: dict[str, Any], ref, receptor_coords, contact_report, policy, mode_index: int, state: str = "AA") -> dict[str, Any]:
     heavy_coords = pose_heavy_coordinates(model, ref["heavy_atom_count"])
     rmsd = symmetry_aware_rmsd(ref["coords"], heavy_coords, ref["automorphisms"])
-    altloc = policy["native_control"]["targets"]["7D5B"]["altloc_key"] if "targets" in policy["native_control"] else "A"
-    native_contacts = contact_report["native_contact_sets"].get(altloc)
-    if native_contacts is None:
-        native_contacts = contact_report["native_contact_sets"]["A"]
+    native_contacts = state_native_contacts(contact_report, state)
     required = contact_report["required_catalytic_contacts"]
     recovered, details, native_recovered = contact_recovery(ref, receptor_coords, heavy_coords, required, native_contacts)
     passing = rmsd <= 2.0 + 1e-9 and recovered == len(required)
@@ -911,38 +942,37 @@ ZIP_LIMITS = {
 
 def validate_zip(path: Path) -> dict[str, Any]:
     path = Path(path)
-    info = {"path": str(path), "sha256": sha256_file(path), "bytes": path.stat().st_size, "members": 0, "uncompressed_bytes": 0, "limits": ZIP_LIMITS}
-    with zipfile.ZipFile(path) as zf:
-        members = zf.infolist()
-        info["members"] = len(members)
-        if len(members) > ZIP_LIMITS["max_members"]:
-            raise ValueError(f"zip member count {len(members)} exceeds {ZIP_LIMITS['max_members']}")
-        total = 0
-        for member in members:
-            name = member.filename.replace("\\", "/")
-            if name.startswith("/") or ".." in Path(name).parts:
-                raise ValueError(f"unsafe zip member path: {member.filename}")
-            if (member.external_attr >> 16) & 0o170000 == 0o120000:
-                raise ValueError(f"zip symlink member rejected: {member.filename}")
-            if member.file_size > ZIP_LIMITS["max_member_uncompressed_bytes"]:
-                raise ValueError(f"zip member too large: {member.filename}: {member.file_size}")
-            total += member.file_size
-            compressed = max(int(member.compress_size), 1)
-            if member.file_size > 0 and member.file_size / compressed > ZIP_LIMITS["max_compression_ratio"]:
-                raise ValueError(f"zip member compression ratio too high: {member.filename}")
-        info["uncompressed_bytes"] = total
-        if total > ZIP_LIMITS["max_total_uncompressed_bytes"]:
-            raise ValueError(f"zip total uncompressed size {total} exceeds {ZIP_LIMITS['max_total_uncompressed_bytes']}")
-    return info
+    summary = inspect_zip_bounded(
+        path,
+        max_members=int(ZIP_LIMITS["max_members"]),
+        max_member_bytes=int(ZIP_LIMITS["max_member_uncompressed_bytes"]),
+        max_total_bytes=int(ZIP_LIMITS["max_total_uncompressed_bytes"]),
+        max_ratio=float(ZIP_LIMITS["max_compression_ratio"]),
+        min_ratio_check_bytes=1,
+    )
+    return {
+        "path": str(path),
+        "sha256": sha256_file(path),
+        "bytes": path.stat().st_size,
+        "members": summary["member_count"],
+        "uncompressed_bytes": summary["total_bytes"],
+        "limits": ZIP_LIMITS,
+    }
 
 
 def extract_zip(path: Path, dest: Path) -> None:
-    validate_zip(Path(path))
+    path = Path(path)
     if dest.exists():
         shutil.rmtree(dest)
-    dest.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(path) as zf:
-        zf.extractall(dest)
+    safe_extract_zip(
+        path,
+        dest,
+        max_members=int(ZIP_LIMITS["max_members"]),
+        max_member_bytes=int(ZIP_LIMITS["max_member_uncompressed_bytes"]),
+        max_total_bytes=int(ZIP_LIMITS["max_total_uncompressed_bytes"]),
+        max_ratio=float(ZIP_LIMITS["max_compression_ratio"]),
+        min_ratio_check_bytes=1,
+    )
 
 
 def colab_input_manifest(policy: dict[str, Any], selectors_doc: dict[str, Any]) -> dict[str, Any]:
@@ -1183,13 +1213,13 @@ def write_reproduction_manifest(out: Path, policy: dict[str, Any]) -> None:
                 "analysis/run_bace_wave28_four_state_control.py",
                 "finalize",
                 "--smoke-zip",
-                "/tmp/wave28_downloads/wave28_smoke.zip",
+                f"{dossier}/provenance/remote_zips/wave28_smoke.zip",
                 "--native-state",
-                "AB=/tmp/wave28_downloads/wave28_native_AB.zip",
+                f"AB={dossier}/provenance/remote_zips/wave28_native_AB.zip",
                 "--native-state",
-                "BA=/tmp/wave28_downloads/wave28_native_BA.zip",
+                f"BA={dossier}/provenance/remote_zips/wave28_native_BA.zip",
                 "--native-state",
-                "BB=/tmp/wave28_downloads/wave28_native_BB.zip",
+                f"BB={dossier}/provenance/remote_zips/wave28_native_BB.zip",
                 "--usage-receipts",
                 f"{dossier}/usage_receipts.json",
                 "--active-assignments",
@@ -1514,9 +1544,16 @@ def retain_remote_zips(out: Path, zip_paths: dict[str, Path]) -> dict[str, Any]:
         src = Path(zip_paths[key])
         dst = target / names[key]
         shutil.copy2(src, dst)
-        validate_zip(dst)
-        with zipfile.ZipFile(dst) as zf:
-            members = {name: sha256_bytes(zf.read(name)) for name in sorted(zf.namelist())}
+        members: dict[str, str] = {}
+        inspect_zip_bounded(
+            dst,
+            max_members=int(ZIP_LIMITS["max_members"]),
+            max_member_bytes=int(ZIP_LIMITS["max_member_uncompressed_bytes"]),
+            max_total_bytes=int(ZIP_LIMITS["max_total_uncompressed_bytes"]),
+            max_ratio=float(ZIP_LIMITS["max_compression_ratio"]),
+            min_ratio_check_bytes=1,
+            member_callback=lambda info, data: members.__setitem__(info.filename, sha256_bytes(data)),
+        )
         expected = expected_zip_members(None if key == "smoke" else key)
         if set(members) != expected:
             raise ValueError(f"retained remote zip {key} member set mismatch: missing={sorted(expected - set(members))}, unexpected={sorted(set(members) - expected)}")
@@ -1535,8 +1572,17 @@ def apply_review_corrections(out: Path, zip_paths: dict[str, Path]) -> dict[str,
     corrections = []
     raw_members: dict[str, dict[str, str]] = {}
     for key in ("smoke", "AB", "BA", "BB"):
-        with zipfile.ZipFile(zip_paths[key]) as zf:
-            raw_members[key] = {name: sha256_bytes(zf.read(name)) for name in zf.namelist()}
+        per_zip: dict[str, str] = {}
+        inspect_zip_bounded(
+            Path(zip_paths[key]),
+            max_members=int(ZIP_LIMITS["max_members"]),
+            max_member_bytes=int(ZIP_LIMITS["max_member_uncompressed_bytes"]),
+            max_total_bytes=int(ZIP_LIMITS["max_total_uncompressed_bytes"]),
+            max_ratio=float(ZIP_LIMITS["max_compression_ratio"]),
+            min_ratio_check_bytes=1,
+            member_callback=lambda info, data, target=per_zip: target.__setitem__(info.filename, sha256_bytes(data)),
+        )
+        raw_members[key] = per_zip
     state_map = {"smoke": "AA", "AB": "AB", "BA": "BA", "BB": "BB"}
     for zip_key, state in state_map.items():
         base = out / "native_controls" / ("smoke" if state == "AA" else state)
@@ -1696,33 +1742,77 @@ def finalize_pending(out: Path, policy: dict[str, Any], blocker_snapshot: Path |
     return {"ok": False, "status": PENDING_STATUS, "out": str(out), "receipt_sha256": sha256_file(out / "receipt.json"), "errors": errors}
 
 
+def _replace_dir_safely(staged: Path, dest: Path) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    backup = None
+    if dest.exists():
+        backup = dest.parent / f".{dest.name}.bak-{os.getpid()}"
+        if backup.exists():
+            shutil.rmtree(backup)
+        shutil.move(str(dest), str(backup))
+    try:
+        shutil.move(str(staged), str(dest))
+    except Exception:
+        if backup is not None and backup.exists() and not dest.exists():
+            shutil.move(str(backup), str(dest))
+        raise
+    else:
+        if backup is not None and backup.exists():
+            shutil.rmtree(backup)
+
+
 def finalize(args) -> dict[str, Any]:
     policy = load_policy()
-    out = Path(args.out)
-    blocker_snapshot = snapshot_blocker_provenance(out)
-    try:
-        if out.exists():
-            shutil.rmtree(out)
-        out.mkdir(parents=True)
-    except Exception:
-        cleanup_blocker_snapshot(blocker_snapshot)
-        raise
+    final_out = Path(args.out).resolve()
     if getattr(args, "pending_preflight", False):
-        try:
-            return finalize_pending(out, policy, blocker_snapshot)
-        finally:
-            cleanup_blocker_snapshot(blocker_snapshot)
-    required_ok = bool(getattr(args, "smoke_zip", None) and getattr(args, "native_state", None) and len(args.native_state) == 3 and getattr(args, "usage_receipts", None))
+        blocker_snapshot = snapshot_blocker_provenance(final_out)
+        with tempfile.TemporaryDirectory(prefix="wave28-pending-") as tmp_root:
+            staged = Path(tmp_root) / "staged"
+            try:
+                res = finalize_pending(staged, policy, blocker_snapshot)
+                _replace_dir_safely(staged, final_out)
+                res["out"] = str(final_out)
+                return res
+            finally:
+                cleanup_blocker_snapshot(blocker_snapshot)
+    # Validate all required CLI arguments and input files BEFORE touching final_out.
+    required_ok = bool(
+        getattr(args, "smoke_zip", None)
+        and getattr(args, "native_state", None)
+        and len(args.native_state) == 3
+        and getattr(args, "usage_receipts", None)
+    )
     if not required_ok:
-        shutil.rmtree(out)
-        cleanup_blocker_snapshot(blocker_snapshot)
         raise SystemExit("complete finalize requires --smoke-zip, three --native-state STATE=ZIP and --usage-receipts; use --pending-preflight for the implementation placeholder")
+    state_zips: dict[str, Path] = {}
+    for item in args.native_state:
+        if "=" not in item:
+            raise SystemExit(f"--native-state must be STATE=ZIP, got {item}")
+        state, path = item.split("=", 1)
+        if state not in NEW_STATES:
+            raise SystemExit(f"unexpected native state: {state}")
+        state_zips[state] = Path(path)
+    if set(state_zips) != set(NEW_STATES):
+        raise SystemExit("native states must be exactly AB, BA and BB")
+    for label, p in (
+        ("--smoke-zip", Path(args.smoke_zip)),
+        ("--usage-receipts", Path(args.usage_receipts)),
+        *((f"--native-state {st}", zp) for st, zp in state_zips.items()),
+    ):
+        if not p.is_file():
+            raise SystemExit(f"missing {label}: {p}")
+    if getattr(args, "active_assignments", None) and not Path(args.active_assignments).is_file():
+        raise SystemExit(f"missing --active-assignments: {args.active_assignments}")
+
+    blocker_snapshot = snapshot_blocker_provenance(final_out)
+    errors: list[str] = []
+    stage_tmp = Path(tempfile.mkdtemp(prefix="wave28-finalize-"))
+    out = stage_tmp / "staged_dossier"
+    out.mkdir(parents=True)
     selectors_doc = selectors(policy)
     write_common_static(out, policy, selectors_doc)
     aa = copy_aa_archive(out, policy)
     archive_entries = list(aa["entries"])
-    errors: list[str] = []
-    stage_tmp = Path(tempfile.mkdtemp(prefix="wave28-finalize-"))
     try:
         smoke_dir = stage_tmp / "smoke"
         extract_zip(Path(args.smoke_zip), smoke_dir)
@@ -1740,16 +1830,6 @@ def finalize(args) -> dict[str, Any]:
                 target = smoke_out / rel
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(item, target)
-        state_zips = {}
-        for item in args.native_state:
-            if "=" not in item:
-                raise SystemExit(f"--native-state must be STATE=ZIP, got {item}")
-            state, path = item.split("=", 1)
-            if state not in NEW_STATES:
-                raise SystemExit(f"unexpected native state: {state}")
-            state_zips[state] = Path(path)
-        if set(state_zips) != set(NEW_STATES):
-            raise SystemExit("native states must be exactly AB, BA and BB")
         state_summaries: dict[str, Any] = {}
         combined_runs = []
         ref = load_reference_geometry(policy)
@@ -1784,12 +1864,12 @@ def finalize(args) -> dict[str, Any]:
             runs_out = []
             for run in summary["runs"]:
                 seed = int(run["seed"])
-                pose_src = state_dir / "poses" / run["pose_file"]
-                log_src = state_dir / "logs" / f"7D5B_{state}_seed{seed}.log"
+                pose_src = safe_relative_path(state_dir / "poses", run["pose_file"], bare_filename=True, label="pose_file")
+                log_src = safe_relative_path(state_dir / "logs", f"7D5B_{state}_seed{seed}.log", bare_filename=True, label="log_file")
                 seed_dir = out / "native_pose_archive" / state / f"seed{seed}"
                 seed_dir.mkdir(parents=True, exist_ok=True)
-                pose_dst = seed_dir / run["pose_file"]
-                log_dst = seed_dir / log_src.name
+                pose_dst = safe_relative_path(seed_dir, run["pose_file"], bare_filename=True, label="pose_dst")
+                log_dst = safe_relative_path(seed_dir, log_src.name, bare_filename=True, label="log_dst")
                 shutil.copy2(pose_src, pose_dst)
                 shutil.copy2(log_src, log_dst)
                 archive_entries.append(
@@ -1811,11 +1891,11 @@ def finalize(args) -> dict[str, Any]:
                         validate_pose_identity(model, ligand_identity, ref["heavy_atom_count"])
                     except Exception as exc:
                         errors.append(f"{state}: pose identity validation failed seed {seed} model {index}: {exc}")
-                    per_mode.append(compute_mode_metrics(model, ref, receptor_coords, contact_report, policy, index))
+                    per_mode.append(compute_mode_metrics(model, ref, receptor_coords, contact_report, policy, index, state=state))
                 passing_modes = [item["mode_index"] for item in per_mode if item["passes_wave28_acceptance"]]
                 best = min(per_mode, key=lambda item: item["rmsd_heavy_symmetry_aware_angstrom"]) if per_mode else None
                 mechanisms = compute_mechanism_summary(per_mode)
-                all_modes_retained = bool(len(models) > 0 and len(models) == int(run.get("mode_count", -1)) == len(run.get("energies", [])) == len(vina_log.get("energies", [])))
+                all_modes_retained = bool(len(models) > 0 and len(models) == int(run.get("mode_count", -1)) == len(run.get("energies", [])) == int(vina_log.get("mode_count", -1)) == len(vina_log.get("energies", [])))
                 runs_out.append(
                     {
                         "state": state,
@@ -1875,7 +1955,7 @@ def finalize(args) -> dict[str, Any]:
                     validate_pose_identity(model, ligand_identity, ref["heavy_atom_count"])
                 except Exception as exc:
                     errors.append(f"AA: pose identity validation failed seed {seed} model {index}: {exc}")
-                per_mode.append(compute_mode_metrics(model, ref, aa_receptor_coords, contact_report, policy, index))
+                per_mode.append(compute_mode_metrics(model, ref, aa_receptor_coords, contact_report, policy, index, state="AA"))
             passing_modes = [item["mode_index"] for item in per_mode if item["passes_wave28_acceptance"]]
             best = min(per_mode, key=lambda item: item["rmsd_heavy_symmetry_aware_angstrom"]) if per_mode else None
             mechanisms = compute_mechanism_summary(per_mode)
@@ -1993,7 +2073,9 @@ def finalize(args) -> dict[str, Any]:
                 },
             },
         )
-        return {"ok": not errors, "status": status, "out": str(out), "receipt_sha256": sha256_file(out / "receipt.json"), "errors": errors}
+        receipt_sha = sha256_file(out / "receipt.json")
+        _replace_dir_safely(out, final_out)
+        return {"ok": not errors, "status": status, "out": str(final_out), "receipt_sha256": receipt_sha, "errors": errors}
     finally:
         shutil.rmtree(stage_tmp, ignore_errors=True)
         cleanup_blocker_snapshot(blocker_snapshot)

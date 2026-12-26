@@ -22,6 +22,11 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+
+_ANALYSIS_DIR = Path(__file__).resolve().parent
+if str(_ANALYSIS_DIR) not in sys.path:
+    sys.path.insert(0, str(_ANALYSIS_DIR))
+from wave_common import inspect_zip_bounded, offline_guard, safe_relative_path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -31,10 +36,10 @@ PASS_STATUS = "proxy_control_repaired_under_predeclared_sampling_increase"
 FAIL_STATUS = "proxy_control_not_repaired_sampling_only"
 AUDIT_FAIL_STATUS = "audit_gate_failed_fail_closed"
 NOT_EXECUTED_STATUS = "audit_gates_passed_native_not_executed"
-TRUSTED_POLICY_SHA256 = "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1"
-TRUSTED_WAVE22_RECEIPT = "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
+TRUSTED_POLICY_SHA256 = "4d9b6104889505c4f242db7fcad67be24e873ef34203fddea98833651304aa9b"
+TRUSTED_WAVE22_RECEIPT = "76112b754406bdb7ab30c5b586919efec221f451d7b0d26b385d5a3c453bca38"
 TRUSTED_WAVE20_LOCAL_STATE = "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c"
-TRUSTED_WAVE26_RECEIPT = "bb72bb525db382b6097bbacbe08a3812bf452b4fe2b89639e06d04b8404976c5"
+TRUSTED_WAVE26_RECEIPT = "b4ff856d1537edfd58e2b348430d733509120b061e991a446deabde33a7f7975"
 TRUSTED_ORIGINAL_STAGE_SHA256 = "074272adcbb18f85447d2ad5087c2e210e120c8a0a99f7dfe8806bec3482fbb6"
 EXPECTED_POSEBBUSTERS_COLUMNS = [
     "mol_pred_loaded", "sanitization", "inchi_convertible", "all_atoms_connected", "no_radicals",
@@ -311,20 +316,11 @@ def parse_usage_text(text: str) -> dict[str, Any]:
     }
 
 
-def enforce_offline() -> None:
-    import socket
-    import urllib.request
-
-    class OfflineViolation(RuntimeError):
-        pass
-
-    def blocked(*args, **kwargs):
-        raise OfflineViolation("network access blocked by --offline")
-
-    socket.socket = blocked
-    socket.create_connection = blocked
-    socket.getaddrinfo = blocked
-    urllib.request.urlopen = blocked
+def enforce_offline():
+    """Return a restorable offline-guard context manager (entered immediately when called directly)."""
+    cm = offline_guard("network access blocked by --offline")
+    cm.__enter__()
+    return cm
 
 
 def verify_zip_retention(dossier: Path, receipt: dict[str, Any], policy: dict[str, Any], errors: list[str]) -> None:
@@ -352,37 +348,34 @@ def verify_zip_retention(dossier: Path, receipt: dict[str, Any], policy: dict[st
     if set(artifacts) != expected_labels:
         errors.append("downloaded artifact set mismatch")
     for label, item in sorted(artifacts.items()):
-        retained = dossier / item.get("retained_path", "")
+        try:
+            retained = safe_relative_path(dossier, item.get("retained_path", ""), label=f"retained_path:{label}")
+        except ValueError as exc:
+            errors.append(f"retained remote zip unsafe path: {label}: {exc}")
+            continue
         if not retained.is_file():
             errors.append(f"retained remote zip missing: {label}")
             continue
         if sha256_file(retained) != item.get("sha256"):
             errors.append(f"retained remote zip hash mismatch: {label}")
+            continue
         if item.get("original_download_bytes") is not True or item.get("reconstructible_from_dossier_text") is not False:
             errors.append(f"retained remote zip provenance flags wrong: {label}")
         try:
-            with zipfile.ZipFile(retained) as zf:
-                infos = zf.infolist()
-                if len(infos) != item.get("members"):
-                    errors.append(f"retained remote zip member count mismatch: {label}")
-                total = 0
-                for member in infos:
-                    name = member.filename.replace("\\", "/")
-                    if name.startswith("/") or ".." in Path(name).parts:
-                        errors.append(f"unsafe retained zip member: {label}:{member.filename}")
-                    if (member.external_attr >> 16) & 0o170000 == 0o120000:
-                        errors.append(f"retained zip symlink member rejected: {label}:{member.filename}")
-                    if member.file_size > limits["max_member_uncompressed_bytes"]:
-                        errors.append(f"retained zip member too large: {label}:{member.filename}")
-                    total += member.file_size
-                    if member.file_size > 0 and member.file_size / max(member.compress_size, 1) > limits["max_compression_ratio"]:
-                        errors.append(f"retained zip compression ratio too high: {label}:{member.filename}")
-                if total > limits["max_total_uncompressed_bytes"]:
-                    errors.append(f"retained zip total expanded size too large: {label}")
-                if total != item.get("uncompressed_bytes"):
-                    errors.append(f"retained zip expanded size mismatch: {label}")
-        except zipfile.BadZipFile:
-            errors.append(f"retained remote zip unreadable: {label}")
+            summary = inspect_zip_bounded(
+                retained,
+                max_members=int(limits["max_members"]),
+                max_member_bytes=int(limits["max_member_uncompressed_bytes"]),
+                max_total_bytes=int(limits["max_total_uncompressed_bytes"]),
+                max_ratio=float(limits["max_compression_ratio"]),
+                min_ratio_check_bytes=1,
+            )
+            if summary["member_count"] != item.get("members"):
+                errors.append(f"retained remote zip member count mismatch: {label}")
+            if summary["total_bytes"] != item.get("uncompressed_bytes"):
+                errors.append(f"retained remote zip expanded size mismatch: {label}")
+        except (zipfile.BadZipFile, ValueError) as exc:
+            errors.append(f"retained remote zip invalid: {label}: {exc}")
 
 
 def verify_remote_packages(dossier: Path, policy: dict[str, Any], errors: list[str]) -> None:
@@ -420,7 +413,16 @@ def posebusters_fallback_eligible(exc: BaseException, allow_missing_posebusters:
     return importlib.util.find_spec("posebusters") is None
 
 
-def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recompute_audit: bool = True, allow_missing_posebusters: bool = False) -> dict[str, Any]:
+def verify_dossier(
+    repo_root: Path,
+    dossier: Path,
+    receipt_sha256: str,
+    recompute_audit: bool = True,
+    allow_missing_posebusters: bool = False,
+    precomputed_audit_checks: dict[str, dict[str, Any]] | None = None,
+    audit_checks_out: dict[str, dict[str, Any]] | None = None,
+    precomputed_native_cache: dict[str, tuple[Any, Any, Any]] | None = None,
+) -> dict[str, Any]:
     repo_root, dossier = Path(repo_root).resolve(), Path(dossier).resolve()
     errors: list[str] = []
     warnings: list[str] = []
@@ -448,11 +450,39 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recomput
         errors.append("receipt policy hash mismatch")
     if receipt.get("original_producer", {}).get("sha256") != TRUSTED_ORIGINAL_STAGE_SHA256:
         errors.append("receipt original producer SHA-256 mismatch")
+    expected_source_paths = {
+        POLICY_REL,
+        "analysis/run_bace_wave27_native_control.py",
+        "analysis/wave27_colab_stage.py",
+        "analysis/wave27_colab_smoke.py",
+        "analysis/wave27-colab-requirements.txt",
+        "analysis/verify_bace_wave27_native_control.py",
+        "analysis/test_bace_wave27_native_control.py",
+    }
+    analysis_sources = receipt.get("analysis_sources")
+    if not isinstance(analysis_sources, dict) or set(analysis_sources) != expected_source_paths:
+        errors.append("receipt analysis_sources key set mismatch")
+    else:
+        for src_rel in sorted(expected_source_paths):
+            try:
+                src_path = safe_relative_path(repo_root, src_rel, label="analysis_source")
+            except ValueError as exc:
+                errors.append(f"analysis source unsafe path: {src_rel}: {exc}")
+                continue
+            expected_src_sha = analysis_sources.get(src_rel)
+            if not src_path.is_file():
+                errors.append(f"analysis source missing: {src_rel}")
+            elif not isinstance(expected_src_sha, str) or sha256_file(src_path) != expected_src_sha:
+                errors.append(f"analysis source hash mismatch: {src_rel}")
     status = receipt.get("status")
     # Output inventory.
     outputs = receipt.get("outputs", {})
     for rel, item in sorted(outputs.items()):
-        path = dossier / rel
+        try:
+            path = safe_relative_path(dossier, rel, label="output")
+        except ValueError as exc:
+            errors.append(f"output unsafe path: {rel}: {exc}")
+            continue
         if not path.is_file():
             errors.append(f"output missing: {rel}")
         elif sha256_file(path) != item.get("sha256") or path.stat().st_size != item.get("bytes"):
@@ -653,32 +683,45 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recomput
                 if receipt_audit.get(key) != value:
                     errors.append(f"receipt audit field mismatch: {key}")
         if recompute_audit:
-            try:
-                from posebusters import PoseBusters
-            except (ImportError, ModuleNotFoundError) as exc:
-                if posebusters_fallback_eligible(exc, allow_missing_posebusters):
-                    warnings.append(f"PoseBusters genuinely absent; deep audit recomputation skipped: {type(exc).__name__}: {exc}")
+            computed_checks = precomputed_audit_checks
+            buster = None
+            cache = {}
+            if computed_checks is None:
+                try:
+                    from posebusters import PoseBusters
+                except (ImportError, ModuleNotFoundError) as exc:
+                    if posebusters_fallback_eligible(exc, allow_missing_posebusters):
+                        warnings.append(f"PoseBusters genuinely absent; deep audit recomputation skipped: {type(exc).__name__}: {exc}")
+                        deep_audit_recomputed = False
+                        deep_audit_skip_reason = "pinned PoseBusters stack not installed in this verification environment; dedicated Wave27 CI performs deep recomputation"
+                    else:
+                        errors.append(f"PoseBusters import failed without an eligible missing-package fallback: {type(exc).__name__}: {exc}")
+                        deep_audit_recomputed = False
+                        deep_audit_skip_reason = "PoseBusters import failure is not eligible for fallback"
+                except Exception as exc:
+                    errors.append(f"PoseBusters verification error (fallback not allowed): {type(exc).__name__}: {exc}")
                     deep_audit_recomputed = False
-                    deep_audit_skip_reason = "pinned PoseBusters stack not installed in this verification environment; dedicated Wave27 CI performs deep recomputation"
+                    deep_audit_skip_reason = "PoseBusters verification error"
                 else:
-                    errors.append(f"PoseBusters import failed without an eligible missing-package fallback: {type(exc).__name__}: {exc}")
-                    deep_audit_recomputed = False
-                    deep_audit_skip_reason = "PoseBusters import failure is not eligible for fallback"
-            except Exception as exc:
-                errors.append(f"PoseBusters verification error (fallback not allowed): {type(exc).__name__}: {exc}")
-                deep_audit_recomputed = False
-                deep_audit_skip_reason = "PoseBusters verification error"
+                    deep_audit_recomputed = True
+                    deep_audit_skip_reason = None
+                    buster = PoseBusters(config="mol", max_workers=0)
             else:
                 deep_audit_recomputed = True
                 deep_audit_skip_reason = None
-                buster = PoseBusters(config="mol", max_workers=0)
-                cache = {}
+            if deep_audit_recomputed:
                 for spec, record in zip(specs, records):
-                    try:
-                        checks = recompute_audit_record(repo_root, spec, policy, buster, cache)
-                    except Exception as exc:
-                        errors.append(f"audit recomputation failed: {record.get('record_id')}: {type(exc).__name__}: {exc}")
-                        continue
+                    rec_id = spec[0]
+                    if computed_checks is not None and rec_id in computed_checks:
+                        checks = computed_checks[rec_id]
+                    else:
+                        try:
+                            checks = recompute_audit_record(repo_root, spec, policy, buster, cache)
+                        except Exception as exc:
+                            errors.append(f"audit recomputation failed: {record.get('record_id')}: {type(exc).__name__}: {exc}")
+                            continue
+                        if audit_checks_out is not None:
+                            audit_checks_out[rec_id] = checks
                     if set(checks) != set(EXPECTED_POSEBBUSTERS_COLUMNS):
                         errors.append(f"recomputed check columns mismatch: {record.get('record_id')}")
                     for name in EXPECTED_POSEBBUSTERS_COLUMNS:
@@ -712,9 +755,21 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recomput
             if actual != expected:
                 errors.append("native target/seed set mismatch")
             all_pass = True
+            native_cache = precomputed_native_cache if precomputed_native_cache is not None else {}
+            native_root = dossier / "native_control"
             for run in runs:
                 pid, seed = run["target"], int(run["seed"])
-                names = list((dossier / "native_control").glob(f"*/poses/{run['pose_file']}"))
+                pose_file = run.get("pose_file")
+                try:
+                    safe_relative_path(native_root, pose_file, bare_filename=True, label="pose_file")
+                except ValueError as exc:
+                    errors.append(f"unsafe native pose_file for {pid}:{seed}: {exc}")
+                    all_pass = False
+                    continue
+                names = [
+                    p for p in native_root.glob(f"*/poses/{pose_file}")
+                    if p.is_file() and p.resolve().is_relative_to(native_root.resolve())
+                ]
                 if len(names) != 1:
                     errors.append(f"native pose file count {len(names)} for {pid}:{seed}")
                     all_pass = False
@@ -764,9 +819,13 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recomput
                 )
                 if all_modes_retained is not True:
                     errors.append(f"native all-modes-retained recomputation failed for {pid}:{seed}")
-                ref = reference_geometry(policy, repo_root, pid)
-                rec = receptor_coords(repo_root / policy["native_control"]["targets"][pid]["receptor"])
-                contact_report = strict_json_load(repo_root / policy["native_control"]["targets"][pid]["contact_report"])
+                if pid not in native_cache:
+                    native_cache[pid] = (
+                        reference_geometry(policy, repo_root, pid),
+                        receptor_coords(repo_root / policy["native_control"]["targets"][pid]["receptor"]),
+                        strict_json_load(repo_root / policy["native_control"]["targets"][pid]["contact_report"]),
+                    )
+                ref, rec, contact_report = native_cache[pid]
                 passing = []
                 for index, model in enumerate(models, start=1):
                     r = rmsd(pid, model, ref)
@@ -805,7 +864,7 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recomput
     else:
         if status == PASS_STATUS:
             errors.append("pass status without executed native control")
-        if any((dossier / "native_control").glob("chunk*")):
+        if any((dossier / "native_control").glob("*chunk*")):
             errors.append("native chunk present while receipt says not executed")
     # Usage.
     usage_path = dossier / "usage" / "usage_records.json"
@@ -959,7 +1018,16 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str, recomput
 
 
 def run_mutation_tests(repo_root: Path, dossier: Path, receipt_sha256: str) -> dict[str, Any]:
-    baseline = verify_dossier(repo_root, dossier, receipt_sha256, recompute_audit=True)
+    precomputed_audit: dict[str, dict[str, Any]] = {}
+    precomputed_native: dict[str, tuple[Any, Any, Any]] = {}
+    baseline = verify_dossier(
+        repo_root,
+        dossier,
+        receipt_sha256,
+        recompute_audit=True,
+        audit_checks_out=precomputed_audit,
+        precomputed_native_cache=precomputed_native,
+    )
     results = []
     with tempfile.TemporaryDirectory(prefix="wave27-mutations-") as temporary:
         temp = Path(temporary)
@@ -972,21 +1040,73 @@ def run_mutation_tests(repo_root: Path, dossier: Path, receipt_sha256: str) -> d
                 shutil.rmtree(work)
             shutil.copytree(base_copy, work)
             mutate(work)
-            result = verify_dossier(repo_root, work, receipt_sha256, recompute_audit=True)
+            result = verify_dossier(
+                repo_root,
+                work,
+                receipt_sha256,
+                recompute_audit=True,
+                precomputed_audit_checks=precomputed_audit if precomputed_audit else None,
+                precomputed_native_cache=precomputed_native,
+            )
             passed = (not result["ok"]) and any(expected in error for error in result["errors"])
-            results.append({"mutation": name, "caught": passed, "errors": result["errors"][:5]})
+            results.append({"mutation": name, "caught": passed, "expected": expected, "errors": result["errors"][:6]})
 
         def edit_json(path, fn):
             data = strict_json_load(path)
             fn(data)
             path.write_bytes(json_bytes(data))
 
-        check("policy_copy", lambda d: (d / "policy.json").write_bytes((d / "policy.json").read_bytes() + b" "), "policy")
+        def mutate_usage_cap_real(d):
+            def fn(x):
+                rec0 = x["records"][0]
+                before_bal = float(rec0["before"]["balance_compute_units"])
+                new_after = round(before_bal - 5.0, 2)
+                raw_after = f"Current balance: {new_after:.2f} compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+                rec0["after"]["balance_compute_units"] = new_after
+                rec0["raw_after"] = raw_after
+                rec0["observed_balance_delta_at_measurement"] = 5.0
+                for rec in x["records"][1:]:
+                    rec["before"]["balance_compute_units"] = new_after
+                    rec["after"]["balance_compute_units"] = new_after
+                    rec["raw_before"] = raw_after
+                    rec["raw_after"] = raw_after
+                    rec["observed_balance_delta_at_measurement"] = 0.0
+                x["total_observed_usage_compute_units"] = 5.0
+                x["final_balance_compute_units"] = new_after
+                x["final_reconciliation"]["raw"] = raw_after
+                x["final_reconciliation"]["parsed"] = {"balance_compute_units": new_after, "usage_rate_per_hour": 0.0, "active_assignments": 0}
+            edit_json(d / "usage/usage_records.json", fn)
+
+        def mutate_native_pose_drop_mode(d):
+            pose = next((d / "native_control").glob("*/poses/7D2V_seed20261215_poses.pdbqt"))
+            text = pose.read_text(encoding="utf-8")
+            marker = text.rfind("MODEL ")
+            assert marker > 0
+            pose.write_text(text[:marker], encoding="utf-8")
+
+        def mutate_native_rmsd(d):
+            def fn(x):
+                x["runs"][0]["modes"][0]["rmsd_heavy_symmetry_aware_angstrom"] = 0.0001
+            edit_json(d / "native_control/native_metrics.json", fn)
+
+        def mutate_native_contact(d):
+            def fn(x):
+                x["runs"][0]["modes"][0]["required_contacts_recovered"] = 0
+            edit_json(d / "native_control/native_metrics.json", fn)
+
+        def mutate_native_log_mode_count(d):
+            log_path = next((d / "native_control").glob("*/logs/7D2V_seed20261215.log"))
+            edit_json(log_path, lambda x: x.__setitem__("mode_count", int(x["mode_count"]) - 1))
+
+        def mutate_analysis_source(d):
+            edit_json(d / "receipt.json", lambda x: x["analysis_sources"].__setitem__("analysis/test_bace_wave27_native_control.py", "0" * 64))
+
+        check("policy_copy", lambda d: (d / "policy.json").write_bytes((d / "policy.json").read_bytes() + b" "), "dossier policy copy is not byte-identical")
         check("drop_audit_record", lambda d: edit_json(d / "audit/audit_records.json", lambda x: x.pop()), "audit record count")
         check("flip_audit_check", lambda d: edit_json(d / "audit/audit_records.json", lambda x: x[0]["normalized_checks"].__setitem__("bond_lengths", False)), "audit check pass counts")
         check("claim_native_gate", lambda d: edit_json(d / "receipt.json", lambda x: x["claims"].__setitem__("native_gate_cleared", True)), "claim must be false")
         check("status_flip", lambda d: edit_json(d / "receipt.json", lambda x: x.__setitem__("status", PASS_STATUS)), "status mismatch")
-        check("usage_cap", lambda d: edit_json(d / "usage/usage_records.json", lambda x: x["records"][0]["after"].__setitem__("balance_compute_units", -100.0)), "usage")
+        check("usage_cap", mutate_usage_cap_real, "usage cap exceeded")
         check("selector_flag", lambda d: edit_json(d / "selectors/wave27_selectors.json", lambda x: x.__setitem__("generated_coordinates", True)), "selector flag")
         check("output_tamper", lambda d: (d / "report.md").write_bytes((d / "report.md").read_bytes() + b"\n"), "output hash")
         check("historical_pin", lambda d: edit_json(d / "receipt.json", lambda x: x["historical_preservation"].__setitem__("wave22_receipt_sha256", "0" * 64)), "historical")
@@ -1032,7 +1152,18 @@ def run_mutation_tests(repo_root: Path, dossier: Path, receipt_sha256: str) -> d
         check("fabricated_raw_usage", mutate_raw_usage, "raw usage mismatch")
         check("reserve_floor_breach", mutate_reserve_floor, "reserve floor")
         check("remote_package_version", mutate_package_version, "remote package version mismatch")
-    return {"ok": baseline["ok"] and all(item["caught"] for item in results), "baseline": baseline, "mutations": results}
+        check("native_pose_mode_drop", mutate_native_pose_drop_mode, "recorded native mode count mismatch")
+        check("native_rmsd_tamper", mutate_native_rmsd, "recorded RMSD mismatch")
+        check("native_contact_tamper", mutate_native_contact, "recorded contact count mismatch")
+        check("native_log_mode_count", mutate_native_log_mode_count, "Vina log mode count mismatch")
+        check("analysis_source_tamper", mutate_analysis_source, "analysis source hash mismatch")
+    return {
+        "ok": baseline["ok"] and all(item["caught"] for item in results),
+        "status": baseline.get("status"),
+        "receipt_sha256": baseline.get("receipt_sha256"),
+        "baseline": baseline,
+        "mutations": results,
+    }
 
 
 def main(argv=None) -> int:
@@ -1045,26 +1176,40 @@ def main(argv=None) -> int:
     parser.add_argument("--mutation-tests", action="store_true")
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args(argv)
-    if args.offline:
-        enforce_offline()
-    receipt = args.dossier / "receipt.json"
-    receipt_sha = args.receipt_sha256
-    if args.receipt_sha256 is None:
+    guard = offline_guard("network access blocked by --offline") if args.offline else None
+    if guard is not None:
+        guard.__enter__()
+    try:
+        receipt = args.dossier / "receipt.json"
+        receipt_sha = args.receipt_sha256
+        if args.receipt_sha256 is None:
+            if args.mutation_tests:
+                receipt_sha = sha256_file(receipt) if receipt.is_file() else None
+            else:
+                print("production verification requires --receipt-sha256", file=sys.stderr)
+                return 2
         if args.mutation_tests:
-            receipt_sha = sha256_file(receipt) if receipt.is_file() else None
+            result = run_mutation_tests(args.repo_root, args.dossier, receipt_sha)
         else:
-            print("production verification requires --receipt-sha256", file=sys.stderr)
-            return 2
-    if args.mutation_tests:
-        result = run_mutation_tests(args.repo_root, args.dossier, receipt_sha)
-    else:
-        result = verify_dossier(args.repo_root, args.dossier, receipt_sha, recompute_audit=True, allow_missing_posebusters=args.allow_missing_posebusters)
+            result = verify_dossier(args.repo_root, args.dossier, receipt_sha, recompute_audit=True, allow_missing_posebusters=args.allow_missing_posebusters)
+    finally:
+        if guard is not None:
+            guard.__exit__(None, None, None)
     if args.as_json:
         print(json.dumps(result, indent=2, sort_keys=True))
     else:
         print(("VERIFIED" if result["ok"] else "FAILED") + f": status={result.get('status')} receipt={result.get('receipt_sha256')}")
         for error in result.get("errors", []):
             print(f"ERROR: {error}", file=sys.stderr)
+        if args.mutation_tests:
+            muts = result.get("mutations", [])
+            caught = sum(1 for item in muts if item.get("caught"))
+            print(f"MUTATIONS: {caught}/{len(muts)} caught")
+            for error in result.get("baseline", {}).get("errors", []):
+                print(f"BASELINE ERROR: {error}", file=sys.stderr)
+            for item in muts:
+                if not item.get("caught"):
+                    print(f"UNCAUGHT MUTATION: {item.get('mutation')} expected={item.get('expected')} errors={item.get('errors')}", file=sys.stderr)
     return 0 if result["ok"] else 1
 
 

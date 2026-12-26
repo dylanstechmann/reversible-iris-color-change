@@ -7,6 +7,7 @@ does not write anywhere except the ephemeral VM.
 """
 from __future__ import annotations
 
+import argparse
 import base64
 import json
 import os
@@ -38,30 +39,41 @@ Pillow==12.1.0 --hash=sha256:a6dfc2af5b082b635af6e08e0d1f9f1c4e04d17d4e2ca0ef961
 
 
 def ensure_python312_venv() -> Path:
-    venv = Path("/tmp/wave27-smoke-venv")
+    base = Path(os.environ.get("WAVE27_SMOKE_VENV_DIR") or tempfile.mkdtemp(prefix="wave27-smoke-venv-"))
+    os.chmod(base, 0o700)
+    venv = base / "venv"
     py = venv / "bin" / "python"
     if py.is_file():
         return py
-    subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], capture_output=True, text=True, check=False, timeout=300)
+    apt_env = {**os.environ, "DEBIAN_FRONTEND": "noninteractive"}
+    apt = subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], env=apt_env, capture_output=True, text=True, check=False, timeout=300)
+    if apt.returncode != 0:
+        subprocess.run(["apt-get", "update", "-qq"], env=apt_env, capture_output=True, text=True, check=False, timeout=180)
+        subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], env=apt_env, capture_output=True, text=True, check=False, timeout=300)
     proc = subprocess.run(["/usr/bin/python3.12", "-m", "venv", str(venv)], capture_output=True, text=True, check=False, timeout=300)
     if proc.returncode != 0 or not py.is_file():
         raise SystemExit(f"python3.12 venv creation failed: {proc.stderr[-2000:]}")
     return py
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.parse_args(argv)
     if os.environ.get("WAVE27_SMOKE_VENV") != "1":
         py = ensure_python312_venv()
         script = Path(__file__).resolve()
-        proc = subprocess.run([str(py), str(script)], env={**os.environ, "WAVE27_SMOKE_VENV": "1"}, check=False)
+        proc = subprocess.run([str(py), str(script)], env={**os.environ, "WAVE27_SMOKE_VENV": "1"}, check=False, timeout=840)
         return int(proc.returncode)
-    req = Path(tempfile.gettempdir()) / "wave27-smoke-requirements.txt"
+    smoke_tmp = Path(tempfile.mkdtemp(prefix="wave27-smoke-work-"))
+    os.chmod(smoke_tmp, 0o700)
+    req = smoke_tmp / "wave27-smoke-requirements.txt"
     req.write_text(REQUIREMENTS, encoding="utf-8")
     proc = subprocess.run(
         [sys.executable, "-m", "pip", "install", "--no-deps", "--require-hashes", "-r", str(req)],
         capture_output=True,
         text=True,
         check=False,
+        timeout=600,
     )
     if proc.returncode != 0:
         print(json.dumps({"ok": False, "stage": "install", "stderr": proc.stderr[-3000:]}))
@@ -71,7 +83,7 @@ def main() -> int:
     from rdkit import Chem, RDLogger
 
     RDLogger.DisableLog("rdApp.*")
-    pdbqt = Path(tempfile.gettempdir()) / "wave27-smoke-7D2V_66F.pdbqt"
+    pdbqt = smoke_tmp / "wave27-smoke-7D2V_66F.pdbqt"
     pdbqt.write_bytes(base64.b64decode(REFERENCE_PDBQT_B64.encode("ascii")))
     pm = PDBQTMolecule.from_file(str(pdbqt))
     mols = RDKitMolCreate.from_pdbqt_mol(pm)

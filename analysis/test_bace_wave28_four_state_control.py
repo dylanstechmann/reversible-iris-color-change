@@ -469,5 +469,136 @@ class StageFailClosedTests(unittest.TestCase):
             temporary.cleanup()
 
 
+class RemediationRegressionTests(unittest.TestCase):
+    def test_select_state_atoms_produces_distinct_four_states_from_raw_cif(self) -> None:
+        raw_cif = REPO_ROOT / "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif"
+        results = {state: STAGE.select_state_atoms(raw_cif, state) for state in VERIFY.STATES}
+        for state, sel in results.items():
+            self.assertEqual(sel["chain_rows"], 2921, state)
+            self.assertEqual(sel["selected_rows"], 2804, state)
+            self.assertEqual(sel["dropped_altloc_rows"], 117, state)
+        # ILE134 differs between AA/AB (altloc A) and BA/BB (altloc B); THR245 differs between AA/BA (A) and AB/BB (B).
+        def res_coords(state, resseq):
+            return {a["name"]: (a["x"], a["y"], a["z"]) for a in results[state]["atoms"] if a["resseq"] == resseq}
+        self.assertEqual(res_coords("AA", 134), res_coords("AB", 134))
+        self.assertNotEqual(res_coords("AA", 134), res_coords("BA", 134))
+        self.assertEqual(res_coords("BA", 134), res_coords("BB", 134))
+        self.assertEqual(res_coords("AA", 245), res_coords("BA", 245))
+        self.assertNotEqual(res_coords("AA", 245), res_coords("AB", 245))
+        self.assertEqual(res_coords("AB", 245), res_coords("BB", 245))
+
+    def test_per_state_native_contacts_totals_on_committed_dossier(self) -> None:
+        metrics = json.loads((DOSSIER / "native_controls/native_metrics.json").read_text(encoding="utf-8"))
+        expected_totals = {"AA": 186, "AB": 186, "BA": 179, "BB": 179}
+        for run in metrics["runs"]:
+            st = run["state"]
+            for mode in run["modes"]:
+                self.assertEqual(mode["native_contacts_total"], expected_totals[st], (st, run["seed"], mode["mode_index"]))
+
+    def test_nontrivial_symmetry_automorphism_in_recompute_mode(self) -> None:
+        ref = {
+            "coords": [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (2.0, 1.0, 0.0), (2.0, -1.0, 0.0)],
+            "atom_name_to_index": {"C1": 0, "S1": 1, "O1": 2, "O2": 3},
+            "automorphisms": [(0, 1, 2, 3), (0, 1, 3, 2)],
+            "heavy_atom_count": 4,
+        }
+        # Pose has O1 and O2 swapped relative to identity ordering.
+        model = {
+            "score": -8.0,
+            "index_map": {1: 1, 2: 2, 3: 3, 4: 4},
+            "atoms": [
+                {"serial": 1, "name": "C1", "x": 0.0, "y": 0.0, "z": 0.0, "ad_type": "C"},
+                {"serial": 2, "name": "S1", "x": 1.0, "y": 0.0, "z": 0.0, "ad_type": "S"},
+                {"serial": 3, "name": "O1", "x": 2.0, "y": -1.0, "z": 0.0, "ad_type": "OA"},
+                {"serial": 4, "name": "O2", "x": 2.0, "y": 1.0, "z": 0.0, "ad_type": "OA"},
+            ],
+        }
+        rec_coords = {
+            (48, "ASP", "OD1"): (2.0, 2.0, 0.0),
+            (48, "ASP", "OD2"): (2.0, 2.5, 0.0),
+            (241, "ASP", "OD1"): (0.0, 2.0, 0.0),
+            (241, "ASP", "OD2"): (1.0, 2.0, 0.0),
+        }
+        required = [
+            {"receptor": {"chain": "A", "resname": "ASP", "resseq": "48", "atom": "OD1", "altloc": ""}, "ligand_atom": "O1", "recovery_cutoff_angstrom": 4.0},
+            {"receptor": {"chain": "A", "resname": "ASP", "resseq": "48", "atom": "OD2", "altloc": ""}, "ligand_atom": "O1", "recovery_cutoff_angstrom": 4.0},
+            {"receptor": {"chain": "A", "resname": "ASP", "resseq": "241", "atom": "OD1", "altloc": ""}, "ligand_atom": "C1", "recovery_cutoff_angstrom": 4.0},
+            {"receptor": {"chain": "A", "resname": "ASP", "resseq": "241", "atom": "OD2", "altloc": ""}, "ligand_atom": "S1", "recovery_cutoff_angstrom": 4.0},
+            {"receptor": {"chain": "A", "resname": "ASP", "resseq": "48", "atom": "OD1", "altloc": ""}, "ligand_atom": "S1", "recovery_cutoff_angstrom": 4.0},
+            {"receptor": {"chain": "A", "resname": "ASP", "resseq": "48", "atom": "OD2", "altloc": ""}, "ligand_atom": "S1", "recovery_cutoff_angstrom": 4.0},
+        ]
+        cr = {"required_catalytic_contacts": required, "native_contact_sets": {"A": required, "B": required}}
+        out_sym = VERIFY.recompute_mode(ref, model, rec_coords, cr, 1, state="AA")
+        self.assertEqual(out_sym["rmsd_heavy_symmetry_aware_angstrom"], 0.0)
+        ref_id_only = dict(ref, automorphisms=[(0, 1, 2, 3)])
+        out_id = VERIFY.recompute_mode(ref_id_only, model, rec_coords, cr, 1, state="AA")
+        self.assertGreater(out_id["rmsd_heavy_symmetry_aware_angstrom"], 1.0)
+
+    def test_smoke_hash_mismatch_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="wave28-smoke-mismatch-") as tmp:
+            fx = VERIFY.build_synthetic_fixture(Path(tmp))
+            smoke_summary = fx["dossier"] / "native_controls/smoke/smoke_summary.json"
+            doc = json.loads(smoke_summary.read_text(encoding="utf-8"))
+            doc["rebuilt_aa_pdbqt_sha256"] = "0" * 64
+            doc["aa_rebuild_byte_identical"] = False
+            smoke_summary.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            result = VERIFY.verify_dossier(fx["repo"], fx["dossier"], None, trusted=fx["trusted"])
+            self.assertFalse(result["ok"])
+            self.assertTrue(any("smoke AA" in e for e in result["errors"]), result["errors"])
+
+    def test_preparation_error_with_missing_package_does_not_raise_unboundlocalerror(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="wave28-prep-exc-") as tmp:
+            root = Path(tmp)
+            inputs = root / "inputs"
+            inputs.mkdir()
+            work = root / "work"
+            work.mkdir()
+            real_import = __import__
+
+            def fake_import(name, *args, **kwargs):
+                if name == "mmcif":
+                    raise ImportError("simulated missing mmcif")
+                return real_import(name, *args, **kwargs)
+
+            with (
+                mock.patch.dict("os.environ", {"WAVE28_STAGE_VENV": "1"}),
+                mock.patch.object(STAGE, "WORK", work),
+                mock.patch.object(STAGE, "load_payload", return_value={"stage": "smoke", "state": "AA", "input_hashes": {}}),
+                mock.patch.object(STAGE, "materialize", return_value=(inputs, {"stage": "smoke", "state": "AA", "input_hashes": {}})),
+                mock.patch.object(STAGE, "install_requirements", return_value={}),
+                mock.patch.object(STAGE, "run_smoke", side_effect=STAGE.PreparationError("prep boom")),
+                mock.patch("builtins.__import__", side_effect=fake_import),
+                mock.patch("builtins.print") as printed,
+            ):
+                rc = STAGE.main()
+                self.assertEqual(rc, 1)
+                self.assertTrue(any("WAVE28_FAIL" in str(c) and "prep boom" in str(c) for c in printed.call_args_list))
+
+    def test_finalize_missing_args_preserves_existing_out_dir(self) -> None:
+        import argparse
+        with tempfile.TemporaryDirectory(prefix="wave28-safe-fin-") as tmp:
+            out = Path(tmp) / "existing"
+            out.mkdir()
+            sentinel = out / "sentinel.txt"
+            sentinel.write_text("preserved", encoding="utf-8")
+            ns = argparse.Namespace(
+                smoke_zip=None, native_state=None, usage_receipts=None,
+                active_assignments=None, pending_preflight=False, out=out,
+            )
+            with self.assertRaises(SystemExit):
+                RUN.finalize(ns)
+            self.assertTrue(sentinel.is_file())
+
+    def test_offline_guard_restores_socket(self) -> None:
+        import socket
+        orig = socket.socket
+        cm = VERIFY.enforce_offline()
+        try:
+            self.assertIsNot(socket.socket, orig)
+        finally:
+            cm.__exit__(None, None, None)
+        self.assertIs(socket.socket, orig)
+
+
 if __name__ == "__main__":
     unittest.main()

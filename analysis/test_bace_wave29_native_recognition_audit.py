@@ -17,7 +17,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ANALYSIS = REPO_ROOT / "analysis"
 DOSSIER = ANALYSIS / "bace-wave29-native-recognition-audit-run-2026-12-25"
-TRUSTED_RECEIPT = "aaf26441325aefa755ea502e32d9ace6a4b45c33d5c1502825f35e8ab110490c"
+TRUSTED_RECEIPT = "67bcb7d07908ddc6adaf79876e3828cf45b5eb2b1b8731e02b51c1c53c369818"
 
 
 def load_module(name: str, filename: str):
@@ -34,7 +34,7 @@ VERIFY = load_module("wave29_verify", "verify_bace_wave29_native_recognition_aud
 def _relocate_repo(dest: Path) -> None:
     policy = RUN.strict_json_load(REPO_ROOT / RUN.POLICY_REL)
     (dest / "analysis").mkdir(parents=True)
-    for rel in (RUN.POLICY_REL, RUN.GENERATOR_REL, RUN.VERIFIER_REL):
+    for rel in (RUN.POLICY_REL, RUN.GENERATOR_REL, RUN.VERIFIER_REL, "analysis/wave29_core.py", "analysis/wave_common.py"):
         shutil.copy2(REPO_ROOT / rel, dest / rel)
     for item in policy["inputs"]:
         src, dst = REPO_ROOT / item["path"], dest / item["path"]
@@ -51,15 +51,13 @@ def _rewrite_linked_file(path: Path, text: str) -> None:
 @contextlib.contextmanager
 def _trusted_policy_override(policy_sha: str):
     old_sha = VERIFY.TRUSTED_POLICY_SHA256
-    old_cache = dict(VERIFY._EXPECTED_CACHE)
     try:
         VERIFY.TRUSTED_POLICY_SHA256 = policy_sha
-        VERIFY._EXPECTED_CACHE.clear()
+        VERIFY.get_expected.cache_clear()
         yield
     finally:
         VERIFY.TRUSTED_POLICY_SHA256 = old_sha
-        VERIFY._EXPECTED_CACHE.clear()
-        VERIFY._EXPECTED_CACHE.update(old_cache)
+        VERIFY.get_expected.cache_clear()
 
 
 def _sync_policy_hashes_and_reseal(repo: Path, *, changed_inputs: tuple[str, ...] = ()) -> str:
@@ -164,7 +162,8 @@ class Wave29CommittedDossierTests(unittest.TestCase):
         self.assertEqual(policy["wave"], 29)
         self.assertEqual(policy["branch"], "wave29-native-recognition-audit-2026-12-25")
         self.assertEqual(policy["base_commit"], "1402bfd5a255f586adbc3771c4ab46b16b7b4cf5")
-        self.assertEqual(len(policy["inputs"]), 87)
+        self.assertEqual(len(policy["inputs"]), 88)
+        self.assertIn(VERIFY.NOTEBOOK_PIN_REL, {item["path"] for item in policy["inputs"]})
         import ast
         source = (ANALYSIS / "verify_bace_wave29_native_recognition_audit.py").read_text(encoding="utf-8")
         tree = ast.parse(source)
@@ -390,7 +389,7 @@ class Wave29DeterminismAndMutationTests(unittest.TestCase):
             relocated = Path(temporary) / "relocated"
             _relocate_repo(relocated)
             policy = RUN.strict_json_load(relocated / VERIFY.POLICY_REL)
-            self.assertEqual(len(policy["inputs"]), 87)
+            self.assertEqual(len(policy["inputs"]), 88)
             self.assertTrue(all((relocated / item["path"]).is_file() for item in policy["inputs"]))
             proc = subprocess.run(
                 [
@@ -514,6 +513,102 @@ class Wave29DeterminismAndMutationTests(unittest.TestCase):
             self.assertFalse(result["ok"])
             self.assertIn("GAP", result["error_codes"])
             self.assertIn("BLOCKER", result["error_codes"])
+
+        gap_rel = "analysis/bace2-raw-state-audit-run-2026-12-19/gap_noninterference.json"
+        blocker_rel = "analysis/bace-receptor-state-policy-run-2026-12-16/blockers.json"
+
+        def mutate_raw_gap(repo: Path) -> tuple[str, ...]:
+            gap_path = repo / gap_rel
+            doc = VERIFY.strict_json_load(gap_path)
+            first_key = sorted(doc["gap_outcomes"])[0]
+            doc["gap_outcomes"][first_key]["classification"] = "CERTIFIED"
+            doc["certified_gap_count"] = 1
+            doc["all_three_gaps_remain_UNKNOWN"] = False
+            VERIFY.write_json_canonical(gap_path, doc)
+            return (gap_rel,)
+
+        def mutate_raw_blocker(repo: Path) -> tuple[str, ...]:
+            blocker_path = repo / blocker_rel
+            doc = VERIFY.strict_json_load(blocker_path)
+            doc["status"] = "RESOLVED"
+            doc["blockers"][0]["code"] = "SUBSTITUTED_BLOCKER"
+            VERIFY.write_json_canonical(blocker_path, doc)
+            return (blocker_rel,)
+
+        gap_res = self._assert_raw_mutation_rejected(mutate_raw_gap)
+        self.assertTrue(any("gap audit differs" in err for err in gap_res["errors"]), msg=gap_res)
+        blocker_res = self._assert_raw_mutation_rejected(mutate_raw_blocker)
+        self.assertTrue(any("blocker audit differs" in err for err in blocker_res["errors"]), msg=blocker_res)
+
+    def test_negative_001_angstrom_boundary_matches_wave28_epsilon(self) -> None:
+        base = REPO_ROOT / "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/AB"
+        selected = VERIFY.parse_pdb_atoms(base / "7D5B_AB_selected_input.pdb")
+        hyd = VERIFY.parse_pdb_atoms(base / "7D5B_AB_hydrogenated.pdb")
+        pdbqt = VERIFY.parse_pdbqt_receptor(base / "7D5B_AB.pdbqt")
+        # Pick an atom where IEEE-754 abs(x - round(x - 0.001, 3)) > 0.001
+        target_atom = None
+        for atom in selected:
+            shifted = round(atom["x"] - 0.001, 3)
+            if abs(atom["x"] - shifted) > 0.001:
+                target_atom = (atom["key"], shifted)
+                break
+        self.assertIsNotNone(target_atom)
+        key, shifted_x = target_atom
+        hyd_copy = [dict(a) for a in hyd]
+        for atom in hyd_copy:
+            if atom["key"] == key:
+                atom["x"] = shifted_x
+                break
+        raw = VERIFY.derive_preparation_from_raw(selected, hyd_copy, pdbqt, "AB")
+        self.assertNotIn(key, raw["moved_keys"])
+
+    def test_parse_pdbqt_receptor_rejects_12_token_line_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="wave29-pdbqt-short-") as temporary:
+            bad_path = Path(temporary) / "bad.pdbqt"
+            bad_path.write_text("ATOM      1  N   ALA A  13      10.000  20.000  30.000  1.00  0.00 +0.000\n", encoding="ascii")
+            with self.assertRaises(ValueError):
+                VERIFY.parse_pdbqt_receptor(bad_path)
+            with self.assertRaises(ValueError):
+                RUN.parse_pdbqt_receptor(bad_path)
+
+    def test_privacy_scan_does_not_echo_secrets_and_scans_report_md(self) -> None:
+        secret = "sk-topsecretvalue1234567890abcdef"
+        errors: list[str] = []
+        VERIFY.privacy_scan({"note": f"api_key={secret}"}, errors, "audit.json")
+        self.assertIn("PRIVACY_PATH", {e.split(":", 1)[0] for e in errors})
+        self.assertFalse(any(secret in e for e in errors), msg=errors)
+        with tempfile.TemporaryDirectory(prefix="wave29-report-privacy-") as temporary:
+            copy_dir = Path(temporary) / "dossier"
+            shutil.copytree(DOSSIER, copy_dir)
+            report_path = copy_dir / "report.md"
+            report_path.write_bytes(
+                report_path.read_bytes() + f"\nLeaked token {secret} and uuid 12345678-1234-1234-1234-1234567890ab\n".encode("ascii")
+            )
+            new_sha = VERIFY.reseal_dossier(REPO_ROOT, copy_dir)
+            result = VERIFY.verify_dossier(REPO_ROOT, copy_dir, new_sha)
+            self.assertFalse(result["ok"])
+            self.assertIn("PRIVACY_PATH", result["error_codes"])
+            self.assertFalse(any(secret in e for e in result["errors"]), msg=result["errors"])
+
+    def test_notebook_pin_tamper_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="wave29-nb-tamper-") as temporary:
+            relocated = Path(temporary) / "relocated"
+            _relocate_repo(relocated)
+            nb_path = relocated / VERIFY.NOTEBOOK_PIN_REL
+            nb_path.write_text(nb_path.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+            result = VERIFY.verify_dossier(relocated, relocated / VERIFY.DEFAULT_DOSSIER_REL, TRUSTED_RECEIPT)
+            self.assertFalse(result["ok"])
+            self.assertIn("RECOMPUTE", result["error_codes"])
+
+    def test_lru_cache_is_bounded_and_cli_help_documents_offline_and_mutation_alias(self) -> None:
+        self.assertEqual(VERIFY.get_expected.cache_info().maxsize, 2)
+        proc = subprocess.run(
+            [sys.executable, "-B", str(ANALYSIS / "verify_bace_wave29_native_recognition_audit.py"), "--help"],
+            cwd=REPO_ROOT, capture_output=True, text=True, timeout=30, check=False,
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+        self.assertIn("--offline", proc.stdout)
+        self.assertIn("--mutation-tests", proc.stdout)
 
     def test_semantic_tamper_is_rejected_even_after_reseal(self) -> None:
         with tempfile.TemporaryDirectory(prefix="wave29-tamper-") as temporary:

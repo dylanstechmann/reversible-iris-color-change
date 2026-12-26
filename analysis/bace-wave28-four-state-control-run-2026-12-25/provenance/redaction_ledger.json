@@ -1,10 +1,6 @@
 {
   "entries": [
     {
-      "description": "host-local home directory path",
-      "placeholder": "<HOST_HOME>"
-    },
-    {
       "description": "host-local tool/script path including foreign runner path",
       "placeholder": "<HOST_LOCAL_TOOL_PATH>"
     },
@@ -27,7 +23,6 @@
   ],
   "note": "Committed dossier redacts host-local tool paths, foreign session/assignment identifiers, foreign PID, GPU endpoint ID and unassign URL with explicit placeholders. Usage numbers, timing, error classes and evidence structure are preserved. Original sensitive values are not stored in the repository.",
   "redacted_evidence_files": [
-    "policy.json",
     "usage_receipts.json",
     "colab_active_assignments.json",
     "provenance/blocker_preflight/blocker_preflight.json",

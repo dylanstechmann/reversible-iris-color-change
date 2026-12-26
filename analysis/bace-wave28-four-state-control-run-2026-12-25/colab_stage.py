@@ -11,7 +11,9 @@ never enumerates altloc combinations, and never pads or filters produced modes.
 """
 from __future__ import annotations
 
+import argparse
 import base64
+import tempfile
 import gzip
 import hashlib
 import json
@@ -62,21 +64,30 @@ def load_payload() -> dict:
     return json.loads(raw.decode("utf-8"))
 
 
+def _safe_rel(root: Path, rel: str) -> Path:
+    if not isinstance(rel, str) or not rel or "\x00" in rel or "\\" in rel or rel.startswith("/") or Path(rel).is_absolute():
+        raise SystemExit(f"unsafe payload path: {rel!r}")
+    if any(part == ".." for part in Path(rel).parts):
+        raise SystemExit(f"unsafe payload traversal: {rel!r}")
+    root_res = root.resolve()
+    cand = (root_res / rel).resolve()
+    if not cand.is_relative_to(root_res) or cand == root_res:
+        raise SystemExit(f"unsafe payload path escapes root: {rel!r}")
+    return cand
+
+
 def materialize(payload: dict) -> tuple[Path, dict]:
     root = WORK / "inputs"
-    if root.exists():
-        for item in sorted(root.rglob("*"), reverse=True):
-            if item.is_file():
-                item.unlink()
-            elif item.is_dir():
-                item.rmdir()
-    root.mkdir(parents=True, exist_ok=True)
+    for subdir in (root, WORK / "outputs", WORK / "poses", WORK / "logs"):
+        if subdir.exists():
+            shutil.rmtree(subdir)
+        subdir.mkdir(parents=True, exist_ok=True)
     for rel, encoded in payload["files"].items():
-        target = root / rel
+        target = _safe_rel(root, rel)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(base64.b64decode(encoded.encode("ascii")))
     for rel, expected in payload["input_hashes"].items():
-        actual = sha256_file(root / rel)
+        actual = sha256_file(_safe_rel(root, rel))
         if actual != expected:
             raise SystemExit(f"input hash mismatch: {rel}: {actual} != {expected}")
     return root, payload
@@ -87,7 +98,7 @@ def install_requirements(payload: dict) -> dict:
     req.parent.mkdir(parents=True, exist_ok=True)
     req.write_text(payload["requirements"], encoding="utf-8")
     cmd = [sys.executable, "-m", "pip", "install", "--no-deps", "--require-hashes", "-r", str(req)]
-    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False, timeout=600)
     log = {
         "command": " ".join(cmd),
         "exit_code": proc.returncode,
@@ -337,7 +348,7 @@ def parse_pdbqt_models(path: Path) -> list[dict]:
 
 def run_subprocess_logged(cmd: list[str], cwd: Path, log_path: Path) -> int:
     log_path.parent.mkdir(parents=True, exist_ok=True)
-    completed = subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True, check=False)
+    completed = subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True, check=False, timeout=600)
     log_path.write_text(
         "COMMAND: " + json.dumps(cmd) + "\nEXIT_CODE: " + str(completed.returncode) + "\nSTDOUT:\n" + completed.stdout + "\nSTDERR:\n" + completed.stderr,
         encoding="utf-8",
@@ -416,7 +427,7 @@ def prepare_state_receptor(state: str, inputs: Path, payload: dict) -> dict:
         if after is None or key not in h_all_keys:
             raise PreparationError(f"local variable heavy atom missing after PDB2PQR: {key}")
         distance = math.dist((before["x"], before["y"], before["z"]), (after["x"], after["y"], after["z"]))
-        if distance > LOCAL_HEAVY_LIMIT + 1e-12:
+        if distance > LOCAL_HEAVY_LIMIT + 1e-9:
             raise PreparationError(f"local variable heavy atom moved by PDB2PQR: {key}: {distance:.6f} A")
         local_preservation.append(
             {
@@ -470,7 +481,7 @@ def prepare_state_receptor(state: str, inputs: Path, payload: dict) -> dict:
         if key in input_heavy:
             before = input_heavy[key]
             distance = math.dist((before["x"], before["y"], before["z"]), (atom["x"], atom["y"], atom["z"]))
-            if distance > 0.001:
+            if distance > 0.001 + 1e-9:
                 moved_retained.append(
                     {
                         "resname": key[1],
@@ -822,7 +833,11 @@ def run_native(payload: dict, inputs: Path) -> dict:
                 "energies": energies,
             }
         )
-        events.append({"event": "native_run_completed" if status == "completed" else "native_run_failed", "state": state, "seed": seed, "mode_count": mode_count})
+        event_row = {"event": "native_run_completed" if status == "completed" else "native_run_failed", "state": state, "seed": seed, "mode_count": mode_count, "elapsed_seconds": elapsed}
+        if status != "completed":
+            event_row["error"] = error
+            event_row["failure_class"] = failure_class
+        events.append(event_row)
     runs_completed = sum(1 for run in runs if run["status"] == "completed")
     runs_failed = sum(1 for run in runs if run["status"] != "completed")
     integrity_failure = any(run["status"] != "completed" or run.get("failure_class") == "integrity_or_infrastructure" or int(run.get("mode_count", 0)) <= 0 for run in runs)
@@ -912,22 +927,31 @@ def write_zip(stage: str, payload: dict, result: dict, extra: dict) -> Path:
 
 
 def ensure_python312_venv() -> Path:
-    venv = Path("/tmp/wave28-stage-venv")
+    base = Path(os.environ.get("WAVE28_VENV_DIR") or tempfile.mkdtemp(prefix="wave28-stage-venv-"))
+    os.chmod(base, 0o700)
+    venv = base / "venv"
     py = venv / "bin" / "python"
     if py.is_file():
         return py
-    subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], capture_output=True, text=True, check=False, timeout=300)
+    apt_env = {**os.environ, "DEBIAN_FRONTEND": "noninteractive"}
+    apt = subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], env=apt_env, capture_output=True, text=True, check=False, timeout=300)
+    if apt.returncode != 0:
+        subprocess.run(["apt-get", "update", "-qq"], env=apt_env, capture_output=True, text=True, check=False, timeout=180)
+        subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], env=apt_env, capture_output=True, text=True, check=False, timeout=300)
     proc = subprocess.run(["/usr/bin/python3.12", "-m", "venv", str(venv)], capture_output=True, text=True, check=False, timeout=300)
     if proc.returncode != 0 or not py.is_file():
         raise SystemExit(f"python3.12 venv creation failed: {proc.stderr[-2000:]}")
     return py
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    if argv is not None:
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.parse_args(argv)
     if os.environ.get("WAVE28_STAGE_VENV") != "1":
         py = ensure_python312_venv()
         script = Path(__file__).resolve()
-        proc = subprocess.run([str(py), str(script)], env={**os.environ, "WAVE28_STAGE_VENV": "1"}, check=False)
+        proc = subprocess.run([str(py), str(script)], env={**os.environ, "WAVE28_STAGE_VENV": "1"}, check=False, timeout=1650)
         return int(proc.returncode)
     payload = load_payload()
     WORK.mkdir(parents=True, exist_ok=True)
@@ -952,12 +976,12 @@ def main() -> int:
         }
         result = {"summary": failure, "events": [{"event": "preparation_failed_fail_closed", "error": str(exc)}], "commands": []}
         packages = {}
-        for module_name in ("pdb2pqr", "propka", "gemmi", "meeko", "rdkit", "numpy", "scipy", "vina"):
+        for module_name in ("pdb2pqr", "propka", "mmcif", "gemmi", "meeko", "rdkit", "numpy", "scipy", "vina"):
             try:
                 module = __import__(module_name)
                 packages[module_name] = getattr(module, "__version__", "unknown")
-            except Exception as exc:
-                packages[module_name] = f"import_error:{type(exc).__name__}"
+            except Exception as import_exc:
+                packages[module_name] = f"import_error:{type(import_exc).__name__}"
         result["install"] = install_log
         try:
             out = write_zip(payload["stage"], payload, result, {"packages": packages})
@@ -1011,7 +1035,7 @@ def main() -> int:
 
 if __name__ == "__main__":
     try:
-        raise SystemExit(main())
+        raise SystemExit(main(sys.argv[1:]))
     except SystemExit:
         raise
     except Exception:

@@ -1,12 +1,12 @@
 {
   "analysis_sources": {
-    "analysis/bace_wave27_native_control_policy.json": "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1",
-    "analysis/run_bace_wave27_native_control.py": "bdefa4697ac25953cc6b4950008e3236731f75c44bd1e656946c285c54751940",
-    "analysis/test_bace_wave27_native_control.py": "c100fb08894b228b3719df69d0d51b9be00a8aad109e408a518e9fe9b4c0bf68",
-    "analysis/verify_bace_wave27_native_control.py": "4a07e8e895ad197b4ad3ec9bacfcff4f5ee5ab8609556c12eeaa3f240aec8f00",
-    "analysis/wave27-colab-requirements.txt": "f728e550a214f3979b2931db1fcfc7b7453db7014f84e95649dc6253f786ba71",
-    "analysis/wave27_colab_smoke.py": "5594e6a74c612d963cb59a51e06e5bd4feeda9834cfbbe1816f6e3aec18e7a44",
-    "analysis/wave27_colab_stage.py": "227c61b95367ffc4892746771c51d28edead3a1ce296c53ccf3a2c2073a58084"
+    "analysis/bace_wave27_native_control_policy.json": "4d9b6104889505c4f242db7fcad67be24e873ef34203fddea98833651304aa9b",
+    "analysis/run_bace_wave27_native_control.py": "13031de1f75a3f3f25523fa9f9120eab15796bb03efe2a7625cb6cb81f9f5aad",
+    "analysis/test_bace_wave27_native_control.py": "99425935ada6bf7fe893ed228c814f3611a31bf2d78360a66a3c656eda00ddcf",
+    "analysis/verify_bace_wave27_native_control.py": "bb55dc9cf59b3b7d6a8bec88b1f89af3075217a4c4a808ace5915259b1af737a",
+    "analysis/wave27-colab-requirements.txt": "b4bb9b0501edacc3cbce210239e07a79e597f927e1d5bff16f9af5e70c344b2c",
+    "analysis/wave27_colab_smoke.py": "8dba18bfa05f29ebbbd578ffc87d85ee86336c6ceb44d8b79932e5dfd099141e",
+    "analysis/wave27_colab_stage.py": "10e20893cd27ad4c717a3eb842d01f9bd8acbfc6ad12a2c928e8b597b6d58f57"
   },
   "audit": {
     "audit_gates_passed": true,
@@ -148,7 +148,7 @@
     "historical_tracked_input_pins": 21,
     "wave20_local_state_geometry_sha256": "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c",
     "wave20_wave22_wave26_modified": false,
-    "wave22_receipt_sha256": "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
+    "wave22_receipt_sha256": "76112b754406bdb7ab30c5b586919efec221f451d7b0d26b385d5a3c453bca38"
   },
   "native_control": {
     "all_eight_runs_passed": false,
@@ -183,7 +183,7 @@
   },
   "original_producer": {
     "commit": "31142e4869b085b435fd4eda60ff9180ce41c648",
-    "current_sha256": "227c61b95367ffc4892746771c51d28edead3a1ce296c53ccf3a2c2073a58084",
+    "current_sha256": "10e20893cd27ad4c717a3eb842d01f9bd8acbfc6ad12a2c928e8b597b6d58f57",
     "path": "analysis/wave27_colab_stage.py",
     "remediation_note": "The original 321 audit records and eight native-control runs were produced by wave27_colab_stage.py at commit 31142e4. The current stage code differs from that producer in nonfinite bookkeeping added after data production; the current stage code is not claimed to have produced the original records.",
     "schema": "reversible-iris-color-change/bace-wave27-original-producer/1",
@@ -364,7 +364,7 @@
     },
     "policy.json": {
       "bytes": 17805,
-      "sha256": "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1"
+      "sha256": "4d9b6104889505c4f242db7fcad67be24e873ef34203fddea98833651304aa9b"
     },
     "provenance/colab_logs/index.json": {
       "bytes": 1122,
@@ -420,7 +420,7 @@
     },
     "provenance/original_producer.json": {
       "bytes": 672,
-      "sha256": "1af05bc492e3248a8edc1c2bb6cc3163dcd8b85e0fd292289ed9b2bcc0c41ce3"
+      "sha256": "010f2c93f30ad2c19fab4dbe1b0f9b5c2ce34e21bbbad4f633281da905962a32"
     },
     "provenance/remote_zips/wave27_audit.zip": {
       "bytes": 48073,
@@ -444,15 +444,15 @@
     },
     "provenance/source_hashes.json": {
       "bytes": 3320,
-      "sha256": "ed3a3547661c1c25b661b87e4007ac25f71979e0b0997059557def18afb9d49f"
+      "sha256": "64030c43b252b987233cfa157533c25c3ecc7cc44adef09d935ac816aa51f8fd"
     },
     "report.md": {
       "bytes": 5408,
-      "sha256": "13fd692d51dac15fe1f700368dec3173224897a460695749189668ed1d82867a"
+      "sha256": "983271ce8bb45c30f90d662eb5b40c9adf83675a3a05aa86b7ad554679c7eab9"
     },
     "run_manifest.json": {
       "bytes": 11633,
-      "sha256": "9c0843cdb06040b7199539c551531d733f01f38d9f5524b387560ab098c4939b"
+      "sha256": "27bdb89407123421afa79ddecec7a9fb763a9aff24592c3fcec202d0b0f90800"
     },
     "selectors/wave27_selectors.json": {
       "bytes": 2876,
@@ -467,7 +467,7 @@
       "sha256": "713fa660feaa08876a9db7e38a0b5f331dfe1f05240ef2c57da323522efc2953"
     }
   },
-  "policy_sha256": "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1",
+  "policy_sha256": "4d9b6104889505c4f242db7fcad67be24e873ef34203fddea98833651304aa9b",
   "remote_zip_retention": {
     "original_remote_zips_retained": true,
     "reconstructible_from_dossier_text": false,

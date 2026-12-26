@@ -1,7 +1,7 @@
 {
   "blockers": [
     "observed balance 2217.96 compute units does not equal pinned starting balance 2233.85; shortfall 15.89 compute units",
-    "observed active assignments 1 != 0; active session output is retained verbatim in colab_sessions_before_smoke.txt",
+    "observed active assignments 1 != 0; active session output is retained in redacted form in colab_sessions_before_smoke.txt (see provenance/redaction_ledger.json)",
     "foreign active Colab session belongs to local PID <FOREIGN_PID> running an unrelated <HOST_LOCAL_TOOL_PATH> job; this agent did not stop, modify, or claim that session",
     "starting usage and zero-active-assignment gates are fail-closed in the pinned verifier; proceeding would require fabricating balances/sessions or relaxing budget gates, which is forbidden",
     "no Wave28 smoke or native session was started; no compute units were consumed by this task"
@@ -31,7 +31,7 @@
       "stderr_sha256": null,
       "stdout": "[<FOREIGN_SESSION_NAME>] <FOREIGN_GPU_ASSIGNMENT_ID> | Hardware: T4 | Shape: High-RAM | Variant: GPU\n",
       "stdout_file": "colab_sessions_before_smoke.txt",
-      "stdout_sha256": "a0585b2b6e992182761d93c0bb86b7567ea6db54ae8c3dbe5a445dc598ff8a42"
+      "stdout_sha256": "a080f9cafc962d9bad1556ad2216c74c9584ac362961cf10589328e99030546d"
     },
     {
       "command": "colab --auth adc version",
@@ -57,7 +57,7 @@
       "stderr_sha256": null,
       "stdout": "[<FOREIGN_SESSION_NAME>] <FOREIGN_GPU_ASSIGNMENT_ID> | Hardware: T4 | Shape: High-RAM | Variant: GPU | Status: BUSY (exec(<HOST_LOCAL_TOOL_PATH>\n  Last Execution: <HOST_LOCAL_TOOL_PATH> at 2026-12-25 07:12:25\n",
       "stdout_file": "colab_status.txt",
-      "stdout_sha256": "5e7e060afd99f3cb0143517772846f1d305f1de5e3240159e4791a814a240910"
+      "stdout_sha256": "db176c8c7c43457f2b0e69290627d4d16a3008e220bfb31e4eb4d7527d2bf68f"
     }
   ],
   "disposition": "EXTERNAL_UNATTRIBUTED_NOT_WAVE28",
@@ -137,12 +137,14 @@
   "status": "preflight_blocked_before_smoke_no_colab_job_started",
   "subsequent_rebaseline": {
     "authorized_by_owner": true,
+    "ba_retry_telemetry_note": "Failed BA chunk-2 attempt-1 transient connection-loss CLI receipt is retained in usage_receipts.json (exec_native_ba / download_native_ba) rather than as an active-assignment entry in colab_active_assignments.json.",
     "caps_unchanged": true,
     "external_unattributed_usage_compute_units": 16.07,
     "fresh_observation_at_utc": "2026-12-25T08:28:28Z",
     "fresh_start_active_assignments": 0,
     "fresh_start_balance_compute_units": 2217.78,
-    "note": "Owner authorized fresh-baseline execution; earlier 2233.85 -> 2217.96 -> 2217.78 readings remain EXTERNAL_UNATTRIBUTED_NOT_WAVE28 and were never project consumption."
+    "note": "Owner authorized fresh-baseline execution; earlier 2233.85 -> 2217.96 -> 2217.78 readings remain EXTERNAL_UNATTRIBUTED_NOT_WAVE28 and were never project consumption.",
+    "timestamp_offset_note": "Policy external_unattributed_readings records 08:18Z when the foreign session ended; final preflight CLI check ran at 08:26:08Z (~8-minute offset) and fresh pre-smoke rebaseline observation ran at 08:28:28Z, all showing 2217.78 CU and 0 active assignments."
   },
   "wave": 28,
   "wave28_consumption_attributed": false

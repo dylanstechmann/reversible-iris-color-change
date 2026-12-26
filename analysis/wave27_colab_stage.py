@@ -10,7 +10,10 @@ records every audit record or docking run without filtering.
 """
 from __future__ import annotations
 
+import argparse
 import base64
+import shutil
+import tempfile
 import csv
 import gzip
 import hashlib
@@ -55,21 +58,33 @@ def load_payload() -> dict:
     return json.loads(raw.decode("utf-8"))
 
 
+def _safe_rel(root: Path, rel: str) -> Path:
+    if not isinstance(rel, str) or not rel or "\x00" in rel or "\\" in rel or rel.startswith("/") or Path(rel).is_absolute():
+        raise SystemExit(f"unsafe payload path: {rel!r}")
+    if any(part == ".." for part in Path(rel).parts):
+        raise SystemExit(f"unsafe payload traversal: {rel!r}")
+    root_res = root.resolve()
+    cand = (root_res / rel).resolve()
+    if not cand.is_relative_to(root_res) or cand == root_res:
+        raise SystemExit(f"unsafe payload path escapes root: {rel!r}")
+    return cand
+
+
 def materialize(payload: dict) -> tuple[Path, dict]:
     root = WORK / "inputs"
     if root.exists():
-        for item in sorted(root.rglob("*"), reverse=True):
-            if item.is_file():
-                item.unlink()
-            elif item.is_dir():
-                item.rmdir()
+        shutil.rmtree(root)
+    out_dir = WORK / "outputs"
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
     root.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     for rel, encoded in payload["files"].items():
-        target = root / rel
+        target = _safe_rel(root, rel)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(base64.b64decode(encoded.encode("ascii")))
     for rel, expected in payload["input_hashes"].items():
-        actual = sha256_file(root / rel)
+        actual = sha256_file(_safe_rel(root, rel))
         if actual != expected:
             raise SystemExit(f"input hash mismatch: {rel}: {actual} != {expected}")
     return root, payload
@@ -80,7 +95,7 @@ def install_requirements(payload: dict) -> dict:
     req.parent.mkdir(parents=True, exist_ok=True)
     req.write_text(payload["requirements"], encoding="utf-8")
     cmd = [sys.executable, "-m", "pip", "install", "--no-deps", "--require-hashes", "-r", str(req)]
-    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False, timeout=600)
     log = {
         "command": " ".join(cmd),
         "exit_code": proc.returncode,
@@ -316,6 +331,7 @@ def run_native(payload: dict, inputs: Path) -> dict:
         started = time.time()
         status = "completed"
         error = None
+        failure_class = None
         energies = []
         try:
             v = Vina(sf_name="vina", cpu=1, seed=seed, verbosity=0)
@@ -331,7 +347,8 @@ def run_native(payload: dict, inputs: Path) -> dict:
                 events.append({"event": "energies_unavailable", "target": target, "seed": seed, "error": f"{type(exc).__name__}: {exc}"})
         except Exception as exc:
             status = "failed"
-            error = f"{type(exc).__name__}: {exc}"
+            failure_class = type(exc).__name__
+            error = f"{failure_class}: {exc}"
         elapsed = round(time.time() - started, 3)
         models = parse_pdbqt_models(pose_path) if pose_path.is_file() else []
         mode_count = len(models)
@@ -378,7 +395,11 @@ def run_native(payload: dict, inputs: Path) -> dict:
                 "energies": energies,
             }
         )
-        events.append({"event": "native_run_completed" if status == "completed" else "native_run_failed", "target": target, "seed": seed, "mode_count": mode_count})
+        event_row = {"event": "native_run_completed" if status == "completed" else "native_run_failed", "target": target, "seed": seed, "mode_count": mode_count, "elapsed_seconds": elapsed}
+        if status != "completed":
+            event_row["error"] = error
+            event_row["failure_class"] = failure_class
+        events.append(event_row)
     summary = {
         "schema": "reversible-iris-color-change/bace-wave27-native-chunk/1",
         "stage": "native",
@@ -394,11 +415,11 @@ def run_native(payload: dict, inputs: Path) -> dict:
     return {"summary": summary, "events": events, "commands": commands}
 
 
-def write_zip(stage: str, payload: dict, result: dict, extra: dict) -> Path:
+def write_zip(stage: str, payload: dict, result: dict, extra: dict, stage_status: str = "completed") -> Path:
     WORK.mkdir(parents=True, exist_ok=True)
     out = WORK / f"wave27_{stage}.zip"
     with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("state.json", json_bytes({"stage": stage, "status": "completed", "chunk": payload.get("chunk"), "input_hashes": payload["input_hashes"], "settings": payload.get("settings"), "install": result.get("install")}))
+        zf.writestr("state.json", json_bytes({"stage": stage, "status": stage_status, "chunk": payload.get("chunk"), "input_hashes": payload["input_hashes"], "settings": payload.get("settings"), "install": result.get("install")}))
         zf.writestr("events.json", json_bytes(result.get("events", [])))
         zf.writestr("environment.json", json_bytes({"python": sys.version, "platform": platform.platform(), "packages": extra.get("packages", {})}))
         if stage == "audit":
@@ -430,22 +451,30 @@ def write_zip(stage: str, payload: dict, result: dict, extra: dict) -> Path:
 
 
 def ensure_python312_venv() -> Path:
-    venv = Path("/tmp/wave27-stage-venv")
+    base = Path(os.environ.get("WAVE27_VENV_DIR") or tempfile.mkdtemp(prefix="wave27-stage-venv-"))
+    os.chmod(base, 0o700)
+    venv = base / "venv"
     py = venv / "bin" / "python"
     if py.is_file():
         return py
-    subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], capture_output=True, text=True, check=False, timeout=300)
+    apt_env = {**os.environ, "DEBIAN_FRONTEND": "noninteractive"}
+    apt = subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], env=apt_env, capture_output=True, text=True, check=False, timeout=300)
+    if apt.returncode != 0:
+        subprocess.run(["apt-get", "update", "-qq"], env=apt_env, capture_output=True, text=True, check=False, timeout=180)
+        subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], env=apt_env, capture_output=True, text=True, check=False, timeout=300)
     proc = subprocess.run(["/usr/bin/python3.12", "-m", "venv", str(venv)], capture_output=True, text=True, check=False, timeout=300)
     if proc.returncode != 0 or not py.is_file():
         raise SystemExit(f"python3.12 venv creation failed: {proc.stderr[-2000:]}")
     return py
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.parse_args(argv)
     if os.environ.get("WAVE27_STAGE_VENV") != "1":
         py = ensure_python312_venv()
         script = Path(__file__).resolve()
-        proc = subprocess.run([str(py), str(script)], env={**os.environ, "WAVE27_STAGE_VENV": "1"}, check=False)
+        proc = subprocess.run([str(py), str(script)], env={**os.environ, "WAVE27_STAGE_VENV": "1"}, check=False, timeout=1650)
         return int(proc.returncode)
     payload = load_payload()
     WORK.mkdir(parents=True, exist_ok=True)
@@ -460,16 +489,22 @@ def main() -> int:
         except Exception as exc:
             packages[module_name] = f"import_error:{type(exc).__name__}"
     result["install"] = install_log
-    out = write_zip(payload["stage"], payload, result, {"packages": packages})
+    summary = result["summary"]
+    stage_failed = bool(summary.get("runs_failed", 0) > 0) or (
+        payload["stage"] == "audit" and summary.get("records_completed") != summary.get("records_expected")
+    )
+    stage_status = "failed" if stage_failed else "completed"
+    out = write_zip(payload["stage"], payload, result, {"packages": packages}, stage_status=stage_status)
     compact = {
         "stage": payload["stage"],
+        "status": stage_status,
         "chunk": payload.get("chunk"),
         "zip": str(out),
         "zip_sha256": sha256_file(out),
-        "summary": {key: result["summary"][key] for key in result["summary"] if key in {"records_completed", "records_expected", "audit_gates_passed", "runs_completed", "runs_failed", "total_modes", "chunk"}},
+        "summary": {key: summary[key] for key in summary if key in {"records_completed", "records_expected", "audit_gates_passed", "runs_completed", "runs_failed", "total_modes", "chunk"}},
     }
     print("WAVE27_RESULT " + json.dumps(compact, sort_keys=True))
-    return 0
+    return 1 if stage_failed else 0
 
 
 if __name__ == "__main__":

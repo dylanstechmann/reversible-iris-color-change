@@ -17,6 +17,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 import math
 import re
 import shlex
@@ -25,6 +26,11 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+
+_ANALYSIS_DIR = Path(__file__).resolve().parent
+if str(_ANALYSIS_DIR) not in sys.path:
+    sys.path.insert(0, str(_ANALYSIS_DIR))
+from wave_common import inspect_zip_bounded, safe_extract_zip, safe_relative_path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -242,29 +248,37 @@ WRAPPER_TEMPLATE = """#!/usr/bin/env python3
 import base64
 import os
 import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 BODY = base64.b64decode({body!r})
 
 def main() -> int:
-    venv = Path("/tmp/wave27-exec-venv")
+    work_root = Path(tempfile.mkdtemp(prefix="wave27-exec-"))
+    os.chmod(work_root, 0o700)
+    venv = work_root / "venv"
     py = venv / "bin" / "python"
-    if not py.is_file():
-        apt = subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], capture_output=True, text=True, check=False, timeout=300)
-        print("wave27 apt exit", apt.returncode, flush=True)
+    apt_env = {{**os.environ, "DEBIAN_FRONTEND": "noninteractive"}}
+    apt = subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], env=apt_env, capture_output=True, text=True, check=False, timeout=300)
+    print("wave27 apt exit", apt.returncode, flush=True)
+    if apt.returncode != 0:
+        subprocess.run(["apt-get", "update", "-qq"], env=apt_env, capture_output=True, text=True, check=False, timeout=180)
+        apt = subprocess.run(["apt-get", "install", "-y", "python3.12-venv"], env=apt_env, capture_output=True, text=True, check=False, timeout=300)
         if apt.returncode != 0:
             print(apt.stdout[-2000:], apt.stderr[-2000:], flush=True)
-        proc = subprocess.run(["/usr/bin/python3.12", "-m", "venv", str(venv)], capture_output=True, text=True, check=False, timeout=300)
-        if proc.returncode != 0 or not py.is_file():
-            print("wave27 python3.12 venv creation failed", proc.returncode, proc.stdout[-2000:], proc.stderr[-2000:], flush=True)
-            return 1
-    body = Path("/tmp/wave27-exec-body.py")
+    proc = subprocess.run(["/usr/bin/python3.12", "-m", "venv", str(venv)], capture_output=True, text=True, check=False, timeout=300)
+    if proc.returncode != 0 or not py.is_file():
+        print("wave27 python3.12 venv creation failed", proc.returncode, proc.stdout[-2000:], proc.stderr[-2000:], flush=True)
+        return 1
+    body = work_root / "exec_body.py"
     body.write_bytes(BODY)
     env = {{**os.environ, "WAVE27_STAGE_VENV": "1", "WAVE27_SMOKE_VENV": "1"}}
-    proc = subprocess.run([str(py), str(body)], env=env, capture_output=True, text=True, check=False)
-    print(proc.stdout, flush=True)
-    if proc.stderr:
-        print(proc.stderr[-8000:], flush=True)
+    try:
+        proc = subprocess.run([str(py), str(body)], env=env, stdout=sys.stdout, stderr=sys.stderr, check=False, timeout=1650)
+    except subprocess.TimeoutExpired:
+        print("wave27 child timed out after 1650s", flush=True)
+        return 124
     print("wave27 child exit", proc.returncode, flush=True)
     return int(proc.returncode)
 
@@ -518,6 +532,7 @@ def compute_mode_metrics(pid: str, model: dict[str, Any], ref, receptor_coords, 
 
 
 _WAVE22_MODULE = None
+_WAVE22_REF_CACHE: dict[str, Any] = {}
 
 
 def _wave22_module():
@@ -538,7 +553,10 @@ def wave22_crosscheck(pid, model, ref, receptor_coords, contact_report, policy):
     except Exception as exc:
         return {"available": False, "error": f"{type(exc).__name__}: {exc}"}
     try:
-        module_ref = module.load_reference_geometry(pid)
+        module_ref = _WAVE22_REF_CACHE.get(pid)
+        if module_ref is None:
+            module_ref = module.load_reference_geometry(pid)
+            _WAVE22_REF_CACHE[pid] = module_ref
         altloc = policy["native_control"]["targets"][pid]["altloc_key"]
         metrics = module.compute_native_pose_metrics(pid, model, module_ref, receptor_coords, contact_report, altloc)
         return {
@@ -708,38 +726,37 @@ ZIP_LIMITS = {
 
 def validate_zip(path: Path) -> dict[str, Any]:
     path = Path(path)
-    info = {"path": str(path), "sha256": sha256_file(path), "bytes": path.stat().st_size, "members": 0, "uncompressed_bytes": 0, "limits": ZIP_LIMITS}
-    with zipfile.ZipFile(path) as zf:
-        members = zf.infolist()
-        info["members"] = len(members)
-        if len(members) > ZIP_LIMITS["max_members"]:
-            raise ValueError(f"zip member count {len(members)} exceeds {ZIP_LIMITS['max_members']}")
-        total = 0
-        for member in members:
-            name = member.filename.replace("\\", "/")
-            if name.startswith("/") or ".." in Path(name).parts:
-                raise ValueError(f"unsafe zip member path: {member.filename}")
-            if (member.external_attr >> 16) & 0o170000 == 0o120000:
-                raise ValueError(f"zip symlink member rejected: {member.filename}")
-            if member.file_size > ZIP_LIMITS["max_member_uncompressed_bytes"]:
-                raise ValueError(f"zip member too large: {member.filename}: {member.file_size}")
-            total += member.file_size
-            compressed = max(int(member.compress_size), 1)
-            if member.file_size > 0 and member.file_size / compressed > ZIP_LIMITS["max_compression_ratio"]:
-                raise ValueError(f"zip member compression ratio too high: {member.filename}")
-        info["uncompressed_bytes"] = total
-        if total > ZIP_LIMITS["max_total_uncompressed_bytes"]:
-            raise ValueError(f"zip total uncompressed size {total} exceeds {ZIP_LIMITS['max_total_uncompressed_bytes']}")
-    return info
+    summary = inspect_zip_bounded(
+        path,
+        max_members=int(ZIP_LIMITS["max_members"]),
+        max_member_bytes=int(ZIP_LIMITS["max_member_uncompressed_bytes"]),
+        max_total_bytes=int(ZIP_LIMITS["max_total_uncompressed_bytes"]),
+        max_ratio=float(ZIP_LIMITS["max_compression_ratio"]),
+        min_ratio_check_bytes=1,
+    )
+    return {
+        "path": str(path),
+        "sha256": sha256_file(path),
+        "bytes": path.stat().st_size,
+        "members": summary["member_count"],
+        "uncompressed_bytes": summary["total_bytes"],
+        "limits": ZIP_LIMITS,
+    }
 
 
 def extract_zip(path: Path, dest: Path) -> None:
-    validate_zip(Path(path))
+    path = Path(path)
     if dest.exists():
         shutil.rmtree(dest)
-    dest.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(path) as zf:
-        zf.extractall(dest)
+    safe_extract_zip(
+        path,
+        dest,
+        max_members=int(ZIP_LIMITS["max_members"]),
+        max_member_bytes=int(ZIP_LIMITS["max_member_uncompressed_bytes"]),
+        max_total_bytes=int(ZIP_LIMITS["max_total_uncompressed_bytes"]),
+        max_ratio=float(ZIP_LIMITS["max_compression_ratio"]),
+        min_ratio_check_bytes=1,
+    )
 
 
 def audit_from_dir(directory: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -751,13 +768,18 @@ def audit_from_dir(directory: Path) -> tuple[list[dict[str, Any]], dict[str, Any
 def native_metrics_from_dir(directory: Path, policy: dict[str, Any]) -> dict[str, Any]:
     summary = strict_json_load(directory / "native_summary.json")
     all_runs = []
+    pid_cache: dict[str, tuple[Any, Any, Any]] = {}
     for run in summary["runs"]:
         pid = run["target"]
         seed = int(run["seed"])
-        ref = load_reference_geometry(pid, policy)
-        receptor_coords = load_receptor_coordinates(REPO_ROOT / policy["native_control"]["targets"][pid]["receptor"])
-        contact_report = strict_json_load(REPO_ROOT / policy["native_control"]["targets"][pid]["contact_report"])
-        pose_path = directory / "poses" / run["pose_file"]
+        if pid not in pid_cache:
+            pid_cache[pid] = (
+                load_reference_geometry(pid, policy),
+                load_receptor_coordinates(REPO_ROOT / policy["native_control"]["targets"][pid]["receptor"]),
+                strict_json_load(REPO_ROOT / policy["native_control"]["targets"][pid]["contact_report"]),
+            )
+        ref, receptor_coords, contact_report = pid_cache[pid]
+        pose_path = safe_relative_path(directory / "poses", run["pose_file"], bare_filename=True, label="pose_file")
         models = parse_pdbqt_models(pose_path)
         log_path = directory / "logs" / f"{pid}_seed{seed}.log"
         vina_log = strict_json_load(log_path)
@@ -932,13 +954,50 @@ def build_report(policy, status, audit_summary, native_summary, usage, selectors
     return "\n".join(lines)
 
 
+def _replace_dir_safely(staged: Path, dest: Path) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    backup = None
+    if dest.exists():
+        backup = dest.parent / f".{dest.name}.bak-{os.getpid()}"
+        if backup.exists():
+            shutil.rmtree(backup)
+        shutil.move(str(dest), str(backup))
+    try:
+        shutil.move(str(staged), str(dest))
+    except Exception:
+        if backup is not None and backup.exists() and not dest.exists():
+            shutil.move(str(backup), str(dest))
+        raise
+    else:
+        if backup is not None and backup.exists():
+            shutil.rmtree(backup)
+
+
 def finalize(args) -> dict[str, Any]:
     policy = load_policy()
-    out = Path(args.out)
-    if out.exists():
-        shutil.rmtree(out)
-    out.mkdir(parents=True)
-    stage_tmp = Path(tempfile.mkdtemp(prefix="wave27-finalize-"))
+    final_out = Path(args.out).resolve()
+    # Validate all supplied inputs before touching final_out.
+    for opt_label, opt_path in (
+        ("--audit-zip", args.audit_zip),
+        ("--usage", args.usage),
+        ("--execution-evidence", getattr(args, "execution_evidence", None)),
+    ):
+        if opt_path is not None and not Path(opt_path).is_file():
+            raise SystemExit(f"missing {opt_label}: {opt_path}")
+    for chunk_zip in args.native_chunk or []:
+        if not Path(chunk_zip).is_file():
+            raise SystemExit(f"missing --native-chunk: {chunk_zip}")
+    for log_path in getattr(args, "remote_log", None) or []:
+        if not Path(log_path).is_file():
+            raise SystemExit(f"missing --remote-log: {log_path}")
+    with tempfile.TemporaryDirectory(prefix="wave27-finalize-") as tmp_root:
+        stage_tmp = Path(tmp_root)
+        out = stage_tmp / "staged_dossier"
+        out.mkdir(parents=True)
+        return _finalize_staged(args, policy, stage_tmp, out, final_out)
+
+
+def _finalize_staged(args, policy: dict[str, Any], stage_tmp: Path, out: Path, final_out: Path) -> dict[str, Any]:
     audit_dir = native_dirs = None
     audit_summary = None
     native_summary = None
@@ -1287,8 +1346,9 @@ def finalize(args) -> dict[str, Any]:
         outputs[str(path.relative_to(out))] = {"sha256": sha256_file(path), "bytes": path.stat().st_size}
     receipt["outputs"] = outputs
     write_json(out / "receipt.json", receipt)
-    shutil.rmtree(stage_tmp, ignore_errors=True)
-    return {"ok": not errors, "status": status, "out": str(out), "receipt_sha256": sha256_file(out / "receipt.json"), "errors": errors}
+    receipt_sha = sha256_file(out / "receipt.json")
+    _replace_dir_safely(out, final_out)
+    return {"ok": not errors, "status": status, "out": str(final_out), "receipt_sha256": receipt_sha, "errors": errors}
 
 
 def main(argv=None) -> int:

@@ -88,6 +88,7 @@
       "previous_start_balance_compute_units": 2233.85,
       "reason": "Foreign active Colab session and external account consumption reduced observed balance from 2233.85 to 2217.78 before any Wave28 remote job; fresh reading showed 0 active assignments and balance safely above caps/reserve floor. Caps remain total 50, operational stop 45, reserve floor 20 relative to the fresh baseline."
     },
+    "rebaseline_timing_note": "The 08:18Z timestamp in external_unattributed_readings reflects the initial policy note when the foreign session ended; the recorded final preflight CLI verification occurred at 08:26:08Z (8-minute snapshot offset) and fresh pre-smoke observation at 08:28:28Z (all reading identical 2217.78 CU at 0 active assignments). Failed BA chunk-2 attempt-1 transient connection-loss retry telemetry is preserved in usage_receipts.json (exec_native_ba / download_native_ba) rather than colab_active_assignments.json.",
     "required_stages": [
       "smoke",
       "native_chunk1",
@@ -206,11 +207,11 @@
     },
     "wave22_receipt": {
       "path": "analysis/bace-compound-triage-run-2026-12-22/receipt.json",
-      "sha256": "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
+      "sha256": "76112b754406bdb7ab30c5b586919efec221f451d7b0d26b385d5a3c453bca38"
     },
     "wave26_receipt": {
       "path": "analysis/program-cost-planning-run-2026-12-24/receipt.json",
-      "sha256": "bb72bb525db382b6097bbacbe08a3812bf452b4fe2b89639e06d04b8404976c5"
+      "sha256": "b4ff856d1537edfd58e2b348430d733509120b061e991a446deabde33a7f7975"
     },
     "wave27_aa_log_seed20261215": {
       "path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/logs/7D5B_seed20261215.log",
@@ -258,15 +259,15 @@
     },
     "wave27_policy": {
       "path": "analysis/bace_wave27_native_control_policy.json",
-      "sha256": "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1"
+      "sha256": "4d9b6104889505c4f242db7fcad67be24e873ef34203fddea98833651304aa9b"
     },
     "wave27_receipt": {
       "path": "analysis/bace-wave27-native-control-run-2026-12-24/receipt.json",
-      "sha256": "4dc6cfeba5da41e677b606352db4a43100a2ccd50473dd765a61c987e50b7e5a"
+      "sha256": "cb6be69164defdfabfca3f5c677c2f07bd4385eb9ceb1588d36253313e55cb01"
     },
     "wave27_stage": {
       "path": "analysis/wave27_colab_stage.py",
-      "sha256": "227c61b95367ffc4892746771c51d28edead3a1ce296c53ccf3a2c2073a58084"
+      "sha256": "10e20893cd27ad4c717a3eb842d01f9bd8acbfc6ad12a2c928e8b597b6d58f57"
     }
   },
   "labels": {
@@ -541,9 +542,9 @@
     ],
     "source_dossier": "analysis/bace-wave27-native-control-run-2026-12-24",
     "source_policy_path": "analysis/bace_wave27_native_control_policy.json",
-    "source_policy_sha256": "a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1",
+    "source_policy_sha256": "4d9b6104889505c4f242db7fcad67be24e873ef34203fddea98833651304aa9b",
     "source_receipt_path": "analysis/bace-wave27-native-control-run-2026-12-24/receipt.json",
-    "source_receipt_sha256": "4dc6cfeba5da41e677b606352db4a43100a2ccd50473dd765a61c987e50b7e5a"
+    "source_receipt_sha256": "cb6be69164defdfabfca3f5c677c2f07bd4385eb9ceb1588d36253313e55cb01"
   },
   "schema": "reversible-iris-color-change/bace-wave28-four-state-control-policy/1",
   "scope": {

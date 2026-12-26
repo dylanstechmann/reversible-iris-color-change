@@ -1,7 +1,7 @@
 # Wave27 additive PoseBusters audit and predeclared proxy native-control repair
 
 - Status: `proxy_control_not_repaired_sampling_only`
-- Policy: `analysis/bace_wave27_native_control_policy.json` SHA-256 `a2395f6188f09b99f383395196dcaec4bcd33b326e7dc4d81b8cb983471d26c1`
+- Policy: `analysis/bace_wave27_native_control_policy.json` SHA-256 `4d9b6104889505c4f242db7fcad67be24e873ef34203fddea98833651304aa9b`
 - Base commit: `d75b614b1b5454d50087e91410de863cc4d1df7d`
 - Candidate docking: not performed. Receptor construction: not performed. Coordinate generation: not performed.
 
@@ -47,7 +47,7 @@
 - Original remote ZIPs are retained byte-for-byte under `provenance/remote_zips/` with hashes and bounded member/expansion limits.
 - Remote ZIP bytes are original downloads; they are not claimed to be reconstructible from dossier text.
 - Canonical environment output is normalized and portable; raw remote package/platform evidence remains in each audit/chunk environment.json.
-- Original data producer: `analysis/wave27_colab_stage.py` at commit `31142e4` SHA-256 `074272adcbb18f85447d2ad5087c2e210e120c8a0a99f7dfe8806bec3482fbb6`. The current stage SHA-256 is `227c61b95367ffc4892746771c51d28edead3a1ce296c53ccf3a2c2073a58084`; remediation changed nonfinite bookkeeping only after data production, and the current code is not claimed to have produced the original records.
+- Original data producer: `analysis/wave27_colab_stage.py` at commit `31142e4` SHA-256 `074272adcbb18f85447d2ad5087c2e210e120c8a0a99f7dfe8806bec3482fbb6`. The current stage SHA-256 is `10e20893cd27ad4c717a3eb842d01f9bd8acbfc6ad12a2c928e8b597b6d58f57`; remediation changed nonfinite bookkeeping only after data production, and the current code is not claimed to have produced the original records.
 
 ## Selectors
 - Four existing 7D5B ILE134/THR245 AA/AB/BA/BB selectors are declared only; `generated_coordinates=false`, `sidechain_invention=false`.
