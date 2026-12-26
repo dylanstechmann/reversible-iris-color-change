@@ -27,6 +27,7 @@
     "delta-e00",
     "delta_e00",
     "delta_e_00",
+    "delta e00",
     "ΔE00",
     "ΔE_00",
     "∆E00",
@@ -86,8 +87,8 @@
     "washout_meaningful_reduction": "owner_protocol_input"
   },
   "threshold_source": "owner_protocol_input_required",
-  "tost_consistency_rule": "TOST estimate must match the contrast estimate within 1e-6 absolute / 1e-9 relative tolerance, lie inside the TOST CI, and the TOST CI must lie inside the contrast CI. The contrast 95% CI itself must lie inside the prespecified equivalence margin; otherwise the result is indeterminate.",
-  "unsigned_color_difference_alias_regex": "^(?:(?:ciede|delta|d)?e(?:00|76|94|2000)|(?:ciede|cie)(?:00|76|94|2000))$",
+  "tost_consistency_rule": "TOST estimate must match the contrast estimate within 1e-6 absolute / 1e-9 relative tolerance, lie inside the 90% TOST CI, the 90% TOST CI (one-sided alpha=0.05 per test) must lie inside the 95% contrast CI, and the 90% TOST CI must lie inside [-margin, +margin]; otherwise the result is indeterminate.",
+  "unsigned_color_difference_alias_regex": "(?:^|_)(?:(?:ciede|delta)_?e(?:_?(?:00|76|94|2000))?|d_?e_?(?:00|76|94|2000)|(?:ciede|cie)_?(?:00|76|94|2000)|e_?(?:00|76|94|2000)|ciede)(?:_|$)",
   "version": 1,
   "viability_margin_source": "owner_protocol_input_validated_no_universal_threshold",
   "wave": 25

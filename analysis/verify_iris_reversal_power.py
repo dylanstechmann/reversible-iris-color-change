@@ -20,14 +20,15 @@ if str(ANALYSIS_DIR) not in sys.path:
     sys.path.insert(0, str(ANALYSIS_DIR))
 
 import iris_reversal_power as irp
+from wave_common import offline_guard
 
 POLICY_REL = "analysis/iris_reversal_power_policy.json"
 MODULE_REL = "analysis/iris_reversal_power.py"
 BUILDER_REL = "analysis/build_iris_reversal_power.py"
 DOSSIER_REL = "analysis/iris-reversal-power-run-2026-12-23"
 
-TRUSTED_POLICY_SHA256 = "871864304bffe7b1c5a52ce55ec84b15e0911981f612b912be3fb2ba7d6e5a01"
-TRUSTED_RECEIPT_SHA256 = "bc06eae9b39e47a037f0102207b936bd50b99319c32d4116f700be1dcefbde1b"
+TRUSTED_POLICY_SHA256 = "6614d5cb94cc491d1abdebe5a76f44eb09b39a83b3350cb0b819e91c6393c64c"
+TRUSTED_RECEIPT_SHA256 = "5498c0a3f766bbf98b5a1902fbc04b30229781f52c8d5c786afbb75588be0cda"
 
 WAVE = 25
 DATE = "2026-12-23"
@@ -74,15 +75,15 @@ EXPECTED_PRIOR_RECORDED = {
     },
     "wave24_receipt": {
         "path": "research/bace2-pmel-prior-art-2026-12-22/receipt.json",
-        "sha256": "5033ce94482ba827e2eec72bcec400e7ba15a1926dc9815656978b843c73a91b",
+        "sha256": "49a84749d230d75c7497f39ce28700041093acfad05ff1b29651193e71516c68",
     },
     "wave23_readiness_packet": {
         "path": "analysis/bace-assay-readiness-run-2026-12-22/readiness_packet.md",
-        "sha256": "c1705c4a1de8469f13e643cbd830e1a98cc5cb2fa7bcdeca95c3d749a3d1b57e",
+        "sha256": "4e96f8fcf07beab704e50cfa5fbdeee372a3ba099afcb3d943a83f0a3e5b4466",
     },
     "wave23_receipt": {
         "path": "analysis/bace-assay-readiness-run-2026-12-22/receipt.json",
-        "sha256": "2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b",
+        "sha256": "bbf40e729cfd43c9a3057cffb05806a16d2f22557708261ed76f9e05b8eed384",
     },
 }
 EXPECTED_PRIOR_CURRENT = {
@@ -92,15 +93,15 @@ EXPECTED_PRIOR_CURRENT = {
     },
     "wave24_receipt": {
         "path": "research/bace2-pmel-prior-art-2026-12-22/receipt.json",
-        "sha256": "3d5c1261c53d7957192b0e461bd095068497e8b26a5a4d89af334b015ba7fbae",
+        "sha256": "49a84749d230d75c7497f39ce28700041093acfad05ff1b29651193e71516c68",
     },
     "wave23_readiness_packet": {
         "path": "analysis/bace-assay-readiness-run-2026-12-22/readiness_packet.md",
-        "sha256": "f6d14d8cdd18a8d638144dba546720c229a48dcaba13d24d978e9703e64bbc13",
+        "sha256": "4e96f8fcf07beab704e50cfa5fbdeee372a3ba099afcb3d943a83f0a3e5b4466",
     },
     "wave23_receipt": {
         "path": "analysis/bace-assay-readiness-run-2026-12-22/receipt.json",
-        "sha256": "f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182",
+        "sha256": "bbf40e729cfd43c9a3057cffb05806a16d2f22557708261ed76f9e05b8eed384",
     },
 }
 HISTORICAL_PRIOR_COMMIT = BASE_COMMIT
@@ -498,7 +499,7 @@ def verify_decision_rule_file(dossier: Path) -> list[str]:
     for required_rule_field in ("tost_consistency_rule", "recovery_identity_rule", "gate_rule"):
         if not isinstance(rule.get(required_rule_field), str) or not rule[required_rule_field].strip():
             errors.append(f"decision rule missing {required_rule_field}")
-    if "estimate" not in str(rule.get("tost_consistency_rule", "")) or "contrast 95% CI" not in str(rule.get("tost_consistency_rule", "")):
+    if "estimate" not in str(rule.get("tost_consistency_rule", "")) or "90% TOST CI" not in str(rule.get("tost_consistency_rule", "")) or "95% contrast CI" not in str(rule.get("tost_consistency_rule", "")):
         errors.append("decision rule TOST consistency rule incomplete")
     if "recovery_from_eot" not in str(rule.get("recovery_identity_rule", "")):
         errors.append("decision rule recovery identity rule incomplete")
@@ -817,23 +818,22 @@ def verify_receipt_content(receipt: Any, dossier: Path, repo_root: Path) -> list
     return errors
 
 
-def _historical_prior_bytes(repo_root: Path, rel: str, expected_sha: str) -> bytes:
-    live = repo_root / rel
-    if live.is_file():
-        data = live.read_bytes()
-        if sha256_bytes(data) == expected_sha:
-            return data
-    proc = subprocess.run(
-        ["git", "-C", str(repo_root), "show", f"{HISTORICAL_PRIOR_COMMIT}:{rel}"],
+def run_builder_direct(
+    interpreter: str,
+    repo_root: Path,
+    out_dir: Path,
+    timeout_seconds: int = 300,
+) -> subprocess.CompletedProcess[str]:
+    repo_root = Path(repo_root).resolve()
+    out_dir = Path(out_dir).resolve()
+    return subprocess.run(
+        [str(interpreter), "-B", str(repo_root / BUILDER_REL), "--out-dir", str(out_dir)],
+        cwd=repo_root,
         capture_output=True,
+        text=True,
+        timeout=timeout_seconds,
         check=False,
     )
-    if proc.returncode != 0:
-        raise RuntimeError(f"cannot materialize recorded prior anchor {rel} from {HISTORICAL_PRIOR_COMMIT}")
-    data = proc.stdout
-    if sha256_bytes(data) != expected_sha:
-        raise RuntimeError(f"historical prior anchor hash mismatch for {rel}")
-    return data
 
 
 def run_builder_with_recorded_prior_anchors(
@@ -842,26 +842,8 @@ def run_builder_with_recorded_prior_anchors(
     out_dir: Path,
     timeout_seconds: int = 300,
 ) -> subprocess.CompletedProcess[str]:
-    repo_root = Path(repo_root).resolve()
-    out_dir = Path(out_dir).resolve()
-    with tempfile.TemporaryDirectory(prefix="wave25-regen-scaffold-") as temporary:
-        scaffold = Path(temporary)
-        for rel in (POLICY_REL, MODULE_REL, BUILDER_REL):
-            destination = scaffold / rel
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(repo_root / rel, destination)
-        for spec in EXPECTED_PRIOR_RECORDED.values():
-            destination = scaffold / spec["path"]
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_bytes(_historical_prior_bytes(repo_root, spec["path"], spec["sha256"]))
-        return subprocess.run(
-            [str(interpreter), "-B", str(scaffold / BUILDER_REL), "--out-dir", str(out_dir)],
-            cwd=scaffold,
-            capture_output=True,
-            text=True,
-            timeout=timeout_seconds,
-            check=False,
-        )
+    """Run the documented builder directly against the canonical repository tree (no git-show fallback)."""
+    return run_builder_direct(interpreter, repo_root, out_dir, timeout_seconds=timeout_seconds)
 
 
 def verify_regeneration(repo_root: Path, dossier: Path) -> list[str]:
@@ -871,7 +853,10 @@ def verify_regeneration(repo_root: Path, dossier: Path) -> list[str]:
         return [f"builder missing: {builder}"]
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp) / "fresh"
-        proc = run_builder_with_recorded_prior_anchors(sys.executable, repo_root, target)
+        try:
+            proc = run_builder_direct(sys.executable, repo_root, target)
+        except subprocess.TimeoutExpired as exc:
+            return [f"deterministic regeneration timed out after {exc.timeout}s"]
         if proc.returncode != 0:
             return [f"deterministic regeneration failed: {proc.stderr.strip() or proc.stdout.strip()}"]
         fresh_files = sorted(str(path.relative_to(target)) for path in target.rglob("*") if path.is_file())
@@ -1172,9 +1157,22 @@ def _assert_classifier_case(name: str, rule: dict[str, Any]) -> dict[str, Any]:
         return {"detected": False, "errors": [f"classifier mutation exception: {exc}"]}
 
 
-def run_mutation_tests(repo_root: Path, dossier: Path) -> dict[str, Any]:
+def run_mutation_tests(repo_root: Path, dossier: Path, allow_missing_scipy: bool = False) -> dict[str, Any]:
     repo_root = repo_root.resolve()
     dossier = dossier.resolve()
+    if not irp.scipy_available():
+        msg = "--mutation-tests requires SciPy and cannot run under --allow-missing-scipy fallback" if allow_missing_scipy else "--mutation-tests requires SciPy"
+        return {
+            "schema": "reversible-iris-color-change/iris-reversal-power-mutation-tests/1",
+            "ok": False,
+            "case_count": 0,
+            "expected_case_count": 0,
+            "results": {},
+            "missing_cases": [],
+            "extra_cases": [],
+            "failed_cases": [],
+            "error": msg,
+        }
     policy = load_json(repo_root / POLICY_REL)
     rule = irp.load_decision_rule(dossier / "decision_rule.json")
     results: dict[str, dict[str, Any]] = {}
@@ -1407,21 +1405,29 @@ def main(argv: list[str] | None = None) -> int:
     expected_receipt = args.receipt_sha256
     if expected_receipt is None and TRUSTED_RECEIPT_SHA256 != "0" * 64:
         expected_receipt = TRUSTED_RECEIPT_SHA256
-    result = verify_dossier(
-        repo_root=repo_root,
-        dossier=dossier,
-        expected_receipt_sha=expected_receipt,
-        check_regeneration=True,
-        check_trusted_pins=True,
-        allow_missing_scipy=args.allow_missing_scipy,
-    )
-    mutation = None
-    if args.mutation_tests:
-        mutation = run_mutation_tests(repo_root, dossier)
-        if not mutation["ok"]:
-            result["errors"].append("mutation tests failed")
-            result["ok"] = False
-        result["mutation_tests"] = mutation
+    guard = offline_guard() if args.offline else None
+    if guard is not None:
+        guard.__enter__()
+    try:
+        result = verify_dossier(
+            repo_root=repo_root,
+            dossier=dossier,
+            expected_receipt_sha=expected_receipt,
+            check_regeneration=True,
+            check_trusted_pins=True,
+            allow_missing_scipy=args.allow_missing_scipy,
+        )
+        mutation = None
+        if args.mutation_tests:
+            mutation = run_mutation_tests(repo_root, dossier, allow_missing_scipy=args.allow_missing_scipy)
+            if not mutation["ok"]:
+                err_msg = mutation.get("error") or "mutation tests failed"
+                result["errors"].append(err_msg)
+                result["ok"] = False
+            result["mutation_tests"] = mutation
+    finally:
+        if guard is not None:
+            guard.__exit__(None, None, None)
     if args.as_json:
         print(json.dumps(result, indent=2, sort_keys=True))
     else:

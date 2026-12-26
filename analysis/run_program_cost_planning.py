@@ -215,12 +215,11 @@ def validate_policy(policy: dict[str, Any], repo_root: Path) -> None:
 
     stage_specs = policy.get("stage_total_specs", [])
     fail(errors, len(stage_specs) >= 20, "stage total count")
-    seen_stage: set[str] = set()
+    seen_stage: dict[str, dict[str, Any]] = {}
     cost_map = {row["cost_id"]: row for row in cost_items}
     for spec in stage_specs:
         sid = spec.get("stage_total_id")
         fail(errors, isinstance(sid, str) and sid not in seen_stage, f"unique stage id {sid}")
-        seen_stage.add(sid)
         fail(errors, spec.get("all_in") is False, f"stage all-in false {sid}")
         fail(errors, spec.get("execution_authorized") is False, f"stage execution false {sid}")
         kind = spec.get("kind")
@@ -233,7 +232,12 @@ def validate_policy(policy: dict[str, Any], repo_root: Path) -> None:
             fail(errors, bool(refs), f"stage component refs {sid}")
             fail(errors, len(refs) == len(set(refs)), f"stage component duplicate {sid}")
             for ref in refs:
+                fail(errors, ref != sid, f"stage-total self reference {sid}")
                 fail(errors, ref in seen_stage, f"stage-total ref order {sid} {ref}")
+                ref_spec = seen_stage.get(ref)
+                if ref_spec is not None:
+                    fail(errors, ref_spec.get("kind") != "not_estimated", f"stage-total not_estimated component {sid} {ref}")
+                    fail(errors, ref_spec.get("currency") == spec.get("currency"), f"stage-total currency mismatch {sid} {ref}")
         else:
             refs: list[str] = list(spec.get("components", []))
             refs += list(spec.get("base_components", []))
@@ -251,6 +255,8 @@ def validate_policy(policy: dict[str, Any], repo_root: Path) -> None:
                     fail(errors, item.get("currency") == spec.get("currency"), f"stage currency ref {sid} {ref}")
         if kind != "not_estimated":
             fail(errors, spec.get("currency") in {"USD", "EUR", "JPY"}, f"stage currency {sid}")
+        if isinstance(sid, str) and sid not in seen_stage:
+            seen_stage[sid] = spec
 
     missing = policy.get("missing_cost_ids", [])
     fail(errors, len(missing) >= 8, "missing cost register")
@@ -680,7 +686,7 @@ def report_markdown(policy: dict[str, Any], stage_totals: dict[str, Any], source
     lines.append("")
     lines.append("## Verification")
     lines.append("")
-    lines.append("Regenerate with `python3 -B analysis/run_program_cost_planning.py --out-dir analysis/program-cost-planning-run-2026-12-24`. Verify with `python3 -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 <pinned> --mutation-tests --json`. Mutation checks cover erased purchaser restrictions, flipped purchase/vendor/animal flags, mixed-currency sums, fabricated all-in totals, unsupported Colab spend or usage, changed historical receipt hashes and changed scientific gate values.")
+    lines.append("Regenerate with `python3 -B analysis/run_program_cost_planning.py --out-dir analysis/program-cost-planning-run-2026-12-24`. Verify with `WAVE26_PIN=$(sha256sum analysis/program-cost-planning-run-2026-12-24/receipt.json | awk '{print $1}') && python3 -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 $WAVE26_PIN --mutation-tests --json` (against the external pin in `.github/workflows/wave-analysis-checks.yml`). Mutation checks cover erased purchaser restrictions, flipped purchase/vendor/animal flags, mixed-currency sums, fabricated all-in totals, unsupported Colab spend or usage, changed historical receipt hashes and changed scientific gate values.")
     lines.append("")
     return "\n".join(lines)
 
@@ -701,7 +707,7 @@ def verification_metadata(policy: dict[str, Any], source_reg: dict[str, Any]) ->
         "deterministic_regeneration": {
             "canonical_serialization": policy["serialization"],
             "command": "python3 -B analysis/run_program_cost_planning.py --out-dir analysis/program-cost-planning-run-2026-12-24",
-            "verified_by": "python3 -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 <pinned> --mutation-tests --json",
+            "verified_by": "python3 -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 $WAVE26_RECEIPT_SHA256 --mutation-tests --json",
         },
         "required_mutations": [
             "erased_purchaser_restriction",

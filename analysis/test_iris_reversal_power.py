@@ -239,14 +239,18 @@ class ClassifierTests(unittest.TestCase):
             eot=contrast(4.0, 3.5, 4.5),
             eot_tost=tost(0.0, -1.0, 1.0, 2.0),
         )
-        self.assertEqual(self.classify(eot_no_attenuation)["category"], "indeterminate")
+        res = self.classify(eot_no_attenuation)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("tost_estimate_contrast_mismatch:eot_no_reduction", res["reasons"])
 
-        eot_contrast_outside_margin = valid_payload()
-        eot_contrast_outside_margin["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+        eot_tost_outside_margin = valid_payload()
+        eot_tost_outside_margin["endpoints"]["melanin_mass_log_ratio"] = endpoint(
             eot=contrast(4.0, 3.5, 4.5),
             eot_tost=tost(4.0, 3.5, 4.5, 2.0),
         )
-        self.assertEqual(self.classify(eot_contrast_outside_margin)["category"], "indeterminate")
+        res = self.classify(eot_tost_outside_margin)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("tost_ci_outside_margin:eot_no_reduction", res["reasons"])
 
         washout_no_reverse = valid_payload()
         washout_no_reverse["endpoints"]["melanin_mass_log_ratio"] = endpoint(
@@ -255,16 +259,31 @@ class ClassifierTests(unittest.TestCase):
             recovery=contrast(8.0, 7.0, 9.0),
             washout_tost=tost(0.0, -1.0, 1.0, 3.0),
         )
-        self.assertEqual(self.classify(washout_no_reverse)["category"], "indeterminate")
+        res = self.classify(washout_no_reverse)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("tost_estimate_contrast_mismatch:washout_residual_vs_baseline", res["reasons"])
 
-        washout_contrast_outside_margin = valid_payload()
-        washout_contrast_outside_margin["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+        washout_tost_outside_margin = valid_payload()
+        washout_tost_outside_margin["endpoints"]["melanin_mass_log_ratio"] = endpoint(
             eot=contrast(12.0, 8.0, 16.0),
             washout=contrast(4.0, 3.5, 4.5),
             recovery=contrast(8.0, 7.0, 9.0),
             washout_tost=tost(4.0, 3.5, 4.5, 3.0),
         )
-        self.assertEqual(self.classify(washout_contrast_outside_margin)["category"], "indeterminate")
+        res = self.classify(washout_tost_outside_margin)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("tost_ci_outside_margin:washout_residual_vs_baseline", res["reasons"])
+
+        tost_not_within_contrast = valid_payload()
+        tost_not_within_contrast["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(12.0, 8.0, 16.0),
+            washout=contrast(0.0, -2.0, 2.0),
+            recovery=contrast(12.0, 8.0, 16.0),
+            washout_tost=tost(0.0, -2.5, 2.5, 3.0),
+        )
+        res = self.classify(tost_not_within_contrast)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("tost_ci_not_within_contrast_ci:washout_residual_vs_baseline", res["reasons"])
 
         estimate_outside_tost_ci = valid_payload()
         estimate_outside_tost_ci["endpoints"]["melanin_mass_log_ratio"]["tost"]["washout_residual_vs_baseline"] = {
@@ -274,7 +293,9 @@ class ClassifierTests(unittest.TestCase):
             "ci_low": -1.0,
             "ci_high": 0.2,
         }
-        self.assertEqual(self.classify(estimate_outside_tost_ci)["category"], "indeterminate")
+        res = self.classify(estimate_outside_tost_ci)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("tost_estimate_outside_tost_ci:washout_residual_vs_baseline", res["reasons"])
 
         negative_residual = valid_payload()
         negative_residual["endpoints"]["melanin_mass_log_ratio"] = endpoint(
@@ -283,7 +304,9 @@ class ClassifierTests(unittest.TestCase):
             recovery=contrast(18.0, 17.0, 19.0),
             washout_tost=tost(-6.0, -7.0, -5.0, 3.0),
         )
-        self.assertEqual(self.classify(negative_residual)["category"], "indeterminate")
+        res = self.classify(negative_residual)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("tost_ci_outside_margin:washout_residual_vs_baseline", res["reasons"])
 
         negative_with_positive_tost = valid_payload()
         negative_with_positive_tost["endpoints"]["melanin_mass_log_ratio"] = endpoint(
@@ -292,7 +315,68 @@ class ClassifierTests(unittest.TestCase):
             recovery=contrast(18.0, 17.0, 19.0),
             washout_tost=tost(0.0, -1.0, 1.0, 3.0),
         )
-        self.assertEqual(self.classify(negative_with_positive_tost)["category"], "indeterminate")
+        res = self.classify(negative_with_positive_tost)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("tost_estimate_contrast_mismatch:washout_residual_vs_baseline", res["reasons"])
+
+        # Alpha=0.05 TOST equivalence (90% TOST CI inside [-margin, +margin], even when 95% contrast CI extends outside)
+        valid_alpha05 = valid_payload()
+        valid_alpha05["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(12.0, 8.0, 16.0),
+            washout=contrast(0.0, -3.23, 3.23),
+            recovery=contrast(12.0, 7.0, 17.0),
+            washout_tost=tost(0.0, -2.71, 2.71, 3.0),
+        )
+        res = self.classify(valid_alpha05)
+        self.assertEqual(res["category"], "reversible_net_reduction")
+
+    def test_unsigned_color_metric_variants_and_signed_color_families(self) -> None:
+        for bad_metric in ("delta_e", "iris_ΔE00", "color_DeltaE00", "delta e00", "color_dE_00", "my_ciede2000"):
+            self.assertTrue(irp.is_unsigned_color_difference_metric(bad_metric), bad_metric)
+            payload = valid_payload()
+            payload["endpoint_design"] = {"primary": bad_metric, "co_primary": []}
+            payload["endpoints"] = {bad_metric: payload["endpoints"]["melanin_mass_log_ratio"]}
+            res = self.classify(payload)
+            self.assertEqual(res["category"], "indeterminate", bad_metric)
+            self.assertTrue(any("forbidden_or_unsigned_primary_metric" in r for r in res["reasons"]), (bad_metric, res))
+
+            co_payload = valid_payload()
+            co_payload["endpoint_design"] = {
+                "primary": "melanin_mass_log_ratio",
+                "co_primary": ["melanin_mass_log_ratio", bad_metric],
+            }
+            co_payload["endpoints"][bad_metric] = copy.deepcopy(co_payload["endpoints"]["melanin_mass_log_ratio"])
+            co_res = self.classify(co_payload)
+            self.assertEqual(co_res["category"], "indeterminate", bad_metric)
+            self.assertIn("co_primary_contains_forbidden_unsigned_metric", co_res["reasons"], (bad_metric, co_res))
+
+        for signed_color in ("L_star", "a_star", "b_star", "L*", "a*", "b*", "color_Lstar"):
+            self.assertFalse(irp.is_unsigned_color_difference_metric(signed_color), signed_color)
+            self.assertEqual(irp._metric_family(signed_color), "color", signed_color)
+            co_payload = valid_payload()
+            co_payload["endpoint_design"] = {
+                "primary": "melanin_mass_log_ratio",
+                "co_primary": ["melanin_mass_log_ratio", signed_color],
+            }
+            co_payload["endpoints"][signed_color] = copy.deepcopy(co_payload["endpoints"]["melanin_mass_log_ratio"])
+            co_res = self.classify(co_payload)
+            self.assertEqual(co_res["category"], "reversible_net_reduction", (signed_color, co_res))
+
+        non_string_co = valid_payload()
+        non_string_co["endpoint_design"] = {
+            "primary": "melanin_mass_log_ratio",
+            "co_primary": ["melanin_mass_log_ratio", 123],
+        }
+        res = self.classify(non_string_co)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("co_primary_contains_non_string_metric", res["reasons"])
+
+    def test_exact_noncentral_t_mde_tiny_sigma_bracketing(self) -> None:
+        if not irp.scipy_available():
+            self.skipTest("SciPy unavailable")
+        mde = irp.exact_noncentral_t_mde(1e-14, 10, 0.05, 0.80)
+        self.assertTrue(math.isfinite(mde) and mde > 0.0)
+        self.assertAlmostEqual(irp.exact_noncentral_t_power(10, mde, 1e-14, 0.05), 0.80, places=5)
 
     def test_recovery_identity_contradiction_is_indeterminate(self) -> None:
         payload = valid_payload()
@@ -602,8 +686,35 @@ class ArtifactContentTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), spec["sha256"], name)
         self.assertEqual(
             hashlib.sha256((REPO_ROOT / "research/bace2-pmel-prior-art-2026-12-22/receipt.json").read_bytes()).hexdigest(),
-            "3d5c1261c53d7957192b0e461bd095068497e8b26a5a4d89af334b015ba7fbae",
+            "49a84749d230d75c7497f39ce28700041093acfad05ff1b29651193e71516c68",
         )
+
+    def test_direct_single_interpreter_regeneration_on_head(self) -> None:
+        if not irp.scipy_available():
+            self.skipTest("SciPy unavailable")
+        names = [
+            "REVERSAL_POWER_PROTOCOL.md",
+            "analysis_plan.json",
+            "decision_rule.json",
+            "empirical_anchors.json",
+            "raw_data_schema.json",
+            "sensitivity_grid.json",
+            "receipt.json",
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "fresh"
+            proc = wave25_verifier.run_builder_direct(sys.executable, REPO_ROOT, target, timeout_seconds=120)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            for name in names:
+                self.assertEqual((target / name).read_bytes(), (DOSSIER / name).read_bytes(), f"direct regen drift in {name}")
+
+    def test_allow_missing_scipy_rejects_mutation_tests_when_scipy_absent(self) -> None:
+        from unittest import mock
+
+        with mock.patch.object(irp, "scipy_available", return_value=False):
+            result = wave25_verifier.run_mutation_tests(REPO_ROOT, DOSSIER, allow_missing_scipy=True)
+            self.assertFalse(result["ok"])
+            self.assertIn("--mutation-tests requires SciPy", result.get("error", ""))
 
     def test_deterministic_regeneration_across_available_interpreters(self) -> None:
         interpreters = [sys.executable]
@@ -612,7 +723,10 @@ class ArtifactContentTests(unittest.TestCase):
             interpreters.append(other)
         usable: list[str] = []
         for exe in interpreters:
-            probe = subprocess.run([exe, "-B", "-c", "import scipy"], capture_output=True, text=True, check=False)
+            probe = subprocess.run(
+                [exe, "-B", "-c", "import scipy"],
+                capture_output=True, text=True, check=False, timeout=30,
+            )
             if probe.returncode == 0:
                 usable.append(exe)
         if len(usable) < 2:
@@ -630,7 +744,7 @@ class ArtifactContentTests(unittest.TestCase):
         for exe in usable:
             with tempfile.TemporaryDirectory() as tmp:
                 target = Path(tmp) / "fresh"
-                proc = wave25_verifier.run_builder_with_recorded_prior_anchors(exe, REPO_ROOT, target)
+                proc = wave25_verifier.run_builder_direct(exe, REPO_ROOT, target, timeout_seconds=120)
                 self.assertEqual(proc.returncode, 0, proc.stderr)
                 generated.append({name: (target / name).read_bytes() for name in names})
         for name in names:

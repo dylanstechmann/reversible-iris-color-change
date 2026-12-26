@@ -173,5 +173,5 @@ Native gate cleared: `false`. Unresolved structural blockers: 19. Wave12 planned
 
 ## Verification
 
-Regenerate with `python3 -B analysis/run_program_cost_planning.py --out-dir analysis/program-cost-planning-run-2026-12-24`. Verify with `python3 -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 <pinned> --mutation-tests --json`. Mutation checks cover erased purchaser restrictions, flipped purchase/vendor/animal flags, mixed-currency sums, fabricated all-in totals, unsupported Colab spend or usage, changed historical receipt hashes and changed scientific gate values.
+Regenerate with `python3 -B analysis/run_program_cost_planning.py --out-dir analysis/program-cost-planning-run-2026-12-24`. Verify with `WAVE26_PIN=$(sha256sum analysis/program-cost-planning-run-2026-12-24/receipt.json | awk '{print $1}') && python3 -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 $WAVE26_PIN --mutation-tests --json` (against the external pin in `.github/workflows/wave-analysis-checks.yml`). Mutation checks cover erased purchaser restrictions, flipped purchase/vendor/animal flags, mixed-currency sums, fabricated all-in totals, unsupported Colab spend or usage, changed historical receipt hashes and changed scientific gate values.
 

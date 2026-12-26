@@ -198,31 +198,11 @@ def build_decision_rule() -> dict[str, Any]:
         },
         "required_gates": list(irp.REQUIRED_GATES),
         "viability_margin_source": "owner_protocol_input_validated_no_universal_threshold",
-        "forbidden_primary_metrics": [
-            "DeltaE00",
-            "deltaE00",
-            "delta-e00",
-            "delta_e00",
-            "delta_e_00",
-            "ΔE00",
-            "ΔE_00",
-            "∆E00",
-            "dE00",
-            "dE_00",
-            "DeltaE2000",
-            "ΔE2000",
-            "∆E2000",
-            "CIEDE2000",
-            "deltaé00",
-            "DeltaE76",
-            "DeltaE94",
-            "unsigned_DeltaE00",
-            "color_difference_unsigned"
-        ],
+        "forbidden_primary_metrics": list(irp.FORBIDDEN_PRIMARY_METRICS),
         "unsigned_color_difference_alias_regex": irp.UNSIGNED_COLOR_DIFFERENCE_RE.pattern,
         "metric_normalization": "NFKD; Greek Delta, U+2206 INCREMENT, and delta are expanded to 'delta'; combining accents and punctuation/underscores/hyphens are removed before alias matching.",
         "signed_color_coordinate_policy": "Do not apply ratio-scale log-ratio formulas to unsigned DeltaE00; use a prespecified signed coordinate such as L* or mark color power non-estimable.",
-        "tost_consistency_rule": "TOST estimate must match the contrast estimate within 1e-6 absolute / 1e-9 relative tolerance, lie inside the TOST CI, and the TOST CI must lie inside the contrast CI. The contrast 95% CI itself must lie inside the prespecified equivalence margin; otherwise the result is indeterminate.",
+        "tost_consistency_rule": "TOST estimate must match the contrast estimate within 1e-6 absolute / 1e-9 relative tolerance, lie inside the 90% TOST CI, the 90% TOST CI (one-sided alpha=0.05 per test) must lie inside the 95% contrast CI, and the 90% TOST CI must lie inside [-margin, +margin]; otherwise the result is indeterminate.",
         "recovery_identity_rule": "recovery_from_eot must equal eot_net_reduction - washout_residual_reduction on the same donor-level scale within 1e-6 absolute / 1e-9 relative tolerance; contradictory triples are indeterminate.",
         "gate_timepoints": list(irp.GATE_TIMEPOINTS),
         "gate_rule": "Every required gate must include passed=true and explicit baseline, end_of_exposure, and washout entries that are all true. Baseline-only or missing timepoint gates are indeterminate.",
@@ -507,7 +487,7 @@ def build_analysis_plan() -> dict[str, Any]:
             "margin_value": "not_estimable",
             "p_value_nonsignificance_is_not_recovery": True,
             "requires_tost_equivalence": True,
-            "tost_consistency_rule": "TOST estimate must match the contrast estimate, lie inside the TOST CI, and the TOST CI plus the contrast 95% CI must lie inside the prespecified equivalence margin; any mismatch is indeterminate.",
+            "tost_consistency_rule": "TOST estimate must match the contrast estimate, lie inside the 90% TOST CI, the 90% TOST CI (one-sided alpha=0.05 per test) must lie inside the 95% contrast CI, and the 90% TOST CI must lie inside the prespecified equivalence margin; any mismatch is indeterminate.",
             "recovery_identity": "recovery_from_eot = eot_net_reduction - washout_residual_reduction within 1e-6 absolute / 1e-9 relative tolerance; contradictory triples are indeterminate.",
             "washout_timing": "Owner prespecifies washout duration and sampling; skin/melanoma washout proxies are not iris recovery evidence."
         },
@@ -589,7 +569,7 @@ def protocol_markdown(policy: dict[str, Any], anchors: dict[str, Any], grid: dic
     lines.append("")
     lines.append("`sensitivity_grid.json` includes an approximate TOST/equivalence planning calculation for recovery under explicit assumptions: known/assumed washout residual SD, true mean residual 0, independent donor-level paired contrasts, complete data, one-sided α per test, target power, and a prespecified equivalence margin. These are planning assumptions only and are not empirical iris recovery evidence. A nonsignificant difference from baseline is not recovery; p>0.05 is never treated as recovery. `reversible_net_reduction` requires TOST equivalence within the prespecified margin.")
     lines.append("")
-    lines.append("TOST consistency is fail-closed: the TOST estimate must match the contrast estimate and lie inside the TOST CI; the TOST CI must lie inside the contrast CI; and the contrast 95% CI must lie inside the prespecified equivalence margin. Any estimate outside its CI, disjoint or mismatched TOST interval, or contrast interval outside the margin is `indeterminate`. The recovery identity is also enforced on the same donor-level scale: recovery_from_eot = eot_net_reduction - washout_residual_reduction within 1e-6 absolute / 1e-9 relative tolerance, and contradictory triples are `indeterminate`.")
+    lines.append("TOST consistency is fail-closed: the TOST estimate must match the contrast estimate and lie inside the TOST CI; the 90% TOST CI (one-sided alpha=0.05 per test) must lie inside the 95% contrast CI; and the 90% TOST CI (one-sided alpha=0.05 per test) must lie inside the prespecified equivalence margin. Any estimate outside its CI, disjoint or mismatched TOST interval, or 90% TOST interval outside the margin is `indeterminate`. The recovery identity is also enforced on the same donor-level scale: recovery_from_eot = eot_net_reduction - washout_residual_reduction within 1e-6 absolute / 1e-9 relative tolerance, and contradictory triples are `indeterminate`.")
     lines.append("")
     lines.append("## Fail-closed decision rule")
     lines.append("")

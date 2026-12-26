@@ -8,7 +8,7 @@
       "markdown": "UTF-8, LF, no wall-clock fields"
     },
     "command": "python3 -B analysis/run_program_cost_planning.py --out-dir analysis/program-cost-planning-run-2026-12-24",
-    "verified_by": "python3 -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 <pinned> --mutation-tests --json"
+    "verified_by": "python3 -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 $WAVE26_RECEIPT_SHA256 --mutation-tests --json"
   },
   "generator": "analysis/run_program_cost_planning.py",
   "network_access_during_generation": false,

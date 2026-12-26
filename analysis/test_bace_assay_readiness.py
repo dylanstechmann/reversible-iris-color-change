@@ -24,8 +24,8 @@ POLICY_PATH = REPO_ROOT / "analysis/bace-assay-readiness-policy.json"
 DOSSIER = REPO_ROOT / "analysis/bace-assay-readiness-run-2026-12-22"
 RECEIPT_PATH = DOSSIER / "receipt.json"
 WAVE22_RECEIPT = REPO_ROOT / "analysis/bace-compound-triage-run-2026-12-22/receipt.json"
-WAVE22_RECEIPT_SHA256 = "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
-WAVE23_RECEIPT_SHA256 = "f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182"
+WAVE22_RECEIPT_SHA256 = "76112b754406bdb7ab30c5b586919efec221f451d7b0d26b385d5a3c453bca38"
+WAVE23_RECEIPT_SHA256 = "bbf40e729cfd43c9a3057cffb05806a16d2f22557708261ed76f9e05b8eed384"
 
 
 def load(path: Path):
@@ -760,10 +760,10 @@ class IndependentVerifierAndMutationTests(unittest.TestCase):
         self.assertIn("persist-credentials: false", workflow)
         self.assertIn(WAVE23_RECEIPT_SHA256, workflow)
         self.assertIn("--mutation-tests", workflow)
-        self.assertIn("verify_wave_receipts.py", workflow)
         self.assertIn("wave23-assay-readiness-2026-12-22", workflow)
         wave = (REPO_ROOT / ".github/workflows/wave-analysis-checks.yml").read_text(encoding="utf-8")
         self.assertIn("wave23-assay-readiness-2026-12-22", wave)
+        self.assertIn("verify_wave_receipts.py", wave)
         unified = (REPO_ROOT / "analysis/verify_wave_receipts.py").read_text(encoding="utf-8")
         self.assertIn("ADDITIVE_WAVE23_ASSAY_READINESS_SPECS", unified)
         self.assertIn(WAVE23_RECEIPT_SHA256, unified)

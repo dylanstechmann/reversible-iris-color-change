@@ -22,6 +22,11 @@ import sys
 import tempfile
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
+
+ANALYSIS_DIR = Path(__file__).resolve().parent
+if str(ANALYSIS_DIR) not in sys.path:
+    sys.path.insert(0, str(ANALYSIS_DIR))
+from wave_common import offline_guard
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -43,8 +48,8 @@ VERIFICATION_SCHEMA = "reversible-iris-color-change/program-cost-verification-me
 WORKFLOW_REL = ".github/workflows/wave-analysis-checks.yml"
 ANALYSIS_README_REL = "analysis/README.md"
 
-TRUSTED_POLICY_SHA256 = "7e73a2e24f780867c327d630fcfb641eaf316ab7c63883fc87d6b7062f7873c5"
-TRUSTED_RECEIPT_SHA256 = "bb72bb525db382b6097bbacbe08a3812bf452b4fe2b89639e06d04b8404976c5"
+TRUSTED_POLICY_SHA256 = "73aa60c9c0d544e1e8af7fef568f31f805a8e850eadae8860dad8509ebc17dbc"
+TRUSTED_RECEIPT_SHA256 = "b4ff856d1537edfd58e2b348430d733509120b061e991a446deabde33a7f7975"
 
 COST_COLUMNS = [
     "cost_id", "stage", "category", "item", "status", "currency", "low", "high",
@@ -244,12 +249,11 @@ def validate_policy(policy: dict[str, Any], repo_root: Path, check_trusted_pin: 
 
     stage_specs = policy.get("stage_total_specs", [])
     add(errors, len(stage_specs) >= 20, "stage total count")
-    seen_stage: set[str] = set()
+    seen_stage: dict[str, dict[str, Any]] = {}
     cost_map = {row["cost_id"]: row for row in cost_items}
     for spec in stage_specs:
         sid = spec.get("stage_total_id")
         add(errors, isinstance(sid, str) and sid not in seen_stage, f"unique stage id {sid}")
-        seen_stage.add(sid)
         add(errors, spec.get("all_in") is False, f"stage all-in false {sid}")
         add(errors, spec.get("execution_authorized") is False, f"stage execution false {sid}")
         kind = spec.get("kind")
@@ -262,7 +266,12 @@ def validate_policy(policy: dict[str, Any], repo_root: Path, check_trusted_pin: 
             add(errors, bool(refs), f"stage component refs {sid}")
             add(errors, len(refs) == len(set(refs)), f"stage component duplicate {sid}")
             for ref in refs:
+                add(errors, ref != sid, f"stage-total self reference {sid}")
                 add(errors, ref in seen_stage, f"stage-total ref order {sid} {ref}")
+                ref_spec = seen_stage.get(ref)
+                if ref_spec is not None:
+                    add(errors, ref_spec.get("kind") != "not_estimated", f"stage-total not_estimated component {sid} {ref}")
+                    add(errors, ref_spec.get("currency") == spec.get("currency"), f"stage-total currency mismatch {sid} {ref}")
         else:
             refs: list[str] = list(spec.get("components", []))
             refs += list(spec.get("base_components", []))
@@ -280,6 +289,8 @@ def validate_policy(policy: dict[str, Any], repo_root: Path, check_trusted_pin: 
                     add(errors, item.get("currency") == spec.get("currency"), f"stage currency ref {sid} {ref}")
         if kind != "not_estimated":
             add(errors, spec.get("currency") in {"USD", "EUR", "JPY"}, f"stage currency {sid}")
+        if isinstance(sid, str) and sid not in seen_stage:
+            seen_stage[sid] = spec
 
     missing = policy.get("missing_cost_ids", [])
     add(errors, len(missing) >= 8, "missing cost register")
@@ -559,7 +570,7 @@ def expected_verification(policy: dict[str, Any], source_reg: dict[str, Any]) ->
         "deterministic_regeneration": {
             "canonical_serialization": policy["serialization"],
             "command": "python3 -B analysis/run_program_cost_planning.py --out-dir analysis/program-cost-planning-run-2026-12-24",
-            "verified_by": "python3 -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 <pinned> --mutation-tests --json",
+            "verified_by": "python3 -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 $WAVE26_RECEIPT_SHA256 --mutation-tests --json",
         },
         "required_mutations": [
             "erased_purchaser_restriction", "flipped_purchase_flag", "flipped_vendor_flag",
@@ -834,7 +845,10 @@ def verify_deterministic_regeneration(repo_root: Path, dossier: Path) -> list[st
     with tempfile.TemporaryDirectory(prefix="wave26-regen-") as tmp:
         out = Path(tmp) / "dossier"
         cmd = [sys.executable, "-B", str(repo_root / SCRIPT_REL), "--repo-root", str(repo_root), "--out-dir", str(out)]
-        proc = subprocess.run(cmd, cwd=repo_root, capture_output=True, text=True)
+        try:
+            proc = subprocess.run(cmd, cwd=repo_root, capture_output=True, text=True, timeout=120)
+        except subprocess.TimeoutExpired as exc:
+            return [f"regeneration timed out after {exc.timeout}s"]
         if proc.returncode != 0:
             return [f"regeneration failed: {proc.stderr.strip()[:500]}"]
         names = sorted(p.name for p in dossier.iterdir() if p.is_file())
@@ -871,25 +885,65 @@ def _refresh_receipt_hashes(dossier: Path) -> None:
     receipt_path.write_bytes(json_bytes(receipt))
 
 
-def _mutate_and_check(repo_root: Path, dossier: Path, name: str, mutate: Any) -> dict[str, Any]:
+def _mutate_and_check(
+    repo_root: Path,
+    dossier: Path,
+    name: str,
+    mutate: Any,
+    expected_token: str,
+) -> dict[str, Any]:
     with tempfile.TemporaryDirectory(prefix=f"wave26-mut-{name}-") as tmp:
         copy = Path(tmp) / "dossier"
         shutil.copytree(dossier, copy)
         try:
             mutate(copy)
             _refresh_receipt_hashes(copy)
+        except Exception as exc:
+            return {
+                "name": name,
+                "detected": False,
+                "error_count": 1,
+                "expected_token": expected_token,
+                "first_errors": [f"mutation setup failed: {type(exc).__name__}: {exc}"],
+            }
+        try:
             result = verify_dossier(
                 repo_root, copy, expected_receipt_sha=None, check_regeneration=False,
                 check_release_pins=False, check_trusted_policy=False,
             )
+        except Exception as exc:
             return {
                 "name": name,
-                "detected": not result["ok"],
-                "error_count": len(result["errors"]),
-                "first_errors": result["errors"][:4],
+                "detected": False,
+                "error_count": 1,
+                "expected_token": expected_token,
+                "first_errors": [f"verifier raised unexpectedly: {type(exc).__name__}: {exc}"],
             }
-        except Exception as exc:
-            return {"name": name, "detected": True, "error_count": 1, "first_errors": [f"{type(exc).__name__}: {exc}"]}
+        matched = any(expected_token in err for err in result["errors"])
+        return {
+            "name": name,
+            "detected": bool((not result["ok"]) and matched),
+            "error_count": len(result["errors"]),
+            "expected_token": expected_token,
+            "first_errors": result["errors"][:6],
+        }
+
+
+def _policy_mutation_case(repo_root: Path, name: str, mutate_policy: Any, expected_token: str) -> dict[str, Any]:
+    policy, load_errors = load_policy(repo_root)
+    if load_errors or not policy:
+        return {"name": name, "detected": False, "error_count": len(load_errors), "expected_token": expected_token, "first_errors": load_errors[:4]}
+    mutated = copy.deepcopy(policy)
+    mutate_policy(mutated)
+    errors = validate_policy(mutated, repo_root, check_trusted_pin=False)
+    detected = any(expected_token in error for error in errors)
+    return {
+        "name": name,
+        "detected": detected,
+        "error_count": len(errors),
+        "expected_token": expected_token,
+        "first_errors": [error for error in errors if expected_token in error][:4] or errors[:4],
+    }
 
 
 def _duplicate_stage_component_case(repo_root: Path) -> dict[str, Any]:
@@ -980,12 +1034,18 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path | None = None)
 
     def remove_quote_gap(copy: Path) -> None:
         def m(d: dict) -> None:
+            changed = 0
             for row in d["rows"]:
-                if row["cost_id"] == "C055":
+                if row["status"] == "quote_only":
                     row["status"] = "observed_public_price"
                     row["low"] = "0.00"
                     row["high"] = "0.00"
                     row["currency"] = "USD"
+                    changed += 1
+                    if changed >= 2:
+                        break
+            if changed < 2:
+                raise AssertionError("fewer than 2 quote_only rows found")
         _mutate_json(copy / "cost_register.json", m)
 
     def colab_cap(copy: Path) -> None:
@@ -1010,25 +1070,71 @@ def run_mutation_tests(repo_root: Path = REPO_ROOT, dossier: Path | None = None)
         _replace_text(copy / "planning_report.md", "312.00", "999.00")
 
     mutations = [
-        ("erased_purchaser_restriction", erase_purchaser),
-        ("flipped_purchase_flag", flip_purchase),
-        ("flipped_vendor_flag", flip_vendor),
-        ("flipped_animal_flag", flip_animal),
-        ("mixed_currency_stage_total", mixed_currency),
-        ("fabricated_all_in_total", fabricated_all_in),
-        ("unsupported_colab_purchase", colab_purchase),
-        ("unsupported_colab_usage", colab_usage),
-        ("changed_historical_receipt_hash", historical_hash),
-        ("changed_scientific_gate", scientific_gate),
-        ("removed_quote_only_gap", remove_quote_gap),
-        ("changed_colab_cap", colab_cap),
-        ("changed_source_access_date", access_date),
-        ("changed_source_url", source_url),
-        ("changed_no_action_sentence", report_claim),
-        ("fabricated_report_price", fabricated_report_price),
+        ("erased_purchaser_restriction", erase_purchaser, "report purchaser restriction"),
+        ("flipped_purchase_flag", flip_purchase, "receipt purchases zero"),
+        ("flipped_vendor_flag", flip_vendor, "zero action counts"),
+        ("flipped_animal_flag", flip_animal, "receipt animal flag"),
+        ("mixed_currency_stage_total", mixed_currency, "stage row currency"),
+        ("fabricated_all_in_total", fabricated_all_in, "all-in program total must be null"),
+        ("unsupported_colab_purchase", colab_purchase, "ledger purchases empty"),
+        ("unsupported_colab_usage", colab_usage, "ledger sessions empty"),
+        ("changed_historical_receipt_hash", historical_hash, "receipt historical pins"),
+        ("changed_scientific_gate", scientific_gate, "receipt scientific gate"),
+        ("removed_quote_only_gap", remove_quote_gap, "quote-only gap count"),
+        ("changed_colab_cap", colab_cap, "cpu retry cap in ledger"),
+        ("changed_source_access_date", access_date, "source_register.json content mismatch"),
+        ("changed_source_url", source_url, "source_register.json content mismatch"),
+        ("changed_no_action_sentence", report_claim, "report no-action sentence"),
+        ("fabricated_report_price", fabricated_report_price, "planning report hash pin"),
     ]
-    cases = [_mutate_and_check(repo_root, dossier, name, mutate) for name, mutate in mutations]
+    cases = [_mutate_and_check(repo_root, dossier, name, mutate, token) for name, mutate, token in mutations]
     cases.append(_duplicate_stage_component_case(repo_root))
+
+    def _self_ref_stage(p: dict[str, Any]) -> None:
+        p["stage_total_specs"].append({
+            "stage_total_id": "ST_SELF_TEST",
+            "stage": "test",
+            "label": "self ref",
+            "kind": "range_envelope",
+            "component_stage_totals": True,
+            "components": ["ST_SELF_TEST"],
+            "currency": "USD",
+            "all_in": False,
+            "execution_authorized": False,
+        })
+
+    def _mixed_currency_stage_envelope(p: dict[str, Any]) -> None:
+        usd_id = next(s["stage_total_id"] for s in p["stage_total_specs"] if s.get("currency") == "USD" and s.get("kind") != "not_estimated")
+        eur_id = next(s["stage_total_id"] for s in p["stage_total_specs"] if s.get("currency") == "EUR" and s.get("kind") != "not_estimated")
+        p["stage_total_specs"].append({
+            "stage_total_id": "ST_MIX_TEST",
+            "stage": "test",
+            "label": "mixed currency",
+            "kind": "range_envelope",
+            "component_stage_totals": True,
+            "components": [usd_id, eur_id],
+            "currency": "USD",
+            "all_in": False,
+            "execution_authorized": False,
+        })
+
+    def _not_estimated_stage_component(p: dict[str, Any]) -> None:
+        ne_id = next(s["stage_total_id"] for s in p["stage_total_specs"] if s.get("kind") == "not_estimated")
+        p["stage_total_specs"].append({
+            "stage_total_id": "ST_NE_TEST",
+            "stage": "test",
+            "label": "not estimated component",
+            "kind": "range_envelope",
+            "component_stage_totals": True,
+            "components": [ne_id],
+            "currency": "USD",
+            "all_in": False,
+            "execution_authorized": False,
+        })
+
+    cases.append(_policy_mutation_case(repo_root, "self_referencing_stage_total", _self_ref_stage, "stage-total self reference"))
+    cases.append(_policy_mutation_case(repo_root, "cross_currency_stage_envelope", _mixed_currency_stage_envelope, "stage-total currency mismatch"))
+    cases.append(_policy_mutation_case(repo_root, "not_estimated_stage_component", _not_estimated_stage_component, "stage-total not_estimated component"))
     return {
         "schema": "reversible-iris-color-change/program-cost-mutation-results/1",
         "all_passed": all(case["detected"] for case in cases),
@@ -1055,15 +1161,22 @@ def main(argv: list[str] | None = None) -> int:
     if expected is None and TRUSTED_RECEIPT_SHA256 != "__RECEIPT_SHA256__":
         expected = TRUSTED_RECEIPT_SHA256
 
-    result = verify_dossier(
-        args.repo_root, dossier, expected_receipt_sha=expected,
-        check_regeneration=not args.skip_regeneration,
-        check_release_pins=not args.skip_release_pins,
-    )
-    if args.mutation_tests:
-        mutation_results = run_mutation_tests(args.repo_root, dossier)
-        result["mutation_results"] = mutation_results
-        result["ok"] = bool(result["ok"] and mutation_results["all_passed"])
+    guard = offline_guard() if args.offline else None
+    if guard is not None:
+        guard.__enter__()
+    try:
+        result = verify_dossier(
+            args.repo_root, dossier, expected_receipt_sha=expected,
+            check_regeneration=not args.skip_regeneration,
+            check_release_pins=not args.skip_release_pins,
+        )
+        if args.mutation_tests:
+            mutation_results = run_mutation_tests(args.repo_root, dossier)
+            result["mutation_results"] = mutation_results
+            result["ok"] = bool(result["ok"] and mutation_results["all_passed"])
+    finally:
+        if guard is not None:
+            guard.__exit__(None, None, None)
 
     if args.as_json:
         print(json.dumps(result, indent=2, sort_keys=True))

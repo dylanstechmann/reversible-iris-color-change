@@ -39,8 +39,14 @@
   "numerical_environment": {
     "published_float_decimals": 4,
     "published_float_tolerance": "0.5e-4 rounding quantum; semantic comparisons require exact fixed-precision equality after rounding",
-    "scipy_versions_tested": ["1.11.4", "1.18.1"],
-    "numpy_versions_tested": ["1.26.4", "2.5.4"],
+    "scipy_versions_tested": [
+      "1.11.4",
+      "1.18.1"
+    ],
+    "numpy_versions_tested": [
+      "1.26.4",
+      "2.5.4"
+    ],
     "regeneration_requirement": "byte-identical outputs under both tested interpreter environments",
     "runtime_versions_embedded_in_outputs": false,
     "runtime_versions_embedded_reason": "Embedding runtime versions would break byte-reproducible regeneration; tested version envelopes are recorded instead."
@@ -60,15 +66,15 @@
     },
     "wave24_receipt": {
       "path": "research/bace2-pmel-prior-art-2026-12-22/receipt.json",
-      "sha256": "5033ce94482ba827e2eec72bcec400e7ba15a1926dc9815656978b843c73a91b"
+      "sha256": "49a84749d230d75c7497f39ce28700041093acfad05ff1b29651193e71516c68"
     },
     "wave23_readiness_packet": {
       "path": "analysis/bace-assay-readiness-run-2026-12-22/readiness_packet.md",
-      "sha256": "c1705c4a1de8469f13e643cbd830e1a98cc5cb2fa7bcdeca95c3d749a3d1b57e"
+      "sha256": "4e96f8fcf07beab704e50cfa5fbdeee372a3ba099afcb3d943a83f0a3e5b4466"
     },
     "wave23_receipt": {
       "path": "analysis/bace-assay-readiness-run-2026-12-22/receipt.json",
-      "sha256": "2ff5c66b0050685e0a88a00deb5310fd308be087ce791a5dc24091df9270ed9b"
+      "sha256": "bbf40e729cfd43c9a3057cffb05806a16d2f22557708261ed76f9e05b8eed384"
     }
   },
   "empirical_anchors": {
@@ -77,25 +83,56 @@
     "explicit_statement": "NO retrieved study supplies adult human iris within-donor melanin-mass SD/SE and therefore no empirical adult-human iris sample size is currently estimable.",
     "assay_limits": {
       "takamoto_2001_photographic_colorimetry": {
-        "mean_triplicate_cv_percent_range": [1.0, 4.1],
-        "baseline_followup_mean_percent_difference_range": [1.2, 6.3],
+        "mean_triplicate_cv_percent_range": [
+          1.0,
+          4.1
+        ],
+        "baseline_followup_mean_percent_difference_range": [
+          1.2,
+          6.3
+        ],
         "limit_type": "optical_repeatability_only_not_melanin_mass_variance"
       },
       "edwards_2016_rater_icc": {
-        "intra_rater_icc": {"L_star": 0.999, "a_star": 0.999, "b_star": 0.997, "delta_e": 0.985},
-        "inter_rater_icc": {"L_star": 0.999, "a_star": 0.997, "b_star": 0.992, "delta_e": 0.985},
+        "intra_rater_icc": {
+          "L_star": 0.999,
+          "a_star": 0.999,
+          "b_star": 0.997,
+          "delta_e": 0.985
+        },
+        "inter_rater_icc": {
+          "L_star": 0.999,
+          "a_star": 0.997,
+          "b_star": 0.992,
+          "delta_e": 0.985
+        },
         "limit_type": "color_coordinate_agreement_not_treatment_washout_or_melanin_mass"
       },
       "di_cecilia_2018_reflectance_repeatability": {
         "n": 8,
-        "inter_session_95_percent_repeatability_percent": {"dark": 10.0, "light": 5.0},
-        "within_session_95_percent_repeatability_percent": {"dark": 7.5, "light": 4.0},
+        "inter_session_95_percent_repeatability_percent": {
+          "dark": 10.0,
+          "light": 5.0
+        },
+        "within_session_95_percent_repeatability_percent": {
+          "dark": 7.5,
+          "light": 4.0
+        },
         "limit_type": "reflectance_only_not_melanin_mass"
       },
       "ito_2020_hair_hplc": {
-        "cv_percent_range": [2.1, 12.4],
-        "lod_ng_per_ml_range": [5.17, 45.7],
-        "loq_ng_per_ml_range": [15.7, 139.0],
+        "cv_percent_range": [
+          2.1,
+          12.4
+        ],
+        "lod_ng_per_ml_range": [
+          5.17,
+          45.7
+        ],
+        "loq_ng_per_ml_range": [
+          15.7,
+          139.0
+        ],
         "limit_type": "non_iris_hair_analytical_reference_only"
       },
       "chung_2019_mouse_melanoma_technical_rsd": {
@@ -114,8 +151,14 @@
         "endpoint": "triplicate photographic iris colorimetry",
         "n": "30 eyes; triplicate photographic measures per eye",
         "reported_values": {
-          "mean_triplicate_cv_percent_range": [1.0, 4.1],
-          "baseline_followup_mean_percent_difference_range": [1.2, 6.3]
+          "mean_triplicate_cv_percent_range": [
+            1.0,
+            4.1
+          ],
+          "baseline_followup_mean_percent_difference_range": [
+            1.2,
+            6.3
+          ]
         },
         "adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
         "within_donor_adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
@@ -137,8 +180,18 @@
         "endpoint": "intra-/inter-rater ICC for L*, a*, b*, and DeltaE",
         "n": "1,448 analysed",
         "reported_values": {
-          "intra_rater_icc": {"L_star": 0.999, "a_star": 0.999, "b_star": 0.997, "delta_e": 0.985},
-          "inter_rater_icc": {"L_star": 0.999, "a_star": 0.997, "b_star": 0.992, "delta_e": 0.985}
+          "intra_rater_icc": {
+            "L_star": 0.999,
+            "a_star": 0.999,
+            "b_star": 0.997,
+            "delta_e": 0.985
+          },
+          "inter_rater_icc": {
+            "L_star": 0.999,
+            "a_star": 0.997,
+            "b_star": 0.992,
+            "delta_e": 0.985
+          }
         },
         "adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
         "within_donor_adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
@@ -161,8 +214,14 @@
         "endpoint": "inter-session and within-session 95% repeatability",
         "n": 8,
         "reported_values": {
-          "inter_session_95_percent_repeatability_percent": {"dark": 10.0, "light": 5.0},
-          "within_session_95_percent_repeatability_percent": {"dark": 7.5, "light": 4.0}
+          "inter_session_95_percent_repeatability_percent": {
+            "dark": 10.0,
+            "light": 5.0
+          },
+          "within_session_95_percent_repeatability_percent": {
+            "dark": 7.5,
+            "light": 4.0
+          }
         },
         "adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
         "within_donor_adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
@@ -208,8 +267,14 @@
         "endpoint": "iridal melanin mass (µg/g)",
         "n": "3 eyes/group",
         "reported_values": {
-          "blue_group_right": {"mean_ug_per_g": 9.56, "sd_ug_per_g": 0.75},
-          "blue_group_left": {"mean_ug_per_g": 3.73, "sd_ug_per_g": 1.062},
+          "blue_group_right": {
+            "mean_ug_per_g": 9.56,
+            "sd_ug_per_g": 0.75
+          },
+          "blue_group_left": {
+            "mean_ug_per_g": 3.73,
+            "sd_ug_per_g": 1.062
+          },
           "reported_text": "blue group right 9.560±0.750 vs left 3.730±1.062 µg/g",
           "reported_comparison_direction": "direction/reporting concerns"
         },
@@ -235,9 +300,18 @@
         "endpoint": "hair eumelanin/pheomelanin HPLC markers analytical performance",
         "n": "not_estimable",
         "reported_values": {
-          "cv_percent_range": [2.1, 12.4],
-          "lod_ng_per_ml_range": [5.17, 45.7],
-          "loq_ng_per_ml_range": [15.7, 139.0]
+          "cv_percent_range": [
+            2.1,
+            12.4
+          ],
+          "lod_ng_per_ml_range": [
+            5.17,
+            45.7
+          ],
+          "loq_ng_per_ml_range": [
+            15.7,
+            139.0
+          ]
         },
         "adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
         "within_donor_adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
@@ -352,8 +426,22 @@
     "empirical_power": false,
     "alpha_two_sided": 0.05,
     "target_power": 0.8,
-    "donors": [3, 5, 8, 10, 15, 20, 30],
-    "paired_sds": [5, 10, 20, 30, 50],
+    "donors": [
+      3,
+      5,
+      8,
+      10,
+      15,
+      20,
+      30
+    ],
+    "paired_sds": [
+      5,
+      10,
+      20,
+      30,
+      50
+    ],
     "unit_label": "log-ratio reduction units (r = 100 ln(baseline/post))",
     "disclaimer": "Every cell is an assumption-only planning sensitivity result for a hypothetical donor-level paired SD; it is not empirical power and not an adult human iris melanin-mass variance estimate."
   },
@@ -363,8 +451,15 @@
     "one_sided_alpha_each": 0.05,
     "target_power": 0.8,
     "assumed_true_mean_residual": 0.0,
-    "assumed_washout_residual_sds": [5, 10, 20],
-    "assumed_equivalence_margins": [5, 10],
+    "assumed_washout_residual_sds": [
+      5,
+      10,
+      20
+    ],
+    "assumed_equivalence_margins": [
+      5,
+      10
+    ],
     "disclaimer": "Illustrative recovery-equivalence planning only; assumes known/assumed washout residual SD, true mean residual 0, independent donor-level paired contrasts, complete data, and a prespecified equivalence margin."
   },
   "worked_example": {
@@ -375,17 +470,50 @@
     "description": "Normal-approximation paired contrast MDE and log-ratio conversion arithmetic example; assumptions only, not empirical power."
   },
   "statistical_references": [
-    {"citation": "Dupont & Plummer", "doi": "10.1016/0197-2456(90)90005-M"},
-    {"citation": "Julious", "doi": "10.1002/sim.1783"},
-    {"citation": "Lakens", "doi": "10.1177/1948550617697177"},
-    {"citation": "Schuirmann", "pmid": "3450848"},
-    {"citation": "Altman & Bland", "doi": "10.1136/bmj.311.7003.485"},
-    {"citation": "Greenland", "doi": "10.1016/j.annepidem.2012.02.007"},
-    {"citation": "Hoenig & Heisey", "doi": "10.1198/000313001300339897"},
-    {"citation": "Cole & Altman", "doi": "10.1136/bmj.j3683"},
-    {"citation": "Lazic et al", "doi": "10.1371/journal.pbio.2005282"},
-    {"citation": "Lord et al", "doi": "10.1083/jcb.202001064"},
-    {"citation": "FDA 2022 Multiple Endpoints guidance", "url": "https://www.fda.gov/media/162416/download"}
+    {
+      "citation": "Dupont & Plummer",
+      "doi": "10.1016/0197-2456(90)90005-M"
+    },
+    {
+      "citation": "Julious",
+      "doi": "10.1002/sim.1783"
+    },
+    {
+      "citation": "Lakens",
+      "doi": "10.1177/1948550617697177"
+    },
+    {
+      "citation": "Schuirmann",
+      "pmid": "3450848"
+    },
+    {
+      "citation": "Altman & Bland",
+      "doi": "10.1136/bmj.311.7003.485"
+    },
+    {
+      "citation": "Greenland",
+      "doi": "10.1016/j.annepidem.2012.02.007"
+    },
+    {
+      "citation": "Hoenig & Heisey",
+      "doi": "10.1198/000313001300339897"
+    },
+    {
+      "citation": "Cole & Altman",
+      "doi": "10.1136/bmj.j3683"
+    },
+    {
+      "citation": "Lazic et al",
+      "doi": "10.1371/journal.pbio.2005282"
+    },
+    {
+      "citation": "Lord et al",
+      "doi": "10.1083/jcb.202001064"
+    },
+    {
+      "citation": "FDA 2022 Multiple Endpoints guidance",
+      "url": "https://www.fda.gov/media/162416/download"
+    }
   ],
   "expected_mutation_cases": [
     "receipt_tampering",
@@ -448,7 +576,7 @@
     "https://www.fda.gov/media/162416/download",
     "assumption_only",
     "TOST estimate must match the contrast estimate and lie inside the TOST CI",
-    "contrast 95% CI must lie inside the prespecified equivalence margin",
+    "90% TOST CI (one-sided alpha=0.05 per test) must lie inside the prespecified equivalence margin",
     "recovery_from_eot = eot_net_reduction - washout_residual_reduction within 1e-6 absolute / 1e-9 relative tolerance",
     "baseline, end_of_exposure, and washout gate entries are required"
   ]

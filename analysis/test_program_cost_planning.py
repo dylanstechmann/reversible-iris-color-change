@@ -29,7 +29,7 @@ STAGE_PATH = DOSSIER / "stage_totals.json"
 AUTH_PATH = DOSSIER / "authorization_scope.json"
 LEDGER_PATH = DOSSIER / "compute_credit_ledger.json"
 VERIFY_META_PATH = DOSSIER / "verification_metadata.json"
-RECEIPT_SHA = "bb72bb525db382b6097bbacbe08a3812bf452b4fe2b89639e06d04b8404976c5"
+RECEIPT_SHA = "b4ff856d1537edfd58e2b348430d733509120b061e991a446deabde33a7f7975"
 
 
 def load(path: Path):
@@ -107,13 +107,13 @@ class PolicyAndAuthorizationTests(unittest.TestCase):
         policy = load(POLICY_PATH)
         pins = policy["historical_pins"]
         expected = {
-            "wave22_receipt": "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc",
-            "wave23_receipt": "f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182",
-            "wave23_readiness_packet": "f6d14d8cdd18a8d638144dba546720c229a48dcaba13d24d978e9703e64bbc13",
-            "wave24_receipt": "3d5c1261c53d7957192b0e461bd095068497e8b26a5a4d89af334b015ba7fbae",
+            "wave22_receipt": "76112b754406bdb7ab30c5b586919efec221f451d7b0d26b385d5a3c453bca38",
+            "wave23_receipt": "bbf40e729cfd43c9a3057cffb05806a16d2f22557708261ed76f9e05b8eed384",
+            "wave23_readiness_packet": "4e96f8fcf07beab704e50cfa5fbdeee372a3ba099afcb3d943a83f0a3e5b4466",
+            "wave24_receipt": "49a84749d230d75c7497f39ce28700041093acfad05ff1b29651193e71516c68",
             "wave24_review": "1410f529aeffe529f59638f96bad70748a751178d67e74337a891e21d4c59f92",
-            "wave25_receipt": "bc06eae9b39e47a037f0102207b936bd50b99319c32d4116f700be1dcefbde1b",
-            "wave25_protocol": "1dec3f4a46eb024c8ea20a0ee8cc01ef5d1e575dbe5c2f40f07a88f524d2a9e3",
+            "wave25_receipt": "5498c0a3f766bbf98b5a1902fbc04b30229781f52c8d5c786afbb75588be0cda",
+            "wave25_protocol": "c519a4cdd9fc1fbfbda417a7997202fcd4376ba3b6228105f22c3cab02c0dde1",
         }
         for key, digest in expected.items():
             self.assertEqual(pins[key]["sha256"], digest, key)
@@ -371,7 +371,7 @@ class ReportAndVerifierTests(unittest.TestCase):
             proc = subprocess.run(
                 [sys.executable, "-B", str(REPO_ROOT / "analysis/run_program_cost_planning.py"),
                  "--repo-root", str(REPO_ROOT), "--out-dir", str(out)],
-                cwd=REPO_ROOT, capture_output=True, text=True,
+                cwd=REPO_ROOT, capture_output=True, text=True, timeout=120,
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)
             for name in sorted(p.name for p in DOSSIER.iterdir() if p.is_file()):
@@ -393,6 +393,46 @@ class ReportAndVerifierTests(unittest.TestCase):
         self.assertIn(exact_verify, workflow)
         self.assertIn("python -B -m unittest analysis.test_program_cost_planning -v", workflow)
         self.assertIn("Wave 26", readme)
+
+    def test_stage_total_self_reference_cross_currency_and_not_estimated_rejected(self) -> None:
+        import copy as _copy
+        policy = load(POLICY_PATH)
+        for label, spec, token in [
+            (
+                "self_ref",
+                {"stage_total_id": "ST_SELF", "stage": "t", "label": "s", "kind": "range_envelope",
+                 "component_stage_totals": True, "components": ["ST_SELF"], "currency": "USD",
+                 "all_in": False, "execution_authorized": False},
+                "stage-total self reference",
+            ),
+            (
+                "cross_currency",
+                {"stage_total_id": "ST_MIX", "stage": "t", "label": "m", "kind": "range_envelope",
+                 "component_stage_totals": True, "components": ["ST01", "ST17"], "currency": "USD",
+                 "all_in": False, "execution_authorized": False},
+                "stage-total currency mismatch",
+            ),
+            (
+                "not_estimated",
+                {"stage_total_id": "ST_NE", "stage": "t", "label": "n", "kind": "range_envelope",
+                 "component_stage_totals": True, "components": ["ST24"], "currency": "USD",
+                 "all_in": False, "execution_authorized": False},
+                "stage-total not_estimated component",
+            ),
+        ]:
+            mutated = _copy.deepcopy(policy)
+            mutated["stage_total_specs"].append(spec)
+            errs = wave26_verifier.validate_policy(mutated, REPO_ROOT, check_trusted_pin=False)
+            self.assertTrue(any(token in e for e in errs), (label, errs))
+            with self.assertRaises(SystemExit):
+                wave26_generator.validate_policy(mutated, REPO_ROOT)
+
+    def test_broken_mutator_not_counted_as_detected(self) -> None:
+        def broken(_copy: Path) -> None:
+            raise AssertionError("broken mutator")
+        res = wave26_verifier._mutate_and_check(REPO_ROOT, DOSSIER, "broken", broken, "any")
+        self.assertFalse(res["detected"])
+        self.assertTrue(any("mutation setup failed" in e for e in res["first_errors"]))
 
 
 if __name__ == "__main__":

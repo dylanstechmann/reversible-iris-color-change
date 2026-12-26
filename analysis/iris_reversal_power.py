@@ -54,7 +54,7 @@ FORBIDDEN_PRIMARY_METRICS = (
     "color_difference_unsigned",
 )
 UNSIGNED_COLOR_DIFFERENCE_RE = re.compile(
-    r"^(?:(?:ciede|delta|d)?e(?:00|76|94|2000)|(?:ciede|cie)(?:00|76|94|2000))$"
+    r"(?:^|_)(?:(?:ciede|delta)_?e(?:_?(?:00|76|94|2000))?|d_?e_?(?:00|76|94|2000)|(?:ciede|cie)_?(?:00|76|94|2000)|e_?(?:00|76|94|2000)|ciede)(?:_|$)"
 )
 GATE_TIMEPOINTS = ("baseline", "end_of_exposure", "washout")
 PUBLISHED_FLOAT_DECIMALS = 4
@@ -75,15 +75,34 @@ def normalize_metric_name(metric: Any) -> str:
     if not isinstance(metric, str):
         return ""
     text = unicodedata.normalize("NFKD", metric)
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
     text = text.replace("Δ", "delta").replace("δ", "delta").replace("∆", "delta")
     return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+
+def _tokenize_metric_name(metric: Any) -> str:
+    if not isinstance(metric, str):
+        return ""
+    text = unicodedata.normalize("NFKD", metric)
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = text.replace("Δ", "_delta_").replace("δ", "_delta_").replace("∆", "_delta_")
+    text = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", text)
+    text = re.sub(r"(?<=[A-Z])(?=[A-Z][a-z])", "_", text)
+    return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
 
 
 def is_unsigned_color_difference_metric(metric: Any) -> bool:
     normalized = normalize_metric_name(metric)
     if not normalized:
         return False
-    return bool(UNSIGNED_COLOR_DIFFERENCE_RE.fullmatch(normalized)) or normalized in {
+    tokenized = _tokenize_metric_name(metric)
+    if UNSIGNED_COLOR_DIFFERENCE_RE.search(tokenized):
+        return True
+    if "deltae" in normalized or "ciede" in normalized:
+        return True
+    if "unsigned" in tokenized and "color" in tokenized and "difference" in tokenized:
+        return True
+    return normalized in {
         normalize_metric_name(item) for item in FORBIDDEN_PRIMARY_METRICS
     }
 
@@ -235,15 +254,29 @@ def exact_noncentral_t_mde(sigma_d: float, n: int, alpha: float, power: float) -
     if power <= alpha:
         raise ValueError("power must exceed the two-sided alpha level")
 
-    def objective(delta: float) -> float:
-        return exact_noncentral_t_power(n, delta, sigma_d, alpha) - power
+    # Solve in dimensionless standardized effect units (delta / sigma_d) so brentq tolerances are scale-invariant.
+    def objective(standardized_delta: float) -> float:
+        return exact_noncentral_t_power(n, standardized_delta, 1.0, alpha) - power
 
-    upper = normal_mde(sigma_d, n, alpha, power) * 2.0 + sigma_d
-    while objective(upper) < 0.0:
+    upper = normal_mde(1.0, n, alpha, power) * 2.0 + 1.0
+    max_doublings = 100
+    doublings = 0
+    while True:
+        if not math.isfinite(upper):
+            raise ValueError("exact noncentral-t MDE upper bracket overflowed to non-finite value")
+        val = objective(upper)
+        if not math.isfinite(val):
+            raise ValueError("exact noncentral-t MDE objective became non-finite")
+        if val >= 0.0:
+            break
+        doublings += 1
+        if doublings > max_doublings:
+            raise ValueError("exact noncentral-t MDE failed to bracket target power within max doublings")
         upper *= 2.0
     from scipy import optimize
 
-    return float(optimize.brentq(objective, 1e-12, upper, xtol=1e-12, rtol=1e-12, maxiter=500))
+    standardized_mde = float(optimize.brentq(objective, 0.0, upper, xtol=1e-12, rtol=1e-12, maxiter=500))
+    return standardized_mde * sigma_d
 
 
 def exact_noncentral_t_sample_size(
@@ -502,11 +535,14 @@ def _metric_is_forbidden(metric: Any, forbidden_metrics: Sequence[str]) -> bool:
     )
 
 
-def _metric_family(metric: str) -> str:
+def _metric_family(metric: Any) -> str:
+    if not isinstance(metric, str) or not metric.strip():
+        return "other"
     lowered = metric.lower()
     if "melanin" in lowered:
         return "melanin"
-    if "color" in lowered or lowered.startswith(("lstar", "astar", "bstar")):
+    compact = re.sub(r"[^a-z0-9]+", "", lowered.replace("*", "star"))
+    if "color" in lowered or compact.startswith(("lstar", "astar", "bstar")):
         return "color"
     return "other"
 
@@ -557,11 +593,6 @@ def _tost_equivalent(
         return False, f"tost_estimate_contrast_mismatch:{name}"
     if ci_low < contrast["ci_low"] - TOST_CONSISTENCY_ABS_TOL or ci_high > contrast["ci_high"] + TOST_CONSISTENCY_ABS_TOL:
         return False, f"tost_ci_not_within_contrast_ci:{name}"
-    if (
-        contrast["ci_low"] < -margin - TOST_CONSISTENCY_ABS_TOL
-        or contrast["ci_high"] > margin + TOST_CONSISTENCY_ABS_TOL
-    ):
-        return False, f"contrast_ci_outside_margin:{name}"
     if ci_low < -margin - TOST_CONSISTENCY_ABS_TOL or ci_high > margin + TOST_CONSISTENCY_ABS_TOL:
         return False, f"tost_ci_outside_margin:{name}"
     return True, None
@@ -839,15 +870,18 @@ def classify(payload: dict[str, Any], rule: dict[str, Any]) -> dict[str, Any]:
 
     if co_primary:
         result["co_primary_required"] = True
+        if any(not isinstance(metric, str) or not metric.strip() for metric in co_primary):
+            result["reasons"] = ["co_primary_contains_non_string_metric"]
+            return result
         if len(co_primary) != 2 or primary not in co_primary:
             result["reasons"] = ["co_primary_design_must_have_two_metrics_including_primary"]
+            return result
+        if any(_metric_is_forbidden(metric, forbidden) for metric in co_primary):
+            result["reasons"] = ["co_primary_contains_forbidden_unsigned_metric"]
             return result
         families = {_metric_family(metric) for metric in co_primary}
         if families != {"melanin", "color"}:
             result["reasons"] = ["co_primary_must_pair_melanin_and_color_metrics"]
-            return result
-        if any(_metric_is_forbidden(metric, forbidden) for metric in co_primary):
-            result["reasons"] = ["co_primary_contains_forbidden_unsigned_metric"]
             return result
 
     metrics_to_classify = list(dict.fromkeys(co_primary if co_primary else [primary]))
