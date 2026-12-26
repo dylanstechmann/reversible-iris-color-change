@@ -20,10 +20,11 @@ if str(ANALYSIS_DIR) not in sys.path:
 import verify_wave_receipts as mod
 
 WAVE20_RECEIPT_SHA256 = "2483fd3f6dad9e96f802b9126ce9128c705a3736ffaf80512dc8c9f6ecf0d42f"
-WAVE22_RECEIPT_SHA256 = "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
-WAVE23_RECEIPT_SHA256 = "f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182"
-WAVE24_RECEIPT_SHA256 = "3d5c1261c53d7957192b0e461bd095068497e8b26a5a4d89af334b015ba7fbae"
-WAVE25_RECEIPT_SHA256 = "bc06eae9b39e47a037f0102207b936bd50b99319c32d4116f700be1dcefbde1b"
+WAVE22_RECEIPT_SHA256 = "76112b754406bdb7ab30c5b586919efec221f451d7b0d26b385d5a3c453bca38"
+WAVE23_RECEIPT_SHA256 = "bbf40e729cfd43c9a3057cffb05806a16d2f22557708261ed76f9e05b8eed384"
+WAVE24_RECEIPT_SHA256 = "49a84749d230d75c7497f39ce28700041093acfad05ff1b29651193e71516c68"
+WAVE25_RECEIPT_SHA256 = "5498c0a3f766bbf98b5a1902fbc04b30229781f52c8d5c786afbb75588be0cda"
+WAVE26_RECEIPT_SHA256 = "b4ff856d1537edfd58e2b348430d733509120b061e991a446deabde33a7f7975"
 
 
 def _write_synthetic_run(
@@ -613,6 +614,7 @@ class WaveReceiptVerifierTests(unittest.TestCase):
             temp_analysis.mkdir(parents=True)
             shutil.copy(ANALYSIS_DIR / "verify_iris_reversal_power.py", temp_analysis / "verify_iris_reversal_power.py")
             shutil.copy(ANALYSIS_DIR / "iris_reversal_power.py", temp_analysis / "iris_reversal_power.py")
+            shutil.copy(ANALYSIS_DIR / "wave_common.py", temp_analysis / "wave_common.py")
             shutil.copytree(ANALYSIS_DIR / spec["run"], temp_analysis / spec["run"])
             tampered_path = temp_analysis / spec["run"] / "sensitivity_grid.json"
             tampered = json.loads(tampered_path.read_text(encoding="utf-8"))
@@ -625,6 +627,57 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertFalse(tampered_dossier["receipt_manifest_ok"])
         self.assertFalse(tampered_dossier["verifier_ok"])
         self.assertTrue(any("output hash mismatch" in error for error in tampered_result["errors"]))
+
+    def test_additive_wave26_program_cost_planning_lane(self) -> None:
+        spec = mod.ADDITIVE_WAVE26_PROGRAM_COST_PLANNING_SPECS[0]
+        self.assertEqual(spec["name"], "program_cost_planning")
+        self.assertEqual(spec["run"], "program-cost-planning-run-2026-12-24")
+        self.assertEqual(spec["verifier"], "verify_program_cost_planning.py")
+        self.assertEqual(spec["receipt_sha256"], WAVE26_RECEIPT_SHA256)
+        receipt_path = ANALYSIS_DIR / spec["run"] / "receipt.json"
+        self.assertEqual(hashlib.sha256(receipt_path.read_bytes()).hexdigest(), spec["receipt_sha256"])
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt["status"], "PROGRAM_COST_PLANNING_ONLY_NO_PURCHASE")
+        self.assertEqual(receipt["claim_flags"]["purchases"], 0)
+        self.assertEqual(receipt["claim_flags"]["vendor_contacts"], 0)
+        self.assertEqual(receipt["claim_flags"]["animal_work"], 0)
+        self.assertFalse(receipt["scientific_gate"]["native_gate_cleared"])
+        self.assertEqual(receipt["scientific_gate"]["unresolved_structural_blockers"], 19)
+        result = self.committed_success()
+        self.assertTrue(result["ok"], msg=result["errors"])
+        self.assertEqual((result["runs_verified"], result["outputs_verified"], result["tracked_input_pins_verified"]), (14, 85, 21))
+        self.assertIn(spec["run"], result["historical_count_exclusion"]["excluded_from_historical_counts"])
+        self.assertEqual(result["historical_count_exclusion"]["additive_wave26_program_cost_planning_receipts"], [f"analysis/{spec['run']}/receipt.json"])
+        self.assertEqual(result["historical_wave26_program_cost_planning_excluded_from_legacy_counters"], [spec["run"]])
+        lane = result["additive_wave26_program_cost_planning"]
+        self.assertTrue(lane["ok"], msg=lane["errors"])
+        self.assertEqual(len(lane["dossiers"]), 1)
+        dossier = lane["dossiers"][0]
+        self.assertTrue(dossier["hash_matches"])
+        self.assertTrue(dossier["verifier_ok"])
+        self.assertEqual(dossier["verifier_returncode"], 0)
+        bad_specs = copy.deepcopy(mod.ADDITIVE_WAVE26_PROGRAM_COST_PLANNING_SPECS)
+        bad_specs[0]["receipt_sha256"] = "0" * 64
+        with mock.patch.object(mod, "ADDITIVE_WAVE26_PROGRAM_COST_PLANNING_SPECS", tuple(bad_specs)), mock.patch.object(mod.subprocess, "run") as run_mock:
+            bad = mod.verify_additive_wave26_program_cost_planning(ANALYSIS_DIR, REPO_ROOT)
+        self.assertFalse(bad["ok"])
+        self.assertFalse(bad["dossiers"][0]["hash_matches"])
+        self.assertEqual(run_mock.call_count, 0)
+        self.assertTrue(any("receipt SHA-256 mismatch" in error for error in bad["errors"]))
+        with tempfile.TemporaryDirectory(prefix="wave26-unified-tamper-") as temporary:
+            temp_analysis = Path(temporary) / "analysis"
+            temp_analysis.mkdir(parents=True)
+            shutil.copy(ANALYSIS_DIR / "verify_program_cost_planning.py", temp_analysis / "verify_program_cost_planning.py")
+            shutil.copy(ANALYSIS_DIR / "wave_common.py", temp_analysis / "wave_common.py")
+            shutil.copytree(ANALYSIS_DIR / spec["run"], temp_analysis / spec["run"])
+            tampered_path = temp_analysis / spec["run"] / "cost_register.json"
+            tampered = json.loads(tampered_path.read_text(encoding="utf-8"))
+            tampered["rows"][0]["currency"] = "EUR"
+            tampered_path.write_text(json.dumps(tampered, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            tampered_result = mod.verify_additive_wave26_program_cost_planning(temp_analysis, REPO_ROOT)
+        self.assertFalse(tampered_result["ok"])
+        self.assertTrue(tampered_result["dossiers"][0]["hash_matches"])
+        self.assertFalse(tampered_result["dossiers"][0]["verifier_ok"])
 
     def test_additive_wave27_native_control_lane(self) -> None:
         spec = mod.ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS[0]
@@ -694,16 +747,13 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         receipt_path = ANALYSIS_DIR / spec["run"] / "receipt.json"
         self.assertEqual(hashlib.sha256(receipt_path.read_bytes()).hexdigest(), spec["receipt_sha256"])
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
-        self.assertIn(receipt["status"], {
-            "four_state_control_passed_under_predeclared_settings",
-            "four_state_control_completed_with_state_failures",
-            "aa_smoke_failed_fail_closed",
-            "integrity_or_provenance_failure_fail_closed",
-        })
+        self.assertIn(receipt["status"], mod.WAVE28_FOUR_STATE_CONTROL_ACCEPTED_STATUSES)
         self.assertFalse(receipt["claims"]["native_gate_cleared"])
         self.assertFalse(receipt["claims"]["candidate_promotion_allowed"])
         self.assertTrue(receipt["claims"]["pdb2pqr_coordinate_rebuilding_performed"])
-        lane = mod.verify_additive_wave28_four_state_control(ANALYSIS_DIR, REPO_ROOT)
+        result = self.committed_success()
+        self.assertTrue(result["ok"], msg=result["errors"])
+        lane = result["additive_wave28_four_state_control"]
         self.assertTrue(lane["ok"], msg=lane["errors"])
         self.assertEqual(len(lane["dossiers"]), 1)
         dossier = lane["dossiers"][0]
@@ -723,7 +773,7 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertEqual(spec["name"], "bace_wave29_native_recognition_audit")
         self.assertEqual(spec["run"], "bace-wave29-native-recognition-audit-run-2026-12-25")
         self.assertEqual(spec["verifier"], "verify_bace_wave29_native_recognition_audit.py")
-        self.assertEqual(spec["receipt_sha256"], "aaf26441325aefa755ea502e32d9ace6a4b45c33d5c1502825f35e8ab110490c")
+        self.assertEqual(spec["receipt_sha256"], "67bcb7d07908ddc6adaf79876e3828cf45b5eb2b1b8731e02b51c1c53c369818")
         workflow = (REPO_ROOT / ".github/workflows/bace-wave29-native-recognition-audit.yml").read_text(encoding="utf-8")
         self.assertIn(spec["receipt_sha256"], workflow)
         main_workflow = (REPO_ROOT / ".github/workflows/wave-analysis-checks.yml").read_text(encoding="utf-8")
@@ -827,7 +877,7 @@ print(json.dumps({{'ok': True, 'status': 'PATH_FORWARDING_OK', 'repo_root': args
                 self.assertEqual(mod.main([option, "--json"]), 0)
                 self.assertIs(verify.call_args.kwargs["verify_additive"], False)
         completed = subprocess.run([sys.executable, "-B", str(ANALYSIS_DIR / "verify_wave_receipts.py"), "--help"],
-                                   capture_output=True, text=True, check=False)
+                                   capture_output=True, text=True, timeout=60, check=False)
         self.assertEqual(completed.returncode, 0, completed.stderr)
         self.assertIn("--skip-additive", completed.stdout)
         self.assertIn("--skip-additive-wave15", completed.stdout)
@@ -848,9 +898,34 @@ print(json.dumps({{'ok': True, 'status': 'PATH_FORWARDING_OK', 'repo_root': args
         finally:
             type(self)._committed_success_result = previous
 
+    def test_additive_lane_nonzero_exit_fails_closed_even_when_json_ok(self) -> None:
+        w29_pin = mod.ADDITIVE_WAVE29_NATIVE_RECOGNITION_AUDIT_SPECS[0]["receipt_sha256"]
+        fake_w29 = mod.subprocess.CompletedProcess(
+            args=[], returncode=1, stderr="simulated child stderr crash",
+            stdout=json.dumps({"ok": True, "status": "verified", "wave": 29, "receipt_sha256": w29_pin}),
+        )
+        with mock.patch.object(mod.subprocess, "run", return_value=fake_w29):
+            res29 = mod.verify_additive_wave29_native_recognition_audit(ANALYSIS_DIR, REPO_ROOT)
+        self.assertFalse(res29["ok"])
+        self.assertFalse(res29["dossiers"][0]["ok"])
+        self.assertTrue(any("exited non-zero" in e and "simulated child stderr crash" in e for e in res29["errors"]), msg=res29["errors"])
+
+        fake_w27 = mod.subprocess.CompletedProcess(
+            args=[], returncode=2, stderr="posebusters runtime error",
+            stdout=json.dumps({"ok": True, "status": "proxy_control_not_repaired_sampling_only", "deep_audit_recomputed": False, "deep_audit_skip_reason": "test_reason", "warnings": ["w1"]}),
+        )
+        with mock.patch.object(mod.subprocess, "run", return_value=fake_w27):
+            res27 = mod.verify_additive_wave27_native_control(ANALYSIS_DIR, REPO_ROOT, allow_missing_posebusters=True)
+        self.assertFalse(res27["ok"])
+        self.assertEqual(res27["dossiers"][0]["deep_audit_recomputed"], False)
+        self.assertEqual(res27["dossiers"][0]["deep_audit_skip_reason"], "test_reason")
+        self.assertEqual(res27["dossiers"][0]["warnings"], ["w1"])
+        self.assertTrue(any("exited non-zero" in e and "posebusters runtime error" in e for e in res27["errors"]), msg=res27["errors"])
+
     def test_wave_analysis_dependency_pins_and_rdkit_preflight(self) -> None:
         text = (REPO_ROOT / ".github/workflows/wave-analysis-checks.yml").read_text(encoding="utf-8")
         self.assertIn("timeout-minutes: 45", text)
+        self.assertIn("wave25-iris-reversal-power-2026-12-23", text)
         dependency = "python -m pip install --only-binary=:all: numpy==2.5.4 scipy==1.18.1 matplotlib==3.11.2 rdkit==2026.9.3 pypdf==7.3.1"
         preflight = 'run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; assert inchi.INCHI_AVAILABLE; mol=Chem.MolFromSmiles(\'CC\'); assert Chem.MolToInchi(mol) == \'InChI=1S/C2H6/c1-2/h1-2H3\'; assert Chem.MolToInchiKey(mol) == \'OTMSDBZUPAUEDD-UHFFFAOYSA-N\'; print(rdkit.__version__)"'
         self.assertIn(dependency, text)
@@ -874,6 +949,7 @@ print(json.dumps({{'ok': True, 'status': 'PATH_FORWARDING_OK', 'repo_root': args
             [sys.executable, "-B", str(ANALYSIS_DIR / "verify_wave_receipts.py"), "--check-explorer", "--json"],
             capture_output=True,
             text=True,
+            timeout=900,
             check=False,
         )
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)

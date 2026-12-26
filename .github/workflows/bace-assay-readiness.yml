@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify-bace-assay-readiness:
     runs-on: ubuntu-24.04
@@ -24,7 +28,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify pinned Wave 23 assay readiness offline with mutation tests
-        run: python -B analysis/verify_bace_assay_readiness.py --offline --receipt-sha256 f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182 --mutation-tests --json
+        run: python -B analysis/verify_bace_assay_readiness.py --offline --receipt-sha256 bbf40e729cfd43c9a3057cffb05806a16d2f22557708261ed76f9e05b8eed384 --mutation-tests --json
 
   test-bace-assay-readiness:
     runs-on: ubuntu-24.04
@@ -32,37 +36,5 @@ jobs:
     steps:
       - *checkout
       - *setup-python
-      - name: Install exact Wave27 hashed offline-verification requirements
-        run: python -m pip install --no-deps --require-hashes -r analysis/wave27-colab-requirements.txt
       - name: Run Wave 23 focused assay readiness tests
         run: python -B -m unittest discover -s analysis -p 'test_bace_assay_readiness.py' -v
-
-  verify-wave-receipts:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - *checkout
-      - *setup-python
-      - name: Install verification dependencies
-        run: python -m pip install numpy==2.5.4 rdkit==2026.9.3
-      - name: Assert mandatory RDKit and InChI availability
-        run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; assert inchi.INCHI_AVAILABLE; mol=Chem.MolFromSmiles('CC'); assert Chem.MolToInchi(mol) == 'InChI=1S/C2H6/c1-2/h1-2H3'; assert Chem.MolToInchiKey(mol) == 'OTMSDBZUPAUEDD-UHFFFAOYSA-N'; print(rdkit.__version__)"
-      - name: Install exact Wave27 hashed offline-verification requirements
-        run: python -m pip install --no-deps --require-hashes -r analysis/wave27-colab-requirements.txt
-      - name: Verify historical receipts and every additive lane including Wave 23
-        run: python -B analysis/verify_wave_receipts.py --check-explorer --json
-
-  test-wave-receipt-verifier:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    steps:
-      - *checkout
-      - *setup-python
-      - name: Install verification dependencies
-        run: python -m pip install numpy==2.5.4 rdkit==2026.9.3
-      - name: Assert mandatory RDKit and InChI availability
-        run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; assert inchi.INCHI_AVAILABLE; mol=Chem.MolFromSmiles('CC'); assert Chem.MolToInchi(mol) == 'InChI=1S/C2H6/c1-2/h1-2H3'; assert Chem.MolToInchiKey(mol) == 'OTMSDBZUPAUEDD-UHFFFAOYSA-N'; print(rdkit.__version__)"
-      - name: Install exact Wave27 hashed offline-verification requirements
-        run: python -m pip install --no-deps --require-hashes -r analysis/wave27-colab-requirements.txt
-      - name: Run unified receipt verifier tests
-        run: python -B -m unittest discover -s analysis -p 'test_verify_wave_receipts.py' -v

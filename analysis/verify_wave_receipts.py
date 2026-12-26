@@ -102,7 +102,7 @@ ADDITIVE_WAVE22_COMPOUND_TRIAGE_SPECS = (
         "name": "bace_compound_triage",
         "run": "bace-compound-triage-run-2026-12-22",
         "verifier": "verify_bace_compound_triage.py",
-        "receipt_sha256": "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc",
+        "receipt_sha256": "76112b754406bdb7ab30c5b586919efec221f451d7b0d26b385d5a3c453bca38",
     },
 )
 
@@ -111,7 +111,7 @@ ADDITIVE_WAVE23_ASSAY_READINESS_SPECS = (
         "name": "bace_assay_readiness",
         "run": "bace-assay-readiness-run-2026-12-22",
         "verifier": "verify_bace_assay_readiness.py",
-        "receipt_sha256": "f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182",
+        "receipt_sha256": "bbf40e729cfd43c9a3057cffb05806a16d2f22557708261ed76f9e05b8eed384",
     },
 )
 
@@ -120,7 +120,7 @@ ADDITIVE_WAVE24_PRIOR_ART_SPECS = (
         "name": "bace2_pmel_prior_art",
         "dossier": "research/bace2-pmel-prior-art-2026-12-22",
         "verifier": "verify_bace2_pmel_prior_art.py",
-        "receipt_sha256": "3d5c1261c53d7957192b0e461bd095068497e8b26a5a4d89af334b015ba7fbae",
+        "receipt_sha256": "49a84749d230d75c7497f39ce28700041093acfad05ff1b29651193e71516c68",
     },
 )
 
@@ -129,7 +129,16 @@ ADDITIVE_WAVE25_REVERSAL_POWER_SPECS = (
         "name": "iris_reversal_power",
         "run": "iris-reversal-power-run-2026-12-23",
         "verifier": "verify_iris_reversal_power.py",
-        "receipt_sha256": "bc06eae9b39e47a037f0102207b936bd50b99319c32d4116f700be1dcefbde1b",
+        "receipt_sha256": "5498c0a3f766bbf98b5a1902fbc04b30229781f52c8d5c786afbb75588be0cda",
+    },
+)
+
+ADDITIVE_WAVE26_PROGRAM_COST_PLANNING_SPECS = (
+    {
+        "name": "program_cost_planning",
+        "run": "program-cost-planning-run-2026-12-24",
+        "verifier": "verify_program_cost_planning.py",
+        "receipt_sha256": "b4ff856d1537edfd58e2b348430d733509120b061e991a446deabde33a7f7975",
     },
 )
 
@@ -138,7 +147,7 @@ ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS = (
         "name": "bace_wave27_native_control",
         "run": "bace-wave27-native-control-run-2026-12-24",
         "verifier": "verify_bace_wave27_native_control.py",
-        "receipt_sha256": "4dc6cfeba5da41e677b606352db4a43100a2ccd50473dd765a61c987e50b7e5a",
+        "receipt_sha256": "cb6be69164defdfabfca3f5c677c2f07bd4385eb9ceb1588d36253313e55cb01",
     },
 )
 ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS = (
@@ -146,7 +155,7 @@ ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS = (
         "name": "bace_wave28_four_state_control",
         "run": "bace-wave28-four-state-control-run-2026-12-25",
         "verifier": "verify_bace_wave28_four_state_control.py",
-        "receipt_sha256": "6babd8ae37a37a9a2b2694990d21961c3872337bbb6dc2ff46488460793c71d9",
+        "receipt_sha256": "f9e4d485b3f241997df56a94df760ba235c0d6d99be91ca28d324cb68e6f943f",
     },
 )
 ADDITIVE_WAVE29_NATIVE_RECOGNITION_AUDIT_SPECS = (
@@ -154,7 +163,7 @@ ADDITIVE_WAVE29_NATIVE_RECOGNITION_AUDIT_SPECS = (
         "name": "bace_wave29_native_recognition_audit",
         "run": "bace-wave29-native-recognition-audit-run-2026-12-25",
         "verifier": "verify_bace_wave29_native_recognition_audit.py",
-        "receipt_sha256": "aaf26441325aefa755ea502e32d9ace6a4b45c33d5c1502825f35e8ab110490c",
+        "receipt_sha256": "67bcb7d07908ddc6adaf79876e3828cf45b5eb2b1b8731e02b51c1c53c369818",
     },
 )
 WAVE29_NATIVE_RECOGNITION_AUDIT_RECEIPT_SCHEMA = "reversible-iris-color-change/bace-wave29-receipt/1"
@@ -1171,8 +1180,6 @@ def _verify_wave25_receipt_manifest(dossier_path: Path, receipt: Any) -> tuple[b
 
 
 def _scipy_import_unavailable() -> bool:
-    import importlib.util
-
     if importlib.util.find_spec("scipy") is not None:
         return False
     try:
@@ -1184,17 +1191,30 @@ def _scipy_import_unavailable() -> bool:
     return False
 
 
-def verify_additive_wave25_reversal_power(
+def _posebusters_import_unavailable() -> bool:
+    return importlib.util.find_spec("posebusters") is None
+
+
+def _run_additive_verifier_lane(
     analysis_dir: Path,
     repo_root: Path,
     *,
-    timeout_seconds: int = 900,
+    specs: tuple[dict[str, str], ...],
+    label: str,
+    schema: str,
+    timeout_seconds: int,
+    receipt_validator: Any,
+    command_builder: Any,
+    payload_validator: Any = None,
+    initial_item_fields: dict[str, Any] | None = None,
+    short_circuit_on_hash_mismatch: bool = True,
 ) -> dict[str, Any]:
+    """Shared fail-closed runner for additive standalone verifier lanes (Waves 25-29)."""
     analysis_dir, repo_root = analysis_dir.resolve(), repo_root.resolve()
     errors: list[str] = []
     dossiers: list[dict[str, Any]] = []
     receipt_hashes: dict[str, str] = {}
-    for spec in ADDITIVE_WAVE25_REVERSAL_POWER_SPECS:
+    for spec in specs:
         name = spec["name"]
         dossier_path = (analysis_dir / spec["run"]).resolve()
         receipt_path = dossier_path / "receipt.json"
@@ -1208,15 +1228,16 @@ def verify_additive_wave25_reversal_power(
             "expected_receipt_sha256": expected,
             "receipt_sha256": None,
             "hash_matches": False,
-            "receipt_manifest_ok": False,
             "verifier_returncode": None,
             "verifier_ok": False,
             "verifier_status": None,
-            "scipy_fallback": False,
+            "warnings": [],
             "ok": False,
         }
+        if initial_item_fields:
+            item.update(initial_item_fields)
         if not receipt_path.is_file():
-            errors.append(f"additive Wave25 reversal-power receipt missing: {name}: {receipt_path}")
+            errors.append(f"{label} receipt missing: {name}: {receipt_path}")
             dossiers.append(item)
             continue
         actual = sha256_file(receipt_path)
@@ -1224,58 +1245,69 @@ def verify_additive_wave25_reversal_power(
         receipt_hashes[name] = actual
         item["hash_matches"] = actual == expected
         if not item["hash_matches"]:
-            errors.append(f"additive Wave25 reversal-power receipt SHA-256 mismatch: {name} (expected {expected}, got {actual})")
+            errors.append(f"{label} receipt SHA-256 mismatch: {name} (expected {expected}, got {actual})")
+            if short_circuit_on_hash_mismatch:
+                dossiers.append(item)
+                continue
         try:
             receipt = _load_strict_json(receipt_path)
         except Exception as exc:
-            errors.append(f"additive Wave25 reversal-power receipt parse failure: {name}: {exc}")
+            errors.append(f"{label} receipt parse failure: {name}: {exc}")
             dossiers.append(item)
             continue
-        manifest_ok, manifest_errors = _verify_wave25_receipt_manifest(dossier_path, receipt)
-        item["receipt_manifest_ok"] = manifest_ok
-        errors.extend(f"additive Wave25 reversal-power: {message}" for message in manifest_errors)
+        precheck_ok = bool(receipt_validator(dossier_path, receipt, item, errors))
         if not verifier_path.is_file():
-            errors.append(f"additive Wave25 reversal-power standalone verifier missing: {name}: {verifier_path}")
+            errors.append(f"{label} standalone verifier missing: {name}: {verifier_path}")
             dossiers.append(item)
             continue
-        command = [
-            sys.executable, "-B", str(verifier_path), "--repo-root", str(repo_root),
-            "--dossier", str(dossier_path), "--offline", "--receipt-sha256", expected, "--json",
-        ]
-        if _scipy_import_unavailable():
-            command.append("--allow-missing-scipy")
-            item["scipy_fallback"] = True
+        command = command_builder(verifier_path, dossier_path, repo_root, expected, item)
         try:
-            proc = subprocess.run(command, cwd=repo_root, capture_output=True, text=True, timeout=timeout_seconds, check=False)
+            proc = subprocess.run(
+                command, cwd=repo_root, capture_output=True, text=True,
+                timeout=timeout_seconds, check=False,
+            )
         except subprocess.TimeoutExpired:
-            errors.append(f"additive Wave25 reversal-power standalone verifier timed out: {name}")
+            errors.append(f"{label} standalone verifier timed out: {name}")
             dossiers.append(item)
             continue
         item["verifier_returncode"] = proc.returncode
+        stderr_snippet = proc.stderr.strip()[:500]
         payload: Any = None
         try:
             payload = json.loads(proc.stdout)
         except (ValueError, json.JSONDecodeError) as exc:
-            errors.append(f"additive Wave25 reversal-power standalone verifier JSON parse failure: {name}: {exc}")
+            suffix = f" (stderr: {stderr_snippet})" if stderr_snippet else ""
+            errors.append(f"{label} standalone verifier JSON parse failure: {name}: {exc}{suffix}")
+        payload_ok = True
         if isinstance(payload, dict):
             item["verifier_ok"] = payload.get("ok") is True
             item["verifier_status"] = payload.get("status")
-            item["scipy_available"] = payload.get("scipy_available")
-            item["scipy_fallback_used"] = payload.get("scipy_fallback_used")
-            item["warnings"] = payload.get("warnings", [])
+            item["warnings"] = list(payload.get("warnings", [])) if isinstance(payload.get("warnings"), list) else []
             item["verifier_result"] = payload
-        if proc.returncode != 0 or not item["verifier_ok"]:
-            detail = proc.stderr.strip() or proc.stdout.strip()
-            errors.append(f"additive Wave25 reversal-power standalone verifier failed: {name} (returncode {proc.returncode}): {detail}")
-        item["ok"] = (
+            if payload_validator is not None:
+                payload_ok = bool(payload_validator(payload, expected, name, item, errors))
+            if not item["verifier_ok"]:
+                detail_errors = payload.get("errors", [])[:5]
+                suffix = f"; stderr={stderr_snippet}" if stderr_snippet else ""
+                errors.append(f"{label} standalone verifier failed: {name}: {detail_errors}{suffix}")
+        else:
+            errors.append(f"{label} standalone verifier produced no JSON object: {name}")
+            payload_ok = False
+        if proc.returncode != 0:
+            detail = stderr_snippet or proc.stdout.strip()[:500]
+            errors.append(
+                f"{label} standalone verifier exited non-zero: {name} (returncode {proc.returncode}): {detail}"
+            )
+        item["ok"] = bool(
             item["hash_matches"]
-            and item["receipt_manifest_ok"]
+            and precheck_ok
             and proc.returncode == 0
             and item["verifier_ok"]
+            and payload_ok
         )
         dossiers.append(item)
     return {
-        "schema": "reversible-iris-color-change/wave-receipt-additive-reversal-power-verification/1",
+        "schema": schema,
         "ok": len(errors) == 0,
         "dossiers": dossiers,
         "receipt_hashes": receipt_hashes,
@@ -1283,51 +1315,98 @@ def verify_additive_wave25_reversal_power(
     }
 
 
+def verify_additive_wave25_reversal_power(
+    analysis_dir: Path,
+    repo_root: Path,
+    *,
+    timeout_seconds: int = 900,
+) -> dict[str, Any]:
+    def _validate_receipt(dossier_path: Path, receipt: Any, item: dict[str, Any], errors: list[str]) -> bool:
+        manifest_ok, manifest_errors = _verify_wave25_receipt_manifest(dossier_path, receipt)
+        item["receipt_manifest_ok"] = manifest_ok
+        errors.extend(f"additive Wave25 reversal-power: {message}" for message in manifest_errors)
+        return manifest_ok
+
+    def _build_cmd(verifier_path: Path, dossier_path: Path, root: Path, expected: str, item: dict[str, Any]) -> list[str]:
+        cmd = [
+            sys.executable, "-B", str(verifier_path), "--repo-root", str(root),
+            "--dossier", str(dossier_path), "--offline", "--receipt-sha256", expected, "--json",
+        ]
+        if _scipy_import_unavailable():
+            cmd.append("--allow-missing-scipy")
+            item["scipy_fallback"] = True
+        return cmd
+
+    def _validate_payload(payload: dict[str, Any], expected: str, name: str, item: dict[str, Any], errors: list[str]) -> bool:
+        item["scipy_available"] = payload.get("scipy_available")
+        item["scipy_fallback_used"] = payload.get("scipy_fallback_used")
+        return True
+
+    return _run_additive_verifier_lane(
+        analysis_dir, repo_root,
+        specs=ADDITIVE_WAVE25_REVERSAL_POWER_SPECS,
+        label="additive Wave25 reversal-power",
+        schema="reversible-iris-color-change/wave-receipt-additive-reversal-power-verification/1",
+        timeout_seconds=timeout_seconds,
+        receipt_validator=_validate_receipt,
+        command_builder=_build_cmd,
+        payload_validator=_validate_payload,
+        initial_item_fields={"receipt_manifest_ok": False, "scipy_fallback": False},
+    )
+
+
+def verify_additive_wave26_program_cost_planning(
+    analysis_dir: Path,
+    repo_root: Path,
+    *,
+    timeout_seconds: int = 300,
+) -> dict[str, Any]:
+    def _validate_receipt(dossier_path: Path, receipt: Any, item: dict[str, Any], errors: list[str]) -> bool:
+        ok = True
+        if receipt.get("status") != "PROGRAM_COST_PLANNING_ONLY_NO_PURCHASE":
+            errors.append(f"additive Wave26 program-cost-planning unexpected status: {receipt.get('status')}")
+            ok = False
+        flags = receipt.get("claim_flags", {})
+        for zero_key in ("purchases", "vendor_contacts", "animal_work", "actual_spend_usd", "experiments", "colab_jobs"):
+            if flags.get(zero_key) != 0:
+                errors.append(f"additive Wave26 program-cost-planning claim count must be zero: {zero_key}")
+                ok = False
+        for false_key in ("animal_ready", "clinical", "hosted_model_inference"):
+            if flags.get(false_key) is not False:
+                errors.append(f"additive Wave26 program-cost-planning claim must be false: {false_key}")
+                ok = False
+        gate = receipt.get("scientific_gate", {})
+        if gate.get("native_gate_cleared") is not False or gate.get("unresolved_structural_blockers") != 19:
+            errors.append("additive Wave26 program-cost-planning scientific gate boundary drift")
+            ok = False
+        return ok
+
+    def _build_cmd(verifier_path: Path, dossier_path: Path, root: Path, expected: str, item: dict[str, Any]) -> list[str]:
+        return [
+            sys.executable, "-B", str(verifier_path), "--repo-root", str(root),
+            "--dossier", str(dossier_path), "--offline", "--receipt-sha256", expected, "--json",
+        ]
+
+    return _run_additive_verifier_lane(
+        analysis_dir, repo_root,
+        specs=ADDITIVE_WAVE26_PROGRAM_COST_PLANNING_SPECS,
+        label="additive Wave26 program-cost-planning",
+        schema="reversible-iris-color-change/wave-receipt-additive-program-cost-planning-verification/1",
+        timeout_seconds=timeout_seconds,
+        receipt_validator=_validate_receipt,
+        command_builder=_build_cmd,
+    )
+
+
 def verify_additive_wave27_native_control(
     analysis_dir: Path,
     repo_root: Path,
     *,
     timeout_seconds: int = 1800,
+    allow_missing_posebusters: bool | None = None,
 ) -> dict[str, Any]:
-    analysis_dir, repo_root = analysis_dir.resolve(), repo_root.resolve()
-    errors: list[str] = []
-    dossiers: list[dict[str, Any]] = []
-    receipt_hashes: dict[str, str] = {}
-    for spec in ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS:
-        name = spec["name"]
-        dossier_path = (analysis_dir / spec["run"]).resolve()
-        receipt_path = dossier_path / "receipt.json"
-        verifier_path = analysis_dir / spec["verifier"]
-        expected = spec["receipt_sha256"]
-        item: dict[str, Any] = {
-            "name": name,
-            "run": spec["run"],
-            "receipt": f"analysis/{spec['run']}/receipt.json",
-            "verifier": f"analysis/{spec['verifier']}",
-            "expected_receipt_sha256": expected,
-            "receipt_sha256": None,
-            "hash_matches": False,
-            "verifier_returncode": None,
-            "verifier_ok": False,
-            "verifier_status": None,
-            "ok": False,
-        }
-        if not receipt_path.is_file():
-            errors.append(f"additive Wave27 native-control receipt missing: {name}: {receipt_path}")
-            dossiers.append(item)
-            continue
-        actual = sha256_file(receipt_path)
-        item["receipt_sha256"] = actual
-        receipt_hashes[name] = actual
-        item["hash_matches"] = actual == expected
-        if not item["hash_matches"]:
-            errors.append(f"additive Wave27 native-control receipt SHA-256 mismatch: {name} (expected {expected}, got {actual})")
-        try:
-            receipt = _load_strict_json(receipt_path)
-        except Exception as exc:
-            errors.append(f"additive Wave27 native-control receipt parse failure: {name}: {exc}")
-            dossiers.append(item)
-            continue
+    def _validate_receipt(dossier_path: Path, receipt: Any, item: dict[str, Any], errors: list[str]) -> bool:
+        ok = True
         if receipt.get("status") not in {
             "proxy_control_repaired_under_predeclared_sampling_increase",
             "proxy_control_not_repaired_sampling_only",
@@ -1336,47 +1415,46 @@ def verify_additive_wave27_native_control(
             "not_executed_preflight_only",
         }:
             errors.append(f"additive Wave27 native-control unexpected status: {receipt.get('status')}")
+            ok = False
         if receipt.get("claims", {}).get("native_gate_cleared") is not False:
             errors.append("additive Wave27 native-control must keep native_gate_cleared=false")
+            ok = False
         if receipt.get("claims", {}).get("candidate_promotion_allowed") is not False:
             errors.append("additive Wave27 native-control must keep candidate_promotion_allowed=false")
-        if not verifier_path.is_file():
-            errors.append(f"additive Wave27 native-control standalone verifier missing: {name}: {verifier_path}")
-            dossiers.append(item)
-            continue
-        command = [
-            sys.executable, "-B", str(verifier_path), "--repo-root", str(repo_root),
+            ok = False
+        return ok
+
+    def _build_cmd(verifier_path: Path, dossier_path: Path, root: Path, expected: str, item: dict[str, Any]) -> list[str]:
+        cmd = [
+            sys.executable, "-B", str(verifier_path), "--repo-root", str(root),
             "--dossier", str(dossier_path), "--offline", "--receipt-sha256", expected, "--json",
-            "--allow-missing-posebusters",
         ]
-        try:
-            proc = subprocess.run(command, cwd=repo_root, capture_output=True, text=True, timeout=timeout_seconds, check=False)
-        except subprocess.TimeoutExpired:
-            errors.append(f"additive Wave27 native-control standalone verifier timed out: {name}")
-            dossiers.append(item)
-            continue
-        item["verifier_returncode"] = proc.returncode
-        payload: Any = None
-        try:
-            payload = json.loads(proc.stdout)
-        except (ValueError, json.JSONDecodeError) as exc:
-            errors.append(f"additive Wave27 native-control standalone verifier JSON parse failure: {name}: {exc}")
-        if isinstance(payload, dict):
-            item["verifier_ok"] = payload.get("ok") is True
-            item["verifier_status"] = payload.get("status")
-            if not item["verifier_ok"]:
-                errors.append(f"additive Wave27 native-control standalone verifier failed: {name}: {payload.get('errors', [])[:5]}")
-        else:
-            errors.append(f"additive Wave27 native-control standalone verifier produced no JSON object: {name}")
-        item["ok"] = bool(item["hash_matches"] and item["verifier_ok"] and proc.returncode == 0)
-        dossiers.append(item)
-    return {
-        "schema": "reversible-iris-color-change/wave-receipt-additive-native-control-verification/1",
-        "ok": len(errors) == 0,
-        "dossiers": dossiers,
-        "receipt_hashes": receipt_hashes,
-        "errors": errors,
-    }
+        use_fallback = _posebusters_import_unavailable() if allow_missing_posebusters is None else allow_missing_posebusters
+        if use_fallback:
+            cmd.append("--allow-missing-posebusters")
+            item["posebusters_fallback"] = True
+        return cmd
+
+    def _validate_payload(payload: dict[str, Any], expected: str, name: str, item: dict[str, Any], errors: list[str]) -> bool:
+        item["deep_audit_recomputed"] = payload.get("deep_audit_recomputed")
+        item["deep_audit_skip_reason"] = payload.get("deep_audit_skip_reason")
+        return True
+
+    return _run_additive_verifier_lane(
+        analysis_dir, repo_root,
+        specs=ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS,
+        label="additive Wave27 native-control",
+        schema="reversible-iris-color-change/wave-receipt-additive-native-control-verification/1",
+        timeout_seconds=timeout_seconds,
+        receipt_validator=_validate_receipt,
+        command_builder=_build_cmd,
+        payload_validator=_validate_payload,
+        initial_item_fields={
+            "posebusters_fallback": False,
+            "deep_audit_recomputed": None,
+            "deep_audit_skip_reason": None,
+        },
+    )
 
 
 def verify_additive_wave28_four_state_control(
@@ -1385,88 +1463,38 @@ def verify_additive_wave28_four_state_control(
     *,
     timeout_seconds: int = 1800,
 ) -> dict[str, Any]:
-    analysis_dir, repo_root = analysis_dir.resolve(), repo_root.resolve()
-    errors: list[str] = []
-    dossiers: list[dict[str, Any]] = []
-    receipt_hashes: dict[str, str] = {}
-    for spec in ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS:
-        name = spec["name"]
-        dossier_path = (analysis_dir / spec["run"]).resolve()
-        receipt_path = dossier_path / "receipt.json"
-        verifier_path = analysis_dir / spec["verifier"]
-        expected = spec["receipt_sha256"]
-        item: dict[str, Any] = {
-            "name": name,
-            "run": spec["run"],
-            "receipt": f"analysis/{spec['run']}/receipt.json",
-            "verifier": f"analysis/{spec['verifier']}",
-            "expected_receipt_sha256": expected,
-            "receipt_sha256": None,
-            "hash_matches": False,
-            "verifier_returncode": None,
-            "verifier_ok": False,
-            "verifier_status": None,
-            "ok": False,
-        }
-        if not receipt_path.is_file():
-            errors.append(f"additive Wave28 four-state-control receipt missing: {name}: {receipt_path}")
-            dossiers.append(item)
-            continue
-        actual = sha256_file(receipt_path)
-        item["receipt_sha256"] = actual
-        receipt_hashes[name] = actual
-        item["hash_matches"] = actual == expected
-        if not item["hash_matches"]:
-            errors.append(f"additive Wave28 four-state-control receipt SHA-256 mismatch: {name} (expected {expected}, got {actual})")
-        try:
-            receipt = _load_strict_json(receipt_path)
-        except Exception as exc:
-            errors.append(f"additive Wave28 four-state-control receipt parse failure: {name}: {exc}")
-            dossiers.append(item)
-            continue
+    def _validate_receipt(dossier_path: Path, receipt: Any, item: dict[str, Any], errors: list[str]) -> bool:
+        ok = True
         if receipt.get("status") not in WAVE28_FOUR_STATE_CONTROL_ACCEPTED_STATUSES:
             errors.append(f"additive Wave28 four-state-control unexpected status: {receipt.get('status')}")
-        for claim_key in ("native_gate_cleared", "candidate_promotion_allowed", "candidate_docking_performed", "clinical_claim", "human_use_claim", "animal_ready"):
+            ok = False
+        for claim_key in (
+            "native_gate_cleared", "candidate_promotion_allowed",
+            "candidate_docking_performed", "clinical_claim", "human_use_claim", "animal_ready",
+        ):
             if receipt.get("claims", {}).get(claim_key) is not False:
                 errors.append(f"additive Wave28 four-state-control claim must be false: {claim_key}")
+                ok = False
         if receipt.get("claims", {}).get("pdb2pqr_coordinate_rebuilding_performed") is not True:
             errors.append("additive Wave28 four-state-control must disclose PDB2PQR coordinate rebuilding")
-        if not verifier_path.is_file():
-            errors.append(f"additive Wave28 four-state-control standalone verifier missing: {name}: {verifier_path}")
-            dossiers.append(item)
-            continue
-        command = [
-            sys.executable, "-B", str(verifier_path), "--repo-root", str(repo_root),
+            ok = False
+        return ok
+
+    def _build_cmd(verifier_path: Path, dossier_path: Path, root: Path, expected: str, item: dict[str, Any]) -> list[str]:
+        return [
+            sys.executable, "-B", str(verifier_path), "--repo-root", str(root),
             "--dossier", str(dossier_path), "--offline", "--receipt-sha256", expected, "--json",
         ]
-        try:
-            proc = subprocess.run(command, cwd=repo_root, capture_output=True, text=True, timeout=timeout_seconds, check=False)
-        except subprocess.TimeoutExpired:
-            errors.append(f"additive Wave28 four-state-control standalone verifier timed out: {name}")
-            dossiers.append(item)
-            continue
-        item["verifier_returncode"] = proc.returncode
-        payload: Any = None
-        try:
-            payload = json.loads(proc.stdout)
-        except (ValueError, json.JSONDecodeError) as exc:
-            errors.append(f"additive Wave28 four-state-control standalone verifier JSON parse failure: {name}: {exc}")
-        if isinstance(payload, dict):
-            item["verifier_ok"] = payload.get("ok") is True
-            item["verifier_status"] = payload.get("status")
-            if not item["verifier_ok"]:
-                errors.append(f"additive Wave28 four-state-control standalone verifier failed: {name}: {payload.get('errors', [])[:5]}")
-        else:
-            errors.append(f"additive Wave28 four-state-control standalone verifier produced no JSON object: {name}")
-        item["ok"] = bool(item["hash_matches"] and item["verifier_ok"] and proc.returncode == 0)
-        dossiers.append(item)
-    return {
-        "schema": "reversible-iris-color-change/wave-receipt-additive-wave28-four-state-control-verification/1",
-        "ok": len(errors) == 0,
-        "dossiers": dossiers,
-        "receipt_hashes": receipt_hashes,
-        "errors": errors,
-    }
+
+    return _run_additive_verifier_lane(
+        analysis_dir, repo_root,
+        specs=ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS,
+        label="additive Wave28 four-state-control",
+        schema="reversible-iris-color-change/wave-receipt-additive-wave28-four-state-control-verification/1",
+        timeout_seconds=timeout_seconds,
+        receipt_validator=_validate_receipt,
+        command_builder=_build_cmd,
+    )
 
 
 def verify_additive_wave29_native_recognition_audit(
@@ -1475,110 +1503,68 @@ def verify_additive_wave29_native_recognition_audit(
     *,
     timeout_seconds: int = 1800,
 ) -> dict[str, Any]:
-    analysis_dir, repo_root = analysis_dir.resolve(), repo_root.resolve()
-    errors: list[str] = []
-    dossiers: list[dict[str, Any]] = []
-    receipt_hashes: dict[str, str] = {}
-    for spec in ADDITIVE_WAVE29_NATIVE_RECOGNITION_AUDIT_SPECS:
-        name = spec["name"]
-        dossier_path = (analysis_dir / spec["run"]).resolve()
-        receipt_path = dossier_path / "receipt.json"
-        verifier_path = analysis_dir / spec["verifier"]
-        expected = spec["receipt_sha256"]
-        item: dict[str, Any] = {
-            "name": name,
-            "run": spec["run"],
-            "receipt": f"analysis/{spec['run']}/receipt.json",
-            "verifier": f"analysis/{spec['verifier']}",
-            "expected_receipt_sha256": expected,
-            "receipt_sha256": None,
-            "hash_matches": False,
-            "verifier_returncode": None,
-            "verifier_ok": False,
-            "verifier_status": None,
-            "verifier_wave": None,
-            "verifier_receipt_sha256": None,
-            "ok": False,
-        }
-        if not receipt_path.is_file():
-            errors.append(f"additive Wave29 native-recognition audit receipt missing: {name}: {receipt_path}")
-            dossiers.append(item)
-            continue
-        actual = sha256_file(receipt_path)
-        item["receipt_sha256"] = actual
-        receipt_hashes[name] = actual
-        item["hash_matches"] = actual == expected
-        if not item["hash_matches"]:
-            errors.append(f"additive Wave29 native-recognition audit receipt SHA-256 mismatch: {name} (expected {expected}, got {actual})")
-        try:
-            receipt = _load_strict_json(receipt_path)
-        except Exception as exc:
-            errors.append(f"additive Wave29 native-recognition audit receipt parse failure: {name}: {exc}")
-            dossiers.append(item)
-            continue
+    def _validate_receipt(dossier_path: Path, receipt: Any, item: dict[str, Any], errors: list[str]) -> bool:
+        ok = True
         if receipt.get("schema") != WAVE29_NATIVE_RECOGNITION_AUDIT_RECEIPT_SCHEMA:
             errors.append(f"additive Wave29 native-recognition audit receipt schema drift: {receipt.get('schema')}")
+            ok = False
         if receipt.get("wave") != 29:
             errors.append(f"additive Wave29 native-recognition audit receipt wave drift: {receipt.get('wave')}")
+            ok = False
         if receipt.get("status") != "audit_complete_no_action":
             errors.append(f"additive Wave29 native-recognition audit unexpected status: {receipt.get('status')}")
-        for claim_key in ("native_gate_cleared", "candidate_promotion_allowed", "network_access", "colab_allowed", "docking_executed", "new_coordinates_generated", "new_structures_written", "protonated_structures_generated", "water_structures_generated"):
+            ok = False
+        for claim_key in (
+            "native_gate_cleared", "candidate_promotion_allowed", "network_access",
+            "colab_allowed", "docking_executed", "new_coordinates_generated",
+            "new_structures_written", "protonated_structures_generated", "water_structures_generated",
+        ):
             if receipt.get("claims", {}).get(claim_key) is not False:
                 errors.append(f"additive Wave29 native-recognition audit claim must be false: {claim_key}")
+                ok = False
         if receipt.get("claims", {}).get("candidate_runs") != 0:
             errors.append("additive Wave29 native-recognition audit candidate_runs must be zero")
+            ok = False
         if receipt.get("claims", {}).get("distance_contacts_are_not_hbond_validation") is not True:
             errors.append("additive Wave29 native-recognition audit must retain the distance-contact boundary")
+            ok = False
         if receipt.get("claims", {}).get("required_wording") != "Distance contacts are not H-bond validation.":
             errors.append("additive Wave29 native-recognition audit required wording drift")
-        if not verifier_path.is_file():
-            errors.append(f"additive Wave29 native-recognition audit standalone verifier missing: {name}: {verifier_path}")
-            dossiers.append(item)
-            continue
-        command = [
-            sys.executable, "-B", str(verifier_path), "--repo-root", str(repo_root),
+            ok = False
+        return ok
+
+    def _build_cmd(verifier_path: Path, dossier_path: Path, root: Path, expected: str, item: dict[str, Any]) -> list[str]:
+        return [
+            sys.executable, "-B", str(verifier_path), "--repo-root", str(root),
             "--dossier", str(dossier_path), "--offline", "--receipt-sha256", expected, "--json",
         ]
-        try:
-            proc = subprocess.run(command, cwd=repo_root, capture_output=True, text=True, timeout=timeout_seconds, check=False)
-        except subprocess.TimeoutExpired:
-            errors.append(f"additive Wave29 native-recognition audit standalone verifier timed out: {name}")
-            dossiers.append(item)
-            continue
-        item["verifier_returncode"] = proc.returncode
-        payload: Any = None
-        try:
-            payload = json.loads(proc.stdout)
-        except (ValueError, json.JSONDecodeError) as exc:
-            errors.append(f"additive Wave29 native-recognition audit standalone verifier JSON parse failure: {name}: {exc}")
-        if isinstance(payload, dict):
-            item["verifier_ok"] = payload.get("ok") is True
-            item["verifier_status"] = payload.get("status")
-            item["verifier_wave"] = payload.get("wave")
-            item["verifier_receipt_sha256"] = payload.get("receipt_sha256")
-            if not item["verifier_ok"]:
-                errors.append(f"additive Wave29 native-recognition audit standalone verifier failed: {name}: {payload.get('errors', [])[:5]}")
-            if item["verifier_status"] != "verified":
-                errors.append(f"additive Wave29 native-recognition audit standalone verifier status drift: {name}: {item['verifier_status']}")
-            if item["verifier_wave"] != 29:
-                errors.append(f"additive Wave29 native-recognition audit standalone verifier wave drift: {name}: {item['verifier_wave']}")
-            if item["verifier_receipt_sha256"] != expected:
-                errors.append(f"additive Wave29 native-recognition audit standalone verifier receipt identity drift: {name}: {item['verifier_receipt_sha256']}")
-        else:
-            errors.append(f"additive Wave29 native-recognition audit standalone verifier produced no JSON object: {name}")
-        item["ok"] = bool(
-            item["hash_matches"] and item["verifier_ok"] and item["verifier_status"] == "verified"
-            and item["verifier_wave"] == 29 and item["verifier_receipt_sha256"] == expected
-            and proc.returncode == 0
-        )
-        dossiers.append(item)
-    return {
-        "schema": "reversible-iris-color-change/wave-receipt-additive-wave29-native-recognition-audit-verification/1",
-        "ok": len(errors) == 0,
-        "dossiers": dossiers,
-        "receipt_hashes": receipt_hashes,
-        "errors": errors,
-    }
+
+    def _validate_payload(payload: dict[str, Any], expected: str, name: str, item: dict[str, Any], errors: list[str]) -> bool:
+        ok = True
+        item["verifier_wave"] = payload.get("wave")
+        item["verifier_receipt_sha256"] = payload.get("receipt_sha256")
+        if item["verifier_status"] != "verified":
+            errors.append(f"additive Wave29 native-recognition audit standalone verifier status drift: {name}: {item['verifier_status']}")
+            ok = False
+        if item["verifier_wave"] != 29:
+            errors.append(f"additive Wave29 native-recognition audit standalone verifier wave drift: {name}: {item['verifier_wave']}")
+            ok = False
+        if item["verifier_receipt_sha256"] != expected:
+            errors.append(f"additive Wave29 native-recognition audit standalone verifier receipt identity drift: {name}: {item['verifier_receipt_sha256']}")
+            ok = False
+        return ok
+
+    return _run_additive_verifier_lane(
+        analysis_dir, repo_root,
+        specs=ADDITIVE_WAVE29_NATIVE_RECOGNITION_AUDIT_SPECS,
+        label="additive Wave29 native-recognition audit",
+        schema="reversible-iris-color-change/wave-receipt-additive-wave29-native-recognition-audit-verification/1",
+        timeout_seconds=timeout_seconds,
+        receipt_validator=_validate_receipt,
+        command_builder=_build_cmd,
+        payload_validator=_validate_payload,
+        initial_item_fields={"verifier_wave": None, "verifier_receipt_sha256": None},
+    )
 
 
 def verify_all_wave_receipts(
@@ -1641,6 +1627,8 @@ def verify_all_wave_receipts(
             or any((analysis_dir / spec["run"] / "receipt.json").is_file()
                    for spec in ADDITIVE_WAVE25_REVERSAL_POWER_SPECS)
             or any((analysis_dir / spec["run"] / "receipt.json").is_file()
+                   for spec in ADDITIVE_WAVE26_PROGRAM_COST_PLANNING_SPECS)
+            or any((analysis_dir / spec["run"] / "receipt.json").is_file()
                    for spec in ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS)
             or any((analysis_dir / spec["run"] / "receipt.json").is_file()
                    for spec in ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS)
@@ -1657,6 +1645,7 @@ def verify_all_wave_receipts(
     additive_wave23_report: dict[str, Any] | None = None
     additive_wave24_report: dict[str, Any] | None = None
     additive_wave25_report: dict[str, Any] | None = None
+    additive_wave26_report: dict[str, Any] | None = None
     additive_wave27_report: dict[str, Any] | None = None
     additive_wave28_report: dict[str, Any] | None = None
     additive_wave29_report: dict[str, Any] | None = None
@@ -1681,6 +1670,8 @@ def verify_all_wave_receipts(
         errors.extend(additive_wave24_report["errors"])
         additive_wave25_report = verify_additive_wave25_reversal_power(analysis_dir, repo_root)
         errors.extend(additive_wave25_report["errors"])
+        additive_wave26_report = verify_additive_wave26_program_cost_planning(analysis_dir, repo_root)
+        errors.extend(additive_wave26_report["errors"])
         additive_wave27_report = verify_additive_wave27_native_control(analysis_dir, repo_root)
         errors.extend(additive_wave27_report["errors"])
         additive_wave28_report = verify_additive_wave28_four_state_control(analysis_dir, repo_root)
@@ -1708,6 +1699,7 @@ def verify_all_wave_receipts(
             "additive_wave23_assay_readiness_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE23_ASSAY_READINESS_SPECS],
             "additive_wave24_prior_art_receipts": [f"{spec['dossier']}/receipt.json" for spec in ADDITIVE_WAVE24_PRIOR_ART_SPECS],
             "additive_wave25_reversal_power_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE25_REVERSAL_POWER_SPECS],
+            "additive_wave26_program_cost_planning_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE26_PROGRAM_COST_PLANNING_SPECS],
             "additive_wave27_native_control_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS],
             "additive_wave28_four_state_control_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS],
             "additive_wave29_native_recognition_audit_receipts": [f"analysis/{spec['run']}/receipt.json" for spec in ADDITIVE_WAVE29_NATIVE_RECOGNITION_AUDIT_SPECS],
@@ -1726,6 +1718,9 @@ def verify_all_wave_receipts(
         ],
         "historical_wave25_reversal_power_excluded_from_legacy_counters": [
             spec["run"] for spec in ADDITIVE_WAVE25_REVERSAL_POWER_SPECS
+        ],
+        "historical_wave26_program_cost_planning_excluded_from_legacy_counters": [
+            spec["run"] for spec in ADDITIVE_WAVE26_PROGRAM_COST_PLANNING_SPECS
         ],
         "historical_wave27_native_control_excluded_from_legacy_counters": [
             spec["run"] for spec in ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS
@@ -1747,6 +1742,7 @@ def verify_all_wave_receipts(
         "additive_wave23_assay_readiness": additive_wave23_report,
         "additive_wave24_prior_art": additive_wave24_report,
         "additive_wave25_reversal_power": additive_wave25_report,
+        "additive_wave26_program_cost_planning": additive_wave26_report,
         "additive_wave27_native_control": additive_wave27_report,
         "additive_wave28_four_state_control": additive_wave28_report,
         "additive_wave29_native_recognition_audit": additive_wave29_report,
