@@ -1,0 +1,3402 @@
+{
+  "base_commit": "1402bfd5a255f586adbc3771c4ab46b16b7b4cf5",
+  "blockers": {
+    "acceptance_passed": false,
+    "all_19_blockers_unresolved": true,
+    "bace1_a157_168_included_in_19": true,
+    "blocker_count": 19,
+    "blockers": [
+      {
+        "chain": "A",
+        "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+        "pdb_id": "7D2V",
+        "range": "A157-168",
+        "target": "BACE1"
+      },
+      {
+        "chain": "A",
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D2V",
+        "residue_id": "A:GLN:73",
+        "target": "BACE1"
+      },
+      {
+        "chain": "A",
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D2V",
+        "residue_id": "A:GLU:310",
+        "target": "BACE1"
+      },
+      {
+        "chain": "A",
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D2V",
+        "residue_id": "A:LYS:9",
+        "target": "BACE1"
+      },
+      {
+        "chain": "A",
+        "code": "OTHER_ALTLOC_COHERENCE_UNRESOLVED",
+        "pdb_id": "7D5B",
+        "residue_ids": [
+          "A:ARG:307",
+          "A:GLN:320",
+          "A:GLN:44",
+          "A:GLU:33",
+          "A:GLU:373",
+          "A:ILE:36",
+          "A:MET:168",
+          "A:SER:110",
+          "A:SER:148",
+          "A:SER:265",
+          "A:THR:141",
+          "A:THR:158",
+          "A:VAL:101"
+        ],
+        "target": "BACE2"
+      },
+      {
+        "chain": "A",
+        "code": "PARTIAL_OCCUPANCY_WATERS_NOT_ADMITTED",
+        "pdb_id": "7D5B",
+        "target": "BACE2",
+        "water_ids": [
+          "A:HOH:501:O:blank",
+          "A:HOH:636:O:blank",
+          "A:HOH:684:O:blank",
+          "A:HOH:702:O:blank",
+          "A:HOH:756:O:blank",
+          "A:HOH:779:O:blank",
+          "A:HOH:798:O:blank",
+          "A:HOH:800:O:blank",
+          "A:HOH:801:O:blank",
+          "A:HOH:807:O:blank",
+          "A:HOH:821:O:blank",
+          "A:HOH:850:O:blank",
+          "A:HOH:854:O:blank"
+        ]
+      },
+      {
+        "chain": "A",
+        "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+        "pdb_id": "7D5B",
+        "range": "A176-182",
+        "target": "BACE2"
+      },
+      {
+        "chain": "A",
+        "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+        "pdb_id": "7D5B",
+        "range": "A286-287",
+        "target": "BACE2"
+      },
+      {
+        "chain": "A",
+        "code": "INTERNAL_CHAIN_GAP_NO_CONSERVATIVE_ENVELOPE",
+        "pdb_id": "7D5B",
+        "range": "A323-329",
+        "target": "BACE2"
+      },
+      {
+        "chain": "A",
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "residue_id": "A:ARG:28",
+        "target": "BACE2"
+      },
+      {
+        "chain": "A",
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "residue_id": "A:GLN:89",
+        "target": "BACE2"
+      },
+      {
+        "chain": "A",
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "residue_id": "A:GLU:122",
+        "target": "BACE2"
+      },
+      {
+        "altlocs": [
+          "A",
+          "B"
+        ],
+        "chain": "A",
+        "code": "NATIVE_CONTACT_ALTLOC_STATE_UNRESOLVED",
+        "pdb_id": "7D5B",
+        "residue_id": "A:ILE:134",
+        "target": "BACE2"
+      },
+      {
+        "chain": "A",
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "residue_id": "A:LEU:126",
+        "target": "BACE2"
+      },
+      {
+        "chain": "A",
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "residue_id": "A:LYS:130",
+        "target": "BACE2"
+      },
+      {
+        "chain": "A",
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "residue_id": "A:LYS:86",
+        "target": "BACE2"
+      },
+      {
+        "altlocs": [
+          "A",
+          "B"
+        ],
+        "chain": "A",
+        "code": "NATIVE_CONTACT_ALTLOC_STATE_UNRESOLVED",
+        "pdb_id": "7D5B",
+        "residue_id": "A:THR:245",
+        "target": "BACE2"
+      },
+      {
+        "chain": "A",
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "residue_id": "A:THR:340",
+        "target": "BACE2"
+      },
+      {
+        "chain": "A",
+        "code": "CONTROL_REGION_PARTIAL_HEAVY_ATOMS",
+        "pdb_id": "7D5B",
+        "residue_id": "A:TYR:63",
+        "target": "BACE2"
+      }
+    ],
+    "diagnostic_repair_included_as_independent_blocker": false,
+    "independent_structural_blocker_count": 19,
+    "source": "analysis/bace-receptor-state-policy-run-2026-12-16/blockers.json",
+    "status": "PREPARATION_BLOCKED",
+    "unresolved_blocker_count": 19
+  },
+  "claims": {
+    "all_19_blockers_unresolved": true,
+    "attribution_distances_are_gate": false,
+    "bace1_per_atom_repair_claim": false,
+    "candidate_promotion_allowed": false,
+    "candidate_runs": 0,
+    "colab_allowed": false,
+    "contact_gate_relaxed": false,
+    "contact_gate_used_as_hbond_validation": false,
+    "distance_contact_proves_donor_acceptor_hbond": false,
+    "distance_contacts_are_not_hbond_validation": true,
+    "docking_executed": false,
+    "dossier_coordinate_arrays": false,
+    "existing_2A_rmsd_plus_six_4A_contact_gate_preserved": true,
+    "historical_dossiers_modified": false,
+    "native_gate_cleared": false,
+    "network_access": false,
+    "new_coordinates_generated": false,
+    "new_structures_written": false,
+    "no_new_coordinates_structures_protonation_waters_candidates": true,
+    "notebook_pins_modified": false,
+    "protonated_structures_generated": false,
+    "raw_deposited_frame_no_alignment": true,
+    "required_wording": "Distance contacts are not H-bond validation.",
+    "three_unknown_gaps_preserved": true,
+    "thresholds_clash_labels_pass_fail_filtering_ranking_emitted_for_modes": false,
+    "water_structures_generated": false,
+    "wave28_source_modified": false
+  },
+  "flags": {
+    "candidate_promotion_allowed": false,
+    "candidate_runs": 0,
+    "colab_allowed": false,
+    "docking_executed": false,
+    "native_gate_cleared": false,
+    "network_access": false,
+    "new_coordinates_generated": false,
+    "new_structures_written": false,
+    "protonated_structures_generated": false,
+    "water_structures_generated": false
+  },
+  "gap_noninterference": {
+    "all_three_gaps_remain_UNKNOWN": true,
+    "atom_anchor_bound_count": 208,
+    "attached_hydrogen_count": 97,
+    "certified_gap_count": 0,
+    "gap_count": 3,
+    "gaps": [
+      {
+        "attached_hydrogen_count": 39,
+        "classification": "UNKNOWN",
+        "heavy_atom_count": 40,
+        "range": "A176-182",
+        "sequence": "PVAGSGT",
+        "unresolved_control": true
+      },
+      {
+        "attached_hydrogen_count": 12,
+        "classification": "UNKNOWN",
+        "heavy_atom_count": 15,
+        "range": "A286-287",
+        "sequence": "SE",
+        "unresolved_control": false
+      },
+      {
+        "attached_hydrogen_count": 46,
+        "classification": "UNKNOWN",
+        "heavy_atom_count": 49,
+        "range": "A323-329",
+        "sequence": "MGAGLNY",
+        "unresolved_control": true
+      }
+    ],
+    "heavy_atom_count": 104,
+    "residue_count": 16,
+    "source": "analysis/bace2-raw-state-audit-run-2026-12-19/gap_noninterference.json"
+  },
+  "native_recognition": {
+    "ligand_identity": {
+      "7D2V": {
+        "N8": {
+          "charge": -0.24,
+          "explicit_h_attached_hydrogen_count": 0,
+          "explicit_h_sdf_index": 8,
+          "heavy_reference_sdf_index": 8,
+          "pdbqt_hydrogen_charges": [],
+          "pdbqt_hydrogen_serials": [],
+          "pdbqt_hydrogen_types": [],
+          "pdbqt_polar_hydrogen_count": 0,
+          "pdbqt_serial": 10,
+          "pdbqt_type": "NA"
+        },
+        "N9": {
+          "charge": -0.369,
+          "explicit_h_attached_hydrogen_count": 2,
+          "explicit_h_sdf_index": 9,
+          "heavy_reference_sdf_index": 9,
+          "pdbqt_hydrogen_charges": [
+            0.159,
+            0.159
+          ],
+          "pdbqt_hydrogen_serials": [
+            19,
+            20
+          ],
+          "pdbqt_hydrogen_types": [
+            "HD",
+            "HD"
+          ],
+          "pdbqt_polar_hydrogen_count": 2,
+          "pdbqt_serial": 16,
+          "pdbqt_type": "N"
+        },
+        "explicit_h_heavy_prefix_matches_reference_atom_order": true,
+        "explicit_h_sdf": {
+          "heavy_reference_atom_count": 28,
+          "hydrogen_count": 17,
+          "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D2V_66F_native_with_H.sdf",
+          "total_atom_count": 45
+        },
+        "heavy_atom_identity_max_abs_delta_angstrom": 0.0,
+        "native_ligand_pdbqt": {
+          "atom_count": 31,
+          "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D2V_66F_native.pdbqt",
+          "polar_hydrogen_atom_count": 3
+        },
+        "net_charge": 0.0,
+        "pdbqt_serial_to_explicit_h_sdf_index": {
+          "1": 1,
+          "10": 8,
+          "11": 5,
+          "12": 7,
+          "13": 11,
+          "14": 6,
+          "15": 12,
+          "16": 9,
+          "17": 3,
+          "18": 10,
+          "19": 34,
+          "2": 13,
+          "20": 35,
+          "21": 19,
+          "22": 26,
+          "23": 27,
+          "24": 42,
+          "25": 24,
+          "26": 23,
+          "27": 25,
+          "28": 22,
+          "29": 20,
+          "3": 14,
+          "30": 21,
+          "31": 28,
+          "4": 15,
+          "5": 16,
+          "6": 17,
+          "7": 18,
+          "8": 2,
+          "9": 4
+        },
+        "pdbqt_serial_to_heavy_reference_sdf_index": {
+          "1": 1,
+          "10": 8,
+          "11": 5,
+          "12": 7,
+          "13": 11,
+          "14": 6,
+          "15": 12,
+          "16": 9,
+          "17": 3,
+          "18": 10,
+          "2": 13,
+          "21": 19,
+          "22": 26,
+          "23": 27,
+          "25": 24,
+          "26": 23,
+          "27": 25,
+          "28": 22,
+          "29": 20,
+          "3": 14,
+          "30": 21,
+          "31": 28,
+          "4": 15,
+          "5": 16,
+          "6": 17,
+          "7": 18,
+          "8": 2,
+          "9": 4
+        },
+        "reference_sdf": {
+          "heavy_atom_count": 28,
+          "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D2V_66F.sdf"
+        },
+        "third_polar_hydrogen": {
+          "charge": 0.17,
+          "explicit_h_parent_sdf_index": 19,
+          "explicit_h_sdf_index": 42,
+          "parent_heavy_reference_sdf_index": 19,
+          "pdbqt_serial": 24,
+          "pdbqt_type": "HD"
+        }
+      },
+      "7D5B": {
+        "N8": {
+          "charge": -0.24,
+          "explicit_h_attached_hydrogen_count": 0,
+          "explicit_h_sdf_index": 8,
+          "heavy_reference_sdf_index": 8,
+          "pdbqt_hydrogen_charges": [],
+          "pdbqt_hydrogen_serials": [],
+          "pdbqt_hydrogen_types": [],
+          "pdbqt_polar_hydrogen_count": 0,
+          "pdbqt_serial": 10,
+          "pdbqt_type": "NA"
+        },
+        "N9": {
+          "charge": -0.369,
+          "explicit_h_attached_hydrogen_count": 2,
+          "explicit_h_sdf_index": 9,
+          "heavy_reference_sdf_index": 9,
+          "pdbqt_hydrogen_charges": [
+            0.159,
+            0.159
+          ],
+          "pdbqt_hydrogen_serials": [
+            19,
+            20
+          ],
+          "pdbqt_hydrogen_types": [
+            "HD",
+            "HD"
+          ],
+          "pdbqt_polar_hydrogen_count": 2,
+          "pdbqt_serial": 16,
+          "pdbqt_type": "N"
+        },
+        "explicit_h_heavy_prefix_matches_reference_atom_order": true,
+        "explicit_h_sdf": {
+          "heavy_reference_atom_count": 28,
+          "hydrogen_count": 17,
+          "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D5B_66F_native_with_H.sdf",
+          "total_atom_count": 45
+        },
+        "heavy_atom_identity_max_abs_delta_angstrom": 0.0,
+        "native_ligand_pdbqt": {
+          "atom_count": 31,
+          "path": "analysis/bace-verubecestat-redocking-run-2026-12-15/prepared_ligand/7D5B_66F_native.pdbqt",
+          "polar_hydrogen_atom_count": 3
+        },
+        "net_charge": 0.0,
+        "pdbqt_serial_to_explicit_h_sdf_index": {
+          "1": 1,
+          "10": 8,
+          "11": 5,
+          "12": 7,
+          "13": 11,
+          "14": 6,
+          "15": 12,
+          "16": 9,
+          "17": 3,
+          "18": 10,
+          "19": 34,
+          "2": 13,
+          "20": 35,
+          "21": 19,
+          "22": 26,
+          "23": 27,
+          "24": 42,
+          "25": 24,
+          "26": 23,
+          "27": 25,
+          "28": 22,
+          "29": 20,
+          "3": 14,
+          "30": 21,
+          "31": 28,
+          "4": 15,
+          "5": 16,
+          "6": 17,
+          "7": 18,
+          "8": 2,
+          "9": 4
+        },
+        "pdbqt_serial_to_heavy_reference_sdf_index": {
+          "1": 1,
+          "10": 8,
+          "11": 5,
+          "12": 7,
+          "13": 11,
+          "14": 6,
+          "15": 12,
+          "16": 9,
+          "17": 3,
+          "18": 10,
+          "2": 13,
+          "21": 19,
+          "22": 26,
+          "23": 27,
+          "25": 24,
+          "26": 23,
+          "27": 25,
+          "28": 22,
+          "29": 20,
+          "3": 14,
+          "30": 21,
+          "31": 28,
+          "4": 15,
+          "5": 16,
+          "6": 17,
+          "7": 18,
+          "8": 2,
+          "9": 4
+        },
+        "reference_sdf": {
+          "heavy_atom_count": 28,
+          "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.sdf"
+        },
+        "third_polar_hydrogen": {
+          "charge": 0.17,
+          "explicit_h_parent_sdf_index": 19,
+          "explicit_h_sdf_index": 42,
+          "parent_heavy_reference_sdf_index": 19,
+          "pdbqt_serial": 24,
+          "pdbqt_type": "HD"
+        }
+      }
+    },
+    "mode_water_diagnostics": {
+      "atom_order": "heavy reference SDF index ascending",
+      "clash_labels_emitted": false,
+      "distance_contacts_are_not_hbond_validation": true,
+      "distance_decimals": 6,
+      "filtering_performed": false,
+      "mode_order": "seed ascending then mode_index ascending",
+      "pass_fail_emitted": false,
+      "ranking_performed": false,
+      "run_count": 20,
+      "runs": [
+        {
+          "log_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk1/logs/7D2V_seed20261215.log",
+          "log_sha256": "f0420c83b61fb3e6eaeacfa47134f12c403552e5248a0e3def8d34169835cd8c",
+          "mode_count": 77,
+          "pose_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk1/poses/7D2V_seed20261215_poses.pdbqt",
+          "pose_sha256": "9b5370b6cb296f9ea614e713e1d3b1e33409f1e68daab8a0abca406a25738ee5",
+          "seed": 20261215,
+          "state": "AA",
+          "target": "7D2V"
+        },
+        {
+          "log_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk1/logs/7D2V_seed20261216.log",
+          "log_sha256": "80f9e9b7d8ee9b3519f7108bcaec7726653466773fb55d89709cacb0c411bf9b",
+          "mode_count": 76,
+          "pose_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk1/poses/7D2V_seed20261216_poses.pdbqt",
+          "pose_sha256": "528696674ee871e086bc37f102cbf2f7876c9fac15823ff08a400a2d475c2d92",
+          "seed": 20261216,
+          "state": "AA",
+          "target": "7D2V"
+        },
+        {
+          "log_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk2/logs/7D2V_seed20261217.log",
+          "log_sha256": "c0ef4b132e4975dbaec54702d1705f4e75f7b29465347b160799f98062bd1d02",
+          "mode_count": 80,
+          "pose_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk2/poses/7D2V_seed20261217_poses.pdbqt",
+          "pose_sha256": "97a1edbb78c968a9b7c400e13ea127d5a629d8241dad420af8dbb732752b7e88",
+          "seed": 20261217,
+          "state": "AA",
+          "target": "7D2V"
+        },
+        {
+          "log_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk2/logs/7D2V_seed20261218.log",
+          "log_sha256": "120e3071f158718a0cd689dbd0866771b262a893570fb6f8c7c9240d0ae5cf19",
+          "mode_count": 77,
+          "pose_path": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk2/poses/7D2V_seed20261218_poses.pdbqt",
+          "pose_sha256": "fa782404c3d769cbf3a9a11dee012ffe8723f9db72e65466a58bd5c2894d19ae",
+          "seed": 20261218,
+          "state": "AA",
+          "target": "7D2V"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261215/7D5B_seed20261215.log",
+          "log_sha256": "4604b6f971c38a917762b2b5b001a151136c28963b30f50fc77a9ba585166d67",
+          "mode_count": 80,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261215/7D5B_seed20261215_poses.pdbqt",
+          "pose_sha256": "3e0b5a043c8e3e98cacec83fc0ca8b2d48a6efcc1faa08ef31dff7f88f1e8324",
+          "seed": 20261215,
+          "state": "AA",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261216/7D5B_seed20261216.log",
+          "log_sha256": "2e2a2afc82424f49c0f4dce02cb0997b07ee7e9e8127a1a05c5dbd6bcde2cae4",
+          "mode_count": 76,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261216/7D5B_seed20261216_poses.pdbqt",
+          "pose_sha256": "7a9dc541ba6e372858d643fcb7592180ea34fe7cdc74d7218f9cbb01e134a999",
+          "seed": 20261216,
+          "state": "AA",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261217/7D5B_seed20261217.log",
+          "log_sha256": "985b688b11c43a8591ffbeefd8b2fc329db1ef6dca8d00a3d199089bf12598c1",
+          "mode_count": 78,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261217/7D5B_seed20261217_poses.pdbqt",
+          "pose_sha256": "d3e70c61c6c108bf3de2837c314943f1f3e75e86870c33db4c7c08154857fbc5",
+          "seed": 20261217,
+          "state": "AA",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261218/7D5B_seed20261218.log",
+          "log_sha256": "3416043e83560ba81cd16c85e804f0491c6b82092b880155b7c3fb62413d19a1",
+          "mode_count": 77,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261218/7D5B_seed20261218_poses.pdbqt",
+          "pose_sha256": "67dadaa14503ac1fae69e28a20db8fe8530237168feca8e4a6d5b8956ffde1c0",
+          "seed": 20261218,
+          "state": "AA",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AB/seed20261215/7D5B_AB_seed20261215.log",
+          "log_sha256": "0e615c7f56392c42be12f088bbe39d7e3acbb3e48955178353e8942e370ff1b6",
+          "mode_count": 78,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AB/seed20261215/7D5B_AB_seed20261215_poses.pdbqt",
+          "pose_sha256": "2e4c18dc53cfcaac939f60c972c488fbd99a9424de414c97cea07d19ebf122a9",
+          "seed": 20261215,
+          "state": "AB",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AB/seed20261216/7D5B_AB_seed20261216.log",
+          "log_sha256": "189fff112594ea8f5e17652eb64ba7b9706bb06057fd45c7f7bce4e743b8853d",
+          "mode_count": 77,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AB/seed20261216/7D5B_AB_seed20261216_poses.pdbqt",
+          "pose_sha256": "baf50bcbea20f6f2c362fc3bee6f26ee9b4d0a03aa1716f38baf6964b59e9c24",
+          "seed": 20261216,
+          "state": "AB",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AB/seed20261217/7D5B_AB_seed20261217.log",
+          "log_sha256": "f1f1bbe83198a1a986df7196e4f18ea34e053d33be26e79e358143bd4a8c1f64",
+          "mode_count": 77,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AB/seed20261217/7D5B_AB_seed20261217_poses.pdbqt",
+          "pose_sha256": "b585db6c17e8dad90805d560cb06741a5d10297a199d4c9cbd694223a766fe39",
+          "seed": 20261217,
+          "state": "AB",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AB/seed20261218/7D5B_AB_seed20261218.log",
+          "log_sha256": "a699d2082fbe2d6a55d488b678580f7cb4a44bfad85534610186f5c3353a8308",
+          "mode_count": 77,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AB/seed20261218/7D5B_AB_seed20261218_poses.pdbqt",
+          "pose_sha256": "827d0ac85bb89aefbd7bfeb3887d6e52008db81ea04459931fce27f06208b027",
+          "seed": 20261218,
+          "state": "AB",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BA/seed20261215/7D5B_BA_seed20261215.log",
+          "log_sha256": "ade28c1f92f163a93492c2cb7fdad4b32c358b1b322a1420ff6fe8a78185e88b",
+          "mode_count": 77,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BA/seed20261215/7D5B_BA_seed20261215_poses.pdbqt",
+          "pose_sha256": "85d8c6a4c3419cd73db0246d8f26fd32db8067dd09e78ebbd8fd384cbb6d4c80",
+          "seed": 20261215,
+          "state": "BA",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BA/seed20261216/7D5B_BA_seed20261216.log",
+          "log_sha256": "a2c9453669679d2d9a63f626626aa281d38896997ba040fc7c9a60e269a0cbf2",
+          "mode_count": 78,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BA/seed20261216/7D5B_BA_seed20261216_poses.pdbqt",
+          "pose_sha256": "8cf75d77ca6f120cfb63e458ad9becbb72428a46f7b955d9d09c5c2b8fa86f98",
+          "seed": 20261216,
+          "state": "BA",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BA/seed20261217/7D5B_BA_seed20261217.log",
+          "log_sha256": "79a74a2de8c62e5d9cc1103eda43f7117491cb70abbd4a92c217f47dc5d765bf",
+          "mode_count": 76,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BA/seed20261217/7D5B_BA_seed20261217_poses.pdbqt",
+          "pose_sha256": "6cd7a962ac3d278f62b8c55abe2ce7930407d3edd4ff1f0eaae35027de84906c",
+          "seed": 20261217,
+          "state": "BA",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BA/seed20261218/7D5B_BA_seed20261218.log",
+          "log_sha256": "c49968f7311c59e077f85a90af9d0421e9b94f9e0c2cb94e205e718c9e223d52",
+          "mode_count": 73,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BA/seed20261218/7D5B_BA_seed20261218_poses.pdbqt",
+          "pose_sha256": "31e7701a22d94ffd8ccfe6d5d88c2bb8a230a9018f96d10235e385ce86767dac",
+          "seed": 20261218,
+          "state": "BA",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BB/seed20261215/7D5B_BB_seed20261215.log",
+          "log_sha256": "3a34c3d79ab7d5e1ad298d027f1620b0f98fdfe01ba9df86f10a350b2f114e07",
+          "mode_count": 77,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BB/seed20261215/7D5B_BB_seed20261215_poses.pdbqt",
+          "pose_sha256": "0b9c830229aaef2647a51211bf3f784d068282b5ae213485ea3b1f7a4d2d646d",
+          "seed": 20261215,
+          "state": "BB",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BB/seed20261216/7D5B_BB_seed20261216.log",
+          "log_sha256": "fe15a94fb90675f6f7634fdb7328e2a715e4cbf3fee8f2f71b9d5e0a2e814690",
+          "mode_count": 75,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BB/seed20261216/7D5B_BB_seed20261216_poses.pdbqt",
+          "pose_sha256": "1f40149965a74dd692db8ae2d884753fb3f6153157f2be3d5c29d392b32932f0",
+          "seed": 20261216,
+          "state": "BB",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BB/seed20261217/7D5B_BB_seed20261217.log",
+          "log_sha256": "56e93673a08de99f31db3306002cc9c1f0842b3e03c88d625fbe9b86246ddcd0",
+          "mode_count": 77,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BB/seed20261217/7D5B_BB_seed20261217_poses.pdbqt",
+          "pose_sha256": "f15a95bdd0cc0246d6702461a6e390b863dd4836a840ba0a8d24175863f313bf",
+          "seed": 20261217,
+          "state": "BB",
+          "target": "7D5B"
+        },
+        {
+          "log_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BB/seed20261218/7D5B_BB_seed20261218.log",
+          "log_sha256": "c6432254189f2d474cf8820eaee30efcf38e0afd21f09d6e941260c5b647e744",
+          "mode_count": 77,
+          "pose_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/BB/seed20261218/7D5B_BB_seed20261218_poses.pdbqt",
+          "pose_sha256": "bc811c49f44e03c521dbba4cf41d0498e2778c1f34c2c0788b8d22308af7466c",
+          "seed": 20261218,
+          "state": "BB",
+          "target": "7D5B"
+        }
+      ],
+      "target_counts": {
+        "7D2V": 310,
+        "7D5B": 1230
+      },
+      "target_state_counts": {
+        "7D2V": {
+          "AA": 310
+        },
+        "7D5B": {
+          "AA": 311,
+          "AB": 309,
+          "BA": 304,
+          "BB": 306
+        }
+      },
+      "thresholds_emitted": false,
+      "tie_break": "minimum (distance, water resseq, ligand heavy-reference SDF index) ascending",
+      "total_unique_modes": 1540,
+      "water_order": "numeric resseq ascending",
+      "wave27_bace2_aa_alias": {
+        "alias_runs": [
+          {
+            "byte_identical": true,
+            "log_sha256": "4604b6f971c38a917762b2b5b001a151136c28963b30f50fc77a9ba585166d67",
+            "mode_count": 80,
+            "pose_sha256": "3e0b5a043c8e3e98cacec83fc0ca8b2d48a6efcc1faa08ef31dff7f88f1e8324",
+            "seed": 20261215,
+            "wave27_log": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/logs/7D5B_seed20261215.log",
+            "wave27_pose": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/poses/7D5B_seed20261215_poses.pdbqt",
+            "wave28_log": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261215/7D5B_seed20261215.log",
+            "wave28_pose": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261215/7D5B_seed20261215_poses.pdbqt"
+          },
+          {
+            "byte_identical": true,
+            "log_sha256": "2e2a2afc82424f49c0f4dce02cb0997b07ee7e9e8127a1a05c5dbd6bcde2cae4",
+            "mode_count": 76,
+            "pose_sha256": "7a9dc541ba6e372858d643fcb7592180ea34fe7cdc74d7218f9cbb01e134a999",
+            "seed": 20261216,
+            "wave27_log": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/logs/7D5B_seed20261216.log",
+            "wave27_pose": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk3/poses/7D5B_seed20261216_poses.pdbqt",
+            "wave28_log": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261216/7D5B_seed20261216.log",
+            "wave28_pose": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261216/7D5B_seed20261216_poses.pdbqt"
+          },
+          {
+            "byte_identical": true,
+            "log_sha256": "985b688b11c43a8591ffbeefd8b2fc329db1ef6dca8d00a3d199089bf12598c1",
+            "mode_count": 78,
+            "pose_sha256": "d3e70c61c6c108bf3de2837c314943f1f3e75e86870c33db4c7c08154857fbc5",
+            "seed": 20261217,
+            "wave27_log": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/logs/7D5B_seed20261217.log",
+            "wave27_pose": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/poses/7D5B_seed20261217_poses.pdbqt",
+            "wave28_log": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261217/7D5B_seed20261217.log",
+            "wave28_pose": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261217/7D5B_seed20261217_poses.pdbqt"
+          },
+          {
+            "byte_identical": true,
+            "log_sha256": "3416043e83560ba81cd16c85e804f0491c6b82092b880155b7c3fb62413d19a1",
+            "mode_count": 77,
+            "pose_sha256": "67dadaa14503ac1fae69e28a20db8fe8530237168feca8e4a6d5b8956ffde1c0",
+            "seed": 20261218,
+            "wave27_log": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/logs/7D5B_seed20261218.log",
+            "wave27_pose": "analysis/bace-wave27-native-control-run-2026-12-24/native_control/wave27_native_chunk4/poses/7D5B_seed20261218_poses.pdbqt",
+            "wave28_log": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261218/7D5B_seed20261218.log",
+            "wave28_pose": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_pose_archive/AA/seed20261218/7D5B_seed20261218_poses.pdbqt"
+          }
+        ],
+        "byte_identical_to_wave28_AA": true,
+        "duplicated": false,
+        "included_as_distinct_modes": false,
+        "modes": 311,
+        "runs": 4
+      }
+    },
+    "receptor_contact_distances": {
+      "contact_gate_relaxed": false,
+      "distance_contacts_are_not_hbond_validation": true,
+      "donor_acceptor_or_hbond_validation_performed": false,
+      "existing_2A_rmsd_plus_six_4A_contact_gate": "unchanged; not relaxed and not used as H-bond validation",
+      "required_pair_count": 6,
+      "required_wording": "Distance contacts are not H-bond validation.",
+      "states": {
+        "AA": {
+          "catalytic_contact_distances": [
+            {
+              "distance_angstrom": 3.0415,
+              "ligand_atom": "N9",
+              "receptor": "ASP:241:OD1"
+            },
+            {
+              "distance_angstrom": 2.8443,
+              "ligand_atom": "N9",
+              "receptor": "ASP:241:OD2"
+            },
+            {
+              "distance_angstrom": 3.6143,
+              "ligand_atom": "N8",
+              "receptor": "ASP:48:OD1"
+            },
+            {
+              "distance_angstrom": 2.8933,
+              "ligand_atom": "N9",
+              "receptor": "ASP:48:OD1"
+            },
+            {
+              "distance_angstrom": 2.7329,
+              "ligand_atom": "N8",
+              "receptor": "ASP:48:OD2"
+            },
+            {
+              "distance_angstrom": 3.5091,
+              "ligand_atom": "N9",
+              "receptor": "ASP:48:OD2"
+            }
+          ],
+          "contact_atoms": [
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.9969,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.548,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:48:OD1",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            },
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.6555,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.549,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:48:OD2",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            },
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.9855,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.548,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:241:OD1",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            },
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.6837,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.549,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:241:OD2",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            }
+          ],
+          "receptor_hydrogenated_pdb": {
+            "atom_count": 5644,
+            "path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/smoke/7D5B_AA_hydrogenated.pdb"
+          },
+          "receptor_pdbqt": {
+            "atom_count": 3453,
+            "heavy_atom_count": 2860,
+            "path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/smoke/7D5B_AA.pdbqt"
+          },
+          "receptor_selected_input_pdb": {
+            "heavy_atom_count": 2804,
+            "path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/smoke/7D5B_AA_selected_input.pdb"
+          },
+          "required_contact_pair_count": 6,
+          "required_contact_receptor_count": 4
+        },
+        "AB": {
+          "catalytic_contact_distances": [
+            {
+              "distance_angstrom": 3.0415,
+              "ligand_atom": "N9",
+              "receptor": "ASP:241:OD1"
+            },
+            {
+              "distance_angstrom": 2.8443,
+              "ligand_atom": "N9",
+              "receptor": "ASP:241:OD2"
+            },
+            {
+              "distance_angstrom": 3.6143,
+              "ligand_atom": "N8",
+              "receptor": "ASP:48:OD1"
+            },
+            {
+              "distance_angstrom": 2.8933,
+              "ligand_atom": "N9",
+              "receptor": "ASP:48:OD1"
+            },
+            {
+              "distance_angstrom": 2.7329,
+              "ligand_atom": "N8",
+              "receptor": "ASP:48:OD2"
+            },
+            {
+              "distance_angstrom": 3.5091,
+              "ligand_atom": "N9",
+              "receptor": "ASP:48:OD2"
+            }
+          ],
+          "contact_atoms": [
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.9969,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.548,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:48:OD1",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            },
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.6555,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.549,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:48:OD2",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            },
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.9855,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.548,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:241:OD1",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            },
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.6837,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.549,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:241:OD2",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            }
+          ],
+          "receptor_hydrogenated_pdb": {
+            "atom_count": 5644,
+            "path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/AB/7D5B_AB_hydrogenated.pdb"
+          },
+          "receptor_pdbqt": {
+            "atom_count": 3453,
+            "heavy_atom_count": 2860,
+            "path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/AB/7D5B_AB.pdbqt"
+          },
+          "receptor_selected_input_pdb": {
+            "heavy_atom_count": 2804,
+            "path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/AB/7D5B_AB_selected_input.pdb"
+          },
+          "required_contact_pair_count": 6,
+          "required_contact_receptor_count": 4
+        },
+        "BA": {
+          "catalytic_contact_distances": [
+            {
+              "distance_angstrom": 3.0415,
+              "ligand_atom": "N9",
+              "receptor": "ASP:241:OD1"
+            },
+            {
+              "distance_angstrom": 2.8443,
+              "ligand_atom": "N9",
+              "receptor": "ASP:241:OD2"
+            },
+            {
+              "distance_angstrom": 3.6143,
+              "ligand_atom": "N8",
+              "receptor": "ASP:48:OD1"
+            },
+            {
+              "distance_angstrom": 2.8933,
+              "ligand_atom": "N9",
+              "receptor": "ASP:48:OD1"
+            },
+            {
+              "distance_angstrom": 2.7329,
+              "ligand_atom": "N8",
+              "receptor": "ASP:48:OD2"
+            },
+            {
+              "distance_angstrom": 3.5091,
+              "ligand_atom": "N9",
+              "receptor": "ASP:48:OD2"
+            }
+          ],
+          "contact_atoms": [
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.9969,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.548,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:48:OD1",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            },
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.6555,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.549,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:48:OD2",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            },
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.9855,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.548,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:241:OD1",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            },
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.6837,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.549,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:241:OD2",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            }
+          ],
+          "receptor_hydrogenated_pdb": {
+            "atom_count": 5644,
+            "path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/BA/7D5B_BA_hydrogenated.pdb"
+          },
+          "receptor_pdbqt": {
+            "atom_count": 3453,
+            "heavy_atom_count": 2860,
+            "path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/BA/7D5B_BA.pdbqt"
+          },
+          "receptor_selected_input_pdb": {
+            "heavy_atom_count": 2804,
+            "path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/BA/7D5B_BA_selected_input.pdb"
+          },
+          "required_contact_pair_count": 6,
+          "required_contact_receptor_count": 4
+        },
+        "BB": {
+          "catalytic_contact_distances": [
+            {
+              "distance_angstrom": 3.0415,
+              "ligand_atom": "N9",
+              "receptor": "ASP:241:OD1"
+            },
+            {
+              "distance_angstrom": 2.8443,
+              "ligand_atom": "N9",
+              "receptor": "ASP:241:OD2"
+            },
+            {
+              "distance_angstrom": 3.6143,
+              "ligand_atom": "N8",
+              "receptor": "ASP:48:OD1"
+            },
+            {
+              "distance_angstrom": 2.8933,
+              "ligand_atom": "N9",
+              "receptor": "ASP:48:OD1"
+            },
+            {
+              "distance_angstrom": 2.7329,
+              "ligand_atom": "N8",
+              "receptor": "ASP:48:OD2"
+            },
+            {
+              "distance_angstrom": 3.5091,
+              "ligand_atom": "N9",
+              "receptor": "ASP:48:OD2"
+            }
+          ],
+          "contact_atoms": [
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.9969,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.548,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:48:OD1",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            },
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.6555,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.549,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:48:OD2",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            },
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.9855,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.548,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:241:OD1",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            },
+            {
+              "attached_hydrogen_count": 0,
+              "hydrogenated_to_pdbqt_delta_angstrom": 0.0,
+              "minimum_hydrogen_distance_angstrom": 1.6837,
+              "pdbqt_ad_type": "OA",
+              "pdbqt_charge": -0.549,
+              "pdbqt_occupancy": "1.00",
+              "preparation_origin": "deposited_selected_retained",
+              "receptor": "ASP:241:OD2",
+              "selected_to_hydrogenated_delta_angstrom": 0.0
+            }
+          ],
+          "receptor_hydrogenated_pdb": {
+            "atom_count": 5644,
+            "path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/BB/7D5B_BB_hydrogenated.pdb"
+          },
+          "receptor_pdbqt": {
+            "atom_count": 3453,
+            "heavy_atom_count": 2860,
+            "path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/BB/7D5B_BB.pdbqt"
+          },
+          "receptor_selected_input_pdb": {
+            "heavy_atom_count": 2804,
+            "path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/BB/7D5B_BB_selected_input.pdb"
+          },
+          "required_contact_pair_count": 6,
+          "required_contact_receptor_count": 4
+        }
+      },
+      "target": "7D5B",
+      "unique_required_receptor_count": 4
+    },
+    "water_recognition": {
+      "7D2V": {
+        "auth_atom_id": "O",
+        "auth_chain_selected": "A",
+        "auth_comp_id": "HOH",
+        "chain_a_water_oxygen_rows": 231,
+        "chain_d_water_oxygen_rows_excluded": 0,
+        "displacement_cutoff_angstrom": 5.0,
+        "full_occupancy_count": 231,
+        "model": 1,
+        "partial_occupancy_excluded_count": 0,
+        "raw_cif": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif",
+        "raw_cif_selection_matches_water_policy": true,
+        "selected_water_count": 9,
+        "selected_waters": [
+          {
+            "occupancy": 1.0,
+            "resseq": 601,
+            "water_id": "A:HOH:601:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 616,
+            "water_id": "A:HOH:616:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 641,
+            "water_id": "A:HOH:641:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 682,
+            "water_id": "A:HOH:682:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 698,
+            "water_id": "A:HOH:698:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 722,
+            "water_id": "A:HOH:722:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 747,
+            "water_id": "A:HOH:747:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 751,
+            "water_id": "A:HOH:751:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 765,
+            "water_id": "A:HOH:765:O:blank"
+          }
+        ],
+        "selection_rule": "raw model-1 auth-chain-A HOH O with occupancy == 1.0 and minimum O-ligand heavy-atom distance <= 5.0 A in the deposited frame",
+        "water_policy": "analysis/bace-receptor-state-policy-run-2026-12-16/water_policy.json",
+        "zero_occupancy_count": 0
+      },
+      "7D5B": {
+        "auth_atom_id": "O",
+        "auth_chain_selected": "A",
+        "auth_comp_id": "HOH",
+        "chain_a_water_oxygen_rows": 355,
+        "chain_d_water_oxygen_rows_excluded": 180,
+        "displacement_cutoff_angstrom": 5.0,
+        "full_occupancy_count": 342,
+        "model": 1,
+        "partial_occupancy_excluded_count": 13,
+        "raw_cif": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif",
+        "raw_cif_selection_matches_water_policy": true,
+        "selected_water_count": 12,
+        "selected_waters": [
+          {
+            "occupancy": 1.0,
+            "resseq": 502,
+            "water_id": "A:HOH:502:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 534,
+            "water_id": "A:HOH:534:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 560,
+            "water_id": "A:HOH:560:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 571,
+            "water_id": "A:HOH:571:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 579,
+            "water_id": "A:HOH:579:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 580,
+            "water_id": "A:HOH:580:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 587,
+            "water_id": "A:HOH:587:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 648,
+            "water_id": "A:HOH:648:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 658,
+            "water_id": "A:HOH:658:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 727,
+            "water_id": "A:HOH:727:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 793,
+            "water_id": "A:HOH:793:O:blank"
+          },
+          {
+            "occupancy": 1.0,
+            "resseq": 797,
+            "water_id": "A:HOH:797:O:blank"
+          }
+        ],
+        "selection_rule": "raw model-1 auth-chain-A HOH O with occupancy == 1.0 and minimum O-ligand heavy-atom distance <= 5.0 A in the deposited frame",
+        "water_policy": "analysis/bace-receptor-state-policy-run-2026-12-16/water_policy.json",
+        "zero_occupancy_count": 0
+      }
+    }
+  },
+  "no_actions": {
+    "candidate_promotion_allowed": false,
+    "candidate_runs": 0,
+    "colab_allowed": false,
+    "docking_executed": false,
+    "native_gate_cleared": false,
+    "network_access": false,
+    "new_coordinates_generated": false,
+    "new_structures_written": false,
+    "protonated_structures_generated": false,
+    "water_structures_generated": false
+  },
+  "policy": {
+    "path": "analysis/bace_wave29_native_recognition_audit_policy.json",
+    "sha256": "2dbd30189dfed00183398b7a69af1fffa14daa193b6b0d1b680346ce00cefd1d"
+  },
+  "preparation_attribution": {
+    "all_four_states_identical_attribution_distances": true,
+    "all_four_states_prediction_matched": true,
+    "attribution_decimals": 4,
+    "attribution_distances_are_gate": false,
+    "attribution_only_not_gate": true,
+    "bace1_per_atom_repair_claim": false,
+    "distance_contacts_are_not_hbond_validation": true,
+    "required_wording": "Distance contacts are not H-bond validation.",
+    "states": {
+      "AA": {
+        "attribution_prediction_matched": true,
+        "closest_moved": {
+          "atom": "HIS:61:CE1",
+          "distance_angstrom": 11.199,
+          "ligand_atom": "heavySDF:16",
+          "ligand_element": "C",
+          "ligand_heavy_reference_sdf_index": 16
+        },
+        "counts": {
+          "added_hydrogen": 2784,
+          "added_oxt": 1,
+          "added_oxt_identity": "PRO:397:OXT",
+          "moved_retained_heavy_gt_0.001A": 6,
+          "rebuilt_missing_heavy_excluding_oxt": 55,
+          "receptor_heavy": 2860,
+          "receptor_pdbqt_atom_count": 3453,
+          "retained_heavy": 2798,
+          "selected_heavy": 2804
+        },
+        "ledgers": {
+          "atom_origin": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/smoke/7D5B_AA_atom_origin_ledger.json",
+          "occupancy": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/smoke/7D5B_AA_occupancy_ledger.json",
+          "rebuilt_atoms": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/smoke/7D5B_AA_rebuilt_atoms_ledger.json"
+        },
+        "moved_attribution": [
+          {
+            "atom": "GLN:169:NE2",
+            "distance_angstrom": 15.2669,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLN:169:OE1",
+            "distance_angstrom": 15.3933,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "HIS:61:CD2",
+            "distance_angstrom": 12.2733,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "HIS:61:CE1",
+            "distance_angstrom": 11.199,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "HIS:61:ND1",
+            "distance_angstrom": 11.5934,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "HIS:61:NE2",
+            "distance_angstrom": 11.6213,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          }
+        ],
+        "occupancy_disclosure": {
+          "occupancy_promotion": false,
+          "occupancy_rewritten_by_preparation": true,
+          "receptor_pdbqt_unique_occupancies": [
+            "1.00"
+          ],
+          "selected_input_unique_occupancies": [
+            0.5,
+            1.0
+          ]
+        },
+        "oxt": {
+          "atom": "PRO:397:OXT",
+          "distance_angstrom": 23.7177,
+          "ligand_atom": "heavySDF:10",
+          "ligand_element": "C",
+          "ligand_heavy_reference_sdf_index": 10
+        },
+        "raw_derivation": {
+          "added_heavy": 56,
+          "added_oxt": 1,
+          "hydrogenated_heavy": 2860,
+          "hydrogenated_hydrogen": 2784,
+          "ledger_counts_match_raw_derivation": true,
+          "method": "atom-keyed coordinate comparison of selected_input.pdb, hydrogenated.pdb and receptor .pdbqt",
+          "moved_heavy_gt_0.001A": 6,
+          "moved_identity_set_matches_ledger": true,
+          "moved_threshold_angstrom": 0.001,
+          "oxt_identity": "PRO:397:OXT",
+          "oxt_identity_matches_ledger": true,
+          "pdbqt_atom": 3453,
+          "pdbqt_heavy": 2860,
+          "pdbqt_heavy_identity_set_matches_hydrogenated": true,
+          "pdbqt_polar_hydrogen": 593,
+          "rebuilt_heavy_excluding_oxt": 55,
+          "rebuilt_identity_set_matches_ledger": true,
+          "retained_heavy": 2798,
+          "selected_heavy": 2804,
+          "selected_keys_all_present_in_hydrogenated": true
+        },
+        "rebuilt_attribution": [
+          {
+            "atom": "ARG:263:CD",
+            "distance_angstrom": 30.7122,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:CZ",
+            "distance_angstrom": 32.5731,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:NE",
+            "distance_angstrom": 31.9297,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:NH1",
+            "distance_angstrom": 32.286,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:NH2",
+            "distance_angstrom": 33.6203,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:28:CZ",
+            "distance_angstrom": 9.7385,
+            "ligand_atom": "heavySDF:20",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 20
+          },
+          {
+            "atom": "ARG:28:NE",
+            "distance_angstrom": 8.5214,
+            "ligand_atom": "heavySDF:25",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 25
+          },
+          {
+            "atom": "ARG:28:NH1",
+            "distance_angstrom": 10.15,
+            "ligand_atom": "heavySDF:20",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 20
+          },
+          {
+            "atom": "ARG:28:NH2",
+            "distance_angstrom": 10.6584,
+            "ligand_atom": "heavySDF:25",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 25
+          },
+          {
+            "atom": "ARG:72:CZ",
+            "distance_angstrom": 25.4579,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "ARG:72:NH1",
+            "distance_angstrom": 24.7561,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "ARG:72:NH2",
+            "distance_angstrom": 26.0091,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "ASN:227:CG",
+            "distance_angstrom": 29.798,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASN:227:ND2",
+            "distance_angstrom": 31.0098,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASN:227:OD1",
+            "distance_angstrom": 29.3357,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASN:285:CG",
+            "distance_angstrom": 29.4592,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ASN:285:ND2",
+            "distance_angstrom": 30.7509,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ASN:285:OD1",
+            "distance_angstrom": 29.0443,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ASP:390:CG",
+            "distance_angstrom": 34.016,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASP:390:OD1",
+            "distance_angstrom": 34.9187,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASP:390:OD2",
+            "distance_angstrom": 34.1746,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "GLN:89:CD",
+            "distance_angstrom": 8.705,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLN:89:CG",
+            "distance_angstrom": 8.4346,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLN:89:NE2",
+            "distance_angstrom": 9.8039,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLN:89:OE1",
+            "distance_angstrom": 8.1542,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLU:122:CD",
+            "distance_angstrom": 11.3209,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "GLU:122:OE1",
+            "distance_angstrom": 11.5063,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "GLU:122:OE2",
+            "distance_angstrom": 11.9898,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "GLU:269:CD",
+            "distance_angstrom": 32.3578,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:269:CG",
+            "distance_angstrom": 31.3975,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:269:OE1",
+            "distance_angstrom": 32.0585,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:269:OE2",
+            "distance_angstrom": 33.5397,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:CD",
+            "distance_angstrom": 20.901,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:CG",
+            "distance_angstrom": 21.3008,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:OE1",
+            "distance_angstrom": 20.2352,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:OE2",
+            "distance_angstrom": 21.4324,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LEU:126:CD1",
+            "distance_angstrom": 4.2707,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "LEU:126:CD2",
+            "distance_angstrom": 6.0145,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "LYS:130:NZ",
+            "distance_angstrom": 13.5734,
+            "ligand_atom": "heavySDF:25",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 25
+          },
+          {
+            "atom": "LYS:198:CD",
+            "distance_angstrom": 24.1404,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LYS:198:CE",
+            "distance_angstrom": 24.3283,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LYS:198:NZ",
+            "distance_angstrom": 24.8797,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LYS:42:NZ",
+            "distance_angstrom": 21.2316,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "LYS:86:CE",
+            "distance_angstrom": 12.9219,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "LYS:86:NZ",
+            "distance_angstrom": 14.1725,
+            "ligand_atom": "heavySDF:12",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 12
+          },
+          {
+            "atom": "SER:62:OG",
+            "distance_angstrom": 13.6417,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "THR:340:CG2",
+            "distance_angstrom": 12.3671,
+            "ligand_atom": "heavySDF:12",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 12
+          },
+          {
+            "atom": "THR:340:OG1",
+            "distance_angstrom": 12.1571,
+            "ligand_atom": "heavySDF:12",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 12
+          },
+          {
+            "atom": "TYR:63:CD1",
+            "distance_angstrom": 11.9518,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CD2",
+            "distance_angstrom": 11.6426,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CE1",
+            "distance_angstrom": 12.5989,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CE2",
+            "distance_angstrom": 12.3077,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CG",
+            "distance_angstrom": 11.4592,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CZ",
+            "distance_angstrom": 12.7802,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:OH",
+            "distance_angstrom": 13.6196,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          }
+        ],
+        "rebuilt_within_4.5A": [
+          "LEU:126:CD1"
+        ],
+        "rebuilt_within_8A": [
+          "LEU:126:CD1",
+          "LEU:126:CD2"
+        ],
+        "reconciliation": {
+          "retained_plus_moved": 2804,
+          "retained_plus_moved_plus_rebuilt_plus_oxt": 2860
+        }
+      },
+      "AB": {
+        "attribution_prediction_matched": true,
+        "closest_moved": {
+          "atom": "HIS:61:CE1",
+          "distance_angstrom": 11.199,
+          "ligand_atom": "heavySDF:16",
+          "ligand_element": "C",
+          "ligand_heavy_reference_sdf_index": 16
+        },
+        "counts": {
+          "added_hydrogen": 2784,
+          "added_oxt": 1,
+          "added_oxt_identity": "PRO:397:OXT",
+          "moved_retained_heavy_gt_0.001A": 6,
+          "rebuilt_missing_heavy_excluding_oxt": 55,
+          "receptor_heavy": 2860,
+          "receptor_pdbqt_atom_count": 3453,
+          "retained_heavy": 2798,
+          "selected_heavy": 2804
+        },
+        "ledgers": {
+          "atom_origin": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/AB/7D5B_AB_atom_origin_ledger.json",
+          "occupancy": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/AB/7D5B_AB_occupancy_ledger.json",
+          "rebuilt_atoms": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/AB/7D5B_AB_rebuilt_atoms_ledger.json"
+        },
+        "moved_attribution": [
+          {
+            "atom": "GLN:169:NE2",
+            "distance_angstrom": 15.2669,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLN:169:OE1",
+            "distance_angstrom": 15.3933,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "HIS:61:CD2",
+            "distance_angstrom": 12.2733,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "HIS:61:CE1",
+            "distance_angstrom": 11.199,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "HIS:61:ND1",
+            "distance_angstrom": 11.5934,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "HIS:61:NE2",
+            "distance_angstrom": 11.6213,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          }
+        ],
+        "occupancy_disclosure": {
+          "occupancy_promotion": false,
+          "occupancy_rewritten_by_preparation": true,
+          "receptor_pdbqt_unique_occupancies": [
+            "1.00"
+          ],
+          "selected_input_unique_occupancies": [
+            0.5,
+            1.0
+          ]
+        },
+        "oxt": {
+          "atom": "PRO:397:OXT",
+          "distance_angstrom": 23.7177,
+          "ligand_atom": "heavySDF:10",
+          "ligand_element": "C",
+          "ligand_heavy_reference_sdf_index": 10
+        },
+        "raw_derivation": {
+          "added_heavy": 56,
+          "added_oxt": 1,
+          "hydrogenated_heavy": 2860,
+          "hydrogenated_hydrogen": 2784,
+          "ledger_counts_match_raw_derivation": true,
+          "method": "atom-keyed coordinate comparison of selected_input.pdb, hydrogenated.pdb and receptor .pdbqt",
+          "moved_heavy_gt_0.001A": 6,
+          "moved_identity_set_matches_ledger": true,
+          "moved_threshold_angstrom": 0.001,
+          "oxt_identity": "PRO:397:OXT",
+          "oxt_identity_matches_ledger": true,
+          "pdbqt_atom": 3453,
+          "pdbqt_heavy": 2860,
+          "pdbqt_heavy_identity_set_matches_hydrogenated": true,
+          "pdbqt_polar_hydrogen": 593,
+          "rebuilt_heavy_excluding_oxt": 55,
+          "rebuilt_identity_set_matches_ledger": true,
+          "retained_heavy": 2798,
+          "selected_heavy": 2804,
+          "selected_keys_all_present_in_hydrogenated": true
+        },
+        "rebuilt_attribution": [
+          {
+            "atom": "ARG:263:CD",
+            "distance_angstrom": 30.7122,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:CZ",
+            "distance_angstrom": 32.5731,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:NE",
+            "distance_angstrom": 31.9297,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:NH1",
+            "distance_angstrom": 32.286,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:NH2",
+            "distance_angstrom": 33.6203,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:28:CZ",
+            "distance_angstrom": 9.7385,
+            "ligand_atom": "heavySDF:20",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 20
+          },
+          {
+            "atom": "ARG:28:NE",
+            "distance_angstrom": 8.5214,
+            "ligand_atom": "heavySDF:25",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 25
+          },
+          {
+            "atom": "ARG:28:NH1",
+            "distance_angstrom": 10.15,
+            "ligand_atom": "heavySDF:20",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 20
+          },
+          {
+            "atom": "ARG:28:NH2",
+            "distance_angstrom": 10.6584,
+            "ligand_atom": "heavySDF:25",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 25
+          },
+          {
+            "atom": "ARG:72:CZ",
+            "distance_angstrom": 25.4579,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "ARG:72:NH1",
+            "distance_angstrom": 24.7561,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "ARG:72:NH2",
+            "distance_angstrom": 26.0091,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "ASN:227:CG",
+            "distance_angstrom": 29.798,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASN:227:ND2",
+            "distance_angstrom": 31.0098,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASN:227:OD1",
+            "distance_angstrom": 29.3357,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASN:285:CG",
+            "distance_angstrom": 29.4592,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ASN:285:ND2",
+            "distance_angstrom": 30.7509,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ASN:285:OD1",
+            "distance_angstrom": 29.0443,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ASP:390:CG",
+            "distance_angstrom": 34.016,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASP:390:OD1",
+            "distance_angstrom": 34.9187,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASP:390:OD2",
+            "distance_angstrom": 34.1746,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "GLN:89:CD",
+            "distance_angstrom": 8.705,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLN:89:CG",
+            "distance_angstrom": 8.4346,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLN:89:NE2",
+            "distance_angstrom": 9.8039,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLN:89:OE1",
+            "distance_angstrom": 8.1542,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLU:122:CD",
+            "distance_angstrom": 11.3209,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "GLU:122:OE1",
+            "distance_angstrom": 11.5063,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "GLU:122:OE2",
+            "distance_angstrom": 11.9898,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "GLU:269:CD",
+            "distance_angstrom": 32.3578,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:269:CG",
+            "distance_angstrom": 31.3975,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:269:OE1",
+            "distance_angstrom": 32.0585,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:269:OE2",
+            "distance_angstrom": 33.5397,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:CD",
+            "distance_angstrom": 20.901,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:CG",
+            "distance_angstrom": 21.3008,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:OE1",
+            "distance_angstrom": 20.2352,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:OE2",
+            "distance_angstrom": 21.4324,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LEU:126:CD1",
+            "distance_angstrom": 4.2707,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "LEU:126:CD2",
+            "distance_angstrom": 6.0145,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "LYS:130:NZ",
+            "distance_angstrom": 13.5734,
+            "ligand_atom": "heavySDF:25",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 25
+          },
+          {
+            "atom": "LYS:198:CD",
+            "distance_angstrom": 24.1404,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LYS:198:CE",
+            "distance_angstrom": 24.3283,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LYS:198:NZ",
+            "distance_angstrom": 24.8797,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LYS:42:NZ",
+            "distance_angstrom": 21.2316,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "LYS:86:CE",
+            "distance_angstrom": 12.9219,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "LYS:86:NZ",
+            "distance_angstrom": 14.1725,
+            "ligand_atom": "heavySDF:12",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 12
+          },
+          {
+            "atom": "SER:62:OG",
+            "distance_angstrom": 13.6417,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "THR:340:CG2",
+            "distance_angstrom": 12.3671,
+            "ligand_atom": "heavySDF:12",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 12
+          },
+          {
+            "atom": "THR:340:OG1",
+            "distance_angstrom": 12.1571,
+            "ligand_atom": "heavySDF:12",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 12
+          },
+          {
+            "atom": "TYR:63:CD1",
+            "distance_angstrom": 11.9518,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CD2",
+            "distance_angstrom": 11.6426,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CE1",
+            "distance_angstrom": 12.5989,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CE2",
+            "distance_angstrom": 12.3077,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CG",
+            "distance_angstrom": 11.4592,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CZ",
+            "distance_angstrom": 12.7802,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:OH",
+            "distance_angstrom": 13.6196,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          }
+        ],
+        "rebuilt_within_4.5A": [
+          "LEU:126:CD1"
+        ],
+        "rebuilt_within_8A": [
+          "LEU:126:CD1",
+          "LEU:126:CD2"
+        ],
+        "reconciliation": {
+          "retained_plus_moved": 2804,
+          "retained_plus_moved_plus_rebuilt_plus_oxt": 2860
+        }
+      },
+      "BA": {
+        "attribution_prediction_matched": true,
+        "closest_moved": {
+          "atom": "HIS:61:CE1",
+          "distance_angstrom": 11.199,
+          "ligand_atom": "heavySDF:16",
+          "ligand_element": "C",
+          "ligand_heavy_reference_sdf_index": 16
+        },
+        "counts": {
+          "added_hydrogen": 2784,
+          "added_oxt": 1,
+          "added_oxt_identity": "PRO:397:OXT",
+          "moved_retained_heavy_gt_0.001A": 6,
+          "rebuilt_missing_heavy_excluding_oxt": 55,
+          "receptor_heavy": 2860,
+          "receptor_pdbqt_atom_count": 3453,
+          "retained_heavy": 2798,
+          "selected_heavy": 2804
+        },
+        "ledgers": {
+          "atom_origin": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/BA/7D5B_BA_atom_origin_ledger.json",
+          "occupancy": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/BA/7D5B_BA_occupancy_ledger.json",
+          "rebuilt_atoms": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/BA/7D5B_BA_rebuilt_atoms_ledger.json"
+        },
+        "moved_attribution": [
+          {
+            "atom": "GLN:169:NE2",
+            "distance_angstrom": 15.2669,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLN:169:OE1",
+            "distance_angstrom": 15.3933,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "HIS:61:CD2",
+            "distance_angstrom": 12.2733,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "HIS:61:CE1",
+            "distance_angstrom": 11.199,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "HIS:61:ND1",
+            "distance_angstrom": 11.5934,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "HIS:61:NE2",
+            "distance_angstrom": 11.6213,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          }
+        ],
+        "occupancy_disclosure": {
+          "occupancy_promotion": false,
+          "occupancy_rewritten_by_preparation": true,
+          "receptor_pdbqt_unique_occupancies": [
+            "1.00"
+          ],
+          "selected_input_unique_occupancies": [
+            0.5,
+            1.0
+          ]
+        },
+        "oxt": {
+          "atom": "PRO:397:OXT",
+          "distance_angstrom": 23.7177,
+          "ligand_atom": "heavySDF:10",
+          "ligand_element": "C",
+          "ligand_heavy_reference_sdf_index": 10
+        },
+        "raw_derivation": {
+          "added_heavy": 56,
+          "added_oxt": 1,
+          "hydrogenated_heavy": 2860,
+          "hydrogenated_hydrogen": 2784,
+          "ledger_counts_match_raw_derivation": true,
+          "method": "atom-keyed coordinate comparison of selected_input.pdb, hydrogenated.pdb and receptor .pdbqt",
+          "moved_heavy_gt_0.001A": 6,
+          "moved_identity_set_matches_ledger": true,
+          "moved_threshold_angstrom": 0.001,
+          "oxt_identity": "PRO:397:OXT",
+          "oxt_identity_matches_ledger": true,
+          "pdbqt_atom": 3453,
+          "pdbqt_heavy": 2860,
+          "pdbqt_heavy_identity_set_matches_hydrogenated": true,
+          "pdbqt_polar_hydrogen": 593,
+          "rebuilt_heavy_excluding_oxt": 55,
+          "rebuilt_identity_set_matches_ledger": true,
+          "retained_heavy": 2798,
+          "selected_heavy": 2804,
+          "selected_keys_all_present_in_hydrogenated": true
+        },
+        "rebuilt_attribution": [
+          {
+            "atom": "ARG:263:CD",
+            "distance_angstrom": 30.7122,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:CZ",
+            "distance_angstrom": 32.5731,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:NE",
+            "distance_angstrom": 31.9297,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:NH1",
+            "distance_angstrom": 32.286,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:NH2",
+            "distance_angstrom": 33.6203,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:28:CZ",
+            "distance_angstrom": 9.7385,
+            "ligand_atom": "heavySDF:20",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 20
+          },
+          {
+            "atom": "ARG:28:NE",
+            "distance_angstrom": 8.5214,
+            "ligand_atom": "heavySDF:25",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 25
+          },
+          {
+            "atom": "ARG:28:NH1",
+            "distance_angstrom": 10.15,
+            "ligand_atom": "heavySDF:20",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 20
+          },
+          {
+            "atom": "ARG:28:NH2",
+            "distance_angstrom": 10.6584,
+            "ligand_atom": "heavySDF:25",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 25
+          },
+          {
+            "atom": "ARG:72:CZ",
+            "distance_angstrom": 25.4579,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "ARG:72:NH1",
+            "distance_angstrom": 24.7561,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "ARG:72:NH2",
+            "distance_angstrom": 26.0091,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "ASN:227:CG",
+            "distance_angstrom": 29.798,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASN:227:ND2",
+            "distance_angstrom": 31.0098,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASN:227:OD1",
+            "distance_angstrom": 29.3357,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASN:285:CG",
+            "distance_angstrom": 29.4592,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ASN:285:ND2",
+            "distance_angstrom": 30.7509,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ASN:285:OD1",
+            "distance_angstrom": 29.0443,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ASP:390:CG",
+            "distance_angstrom": 34.016,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASP:390:OD1",
+            "distance_angstrom": 34.9187,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASP:390:OD2",
+            "distance_angstrom": 34.1746,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "GLN:89:CD",
+            "distance_angstrom": 8.705,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLN:89:CG",
+            "distance_angstrom": 8.4346,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLN:89:NE2",
+            "distance_angstrom": 9.8039,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLN:89:OE1",
+            "distance_angstrom": 8.1542,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLU:122:CD",
+            "distance_angstrom": 11.3209,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "GLU:122:OE1",
+            "distance_angstrom": 11.5063,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "GLU:122:OE2",
+            "distance_angstrom": 11.9898,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "GLU:269:CD",
+            "distance_angstrom": 32.3578,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:269:CG",
+            "distance_angstrom": 31.3975,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:269:OE1",
+            "distance_angstrom": 32.0585,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:269:OE2",
+            "distance_angstrom": 33.5397,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:CD",
+            "distance_angstrom": 20.901,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:CG",
+            "distance_angstrom": 21.3008,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:OE1",
+            "distance_angstrom": 20.2352,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:OE2",
+            "distance_angstrom": 21.4324,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LEU:126:CD1",
+            "distance_angstrom": 4.2707,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "LEU:126:CD2",
+            "distance_angstrom": 6.0145,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "LYS:130:NZ",
+            "distance_angstrom": 13.5734,
+            "ligand_atom": "heavySDF:25",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 25
+          },
+          {
+            "atom": "LYS:198:CD",
+            "distance_angstrom": 24.1404,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LYS:198:CE",
+            "distance_angstrom": 24.3283,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LYS:198:NZ",
+            "distance_angstrom": 24.8797,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LYS:42:NZ",
+            "distance_angstrom": 21.2316,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "LYS:86:CE",
+            "distance_angstrom": 12.9219,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "LYS:86:NZ",
+            "distance_angstrom": 14.1725,
+            "ligand_atom": "heavySDF:12",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 12
+          },
+          {
+            "atom": "SER:62:OG",
+            "distance_angstrom": 13.6417,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "THR:340:CG2",
+            "distance_angstrom": 12.3671,
+            "ligand_atom": "heavySDF:12",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 12
+          },
+          {
+            "atom": "THR:340:OG1",
+            "distance_angstrom": 12.1571,
+            "ligand_atom": "heavySDF:12",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 12
+          },
+          {
+            "atom": "TYR:63:CD1",
+            "distance_angstrom": 11.9518,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CD2",
+            "distance_angstrom": 11.6426,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CE1",
+            "distance_angstrom": 12.5989,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CE2",
+            "distance_angstrom": 12.3077,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CG",
+            "distance_angstrom": 11.4592,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CZ",
+            "distance_angstrom": 12.7802,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:OH",
+            "distance_angstrom": 13.6196,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          }
+        ],
+        "rebuilt_within_4.5A": [
+          "LEU:126:CD1"
+        ],
+        "rebuilt_within_8A": [
+          "LEU:126:CD1",
+          "LEU:126:CD2"
+        ],
+        "reconciliation": {
+          "retained_plus_moved": 2804,
+          "retained_plus_moved_plus_rebuilt_plus_oxt": 2860
+        }
+      },
+      "BB": {
+        "attribution_prediction_matched": true,
+        "closest_moved": {
+          "atom": "HIS:61:CE1",
+          "distance_angstrom": 11.199,
+          "ligand_atom": "heavySDF:16",
+          "ligand_element": "C",
+          "ligand_heavy_reference_sdf_index": 16
+        },
+        "counts": {
+          "added_hydrogen": 2784,
+          "added_oxt": 1,
+          "added_oxt_identity": "PRO:397:OXT",
+          "moved_retained_heavy_gt_0.001A": 6,
+          "rebuilt_missing_heavy_excluding_oxt": 55,
+          "receptor_heavy": 2860,
+          "receptor_pdbqt_atom_count": 3453,
+          "retained_heavy": 2798,
+          "selected_heavy": 2804
+        },
+        "ledgers": {
+          "atom_origin": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/BB/7D5B_BB_atom_origin_ledger.json",
+          "occupancy": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/BB/7D5B_BB_occupancy_ledger.json",
+          "rebuilt_atoms": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/BB/7D5B_BB_rebuilt_atoms_ledger.json"
+        },
+        "moved_attribution": [
+          {
+            "atom": "GLN:169:NE2",
+            "distance_angstrom": 15.2669,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLN:169:OE1",
+            "distance_angstrom": 15.3933,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "HIS:61:CD2",
+            "distance_angstrom": 12.2733,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "HIS:61:CE1",
+            "distance_angstrom": 11.199,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "HIS:61:ND1",
+            "distance_angstrom": 11.5934,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "HIS:61:NE2",
+            "distance_angstrom": 11.6213,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          }
+        ],
+        "occupancy_disclosure": {
+          "occupancy_promotion": false,
+          "occupancy_rewritten_by_preparation": true,
+          "receptor_pdbqt_unique_occupancies": [
+            "1.00"
+          ],
+          "selected_input_unique_occupancies": [
+            0.5,
+            1.0
+          ]
+        },
+        "oxt": {
+          "atom": "PRO:397:OXT",
+          "distance_angstrom": 23.7177,
+          "ligand_atom": "heavySDF:10",
+          "ligand_element": "C",
+          "ligand_heavy_reference_sdf_index": 10
+        },
+        "raw_derivation": {
+          "added_heavy": 56,
+          "added_oxt": 1,
+          "hydrogenated_heavy": 2860,
+          "hydrogenated_hydrogen": 2784,
+          "ledger_counts_match_raw_derivation": true,
+          "method": "atom-keyed coordinate comparison of selected_input.pdb, hydrogenated.pdb and receptor .pdbqt",
+          "moved_heavy_gt_0.001A": 6,
+          "moved_identity_set_matches_ledger": true,
+          "moved_threshold_angstrom": 0.001,
+          "oxt_identity": "PRO:397:OXT",
+          "oxt_identity_matches_ledger": true,
+          "pdbqt_atom": 3453,
+          "pdbqt_heavy": 2860,
+          "pdbqt_heavy_identity_set_matches_hydrogenated": true,
+          "pdbqt_polar_hydrogen": 593,
+          "rebuilt_heavy_excluding_oxt": 55,
+          "rebuilt_identity_set_matches_ledger": true,
+          "retained_heavy": 2798,
+          "selected_heavy": 2804,
+          "selected_keys_all_present_in_hydrogenated": true
+        },
+        "rebuilt_attribution": [
+          {
+            "atom": "ARG:263:CD",
+            "distance_angstrom": 30.7122,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:CZ",
+            "distance_angstrom": 32.5731,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:NE",
+            "distance_angstrom": 31.9297,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:NH1",
+            "distance_angstrom": 32.286,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:263:NH2",
+            "distance_angstrom": 33.6203,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ARG:28:CZ",
+            "distance_angstrom": 9.7385,
+            "ligand_atom": "heavySDF:20",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 20
+          },
+          {
+            "atom": "ARG:28:NE",
+            "distance_angstrom": 8.5214,
+            "ligand_atom": "heavySDF:25",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 25
+          },
+          {
+            "atom": "ARG:28:NH1",
+            "distance_angstrom": 10.15,
+            "ligand_atom": "heavySDF:20",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 20
+          },
+          {
+            "atom": "ARG:28:NH2",
+            "distance_angstrom": 10.6584,
+            "ligand_atom": "heavySDF:25",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 25
+          },
+          {
+            "atom": "ARG:72:CZ",
+            "distance_angstrom": 25.4579,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "ARG:72:NH1",
+            "distance_angstrom": 24.7561,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "ARG:72:NH2",
+            "distance_angstrom": 26.0091,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "ASN:227:CG",
+            "distance_angstrom": 29.798,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASN:227:ND2",
+            "distance_angstrom": 31.0098,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASN:227:OD1",
+            "distance_angstrom": 29.3357,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASN:285:CG",
+            "distance_angstrom": 29.4592,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ASN:285:ND2",
+            "distance_angstrom": 30.7509,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ASN:285:OD1",
+            "distance_angstrom": 29.0443,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "ASP:390:CG",
+            "distance_angstrom": 34.016,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASP:390:OD1",
+            "distance_angstrom": 34.9187,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "ASP:390:OD2",
+            "distance_angstrom": 34.1746,
+            "ligand_atom": "heavySDF:10",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 10
+          },
+          {
+            "atom": "GLN:89:CD",
+            "distance_angstrom": 8.705,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLN:89:CG",
+            "distance_angstrom": 8.4346,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLN:89:NE2",
+            "distance_angstrom": 9.8039,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLN:89:OE1",
+            "distance_angstrom": 8.1542,
+            "ligand_atom": "heavySDF:11",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 11
+          },
+          {
+            "atom": "GLU:122:CD",
+            "distance_angstrom": 11.3209,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "GLU:122:OE1",
+            "distance_angstrom": 11.5063,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "GLU:122:OE2",
+            "distance_angstrom": 11.9898,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "GLU:269:CD",
+            "distance_angstrom": 32.3578,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:269:CG",
+            "distance_angstrom": 31.3975,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:269:OE1",
+            "distance_angstrom": 32.0585,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:269:OE2",
+            "distance_angstrom": 33.5397,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:CD",
+            "distance_angstrom": 20.901,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:CG",
+            "distance_angstrom": 21.3008,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:OE1",
+            "distance_angstrom": 20.2352,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "GLU:330:OE2",
+            "distance_angstrom": 21.4324,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LEU:126:CD1",
+            "distance_angstrom": 4.2707,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "LEU:126:CD2",
+            "distance_angstrom": 6.0145,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "LYS:130:NZ",
+            "distance_angstrom": 13.5734,
+            "ligand_atom": "heavySDF:25",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 25
+          },
+          {
+            "atom": "LYS:198:CD",
+            "distance_angstrom": 24.1404,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LYS:198:CE",
+            "distance_angstrom": 24.3283,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LYS:198:NZ",
+            "distance_angstrom": 24.8797,
+            "ligand_atom": "heavySDF:28",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 28
+          },
+          {
+            "atom": "LYS:42:NZ",
+            "distance_angstrom": 21.2316,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "LYS:86:CE",
+            "distance_angstrom": 12.9219,
+            "ligand_atom": "heavySDF:18",
+            "ligand_element": "F",
+            "ligand_heavy_reference_sdf_index": 18
+          },
+          {
+            "atom": "LYS:86:NZ",
+            "distance_angstrom": 14.1725,
+            "ligand_atom": "heavySDF:12",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 12
+          },
+          {
+            "atom": "SER:62:OG",
+            "distance_angstrom": 13.6417,
+            "ligand_atom": "heavySDF:16",
+            "ligand_element": "C",
+            "ligand_heavy_reference_sdf_index": 16
+          },
+          {
+            "atom": "THR:340:CG2",
+            "distance_angstrom": 12.3671,
+            "ligand_atom": "heavySDF:12",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 12
+          },
+          {
+            "atom": "THR:340:OG1",
+            "distance_angstrom": 12.1571,
+            "ligand_atom": "heavySDF:12",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 12
+          },
+          {
+            "atom": "TYR:63:CD1",
+            "distance_angstrom": 11.9518,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CD2",
+            "distance_angstrom": 11.6426,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CE1",
+            "distance_angstrom": 12.5989,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CE2",
+            "distance_angstrom": 12.3077,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CG",
+            "distance_angstrom": 11.4592,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:CZ",
+            "distance_angstrom": 12.7802,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          },
+          {
+            "atom": "TYR:63:OH",
+            "distance_angstrom": 13.6196,
+            "ligand_atom": "heavySDF:27",
+            "ligand_element": "O",
+            "ligand_heavy_reference_sdf_index": 27
+          }
+        ],
+        "rebuilt_within_4.5A": [
+          "LEU:126:CD1"
+        ],
+        "rebuilt_within_8A": [
+          "LEU:126:CD1",
+          "LEU:126:CD2"
+        ],
+        "reconciliation": {
+          "retained_plus_moved": 2804,
+          "retained_plus_moved_plus_rebuilt_plus_oxt": 2860
+        }
+      }
+    },
+    "target": "7D5B_66F"
+  },
+  "required_wording": "Distance contacts are not H-bond validation.",
+  "schema": "reversible-iris-color-change/bace-wave29-native-recognition-audit/1",
+  "status": "audit_complete_no_action",
+  "title": "Additive local-only native-recognition and preparation-attribution audit of committed Wave27/Wave28 artifacts",
+  "wave": 29
+}

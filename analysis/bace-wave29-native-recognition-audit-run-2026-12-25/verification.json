@@ -1,0 +1,64 @@
+{
+  "deterministic_regeneration_into_temp_destination_required": true,
+  "execution_provenance": {
+    "generator_executed_deterministic_regeneration": false,
+    "generator_executed_mutation_self_test": false,
+    "generator_executed_relocation_check": false,
+    "generator_executed_standalone_verifier": false,
+    "mutation_catalog_contains_execution_results": false,
+    "mutation_catalog_path": "mutation_catalog.json",
+    "separate_harness_required_to_execute": [
+      "focused unittest (includes deterministic temp regeneration and real relocated-archive verification)",
+      "standalone pinned verifier",
+      "verifier --self-test mutation execution",
+      "unified receipt verifier"
+    ],
+    "this_file_is_a_generation_manifest_not_an_attestation_of_executed_checks": true
+  },
+  "external_receipt_sha256_pin_required": true,
+  "flags": {
+    "candidate_promotion_allowed": false,
+    "candidate_runs": 0,
+    "colab_allowed": false,
+    "docking_executed": false,
+    "native_gate_cleared": false,
+    "network_access": false,
+    "new_coordinates_generated": false,
+    "new_structures_written": false,
+    "protonated_structures_generated": false,
+    "water_structures_generated": false
+  },
+  "generation_checks": {
+    "all_1540_unique_pose_models_identity_checked": true,
+    "all_20_unique_mode_runs_parsed": true,
+    "all_policy_inputs_hashed": true,
+    "nineteen_blockers_preserved_unresolved": true,
+    "no_coordinate_arrays_or_structure_outputs_written": true,
+    "preparation_attribution_matches_predeclared_prediction": true,
+    "preparation_counts_and_identities_derived_from_raw_atom_keys": true,
+    "raw_cif_water_selection_matches_water_policy": true,
+    "required_report_wording_present": true,
+    "three_UNKNOWN_gaps_preserved": true,
+    "wave27_bace2_aa_alias_not_duplicated": true
+  },
+  "generator": "analysis/run_bace_wave29_native_recognition_audit.py",
+  "historical_accounting": {
+    "additive_lane_outside_historical_counts": true,
+    "outputs": 85,
+    "runs": 14,
+    "tracked_input_pins": 21
+  },
+  "independent_verifier_execution_required": true,
+  "mutation_minimum": 36,
+  "mutation_self_test_required": true,
+  "no_runtime_values_in_dossier": true,
+  "policy": {
+    "path": "analysis/bace_wave29_native_recognition_audit_policy.json",
+    "sha256": "2dbd30189dfed00183398b7a69af1fffa14daa193b6b0d1b680346ce00cefd1d"
+  },
+  "relocated_archive_verification_required": true,
+  "report_required_wording": "Distance contacts are not H-bond validation.",
+  "schema": "reversible-iris-color-change/bace-wave29-verification/1",
+  "standalone_verifier": "analysis/verify_bace_wave29_native_recognition_audit.py",
+  "wave": 29
+}

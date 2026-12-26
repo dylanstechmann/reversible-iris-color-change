@@ -1,0 +1,102 @@
+{
+  "base_commit": "1402bfd5a255f586adbc3771c4ab46b16b7b4cf5",
+  "claims": {
+    "candidate_promotion_allowed": false,
+    "candidate_runs": 0,
+    "colab_allowed": false,
+    "distance_contacts_are_not_hbond_validation": true,
+    "docking_executed": false,
+    "native_gate_cleared": false,
+    "network_access": false,
+    "new_coordinates_generated": false,
+    "new_structures_written": false,
+    "protonated_structures_generated": false,
+    "required_wording": "Distance contacts are not H-bond validation.",
+    "water_structures_generated": false
+  },
+  "external_receipt_sha256_pin_required": true,
+  "flags": {
+    "candidate_promotion_allowed": false,
+    "candidate_runs": 0,
+    "colab_allowed": false,
+    "docking_executed": false,
+    "native_gate_cleared": false,
+    "network_access": false,
+    "new_coordinates_generated": false,
+    "new_structures_written": false,
+    "protonated_structures_generated": false,
+    "water_structures_generated": false
+  },
+  "generator": {
+    "bytes": 95537,
+    "path": "analysis/run_bace_wave29_native_recognition_audit.py",
+    "sha256": "0dc3e8611f18ad4d06a7fa3560e6dd1cfc78dbc4fd49b4c769cb3745e3abdb8a"
+  },
+  "historical_accounting": {
+    "additive_lane_outside_historical_counts": true,
+    "outputs": 85,
+    "runs": 14,
+    "tracked_input_pins": 21
+  },
+  "output_count": 8,
+  "outputs": [
+    {
+      "bytes": 119596,
+      "path": "audit.json",
+      "sha256": "4eae1dd0e7674e39f497dcbf4548ef03683a5cac17944455a1ff7183b40061df"
+    },
+    {
+      "bytes": 5183123,
+      "path": "mode_water_diagnostics.json",
+      "sha256": "d877a4ac1da6148b1b568aff986986b07910d14374c30c7da5cd4855a56fe254"
+    },
+    {
+      "bytes": 6523,
+      "path": "report.md",
+      "sha256": "7e566c9fe328ddfeaebe246e2193fe1613abcfef2b968fb8bdb060ad66db339d"
+    },
+    {
+      "bytes": 1323,
+      "path": "no_actions.json",
+      "sha256": "ed15dfc25104064cf3ae578a68f6be831b578f1c7cd6ad15394b5bc10acbaa47"
+    },
+    {
+      "bytes": 21952,
+      "path": "input_manifest.json",
+      "sha256": "9ab843284e15d127a2e2e5add290d891a2942f4a103ee8c4164d55c27d180ae7"
+    },
+    {
+      "bytes": 2684,
+      "path": "verification.json",
+      "sha256": "e98d18332028d74586c93d8ce4a2f218c36eefe37d3ccfff34483ba5076df922"
+    },
+    {
+      "bytes": 10953,
+      "path": "mutation_catalog.json",
+      "sha256": "711f94ba7146201848d5828e40e913c5fb9185b02fd00af4bf1e7091238ef804"
+    },
+    {
+      "bytes": 1620,
+      "path": "output_manifest.json",
+      "sha256": "4b095a71261389b7f6f8925d6c23772df8717c6e0852252f293b7c034c7c17ff"
+    }
+  ],
+  "policy": {
+    "path": "analysis/bace_wave29_native_recognition_audit_policy.json",
+    "sha256": "2dbd30189dfed00183398b7a69af1fffa14daa193b6b0d1b680346ce00cefd1d"
+  },
+  "required_paths": [
+    "audit.json",
+    "mode_water_diagnostics.json",
+    "report.md",
+    "receipt.json",
+    "verification.json",
+    "mutation_catalog.json",
+    "no_actions.json",
+    "input_manifest.json",
+    "output_manifest.json"
+  ],
+  "schema": "reversible-iris-color-change/bace-wave29-receipt/1",
+  "status": "audit_complete_no_action",
+  "wave": 29
+}

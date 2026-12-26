@@ -260,7 +260,7 @@ class NotebookAndProvenanceTests(unittest.TestCase):
             "".join(cell.get("source", []))
             for cell in json.loads((REPO_ROOT / "notebooks/bace-compound-triage-colab.ipynb").read_text())["cells"]
         )
-        self.assertIn('WAVE22_BRANCH = "wave28-four-state-control-2026-12-25"', text)
+        self.assertIn('WAVE22_BRANCH = "wave29-native-recognition-audit-2026-12-25"', text)
         self.assertIn("publicly resolvable only after this branch is pushed", text)
         self.assertRegex(text, r'WAVE22_PIPELINE_COMMIT\s*=\s*"[0-9a-f]{40}"')
 
