@@ -2,7 +2,7 @@ name: Wave analysis & artifact checks
 
 on:
   push:
-    branches: [main, wave21-wave20-review-remediation-2026-12-21, wave22-compound-triage-colab-2026-12-22, wave23-assay-readiness-2026-12-22, wave24-bace2-pmel-prior-art-2026-12-22, wave26-program-cost-planning-2026-12-24, wave27-native-control-colab-2026-12-24, wave28-four-state-control-2026-12-25]
+    branches: [main, wave21-wave20-review-remediation-2026-12-21, wave22-compound-triage-colab-2026-12-22, wave23-assay-readiness-2026-12-22, wave24-bace2-pmel-prior-art-2026-12-22, wave26-program-cost-planning-2026-12-24, wave27-native-control-colab-2026-12-24, wave28-four-state-control-2026-12-25, wave29-native-recognition-audit-2026-12-25]
   pull_request:
   workflow_dispatch:
 
@@ -50,6 +50,12 @@ jobs:
         run: python -B analysis/verify_bace_wave28_four_state_control.py --repo-root . --offline --self-test --json
       - name: Run Wave 28 four-state control focused tests
         run: python -B -m unittest analysis.test_bace_wave28_four_state_control -v
+      - name: Verify Wave 29 native-recognition audit standalone
+        run: python -B analysis/verify_bace_wave29_native_recognition_audit.py --repo-root . --offline --receipt-sha256 aaf26441325aefa755ea502e32d9ace6a4b45c33d5c1502825f35e8ab110490c --json
+      - name: Run Wave 29 verifier mutation self-test
+        run: python -B analysis/verify_bace_wave29_native_recognition_audit.py --repo-root . --offline --self-test --json
+      - name: Run Wave 29 focused tests
+        run: python -B -m unittest analysis.test_bace_wave29_native_recognition_audit -v
       - name: Verify Wave 9 synthetic washout-identifiability receipt independently
         run: |
           python -B analysis/verify_washout_identifiability.py \
