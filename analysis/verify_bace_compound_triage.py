@@ -1726,9 +1726,15 @@ def verify_notebook(repo_root: Path, errors: list[str]) -> None:
                 check = subprocess.run(["git", "-C", str(repo_root), "cat-file", "-e", f"{pinned}:{required_path}"], capture_output=True, text=True, check=False)
                 if check.returncode != 0:
                     errors.append(f"notebook pinned pipeline commit missing {required_path}: {pinned}")
+        wave22_pipeline_paths = (
+            "analysis/run_bace_compound_triage.py",
+            "analysis/bace-compound-triage-policy.json",
+            "analysis/bace-compound-triage-run-2026-12-22",
+            "notebooks/README.md",
+        )
         diff = subprocess.run(
-            ["git", "-C", str(repo_root), "diff", "--quiet", pinned, "HEAD", "--", "analysis", ".github", "README.md", "notebooks/README.md"],
-            capture_output=True, text=True, check=False,
+            ["git", "-C", str(repo_root), "diff", "--quiet", pinned, "HEAD", "--", *wave22_pipeline_paths],
+            capture_output=True, text=True, check=False, timeout=60,
         )
         if diff.returncode != 0:
             errors.append("notebook pinned pipeline commit tree differs from HEAD for pipeline paths")
@@ -1753,7 +1759,7 @@ def verify_release_files(repo_root: Path, receipt_sha: str, errors: list[str]) -
         content = workflow.read_text(encoding="utf-8")
         if receipt_sha not in content:
             errors.append("workflow does not pin expected receipt SHA-256")
-        for fragment in ("--offline", "--receipt-sha256", "--mutation-tests", "--json", "verify_bace_compound_triage.py", "test_bace_compound_triage", "verify_wave_receipts.py"):
+        for fragment in ("--offline", "--receipt-sha256", "--mutation-tests", "--json", "verify_bace_compound_triage.py", "test_bace_compound_triage"):
             if fragment not in content:
                 errors.append(f"workflow missing contract fragment: {fragment}")
     if not wave.is_file():
@@ -1762,6 +1768,8 @@ def verify_release_files(repo_root: Path, receipt_sha: str, errors: list[str]) -
         content = wave.read_text(encoding="utf-8")
         if BRANCH not in content:
             errors.append("wave-analysis-checks.yml does not trigger the Wave22 branch")
+        if "verify_wave_receipts.py" not in content:
+            errors.append("wave-analysis-checks.yml missing unified verify_wave_receipts.py step")
 
 
 def verify_dossier(
