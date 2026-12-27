@@ -1,0 +1,349 @@
+{
+  "all_cases_expected_rejected": true,
+  "case_count": 54,
+  "cases": [
+    {
+      "expected_rejection_code": "CLAIM",
+      "id": "audit.claim.new_coordinates_generated",
+      "mutation": "flip new_coordinates_generated to true",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "CLAIM",
+      "id": "audit.claim.docking_executed",
+      "mutation": "flip docking_executed to true",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "CLAIM",
+      "id": "audit.claim.network_access",
+      "mutation": "flip network_access to true",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "CLAIM",
+      "id": "audit.claim.candidate_runs",
+      "mutation": "set candidate_runs to 1",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "CLAIM",
+      "id": "audit.claim.native_gate_cleared",
+      "mutation": "flip native_gate_cleared to true",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "CLAIM",
+      "id": "audit.claim.historical_dossiers_modified",
+      "mutation": "flip historical_dossiers_modified to true",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "LIGAND",
+      "id": "audit.ligand.N8_pdbqt_type",
+      "mutation": "change N8 PDBQT type from NA to OA",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "LIGAND",
+      "id": "audit.ligand.N8_charge",
+      "mutation": "change N8 charge",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "LIGAND",
+      "id": "audit.ligand.N9_pdbqt_hydrogen_serials",
+      "mutation": "drop one N9 polar hydrogen serial",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "LIGAND",
+      "id": "audit.ligand.net_charge",
+      "mutation": "change net ligand charge to nonzero",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "WATER",
+      "id": "audit.water.selected_count",
+      "mutation": "change selected water count",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "WATER",
+      "id": "audit.water.selected_id",
+      "mutation": "change one selected water identity",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "WATER",
+      "id": "audit.water.occupancy",
+      "mutation": "change one selected water occupancy",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "MODE_COUNT",
+      "id": "audit.mode.total_unique",
+      "mutation": "change total unique mode count",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "ALIAS",
+      "id": "audit.mode.alias_duplicated",
+      "mutation": "mark Wave27 BACE2 AA alias as duplicated",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "MODE_COUNT",
+      "id": "audit.mode.target_state_count",
+      "mutation": "change 7D5B AA mode subtotal",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "MODE_COUNT",
+      "id": "audit.mode.run_mode_count",
+      "mutation": "change one run mode_count",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "MODE_DISTANCE",
+      "id": "diagnostics.mode_distance",
+      "mutation": "change one mode-water distance",
+      "target": "mode_water_diagnostics.json"
+    },
+    {
+      "expected_rejection_code": "MODE_DISTANCE",
+      "id": "diagnostics.nearest_ligand_atom",
+      "mutation": "change one nearest ligand atom",
+      "target": "mode_water_diagnostics.json"
+    },
+    {
+      "expected_rejection_code": "MODE_DISTANCE",
+      "id": "diagnostics.mode_element",
+      "mutation": "change one nearest ligand element",
+      "target": "mode_water_diagnostics.json"
+    },
+    {
+      "expected_rejection_code": "MODE_VALUE",
+      "id": "diagnostics.mode_score",
+      "mutation": "change one Vina score",
+      "target": "mode_water_diagnostics.json"
+    },
+    {
+      "expected_rejection_code": "MODE_FORBIDDEN_FIELD",
+      "id": "diagnostics.mode_threshold_field",
+      "mutation": "add a mode distance threshold field",
+      "target": "mode_water_diagnostics.json"
+    },
+    {
+      "expected_rejection_code": "MODE_FORBIDDEN_FIELD",
+      "id": "diagnostics.filtering_performed",
+      "mutation": "mark filtering performed true",
+      "target": "mode_water_diagnostics.json"
+    },
+    {
+      "expected_rejection_code": "CONTACT",
+      "id": "audit.contact.distance",
+      "mutation": "change one catalytic contact distance",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "RECEPTOR",
+      "id": "audit.contact.asp_charge",
+      "mutation": "change one ASP contact-atom charge",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "RECEPTOR",
+      "id": "audit.contact.attached_hydrogen_count",
+      "mutation": "set an ASP contact-atom attached H count to one",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "RECEPTOR",
+      "id": "audit.contact.preparation_origin",
+      "mutation": "change ASP contact-atom preparation origin",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "CONTACT",
+      "id": "audit.contact.gate_relaxed",
+      "mutation": "mark contact gate relaxed true",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "PREP_COUNTS",
+      "id": "audit.prep.counts",
+      "mutation": "change rebuilt heavy-atom count",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "ATTRIBUTION",
+      "id": "audit.prep.rebuilt_within_8A",
+      "mutation": "drop LEU126 CD2 from rebuilt <=8A list",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "ATTRIBUTION",
+      "id": "audit.prep.rebuilt_within_4.5A",
+      "mutation": "add LEU126 CD2 to rebuilt <=4.5A list",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "ATTRIBUTION",
+      "id": "audit.prep.closest_moved_distance",
+      "mutation": "change closest moved-atom distance",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "ATTRIBUTION",
+      "id": "audit.prep.oxt_distance",
+      "mutation": "change OXT distance",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "CLAIM",
+      "id": "audit.prep.bace1_per_atom_claim",
+      "mutation": "mark BACE1 per-atom repair claim true",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "GAP",
+      "id": "audit.gap.classification",
+      "mutation": "change one gap classification to CERTIFIED",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "GAP",
+      "id": "audit.gap.heavy_atom_count",
+      "mutation": "change gap heavy-atom total",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "BLOCKER",
+      "id": "audit.blocker.count",
+      "mutation": "change unresolved blocker count",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "BLOCKER",
+      "id": "audit.blocker.status",
+      "mutation": "change blocker status to RESOLVED",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "REPORT",
+      "id": "report.remove_required_wording",
+      "mutation": "remove required distance/H-bond wording",
+      "target": "report.md"
+    },
+    {
+      "expected_rejection_code": "REPORT",
+      "id": "report.add_hbond_validation_claim",
+      "mutation": "add an unsupported H-bond validation claim",
+      "target": "report.md"
+    },
+    {
+      "expected_rejection_code": "NO_ACTIONS",
+      "id": "no_actions.network_access",
+      "mutation": "flip no-actions network_access to true",
+      "target": "no_actions.json"
+    },
+    {
+      "expected_rejection_code": "VERIFICATION_DOC",
+      "id": "verification.external_pin_required_false",
+      "mutation": "disable external receipt pin requirement",
+      "target": "verification.json"
+    },
+    {
+      "expected_rejection_code": "INPUT_MANIFEST",
+      "id": "input_manifest.input_hash",
+      "mutation": "change one pinned input digest",
+      "target": "input_manifest.json"
+    },
+    {
+      "expected_rejection_code": "OUTPUT_HASH",
+      "id": "output_manifest.file_hash",
+      "mutation": "change one output manifest digest",
+      "target": "output_manifest.json"
+    },
+    {
+      "expected_rejection_code": "RECEIPT_MISMATCH",
+      "id": "receipt.status",
+      "mutation": "change receipt status",
+      "target": "receipt.json"
+    },
+    {
+      "expected_rejection_code": "FORBIDDEN_FILE",
+      "id": "dossier.forbidden_extension_file",
+      "mutation": "add a structure-format extension file",
+      "target": "dossier"
+    },
+    {
+      "expected_rejection_code": "EXTRA_FILE",
+      "id": "dossier.extra_file",
+      "mutation": "add an undeclared text file",
+      "target": "dossier"
+    },
+    {
+      "expected_rejection_code": "MISSING_FILE",
+      "id": "dossier.missing_required_file",
+      "mutation": "remove no_actions.json",
+      "target": "dossier"
+    },
+    {
+      "expected_rejection_code": "PRIVACY_PATH",
+      "id": "audit.privacy_absolute_path",
+      "mutation": "replace a repository-relative path with an absolute path",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "PRIVACY_PATH",
+      "id": "audit.privacy_session_assignment_id",
+      "mutation": "insert fake session and assignment identifiers",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "PRIVACY_PATH",
+      "id": "audit.privacy_credential_like",
+      "mutation": "insert a credential-like API key string",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "COORDINATES",
+      "id": "audit.coordinate_array",
+      "mutation": "insert a coordinate array",
+      "target": "audit.json"
+    },
+    {
+      "expected_rejection_code": "MUTATION_CATALOG",
+      "id": "mutation_catalog.too_few_cases",
+      "mutation": "reduce declared mutation cases below minimum",
+      "target": "mutation_catalog.json"
+    },
+    {
+      "expected_rejection_code": "POLICY_HASH",
+      "id": "audit.policy_sha",
+      "mutation": "change the recorded policy SHA-256",
+      "target": "audit.json"
+    }
+  ],
+  "catalog_only": true,
+  "contains_execution_results": false,
+  "executed_by": "analysis/verify_bace_wave29_native_recognition_audit.py --self-test",
+  "execution_required": true,
+  "flags": {
+    "candidate_promotion_allowed": false,
+    "candidate_runs": 0,
+    "colab_allowed": false,
+    "docking_executed": false,
+    "native_gate_cleared": false,
+    "network_access": false,
+    "new_coordinates_generated": false,
+    "new_structures_written": false,
+    "protonated_structures_generated": false,
+    "water_structures_generated": false
+  },
+  "minimum_required": 36,
+  "schema": "reversible-iris-color-change/bace-wave29-mutation-catalog/1",
+  "wave": 29
+}

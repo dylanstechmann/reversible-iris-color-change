@@ -1,0 +1,96 @@
+{
+  "build_native_commands": [
+    "python3 analysis/run_bace_wave28_four_state_control.py build-remote --stage native --state AB --out /tmp/wave28_native_ab_runner.py",
+    "python3 analysis/run_bace_wave28_four_state_control.py build-remote --stage native --state BA --out /tmp/wave28_native_ba_runner.py",
+    "python3 analysis/run_bace_wave28_four_state_control.py build-remote --stage native --state BB --out /tmp/wave28_native_bb_runner.py"
+  ],
+  "build_smoke_command": "python3 analysis/run_bace_wave28_four_state_control.py build-smoke --out /tmp/wave28_smoke_runner.py",
+  "deterministic_regeneration_excludes": [
+    "live_colab_assignment_ids",
+    "live_balances",
+    "timestamps"
+  ],
+  "finalize_command": "python3 analysis/run_bace_wave28_four_state_control.py finalize --smoke-zip analysis/bace-wave28-four-state-control-run-2026-12-25/provenance/remote_zips/wave28_smoke.zip --native-state AB=analysis/bace-wave28-four-state-control-run-2026-12-25/provenance/remote_zips/wave28_native_AB.zip --native-state BA=analysis/bace-wave28-four-state-control-run-2026-12-25/provenance/remote_zips/wave28_native_BA.zip --native-state BB=analysis/bace-wave28-four-state-control-run-2026-12-25/provenance/remote_zips/wave28_native_BB.zip --usage-receipts analysis/bace-wave28-four-state-control-run-2026-12-25/usage_receipts.json --active-assignments analysis/bace-wave28-four-state-control-run-2026-12-25/colab_active_assignments.json --out /tmp/wave28-regeneration",
+  "historical_pins": {
+    "wave20_local_state_geometry_sha256": "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c",
+    "wave22_receipt_sha256": "76112b754406bdb7ab30c5b586919efec221f451d7b0d26b385d5a3c453bca38",
+    "wave26_receipt_sha256": "c5497fa8e67009b1ed9719c06d3f3f15a23b7525274fce7fceb59f1345be3710",
+    "wave27_aa_receptor_sha256": "acc58a5913d9f05c21ac310f315d80145e1905dbb151b9d2cec2bffe55d8aecc",
+    "wave27_receipt_sha256": "0f6f7528708b7bcdfd09be1a55fe4d12e0217304b27c8168295ca1af1c307210"
+  },
+  "live_assignment_ids_embedded": false,
+  "native_chunks": [
+    {
+      "build_command": "python3 analysis/run_bace_wave28_four_state_control.py build-remote --stage native --state AB --out /tmp/wave28_native_ab_runner.py",
+      "chunk": "native_chunk1",
+      "download_command": "colab --auth adc download -s wave28-native-ab /content/wave28/wave28_native_AB.zip /tmp/wave28_downloads/wave28_native_AB.zip",
+      "exec_command": "colab --auth adc exec -s wave28-native-ab -f /tmp/wave28_native_ab_runner.py --timeout 1800",
+      "session": "wave28-native-ab",
+      "state": "AB",
+      "stop_command": "colab --auth adc stop -s wave28-native-ab"
+    },
+    {
+      "build_command": "python3 analysis/run_bace_wave28_four_state_control.py build-remote --stage native --state BA --out /tmp/wave28_native_ba_runner.py",
+      "chunk": "native_chunk2",
+      "download_command": "colab --auth adc download -s wave28-native-ba /content/wave28/wave28_native_BA.zip /tmp/wave28_downloads/wave28_native_BA.zip",
+      "exec_command": "colab --auth adc exec -s wave28-native-ba -f /tmp/wave28_native_ba_runner.py --timeout 1800",
+      "session": "wave28-native-ba",
+      "state": "BA",
+      "stop_command": "colab --auth adc stop -s wave28-native-ba"
+    },
+    {
+      "build_command": "python3 analysis/run_bace_wave28_four_state_control.py build-remote --stage native --state BB --out /tmp/wave28_native_bb_runner.py",
+      "chunk": "native_chunk3",
+      "download_command": "colab --auth adc download -s wave28-native-bb /content/wave28/wave28_native_BB.zip /tmp/wave28_downloads/wave28_native_BB.zip",
+      "exec_command": "colab --auth adc exec -s wave28-native-bb -f /tmp/wave28_native_bb_runner.py --timeout 1800",
+      "session": "wave28-native-bb",
+      "state": "BB",
+      "stop_command": "colab --auth adc stop -s wave28-native-bb"
+    }
+  ],
+  "preflight_command": "python3 analysis/run_bace_wave28_four_state_control.py preflight",
+  "schema": "reversible-iris-color-change/bace-wave28-reproduction-manifest/1",
+  "smoke": {
+    "build_command": "python3 analysis/run_bace_wave28_four_state_control.py build-smoke --out /tmp/wave28_smoke_runner.py",
+    "download_command": "colab --auth adc download -s wave28-smoke-1 /content/wave28/wave28_smoke.zip /tmp/wave28_downloads/wave28_smoke.zip",
+    "exec_command": "colab --auth adc exec -s wave28-smoke-1 -f /tmp/wave28_smoke_runner.py --timeout 1200",
+    "session": "wave28-smoke-1",
+    "stop_command": "colab --auth adc stop -s wave28-smoke-1"
+  },
+  "source_hashes": {
+    "analysis/bace_wave28_four_state_control_policy.json": {
+      "bytes": 31301,
+      "sha256": "e3f9dec9f7f22c46561e3ef8efc763b1ef5e6e0d976b9dcec0b406d89d401a28"
+    },
+    "analysis/run_bace_compound_triage.py": {
+      "bytes": 143191,
+      "sha256": "9dd70a98c71653aac5e17eb0177ecddf96f3dca61db326fea2cea2714bc0603a"
+    },
+    "analysis/run_bace_wave28_four_state_control.py": {
+      "bytes": 107870,
+      "sha256": "28cefb222ff69d7a7e4a61bd3dc43dd207d77301cc9d3e39fd9f581d1ecc1336"
+    },
+    "analysis/test_bace_wave28_four_state_control.py": {
+      "bytes": 42723,
+      "sha256": "6abc40143607d44517242b503450629dd3696a28ca0926d083702ebed779ec41"
+    },
+    "analysis/verify_bace_wave28_four_state_control.py": {
+      "bytes": 148483,
+      "sha256": "c0364caa7ae92ae6c39942e59a2ee983a370e3ce79823e775012ae4c959371a3"
+    },
+    "analysis/wave28-colab-requirements.txt": {
+      "bytes": 2129,
+      "sha256": "6f78cacea89e78355dd3d9175ac759d342ee2da4681f6b2567972b3eaff9286f"
+    },
+    "analysis/wave28_colab_stage.py": {
+      "bytes": 47136,
+      "sha256": "ec0d1ad67d2b2000c61abb05a2728d4254d4706ebc2e805d7993883a4d28da2b"
+    }
+  },
+  "timestamps_asserted": false,
+  "usage_command": "colab --auth adc usage",
+  "usage_commands": [
+    "colab --auth adc usage",
+    "colab --auth adc sessions"
+  ]
+}

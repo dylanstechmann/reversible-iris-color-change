@@ -1,0 +1,1115 @@
+{
+  "errors": [],
+  "external_unattributed_preflight_evidence": "provenance/blocker_preflight/blocker_preflight.json",
+  "measurement_caveat": "Stage rows are observed raw Colab usage snapshots at measurement time, not stage-synchronous billing events; Wave27 observed usage is not a forecast.",
+  "raw_command_outputs": [
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "download",
+        "-s",
+        "wave28-native-ab",
+        "/content/wave28/wave28_native_AB.zip",
+        "/tmp/wave28_downloads/wave28_native_AB.zip"
+      ],
+      "ended_at_utc": "2026-12-25T09:00:20Z",
+      "exit_code": 0,
+      "name": "download_native_ab",
+      "receipt_file": "download_native_ab.json",
+      "started_at_utc": "2026-12-25T09:00:19Z",
+      "stderr": "",
+      "stdout": "[colab] Downloaded '/content/wave28/wave28_native_AB.zip' to '/tmp/wave28_downloads/wave28_native_AB.zip'\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "download",
+        "-s",
+        "wave28-native-ba",
+        "/content/wave28/wave28_native_BA.zip",
+        "/tmp/wave28_downloads/wave28_native_BA.zip"
+      ],
+      "ended_at_utc": "2026-12-25T09:13:01Z",
+      "exit_code": 1,
+      "name": "download_native_ba",
+      "receipt_file": "download_native_ba.json",
+      "started_at_utc": "2026-12-25T09:13:00Z",
+      "stderr": "",
+      "stdout": "[colab] Download failed: File or directory not found: /content/wave28/wave28_native_BA.zip\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "download",
+        "-s",
+        "wave28-native-ba",
+        "/content/wave28/wave28_native_BA.zip",
+        "/tmp/wave28_downloads/wave28_native_BA.zip"
+      ],
+      "ended_at_utc": "2026-12-25T09:38:59Z",
+      "exit_code": 0,
+      "name": "download_native_ba_retry",
+      "receipt_file": "download_native_ba_retry.json",
+      "started_at_utc": "2026-12-25T09:38:58Z",
+      "stderr": "",
+      "stdout": "[colab] Downloaded '/content/wave28/wave28_native_BA.zip' to '/tmp/wave28_downloads/wave28_native_BA.zip'\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "download",
+        "-s",
+        "wave28-native-bb",
+        "/content/wave28/wave28_native_BB.zip",
+        "/tmp/wave28_downloads/wave28_native_BB.zip"
+      ],
+      "ended_at_utc": "2026-12-25T09:59:33Z",
+      "exit_code": 0,
+      "name": "download_native_bb",
+      "receipt_file": "download_native_bb.json",
+      "started_at_utc": "2026-12-25T09:59:31Z",
+      "stderr": "",
+      "stdout": "[colab] Downloaded '/content/wave28/wave28_native_BB.zip' to '/tmp/wave28_downloads/wave28_native_BB.zip'\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "download",
+        "-s",
+        "wave28-smoke-1",
+        "/content/wave28/wave28_smoke.zip",
+        "/tmp/wave28_downloads/wave28_smoke.zip"
+      ],
+      "ended_at_utc": "2026-12-25T08:34:29Z",
+      "exit_code": 0,
+      "name": "download_smoke",
+      "receipt_file": "download_smoke.json",
+      "started_at_utc": "2026-12-25T08:34:27Z",
+      "stderr": "",
+      "stdout": "[colab] Downloaded '/content/wave28/wave28_smoke.zip' to '/tmp/wave28_downloads/wave28_smoke.zip'\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "exec",
+        "-s",
+        "wave28-native-ab",
+        "-f",
+        "/tmp/wave28_native_ab_runner.py",
+        "--timeout",
+        "1800"
+      ],
+      "ended_at_utc": "2026-12-25T09:00:19Z",
+      "exit_code": 0,
+      "name": "exec_native_ab",
+      "receipt_file": "exec_native_ab.json",
+      "started_at_utc": "2026-12-25T08:35:20Z",
+      "stderr": "",
+      "stdout": "wave28 apt exit 0\nWAVE28_RESULT {\"chunk\": \"native_chunk1\", \"stage\": \"native\", \"state\": \"AB\", \"status\": \"completed\", \"summary\": {\"chunk\": \"native_chunk1\", \"receptor_pdbqt_sha256\": \"8a5f654971863c79a934fecda457cc945434f62d1d0375e4aa33d6281ad32dd4\", \"runs_completed\": 4, \"runs_expected\": 4, \"runs_failed\": 0, \"state\": \"AB\", \"status\": \"completed\", \"total_modes\": 309}, \"zip\": \"/content/wave28/wave28_native_AB.zip\", \"zip_sha256\": \"d2c5f37b02c4a34a03ff249d7a2dbbd891e65c51541265d6a27d24eaf4857eb0\"}\n\nwave28 child exit 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "exec",
+        "-s",
+        "wave28-native-ba",
+        "-f",
+        "/tmp/wave28_native_ba_runner.py",
+        "--timeout",
+        "1800"
+      ],
+      "ended_at_utc": "2026-12-25T09:13:00Z",
+      "exit_code": 1,
+      "name": "exec_native_ba",
+      "receipt_file": "exec_native_ba.json",
+      "started_at_utc": "2026-12-25T09:00:42Z",
+      "stderr": "\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 Traceback (most recent call last) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 <HOST_LOCAL_TOOL_PATH> \u2502\n\u2502 ages/colab_cli/commands/execution.py:336 in exec_command                     \u2502\n\u2502                                                                              \u2502\n\u2502   333 \u2502   \u2502   \u2502   )                                                          \u2502\n\u2502   334 \u2502   \u2502   \u2502   state.store.add(s)                                         \u2502\n\u2502   335 \u2502   \u2502   \u2502                                                              \u2502\n\u2502 \u2771 336 \u2502   \u2502   \u2502   outputs = runtime.execute_code(                            \u2502\n\u2502   337 \u2502   \u2502   \u2502   \u2502   code,                                                  \u2502\n\u2502   338 \u2502   \u2502   \u2502   \u2502   output_hook=_make_script_output_hook(output_image),    \u2502\n\u2502   339 \u2502   \u2502   \u2502   \u2502   timeout=timeout,                                       \u2502\n\u2502                                                                              \u2502\n\u2502 <HOST_LOCAL_TOOL_PATH> \u2502\n\u2502 ages/colab_cli/runtime.py:259 in execute_code                                \u2502\n\u2502                                                                              \u2502\n\u2502   256 \u2502   \u2502   \u2502   \u2502   \u2502   \u2502   if idx < len(outputs):                         \u2502\n\u2502   257 \u2502   \u2502   \u2502   \u2502   \u2502   \u2502   \u2502   output_hook(outputs[idx])                  \u2502\n\u2502   258 \u2502   \u2502   \u2502                                                              \u2502\n\u2502 \u2771 259 \u2502   \u2502   \u2502   reply = self._execute_streaming(code, wrapped_output_hook, \u2502\n\u2502       timeout)                                                               \u2502\n\u2502   260 \u2502   \u2502   \u2502   reply_content = reply[\"content\"] if reply else {\"status\":  \u2502\n\u2502       \"error\"}                                                               \u2502\n\u2502   261 \u2502   \u2502                                                                  \u2502\n\u2502   262 \u2502   \u2502   # If there's an error status but no error in outputs,          \u2502\n\u2502       synthesize one                                                         \u2502\n\u2502                                                                              \u2502\n\u2502 <HOST_LOCAL_TOOL_PATH> \u2502\n\u2502 ages/colab_cli/runtime.py:329 in _execute_streaming                          \u2502\n\u2502                                                                              \u2502\n\u2502   326 \u2502   \u2502   \u2502   \u2502   \u2502   return msg                                         \u2502\n\u2502   327 \u2502   \u2502                                                                  \u2502\n\u2502   328 \u2502   \u2502   while True:                                                    \u2502\n\u2502 \u2771 329 \u2502   \u2502   \u2502   msg = next_message(client.get_iopub_msg, \"output\")         \u2502\n\u2502   330 \u2502   \u2502   \u2502   output_hook(msg)                                           \u2502\n\u2502   331 \u2502   \u2502   \u2502   if (                                                       \u2502\n\u2502   332 \u2502   \u2502   \u2502   \u2502   msg[\"header\"][\"msg_type\"] == \"status\"                  \u2502\n\u2502                                                                              \u2502\n\u2502 <HOST_LOCAL_TOOL_PATH> \u2502\n\u2502 ages/colab_cli/runtime.py:305 in next_message                                \u2502\n\u2502                                                                              \u2502\n\u2502   302 \u2502   \u2502   \u2502   deadline = (time.monotonic() + timeout) if timeout is not  \u2502\n\u2502       None else None                                                         \u2502\n\u2502   303 \u2502   \u2502   \u2502   while True:                                                \u2502\n\u2502   304 \u2502   \u2502   \u2502   \u2502   if not client.connection_ready.is_set():               \u2502\n\u2502 \u2771 305 \u2502   \u2502   \u2502   \u2502   \u2502   raise RuntimeError(\"Connection was lost.\")         \u2502\n\u2502   306 \u2502   \u2502   \u2502   \u2502   wait = _WAIT_SLICE_SEC                                 \u2502\n\u2502   307 \u2502   \u2502   \u2502   \u2502   if deadline is not None:                               \u2502\n\u2502   308 \u2502   \u2502   \u2502   \u2502   \u2502   left = deadline - time.monotonic()                 \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nRuntimeError: Connection was lost.\n",
+      "stdout": "wave28 apt exit 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "exec",
+        "-s",
+        "wave28-native-ba",
+        "-f",
+        "/tmp/wave28_native_ba_runner_retry.py",
+        "--timeout",
+        "1800"
+      ],
+      "ended_at_utc": "2026-12-25T09:38:58Z",
+      "exit_code": 0,
+      "name": "exec_native_ba_retry",
+      "receipt_file": "exec_native_ba_retry.json",
+      "started_at_utc": "2026-12-25T09:14:09Z",
+      "stderr": "",
+      "stdout": "wave28 apt exit 0\nWAVE28_RESULT {\"chunk\": \"native_chunk2\", \"stage\": \"native\", \"state\": \"BA\", \"status\": \"completed\", \"summary\": {\"chunk\": \"native_chunk2\", \"receptor_pdbqt_sha256\": \"8497affe9fc896515fe6b00a462d89925c1718a2aa77ebf88325b30b7f53c71d\", \"runs_completed\": 4, \"runs_expected\": 4, \"runs_failed\": 0, \"state\": \"BA\", \"status\": \"completed\", \"total_modes\": 304}, \"zip\": \"/content/wave28/wave28_native_BA.zip\", \"zip_sha256\": \"f1c48006171ed9f3c1d16bf61009c4d88a2085efad44a727bfbc88aabaa22821\"}\n\nwave28 child exit 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "exec",
+        "-s",
+        "wave28-native-bb",
+        "-f",
+        "/tmp/wave28_native_bb_runner.py",
+        "--timeout",
+        "1800"
+      ],
+      "ended_at_utc": "2026-12-25T09:59:31Z",
+      "exit_code": 0,
+      "name": "exec_native_bb",
+      "receipt_file": "exec_native_bb.json",
+      "started_at_utc": "2026-12-25T09:39:26Z",
+      "stderr": "",
+      "stdout": "wave28 apt exit 0\nWAVE28_RESULT {\"chunk\": \"native_chunk3\", \"stage\": \"native\", \"state\": \"BB\", \"status\": \"completed\", \"summary\": {\"chunk\": \"native_chunk3\", \"receptor_pdbqt_sha256\": \"3f41594166a20a4d81c716c8774991d94940a6577441d9a89b2203d4d969d813\", \"runs_completed\": 4, \"runs_expected\": 4, \"runs_failed\": 0, \"state\": \"BB\", \"status\": \"completed\", \"total_modes\": 306}, \"zip\": \"/content/wave28/wave28_native_BB.zip\", \"zip_sha256\": \"5afe1cc3c6671bbf2b6efef0f0ca74ff43aceb092ad447aba2573935290a1b44\"}\n\nwave28 child exit 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "exec",
+        "-s",
+        "wave28-smoke-1",
+        "-f",
+        "/tmp/wave28_smoke_runner.py",
+        "--timeout",
+        "1200"
+      ],
+      "ended_at_utc": "2026-12-25T08:34:20Z",
+      "exit_code": 0,
+      "name": "exec_smoke",
+      "receipt_file": "exec_smoke.json",
+      "started_at_utc": "2026-12-25T08:33:29Z",
+      "stderr": "",
+      "stdout": "wave28 apt exit 0\nWAVE28_RESULT {\"chunk\": null, \"stage\": \"smoke\", \"state\": \"AA\", \"status\": \"completed\", \"summary\": {\"aa_rebuild_byte_identical\": true, \"expected_aa_pdbqt_sha256\": \"acc58a5913d9f05c21ac310f315d80145e1905dbb151b9d2cec2bffe55d8aecc\", \"rebuilt_aa_pdbqt_sha256\": \"acc58a5913d9f05c21ac310f315d80145e1905dbb151b9d2cec2bffe55d8aecc\", \"receptor_pdbqt_sha256\": \"acc58a5913d9f05c21ac310f315d80145e1905dbb151b9d2cec2bffe55d8aecc\", \"state\": \"AA\", \"status\": \"completed\"}, \"zip\": \"/content/wave28/wave28_smoke.zip\", \"zip_sha256\": \"d564c9ae36999ec0963f52c1e50de8dc75536d4bf8a8a470b1a71761bdf1038e\"}\n\nwave28 child exit 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "new",
+        "-s",
+        "wave28-native-ab"
+      ],
+      "ended_at_utc": "2026-12-25T08:35:20Z",
+      "exit_code": 0,
+      "name": "new_native_ab",
+      "receipt_file": "new_native_ab.json",
+      "started_at_utc": "2026-12-25T08:35:16Z",
+      "stderr": "",
+      "stdout": "[colab] Creating session 'wave28-native-ab'...\n[colab] Session READY.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "new",
+        "-s",
+        "wave28-native-ba"
+      ],
+      "ended_at_utc": "2026-12-25T09:00:42Z",
+      "exit_code": 0,
+      "name": "new_native_ba",
+      "receipt_file": "new_native_ba.json",
+      "started_at_utc": "2026-12-25T09:00:38Z",
+      "stderr": "",
+      "stdout": "[colab] Creating session 'wave28-native-ba'...\n[colab] Session READY.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "new",
+        "-s",
+        "wave28-native-ba"
+      ],
+      "ended_at_utc": "2026-12-25T09:14:09Z",
+      "exit_code": 0,
+      "name": "new_native_ba_retry",
+      "receipt_file": "new_native_ba_retry.json",
+      "started_at_utc": "2026-12-25T09:14:05Z",
+      "stderr": "",
+      "stdout": "[colab] Creating session 'wave28-native-ba'...\n[colab] Session READY.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "new",
+        "-s",
+        "wave28-native-bb"
+      ],
+      "ended_at_utc": "2026-12-25T09:39:26Z",
+      "exit_code": 0,
+      "name": "new_native_bb",
+      "receipt_file": "new_native_bb.json",
+      "started_at_utc": "2026-12-25T09:39:22Z",
+      "stderr": "",
+      "stdout": "[colab] Creating session 'wave28-native-bb'...\n[colab] Session READY.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "new",
+        "-s",
+        "wave28-smoke-1"
+      ],
+      "ended_at_utc": "2026-12-25T08:33:22Z",
+      "exit_code": 0,
+      "name": "new_smoke",
+      "receipt_file": "new_smoke.json",
+      "started_at_utc": "2026-12-25T08:33:18Z",
+      "stderr": "",
+      "stdout": "[colab] Creating session 'wave28-smoke-1'...\n[colab] Session READY.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:00:23Z",
+      "exit_code": 0,
+      "name": "sessions_after_native_chunk1",
+      "receipt_file": "sessions_after_native_chunk1.json",
+      "started_at_utc": "2026-12-25T09:00:22Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:13:05Z",
+      "exit_code": 0,
+      "name": "sessions_after_native_chunk2",
+      "receipt_file": "sessions_after_native_chunk2.json",
+      "started_at_utc": "2026-12-25T09:13:04Z",
+      "stderr": "",
+      "stdout": "[colab] Pruned 1 stale local session(s).\n[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:39:02Z",
+      "exit_code": 0,
+      "name": "sessions_after_native_chunk2_retry",
+      "receipt_file": "sessions_after_native_chunk2_retry.json",
+      "started_at_utc": "2026-12-25T09:39:01Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:59:36Z",
+      "exit_code": 0,
+      "name": "sessions_after_native_chunk3",
+      "receipt_file": "sessions_after_native_chunk3.json",
+      "started_at_utc": "2026-12-25T09:59:35Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:59:55Z",
+      "exit_code": 0,
+      "name": "sessions_after_retrieval_idle",
+      "receipt_file": "sessions_after_retrieval_idle.json",
+      "started_at_utc": "2026-12-25T09:59:54Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T08:34:35Z",
+      "exit_code": 0,
+      "name": "sessions_after_smoke",
+      "receipt_file": "sessions_after_smoke.json",
+      "started_at_utc": "2026-12-25T08:34:33Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T08:35:07Z",
+      "exit_code": 0,
+      "name": "sessions_before_native_chunk1",
+      "receipt_file": "sessions_before_native_chunk1.json",
+      "started_at_utc": "2026-12-25T08:35:05Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:00:32Z",
+      "exit_code": 0,
+      "name": "sessions_before_native_chunk2",
+      "receipt_file": "sessions_before_native_chunk2.json",
+      "started_at_utc": "2026-12-25T09:00:31Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:13:17Z",
+      "exit_code": 0,
+      "name": "sessions_before_native_chunk2_retry",
+      "receipt_file": "sessions_before_native_chunk2_retry.json",
+      "started_at_utc": "2026-12-25T09:13:16Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:39:11Z",
+      "exit_code": 0,
+      "name": "sessions_before_native_chunk3",
+      "receipt_file": "sessions_before_native_chunk3.json",
+      "started_at_utc": "2026-12-25T09:39:11Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T08:32:43Z",
+      "exit_code": 0,
+      "name": "sessions_before_smoke",
+      "receipt_file": "sessions_before_smoke.json",
+      "started_at_utc": "2026-12-25T08:32:41Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T10:00:05Z",
+      "exit_code": 0,
+      "name": "sessions_final_wave28",
+      "receipt_file": "sessions_final_wave28.json",
+      "started_at_utc": "2026-12-25T10:00:04Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "stop",
+        "-s",
+        "wave28-native-ab"
+      ],
+      "ended_at_utc": "2026-12-25T09:00:21Z",
+      "exit_code": 0,
+      "name": "stop_native_ab",
+      "receipt_file": "stop_native_ab.json",
+      "started_at_utc": "2026-12-25T09:00:20Z",
+      "stderr": "",
+      "stdout": "[colab] Stopping session 'wave28-native-ab'...\n[colab] Session terminated.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "stop",
+        "-s",
+        "wave28-native-ba"
+      ],
+      "ended_at_utc": "2026-12-25T09:13:02Z",
+      "exit_code": 1,
+      "name": "stop_native_ba",
+      "receipt_file": "stop_native_ba.json",
+      "started_at_utc": "2026-12-25T09:13:01Z",
+      "stderr": "\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 Traceback (most recent call last) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 <HOST_LOCAL_TOOL_PATH> \u2502\n\u2502 ages/colab_cli/commands/session.py:423 in stop                               \u2502\n\u2502                                                                              \u2502\n\u2502   420 \u2502   name = state.resolve_session(session)                              \u2502\n\u2502   421 \u2502   s = state.get_session(name, ignore_missing_session=True)           \u2502\n\u2502   422 \u2502   if s is not None:                                                  \u2502\n\u2502 \u2771 423 \u2502   \u2502   _stopOne(name, s)                                              \u2502\n\u2502   424 \u2502   \u2502   typer.echo(\"[colab] Session terminated.\")                      \u2502\n\u2502   425 \u2502   \u2502   return                                                         \u2502\n\u2502   426                                                                        \u2502\n\u2502                                                                              \u2502\n\u2502 <HOST_LOCAL_TOOL_PATH> \u2502\n\u2502 ages/colab_cli/commands/session.py:389 in _stopOne                           \u2502\n\u2502                                                                              \u2502\n\u2502   386 \u2502   \u2502   ColabRuntime(s.url, s.token,                                   \u2502\n\u2502       kernel_id=s.kernel_id).stop(shutdown_kernel=True)                      \u2502\n\u2502   387 \u2502   except Exception:                                                  \u2502\n\u2502   388 \u2502   \u2502   pass                                                           \u2502\n\u2502 \u2771 389 \u2502   state.client.unassign(s.endpoint)                                  \u2502\n\u2502   390 \u2502   state.store.remove(name)                                           \u2502\n\u2502   391 \u2502   state.history.log_event(name, \"session_terminated\", {\"reason\":     \u2502\n\u2502       \"user_requested\"})                                                     \u2502\n\u2502   392                                                                        \u2502\n\u2502                                                                              \u2502\n\u2502 <HOST_LOCAL_TOOL_PATH> \u2502\n\u2502 ages/colab_cli/client.py:430 in unassign                                     \u2502\n\u2502                                                                              \u2502\n\u2502   427 \u2502                                                                      \u2502\n\u2502   428 \u2502   def unassign(self, endpoint: str):                                 \u2502\n\u2502   429 \u2502   \u2502   url = urljoin(self.colab_domain,                               \u2502\n\u2502       f\"{TUN_ENDPOINT}/unassign/{endpoint}\")                                 \u2502\n\u2502 \u2771 430 \u2502   \u2502   resp = self._issue_request(url, schema=GetUnassignRequest)     \u2502\n\u2502   431 \u2502   \u2502   headers = {COLAB_XSRF_TOKEN_HEADER[\"key\"]: resp.token}         \u2502\n\u2502   432 \u2502   \u2502   return self._issue_request(                                    \u2502\n\u2502   433 \u2502   \u2502   \u2502   url, method=\"POST\", headers=headers, schema=BaseModel      \u2502\n\u2502                                                                              \u2502\n\u2502 <HOST_LOCAL_TOOL_PATH> \u2502\n\u2502 ages/colab_cli/client.py:324 in _issue_request                               \u2502\n\u2502                                                                              \u2502\n\u2502   321 \u2502   \u2502   self.logger.debug(f\"Response Body: {response.text}\")           \u2502\n\u2502   322 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502   323 \u2502   \u2502   \u2502   hint = self._auth_error_hint(endpoint,                     \u2502\n\u2502       response.status_code)                                                  \u2502\n\u2502 \u2771 324 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   325 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}{hint}\",                                              \u2502\n\u2502   326 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   327 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request GET \nhttps://colab.research.google.com/tun/m/unassign/<COLAB_ENDPOINT_ID>: Not \nFound\n",
+      "stdout": "[colab] Stopping session 'wave28-native-ba'...\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "stop",
+        "-s",
+        "wave28-native-ba"
+      ],
+      "ended_at_utc": "2026-12-25T09:39:00Z",
+      "exit_code": 0,
+      "name": "stop_native_ba_retry",
+      "receipt_file": "stop_native_ba_retry.json",
+      "started_at_utc": "2026-12-25T09:38:59Z",
+      "stderr": "",
+      "stdout": "[colab] Stopping session 'wave28-native-ba'...\n[colab] Session terminated.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "stop",
+        "-s",
+        "wave28-native-bb"
+      ],
+      "ended_at_utc": "2026-12-25T09:59:34Z",
+      "exit_code": 0,
+      "name": "stop_native_bb",
+      "receipt_file": "stop_native_bb.json",
+      "started_at_utc": "2026-12-25T09:59:33Z",
+      "stderr": "",
+      "stdout": "[colab] Stopping session 'wave28-native-bb'...\n[colab] Session terminated.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "stop",
+        "-s",
+        "wave28-smoke-1"
+      ],
+      "ended_at_utc": "2026-12-25T08:34:31Z",
+      "exit_code": 0,
+      "name": "stop_smoke",
+      "receipt_file": "stop_smoke.json",
+      "started_at_utc": "2026-12-25T08:34:29Z",
+      "stderr": "",
+      "stdout": "[colab] Stopping session 'wave28-smoke-1'...\n[colab] Session terminated.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "usage"
+      ],
+      "ended_at_utc": "2026-12-25T09:00:22Z",
+      "exit_code": 0,
+      "name": "usage_after_native_chunk1",
+      "receipt_file": "usage_after_native_chunk1.json",
+      "started_at_utc": "2026-12-25T09:00:21Z",
+      "stderr": "",
+      "stdout": "Current balance: 2217.75 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "usage"
+      ],
+      "ended_at_utc": "2026-12-25T09:13:04Z",
+      "exit_code": 0,
+      "name": "usage_after_native_chunk2",
+      "receipt_file": "usage_after_native_chunk2.json",
+      "started_at_utc": "2026-12-25T09:13:02Z",
+      "stderr": "",
+      "stdout": "Current balance: 2217.75 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "usage"
+      ],
+      "ended_at_utc": "2026-12-25T09:39:01Z",
+      "exit_code": 0,
+      "name": "usage_after_native_chunk2_retry",
+      "receipt_file": "usage_after_native_chunk2_retry.json",
+      "started_at_utc": "2026-12-25T09:39:00Z",
+      "stderr": "",
+      "stdout": "Current balance: 2217.71 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "usage"
+      ],
+      "ended_at_utc": "2026-12-25T09:59:35Z",
+      "exit_code": 0,
+      "name": "usage_after_native_chunk3",
+      "receipt_file": "usage_after_native_chunk3.json",
+      "started_at_utc": "2026-12-25T09:59:34Z",
+      "stderr": "",
+      "stdout": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "usage"
+      ],
+      "ended_at_utc": "2026-12-25T09:59:54Z",
+      "exit_code": 0,
+      "name": "usage_after_retrieval_idle",
+      "receipt_file": "usage_after_retrieval_idle.json",
+      "started_at_utc": "2026-12-25T09:59:53Z",
+      "stderr": "",
+      "stdout": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "usage"
+      ],
+      "ended_at_utc": "2026-12-25T08:34:33Z",
+      "exit_code": 0,
+      "name": "usage_after_smoke",
+      "receipt_file": "usage_after_smoke.json",
+      "started_at_utc": "2026-12-25T08:34:31Z",
+      "stderr": "",
+      "stdout": "Current balance: 2217.78 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "usage"
+      ],
+      "ended_at_utc": "2026-12-25T08:35:05Z",
+      "exit_code": 0,
+      "name": "usage_before_native_chunk1",
+      "receipt_file": "usage_before_native_chunk1.json",
+      "started_at_utc": "2026-12-25T08:35:04Z",
+      "stderr": "",
+      "stdout": "Current balance: 2217.78 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "usage"
+      ],
+      "ended_at_utc": "2026-12-25T09:00:31Z",
+      "exit_code": 0,
+      "name": "usage_before_native_chunk2",
+      "receipt_file": "usage_before_native_chunk2.json",
+      "started_at_utc": "2026-12-25T09:00:30Z",
+      "stderr": "",
+      "stdout": "Current balance: 2217.75 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "usage"
+      ],
+      "ended_at_utc": "2026-12-25T09:13:16Z",
+      "exit_code": 0,
+      "name": "usage_before_native_chunk2_retry",
+      "receipt_file": "usage_before_native_chunk2_retry.json",
+      "started_at_utc": "2026-12-25T09:13:15Z",
+      "stderr": "",
+      "stdout": "Current balance: 2217.75 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "usage"
+      ],
+      "ended_at_utc": "2026-12-25T09:39:11Z",
+      "exit_code": 0,
+      "name": "usage_before_native_chunk3",
+      "receipt_file": "usage_before_native_chunk3.json",
+      "started_at_utc": "2026-12-25T09:39:10Z",
+      "stderr": "",
+      "stdout": "Current balance: 2217.71 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "usage"
+      ],
+      "ended_at_utc": "2026-12-25T08:32:41Z",
+      "exit_code": 0,
+      "name": "usage_before_smoke",
+      "receipt_file": "usage_before_smoke.json",
+      "started_at_utc": "2026-12-25T08:32:40Z",
+      "stderr": "",
+      "stdout": "Current balance: 2217.78 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "usage"
+      ],
+      "ended_at_utc": "2026-12-25T10:00:04Z",
+      "exit_code": 0,
+      "name": "usage_final_wave28",
+      "receipt_file": "usage_final_wave28.json",
+      "started_at_utc": "2026-12-25T10:00:04Z",
+      "stderr": "",
+      "stdout": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+    },
+    {
+      "command": "python3 analysis/run_bace_wave28_four_state_control.py build-remote",
+      "exit_code": 0,
+      "name": "build_AB",
+      "receipt_file": "build_AB.json",
+      "stderr": "",
+      "stdout": "{\n  \"bytes\": 600011,\n  \"chunk\": \"native_chunk1\",\n  \"ok\": true,\n  \"path\": \"/tmp/wave28_native_ab_runner.py\",\n  \"payload_sha256\": \"cbc2e179c1adc6c37e1d864c408a794dde214030e56b8fda9b9c9cccbf4547d9\",\n  \"sha256\": \"f278ebff3ce350b5cdf02857107f39ccbf8eb54b062341f752c19ebf4cbb674a\",\n  \"stage\": \"native\",\n  \"state\": \"AB\"\n}\n"
+    },
+    {
+      "command": "python3 analysis/run_bace_wave28_four_state_control.py build-remote",
+      "exit_code": 0,
+      "name": "build_BA",
+      "receipt_file": "build_BA.json",
+      "stderr": "",
+      "stdout": "{\n  \"bytes\": 600011,\n  \"chunk\": \"native_chunk2\",\n  \"ok\": true,\n  \"path\": \"/tmp/wave28_native_ba_runner.py\",\n  \"payload_sha256\": \"fb66cd69211eccd25eee0011a20a94f2ab53c240e831cede7377c3effc2e9cc9\",\n  \"sha256\": \"7f7baaf436108fb7a5c2b8b4620d07d48d0d330d1140f2ef3f4fbee0badd1ab7\",\n  \"stage\": \"native\",\n  \"state\": \"BA\"\n}\n"
+    },
+    {
+      "command": "python3 analysis/run_bace_wave28_four_state_control.py build-remote",
+      "exit_code": 0,
+      "name": "build_BA_retry",
+      "receipt_file": "build_BA_retry.json",
+      "stderr": "",
+      "stdout": "{\n  \"bytes\": 600011,\n  \"chunk\": \"native_chunk2\",\n  \"ok\": true,\n  \"path\": \"/tmp/wave28_native_ba_runner_retry.py\",\n  \"payload_sha256\": \"fb66cd69211eccd25eee0011a20a94f2ab53c240e831cede7377c3effc2e9cc9\",\n  \"sha256\": \"be1653fefffb69d4a181dc788f76f7c91eeb3a35f9f93906ed3e93ee803eabcd\",\n  \"stage\": \"native\",\n  \"state\": \"BA\"\n}\n"
+    },
+    {
+      "command": "python3 analysis/run_bace_wave28_four_state_control.py build-remote",
+      "exit_code": 0,
+      "name": "build_BB",
+      "receipt_file": "build_BB.json",
+      "stderr": "",
+      "stdout": "{\n  \"bytes\": 600011,\n  \"chunk\": \"native_chunk3\",\n  \"ok\": true,\n  \"path\": \"/tmp/wave28_native_bb_runner.py\",\n  \"payload_sha256\": \"66cf2b9e3961aab26fd7a8075f3ae881e1bcf69c6230939800eca441fef1e9f5\",\n  \"sha256\": \"6e0b28709dd5edc3eb65170def05ea9becc7741e4974b0b3b9fadcad2fe00034\",\n  \"stage\": \"native\",\n  \"state\": \"BB\"\n}\n"
+    },
+    {
+      "command": "python3 analysis/run_bace_wave28_four_state_control.py build-smoke --out /tmp/wave28_smoke_runner.py",
+      "exit_code": 0,
+      "name": "build_smoke",
+      "receipt_file": "build_smoke.json",
+      "stderr": "",
+      "stdout": "{\"bytes\": 599823, \"chunk\": null, \"ok\": true, \"path\": \"/tmp/wave28_smoke_runner.py\", \"payload_sha256\": \"101a7ab8d94c5c756e1e381c3fedabc10dc822c216b2198a25e7920cea53f3fc\", \"sha256\": \"3bafd8408406a919887ed903993dca5bec4520f2092f14a6014c9cf86796b998\", \"stage\": \"smoke\", \"state\": null}"
+    }
+  ],
+  "raw_sessions_outputs": [
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T08:32:43Z",
+      "exit_code": 0,
+      "name": "sessions_before_smoke",
+      "started_at_utc": "2026-12-25T08:32:41Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T08:34:35Z",
+      "exit_code": 0,
+      "name": "sessions_after_smoke",
+      "started_at_utc": "2026-12-25T08:34:33Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T08:35:07Z",
+      "exit_code": 0,
+      "name": "sessions_before_native_chunk1",
+      "started_at_utc": "2026-12-25T08:35:05Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:00:23Z",
+      "exit_code": 0,
+      "name": "sessions_after_native_chunk1",
+      "started_at_utc": "2026-12-25T09:00:22Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:00:32Z",
+      "exit_code": 0,
+      "name": "sessions_before_native_chunk2",
+      "started_at_utc": "2026-12-25T09:00:31Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:13:05Z",
+      "exit_code": 0,
+      "name": "sessions_after_native_chunk2",
+      "started_at_utc": "2026-12-25T09:13:04Z",
+      "stderr": "",
+      "stdout": "[colab] Pruned 1 stale local session(s).\n[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:13:17Z",
+      "exit_code": 0,
+      "name": "sessions_before_native_chunk2_retry",
+      "started_at_utc": "2026-12-25T09:13:16Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:39:02Z",
+      "exit_code": 0,
+      "name": "sessions_after_native_chunk2_retry",
+      "started_at_utc": "2026-12-25T09:39:01Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:39:11Z",
+      "exit_code": 0,
+      "name": "sessions_before_native_chunk3",
+      "started_at_utc": "2026-12-25T09:39:11Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:59:36Z",
+      "exit_code": 0,
+      "name": "sessions_after_native_chunk3",
+      "started_at_utc": "2026-12-25T09:59:35Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T09:59:55Z",
+      "exit_code": 0,
+      "name": "sessions_after_retrieval_idle",
+      "started_at_utc": "2026-12-25T09:59:54Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    },
+    {
+      "command": [
+        "colab",
+        "--auth",
+        "adc",
+        "sessions"
+      ],
+      "ended_at_utc": "2026-12-25T10:00:05Z",
+      "exit_code": 0,
+      "name": "sessions_final_wave28",
+      "started_at_utc": "2026-12-25T10:00:04Z",
+      "stderr": "",
+      "stdout": "[colab] No active sessions found on server.\n"
+    }
+  ],
+  "records": [
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.78,
+        "usage_rate_per_hour": 0.0
+      },
+      "after_observed_at_utc": "2026-12-25T08:34:31Z",
+      "after_receipt": "usage_after_smoke",
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.78,
+        "usage_rate_per_hour": 0.0
+      },
+      "before_observed_at_utc": "2026-12-25T08:32:40Z",
+      "before_receipt": "usage_before_smoke",
+      "command": "colab --auth adc usage",
+      "measurement_kind": "stage_boundary_observation",
+      "observed_balance_delta_at_measurement": 0.0,
+      "raw_after": "Current balance: 2217.78 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2217.78 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "smoke"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.75,
+        "usage_rate_per_hour": 0.0
+      },
+      "after_observed_at_utc": "2026-12-25T09:00:21Z",
+      "after_receipt": "usage_after_native_chunk1",
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.78,
+        "usage_rate_per_hour": 0.0
+      },
+      "before_observed_at_utc": "2026-12-25T08:35:04Z",
+      "before_receipt": "usage_before_native_chunk1",
+      "command": "colab --auth adc usage",
+      "measurement_kind": "stage_boundary_observation",
+      "observed_balance_delta_at_measurement": 0.03,
+      "raw_after": "Current balance: 2217.75 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2217.78 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "native_chunk1",
+      "state": "AB"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.71,
+        "usage_rate_per_hour": 0.0
+      },
+      "after_observed_at_utc": "2026-12-25T09:39:00Z",
+      "after_receipt": "usage_after_native_chunk2_retry",
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.75,
+        "usage_rate_per_hour": 0.0
+      },
+      "before_observed_at_utc": "2026-12-25T09:13:15Z",
+      "before_receipt": "usage_before_native_chunk2_retry",
+      "command": "colab --auth adc usage",
+      "measurement_kind": "stage_boundary_observation",
+      "observed_balance_delta_at_measurement": 0.04,
+      "raw_after": "Current balance: 2217.71 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2217.75 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "native_chunk2",
+      "state": "BA"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.69,
+        "usage_rate_per_hour": 0.0
+      },
+      "after_observed_at_utc": "2026-12-25T09:59:34Z",
+      "after_receipt": "usage_after_native_chunk3",
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.71,
+        "usage_rate_per_hour": 0.0
+      },
+      "before_observed_at_utc": "2026-12-25T09:39:10Z",
+      "before_receipt": "usage_before_native_chunk3",
+      "command": "colab --auth adc usage",
+      "measurement_kind": "stage_boundary_observation",
+      "observed_balance_delta_at_measurement": 0.02,
+      "raw_after": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2217.71 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "native_chunk3",
+      "state": "BB"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.69,
+        "usage_rate_per_hour": 0.0
+      },
+      "after_observed_at_utc": "2026-12-25T09:59:53Z",
+      "after_receipt": "usage_after_retrieval_idle",
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.69,
+        "usage_rate_per_hour": 0.0
+      },
+      "before_observed_at_utc": "2026-12-25T09:59:34Z",
+      "before_receipt": "usage_after_native_chunk3",
+      "command": "colab --auth adc usage",
+      "measurement_kind": "delayed_read_only_reconciliation",
+      "observed_balance_delta_at_measurement": 0.0,
+      "raw_after": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "retrieval_idle"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.69,
+        "usage_rate_per_hour": 0.0
+      },
+      "after_observed_at_utc": "2026-12-25T10:00:04Z",
+      "after_receipt": "usage_final_wave28",
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.69,
+        "usage_rate_per_hour": 0.0
+      },
+      "before_observed_at_utc": "2026-12-25T09:59:53Z",
+      "before_receipt": "usage_after_retrieval_idle",
+      "command": "colab --auth adc usage",
+      "measurement_kind": "post_run_balance_observation",
+      "observed_balance_delta_at_measurement": 0.0,
+      "raw_after": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "post_run_balance"
+    }
+  ],
+  "schema": "reversible-iris-color-change/bace-wave28-usage-receipts/1",
+  "stage_delta_field": "observed_balance_delta_at_measurement",
+  "starting_balance_rebaseline": {
+    "caps_unchanged": true,
+    "disposition_of_prior_readings": "EXTERNAL_UNATTRIBUTED_NOT_WAVE28",
+    "external_unattributed_usage_compute_units": 16.07,
+    "fresh_observed_at_utc": "2026-12-25T08:28:28Z",
+    "fresh_start_active_assignments": 0,
+    "fresh_start_balance_compute_units": 2217.78,
+    "note": "Earlier 2233.85 -> 2217.96 -> 2217.78 readings are EXTERNAL_UNATTRIBUTED_NOT_WAVE28 and are not Wave28 project consumption.",
+    "previous_start_balance_compute_units": 2233.85
+  },
+  "transient_infrastructure_failure": {
+    "attempt": 1,
+    "failure": "Colab CLI RuntimeError: Connection was lost during exec; no remote zip produced/download failed; usage before_retry 2217.75 and sessions active 0; no scientific output retained.",
+    "no_pose_selection_or_retry_to_seek_pass": true,
+    "retry_authorized_by": "task instruction: do not rerun a state unless a documented transient infrastructure failure leaves no scientific output and budget remains; never repeat to seek a passing pose",
+    "retry_performed": true,
+    "retry_receipts": [
+      "new_native_ba_retry",
+      "exec_native_ba_retry",
+      "download_native_ba_retry",
+      "stop_native_ba_retry"
+    ],
+    "retry_session": "wave28-native-ba",
+    "scientific_output_retained": false,
+    "session": "wave28-native-ba",
+    "stage": "native_chunk2",
+    "state": "BA",
+    "usage_unchanged_at_failed_after_reading": true
+  }
+}

@@ -2,18 +2,24 @@ name: Wave analysis & artifact checks
 
 on:
   push:
-    branches: [main, wave21-wave20-review-remediation-2026-12-21, wave22-compound-triage-colab-2026-12-22, wave23-assay-readiness-2026-12-22, wave24-bace2-pmel-prior-art-2026-12-22]
+    branches: [main, wave21-wave20-review-remediation-2026-12-21, wave22-compound-triage-colab-2026-12-22, wave23-assay-readiness-2026-12-22, wave24-bace2-pmel-prior-art-2026-12-22, wave25-iris-reversal-power-2026-12-23, wave26-program-cost-planning-2026-12-24, wave27-native-control-colab-2026-12-24, wave28-four-state-control-2026-12-25, wave29-native-recognition-audit-2026-12-25, wave29-remediation-2026-12-26]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify-waves:
     runs-on: ubuntu-24.04
     container: python:3.12-bookworm
     timeout-minutes: 45
+    env:
+      OPENBLAS_CORETYPE: Zen2
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -24,18 +30,43 @@ jobs:
       - name: Install offline scientific dependencies
         run: |
           python -m pip install --only-binary=:all: numpy==2.5.4 scipy==1.18.1 matplotlib==3.11.2 rdkit==2026.9.3 pypdf==7.3.1
+      - name: Install exact Wave27 and Wave28 hashed offline-verification requirements
+        run: |
+          python -m pip install --no-deps --require-hashes -r analysis/wave27-colab-requirements.txt
+          python -m pip install --no-deps --require-hashes -r analysis/wave28-colab-requirements.txt
       - name: Assert mandatory RDKit and InChI availability
         run: python -B -c "import rdkit; from rdkit import Chem; from rdkit.Chem import inchi; assert inchi.INCHI_AVAILABLE; mol=Chem.MolFromSmiles('CC'); assert Chem.MolToInchi(mol) == 'InChI=1S/C2H6/c1-2/h1-2H3'; assert Chem.MolToInchiKey(mol) == 'OTMSDBZUPAUEDD-UHFFFAOYSA-N'; print(rdkit.__version__)"
       - name: Verify pinned artifact SHA-256 receipts
         run: python -B analysis/verify_artifacts.py
       - name: Verify Wave 1-9 SHA-256 receipts and explorer determinism
         run: python -B analysis/verify_wave_receipts.py --check-explorer
+      - name: Verify Wave 25 iris reversal power standalone with mutation tests
+        run: python -B analysis/verify_iris_reversal_power.py --offline --receipt-sha256 fdc43ac1309592278602697e8469fdc20f14253df764ea2b344c731df17bc51d --mutation-tests --json
+      - name: Run Wave 25 iris reversal power focused tests
+        run: python -B -m unittest analysis.test_iris_reversal_power -v
+      - name: Verify Wave 26 program cost planning standalone with mutation tests
+        run: python -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 c5497fa8e67009b1ed9719c06d3f3f15a23b7525274fce7fceb59f1345be3710 --mutation-tests --json
+      - name: Run Wave 26 program cost planning focused tests
+        run: python -B -m unittest analysis.test_program_cost_planning -v
+      - name: Verify Wave 27 native control standalone with mutation tests
+        run: python -B analysis/verify_bace_wave27_native_control.py --offline --receipt-sha256 0f6f7528708b7bcdfd09be1a55fe4d12e0217304b27c8168295ca1af1c307210 --mutation-tests --json
+      - name: Run Wave 27 native control focused tests
+        run: python -B -m unittest analysis.test_bace_wave27_native_control -v
+      - name: Verify Wave 28 four-state control standalone
+        run: python -B analysis/verify_bace_wave28_four_state_control.py --repo-root . --offline --receipt-sha256 23e49c9e638362b4d1a167b1bd4e739fc1d7a208ac908050fcca3015093cd18a --json
+      - name: Run Wave 28 verifier mutation self-test
+        run: python -B analysis/verify_bace_wave28_four_state_control.py --repo-root . --offline --self-test --json
+      - name: Run Wave 28 four-state control focused tests
+        run: python -B -m unittest analysis.test_bace_wave28_four_state_control -v
+      - name: Verify Wave 29 native-recognition audit standalone
+        run: python -B analysis/verify_bace_wave29_native_recognition_audit.py --repo-root . --offline --receipt-sha256 f55eab20d4a4b15e71e9671fc2d59acf5d5ea086c44291a04f2a26bae6d823ae --json
+      - name: Run Wave 29 verifier mutation self-test
+        run: python -B analysis/verify_bace_wave29_native_recognition_audit.py --repo-root . --offline --self-test --json
+      - name: Run Wave 29 focused tests
+        run: python -B -m unittest analysis.test_bace_wave29_native_recognition_audit -v
       - name: Verify Wave 9 synthetic washout-identifiability receipt independently
         run: |
-          python -B analysis/verify_washout_identifiability.py \
-            --run analysis/washout-identifiability-sweep-run-2026-12-15 \
-            --assumptions analysis/washout_identifiability_assumptions.json \
-            --receipt-sha256 54ec92c8254636523256911e404fab4f7bdd15f6466006b4f58037a8e1f0edd6
+          python -B analysis/verify_washout_identifiability.py             --run analysis/washout-identifiability-sweep-run-2026-12-15             --assumptions analysis/washout_identifiability_assumptions.json             --receipt-sha256 54ec92c8254636523256911e404fab4f7bdd15f6466006b4f58037a8e1f0edd6
       - name: Verify additive systemic-candidate Research Desk dossier offline
         run: python -B analysis/verify_systemic_candidate_scout.py --receipt-sha256 93aed8b7e19aa1e5b7c6b62c7082a53619b58e3afb666e7f48c5591f7860f0f2
       - name: Verify additive zero-docking BACE pair structural readiness offline
@@ -47,19 +78,4 @@ jobs:
           fi
       - name: Run offline Wave 1-9 receipt, PK, MST cross-source, optics, uncertainty, structural stress, HERC2, chemistry reconciliation & explorer tests
         run: |
-          python -B -m unittest \
-            analysis/test_strata_and_desk_receipt.py \
-            analysis/test_systemic_candidate_scout.py \
-            analysis/test_bace_pair_structural_readiness.py \
-            analysis/test_washout_identifiability.py \
-            analysis/test_verify_washout_identifiability.py \
-            analysis/test_prodrug_ocular_pk.py \
-            analysis/test_herc2_rs12913832_editing.py \
-            analysis/test_coupled_pk_optics.py \
-            analysis/test_pk_optics_uncertainty.py \
-            analysis/test_structural_regimen_stress.py \
-            analysis/test_iris_explorer.py \
-            analysis/test_verify_wave_receipts.py \
-            analysis/test_reconcile_chemistry_comparators.py \
-            analysis/test_compare_mst_sources_2026.py \
-            analysis/test_g0b_gate_criteria.py -v
+          python -B -m unittest             analysis/test_strata_and_desk_receipt.py             analysis/test_systemic_candidate_scout.py             analysis/test_bace_pair_structural_readiness.py             analysis/test_washout_identifiability.py             analysis/test_verify_washout_identifiability.py             analysis/test_prodrug_ocular_pk.py             analysis/test_herc2_rs12913832_editing.py             analysis/test_coupled_pk_optics.py             analysis/test_pk_optics_uncertainty.py             analysis/test_structural_regimen_stress.py             analysis/test_iris_explorer.py             analysis/test_verify_wave_receipts.py             analysis/test_reconcile_chemistry_comparators.py             analysis/test_compare_mst_sources_2026.py             analysis/test_g0b_gate_criteria.py -v

@@ -1,0 +1,445 @@
+{
+  "local_altloc_selector_generated_coordinates": false,
+  "local_altloc_selector_sidechain_invention": false,
+  "note": "The local altloc selector uses deposited state-selected altloc coordinates only; PDB2PQR independently rebuilds missing heavy atoms and moves retained heavy atoms in the proxy receptor; all preparation repairs are recorded explicitly.",
+  "pdb2pqr_added_oxt": [
+    "PRO:397:OXT"
+  ],
+  "pdb2pqr_added_oxt_count": 1,
+  "pdb2pqr_coordinate_rebuilding_performed": true,
+  "pdb2pqr_hydrogen_count": 2784,
+  "pdb2pqr_moved_retained_heavy_atom_count_gt_0.001A": 6,
+  "pdb2pqr_moved_retained_heavy_atoms": [
+    {
+      "atom": "NE2",
+      "displacement_angstrom": 2.4114,
+      "pdb2pqr_xyz": [
+        32.714,
+        -14.373,
+        -0.822
+      ],
+      "resname": "GLN",
+      "resseq": 169,
+      "selected_input_xyz": [
+        34.697,
+        -13.761,
+        -2.05
+      ]
+    },
+    {
+      "atom": "ND1",
+      "displacement_angstrom": 2.3129,
+      "pdb2pqr_xyz": [
+        7.0,
+        -11.813,
+        -17.529
+      ],
+      "resname": "HIS",
+      "resseq": 61,
+      "selected_input_xyz": [
+        5.795,
+        -10.036,
+        -18.389
+      ]
+    },
+    {
+      "atom": "OE1",
+      "displacement_angstrom": 2.1225,
+      "pdb2pqr_xyz": [
+        34.595,
+        -13.801,
+        -1.951
+      ],
+      "resname": "GLN",
+      "resseq": 169,
+      "selected_input_xyz": [
+        32.85,
+        -14.345,
+        -0.872
+      ]
+    },
+    {
+      "atom": "CD2",
+      "displacement_angstrom": 2.0433,
+      "pdb2pqr_xyz": [
+        5.915,
+        -10.168,
+        -18.467
+      ],
+      "resname": "HIS",
+      "resseq": 61,
+      "selected_input_xyz": [
+        6.999,
+        -11.721,
+        -17.7
+      ]
+    },
+    {
+      "atom": "CE1",
+      "displacement_angstrom": 1.6945,
+      "pdb2pqr_xyz": [
+        7.376,
+        -11.768,
+        -18.794
+      ],
+      "resname": "HIS",
+      "resseq": 61,
+      "selected_input_xyz": [
+        6.513,
+        -10.45,
+        -19.418
+      ]
+    },
+    {
+      "atom": "NE2",
+      "displacement_angstrom": 0.9398,
+      "pdb2pqr_xyz": [
+        6.727,
+        -10.782,
+        -19.387
+      ],
+      "resname": "HIS",
+      "resseq": 61,
+      "selected_input_xyz": [
+        7.257,
+        -11.468,
+        -19.024
+      ]
+    }
+  ],
+  "pdb2pqr_rebuilt_missing_heavy_atom_count_excluding_oxt": 55,
+  "pdb2pqr_rebuilt_missing_heavy_atoms": [
+    {
+      "atom": "CZ",
+      "count": 1,
+      "resname": "ARG",
+      "resseq": 28
+    },
+    {
+      "atom": "NE",
+      "count": 1,
+      "resname": "ARG",
+      "resseq": 28
+    },
+    {
+      "atom": "NH1",
+      "count": 1,
+      "resname": "ARG",
+      "resseq": 28
+    },
+    {
+      "atom": "NH2",
+      "count": 1,
+      "resname": "ARG",
+      "resseq": 28
+    },
+    {
+      "atom": "NZ",
+      "count": 1,
+      "resname": "LYS",
+      "resseq": 42
+    },
+    {
+      "atom": "OG",
+      "count": 1,
+      "resname": "SER",
+      "resseq": 62
+    },
+    {
+      "atom": "CD1",
+      "count": 1,
+      "resname": "TYR",
+      "resseq": 63
+    },
+    {
+      "atom": "CD2",
+      "count": 1,
+      "resname": "TYR",
+      "resseq": 63
+    },
+    {
+      "atom": "CE1",
+      "count": 1,
+      "resname": "TYR",
+      "resseq": 63
+    },
+    {
+      "atom": "CE2",
+      "count": 1,
+      "resname": "TYR",
+      "resseq": 63
+    },
+    {
+      "atom": "CG",
+      "count": 1,
+      "resname": "TYR",
+      "resseq": 63
+    },
+    {
+      "atom": "CZ",
+      "count": 1,
+      "resname": "TYR",
+      "resseq": 63
+    },
+    {
+      "atom": "OH",
+      "count": 1,
+      "resname": "TYR",
+      "resseq": 63
+    },
+    {
+      "atom": "CZ",
+      "count": 1,
+      "resname": "ARG",
+      "resseq": 72
+    },
+    {
+      "atom": "NH1",
+      "count": 1,
+      "resname": "ARG",
+      "resseq": 72
+    },
+    {
+      "atom": "NH2",
+      "count": 1,
+      "resname": "ARG",
+      "resseq": 72
+    },
+    {
+      "atom": "CE",
+      "count": 1,
+      "resname": "LYS",
+      "resseq": 86
+    },
+    {
+      "atom": "NZ",
+      "count": 1,
+      "resname": "LYS",
+      "resseq": 86
+    },
+    {
+      "atom": "CD",
+      "count": 1,
+      "resname": "GLN",
+      "resseq": 89
+    },
+    {
+      "atom": "CG",
+      "count": 1,
+      "resname": "GLN",
+      "resseq": 89
+    },
+    {
+      "atom": "NE2",
+      "count": 1,
+      "resname": "GLN",
+      "resseq": 89
+    },
+    {
+      "atom": "OE1",
+      "count": 1,
+      "resname": "GLN",
+      "resseq": 89
+    },
+    {
+      "atom": "CD",
+      "count": 1,
+      "resname": "GLU",
+      "resseq": 122
+    },
+    {
+      "atom": "OE1",
+      "count": 1,
+      "resname": "GLU",
+      "resseq": 122
+    },
+    {
+      "atom": "OE2",
+      "count": 1,
+      "resname": "GLU",
+      "resseq": 122
+    },
+    {
+      "atom": "CD1",
+      "count": 1,
+      "resname": "LEU",
+      "resseq": 126
+    },
+    {
+      "atom": "CD2",
+      "count": 1,
+      "resname": "LEU",
+      "resseq": 126
+    },
+    {
+      "atom": "NZ",
+      "count": 1,
+      "resname": "LYS",
+      "resseq": 130
+    },
+    {
+      "atom": "CD",
+      "count": 1,
+      "resname": "LYS",
+      "resseq": 198
+    },
+    {
+      "atom": "CE",
+      "count": 1,
+      "resname": "LYS",
+      "resseq": 198
+    },
+    {
+      "atom": "NZ",
+      "count": 1,
+      "resname": "LYS",
+      "resseq": 198
+    },
+    {
+      "atom": "CG",
+      "count": 1,
+      "resname": "ASN",
+      "resseq": 227
+    },
+    {
+      "atom": "ND2",
+      "count": 1,
+      "resname": "ASN",
+      "resseq": 227
+    },
+    {
+      "atom": "OD1",
+      "count": 1,
+      "resname": "ASN",
+      "resseq": 227
+    },
+    {
+      "atom": "CD",
+      "count": 1,
+      "resname": "ARG",
+      "resseq": 263
+    },
+    {
+      "atom": "CZ",
+      "count": 1,
+      "resname": "ARG",
+      "resseq": 263
+    },
+    {
+      "atom": "NE",
+      "count": 1,
+      "resname": "ARG",
+      "resseq": 263
+    },
+    {
+      "atom": "NH1",
+      "count": 1,
+      "resname": "ARG",
+      "resseq": 263
+    },
+    {
+      "atom": "NH2",
+      "count": 1,
+      "resname": "ARG",
+      "resseq": 263
+    },
+    {
+      "atom": "CD",
+      "count": 1,
+      "resname": "GLU",
+      "resseq": 269
+    },
+    {
+      "atom": "CG",
+      "count": 1,
+      "resname": "GLU",
+      "resseq": 269
+    },
+    {
+      "atom": "OE1",
+      "count": 1,
+      "resname": "GLU",
+      "resseq": 269
+    },
+    {
+      "atom": "OE2",
+      "count": 1,
+      "resname": "GLU",
+      "resseq": 269
+    },
+    {
+      "atom": "CG",
+      "count": 1,
+      "resname": "ASN",
+      "resseq": 285
+    },
+    {
+      "atom": "ND2",
+      "count": 1,
+      "resname": "ASN",
+      "resseq": 285
+    },
+    {
+      "atom": "OD1",
+      "count": 1,
+      "resname": "ASN",
+      "resseq": 285
+    },
+    {
+      "atom": "CD",
+      "count": 1,
+      "resname": "GLU",
+      "resseq": 330
+    },
+    {
+      "atom": "CG",
+      "count": 1,
+      "resname": "GLU",
+      "resseq": 330
+    },
+    {
+      "atom": "OE1",
+      "count": 1,
+      "resname": "GLU",
+      "resseq": 330
+    },
+    {
+      "atom": "OE2",
+      "count": 1,
+      "resname": "GLU",
+      "resseq": 330
+    },
+    {
+      "atom": "CG2",
+      "count": 1,
+      "resname": "THR",
+      "resseq": 340
+    },
+    {
+      "atom": "OG1",
+      "count": 1,
+      "resname": "THR",
+      "resseq": 340
+    },
+    {
+      "atom": "CG",
+      "count": 1,
+      "resname": "ASP",
+      "resseq": 390
+    },
+    {
+      "atom": "OD1",
+      "count": 1,
+      "resname": "ASP",
+      "resseq": 390
+    },
+    {
+      "atom": "OD2",
+      "count": 1,
+      "resname": "ASP",
+      "resseq": 390
+    }
+  ],
+  "schema": "reversible-iris-color-change/bace-wave28-rebuilt-atoms-ledger/1",
+  "state": "AA"
+}

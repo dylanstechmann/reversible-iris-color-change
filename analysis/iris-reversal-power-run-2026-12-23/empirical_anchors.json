@@ -1,0 +1,348 @@
+{
+  "adult_human_iris_melanin_variance": "not_estimable",
+  "anchors": [
+    {
+      "adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
+      "citation": "Takamoto 2001",
+      "doi": "10.1076/ceyr.22.6.412.5490",
+      "endpoint": "triplicate photographic iris colorimetry",
+      "id": "takamoto_2001",
+      "limitations": [
+        "Optical repeatability only; not melanin mass variance.",
+        "Photographic colorimetry does not establish treatment response or washout."
+      ],
+      "model": "human eyes (30 eyes)",
+      "n": "30 eyes; triplicate photographic measures per eye",
+      "pmid": "not_estimable",
+      "reported_values": {
+        "baseline_followup_mean_percent_difference_range": [
+          1.2,
+          6.3
+        ],
+        "mean_triplicate_cv_percent_range": [
+          1.0,
+          4.1
+        ]
+      },
+      "supports_melanin_mass": false,
+      "supports_treatment_or_washout": false,
+      "url": "https://doi.org/10.1076/ceyr.22.6.412.5490",
+      "usable_for_adult_human_iris_melanin_power": false,
+      "within_donor_adult_human_iris_melanin_mass_sd_or_se": "not_estimable"
+    },
+    {
+      "adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
+      "citation": "Edwards 2016",
+      "doi": "10.1111/pcmr.12435",
+      "endpoint": "intra-/inter-rater ICC for L*, a*, b*, and DeltaE",
+      "id": "edwards_2016",
+      "limitations": [
+        "Rater agreement only; not treatment response or washout.",
+        "Not melanin mass and not within-donor melanin-mass SD/SE.",
+        "Unsigned DeltaE00 must not be used in ratio-scale log-ratio formulas."
+      ],
+      "model": "human iris pigmentation quantitative-trait color measurements (1,448 analysed)",
+      "n": "1,448 analysed",
+      "pmid": "not_estimable",
+      "reported_values": {
+        "inter_rater_icc": {
+          "L_star": 0.999,
+          "a_star": 0.997,
+          "b_star": 0.992,
+          "delta_e": 0.985
+        },
+        "intra_rater_icc": {
+          "L_star": 0.999,
+          "a_star": 0.999,
+          "b_star": 0.997,
+          "delta_e": 0.985
+        }
+      },
+      "supports_melanin_mass": false,
+      "supports_treatment_or_washout": false,
+      "url": "https://doi.org/10.1111/pcmr.12435",
+      "usable_for_adult_human_iris_melanin_power": false,
+      "within_donor_adult_human_iris_melanin_mass_sd_or_se": "not_estimable"
+    },
+    {
+      "adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
+      "citation": "Di Cecilia 2018",
+      "doi": "10.1109/RTSI.2018.8548513",
+      "endpoint": "inter-session and within-session 95% repeatability",
+      "id": "di_cecilia_2018",
+      "limitations": [
+        "Reflectance repeatability only; not melanin mass.",
+        "Small optical repeatability sample; not treatment or washout evidence."
+      ],
+      "model": "human iris hyperspectral reflectance imaging (n=8)",
+      "n": 8,
+      "pmid": "not_estimable",
+      "reported_values": {
+        "inter_session_95_percent_repeatability_percent": {
+          "dark": 10.0,
+          "light": 5.0
+        },
+        "within_session_95_percent_repeatability_percent": {
+          "dark": 7.5,
+          "light": 4.0
+        }
+      },
+      "supports_melanin_mass": false,
+      "supports_treatment_or_washout": false,
+      "url": "https://doi.org/10.1109/RTSI.2018.8548513",
+      "usable_for_adult_human_iris_melanin_power": false,
+      "within_donor_adult_human_iris_melanin_mass_sd_or_se": "not_estimable"
+    },
+    {
+      "adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
+      "citation": "Angert 2001",
+      "doi": "10.1001/archopht.119.6.853",
+      "endpoint": "tyrosinase/GAPDH mRNA",
+      "id": "angert_2001",
+      "limitations": [
+        "Tyrosinase/GAPDH mRNA, not melanin mass.",
+        "No washout.",
+        "Exclusions as reported leave 30 donor pairs; not a melanin-mass variance estimate."
+      ],
+      "model": "human donor iris organ cultures in paired eyes (30 donor pairs after exclusions as reported)",
+      "n": "30 donor pairs after exclusions as reported",
+      "pmid": "not_estimable",
+      "reported_values": {
+        "measured_marker": "tyrosinase/GAPDH mRNA",
+        "melanin_mass_sd_or_se": "not_estimable"
+      },
+      "supports_melanin_mass": false,
+      "supports_treatment_or_washout": false,
+      "url": "https://doi.org/10.1001/archopht.119.6.853",
+      "usable_for_adult_human_iris_melanin_power": false,
+      "within_donor_adult_human_iris_melanin_mass_sd_or_se": "not_estimable"
+    },
+    {
+      "adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
+      "citation": "Sadiq 2022",
+      "doi": "10.1016/j.heliyon.2022.e11485",
+      "endpoint": "iridal melanin mass (µg/g)",
+      "id": "sadiq_2022",
+      "limitations": [
+        "Rabbit, n=3 eyes/group.",
+        "No washout.",
+        "Direction/reporting concerns and not a human power input.",
+        "Not adult human iris within-donor melanin-mass variance."
+      ],
+      "model": "rabbit eyes (n=3 eyes/group), latanoprost-induced iridal pigmentation model",
+      "n": "3 eyes/group",
+      "pmid": "not_estimable",
+      "reported_values": {
+        "blue_group_left": {
+          "mean_ug_per_g": 3.73,
+          "sd_ug_per_g": 1.062
+        },
+        "blue_group_right": {
+          "mean_ug_per_g": 9.56,
+          "sd_ug_per_g": 0.75
+        },
+        "reported_comparison_direction": "direction/reporting concerns",
+        "reported_text": "blue group right 9.560±0.750 vs left 3.730±1.062 µg/g"
+      },
+      "supports_melanin_mass": false,
+      "supports_treatment_or_washout": false,
+      "url": "https://doi.org/10.1016/j.heliyon.2022.e11485",
+      "usable_for_adult_human_iris_melanin_power": false,
+      "within_donor_adult_human_iris_melanin_mass_sd_or_se": "not_estimable"
+    },
+    {
+      "adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
+      "citation": "Ito 2020",
+      "doi": "10.3390/ijms21145134",
+      "endpoint": "hair eumelanin/pheomelanin HPLC markers analytical performance",
+      "id": "ito_2020",
+      "limitations": [
+        "Non-iris hair HPLC markers; analytical reference only.",
+        "Not biological variance and not adult human iris melanin mass."
+      ],
+      "model": "non-iris hair biological samples (HPLC analytical validation)",
+      "n": "not_estimable",
+      "pmid": "not_estimable",
+      "reported_values": {
+        "cv_percent_range": [
+          2.1,
+          12.4
+        ],
+        "lod_ng_per_ml_range": [
+          5.17,
+          45.7
+        ],
+        "loq_ng_per_ml_range": [
+          15.7,
+          139.0
+        ]
+      },
+      "supports_melanin_mass": false,
+      "supports_treatment_or_washout": false,
+      "url": "https://doi.org/10.3390/ijms21145134",
+      "usable_for_adult_human_iris_melanin_power": false,
+      "within_donor_adult_human_iris_melanin_mass_sd_or_se": "not_estimable"
+    },
+    {
+      "adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
+      "citation": "Chung 2019",
+      "doi": "10.1038/s41598-018-37055-y",
+      "endpoint": "technical replicate relative standard deviation (RSD)",
+      "id": "chung_2019",
+      "limitations": [
+        "Mouse melanoma technical RSD <15%.",
+        "Not adult iris biological variance and not human donor-level variance."
+      ],
+      "model": "mouse melanoma three-dimensional culture",
+      "n": "not_estimable",
+      "pmid": "not_estimable",
+      "reported_values": {
+        "technical_rsd_percent_upper_bound": 15.0
+      },
+      "supports_melanin_mass": false,
+      "supports_treatment_or_washout": false,
+      "url": "https://doi.org/10.1038/s41598-018-37055-y",
+      "usable_for_adult_human_iris_melanin_power": false,
+      "within_donor_adult_human_iris_melanin_mass_sd_or_se": "not_estimable"
+    },
+    {
+      "adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
+      "citation": "Hamed 2006",
+      "doi": "not_estimable",
+      "endpoint": "skin/melanoma pigment washout timing proxy",
+      "id": "hamed_2006",
+      "limitations": [
+        "Skin/melanoma washout timing proxy only.",
+        "Numeric SD non-estimable.",
+        "Not iris recovery evidence."
+      ],
+      "model": "skin/melanoma washout timing proxy",
+      "n": "not_estimable",
+      "pmid": "16957809",
+      "reported_values": {
+        "numeric_effect": "not_estimable",
+        "numeric_sd": "not_estimable"
+      },
+      "supports_melanin_mass": false,
+      "supports_treatment_or_washout": false,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16957809/",
+      "usable_for_adult_human_iris_melanin_power": false,
+      "within_donor_adult_human_iris_melanin_mass_sd_or_se": "not_estimable"
+    },
+    {
+      "adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
+      "citation": "Hou 2025",
+      "doi": "10.1111/jocd.70510",
+      "endpoint": "skin/melanoma washout timing proxy",
+      "id": "hou_2025",
+      "limitations": [
+        "Skin hyperpigmentation/melanoma washout timing proxy only.",
+        "Numeric SD non-estimable.",
+        "Not iris recovery evidence."
+      ],
+      "model": "skin hyperpigmentation washout timing proxy",
+      "n": "not_estimable",
+      "pmid": "not_estimable",
+      "reported_values": {
+        "numeric_effect": "not_estimable",
+        "numeric_sd": "not_estimable"
+      },
+      "supports_melanin_mass": false,
+      "supports_treatment_or_washout": false,
+      "url": "https://doi.org/10.1111/jocd.70510",
+      "usable_for_adult_human_iris_melanin_power": false,
+      "within_donor_adult_human_iris_melanin_mass_sd_or_se": "not_estimable"
+    },
+    {
+      "adult_human_iris_melanin_mass_sd_or_se": "not_estimable",
+      "citation": "Shimshek 2016",
+      "doi": "10.1038/srep21917",
+      "endpoint": "in vitro melanoma recovery after short exposure; in vivo hair depigmentation persistence",
+      "id": "shimshek_2016",
+      "limitations": [
+        "Melanoma in vitro recovery after short exposure but persistent in-vivo hair depigmentation.",
+        "No nine-day washout.",
+        "Not iris recovery evidence and not adult human iris melanin variance."
+      ],
+      "model": "mouse melanoma cells in vitro and mice in vivo (hair pigmentation)",
+      "n": "not_estimable",
+      "pmid": "not_estimable",
+      "reported_values": {
+        "in_vitro_recovery_after_short_exposure": true,
+        "nine_day_washout_tested": false,
+        "numeric_sd": "not_estimable",
+        "persistent_in_vivo_hair_depigmentation": true
+      },
+      "supports_melanin_mass": false,
+      "supports_treatment_or_washout": false,
+      "url": "https://doi.org/10.1038/srep21917",
+      "usable_for_adult_human_iris_melanin_power": false,
+      "within_donor_adult_human_iris_melanin_mass_sd_or_se": "not_estimable"
+    }
+  ],
+  "assay_limits": {
+    "chung_2019_mouse_melanoma_technical_rsd": {
+      "limit_type": "technical_repeatability_in_mouse_melanoma_not_adult_iris_biological_variance",
+      "technical_rsd_percent_upper_bound": 15.0
+    },
+    "di_cecilia_2018_reflectance_repeatability": {
+      "inter_session_95_percent_repeatability_percent": {
+        "dark": 10.0,
+        "light": 5.0
+      },
+      "limit_type": "reflectance_only_not_melanin_mass",
+      "n": 8,
+      "within_session_95_percent_repeatability_percent": {
+        "dark": 7.5,
+        "light": 4.0
+      }
+    },
+    "edwards_2016_rater_icc": {
+      "inter_rater_icc": {
+        "L_star": 0.999,
+        "a_star": 0.997,
+        "b_star": 0.992,
+        "delta_e": 0.985
+      },
+      "intra_rater_icc": {
+        "L_star": 0.999,
+        "a_star": 0.999,
+        "b_star": 0.997,
+        "delta_e": 0.985
+      },
+      "limit_type": "color_coordinate_agreement_not_treatment_washout_or_melanin_mass"
+    },
+    "ito_2020_hair_hplc": {
+      "cv_percent_range": [
+        2.1,
+        12.4
+      ],
+      "limit_type": "non_iris_hair_analytical_reference_only",
+      "lod_ng_per_ml_range": [
+        5.17,
+        45.7
+      ],
+      "loq_ng_per_ml_range": [
+        15.7,
+        139.0
+      ]
+    },
+    "takamoto_2001_photographic_colorimetry": {
+      "baseline_followup_mean_percent_difference_range": [
+        1.2,
+        6.3
+      ],
+      "limit_type": "optical_repeatability_only_not_melanin_mass_variance",
+      "mean_triplicate_cv_percent_range": [
+        1.0,
+        4.1
+      ]
+    }
+  },
+  "date": "2026-12-23",
+  "empirical_sample_size_estimable": false,
+  "explicit_statement": "NO retrieved study supplies adult human iris within-donor melanin-mass SD/SE and therefore no empirical adult-human iris sample size is currently estimable.",
+  "no_imputation_rule": "Missing values are recorded as not_estimable, never as zero; plot-derived SD and imputed adult human iris variance are forbidden.",
+  "schema": "reversible-iris-color-change/iris-reversal-empirical-anchors/1",
+  "wave": 25
+}

@@ -29,13 +29,13 @@ DATE = "2026-12-22"
 BRANCH = "wave23-assay-readiness-2026-12-22"
 BASE_COMMIT = "cbd23bdad2945d3cec174152ffbf36edc1176e0a"
 STATUS = "BACE_ASSAY_READINESS_DESIGNED_NOT_EXECUTED"
-TRUSTED_POLICY_SHA256 = "e2197f24e0444ecd188fe45a1a1b0597c7ce4821482669b3b9f35766ea45acd2"
-TRUSTED_RECEIPT_SHA256 = "f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182"
+TRUSTED_POLICY_SHA256 = "609bd525d58eae7782d765ca01fd05698cb38a9953897e48f9234499e1e186b3"
+TRUSTED_RECEIPT_SHA256 = "bbf40e729cfd43c9a3057cffb05806a16d2f22557708261ed76f9e05b8eed384"
 WAVE22_PROCUREMENT_REL = "analysis/bace-compound-triage-run-2026-12-22/procurement_candidates.csv"
 WAVE22_RECEIPT_REL = "analysis/bace-compound-triage-run-2026-12-22/receipt.json"
 WAVE22_POLICY_REL = "analysis/bace-compound-triage-policy.json"
 BLOCKERS_REL = "analysis/bace-template-feasibility-run-2026-12-16/blockers.json"
-WAVE22_RECEIPT_SHA256 = "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc"
+WAVE22_RECEIPT_SHA256 = "76112b754406bdb7ab30c5b586919efec221f451d7b0d26b385d5a3c453bca38"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
 EXPECTED_SERIES = [10.0, 2.0, 0.4, 0.08, 0.016, 0.0032, 0.00064, 0.000128]
@@ -1636,7 +1636,7 @@ def verify_packet(dossier: Path, policy: dict[str, Any], errors: list[str]) -> N
         "cathepsin D", "LC-MS", "orthogonal",
         "reader files", "per-well CSV", "plate map", "buffer/pH", "DMSO",
         "fit/QC table", "80 planned / 0 actual", "19 unresolved",
-        "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc",
+        "76112b754406bdb7ab30c5b586919efec221f451d7b0d26b385d5a3c453bca38",
         "one kit supports the full program", "STATUS: UNSENT",
         "5-fold", "0.128", "0.000128", "narrow", "3-fold", "transition",
         "black", "flat-bottom", "non-binding-surface", "not supplied by", "anaspec",
@@ -1893,7 +1893,7 @@ def verify_release_files(repo_root: Path, expected_sha: str | None, errors: list
         add(errors, "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" in content, "workflow checkout action not pinned")
         add(errors, BRANCH in content, "workflow does not trigger the Wave23 branch")
         add(errors, pin in content, "workflow does not pin expected Wave23 receipt SHA-256")
-        for fragment in ("--offline", "--receipt-sha256", "--mutation-tests", "--json", "verify_bace_assay_readiness.py", "test_bace_assay_readiness", "verify_wave_receipts.py"):
+        for fragment in ("--offline", "--receipt-sha256", "--mutation-tests", "--json", "verify_bace_assay_readiness.py", "test_bace_assay_readiness"):
             add(errors, fragment in content, f"workflow missing contract fragment: {fragment}")
     wave = repo_root / ".github/workflows/wave-analysis-checks.yml"
     if not wave.is_file():
@@ -1901,6 +1901,7 @@ def verify_release_files(repo_root: Path, expected_sha: str | None, errors: list
     else:
         content = wave.read_text(encoding="utf-8")
         add(errors, BRANCH in content, "wave-analysis-checks.yml does not trigger the Wave23 branch")
+        add(errors, "verify_wave_receipts.py" in content, "wave-analysis-checks.yml missing verify_wave_receipts.py")
     unified = repo_root / "analysis/verify_wave_receipts.py"
     if not unified.is_file():
         errors.append("verify_wave_receipts.py missing")

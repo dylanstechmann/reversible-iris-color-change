@@ -1,0 +1,52 @@
+{
+  "hydrogenated_pdb_unique_occupancies": [
+    0.5,
+    1.0
+  ],
+  "local_pdbqt_occupancies": {
+    "ILE:134:C": "1.00",
+    "ILE:134:CA": "1.00",
+    "ILE:134:CB": "1.00",
+    "ILE:134:CD1": "1.00",
+    "ILE:134:CG1": "1.00",
+    "ILE:134:CG2": "1.00",
+    "ILE:134:N": "1.00",
+    "ILE:134:O": "1.00",
+    "THR:245:C": "1.00",
+    "THR:245:CA": "1.00",
+    "THR:245:CB": "1.00",
+    "THR:245:CG2": "1.00",
+    "THR:245:N": "1.00",
+    "THR:245:O": "1.00",
+    "THR:245:OG1": "1.00"
+  },
+  "local_selected_input_occupancies": {
+    "ILE:134:C": 0.5,
+    "ILE:134:CA": 0.5,
+    "ILE:134:CB": 0.5,
+    "ILE:134:CD1": 0.5,
+    "ILE:134:CG1": 0.5,
+    "ILE:134:CG2": 0.5,
+    "ILE:134:N": 0.5,
+    "ILE:134:O": 0.5,
+    "THR:245:C": 0.5,
+    "THR:245:CA": 0.5,
+    "THR:245:CB": 0.5,
+    "THR:245:CG2": 0.5,
+    "THR:245:N": 0.5,
+    "THR:245:O": 0.5,
+    "THR:245:OG1": 0.5
+  },
+  "note": "Deposited selected altloc occupancy 0.50 is rewritten to 1.00 in the Meeko receptor PDBQT; this does not promote any altloc or global conformer.",
+  "occupancy_promotion": false,
+  "occupancy_rewritten_by_preparation": true,
+  "receptor_pdbqt_unique_occupancies": [
+    "1.00"
+  ],
+  "schema": "reversible-iris-color-change/bace-wave28-occupancy-ledger/1",
+  "selected_input_unique_occupancies": [
+    0.5,
+    1.0
+  ],
+  "state": "AB"
+}

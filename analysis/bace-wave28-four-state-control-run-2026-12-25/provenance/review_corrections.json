@@ -1,0 +1,577 @@
+{
+  "allowed_json_path_patterns": {
+    "rebuilt_atoms_ledger": [
+      {
+        "op": "add",
+        "path": "/local_altloc_selector_generated_coordinates"
+      },
+      {
+        "op": "add",
+        "path": "/local_altloc_selector_sidechain_invention"
+      },
+      {
+        "op": "add",
+        "path": "/pdb2pqr_coordinate_rebuilding_performed"
+      },
+      {
+        "op": "replace",
+        "path": "/note"
+      },
+      {
+        "op": "remove",
+        "path": "/no_generated_sidechain_coordinates"
+      },
+      {
+        "op": "remove",
+        "path": "/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+      }
+    ],
+    "summary": [
+      {
+        "op": "replace",
+        "path": "/preparation/files/rebuilt_atoms_ledger/bytes"
+      },
+      {
+        "op": "replace",
+        "path": "/preparation/files/rebuilt_atoms_ledger/sha256"
+      },
+      {
+        "op": "add",
+        "path": "/preparation/repairs/local_altloc_selector_generated_coordinates"
+      },
+      {
+        "op": "add",
+        "path": "/preparation/repairs/local_altloc_selector_sidechain_invention"
+      },
+      {
+        "op": "add",
+        "path": "/preparation/repairs/pdb2pqr_coordinate_rebuilding_performed"
+      },
+      {
+        "op": "remove",
+        "path": "/preparation/repairs/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+      },
+      {
+        "op": "add",
+        "path": "/preparation/repairs/preparation_repairs_disclosed"
+      }
+    ]
+  },
+  "corrections": [
+    {
+      "allowed_json_path_patterns": [
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "add",
+          "path": "/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "replace",
+          "path": "/note"
+        },
+        {
+          "op": "remove",
+          "path": "/no_generated_sidechain_coordinates"
+        },
+        {
+          "op": "remove",
+          "path": "/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        }
+      ],
+      "corrected_sha256": "b7a7321b493317fc139e1b326fd6553c22d500b5726e44b794fcf0b189e6fd5b",
+      "member": "7D5B_AB_rebuilt_atoms_ledger.json",
+      "member_kind": "rebuilt_atoms_ledger",
+      "observed_json_diff_paths": [
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "remove",
+          "path": "/no_generated_sidechain_coordinates"
+        },
+        {
+          "op": "replace",
+          "path": "/note"
+        },
+        {
+          "op": "add",
+          "path": "/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "remove",
+          "path": "/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        }
+      ],
+      "raw_member_sha256": "31e184cef4c3a614a14d06d220486f30613db3e5482fe12e02f7780f23914c71",
+      "reason": "review correction: replace contradictory no_generated_sidechain_coordinates / proxy-only booleans with scoped local-selector and PDB2PQR preparation-repair disclosure fields; coordinates, counts, energies and scientific fields unchanged",
+      "zip": "AB"
+    },
+    {
+      "allowed_json_path_patterns": [
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/bytes"
+        },
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/sha256"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "remove",
+          "path": "/preparation/repairs/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/preparation_repairs_disclosed"
+        }
+      ],
+      "corrected_sha256": "4cad0381ddfdedb5af69ee45b214447ece667545aadfd9cc9219c41ce9d63d56",
+      "member": "native_summary.json",
+      "member_kind": "summary",
+      "observed_json_diff_paths": [
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/bytes"
+        },
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/sha256"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "remove",
+          "path": "/preparation/repairs/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/preparation_repairs_disclosed"
+        }
+      ],
+      "raw_member_sha256": "0d06d258c1a4d136d2cd8a31d21a58edac3fb7ce7fa01dc9a5672c66f26d6c2b",
+      "reason": "review correction: bind updated rebuilt-ledger hash and scoped preparation-repair disclosure summary; energies, status, elapsed, commands, mode counts and all scientific fields unchanged",
+      "zip": "AB"
+    },
+    {
+      "allowed_json_path_patterns": [
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "add",
+          "path": "/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "replace",
+          "path": "/note"
+        },
+        {
+          "op": "remove",
+          "path": "/no_generated_sidechain_coordinates"
+        },
+        {
+          "op": "remove",
+          "path": "/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        }
+      ],
+      "corrected_sha256": "6106bb7e6a8ef0038a3dcc0a848ed5bbc706cc3ac5f40a7abd2713364c5c9265",
+      "member": "7D5B_BA_rebuilt_atoms_ledger.json",
+      "member_kind": "rebuilt_atoms_ledger",
+      "observed_json_diff_paths": [
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "remove",
+          "path": "/no_generated_sidechain_coordinates"
+        },
+        {
+          "op": "replace",
+          "path": "/note"
+        },
+        {
+          "op": "add",
+          "path": "/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "remove",
+          "path": "/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        }
+      ],
+      "raw_member_sha256": "67adabf29f24e1df0d2d9eb62235d0789d0d85d6fea94a09cd2406e7dd8e1390",
+      "reason": "review correction: replace contradictory no_generated_sidechain_coordinates / proxy-only booleans with scoped local-selector and PDB2PQR preparation-repair disclosure fields; coordinates, counts, energies and scientific fields unchanged",
+      "zip": "BA"
+    },
+    {
+      "allowed_json_path_patterns": [
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/bytes"
+        },
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/sha256"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "remove",
+          "path": "/preparation/repairs/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/preparation_repairs_disclosed"
+        }
+      ],
+      "corrected_sha256": "29cd495abb02e4287c40aecf1fa9e5e176cd4f217c623c933eda12d1d56c0f34",
+      "member": "native_summary.json",
+      "member_kind": "summary",
+      "observed_json_diff_paths": [
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/bytes"
+        },
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/sha256"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "remove",
+          "path": "/preparation/repairs/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/preparation_repairs_disclosed"
+        }
+      ],
+      "raw_member_sha256": "ed17564d76e73ed709bd1eee0158d9e649cac9ab51476fff5305cb8c7357a561",
+      "reason": "review correction: bind updated rebuilt-ledger hash and scoped preparation-repair disclosure summary; energies, status, elapsed, commands, mode counts and all scientific fields unchanged",
+      "zip": "BA"
+    },
+    {
+      "allowed_json_path_patterns": [
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "add",
+          "path": "/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "replace",
+          "path": "/note"
+        },
+        {
+          "op": "remove",
+          "path": "/no_generated_sidechain_coordinates"
+        },
+        {
+          "op": "remove",
+          "path": "/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        }
+      ],
+      "corrected_sha256": "cd0e9fff5d190c2a0d08b7ac25431dede5f6a830f4ff507b38e82977b269b2e2",
+      "member": "7D5B_BB_rebuilt_atoms_ledger.json",
+      "member_kind": "rebuilt_atoms_ledger",
+      "observed_json_diff_paths": [
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "remove",
+          "path": "/no_generated_sidechain_coordinates"
+        },
+        {
+          "op": "replace",
+          "path": "/note"
+        },
+        {
+          "op": "add",
+          "path": "/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "remove",
+          "path": "/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        }
+      ],
+      "raw_member_sha256": "2bc9790432776d62e60346727fb11760ffd456dafd2898dbf568c3e5c99dd1f4",
+      "reason": "review correction: replace contradictory no_generated_sidechain_coordinates / proxy-only booleans with scoped local-selector and PDB2PQR preparation-repair disclosure fields; coordinates, counts, energies and scientific fields unchanged",
+      "zip": "BB"
+    },
+    {
+      "allowed_json_path_patterns": [
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/bytes"
+        },
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/sha256"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "remove",
+          "path": "/preparation/repairs/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/preparation_repairs_disclosed"
+        }
+      ],
+      "corrected_sha256": "61f2d9ae7bf463447892ef4abf50480debea756ed1c7b7d6a3895d6d35e9f923",
+      "member": "native_summary.json",
+      "member_kind": "summary",
+      "observed_json_diff_paths": [
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/bytes"
+        },
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/sha256"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "remove",
+          "path": "/preparation/repairs/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/preparation_repairs_disclosed"
+        }
+      ],
+      "raw_member_sha256": "ae2428a4414c8b82e1e2ca137c5ca49cb1cfbbbc83bec8361895fe2f0f99a7e5",
+      "reason": "review correction: bind updated rebuilt-ledger hash and scoped preparation-repair disclosure summary; energies, status, elapsed, commands, mode counts and all scientific fields unchanged",
+      "zip": "BB"
+    },
+    {
+      "allowed_json_path_patterns": [
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "add",
+          "path": "/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "replace",
+          "path": "/note"
+        },
+        {
+          "op": "remove",
+          "path": "/no_generated_sidechain_coordinates"
+        },
+        {
+          "op": "remove",
+          "path": "/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        }
+      ],
+      "corrected_sha256": "9b5206b9ff3359259cebe1608f05d58ca6c28114e865f53e73a9e52d078e4c30",
+      "member": "7D5B_AA_rebuilt_atoms_ledger.json",
+      "member_kind": "rebuilt_atoms_ledger",
+      "observed_json_diff_paths": [
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "remove",
+          "path": "/no_generated_sidechain_coordinates"
+        },
+        {
+          "op": "replace",
+          "path": "/note"
+        },
+        {
+          "op": "add",
+          "path": "/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "remove",
+          "path": "/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        }
+      ],
+      "raw_member_sha256": "46dfd173ff6041b26a303c96396d978d572a7efc01263a358edbb133be1fe5f0",
+      "reason": "review correction: replace contradictory no_generated_sidechain_coordinates / proxy-only booleans with scoped local-selector and PDB2PQR preparation-repair disclosure fields; coordinates, counts, energies and scientific fields unchanged",
+      "zip": "smoke"
+    },
+    {
+      "allowed_json_path_patterns": [
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/bytes"
+        },
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/sha256"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "remove",
+          "path": "/preparation/repairs/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/preparation_repairs_disclosed"
+        }
+      ],
+      "corrected_sha256": "f575e83cc1ba1e1a57e5ba285f696b31da29e836ab78306dc81d2ad48e5e7270",
+      "member": "smoke_summary.json",
+      "member_kind": "summary",
+      "observed_json_diff_paths": [
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/bytes"
+        },
+        {
+          "op": "replace",
+          "path": "/preparation/files/rebuilt_atoms_ledger/sha256"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_generated_coordinates"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/local_altloc_selector_sidechain_invention"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/pdb2pqr_coordinate_rebuilding_performed"
+        },
+        {
+          "op": "remove",
+          "path": "/preparation/repairs/pdb2pqr_rebuilt_atoms_are_proxy_repairs_only"
+        },
+        {
+          "op": "add",
+          "path": "/preparation/repairs/preparation_repairs_disclosed"
+        }
+      ],
+      "raw_member_sha256": "06376518ee34558545446593b3e44af43aa6cda96ccc4e5d1e4fba23f2a09c84",
+      "reason": "review correction: bind updated rebuilt-ledger hash and scoped preparation-repair disclosure summary; energies, status, elapsed, commands, mode counts and all scientific fields unchanged",
+      "zip": "smoke"
+    }
+  ],
+  "field_scope_policy": "Only explicit disclosure/claim and corrected-ledger hash-pointer JSON paths may differ between raw ZIP member and corrected dossier JSON. Energies, poses, run status, seed, RMSD/contact metrics, command arguments, elapsed time, mode counts and all scientific fields must remain byte/value identical.",
+  "note": "Only metadata ledger/summary disclosure fields and the corrected-ledger hash pointer were corrected deterministically after independent review; poses, logs, receptor coordinates, energies, commands and metrics are unchanged.",
+  "schema": "reversible-iris-color-change/bace-wave28-review-corrections/2"
+}

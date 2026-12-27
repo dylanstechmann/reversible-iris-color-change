@@ -1,0 +1,142 @@
+{
+  "active_assignment_remaining": false,
+  "all_readable": true,
+  "cap_exceeded": false,
+  "caps": {
+    "audit": 3,
+    "contingency": 4,
+    "native": 40,
+    "operational_stop_at_cumulative": 45,
+    "reserve_floor": 20,
+    "retrieval_idle": 2,
+    "smoke": 1,
+    "total": 50
+  },
+  "errors": [],
+  "final_active_assignments": 0,
+  "final_balance_compute_units": 2233.85,
+  "final_reconciliation": {
+    "balance_changed_since_native_after": false,
+    "command": "colab --auth adc usage",
+    "new_scientific_jobs_executed": false,
+    "parsed": {
+      "active_assignments": 0,
+      "balance_compute_units": 2233.85,
+      "usage_rate_per_hour": 0.0
+    },
+    "raw": "Current balance: 2233.85 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+    "timestamp_provenance": "The raw colab usage output contains no timestamp; no authoritative reconciliation timestamp is asserted. This record was added during remediation."
+  },
+  "measurement_caveat": "Stage rows are observed balance snapshots at measurement time, not stage-synchronous billing events. The smoke and audit before/after rows are byte-identical 2233.91 snapshots and do not prove true zero stage cost; delayed reconciliation may move charges between stages.",
+  "native_chunk_balance_observation_policy": "Per-chunk balances are unverified observations without retained raw CLI text and are excluded from authoritative total usage.",
+  "native_chunk_balance_observations": [
+    {
+      "after_balance_compute_units": 2233.89,
+      "authoritative_for_accounting": false,
+      "chunk": "chunk1",
+      "raw_cli_text_retained": false,
+      "verification_status": "unverified_observation_without_raw_cli_text"
+    },
+    {
+      "after_balance_compute_units": 2233.88,
+      "authoritative_for_accounting": false,
+      "chunk": "chunk2",
+      "raw_cli_text_retained": false,
+      "verification_status": "unverified_observation_without_raw_cli_text"
+    },
+    {
+      "after_balance_compute_units": 2233.86,
+      "authoritative_for_accounting": false,
+      "chunk": "chunk3",
+      "raw_cli_text_retained": false,
+      "verification_status": "unverified_observation_without_raw_cli_text"
+    },
+    {
+      "after_balance_compute_units": 2233.85,
+      "authoritative_for_accounting": false,
+      "chunk": "chunk4",
+      "raw_cli_text_retained": false,
+      "verification_status": "unverified_observation_without_raw_cli_text"
+    }
+  ],
+  "negative_delta": false,
+  "original_record_count": 3,
+  "records": [
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.91,
+        "usage_rate_per_hour": 0.0
+      },
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.91,
+        "usage_rate_per_hour": 0.0
+      },
+      "command": "colab --auth adc usage",
+      "measurement_kind": "stage_boundary_observation",
+      "observed_balance_delta_at_measurement": 0.0,
+      "raw_after": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "smoke"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.91,
+        "usage_rate_per_hour": 0.0
+      },
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.91,
+        "usage_rate_per_hour": 0.0
+      },
+      "command": "colab --auth adc usage",
+      "measurement_kind": "stage_boundary_observation",
+      "observed_balance_delta_at_measurement": 0.0,
+      "raw_after": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "audit"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.85,
+        "usage_rate_per_hour": 0.0
+      },
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.91,
+        "usage_rate_per_hour": 0.0
+      },
+      "command": "colab --auth adc usage",
+      "measurement_kind": "stage_boundary_observation",
+      "observed_balance_delta_at_measurement": 0.06,
+      "raw_after": "Current balance: 2233.85 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2233.91 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "native"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.85,
+        "usage_rate_per_hour": 0.0
+      },
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2233.85,
+        "usage_rate_per_hour": 0.0
+      },
+      "command": "colab --auth adc usage",
+      "measurement_kind": "delayed_read_only_reconciliation",
+      "note": "Read-only delayed reconciliation after all sessions were stopped; no new scientific jobs were executed.",
+      "observed_balance_delta_at_measurement": 0.0,
+      "raw_after": "Current balance: 2233.85 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2233.85 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "final_reconciliation"
+    }
+  ],
+  "schema": "reversible-iris-color-change/bace-wave27-usage/2",
+  "stage_delta_field": "observed_balance_delta_at_measurement",
+  "total_observed_usage_compute_units": 0.06
+}

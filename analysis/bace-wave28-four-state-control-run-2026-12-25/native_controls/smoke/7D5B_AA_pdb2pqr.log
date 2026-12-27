@@ -1,0 +1,254 @@
+COMMAND: ["/tmp/wave28-exec-venv/bin/pdb2pqr30", "--ff=PARSE", "--with-ph=7.0", "--keep-chain", "--pdb-output", "/content/wave28/7D5B_AA_hydrogenated.pdb", "/content/wave28/7D5B_AA_selected_input.pdb", "/content/wave28/7D5B_AA.pqr"]
+EXIT_CODE: 0
+STDOUT:
+
+STDERR:
+INFO:PDB2PQR v3.8.0: biomolecular structure conversion software.
+INFO:Please cite:  Jurrus E, et al.  Improvements to the APBS biomolecular solvation software suite.  Protein Sci 27 112-128 (2018).
+INFO:Please cite:  Dolinsky TJ, et al.  PDB2PQR: expanding and upgrading automated preparation of biomolecular structures for molecular simulations. Nucleic Acids Res 35 W522-W525 (2007).
+INFO:Checking and transforming input arguments.
+INFO:Loading topology files.
+INFO:Loading molecule: /content/wave28/7D5B_AA_selected_input.pdb
+INFO:Setting up molecule.
+INFO:Created biomolecule object with 369 residues and 2804 atoms.
+INFO:Setting termini states for biomolecule chains.
+WARNING:Gap in backbone detected between LEU A 175 and ASN A 183!
+WARNING:Gap in backbone detected between ASN A 285 and THR A 288!
+WARNING:Gap in backbone detected between MET A 322 and GLU A 330!
+INFO:Loading forcefield.
+INFO:Loading hydrogen topology definitions.
+WARNING:Missing atom NE in residue ARG A 28
+WARNING:Missing atom CZ in residue ARG A 28
+WARNING:Missing atom NH1 in residue ARG A 28
+WARNING:Missing atom NH2 in residue ARG A 28
+WARNING:Missing atom NZ in residue LYS A 42
+WARNING:Missing atom OG in residue SER A 62
+WARNING:Missing atom CG in residue TYR A 63
+WARNING:Missing atom CD1 in residue TYR A 63
+WARNING:Missing atom CD2 in residue TYR A 63
+WARNING:Missing atom CE1 in residue TYR A 63
+WARNING:Missing atom CE2 in residue TYR A 63
+WARNING:Missing atom CZ in residue TYR A 63
+WARNING:Missing atom OH in residue TYR A 63
+WARNING:Missing atom CZ in residue ARG A 72
+WARNING:Missing atom NH1 in residue ARG A 72
+WARNING:Missing atom NH2 in residue ARG A 72
+WARNING:Missing atom CE in residue LYS A 86
+WARNING:Missing atom NZ in residue LYS A 86
+WARNING:Missing atom CG in residue GLN A 89
+WARNING:Missing atom CD in residue GLN A 89
+WARNING:Missing atom OE1 in residue GLN A 89
+WARNING:Missing atom NE2 in residue GLN A 89
+WARNING:Missing atom CD in residue GLU A 122
+WARNING:Missing atom OE1 in residue GLU A 122
+WARNING:Missing atom OE2 in residue GLU A 122
+WARNING:Missing atom CD1 in residue LEU A 126
+WARNING:Missing atom CD2 in residue LEU A 126
+WARNING:Missing atom NZ in residue LYS A 130
+WARNING:Missing atom CD in residue LYS A 198
+WARNING:Missing atom CE in residue LYS A 198
+WARNING:Missing atom NZ in residue LYS A 198
+WARNING:Missing atom CG in residue ASN A 227
+WARNING:Missing atom OD1 in residue ASN A 227
+WARNING:Missing atom ND2 in residue ASN A 227
+WARNING:Missing atom CD in residue ARG A 263
+WARNING:Missing atom NE in residue ARG A 263
+WARNING:Missing atom CZ in residue ARG A 263
+WARNING:Missing atom NH1 in residue ARG A 263
+WARNING:Missing atom NH2 in residue ARG A 263
+WARNING:Missing atom CG in residue GLU A 269
+WARNING:Missing atom CD in residue GLU A 269
+WARNING:Missing atom OE1 in residue GLU A 269
+WARNING:Missing atom OE2 in residue GLU A 269
+WARNING:Missing atom CG in residue ASN A 285
+WARNING:Missing atom OD1 in residue ASN A 285
+WARNING:Missing atom ND2 in residue ASN A 285
+WARNING:Missing atom CG in residue GLU A 330
+WARNING:Missing atom CD in residue GLU A 330
+WARNING:Missing atom OE1 in residue GLU A 330
+WARNING:Missing atom OE2 in residue GLU A 330
+WARNING:Missing atom OG1 in residue THR A 340
+WARNING:Missing atom CG2 in residue THR A 340
+WARNING:Missing atom CG in residue ASP A 390
+WARNING:Missing atom OD1 in residue ASP A 390
+WARNING:Missing atom OD2 in residue ASP A 390
+WARNING:Missing atom OXT in residue PRO A 397
+WARNING:Missing atom NE in residue ARG A 28
+WARNING:Missing atom CZ in residue ARG A 28
+WARNING:Missing atom NH1 in residue ARG A 28
+WARNING:Missing atom NH2 in residue ARG A 28
+WARNING:Missing atom NZ in residue LYS A 42
+WARNING:Missing atom OG in residue SER A 62
+WARNING:Missing atom CG in residue TYR A 63
+WARNING:Missing atom CD1 in residue TYR A 63
+WARNING:Missing atom CD2 in residue TYR A 63
+WARNING:Missing atom CE1 in residue TYR A 63
+WARNING:Missing atom CE2 in residue TYR A 63
+WARNING:Missing atom CZ in residue TYR A 63
+WARNING:Missing atom OH in residue TYR A 63
+WARNING:Missing atom CZ in residue ARG A 72
+WARNING:Missing atom NH1 in residue ARG A 72
+WARNING:Missing atom NH2 in residue ARG A 72
+WARNING:Missing atom CE in residue LYS A 86
+WARNING:Missing atom NZ in residue LYS A 86
+WARNING:Missing atom CG in residue GLN A 89
+WARNING:Missing atom CD in residue GLN A 89
+WARNING:Missing atom OE1 in residue GLN A 89
+WARNING:Missing atom NE2 in residue GLN A 89
+WARNING:Missing atom CD in residue GLU A 122
+WARNING:Missing atom OE1 in residue GLU A 122
+WARNING:Missing atom OE2 in residue GLU A 122
+WARNING:Missing atom CD1 in residue LEU A 126
+WARNING:Missing atom CD2 in residue LEU A 126
+WARNING:Missing atom NZ in residue LYS A 130
+WARNING:Missing atom CD in residue LYS A 198
+WARNING:Missing atom CE in residue LYS A 198
+WARNING:Missing atom NZ in residue LYS A 198
+WARNING:Missing atom CG in residue ASN A 227
+WARNING:Missing atom OD1 in residue ASN A 227
+WARNING:Missing atom ND2 in residue ASN A 227
+WARNING:Missing atom CD in residue ARG A 263
+WARNING:Missing atom NE in residue ARG A 263
+WARNING:Missing atom CZ in residue ARG A 263
+WARNING:Missing atom NH1 in residue ARG A 263
+WARNING:Missing atom NH2 in residue ARG A 263
+WARNING:Missing atom CG in residue GLU A 269
+WARNING:Missing atom CD in residue GLU A 269
+WARNING:Missing atom OE1 in residue GLU A 269
+WARNING:Missing atom OE2 in residue GLU A 269
+WARNING:Missing atom CG in residue ASN A 285
+WARNING:Missing atom OD1 in residue ASN A 285
+WARNING:Missing atom ND2 in residue ASN A 285
+WARNING:Missing atom CG in residue GLU A 330
+WARNING:Missing atom CD in residue GLU A 330
+WARNING:Missing atom OE1 in residue GLU A 330
+WARNING:Missing atom OE2 in residue GLU A 330
+WARNING:Missing atom OG1 in residue THR A 340
+WARNING:Missing atom CG2 in residue THR A 340
+WARNING:Missing atom CG in residue ASP A 390
+WARNING:Missing atom OD1 in residue ASP A 390
+WARNING:Missing atom OD2 in residue ASP A 390
+WARNING:Missing atom OXT in residue PRO A 397
+INFO:Attempting to repair 56 missing atoms in biomolecule.
+WARNING:Missing atom NE in residue ARG A 28
+WARNING:Missing atom CZ in residue ARG A 28
+WARNING:Missing atom NH1 in residue ARG A 28
+WARNING:Missing atom NH2 in residue ARG A 28
+WARNING:Missing atom NZ in residue LYS A 42
+WARNING:Missing atom OG in residue SER A 62
+WARNING:Missing atom CG in residue TYR A 63
+WARNING:Missing atom CD1 in residue TYR A 63
+WARNING:Missing atom CD2 in residue TYR A 63
+WARNING:Missing atom CE1 in residue TYR A 63
+WARNING:Missing atom CE2 in residue TYR A 63
+WARNING:Missing atom CZ in residue TYR A 63
+WARNING:Missing atom OH in residue TYR A 63
+WARNING:Missing atom CZ in residue ARG A 72
+WARNING:Missing atom NH1 in residue ARG A 72
+WARNING:Missing atom NH2 in residue ARG A 72
+WARNING:Missing atom CE in residue LYS A 86
+WARNING:Missing atom NZ in residue LYS A 86
+WARNING:Missing atom CG in residue GLN A 89
+WARNING:Missing atom CD in residue GLN A 89
+WARNING:Missing atom OE1 in residue GLN A 89
+WARNING:Missing atom NE2 in residue GLN A 89
+WARNING:Missing atom CD in residue GLU A 122
+WARNING:Missing atom OE1 in residue GLU A 122
+WARNING:Missing atom OE2 in residue GLU A 122
+WARNING:Missing atom CD1 in residue LEU A 126
+WARNING:Missing atom CD2 in residue LEU A 126
+WARNING:Missing atom NZ in residue LYS A 130
+WARNING:Missing atom CD in residue LYS A 198
+WARNING:Missing atom CE in residue LYS A 198
+WARNING:Missing atom NZ in residue LYS A 198
+WARNING:Missing atom CG in residue ASN A 227
+WARNING:Missing atom OD1 in residue ASN A 227
+WARNING:Missing atom ND2 in residue ASN A 227
+WARNING:Missing atom CD in residue ARG A 263
+WARNING:Missing atom NE in residue ARG A 263
+WARNING:Missing atom CZ in residue ARG A 263
+WARNING:Missing atom NH1 in residue ARG A 263
+WARNING:Missing atom NH2 in residue ARG A 263
+WARNING:Missing atom CG in residue GLU A 269
+WARNING:Missing atom CD in residue GLU A 269
+WARNING:Missing atom OE1 in residue GLU A 269
+WARNING:Missing atom OE2 in residue GLU A 269
+WARNING:Missing atom CG in residue ASN A 285
+WARNING:Missing atom OD1 in residue ASN A 285
+WARNING:Missing atom ND2 in residue ASN A 285
+WARNING:Missing atom CG in residue GLU A 330
+WARNING:Missing atom CD in residue GLU A 330
+WARNING:Missing atom OE1 in residue GLU A 330
+WARNING:Missing atom OE2 in residue GLU A 330
+WARNING:Missing atom OG1 in residue THR A 340
+WARNING:Missing atom CG2 in residue THR A 340
+WARNING:Missing atom CG in residue ASP A 390
+WARNING:Missing atom OD1 in residue ASP A 390
+WARNING:Missing atom OD2 in residue ASP A 390
+WARNING:Missing atom OXT in residue PRO A 397
+INFO:Added atom NE to residue ARG A 28 at coordinates 17.635, -20.865, -15.184
+INFO:Added atom CZ to residue ARG A 28 at coordinates 17.379, -22.161, -14.997
+INFO:Added atom NH1 to residue ARG A 28 at coordinates 17.677, -22.770, -13.857
+INFO:Added atom NH2 to residue ARG A 28 at coordinates 16.860, -22.869, -15.997
+INFO:Added atom NZ to residue LYS A 42 at coordinates 10.708, -12.687, 2.728
+INFO:Added atom OG to residue SER A 62 at coordinates 6.035, -14.876, -18.841
+INFO:Added atom CG to residue TYR A 63 at coordinates 9.190, -16.363, -17.623
+INFO:Added atom CD1 to residue TYR A 63 at coordinates 8.633, -15.834, -18.792
+INFO:Added atom CD2 to residue TYR A 63 at coordinates 9.646, -17.679, -17.656
+INFO:Added atom CE1 to residue TYR A 63 at coordinates 8.518, -16.605, -19.950
+INFO:Added atom CE2 to residue TYR A 63 at coordinates 9.531, -18.459, -18.801
+INFO:Added atom CZ to residue TYR A 63 at coordinates 8.955, -17.925, -19.944
+INFO:Added atom OH to residue TYR A 63 at coordinates 8.816, -18.738, -21.032
+INFO:Added atom CZ to residue ARG A 72 at coordinates -2.359, -6.639, -3.282
+INFO:Added atom NH1 to residue ARG A 72 at coordinates -1.305, -7.387, -2.990
+INFO:Added atom NH2 to residue ARG A 72 at coordinates -3.443, -7.225, -3.798
+INFO:Added atom CE to residue LYS A 86 at coordinates 12.724, 1.747, -27.866
+INFO:Added atom NZ to residue LYS A 86 at coordinates 12.480, 2.125, -29.280
+INFO:Added atom CG to residue GLN A 89 at coordinates 19.055, -9.848, -28.614
+INFO:Added atom CD to residue GLN A 89 at coordinates 19.844, -11.126, -28.535
+INFO:Added atom OE1 to residue GLN A 89 at coordinates 19.915, -11.800, -27.504
+INFO:Added atom NE2 to residue GLN A 89 at coordinates 20.483, -11.476, -29.658
+INFO:Added atom CD to residue GLU A 122 at coordinates 10.830, -6.988, -28.039
+INFO:Added atom OE1 to residue GLU A 122 at coordinates 10.715, -5.790, -28.194
+INFO:Added atom OE2 to residue GLU A 122 at coordinates 11.082, -7.793, -28.963
+INFO:Added atom CD1 to residue LEU A 126 at coordinates 17.389, -13.485, -19.730
+INFO:Added atom CD2 to residue LEU A 126 at coordinates 15.391, -13.064, -21.173
+INFO:Added atom NZ to residue LYS A 130 at coordinates 12.637, -21.130, -9.084
+INFO:Added atom CD to residue LYS A 198 at coordinates 42.435, -17.299, 2.371
+INFO:Added atom CE to residue LYS A 198 at coordinates 41.566, -18.053, 3.350
+INFO:Added atom NZ to residue LYS A 198 at coordinates 41.937, -19.489, 3.374
+INFO:Added atom CG to residue ASN A 227 at coordinates 51.696, -12.210, -29.714
+INFO:Added atom OD1 to residue ASN A 227 at coordinates 51.625, -12.066, -28.491
+INFO:Added atom ND2 to residue ASN A 227 at coordinates 52.652, -12.937, -30.299
+INFO:Added atom CD to residue ARG A 263 at coordinates 49.101, -22.948, -30.782
+INFO:Added atom NE to residue ARG A 263 at coordinates 50.543, -23.153, -30.811
+INFO:Added atom CZ to residue ARG A 263 at coordinates 51.405, -22.218, -31.196
+INFO:Added atom NH1 to residue ARG A 263 at coordinates 50.997, -21.093, -31.771
+INFO:Added atom NH2 to residue ARG A 263 at coordinates 52.710, -22.436, -31.052
+INFO:Added atom CG to residue GLU A 269 at coordinates 39.581, -33.766, -33.501
+INFO:Added atom CD to residue GLU A 269 at coordinates 38.995, -34.816, -34.384
+INFO:Added atom OE1 to residue GLU A 269 at coordinates 37.803, -35.103, -34.398
+INFO:Added atom OE2 to residue GLU A 269 at coordinates 39.850, -35.377, -35.095
+INFO:Added atom CG to residue ASN A 285 at coordinates 33.176, -42.229, -14.950
+INFO:Added atom OD1 to residue ASN A 285 at coordinates 31.947, -42.126, -15.001
+INFO:Added atom ND2 to residue ASN A 285 at coordinates 33.795, -43.399, -14.786
+INFO:Added atom CG to residue GLU A 330 at coordinates 28.117, -34.971, -15.328
+INFO:Added atom CD to residue GLU A 330 at coordinates 28.765, -34.501, -14.065
+INFO:Added atom OE1 to residue GLU A 330 at coordinates 29.634, -33.640, -14.025
+INFO:Added atom OE2 to residue GLU A 330 at coordinates 28.330, -35.093, -13.057
+INFO:Added atom OG1 to residue THR A 340 at coordinates 26.942, -8.218, -32.389
+INFO:Added atom CG2 to residue THR A 340 at coordinates 27.266, -5.803, -32.884
+INFO:Added atom CG to residue ASP A 390 at coordinates 57.771, -5.371, -23.722
+INFO:Added atom OD1 to residue ASP A 390 at coordinates 58.658, -4.530, -23.461
+INFO:Added atom OD2 to residue ASP A 390 at coordinates 57.967, -6.596, -23.692
+INFO:Added atom OXT to residue PRO A 397 at coordinates 41.328, 6.970, -28.455
+INFO:Updating disulfide bridges.
+INFO:Debumping biomolecule.
+INFO:Adding hydrogens to biomolecule.
+INFO:Debumping biomolecule (again).
+INFO:Optimizing hydrogen bonds
+INFO:Applying force field to biomolecule states.
+INFO:Regenerating headers.
+INFO:Regenerating PDB lines.
+WARNING:Ignoring 392 header lines in output.
+WARNING:Ignoring 392 header lines in output.

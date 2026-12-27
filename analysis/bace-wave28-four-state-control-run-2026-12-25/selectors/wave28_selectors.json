@@ -1,0 +1,519 @@
+{
+  "altloc_averaging": false,
+  "altloc_union": false,
+  "candidate_2_pow_15_generation": false,
+  "combinations": [
+    {
+      "ILE134_altloc": "A",
+      "THR245_altloc": "A",
+      "id": "AA",
+      "observed_global_conformer": false,
+      "reused_from_wave27": true
+    },
+    {
+      "ILE134_altloc": "A",
+      "THR245_altloc": "B",
+      "id": "AB",
+      "observed_global_conformer": false,
+      "reused_from_wave27": false
+    },
+    {
+      "ILE134_altloc": "B",
+      "THR245_altloc": "A",
+      "id": "BA",
+      "observed_global_conformer": false,
+      "reused_from_wave27": false
+    },
+    {
+      "ILE134_altloc": "B",
+      "THR245_altloc": "B",
+      "id": "BB",
+      "observed_global_conformer": false,
+      "reused_from_wave27": false
+    }
+  ],
+  "combinations_are_not_observed_global_conformers": true,
+  "declarative_only": true,
+  "docking": false,
+  "full_candidate_claim": false,
+  "interpretation": "Four deposited 7D5B chain-A ILE134/THR245 altloc selector combinations with the other 13 altlocs fixed to A; combinations are not observed global conformers and not a native-state resolution.",
+  "local_altloc_selector_coordinate_generation": false,
+  "local_altloc_selector_generated_coordinates": false,
+  "local_altloc_selector_sidechain_invention": false,
+  "no_2_pow_15": true,
+  "other_altloc_count": 13,
+  "other_altloc_policy": "A-selected complete proxy for all 13 other deposited altlocs",
+  "other_altloc_residues": [
+    {
+      "policy": "A-selected complete proxy",
+      "resname": "GLU",
+      "resseq": 33,
+      "selected": "A",
+      "states": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "policy": "A-selected complete proxy",
+      "resname": "ILE",
+      "resseq": 36,
+      "selected": "A",
+      "states": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "policy": "A-selected complete proxy",
+      "resname": "GLN",
+      "resseq": 44,
+      "selected": "A",
+      "states": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "policy": "A-selected complete proxy",
+      "resname": "VAL",
+      "resseq": 101,
+      "selected": "A",
+      "states": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "policy": "A-selected complete proxy",
+      "resname": "SER",
+      "resseq": 110,
+      "selected": "A",
+      "states": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "policy": "A-selected complete proxy",
+      "resname": "THR",
+      "resseq": 141,
+      "selected": "A",
+      "states": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "policy": "A-selected complete proxy",
+      "resname": "SER",
+      "resseq": 148,
+      "selected": "A",
+      "states": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "policy": "A-selected complete proxy",
+      "resname": "THR",
+      "resseq": 158,
+      "selected": "A",
+      "states": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "policy": "A-selected complete proxy",
+      "resname": "MET",
+      "resseq": 168,
+      "selected": "A",
+      "states": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "policy": "A-selected complete proxy",
+      "resname": "SER",
+      "resseq": 265,
+      "selected": "A",
+      "states": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "policy": "A-selected complete proxy",
+      "resname": "ARG",
+      "resseq": 307,
+      "selected": "A",
+      "states": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "policy": "A-selected complete proxy",
+      "resname": "GLN",
+      "resseq": 320,
+      "selected": "A",
+      "states": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "policy": "A-selected complete proxy",
+      "resname": "GLU",
+      "resseq": 373,
+      "selected": "A",
+      "states": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "raw_cif": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif",
+  "raw_cif_sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f",
+  "receptor_construction": false,
+  "records": [
+    {
+      "A_promoted": false,
+      "all_atom_geometry_status": "UNRESOLVED_HYDROGENS_NOT_GENERATED",
+      "altloc": "A",
+      "altloc_union": false,
+      "atom_count": 8,
+      "auth_chain": "A",
+      "auth_resname": "ILE",
+      "auth_seq": "134",
+      "coordinate_averaged": false,
+      "coordinate_sha256": "d994461bfce817adb1d14bd7156cb6d56d0f90c4c69e931a7f267ae32f011690",
+      "entry": "7D5B",
+      "label_resname": "ILE",
+      "label_seq": "122",
+      "local_status": "MEASURED_NOT_INDEPENDENTLY_VALIDATED",
+      "occupancies": [
+        0.5
+      ],
+      "occupancy_rewritten": false,
+      "positive_heavy_atom_count": 8,
+      "required_heavy_atom_names": [
+        "C",
+        "CA",
+        "CB",
+        "CD1",
+        "CG1",
+        "CG2",
+        "N",
+        "O"
+      ],
+      "source_record_index": 10,
+      "source_record_sha256": "260d4d99a21f8c80b61b1bc1372c16926aad9bb0317b89a3f8bc35d9f7efb1f8",
+      "state_id": "7D5B:1:A:ILE:134:A"
+    },
+    {
+      "A_promoted": false,
+      "all_atom_geometry_status": "UNRESOLVED_HYDROGENS_NOT_GENERATED",
+      "altloc": "B",
+      "altloc_union": false,
+      "atom_count": 8,
+      "auth_chain": "A",
+      "auth_resname": "ILE",
+      "auth_seq": "134",
+      "coordinate_averaged": false,
+      "coordinate_sha256": "e0599ed6edbf2e72a6e37a529689ba53e9f5b4923118f5642b2bb4e718da3e54",
+      "entry": "7D5B",
+      "label_resname": "ILE",
+      "label_seq": "122",
+      "local_status": "MEASURED_NOT_INDEPENDENTLY_VALIDATED",
+      "occupancies": [
+        0.5
+      ],
+      "occupancy_rewritten": false,
+      "positive_heavy_atom_count": 8,
+      "required_heavy_atom_names": [
+        "C",
+        "CA",
+        "CB",
+        "CD1",
+        "CG1",
+        "CG2",
+        "N",
+        "O"
+      ],
+      "source_record_index": 11,
+      "source_record_sha256": "faa81182ac22e9b3f2bdfa7eeecce13ef660a0422b5dbe271dbfe38c54bb360c",
+      "state_id": "7D5B:1:A:ILE:134:B"
+    },
+    {
+      "A_promoted": false,
+      "all_atom_geometry_status": "UNRESOLVED_HYDROGENS_NOT_GENERATED",
+      "altloc": "A",
+      "altloc_union": false,
+      "atom_count": 7,
+      "auth_chain": "A",
+      "auth_resname": "THR",
+      "auth_seq": "245",
+      "coordinate_averaged": false,
+      "coordinate_sha256": "49e9ca7bfa26b6f2191cc5b93ec0563fbeaf7107aede8063f4440d780feb4a66",
+      "entry": "7D5B",
+      "label_resname": "THR",
+      "label_seq": "233",
+      "local_status": "MEASURED_NOT_INDEPENDENTLY_VALIDATED",
+      "occupancies": [
+        0.5
+      ],
+      "occupancy_rewritten": false,
+      "positive_heavy_atom_count": 7,
+      "required_heavy_atom_names": [
+        "C",
+        "CA",
+        "CB",
+        "CG2",
+        "N",
+        "O",
+        "OG1"
+      ],
+      "source_record_index": 26,
+      "source_record_sha256": "69be7fa4161a866907e9c03e123c53c0e19107cc6ac565c09ab27a3c3a452ef2",
+      "state_id": "7D5B:1:A:THR:245:A"
+    },
+    {
+      "A_promoted": false,
+      "all_atom_geometry_status": "UNRESOLVED_HYDROGENS_NOT_GENERATED",
+      "altloc": "B",
+      "altloc_union": false,
+      "atom_count": 7,
+      "auth_chain": "A",
+      "auth_resname": "THR",
+      "auth_seq": "245",
+      "coordinate_averaged": false,
+      "coordinate_sha256": "01cdc7aa1f43d2fb3480965de087abe148b0b7e846507514ed9ed641f847a9fd",
+      "entry": "7D5B",
+      "label_resname": "THR",
+      "label_seq": "233",
+      "local_status": "MEASURED_NOT_INDEPENDENTLY_VALIDATED",
+      "occupancies": [
+        0.5
+      ],
+      "occupancy_rewritten": false,
+      "positive_heavy_atom_count": 7,
+      "required_heavy_atom_names": [
+        "C",
+        "CA",
+        "CB",
+        "CG2",
+        "N",
+        "O",
+        "OG1"
+      ],
+      "source_record_index": 27,
+      "source_record_sha256": "eb2f0441718f8ba47add5d1523cbb1330bb53a98277c173a5d5d9c2ce5b165ab",
+      "state_id": "7D5B:1:A:THR:245:B"
+    }
+  ],
+  "schema": "reversible-iris-color-change/bace-wave28-selectors/1",
+  "source": "analysis/bace2-experimental-state-geometry-run-2026-12-21/local_state_geometry.json",
+  "source_sha256": "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c",
+  "variable_residues": [
+    {
+      "altloc_coordinate_sha256": {
+        "A": "d994461bfce817adb1d14bd7156cb6d56d0f90c4c69e931a7f267ae32f011690",
+        "B": "e0599ed6edbf2e72a6e37a529689ba53e9f5b4923118f5642b2bb4e718da3e54"
+      },
+      "altloc_occupancies": {
+        "A": [
+          0.5
+        ],
+        "B": [
+          0.5
+        ]
+      },
+      "atom_count_per_altloc": 8,
+      "auth_chain": "A",
+      "auth_resname": "ILE",
+      "auth_seq": 134,
+      "id": "ILE134",
+      "label_seq": 122,
+      "records": {
+        "A": {
+          "A_promoted": false,
+          "all_atom_geometry_status": "UNRESOLVED_HYDROGENS_NOT_GENERATED",
+          "altloc": "A",
+          "altloc_union": false,
+          "atom_count": 8,
+          "auth_chain": "A",
+          "auth_resname": "ILE",
+          "auth_seq": "134",
+          "coordinate_averaged": false,
+          "coordinate_sha256": "d994461bfce817adb1d14bd7156cb6d56d0f90c4c69e931a7f267ae32f011690",
+          "entry": "7D5B",
+          "label_resname": "ILE",
+          "label_seq": "122",
+          "local_status": "MEASURED_NOT_INDEPENDENTLY_VALIDATED",
+          "occupancies": [
+            0.5
+          ],
+          "occupancy_rewritten": false,
+          "positive_heavy_atom_count": 8,
+          "required_heavy_atom_names": [
+            "C",
+            "CA",
+            "CB",
+            "CD1",
+            "CG1",
+            "CG2",
+            "N",
+            "O"
+          ],
+          "source_record_index": 10,
+          "source_record_sha256": "260d4d99a21f8c80b61b1bc1372c16926aad9bb0317b89a3f8bc35d9f7efb1f8",
+          "state_id": "7D5B:1:A:ILE:134:A"
+        },
+        "B": {
+          "A_promoted": false,
+          "all_atom_geometry_status": "UNRESOLVED_HYDROGENS_NOT_GENERATED",
+          "altloc": "B",
+          "altloc_union": false,
+          "atom_count": 8,
+          "auth_chain": "A",
+          "auth_resname": "ILE",
+          "auth_seq": "134",
+          "coordinate_averaged": false,
+          "coordinate_sha256": "e0599ed6edbf2e72a6e37a529689ba53e9f5b4923118f5642b2bb4e718da3e54",
+          "entry": "7D5B",
+          "label_resname": "ILE",
+          "label_seq": "122",
+          "local_status": "MEASURED_NOT_INDEPENDENTLY_VALIDATED",
+          "occupancies": [
+            0.5
+          ],
+          "occupancy_rewritten": false,
+          "positive_heavy_atom_count": 8,
+          "required_heavy_atom_names": [
+            "C",
+            "CA",
+            "CB",
+            "CD1",
+            "CG1",
+            "CG2",
+            "N",
+            "O"
+          ],
+          "source_record_index": 11,
+          "source_record_sha256": "faa81182ac22e9b3f2bdfa7eeecce13ef660a0422b5dbe271dbfe38c54bb360c",
+          "state_id": "7D5B:1:A:ILE:134:B"
+        }
+      },
+      "required_heavy_atom_names": [
+        "C",
+        "CA",
+        "CB",
+        "CD1",
+        "CG1",
+        "CG2",
+        "N",
+        "O"
+      ]
+    },
+    {
+      "altloc_coordinate_sha256": {
+        "A": "49e9ca7bfa26b6f2191cc5b93ec0563fbeaf7107aede8063f4440d780feb4a66",
+        "B": "01cdc7aa1f43d2fb3480965de087abe148b0b7e846507514ed9ed641f847a9fd"
+      },
+      "altloc_occupancies": {
+        "A": [
+          0.5
+        ],
+        "B": [
+          0.5
+        ]
+      },
+      "atom_count_per_altloc": 7,
+      "auth_chain": "A",
+      "auth_resname": "THR",
+      "auth_seq": 245,
+      "id": "THR245",
+      "label_seq": 233,
+      "records": {
+        "A": {
+          "A_promoted": false,
+          "all_atom_geometry_status": "UNRESOLVED_HYDROGENS_NOT_GENERATED",
+          "altloc": "A",
+          "altloc_union": false,
+          "atom_count": 7,
+          "auth_chain": "A",
+          "auth_resname": "THR",
+          "auth_seq": "245",
+          "coordinate_averaged": false,
+          "coordinate_sha256": "49e9ca7bfa26b6f2191cc5b93ec0563fbeaf7107aede8063f4440d780feb4a66",
+          "entry": "7D5B",
+          "label_resname": "THR",
+          "label_seq": "233",
+          "local_status": "MEASURED_NOT_INDEPENDENTLY_VALIDATED",
+          "occupancies": [
+            0.5
+          ],
+          "occupancy_rewritten": false,
+          "positive_heavy_atom_count": 7,
+          "required_heavy_atom_names": [
+            "C",
+            "CA",
+            "CB",
+            "CG2",
+            "N",
+            "O",
+            "OG1"
+          ],
+          "source_record_index": 26,
+          "source_record_sha256": "69be7fa4161a866907e9c03e123c53c0e19107cc6ac565c09ab27a3c3a452ef2",
+          "state_id": "7D5B:1:A:THR:245:A"
+        },
+        "B": {
+          "A_promoted": false,
+          "all_atom_geometry_status": "UNRESOLVED_HYDROGENS_NOT_GENERATED",
+          "altloc": "B",
+          "altloc_union": false,
+          "atom_count": 7,
+          "auth_chain": "A",
+          "auth_resname": "THR",
+          "auth_seq": "245",
+          "coordinate_averaged": false,
+          "coordinate_sha256": "01cdc7aa1f43d2fb3480965de087abe148b0b7e846507514ed9ed641f847a9fd",
+          "entry": "7D5B",
+          "label_resname": "THR",
+          "label_seq": "233",
+          "local_status": "MEASURED_NOT_INDEPENDENTLY_VALIDATED",
+          "occupancies": [
+            0.5
+          ],
+          "occupancy_rewritten": false,
+          "positive_heavy_atom_count": 7,
+          "required_heavy_atom_names": [
+            "C",
+            "CA",
+            "CB",
+            "CG2",
+            "N",
+            "O",
+            "OG1"
+          ],
+          "source_record_index": 27,
+          "source_record_sha256": "eb2f0441718f8ba47add5d1523cbb1330bb53a98277c173a5d5d9c2ce5b165ab",
+          "state_id": "7D5B:1:A:THR:245:B"
+        }
+      },
+      "required_heavy_atom_names": [
+        "C",
+        "CA",
+        "CB",
+        "CG2",
+        "N",
+        "O",
+        "OG1"
+      ]
+    }
+  ]
+}

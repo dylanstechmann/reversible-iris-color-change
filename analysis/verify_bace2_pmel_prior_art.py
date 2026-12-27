@@ -20,8 +20,8 @@ BUILDER_REL = "analysis/build_bace2_pmel_prior_art.py"
 DOSSIER_REL = "research/bace2-pmel-prior-art-2026-12-22"
 RECEIPT_FILE = "receipt.json"
 
-TRUSTED_POLICY_SHA256 = "0cddf17ad14a88c0fbfcfa529aa1ee427951c0d95a1dce630b50be913ffcb5e7"
-TRUSTED_RECEIPT_SHA256 = "3d5c1261c53d7957192b0e461bd095068497e8b26a5a4d89af334b015ba7fbae"
+TRUSTED_POLICY_SHA256 = "255a8fee1db128ae98facdc589299000fd358d02e4eee7c0d54749efc01b3cae"
+TRUSTED_RECEIPT_SHA256 = "49a84749d230d75c7497f39ce28700041093acfad05ff1b29651193e71516c68"
 
 DATE = "2026-12-22"
 BRANCH = "wave24-bace2-pmel-prior-art-2026-12-22"
@@ -106,9 +106,9 @@ EXPECTED_EXCLUDED = {
 }
 EXPECTED_HISTORICAL = {
     "wave22_receipt": "analysis/bace-compound-triage-run-2026-12-22/receipt.json",
-    "wave22_receipt_sha256": "725611cdfb84abab3464f309e59eaa69efb206ac4e75f3bc3dc064c864ef92fc",
+    "wave22_receipt_sha256": "76112b754406bdb7ab30c5b586919efec221f451d7b0d26b385d5a3c453bca38",
     "wave23_receipt": "analysis/bace-assay-readiness-run-2026-12-22/receipt.json",
-    "wave23_receipt_sha256": "f803cfe667f20c0026d3237c360ac9b8f5d502c592091a9c7ec0add85f1a2182",
+    "wave23_receipt_sha256": "bbf40e729cfd43c9a3057cffb05806a16d2f22557708261ed76f9e05b8eed384",
     "unified_historical_counts": {"runs": 14, "outputs": 85, "tracked_input_pins": 21},
 }
 

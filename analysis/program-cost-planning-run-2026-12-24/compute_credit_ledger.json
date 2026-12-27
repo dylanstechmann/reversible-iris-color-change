@@ -1,0 +1,63 @@
+{
+  "actual_usage_rows": 0,
+  "as_of": "2026-12-24",
+  "authorization": {
+    "actual_purchase_made": false,
+    "actual_usage_authorized_in_this_wave": false,
+    "authorized_for": [
+      "future_computational_work"
+    ],
+    "colab_compute_credits_authorized": true,
+    "credit_purchase_authorized": false,
+    "hardware_not_guaranteed": true,
+    "no_runtime_cost_forecast": true
+  },
+  "balance_units": null,
+  "caps": {
+    "actual_usage_rows": 0,
+    "caps_status": "internal_program_policy_not_google_terms",
+    "cpu_retry_multiplier_max": 1.15,
+    "gpu_retry_multiplier_max": 1.5,
+    "hardware_guaranteed": false,
+    "max_monthly_units": null,
+    "max_session_units": null,
+    "measured_balance_delta_required": true,
+    "not_google_terms": true,
+    "purchases": 0,
+    "reserve_and_retry_caps_are_internal_program_policy": true,
+    "reserve_fraction": 0.15,
+    "reserve_min_units": 20,
+    "runtime_cost_forecast_allowed": false,
+    "units_first": true
+  },
+  "currency": "USD",
+  "date": "2026-12-24",
+  "notes": [
+    "The ledger is intentionally empty: no sessions, purchases or usage rows exist.",
+    "Compute units expire after 90 days and are nonrefundable and nontransferable.",
+    "Runtime burn rates are not published; no runtime cost or unit forecast is made.",
+    "The 15% or >=20 unit reserve, CPU retry multiplier <=1.15 and GPU retry multiplier <=1.5 are internal program policy, not Google terms.",
+    "Colab credits authorization does not loosen model licenses, hosted-inference limits or scientific gates."
+  ],
+  "purchases": [],
+  "rules": {
+    "caps_status": "internal_program_policy_not_google_terms",
+    "cpu_retry_multiplier_max": 1.15,
+    "gpu_retry_multiplier_max": 1.5,
+    "hardware_guaranteed": false,
+    "measured_balance_delta_required": true,
+    "no_actual_usage_rows_without_separate_execution_authorization": true,
+    "not_google_terms": true,
+    "purchase_requires_separate_owner_action": true,
+    "reserve_and_retry_caps_are_internal_program_policy": true,
+    "reserve_fraction": 0.15,
+    "reserve_min_units": 20,
+    "runtime_cost_forecast_allowed": false,
+    "units_first": true
+  },
+  "schema": "reversible-iris-color-change/compute-credit-ledger/1",
+  "sessions": [],
+  "units_consumed": 0,
+  "units_purchased": 0,
+  "wave": 26
+}

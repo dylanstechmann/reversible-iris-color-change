@@ -1,0 +1,33 @@
+name: Wave 29 native-recognition audit checks
+
+on:
+  push:
+    branches: [main, wave29-native-recognition-audit-2026-12-25]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-wave29:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify Wave 29 receipt and dossier offline (stdlib-only)
+        run: python -B analysis/verify_bace_wave29_native_recognition_audit.py --repo-root . --offline --receipt-sha256 f55eab20d4a4b15e71e9671fc2d59acf5d5ea086c44291a04f2a26bae6d823ae --json
+      - name: Run Wave 29 verifier mutation self-test (stdlib-only)
+        run: python -B analysis/verify_bace_wave29_native_recognition_audit.py --repo-root . --offline --self-test --json
+      - name: Run Wave 29 focused tests (stdlib-only)
+        run: python -B -m unittest discover -s analysis -p 'test_bace_wave29_native_recognition_audit.py' -v

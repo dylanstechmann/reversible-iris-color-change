@@ -1,0 +1,200 @@
+{
+  "active_assignment_remaining": false,
+  "all_readable": true,
+  "cap_exceeded": false,
+  "caps": {
+    "audit": 0,
+    "contingency": 4,
+    "native": 20,
+    "operational_stop_at_cumulative": 45,
+    "reserve_floor": 20,
+    "retrieval_idle": 2,
+    "smoke": 1,
+    "total": 50
+  },
+  "category_usage": {
+    "native": 0.09,
+    "retrieval_idle": 0.0,
+    "smoke": 0.0
+  },
+  "errors": [],
+  "final_active_assignments": 0,
+  "final_balance_compute_units": 2217.69,
+  "measurement_caveat": "Stage rows are observed raw Colab usage snapshots at measurement time, not stage-synchronous billing events; Wave27 observed usage is not a forecast.",
+  "negative_delta": false,
+  "per_chunk_usage": [
+    {
+      "after_balance": 2217.75,
+      "before_balance": 2217.78,
+      "delta": 0.03,
+      "stage": "native_chunk1",
+      "state": "AB"
+    },
+    {
+      "after_balance": 2217.71,
+      "before_balance": 2217.75,
+      "delta": 0.04,
+      "stage": "native_chunk2",
+      "state": "BA"
+    },
+    {
+      "after_balance": 2217.69,
+      "before_balance": 2217.71,
+      "delta": 0.02,
+      "stage": "native_chunk3",
+      "state": "BB"
+    }
+  ],
+  "records": [
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.78,
+        "usage_rate_per_hour": 0.0
+      },
+      "after_observed_at_utc": "2026-12-25T08:34:31Z",
+      "after_receipt": "usage_after_smoke",
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.78,
+        "usage_rate_per_hour": 0.0
+      },
+      "before_observed_at_utc": "2026-12-25T08:32:40Z",
+      "before_receipt": "usage_before_smoke",
+      "command": "colab --auth adc usage",
+      "measurement_kind": "stage_boundary_observation",
+      "observed_balance_delta_at_measurement": 0.0,
+      "raw_after": "Current balance: 2217.78 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2217.78 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "smoke"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.75,
+        "usage_rate_per_hour": 0.0
+      },
+      "after_observed_at_utc": "2026-12-25T09:00:21Z",
+      "after_receipt": "usage_after_native_chunk1",
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.78,
+        "usage_rate_per_hour": 0.0
+      },
+      "before_observed_at_utc": "2026-12-25T08:35:04Z",
+      "before_receipt": "usage_before_native_chunk1",
+      "command": "colab --auth adc usage",
+      "measurement_kind": "stage_boundary_observation",
+      "observed_balance_delta_at_measurement": 0.03,
+      "raw_after": "Current balance: 2217.75 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2217.78 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "native_chunk1",
+      "state": "AB"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.71,
+        "usage_rate_per_hour": 0.0
+      },
+      "after_observed_at_utc": "2026-12-25T09:39:00Z",
+      "after_receipt": "usage_after_native_chunk2_retry",
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.75,
+        "usage_rate_per_hour": 0.0
+      },
+      "before_observed_at_utc": "2026-12-25T09:13:15Z",
+      "before_receipt": "usage_before_native_chunk2_retry",
+      "command": "colab --auth adc usage",
+      "measurement_kind": "stage_boundary_observation",
+      "observed_balance_delta_at_measurement": 0.04,
+      "raw_after": "Current balance: 2217.71 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2217.75 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "native_chunk2",
+      "state": "BA"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.69,
+        "usage_rate_per_hour": 0.0
+      },
+      "after_observed_at_utc": "2026-12-25T09:59:34Z",
+      "after_receipt": "usage_after_native_chunk3",
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.71,
+        "usage_rate_per_hour": 0.0
+      },
+      "before_observed_at_utc": "2026-12-25T09:39:10Z",
+      "before_receipt": "usage_before_native_chunk3",
+      "command": "colab --auth adc usage",
+      "measurement_kind": "stage_boundary_observation",
+      "observed_balance_delta_at_measurement": 0.02,
+      "raw_after": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2217.71 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "native_chunk3",
+      "state": "BB"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.69,
+        "usage_rate_per_hour": 0.0
+      },
+      "after_observed_at_utc": "2026-12-25T09:59:53Z",
+      "after_receipt": "usage_after_retrieval_idle",
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.69,
+        "usage_rate_per_hour": 0.0
+      },
+      "before_observed_at_utc": "2026-12-25T09:59:34Z",
+      "before_receipt": "usage_after_native_chunk3",
+      "command": "colab --auth adc usage",
+      "measurement_kind": "delayed_read_only_reconciliation",
+      "observed_balance_delta_at_measurement": 0.0,
+      "raw_after": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "retrieval_idle"
+    },
+    {
+      "after": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.69,
+        "usage_rate_per_hour": 0.0
+      },
+      "after_observed_at_utc": "2026-12-25T10:00:04Z",
+      "after_receipt": "usage_final_wave28",
+      "before": {
+        "active_assignments": 0,
+        "balance_compute_units": 2217.69,
+        "usage_rate_per_hour": 0.0
+      },
+      "before_observed_at_utc": "2026-12-25T09:59:53Z",
+      "before_receipt": "usage_after_retrieval_idle",
+      "command": "colab --auth adc usage",
+      "measurement_kind": "post_run_balance_observation",
+      "observed_balance_delta_at_measurement": 0.0,
+      "raw_after": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "raw_before": "Current balance: 2217.69 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+      "stage": "post_run_balance"
+    }
+  ],
+  "schema": "reversible-iris-color-change/bace-wave28-run-usage/1",
+  "stage_delta_field": "observed_balance_delta_at_measurement",
+  "stage_to_category": {
+    "audit": "audit",
+    "contingency": "contingency",
+    "final_reconciliation": null,
+    "native_chunk1": "native",
+    "native_chunk2": "native",
+    "native_chunk3": "native",
+    "post_run_balance": null,
+    "retrieval_idle": "retrieval_idle",
+    "smoke": "smoke"
+  },
+  "starting_balance_compute_units": 2217.78,
+  "total_observed_usage_compute_units": 0.09
+}

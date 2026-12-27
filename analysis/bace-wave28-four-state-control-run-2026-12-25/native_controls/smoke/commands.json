@@ -1,0 +1,28 @@
+[
+  {
+    "cmd": [
+      "/tmp/wave28-exec-venv/bin/pdb2pqr30",
+      "--ff=PARSE",
+      "--with-ph=7.0",
+      "--keep-chain",
+      "--pdb-output",
+      "/content/wave28/7D5B_AA_hydrogenated.pdb",
+      "/content/wave28/7D5B_AA_selected_input.pdb",
+      "/content/wave28/7D5B_AA.pqr"
+    ],
+    "exit_code": 0,
+    "log": "7D5B_AA_pdb2pqr.log"
+  },
+  {
+    "cmd": [
+      "/tmp/wave28-exec-venv/bin/mk_prepare_receptor.py",
+      "--read_pdb",
+      "/content/wave28/7D5B_AA_hydrogenated.pdb",
+      "-o",
+      "/content/wave28/7D5B_AA",
+      "-p"
+    ],
+    "exit_code": 0,
+    "log": "7D5B_AA_meeko.log"
+  }
+]
