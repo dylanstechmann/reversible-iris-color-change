@@ -40,6 +40,7 @@ Pillow==12.1.0 --hash=sha256:a6dfc2af5b082b635af6e08e0d1f9f1c4e04d17d4e2ca0ef961
 
 def ensure_python312_venv() -> Path:
     base = Path(os.environ.get("WAVE27_SMOKE_VENV_DIR") or tempfile.mkdtemp(prefix="wave27-smoke-venv-"))
+    base.mkdir(parents=True, exist_ok=True)
     os.chmod(base, 0o700)
     venv = base / "venv"
     py = venv / "bin" / "python"

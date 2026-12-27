@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify Wave 29 receipt and dossier offline (stdlib-only)
-        run: python -B analysis/verify_bace_wave29_native_recognition_audit.py --repo-root . --offline --receipt-sha256 67bcb7d07908ddc6adaf79876e3828cf45b5eb2b1b8731e02b51c1c53c369818 --json
+        run: python -B analysis/verify_bace_wave29_native_recognition_audit.py --repo-root . --offline --receipt-sha256 f55eab20d4a4b15e71e9671fc2d59acf5d5ea086c44291a04f2a26bae6d823ae --json
       - name: Run Wave 29 verifier mutation self-test (stdlib-only)
         run: python -B analysis/verify_bace_wave29_native_recognition_audit.py --repo-root . --offline --self-test --json
       - name: Run Wave 29 focused tests (stdlib-only)

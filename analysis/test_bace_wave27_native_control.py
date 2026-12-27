@@ -336,6 +336,174 @@ class NotebookAndProvenanceTests(unittest.TestCase):
                 RUN.finalize(ns)
             self.assertTrue(sentinel.is_file())
 
+    def test_wave_common_zip_rejects_duplicate_member_names(self) -> None:
+        import zipfile
+        wave_common = load_module("wave_common_test", "wave_common.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            dup_path = Path(tmp) / "dup.zip"
+            with zipfile.ZipFile(dup_path, "w") as zf:
+                zf.writestr("a.txt", b"first")
+                zf.writestr("a.txt", b"second")
+            with self.assertRaisesRegex(ValueError, "duplicate zip member"):
+                wave_common.inspect_zip_bounded(
+                    dup_path, max_members=10, max_member_bytes=4096, max_total_bytes=8192
+                )
+            with self.assertRaisesRegex(ValueError, "duplicate zip member"):
+                wave_common.safe_extract_zip(
+                    dup_path, Path(tmp) / "out_dup", max_members=10, max_member_bytes=4096, max_total_bytes=8192
+                )
+
+            norm_dup_path = Path(tmp) / "norm_dup.zip"
+            with zipfile.ZipFile(norm_dup_path, "w") as zf:
+                zf.writestr("./a.txt", b"first")
+                zf.writestr("a.txt", b"second")
+            with self.assertRaisesRegex(ValueError, "duplicate zip member"):
+                wave_common.inspect_zip_bounded(
+                    norm_dup_path, max_members=10, max_member_bytes=4096, max_total_bytes=8192
+                )
+            with self.assertRaisesRegex(ValueError, "duplicate zip member"):
+                wave_common.safe_extract_zip(
+                    norm_dup_path, Path(tmp) / "out_norm", max_members=10, max_member_bytes=4096, max_total_bytes=8192
+                )
+
+    def test_wave_common_zip_fails_closed_on_zero_compress_size(self) -> None:
+        import io
+        import struct
+        import zipfile
+        from unittest import mock
+
+        wave_common = load_module("wave_common_test_ratio", "wave_common.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            # 1. Real ZIP on disk with Central Directory compress_size patched to 0.
+            zpath = Path(tmp) / "spoofed_csize.zip"
+            with zipfile.ZipFile(zpath, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+                zf.writestr("payload.txt", b"A" * 2048)
+            raw = bytearray(zpath.read_bytes())
+            cd_idx = raw.index(b"PK\x01\x02")
+            # Central directory header: offset +20 is 4-byte uint32 compress_size.
+            raw[cd_idx + 20 : cd_idx + 24] = struct.pack("<I", 0)
+            zpath.write_bytes(bytes(raw))
+            with zipfile.ZipFile(zpath, "r") as check_zf:
+                info = check_zf.infolist()[0]
+                self.assertEqual(info.compress_size, 0)
+                self.assertEqual(info.file_size, 2048)
+            with self.assertRaisesRegex(ValueError, "non-positive compress_size"):
+                wave_common.inspect_zip_bounded(
+                    zpath,
+                    max_members=10,
+                    max_member_bytes=8192,
+                    max_total_bytes=8192,
+                    max_ratio=50.0,
+                    min_ratio_check_bytes=1024,
+                )
+            with self.assertRaisesRegex(ValueError, "non-positive compress_size"):
+                wave_common.safe_extract_zip(
+                    zpath,
+                    Path(tmp) / "out_spoof",
+                    max_members=10,
+                    max_member_bytes=8192,
+                    max_total_bytes=8192,
+                    max_ratio=50.0,
+                    min_ratio_check_bytes=1024,
+                )
+
+            # 2. Streaming check: even if file_size is also spoofed to 0, non-empty stream fails closed.
+            class FakeZipFile:
+                def __init__(self, *_args, **_kwargs):
+                    self._info = zipfile.ZipInfo("streamed.txt")
+                    self._info.compress_type = zipfile.ZIP_DEFLATED
+                    self._info.file_size = 0
+                    self._info.compress_size = 0
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_exc):
+                    return False
+
+                def infolist(self):
+                    return [self._info]
+
+                def open(self, _info, _mode="r"):
+                    return io.BytesIO(b"B" * 2048)
+
+            with mock.patch.object(wave_common.zipfile, "ZipFile", FakeZipFile):
+                with self.assertRaisesRegex(ValueError, "non-positive compress_size"):
+                    wave_common.inspect_zip_bounded(
+                        zpath,
+                        max_members=10,
+                        max_member_bytes=8192,
+                        max_total_bytes=8192,
+                        max_ratio=50.0,
+                        min_ratio_check_bytes=1024,
+                    )
+                with self.assertRaisesRegex(ValueError, "non-positive compress_size"):
+                    wave_common.safe_extract_zip(
+                        zpath,
+                        Path(tmp) / "out_stream",
+                        max_members=10,
+                        max_member_bytes=8192,
+                        max_total_bytes=8192,
+                        max_ratio=50.0,
+                        min_ratio_check_bytes=1024,
+                    )
+
+            # 3. Legitimate empty 0-byte member still succeeds.
+            empty_zip = Path(tmp) / "empty_member.zip"
+            with zipfile.ZipFile(empty_zip, "w", compression=zipfile.ZIP_STORED) as zf:
+                zf.writestr("empty.txt", b"")
+            res = wave_common.inspect_zip_bounded(
+                empty_zip,
+                max_members=10,
+                max_member_bytes=8192,
+                max_total_bytes=8192,
+                max_ratio=50.0,
+                min_ratio_check_bytes=0,
+            )
+            self.assertEqual(res["members"], ["empty.txt"])
+
+    def test_colab_stage_and_smoke_create_nonexistent_venv_dir_and_handle_help(self) -> None:
+        import os
+        import subprocess
+        import sys
+        from unittest import mock
+
+        stage_mod = load_module("wave27_stage_test", "wave27_colab_stage.py")
+        smoke_mod = load_module("wave27_smoke_test", "wave27_colab_smoke.py")
+
+        for mod, env_key, script_name in (
+            (stage_mod, "WAVE27_VENV_DIR", "wave27_colab_stage.py"),
+            (smoke_mod, "WAVE27_SMOKE_VENV_DIR", "wave27_colab_smoke.py"),
+        ):
+            with tempfile.TemporaryDirectory() as tmp:
+                missing_base = Path(tmp) / "nested" / "venv_dir"
+                self.assertFalse(missing_base.exists())
+
+                def fake_run(cmd, *_args, **_kwargs):
+                    if len(cmd) >= 4 and cmd[1:3] == ["-m", "venv"]:
+                        py = Path(cmd[3]) / "bin" / "python"
+                        py.parent.mkdir(parents=True, exist_ok=True)
+                        py.write_text("", encoding="utf-8")
+                    return subprocess.CompletedProcess(cmd, 0, "", "")
+
+                with mock.patch.dict(os.environ, {env_key: str(missing_base)}), mock.patch.object(
+                    mod.subprocess, "run", side_effect=fake_run
+                ):
+                    py = mod.ensure_python312_venv()
+                self.assertTrue(missing_base.is_dir())
+                self.assertEqual(missing_base.stat().st_mode & 0o777, 0o700)
+                self.assertEqual(py, missing_base / "venv" / "bin" / "python")
+
+            proc = subprocess.run(
+                [sys.executable, "-B", str(ANALYSIS / script_name), "--help"],
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=30,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertIn("usage:", proc.stdout.lower())
+
 
 if __name__ == "__main__":
     unittest.main()

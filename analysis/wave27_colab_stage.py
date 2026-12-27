@@ -452,6 +452,7 @@ def write_zip(stage: str, payload: dict, result: dict, extra: dict, stage_status
 
 def ensure_python312_venv() -> Path:
     base = Path(os.environ.get("WAVE27_VENV_DIR") or tempfile.mkdtemp(prefix="wave27-stage-venv-"))
+    base.mkdir(parents=True, exist_ok=True)
     os.chmod(base, 0o700)
     venv = base / "venv"
     py = venv / "bin" / "python"

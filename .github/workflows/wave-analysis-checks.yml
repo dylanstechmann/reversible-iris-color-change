@@ -41,25 +41,25 @@ jobs:
       - name: Verify Wave 1-9 SHA-256 receipts and explorer determinism
         run: python -B analysis/verify_wave_receipts.py --check-explorer
       - name: Verify Wave 25 iris reversal power standalone with mutation tests
-        run: python -B analysis/verify_iris_reversal_power.py --offline --receipt-sha256 5498c0a3f766bbf98b5a1902fbc04b30229781f52c8d5c786afbb75588be0cda --mutation-tests --json
+        run: python -B analysis/verify_iris_reversal_power.py --offline --receipt-sha256 fdc43ac1309592278602697e8469fdc20f14253df764ea2b344c731df17bc51d --mutation-tests --json
       - name: Run Wave 25 iris reversal power focused tests
         run: python -B -m unittest analysis.test_iris_reversal_power -v
       - name: Verify Wave 26 program cost planning standalone with mutation tests
-        run: python -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 b4ff856d1537edfd58e2b348430d733509120b061e991a446deabde33a7f7975 --mutation-tests --json
+        run: python -B analysis/verify_program_cost_planning.py --offline --receipt-sha256 c5497fa8e67009b1ed9719c06d3f3f15a23b7525274fce7fceb59f1345be3710 --mutation-tests --json
       - name: Run Wave 26 program cost planning focused tests
         run: python -B -m unittest analysis.test_program_cost_planning -v
       - name: Verify Wave 27 native control standalone with mutation tests
-        run: python -B analysis/verify_bace_wave27_native_control.py --offline --receipt-sha256 cb6be69164defdfabfca3f5c677c2f07bd4385eb9ceb1588d36253313e55cb01 --mutation-tests --json
+        run: python -B analysis/verify_bace_wave27_native_control.py --offline --receipt-sha256 0f6f7528708b7bcdfd09be1a55fe4d12e0217304b27c8168295ca1af1c307210 --mutation-tests --json
       - name: Run Wave 27 native control focused tests
         run: python -B -m unittest analysis.test_bace_wave27_native_control -v
       - name: Verify Wave 28 four-state control standalone
-        run: python -B analysis/verify_bace_wave28_four_state_control.py --repo-root . --offline --receipt-sha256 f9e4d485b3f241997df56a94df760ba235c0d6d99be91ca28d324cb68e6f943f --json
+        run: python -B analysis/verify_bace_wave28_four_state_control.py --repo-root . --offline --receipt-sha256 23e49c9e638362b4d1a167b1bd4e739fc1d7a208ac908050fcca3015093cd18a --json
       - name: Run Wave 28 verifier mutation self-test
         run: python -B analysis/verify_bace_wave28_four_state_control.py --repo-root . --offline --self-test --json
       - name: Run Wave 28 four-state control focused tests
         run: python -B -m unittest analysis.test_bace_wave28_four_state_control -v
       - name: Verify Wave 29 native-recognition audit standalone
-        run: python -B analysis/verify_bace_wave29_native_recognition_audit.py --repo-root . --offline --receipt-sha256 67bcb7d07908ddc6adaf79876e3828cf45b5eb2b1b8731e02b51c1c53c369818 --json
+        run: python -B analysis/verify_bace_wave29_native_recognition_audit.py --repo-root . --offline --receipt-sha256 f55eab20d4a4b15e71e9671fc2d59acf5d5ea086c44291a04f2a26bae6d823ae --json
       - name: Run Wave 29 verifier mutation self-test
         run: python -B analysis/verify_bace_wave29_native_recognition_audit.py --repo-root . --offline --self-test --json
       - name: Run Wave 29 focused tests

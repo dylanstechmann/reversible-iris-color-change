@@ -23,8 +23,8 @@ WAVE20_RECEIPT_SHA256 = "2483fd3f6dad9e96f802b9126ce9128c705a3736ffaf80512dc8c9f
 WAVE22_RECEIPT_SHA256 = "76112b754406bdb7ab30c5b586919efec221f451d7b0d26b385d5a3c453bca38"
 WAVE23_RECEIPT_SHA256 = "bbf40e729cfd43c9a3057cffb05806a16d2f22557708261ed76f9e05b8eed384"
 WAVE24_RECEIPT_SHA256 = "49a84749d230d75c7497f39ce28700041093acfad05ff1b29651193e71516c68"
-WAVE25_RECEIPT_SHA256 = "5498c0a3f766bbf98b5a1902fbc04b30229781f52c8d5c786afbb75588be0cda"
-WAVE26_RECEIPT_SHA256 = "b4ff856d1537edfd58e2b348430d733509120b061e991a446deabde33a7f7975"
+WAVE25_RECEIPT_SHA256 = "fdc43ac1309592278602697e8469fdc20f14253df764ea2b344c731df17bc51d"
+WAVE26_RECEIPT_SHA256 = "c5497fa8e67009b1ed9719c06d3f3f15a23b7525274fce7fceb59f1345be3710"
 
 
 def _write_synthetic_run(
@@ -773,7 +773,7 @@ class WaveReceiptVerifierTests(unittest.TestCase):
         self.assertEqual(spec["name"], "bace_wave29_native_recognition_audit")
         self.assertEqual(spec["run"], "bace-wave29-native-recognition-audit-run-2026-12-25")
         self.assertEqual(spec["verifier"], "verify_bace_wave29_native_recognition_audit.py")
-        self.assertEqual(spec["receipt_sha256"], "67bcb7d07908ddc6adaf79876e3828cf45b5eb2b1b8731e02b51c1c53c369818")
+        self.assertEqual(spec["receipt_sha256"], "f55eab20d4a4b15e71e9671fc2d59acf5d5ea086c44291a04f2a26bae6d823ae")
         workflow = (REPO_ROOT / ".github/workflows/bace-wave29-native-recognition-audit.yml").read_text(encoding="utf-8")
         self.assertIn(spec["receipt_sha256"], workflow)
         main_workflow = (REPO_ROOT / ".github/workflows/wave-analysis-checks.yml").read_text(encoding="utf-8")

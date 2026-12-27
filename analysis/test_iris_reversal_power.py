@@ -330,6 +330,80 @@ class ClassifierTests(unittest.TestCase):
         res = self.classify(valid_alpha05)
         self.assertEqual(res["category"], "reversible_net_reduction")
 
+    def test_tost_error_fails_closed_even_when_contrast_is_meaningful(self) -> None:
+        # Meaningful EOT + otherwise reversible washout, but contradictory EOT TOST error must fail closed.
+        bad_eot_tost_rev = valid_payload()
+        bad_eot_tost_rev["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(12.0, 8.0, 16.0),
+            washout=contrast(0.5, -1.0, 2.0),
+            recovery=contrast(11.5, 7.0, 16.0),
+            eot_tost=tost(0.0, -1.0, 1.0, 2.0, equivalent=True),
+            washout_tost=tost(0.5, -1.0, 2.0, 3.0, equivalent=True),
+        )
+        res = self.classify(bad_eot_tost_rev)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("tost_estimate_contrast_mismatch:eot_no_reduction", res["reasons"])
+
+        # Meaningful EOT + otherwise partially reversible, but EOT TOST outside margin must fail closed.
+        bad_eot_tost_partial = valid_payload()
+        bad_eot_tost_partial["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(15.0, 11.0, 19.0),
+            washout=contrast(10.0, 6.0, 14.0),
+            recovery=contrast(5.0, 3.0, 8.0),
+            eot_tost=tost(15.0, 11.0, 19.0, 2.0, equivalent=True),
+            washout_tost=tost(10.0, 6.0, 14.0, 3.0, equivalent=False),
+        )
+        res = self.classify(bad_eot_tost_partial)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("tost_ci_outside_margin:eot_no_reduction", res["reasons"])
+
+        # Meaningful EOT & washout + otherwise partially reversible, but contradictory washout TOST must fail closed.
+        bad_washout_tost_partial = valid_payload()
+        bad_washout_tost_partial["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(15.0, 11.0, 19.0),
+            washout=contrast(10.0, 6.0, 14.0),
+            recovery=contrast(5.0, 3.0, 8.0),
+            washout_tost=tost(0.0, -1.0, 1.0, 3.0, equivalent=True),
+        )
+        res = self.classify(bad_washout_tost_partial)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("tost_estimate_contrast_mismatch:washout_residual_vs_baseline", res["reasons"])
+
+        # Meaningful EOT & washout + otherwise persistent, but washout TOST outside margin must fail closed.
+        bad_washout_tost_persistent = valid_payload()
+        bad_washout_tost_persistent["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(12.0, 8.0, 16.0),
+            washout=contrast(11.5, 7.0, 16.0),
+            recovery=contrast(0.5, -1.0, 1.0),
+            washout_tost=tost(11.5, 7.0, 16.0, 3.0, equivalent=True),
+        )
+        res = self.classify(bad_washout_tost_persistent)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("tost_ci_outside_margin:washout_residual_vs_baseline", res["reasons"])
+
+        # Non-meaningful contrasts with TOST errors still preserve combined reasons.
+        non_meaningful_eot = valid_payload()
+        non_meaningful_eot["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(4.0, 3.5, 4.5),
+            eot_tost=tost(0.0, -1.0, 1.0, 2.0, equivalent=True),
+        )
+        res = self.classify(non_meaningful_eot)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("tost_estimate_contrast_mismatch:eot_no_reduction", res["reasons"])
+        self.assertIn("eot_not_meaningful_and_not_equivalent_to_no_reduction", res["reasons"])
+
+        non_meaningful_washout = valid_payload()
+        non_meaningful_washout["endpoints"]["melanin_mass_log_ratio"] = endpoint(
+            eot=contrast(12.0, 8.0, 16.0),
+            washout=contrast(4.0, 3.5, 4.5),
+            recovery=contrast(8.0, 7.0, 9.0),
+            washout_tost=tost(0.0, -1.0, 1.0, 3.0, equivalent=True),
+        )
+        res = self.classify(non_meaningful_washout)
+        self.assertEqual(res["category"], "indeterminate")
+        self.assertIn("tost_estimate_contrast_mismatch:washout_residual_vs_baseline", res["reasons"])
+        self.assertIn("washout_residual_not_meaningful_and_not_equivalent_to_baseline", res["reasons"])
+
     def test_unsigned_color_metric_variants_and_signed_color_families(self) -> None:
         for bad_metric in ("delta_e", "iris_ΔE00", "color_DeltaE00", "delta e00", "color_dE_00", "my_ciede2000"):
             self.assertTrue(irp.is_unsigned_color_difference_metric(bad_metric), bad_metric)

@@ -750,6 +750,8 @@ def _classify_endpoint(
         else:
             reasons.append("eot_reduction_not_meaningfully_positive_by_ci")
         return "indeterminate", reasons
+    if eot_equiv_err:
+        return "indeterminate", reasons
 
     washout = washout_optional
     recovery = recovery_optional
@@ -779,6 +781,8 @@ def _classify_endpoint(
     washout_meaningful = washout["ci_low"] > thresholds["washout_meaningful_reduction"]
     if not washout_meaningful:
         reasons.append("washout_residual_not_meaningful_and_not_equivalent_to_baseline")
+        return "indeterminate", reasons
+    if washout_equiv_err:
         return "indeterminate", reasons
 
     if recovery["ci_low"] > thresholds["recovery_meaningful_threshold"]:

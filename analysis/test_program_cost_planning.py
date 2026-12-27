@@ -29,7 +29,7 @@ STAGE_PATH = DOSSIER / "stage_totals.json"
 AUTH_PATH = DOSSIER / "authorization_scope.json"
 LEDGER_PATH = DOSSIER / "compute_credit_ledger.json"
 VERIFY_META_PATH = DOSSIER / "verification_metadata.json"
-RECEIPT_SHA = "b4ff856d1537edfd58e2b348430d733509120b061e991a446deabde33a7f7975"
+RECEIPT_SHA = "c5497fa8e67009b1ed9719c06d3f3f15a23b7525274fce7fceb59f1345be3710"
 
 
 def load(path: Path):
@@ -112,7 +112,7 @@ class PolicyAndAuthorizationTests(unittest.TestCase):
             "wave23_readiness_packet": "4e96f8fcf07beab704e50cfa5fbdeee372a3ba099afcb3d943a83f0a3e5b4466",
             "wave24_receipt": "49a84749d230d75c7497f39ce28700041093acfad05ff1b29651193e71516c68",
             "wave24_review": "1410f529aeffe529f59638f96bad70748a751178d67e74337a891e21d4c59f92",
-            "wave25_receipt": "5498c0a3f766bbf98b5a1902fbc04b30229781f52c8d5c786afbb75588be0cda",
+            "wave25_receipt": "fdc43ac1309592278602697e8469fdc20f14253df764ea2b344c731df17bc51d",
             "wave25_protocol": "c519a4cdd9fc1fbfbda417a7997202fcd4376ba3b6228105f22c3cab02c0dde1",
         }
         for key, digest in expected.items():

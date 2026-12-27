@@ -928,6 +928,7 @@ def write_zip(stage: str, payload: dict, result: dict, extra: dict) -> Path:
 
 def ensure_python312_venv() -> Path:
     base = Path(os.environ.get("WAVE28_VENV_DIR") or tempfile.mkdtemp(prefix="wave28-stage-venv-"))
+    base.mkdir(parents=True, exist_ok=True)
     os.chmod(base, 0o700)
     venv = base / "venv"
     py = venv / "bin" / "python"
@@ -945,9 +946,8 @@ def ensure_python312_venv() -> Path:
 
 
 def main(argv=None) -> int:
-    if argv is not None:
-        parser = argparse.ArgumentParser(description=__doc__)
-        parser.parse_args(argv)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.parse_args(argv)
     if os.environ.get("WAVE28_STAGE_VENV") != "1":
         py = ensure_python312_venv()
         script = Path(__file__).resolve()
@@ -1035,7 +1035,7 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     try:
-        raise SystemExit(main(sys.argv[1:]))
+        raise SystemExit(main())
     except SystemExit:
         raise
     except Exception:

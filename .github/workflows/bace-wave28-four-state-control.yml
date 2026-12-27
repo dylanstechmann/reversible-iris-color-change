@@ -34,7 +34,7 @@ jobs:
       - name: Assert pinned offline verification stack
         run: python -B -c "import rdkit, meeko, gemmi, numpy, scipy, vina, pdb2pqr; print(rdkit.__version__, meeko.__version__, gemmi.__version__, numpy.__version__, scipy.__version__)"
       - name: Verify Wave 28 receipt and review-hardened dossier offline
-        run: python -B analysis/verify_bace_wave28_four_state_control.py --repo-root . --offline --receipt-sha256 f9e4d485b3f241997df56a94df760ba235c0d6d99be91ca28d324cb68e6f943f --json
+        run: python -B analysis/verify_bace_wave28_four_state_control.py --repo-root . --offline --receipt-sha256 23e49c9e638362b4d1a167b1bd4e739fc1d7a208ac908050fcca3015093cd18a --json
       - name: Run Wave 28 verifier mutation self-test
         run: python -B analysis/verify_bace_wave28_four_state_control.py --repo-root . --offline --self-test --json
       - name: Run Wave 28 focused tests

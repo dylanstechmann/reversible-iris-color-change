@@ -27,7 +27,7 @@ except ImportError:
     import wave29_core as core
     from wave_common import offline_guard
 
-TRUSTED_POLICY_SHA256 = "ae578560ad813e28f7abc975aa4d98167f5b39e0be8f63aea6219d67b72f6fec"
+TRUSTED_POLICY_SHA256 = "2a961b3a173aff239b60c1e8fdb8b718c3778f1e45fa6147e2dcb58ad86afe26"
 POLICY_REL = core.POLICY_REL
 DEFAULT_DOSSIER_REL = core.DEFAULT_DOSSIER_REL
 GENERATOR_REL = core.GENERATOR_REL

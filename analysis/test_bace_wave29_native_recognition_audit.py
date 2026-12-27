@@ -17,7 +17,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ANALYSIS = REPO_ROOT / "analysis"
 DOSSIER = ANALYSIS / "bace-wave29-native-recognition-audit-run-2026-12-25"
-TRUSTED_RECEIPT = "67bcb7d07908ddc6adaf79876e3828cf45b5eb2b1b8731e02b51c1c53c369818"
+TRUSTED_RECEIPT = "f55eab20d4a4b15e71e9671fc2d59acf5d5ea086c44291a04f2a26bae6d823ae"
 
 
 def load_module(name: str, filename: str):

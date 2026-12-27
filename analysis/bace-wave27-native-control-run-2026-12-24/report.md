@@ -47,7 +47,7 @@
 - Original remote ZIPs are retained byte-for-byte under `provenance/remote_zips/` with hashes and bounded member/expansion limits.
 - Remote ZIP bytes are original downloads; they are not claimed to be reconstructible from dossier text.
 - Canonical environment output is normalized and portable; raw remote package/platform evidence remains in each audit/chunk environment.json.
-- Original data producer: `analysis/wave27_colab_stage.py` at commit `31142e4` SHA-256 `074272adcbb18f85447d2ad5087c2e210e120c8a0a99f7dfe8806bec3482fbb6`. The current stage SHA-256 is `10e20893cd27ad4c717a3eb842d01f9bd8acbfc6ad12a2c928e8b597b6d58f57`; remediation changed nonfinite bookkeeping only after data production, and the current code is not claimed to have produced the original records.
+- Original data producer: `analysis/wave27_colab_stage.py` at commit `31142e4` SHA-256 `074272adcbb18f85447d2ad5087c2e210e120c8a0a99f7dfe8806bec3482fbb6`. The current stage SHA-256 is `f4b6a82a42b8b42d34bb34b67767d0d48e2f0a4649689b113b130c75585acbd6`; remediation changed nonfinite bookkeeping only after data production, and the current code is not claimed to have produced the original records.
 
 ## Selectors
 - Four existing 7D5B ILE134/THR245 AA/AB/BA/BB selectors are declared only; `generated_coordinates=false`, `sidechain_invention=false`.

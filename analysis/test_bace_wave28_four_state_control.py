@@ -463,7 +463,7 @@ class StageFailClosedTests(unittest.TestCase):
             # main maps archive failures to WAVE28_ARCHIVE_FAIL and nonzero return.
             inputs = Path(temporary.name) / "inputs"
             with mock.patch.dict("os.environ", {"WAVE28_STAGE_VENV": "1"}), mock.patch.object(STAGE, "WORK", work), mock.patch.object(STAGE, "load_payload", return_value={"stage": "smoke"}), mock.patch.object(STAGE, "materialize", return_value=(inputs, {"stage": "smoke"})), mock.patch.object(STAGE, "install_requirements", return_value={}), mock.patch.object(STAGE, "run_smoke", return_value=result), mock.patch.object(STAGE, "write_zip", side_effect=RuntimeError("archive failure: boom")), mock.patch("builtins.print") as printed:
-                self.assertEqual(STAGE.main(), 1)
+                self.assertEqual(STAGE.main([]), 1)
                 self.assertTrue(any("WAVE28_ARCHIVE_FAIL" in str(call) for call in printed.call_args_list))
         finally:
             temporary.cleanup()
@@ -570,7 +570,7 @@ class RemediationRegressionTests(unittest.TestCase):
                 mock.patch("builtins.__import__", side_effect=fake_import),
                 mock.patch("builtins.print") as printed,
             ):
-                rc = STAGE.main()
+                rc = STAGE.main([])
                 self.assertEqual(rc, 1)
                 self.assertTrue(any("WAVE28_FAIL" in str(c) and "prep boom" in str(c) for c in printed.call_args_list))
 
@@ -598,6 +598,80 @@ class RemediationRegressionTests(unittest.TestCase):
         finally:
             cm.__exit__(None, None, None)
         self.assertIs(socket.socket, orig)
+
+    def test_wave28_stage_cli_help_skips_venv_and_creates_nonexistent_venv_dir(self) -> None:
+        import contextlib
+        import io
+        import os
+        import subprocess
+
+        # 1. Subprocess CLI --help must exit 0 without invoking venv setup.
+        env = dict(os.environ)
+        env.pop("WAVE28_STAGE_VENV", None)
+        proc = subprocess.run(
+            [sys.executable, "-B", str(ANALYSIS / "wave28_colab_stage.py"), "--help"],
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=30,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("usage:", proc.stdout.lower())
+
+        # 2. Direct main() with argv=None must still parse sys.argv and handle --help before venv setup.
+        buf = io.StringIO()
+        with (
+            mock.patch.object(sys, "argv", ["wave28_colab_stage.py", "--help"]),
+            mock.patch.dict(os.environ, {}, clear=False),
+            mock.patch.object(STAGE, "ensure_python312_venv", side_effect=AssertionError("must not setup venv on --help")),
+            contextlib.redirect_stdout(buf),
+        ):
+            os.environ.pop("WAVE28_STAGE_VENV", None)
+            with self.assertRaises(SystemExit) as cm:
+                STAGE.main()
+            self.assertEqual(cm.exception.code, 0)
+        self.assertIn("usage:", buf.getvalue().lower())
+
+        # 3. ensure_python312_venv() creates non-existent WAVE28_VENV_DIR before chmod 0700.
+        with tempfile.TemporaryDirectory(prefix="wave28-venv-dir-") as tmp:
+            missing_base = Path(tmp) / "nested" / "w28_venv"
+            self.assertFalse(missing_base.exists())
+
+            def fake_run(cmd, *_args, **_kwargs):
+                if len(cmd) >= 4 and cmd[1:3] == ["-m", "venv"]:
+                    py = Path(cmd[3]) / "bin" / "python"
+                    py.parent.mkdir(parents=True, exist_ok=True)
+                    py.write_text("", encoding="utf-8")
+                return subprocess.CompletedProcess(cmd, 0, "", "")
+
+            with mock.patch.dict(os.environ, {"WAVE28_VENV_DIR": str(missing_base)}), mock.patch.object(
+                STAGE.subprocess, "run", side_effect=fake_run
+            ):
+                py = STAGE.ensure_python312_venv()
+            self.assertTrue(missing_base.is_dir())
+            self.assertEqual(missing_base.stat().st_mode & 0o777, 0o700)
+            self.assertEqual(py, missing_base / "venv" / "bin" / "python")
+
+    def test_privacy_and_unreachable_commit_scan_covers_receipt_and_run_manifest(self) -> None:
+        cases = (
+            ("receipt.json", "leaked_path", "/home/alice/secret", "privacy redaction violation in receipt.json"),
+            ("receipt.json", "leaked_commit", "a" * 40, "unreachable intermediate commit reference in receipt.json"),
+            ("run_manifest.json", "leaked_token", "ghp_" + "A" * 24, "privacy redaction violation in run_manifest.json"),
+            ("run_manifest.json", "leaked_commit", "b" * 40, "unreachable intermediate commit reference in run_manifest.json"),
+        )
+        for filename, key, value, expected_err in cases:
+            with self.subTest(filename=filename, key=key):
+                with tempfile.TemporaryDirectory(prefix="wave28-meta-scan-") as tmp:
+                    fx = VERIFY.build_synthetic_fixture(Path(tmp))
+                    target = fx["dossier"] / filename
+                    doc = json.loads(target.read_text(encoding="utf-8"))
+                    doc[key] = value
+                    target.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+                    receipt_sha = VERIFY.sha256_file(fx["dossier"] / "receipt.json")
+                    result = VERIFY.verify_dossier(fx["repo"], fx["dossier"], receipt_sha, trusted=fx["trusted"])
+                    self.assertFalse(result["ok"])
+                    self.assertTrue(any(expected_err in err for err in result["errors"]), result["errors"])
 
 
 if __name__ == "__main__":

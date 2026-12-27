@@ -38,11 +38,11 @@ FAIL_STATUS = "four_state_control_completed_with_state_failures"
 PENDING_STATUS = "pending_preflight_colab_not_executed"
 SMOKE_FAIL_STATUS = "smoke_failed_fail_closed"
 INTEGRITY_FAIL_STATUS = "integrity_or_budget_fail_closed"
-TRUSTED_POLICY_SHA256 = "7b60c3c96586a0d21c3ab0b0395d3251040964030f657c0ae92f7bd548d2c018"
+TRUSTED_POLICY_SHA256 = "e3f9dec9f7f22c46561e3ef8efc763b1ef5e6e0d976b9dcec0b406d89d401a28"
 TRUSTED_WAVE22_RECEIPT = "76112b754406bdb7ab30c5b586919efec221f451d7b0d26b385d5a3c453bca38"
 TRUSTED_WAVE20_LOCAL_STATE = "460d31fd7fa78143246a38f2c0954364912c1772cf4543217ae2ca488765d75c"
-TRUSTED_WAVE26_RECEIPT = "b4ff856d1537edfd58e2b348430d733509120b061e991a446deabde33a7f7975"
-TRUSTED_WAVE27_RECEIPT = "cb6be69164defdfabfca3f5c677c2f07bd4385eb9ceb1588d36253313e55cb01"
+TRUSTED_WAVE26_RECEIPT = "c5497fa8e67009b1ed9719c06d3f3f15a23b7525274fce7fceb59f1345be3710"
+TRUSTED_WAVE27_RECEIPT = "0f6f7528708b7bcdfd09be1a55fe4d12e0217304b27c8168295ca1af1c307210"
 TRUSTED_WAVE27_POLICY = "4d9b6104889505c4f242db7fcad67be24e873ef34203fddea98833651304aa9b"
 TRUSTED_START_BALANCE = 2217.78
 EXECUTED_STAGE_SOURCE_SHA256 = "2d1bc031803aa3928b67909a29f7e26a902045cbc407ff5caee8bf76ecce276f"
@@ -1149,7 +1149,8 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str | None, *
     for key in ("wave22_candidate_results_are_diagnostic", "combinations_are_not_observed_global_conformers", "waters_excluded", "ph7_single_protonation", "occupancy_rewritten_by_preparation", "pdb2pqr_meeko_repairs_recorded", "pdb2pqr_coordinate_rebuilding_performed", "pdb2pqr_rebuilt_missing_heavy_atoms_recorded", "pdb2pqr_moved_retained_heavy_atoms_recorded", "preparation_repairs_disclosed"):
         if claims.get(key) is not True:
             errors.append(f"receipt claim must be true: {key}")
-    actual_files = {str(p.relative_to(dossier)): p for p in sorted(dossier.rglob("*")) if p.is_file() and p.name not in {"receipt.json", "run_manifest.json"}}
+    all_dossier_files = {str(p.relative_to(dossier)): p for p in sorted(dossier.rglob("*")) if p.is_file()}
+    actual_files = {rel: p for rel, p in all_dossier_files.items() if p.name not in {"receipt.json", "run_manifest.json"}}
     file_hashes = {rel: {"sha256": sha256_file(p), "bytes": p.stat().st_size} for rel, p in actual_files.items()}
     outputs = receipt.get("outputs", {})
     if set(outputs) != set(actual_files):
@@ -1846,7 +1847,7 @@ def verify_dossier(repo_root: Path, dossier: Path, receipt_sha256: str | None, *
             ("credential_token", re.compile(r"\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z_-]{30,}|ya29\.[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9]{20,})\b")),
         ]
         allowed_commit_literals = {policy.get("base_commit")}
-        for rel, path in sorted(actual_files.items()):
+        for rel, path in sorted(all_dossier_files.items()):
             if path.suffix == ".zip":
                 continue
             try:

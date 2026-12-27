@@ -71,6 +71,42 @@ def _check_zip_member_metadata(
         )
     if info.file_size < 0 or info.file_size > max_member_bytes:
         raise ValueError(f"zip member declared size exceeds limit ({info.file_size} > {max_member_bytes}): {name!r}")
+    if info.compress_size < 0:
+        raise ValueError(f"zip member declared negative compress_size ({info.compress_size}): {name!r}")
+
+
+def _check_zip_ratio(
+    info: zipfile.ZipInfo,
+    decompressed_bytes: int,
+    *,
+    max_ratio: float | None,
+    min_ratio_check_bytes: int,
+) -> None:
+    if max_ratio is None or decompressed_bytes <= 0 or decompressed_bytes < min_ratio_check_bytes:
+        return
+    if info.compress_size <= 0:
+        raise ValueError(
+            f"zip member has non-positive compress_size ({info.compress_size}) "
+            f"for {decompressed_bytes} decompressed bytes: {info.filename!r}"
+        )
+    ratio = decompressed_bytes / info.compress_size
+    if ratio > max_ratio:
+        raise ValueError(
+            f"zip compression ratio exceeds limit ({ratio:.1f}x > {max_ratio}x): {info.filename!r}"
+        )
+
+
+def _record_unique_zip_member(
+    info: zipfile.ZipInfo,
+    seen_names: set[str],
+    seen_norm_names: set[str],
+) -> None:
+    norm_name = "/".join(Path(info.filename.rstrip("/")).parts)
+    if info.filename in seen_names or (norm_name and norm_name in seen_norm_names):
+        raise ValueError(f"duplicate zip member name: {info.filename!r}")
+    seen_names.add(info.filename)
+    if norm_name:
+        seen_norm_names.add(norm_name)
 
 
 def inspect_zip_bounded(
@@ -86,6 +122,8 @@ def inspect_zip_bounded(
 ) -> dict[str, Any]:
     """Stream-verify every member of a ZIP archive under strict compression and byte caps."""
     members: list[str] = []
+    seen_names: set[str] = set()
+    seen_norm_names: set[str] = set()
     total_bytes = 0
     captured: dict[str, bytes] = {}
     with zipfile.ZipFile(zip_path, "r") as zf:
@@ -94,8 +132,15 @@ def inspect_zip_bounded(
             raise ValueError(f"zip member count {len(infos)} exceeds max_members {max_members}")
         for info in infos:
             _check_zip_member_metadata(info, max_member_bytes=max_member_bytes)
+            _record_unique_zip_member(info, seen_names, seen_norm_names)
             if info.is_dir():
                 continue
+            _check_zip_ratio(
+                info,
+                info.file_size,
+                max_ratio=max_ratio,
+                min_ratio_check_bytes=min_ratio_check_bytes,
+            )
             members.append(info.filename)
             need_bytes = member_callback is not None or (
                 capture_member_names is not None and capture_member_names(info.filename)
@@ -118,16 +163,12 @@ def inspect_zip_bounded(
                         raise ValueError(
                             f"zip total decompressed size exceeds limit ({total_bytes} > {max_total_bytes})"
                         )
-                    if (
-                        max_ratio is not None
-                        and member_bytes >= min_ratio_check_bytes
-                        and info.compress_size > 0
-                        and (member_bytes / info.compress_size) > max_ratio
-                    ):
-                        raise ValueError(
-                            f"zip compression ratio exceeds limit ({member_bytes / info.compress_size:.1f}x > "
-                            f"{max_ratio}x): {info.filename!r}"
-                        )
+                    _check_zip_ratio(
+                        info,
+                        member_bytes,
+                        max_ratio=max_ratio,
+                        min_ratio_check_bytes=min_ratio_check_bytes,
+                    )
                     if buf is not None:
                         buf.extend(chunk)
             if buf is not None:
@@ -158,6 +199,8 @@ def safe_extract_zip(
     dest_root = Path(dest).resolve()
     dest_root.mkdir(parents=True, exist_ok=True)
     extracted: list[str] = []
+    seen_names: set[str] = set()
+    seen_norm_names: set[str] = set()
     total_bytes = 0
     with zipfile.ZipFile(zip_path, "r") as zf:
         infos = zf.infolist()
@@ -165,10 +208,17 @@ def safe_extract_zip(
             raise ValueError(f"zip member count {len(infos)} exceeds max_members {max_members}")
         for info in infos:
             _check_zip_member_metadata(info, max_member_bytes=max_member_bytes)
+            _record_unique_zip_member(info, seen_names, seen_norm_names)
             if info.is_dir():
                 target_dir = safe_relative_path(dest_root, info.filename.rstrip("/"), allow_root=True, label="zip dir")
                 target_dir.mkdir(parents=True, exist_ok=True)
                 continue
+            _check_zip_ratio(
+                info,
+                info.file_size,
+                max_ratio=max_ratio,
+                min_ratio_check_bytes=min_ratio_check_bytes,
+            )
             target_path = safe_relative_path(dest_root, info.filename, label="zip member")
             target_path.parent.mkdir(parents=True, exist_ok=True)
             member_bytes = 0
@@ -189,16 +239,12 @@ def safe_extract_zip(
                             raise ValueError(
                                 f"zip total decompressed size exceeds limit ({total_bytes} > {max_total_bytes})"
                             )
-                        if (
-                            max_ratio is not None
-                            and member_bytes >= min_ratio_check_bytes
-                            and info.compress_size > 0
-                            and (member_bytes / info.compress_size) > max_ratio
-                        ):
-                            raise ValueError(
-                                f"zip compression ratio exceeds limit ({member_bytes / info.compress_size:.1f}x > "
-                                f"{max_ratio}x): {info.filename!r}"
-                            )
+                        _check_zip_ratio(
+                            info,
+                            member_bytes,
+                            max_ratio=max_ratio,
+                            min_ratio_check_bytes=min_ratio_check_bytes,
+                        )
                         dst.write(chunk)
             except Exception:
                 with contextlib.suppress(OSError):

@@ -34,6 +34,6 @@ jobs:
       - name: Assert pinned audit stack
         run: python -B -c "import rdkit, meeko, posebusters, pandas, numpy; print(rdkit.__version__, meeko.__version__, posebusters.__version__)"
       - name: Verify Wave 27 receipt, 321 audit records and native acceptance offline with mutation tests
-        run: python -B analysis/verify_bace_wave27_native_control.py --offline --receipt-sha256 cb6be69164defdfabfca3f5c677c2f07bd4385eb9ceb1588d36253313e55cb01 --mutation-tests --json
+        run: python -B analysis/verify_bace_wave27_native_control.py --offline --receipt-sha256 0f6f7528708b7bcdfd09be1a55fe4d12e0217304b27c8168295ca1af1c307210 --mutation-tests --json
       - name: Run Wave 27 focused tests
         run: python -B -m unittest discover -s analysis -p 'test_bace_wave27_native_control.py' -v

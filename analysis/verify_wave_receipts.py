@@ -129,7 +129,7 @@ ADDITIVE_WAVE25_REVERSAL_POWER_SPECS = (
         "name": "iris_reversal_power",
         "run": "iris-reversal-power-run-2026-12-23",
         "verifier": "verify_iris_reversal_power.py",
-        "receipt_sha256": "5498c0a3f766bbf98b5a1902fbc04b30229781f52c8d5c786afbb75588be0cda",
+        "receipt_sha256": "fdc43ac1309592278602697e8469fdc20f14253df764ea2b344c731df17bc51d",
     },
 )
 
@@ -138,7 +138,7 @@ ADDITIVE_WAVE26_PROGRAM_COST_PLANNING_SPECS = (
         "name": "program_cost_planning",
         "run": "program-cost-planning-run-2026-12-24",
         "verifier": "verify_program_cost_planning.py",
-        "receipt_sha256": "b4ff856d1537edfd58e2b348430d733509120b061e991a446deabde33a7f7975",
+        "receipt_sha256": "c5497fa8e67009b1ed9719c06d3f3f15a23b7525274fce7fceb59f1345be3710",
     },
 )
 
@@ -147,7 +147,7 @@ ADDITIVE_WAVE27_NATIVE_CONTROL_SPECS = (
         "name": "bace_wave27_native_control",
         "run": "bace-wave27-native-control-run-2026-12-24",
         "verifier": "verify_bace_wave27_native_control.py",
-        "receipt_sha256": "cb6be69164defdfabfca3f5c677c2f07bd4385eb9ceb1588d36253313e55cb01",
+        "receipt_sha256": "0f6f7528708b7bcdfd09be1a55fe4d12e0217304b27c8168295ca1af1c307210",
     },
 )
 ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS = (
@@ -155,7 +155,7 @@ ADDITIVE_WAVE28_FOUR_STATE_CONTROL_SPECS = (
         "name": "bace_wave28_four_state_control",
         "run": "bace-wave28-four-state-control-run-2026-12-25",
         "verifier": "verify_bace_wave28_four_state_control.py",
-        "receipt_sha256": "f9e4d485b3f241997df56a94df760ba235c0d6d99be91ca28d324cb68e6f943f",
+        "receipt_sha256": "23e49c9e638362b4d1a167b1bd4e739fc1d7a208ac908050fcca3015093cd18a",
     },
 )
 ADDITIVE_WAVE29_NATIVE_RECOGNITION_AUDIT_SPECS = (
@@ -163,7 +163,7 @@ ADDITIVE_WAVE29_NATIVE_RECOGNITION_AUDIT_SPECS = (
         "name": "bace_wave29_native_recognition_audit",
         "run": "bace-wave29-native-recognition-audit-run-2026-12-25",
         "verifier": "verify_bace_wave29_native_recognition_audit.py",
-        "receipt_sha256": "67bcb7d07908ddc6adaf79876e3828cf45b5eb2b1b8731e02b51c1c53c369818",
+        "receipt_sha256": "f55eab20d4a4b15e71e9671fc2d59acf5d5ea086c44291a04f2a26bae6d823ae",
     },
 )
 WAVE29_NATIVE_RECOGNITION_AUDIT_RECEIPT_SCHEMA = "reversible-iris-color-change/bace-wave29-receipt/1"

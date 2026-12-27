@@ -48,8 +48,8 @@ VERIFICATION_SCHEMA = "reversible-iris-color-change/program-cost-verification-me
 WORKFLOW_REL = ".github/workflows/wave-analysis-checks.yml"
 ANALYSIS_README_REL = "analysis/README.md"
 
-TRUSTED_POLICY_SHA256 = "73aa60c9c0d544e1e8af7fef568f31f805a8e850eadae8860dad8509ebc17dbc"
-TRUSTED_RECEIPT_SHA256 = "b4ff856d1537edfd58e2b348430d733509120b061e991a446deabde33a7f7975"
+TRUSTED_POLICY_SHA256 = "47cd7974eff7af9e52886f1b7a3ff0fa97b1cc57d42c46fc4a34a02e12beb521"
+TRUSTED_RECEIPT_SHA256 = "c5497fa8e67009b1ed9719c06d3f3f15a23b7525274fce7fceb59f1345be3710"
 
 COST_COLUMNS = [
     "cost_id", "stage", "category", "item", "status", "currency", "low", "high",

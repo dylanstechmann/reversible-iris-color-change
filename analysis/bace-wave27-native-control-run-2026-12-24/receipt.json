@@ -2,11 +2,11 @@
   "analysis_sources": {
     "analysis/bace_wave27_native_control_policy.json": "4d9b6104889505c4f242db7fcad67be24e873ef34203fddea98833651304aa9b",
     "analysis/run_bace_wave27_native_control.py": "13031de1f75a3f3f25523fa9f9120eab15796bb03efe2a7625cb6cb81f9f5aad",
-    "analysis/test_bace_wave27_native_control.py": "99425935ada6bf7fe893ed228c814f3611a31bf2d78360a66a3c656eda00ddcf",
-    "analysis/verify_bace_wave27_native_control.py": "bb55dc9cf59b3b7d6a8bec88b1f89af3075217a4c4a808ace5915259b1af737a",
+    "analysis/test_bace_wave27_native_control.py": "1d869ad8f6b4e71f5f02ef72c9a5138efa1a5ad73e461bca2c0ca02c070ceeb3",
+    "analysis/verify_bace_wave27_native_control.py": "424022ddc5c8724e58f14b02f07d8aeff394f7a71ec5b9c26f401d3a4ee7ea0a",
     "analysis/wave27-colab-requirements.txt": "b4bb9b0501edacc3cbce210239e07a79e597f927e1d5bff16f9af5e70c344b2c",
-    "analysis/wave27_colab_smoke.py": "8dba18bfa05f29ebbbd578ffc87d85ee86336c6ceb44d8b79932e5dfd099141e",
-    "analysis/wave27_colab_stage.py": "10e20893cd27ad4c717a3eb842d01f9bd8acbfc6ad12a2c928e8b597b6d58f57"
+    "analysis/wave27_colab_smoke.py": "dd0b312b7ca59d17d56f6352314b395ae47df49717c79f00563d17da93ad4d51",
+    "analysis/wave27_colab_stage.py": "f4b6a82a42b8b42d34bb34b67767d0d48e2f0a4649689b113b130c75585acbd6"
   },
   "audit": {
     "audit_gates_passed": true,
@@ -183,7 +183,7 @@
   },
   "original_producer": {
     "commit": "31142e4869b085b435fd4eda60ff9180ce41c648",
-    "current_sha256": "10e20893cd27ad4c717a3eb842d01f9bd8acbfc6ad12a2c928e8b597b6d58f57",
+    "current_sha256": "f4b6a82a42b8b42d34bb34b67767d0d48e2f0a4649689b113b130c75585acbd6",
     "path": "analysis/wave27_colab_stage.py",
     "remediation_note": "The original 321 audit records and eight native-control runs were produced by wave27_colab_stage.py at commit 31142e4. The current stage code differs from that producer in nonfinite bookkeeping added after data production; the current stage code is not claimed to have produced the original records.",
     "schema": "reversible-iris-color-change/bace-wave27-original-producer/1",
@@ -420,7 +420,7 @@
     },
     "provenance/original_producer.json": {
       "bytes": 672,
-      "sha256": "010f2c93f30ad2c19fab4dbe1b0f9b5c2ce34e21bbbad4f633281da905962a32"
+      "sha256": "5dba5793bec96bb4eb32f5f54787b250b87614f8074e45fd479e46b55898de9f"
     },
     "provenance/remote_zips/wave27_audit.zip": {
       "bytes": 48073,
@@ -448,11 +448,11 @@
     },
     "report.md": {
       "bytes": 5408,
-      "sha256": "983271ce8bb45c30f90d662eb5b40c9adf83675a3a05aa86b7ad554679c7eab9"
+      "sha256": "ae26cd6d48e944f90206803ed24f406b0e298e221036a12cb014154c705d941a"
     },
     "run_manifest.json": {
       "bytes": 11633,
-      "sha256": "27bdb89407123421afa79ddecec7a9fb763a9aff24592c3fcec202d0b0f90800"
+      "sha256": "9ff1c13c0bc7fe6be8221c65b689750aabc66abe12f24af5ed8d927e3e960d09"
     },
     "selectors/wave27_selectors.json": {
       "bytes": 2876,
