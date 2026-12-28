@@ -1,0 +1,665 @@
+{
+  "flags": {
+    "animal_ready": false,
+    "candidate_promotion_allowed": false,
+    "clinical_claim": false,
+    "gpu_launch_allowed": false,
+    "native_gate_cleared": false,
+    "owner_reviewed": false,
+    "wet_lab_ready": false
+  },
+  "in_silico_only": true,
+  "key_findings": {
+    "bace2_apo_ile134_dyad_inversion_observed": true,
+    "bace2_holo_all_four_states_converge_to_asp48_elevated": true,
+    "wave28_ran_without_propka_titration": true
+  },
+  "native_ligand_66f_states": {
+    "ccd_id": "66F",
+    "common_name": "verubecestat",
+    "heavy_atom_count": 28,
+    "key_catalytic_atoms": {
+      "n8_neutral_role": "imino_nitrogen_sp2_0H",
+      "n8_protonated_role": "amidinium_NH_plus_1",
+      "n8_sdf_1based": 8,
+      "n9_role": "exocyclic_amino_NH2",
+      "n9_sdf_1based": 9
+    },
+    "reference_sdf_7d2v_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+    "reference_sdf_7d5b_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+    "states": [
+      {
+        "chiral_centers_1based": [
+          [
+            2,
+            "R"
+          ]
+        ],
+        "formal_charge": 0,
+        "formula": "C17H17F2N5O3S",
+        "heavy_atom_count": 28,
+        "inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "isomeric_smiles": "CN1C(N)=N[C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O",
+        "matches_wave27_28_29_ligand_charge": true,
+        "state_id": "66F_0"
+      },
+      {
+        "chiral_centers_1based": [
+          [
+            2,
+            "R"
+          ]
+        ],
+        "formal_charge": 1,
+        "formula": "C17H18F2N5O3S+",
+        "heavy_atom_count": 28,
+        "inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-O",
+        "isomeric_smiles": "CN1C(N)=[NH+][C@](C)(c2cc(NC(=O)c3ccc(F)cn3)ccc2F)CS1(=O)=O",
+        "matches_wave27_28_29_ligand_charge": false,
+        "protonation_site_sdf_1based": 8,
+        "state_id": "66F_plus1"
+      }
+    ]
+  },
+  "propka_diagnostic_conditions": {
+    "altlocs": "background_altlocs_forced_to_A_7D5B_varied_ILE134_THR245",
+    "chains": "chain_A_only_except_AA_apo_and_holo_controls_include_chain_D",
+    "interpretation": "static_structure_propka_diagnostic_not_experimental_pka_or_free_energy",
+    "non_66f_heteroatoms": "stripped_all",
+    "waters": "stripped_all"
+  },
+  "propka_diagnostics": [
+    {
+      "altloc_state": "A",
+      "catalytic_dyad": [
+        {
+          "author_seq_id": 32,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 7.7,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": true,
+          "protonated_at_ph_7_0": true,
+          "protonated_at_ph_7_4": true,
+          "resname": "ASP"
+        },
+        {
+          "author_seq_id": 228,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 4.43,
+          "protonated_at_ph_4_5": false,
+          "protonated_at_ph_6_5": false,
+          "protonated_at_ph_7_0": false,
+          "protonated_at_ph_7_4": false,
+          "resname": "ASP"
+        }
+      ],
+      "chain_d_present": false,
+      "dyad_pka_delta": 3.27,
+      "exposed_break_bbn_warnings": [
+        "A:SER169"
+      ],
+      "higher_pka_aspartate_author": 32,
+      "ligand_66f_present": false,
+      "pdb_id": "7D2V",
+      "protein": "BACE1"
+    },
+    {
+      "altloc_state": "A",
+      "catalytic_dyad": [
+        {
+          "author_seq_id": 32,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 8.95,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": true,
+          "protonated_at_ph_7_0": true,
+          "protonated_at_ph_7_4": true,
+          "resname": "ASP"
+        },
+        {
+          "author_seq_id": 228,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 5.15,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": false,
+          "protonated_at_ph_7_0": false,
+          "protonated_at_ph_7_4": false,
+          "resname": "ASP"
+        }
+      ],
+      "chain_d_present": false,
+      "dyad_pka_delta": 3.8,
+      "exposed_break_bbn_warnings": [
+        "A:SER169"
+      ],
+      "higher_pka_aspartate_author": 32,
+      "ligand_66f_present": true,
+      "pdb_id": "7D2V",
+      "protein": "BACE1"
+    },
+    {
+      "altloc_state": "AA",
+      "catalytic_dyad": [
+        {
+          "author_seq_id": 48,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 7.54,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": true,
+          "protonated_at_ph_7_0": true,
+          "protonated_at_ph_7_4": true,
+          "resname": "ASP"
+        },
+        {
+          "author_seq_id": 241,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 4.53,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": false,
+          "protonated_at_ph_7_0": false,
+          "protonated_at_ph_7_4": false,
+          "resname": "ASP"
+        }
+      ],
+      "chain_d_present": false,
+      "dyad_pka_delta": 3.01,
+      "exposed_break_bbn_warnings": [
+        "A:ASN183",
+        "A:GLU330",
+        "A:THR288"
+      ],
+      "higher_pka_aspartate_author": 48,
+      "ligand_66f_present": false,
+      "pdb_id": "7D5B",
+      "protein": "BACE2"
+    },
+    {
+      "altloc_state": "AA",
+      "catalytic_dyad": [
+        {
+          "author_seq_id": 48,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 7.54,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": true,
+          "protonated_at_ph_7_0": true,
+          "protonated_at_ph_7_4": true,
+          "resname": "ASP"
+        },
+        {
+          "author_seq_id": 241,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 4.53,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": false,
+          "protonated_at_ph_7_0": false,
+          "protonated_at_ph_7_4": false,
+          "resname": "ASP"
+        }
+      ],
+      "chain_d_present": true,
+      "dyad_pka_delta": 3.01,
+      "exposed_break_bbn_warnings": [
+        "A:ASN183",
+        "A:GLU330",
+        "A:THR288"
+      ],
+      "higher_pka_aspartate_author": 48,
+      "ligand_66f_present": false,
+      "pdb_id": "7D5B",
+      "protein": "BACE2"
+    },
+    {
+      "altloc_state": "AA",
+      "catalytic_dyad": [
+        {
+          "author_seq_id": 48,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 8.74,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": true,
+          "protonated_at_ph_7_0": true,
+          "protonated_at_ph_7_4": true,
+          "resname": "ASP"
+        },
+        {
+          "author_seq_id": 241,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 5.28,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": false,
+          "protonated_at_ph_7_0": false,
+          "protonated_at_ph_7_4": false,
+          "resname": "ASP"
+        }
+      ],
+      "chain_d_present": false,
+      "dyad_pka_delta": 3.46,
+      "exposed_break_bbn_warnings": [
+        "A:ASN183",
+        "A:GLU330",
+        "A:THR288"
+      ],
+      "higher_pka_aspartate_author": 48,
+      "ligand_66f_present": true,
+      "pdb_id": "7D5B",
+      "protein": "BACE2"
+    },
+    {
+      "altloc_state": "AA",
+      "catalytic_dyad": [
+        {
+          "author_seq_id": 48,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 8.74,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": true,
+          "protonated_at_ph_7_0": true,
+          "protonated_at_ph_7_4": true,
+          "resname": "ASP"
+        },
+        {
+          "author_seq_id": 241,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 5.28,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": false,
+          "protonated_at_ph_7_0": false,
+          "protonated_at_ph_7_4": false,
+          "resname": "ASP"
+        }
+      ],
+      "chain_d_present": true,
+      "dyad_pka_delta": 3.46,
+      "exposed_break_bbn_warnings": [
+        "A:ASN183",
+        "A:GLU330",
+        "A:THR288"
+      ],
+      "higher_pka_aspartate_author": 48,
+      "ligand_66f_present": true,
+      "pdb_id": "7D5B",
+      "protein": "BACE2"
+    },
+    {
+      "altloc_state": "AB",
+      "catalytic_dyad": [
+        {
+          "author_seq_id": 48,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 7.53,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": true,
+          "protonated_at_ph_7_0": true,
+          "protonated_at_ph_7_4": true,
+          "resname": "ASP"
+        },
+        {
+          "author_seq_id": 241,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 4.52,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": false,
+          "protonated_at_ph_7_0": false,
+          "protonated_at_ph_7_4": false,
+          "resname": "ASP"
+        }
+      ],
+      "chain_d_present": false,
+      "dyad_pka_delta": 3.01,
+      "exposed_break_bbn_warnings": [
+        "A:ASN183",
+        "A:GLU330",
+        "A:THR288"
+      ],
+      "higher_pka_aspartate_author": 48,
+      "ligand_66f_present": false,
+      "pdb_id": "7D5B",
+      "protein": "BACE2"
+    },
+    {
+      "altloc_state": "AB",
+      "catalytic_dyad": [
+        {
+          "author_seq_id": 48,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 8.74,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": true,
+          "protonated_at_ph_7_0": true,
+          "protonated_at_ph_7_4": true,
+          "resname": "ASP"
+        },
+        {
+          "author_seq_id": 241,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 5.28,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": false,
+          "protonated_at_ph_7_0": false,
+          "protonated_at_ph_7_4": false,
+          "resname": "ASP"
+        }
+      ],
+      "chain_d_present": false,
+      "dyad_pka_delta": 3.46,
+      "exposed_break_bbn_warnings": [
+        "A:ASN183",
+        "A:GLU330",
+        "A:THR288"
+      ],
+      "higher_pka_aspartate_author": 48,
+      "ligand_66f_present": true,
+      "pdb_id": "7D5B",
+      "protein": "BACE2"
+    },
+    {
+      "altloc_state": "BA",
+      "catalytic_dyad": [
+        {
+          "author_seq_id": 48,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 4.5,
+          "protonated_at_ph_4_5": false,
+          "protonated_at_ph_6_5": false,
+          "protonated_at_ph_7_0": false,
+          "protonated_at_ph_7_4": false,
+          "resname": "ASP"
+        },
+        {
+          "author_seq_id": 241,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 7.49,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": true,
+          "protonated_at_ph_7_0": true,
+          "protonated_at_ph_7_4": true,
+          "resname": "ASP"
+        }
+      ],
+      "chain_d_present": false,
+      "dyad_pka_delta": 2.99,
+      "exposed_break_bbn_warnings": [
+        "A:ASN183",
+        "A:GLU330",
+        "A:THR288"
+      ],
+      "higher_pka_aspartate_author": 241,
+      "ligand_66f_present": false,
+      "pdb_id": "7D5B",
+      "protein": "BACE2"
+    },
+    {
+      "altloc_state": "BA",
+      "catalytic_dyad": [
+        {
+          "author_seq_id": 48,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 8.68,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": true,
+          "protonated_at_ph_7_0": true,
+          "protonated_at_ph_7_4": true,
+          "resname": "ASP"
+        },
+        {
+          "author_seq_id": 241,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 5.28,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": false,
+          "protonated_at_ph_7_0": false,
+          "protonated_at_ph_7_4": false,
+          "resname": "ASP"
+        }
+      ],
+      "chain_d_present": false,
+      "dyad_pka_delta": 3.4,
+      "exposed_break_bbn_warnings": [
+        "A:ASN183",
+        "A:GLU330",
+        "A:THR288"
+      ],
+      "higher_pka_aspartate_author": 48,
+      "ligand_66f_present": true,
+      "pdb_id": "7D5B",
+      "protein": "BACE2"
+    },
+    {
+      "altloc_state": "BB",
+      "catalytic_dyad": [
+        {
+          "author_seq_id": 48,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 4.5,
+          "protonated_at_ph_4_5": false,
+          "protonated_at_ph_6_5": false,
+          "protonated_at_ph_7_0": false,
+          "protonated_at_ph_7_4": false,
+          "resname": "ASP"
+        },
+        {
+          "author_seq_id": 241,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 7.49,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": true,
+          "protonated_at_ph_7_0": true,
+          "protonated_at_ph_7_4": true,
+          "resname": "ASP"
+        }
+      ],
+      "chain_d_present": false,
+      "dyad_pka_delta": 2.99,
+      "exposed_break_bbn_warnings": [
+        "A:ASN183",
+        "A:GLU330",
+        "A:THR288"
+      ],
+      "higher_pka_aspartate_author": 241,
+      "ligand_66f_present": false,
+      "pdb_id": "7D5B",
+      "protein": "BACE2"
+    },
+    {
+      "altloc_state": "BB",
+      "catalytic_dyad": [
+        {
+          "author_seq_id": 48,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 8.68,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": true,
+          "protonated_at_ph_7_0": true,
+          "protonated_at_ph_7_4": true,
+          "resname": "ASP"
+        },
+        {
+          "author_seq_id": 241,
+          "buried_fraction": 1.0,
+          "model_pka": 3.8,
+          "predicted_pka": 5.28,
+          "protonated_at_ph_4_5": true,
+          "protonated_at_ph_6_5": false,
+          "protonated_at_ph_7_0": false,
+          "protonated_at_ph_7_4": false,
+          "resname": "ASP"
+        }
+      ],
+      "chain_d_present": false,
+      "dyad_pka_delta": 3.4,
+      "exposed_break_bbn_warnings": [
+        "A:ASN183",
+        "A:GLU330",
+        "A:THR288"
+      ],
+      "higher_pka_aspartate_author": 48,
+      "ligand_66f_present": true,
+      "pdb_id": "7D5B",
+      "protein": "BACE2"
+    }
+  ],
+  "protonation_hypothesis_matrix": [
+    {
+      "bace1_7d2v_dyad": {
+        "ASP228": "ASP",
+        "ASP32": "ASH"
+      },
+      "bace2_7d5b_dyad": {
+        "ASP241": "ASP",
+        "ASP48": "ASH"
+      },
+      "dyad_plus_ligand_net_charge": -1,
+      "ligand_state_id": "66F_0",
+      "microstate_id": "D1_ASH__D2_ASP__66F_0",
+      "rationale": "N-terminal catalytic Asp protonated (7D2V ASH32 / 7D5B ASH48), C-terminal Asp deprotonated, neutral 66F; directly aligned with holo PROPKA.",
+      "tier": "priority_charge_balanced"
+    },
+    {
+      "bace1_7d2v_dyad": {
+        "ASP228": "ASH",
+        "ASP32": "ASP"
+      },
+      "bace2_7d5b_dyad": {
+        "ASP241": "ASH",
+        "ASP48": "ASP"
+      },
+      "dyad_plus_ligand_net_charge": -1,
+      "ligand_state_id": "66F_0",
+      "microstate_id": "D1_ASP__D2_ASH__66F_0",
+      "rationale": "C-terminal catalytic Asp protonated (7D2V ASH228 / 7D5B ASH241), N-terminal Asp deprotonated, neutral 66F; dyad tautomer control aligned with apo BA/BB PROPKA.",
+      "tier": "priority_charge_balanced"
+    },
+    {
+      "bace1_7d2v_dyad": {
+        "ASP228": "ASP",
+        "ASP32": "ASP"
+      },
+      "bace2_7d5b_dyad": {
+        "ASP241": "ASP",
+        "ASP48": "ASP"
+      },
+      "dyad_plus_ligand_net_charge": -1,
+      "ligand_state_id": "66F_plus1",
+      "microstate_id": "D1_ASP__D2_ASP__66F_plus1",
+      "rationale": "Dianionic catalytic dyad paired with N8-protonated 66F(+1) amidinium; canonical acylguanidine/aminothiazine inhibitor charge state.",
+      "tier": "priority_charge_balanced"
+    },
+    {
+      "bace1_7d2v_dyad": {
+        "ASP228": "ASP",
+        "ASP32": "ASP"
+      },
+      "bace2_7d5b_dyad": {
+        "ASP241": "ASP",
+        "ASP48": "ASP"
+      },
+      "dyad_plus_ligand_net_charge": -2,
+      "ligand_state_id": "66F_0",
+      "microstate_id": "D1_ASP__D2_ASP__66F_0",
+      "rationale": "Exact archival Wave 27/28 protonation state (dianionic dyad + neutral 66F); included as negative/attribution control.",
+      "tier": "archival_wave27_28_baseline_control"
+    },
+    {
+      "bace1_7d2v_dyad": {
+        "ASP228": "ASP",
+        "ASP32": "ASH"
+      },
+      "bace2_7d5b_dyad": {
+        "ASP241": "ASP",
+        "ASP48": "ASH"
+      },
+      "dyad_plus_ligand_net_charge": 0,
+      "ligand_state_id": "66F_plus1",
+      "microstate_id": "D1_ASH__D2_ASP__66F_plus1",
+      "rationale": "Monoprotonated N-terminal Asp + protonated 66F(+1); tests low-pH acidic-endosome/melanosome hypothesis.",
+      "tier": "secondary_completeness"
+    },
+    {
+      "bace1_7d2v_dyad": {
+        "ASP228": "ASH",
+        "ASP32": "ASP"
+      },
+      "bace2_7d5b_dyad": {
+        "ASP241": "ASH",
+        "ASP48": "ASP"
+      },
+      "dyad_plus_ligand_net_charge": 0,
+      "ligand_state_id": "66F_plus1",
+      "microstate_id": "D1_ASP__D2_ASH__66F_plus1",
+      "rationale": "Monoprotonated C-terminal Asp + protonated 66F(+1); complementary low-pH tautomer.",
+      "tier": "secondary_completeness"
+    },
+    {
+      "bace1_7d2v_dyad": {
+        "ASP228": "ASH",
+        "ASP32": "ASH"
+      },
+      "bace2_7d5b_dyad": {
+        "ASP241": "ASH",
+        "ASP48": "ASH"
+      },
+      "dyad_plus_ligand_net_charge": 0,
+      "ligand_state_id": "66F_0",
+      "microstate_id": "D1_ASH__D2_ASH__66F_0",
+      "rationale": "Diprotonated neutral dyad + neutral 66F; boundary stress control.",
+      "tier": "secondary_completeness"
+    },
+    {
+      "bace1_7d2v_dyad": {
+        "ASP228": "ASH",
+        "ASP32": "ASH"
+      },
+      "bace2_7d5b_dyad": {
+        "ASP241": "ASH",
+        "ASP48": "ASH"
+      },
+      "dyad_plus_ligand_net_charge": 1,
+      "ligand_state_id": "66F_plus1",
+      "microstate_id": "D1_ASH__D2_ASH__66F_plus1",
+      "rationale": "Diprotonated dyad + protonated 66F(+1); high-protonation boundary stress control.",
+      "tier": "secondary_completeness"
+    }
+  ],
+  "required_wording": "Distance contacts are not H-bond validation.",
+  "schema": "reversible-iris-color-change/bace-md-protonation-audit/1",
+  "wave": 31,
+  "wave28_preparation_attribution": {
+    "added_oxt_count": 1,
+    "attribution_summary": "Wave 28 executed pdb2pqr30 --ff=PARSE --with-ph=7.0 without --titration-state-method=propka; both catalytic aspartates received static deprotonated ASP-/ASP- states (0 attached H) while 66F was neutral (net -2).",
+    "backbone_gap_warnings": [
+      "WARNING:Gap in backbone detected between ASN A 285 and THR A 288!",
+      "WARNING:Gap in backbone detected between LEU A 175 and ASN A 183!",
+      "WARNING:Gap in backbone detected between MET A 322 and GLU A 330!"
+    ],
+    "forcefield_flag": "--ff=PARSE",
+    "ph_flag": "--with-ph=7.0",
+    "propka_executed_in_log": false,
+    "rebuilt_non_oxt_heavy_atom_count": 55,
+    "source_path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/smoke/7D5B_AA_pdb2pqr.log",
+    "titration_state_method_propka_passed": false
+  }
+}

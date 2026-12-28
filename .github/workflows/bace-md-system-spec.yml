@@ -1,0 +1,65 @@
+name: Wave 31 BACE MD system-specification checks
+
+on:
+  pull_request:
+    paths:
+      - 'analysis/build_bace_md_system_spec.py'
+      - 'analysis/verify_bace_md_system_spec.py'
+      - 'analysis/test_bace_md_system_spec.py'
+      - 'analysis/wave_common.py'
+      - 'analysis/bace-wave31-md-system-spec-run-2026-12-28/**'
+      - 'analysis/bace-wave30-md-preflight-run-2026-12-28/preflight.json'
+      - 'analysis/bace-wave29-native-recognition-audit-run-2026-12-25/receipt.json'
+      - 'analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif'
+      - 'analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif'
+      - 'analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D2V_66F.sdf'
+      - 'analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.sdf'
+      - 'analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/smoke/7D5B_AA_pdb2pqr.log'
+      - 'analysis/wave28-colab-requirements.txt'
+      - '.github/workflows/bace-md-system-spec.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'analysis/build_bace_md_system_spec.py'
+      - 'analysis/verify_bace_md_system_spec.py'
+      - 'analysis/test_bace_md_system_spec.py'
+      - 'analysis/wave_common.py'
+      - 'analysis/bace-wave31-md-system-spec-run-2026-12-28/**'
+      - 'analysis/bace-wave30-md-preflight-run-2026-12-28/preflight.json'
+      - 'analysis/bace-wave29-native-recognition-audit-run-2026-12-25/receipt.json'
+      - 'analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif'
+      - 'analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif'
+      - 'analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D2V_66F.sdf'
+      - 'analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.sdf'
+      - 'analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/smoke/7D5B_AA_pdb2pqr.log'
+      - 'analysis/wave28-colab-requirements.txt'
+      - '.github/workflows/bace-md-system-spec.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-system-spec:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify Wave 31 manifest and semantic invariants offline (stdlib-only)
+        run: python -B -S analysis/verify_bace_md_system_spec.py --offline --manifest-sha256 14963a4174703686d0731654268fdaa1368e9ad5d7518709d3d739df7179468a --json
+      - name: Run Wave 31 verifier negative-mutation self-test (stdlib-only)
+        run: python -B -S analysis/verify_bace_md_system_spec.py --offline --self-test --json
+      - name: Install hash-pinned mmCIF, PROPKA, and RDKit dependencies
+        shell: bash
+        run: |
+          python -m pip install --only-binary=:all: --no-deps --require-hashes \
+            -r <(sed -n '/^\(numpy\|rdkit\|gemmi\|propka\|Pillow\)==/p' analysis/wave28-colab-requirements.txt)
+      - name: Verify deterministic byte-identical regeneration
+        run: python -B analysis/build_bace_md_system_spec.py --check
+      - name: Run Wave 31 focused unit and adversarial tests
+        run: python -B -m unittest analysis.test_bace_md_system_spec -v

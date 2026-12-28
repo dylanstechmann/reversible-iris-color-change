@@ -1,0 +1,1696 @@
+{
+  "animal_ready": false,
+  "blocking_reasons": [
+    "OWNER_REVIEW_PENDING",
+    "LOCAL_MD_RUNTIME_UNINSTALLED",
+    "LOCAL_CPU_SMOKE_TEST_PENDING"
+  ],
+  "candidate_promotion_allowed": false,
+  "clinical_claim": false,
+  "coordinate_segregation_policy": {
+    "atom_origin_labels_required": [
+      "deposited_observed",
+      "rebuilt_sidechain",
+      "modeled_internal_loop",
+      "added_cap_or_hydrogen"
+    ],
+    "deposited_coordinates_immutable": true,
+    "modeled_coordinates_directory": "modeled_coordinates/",
+    "new_coordinates_written_in_wave31": false,
+    "new_structures_written_in_wave31": false
+  },
+  "execution": {
+    "colab_jobs_launched": 0,
+    "compute_units_consumed": 0,
+    "coordinates_written": 0,
+    "trajectories_generated": 0
+  },
+  "gap_and_termini_policy_options": [
+    {
+      "caveats": [
+        "7D2V GLY156 N-flank sits 1 residue from disulfide CYS155-CYS359 and 8.7932 A from 66F.",
+        "7D5B gaps A286-287 and A323-329 straddle disulfide CYS282-CYS331 and have partial-heavy flanking residues ASN285 and GLU330."
+      ],
+      "description": "Retain only deposited observed polymer segments (2 in 7D2V, 4 in 7D5B) capped with neutral ACE/NME groups at every internal break and truncated terminus; zero invented loop coordinates.",
+      "option_id": "option_a_neutral_capped_deposited_segments",
+      "requires_owner_selection": true,
+      "selected": false
+    },
+    {
+      "caveats": [
+        "All 3 BACE2 internal gaps remain classified UNKNOWN from Wave 18/29 until validated.",
+        "Modeled loop coordinates must be excluded from any deposited-frame contact claims."
+      ],
+      "description": "Reconstruct internal loops (12 residues in 7D2V, 16 in 7D5B) and partial sidechains (52/55 heavy atoms) into a strictly segregated modeled_coordinates/ lane with per-atom provenance and restraint-guided minimization.",
+      "option_id": "option_b_segregated_loop_modeled_full_construct",
+      "requires_owner_selection": true,
+      "selected": false
+    }
+  ],
+  "gpu_launch_allowed": false,
+  "in_silico_only": true,
+  "native_gate_cleared": false,
+  "owner_reviewed": false,
+  "parameter_sources": {
+    "electrolyte": "0.15 M NaCl using Joung-Cheatham monovalent ion parameters plus neutralizing counterions",
+    "ligand_66f_forcefield_fallback": "GAFF2 with AM1-BCC partial charges",
+    "ligand_66f_forcefield_primary": "OpenFF 2.2.0 (Sage) with AM1-BCC partial charges, parameterized separately for 66F(0) and 66F(+1)",
+    "ligand_identity_assertions": {
+      "heavy_atom_count": 28,
+      "neutral_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+      "protonated_n8_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-O",
+      "stereocenter_required": "5R"
+    },
+    "protein_forcefield_alternative": "AMBER ff19SB (paired exclusively with OPC water)",
+    "protein_forcefield_primary": "AMBER ff14SB (explicit CYX disulfides; ACE/NME caps if Option A)",
+    "water_model_primary": "TIP3P (or OPC3; must match chosen protein forcefield)"
+  },
+  "predeclared_topology_and_cpu_smoke_gates": {
+    "local_runtime_check": {
+      "local_cpu_smoke_test_executed": false,
+      "local_md_runtime_installed": false,
+      "packages": {
+        "openff": null,
+        "openmm": null,
+        "pdbfixer": null
+      }
+    },
+    "required_before_any_gpu_provisioning": [
+      "Owner approves gap Option A vs Option B, Chain D policy, water policy, and hashed OpenMM/PDBFixer/OpenFF versions.",
+      "Topology build verifies 0 missing atoms, 3/3 bonded CYX disulfides per target, exact 0 integer net charge after counterions, and 0 heavy-atom clashes < 1.5 A.",
+      "Energy minimization converges with finite potential energy and max force < 100 kJ/(mol*nm).",
+      "Local CPU NVT/NPT smoke test (10 ps, 2 fs timestep, 300 K, 1 bar) completes with finite energies, zero NaN/explosion, and logged 66F heavy-atom RMSD without relaxing the Wave 27/28 2.0 A / 4.0 A diagnostic criteria."
+    ]
+  },
+  "required_wording": "Distance contacts are not H-bond validation.",
+  "review_status": "draft_pending_owner_review",
+  "schema": "reversible-iris-color-change/bace-md-system-spec/1",
+  "scope": "native_controls_only_66F_7D2V_7D5B",
+  "status": "blocked_pending_owner_review_and_local_smoke_test",
+  "targets": [
+    {
+      "altloc_policy": {
+        "binding_site_altloc_author_ids": [],
+        "binding_site_states": [
+          "A"
+        ],
+        "ligand_altloc_count": 0,
+        "non_binding_site_default": "not_applicable",
+        "polymer_altloc_residue_count": 0,
+        "residues": [],
+        "second_shell_altloc_author_ids": []
+      },
+      "catalytic_aspartates": [
+        {
+          "author_seq_id": 32,
+          "label_seq_id": 55,
+          "uniprot_position": 93
+        },
+        {
+          "author_seq_id": 228,
+          "label_seq_id": 251,
+          "uniprot_position": 289
+        }
+      ],
+      "chain": "A",
+      "chain_a_waters": {
+        "full_occupancy_count": 231,
+        "full_occupancy_within_5a_of_66f_count": 9,
+        "partial_occupancy_excluded_count": 0,
+        "pocket_and_dyad_waters_within_5a": [
+          {
+            "author_seq_id": 682,
+            "b_factor_angstrom2": 42.2,
+            "catalytic_or_direct_hbond_candidate": true,
+            "closest_66f_atom": "66F:O11",
+            "closest_dyad_atom": "ASP228:OD2",
+            "min_distance_to_66f_angstrom": 2.788,
+            "min_distance_to_dyad_angstrom": 8.2558,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 722,
+            "b_factor_angstrom2": 41.82,
+            "catalytic_or_direct_hbond_candidate": true,
+            "closest_66f_atom": "66F:N9",
+            "closest_dyad_atom": "ASP228:OD2",
+            "min_distance_to_66f_angstrom": 3.4972,
+            "min_distance_to_dyad_angstrom": 2.8665,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 747,
+            "b_factor_angstrom2": 43.86,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:C10",
+            "closest_dyad_atom": "ASP228:OD2",
+            "min_distance_to_66f_angstrom": 3.3146,
+            "min_distance_to_dyad_angstrom": 4.294,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 616,
+            "b_factor_angstrom2": 33.66,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:C16",
+            "closest_dyad_atom": "ASP32:OD2",
+            "min_distance_to_66f_angstrom": 3.5215,
+            "min_distance_to_dyad_angstrom": 9.8439,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 751,
+            "b_factor_angstrom2": 53.56,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:O12",
+            "closest_dyad_atom": "ASP228:OD2",
+            "min_distance_to_66f_angstrom": 3.686,
+            "min_distance_to_dyad_angstrom": 5.9197,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 601,
+            "b_factor_angstrom2": 42.72,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:C3",
+            "closest_dyad_atom": "ASP32:OD2",
+            "min_distance_to_66f_angstrom": 3.7998,
+            "min_distance_to_dyad_angstrom": 5.5943,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 698,
+            "b_factor_angstrom2": 23.75,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:C22",
+            "closest_dyad_atom": "ASP32:N",
+            "min_distance_to_66f_angstrom": 3.9847,
+            "min_distance_to_dyad_angstrom": 5.305,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 765,
+            "b_factor_angstrom2": 33.84,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:C25",
+            "closest_dyad_atom": "ASP228:OD2",
+            "min_distance_to_66f_angstrom": 4.4148,
+            "min_distance_to_dyad_angstrom": 7.215,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 641,
+            "b_factor_angstrom2": 23.7,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:C3",
+            "closest_dyad_atom": "ASP32:OD2",
+            "min_distance_to_66f_angstrom": 4.5901,
+            "min_distance_to_dyad_angstrom": 4.6664,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 622,
+            "b_factor_angstrom2": 23.83,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:N9",
+            "closest_dyad_atom": "ASP228:CA",
+            "min_distance_to_66f_angstrom": 7.2454,
+            "min_distance_to_dyad_angstrom": 4.6297,
+            "occupancy": 1.0,
+            "within_5a_of_66f": false
+          }
+        ],
+        "recommended_policy": "retain_full_occupancy_pocket_and_buried_waters_exclude_partial_with_dry_control",
+        "total_deposited": 231
+      },
+      "construct_residue_count": 416,
+      "contiguous_observed_segments_option_a": [
+        {
+          "author_end": 156,
+          "author_start": -5,
+          "c_cap_option_a": "NME",
+          "label_end": 179,
+          "label_start": 18,
+          "n_cap_option_a": "ACE",
+          "residue_count": 162,
+          "segment_index": 1
+        },
+        {
+          "author_end": 385,
+          "author_start": 169,
+          "c_cap_option_a": "NME",
+          "label_end": 408,
+          "label_start": 192,
+          "n_cap_option_a": "ACE",
+          "residue_count": 217,
+          "segment_index": 2
+        }
+      ],
+      "crystallization_ph": 6.5,
+      "crystallographic_partners": [],
+      "disulfide_bonds": [
+        {
+          "atom1": "SG",
+          "atom2": "SG",
+          "chain": "A",
+          "md_residue_type": "CYX",
+          "res1_author": 155,
+          "res1_name": "CYS",
+          "res2_author": 359,
+          "res2_name": "CYS",
+          "sg_sg_distance_angstrom": 2.0675
+        },
+        {
+          "atom1": "SG",
+          "atom2": "SG",
+          "chain": "A",
+          "md_residue_type": "CYX",
+          "res1_author": 217,
+          "res1_name": "CYS",
+          "res2_author": 382,
+          "res2_name": "CYS",
+          "sg_sg_distance_angstrom": 2.0534
+        },
+        {
+          "atom1": "SG",
+          "atom2": "SG",
+          "chain": "A",
+          "md_residue_type": "CYX",
+          "res1_author": 269,
+          "res1_name": "CYS",
+          "res2_author": 319,
+          "res2_name": "CYS",
+          "sg_sg_distance_angstrom": 2.0437
+        }
+      ],
+      "internal_gaps": [
+        {
+          "author_end": 168,
+          "author_start": 157,
+          "c_flank_author": 169,
+          "c_flank_partial_heavy": false,
+          "c_flank_resname": "SER",
+          "closest_flank_to_66f_pair": [
+            "GLY156:CA",
+            "66F:F28"
+          ],
+          "closest_flank_to_dyad_pair": [
+            "GLY156:N",
+            "ASP228:O"
+          ],
+          "flank_c_to_n_distance_angstrom": 7.365,
+          "flank_ca_to_ca_distance_angstrom": 8.1319,
+          "min_flank_distance_to_66f_angstrom": 8.7932,
+          "min_flank_distance_to_dyad_angstrom": 12.9269,
+          "n_flank_author": 156,
+          "n_flank_partial_heavy": false,
+          "n_flank_resname": "GLY",
+          "nearby_disulfides_within_6_residues": [
+            "CYS155-CYS359"
+          ],
+          "range": "A157-168",
+          "residue_count": 12,
+          "sequence": "AGFPLNQSEVLA"
+        }
+      ],
+      "metal_coordinations": [],
+      "missing_heavy_atom_total": 52,
+      "model": 1,
+      "non_66f_chain_a_heteroatoms": [
+        {
+          "author_seq_id": 503,
+          "comp_id": "IOD",
+          "heavy_atom_count": 1,
+          "min_distance_to_66f_angstrom": 11.397,
+          "min_distance_to_dyad_angstrom": 17.3453,
+          "recommended_policy": "strip_replace_with_bulk_0_15M_NaCl"
+        },
+        {
+          "author_seq_id": 501,
+          "comp_id": "IOD",
+          "heavy_atom_count": 1,
+          "min_distance_to_66f_angstrom": 12.6583,
+          "min_distance_to_dyad_angstrom": 17.0304,
+          "recommended_policy": "strip_replace_with_bulk_0_15M_NaCl"
+        },
+        {
+          "author_seq_id": 504,
+          "comp_id": "GOL",
+          "heavy_atom_count": 6,
+          "min_distance_to_66f_angstrom": 19.9721,
+          "min_distance_to_dyad_angstrom": 21.2353,
+          "recommended_policy": "strip_replace_with_bulk_0_15M_NaCl"
+        },
+        {
+          "author_seq_id": 502,
+          "comp_id": "IOD",
+          "heavy_atom_count": 1,
+          "min_distance_to_66f_angstrom": 26.1853,
+          "min_distance_to_dyad_angstrom": 20.9505,
+          "recommended_policy": "strip_replace_with_bulk_0_15M_NaCl"
+        },
+        {
+          "author_seq_id": 505,
+          "comp_id": "GOL",
+          "heavy_atom_count": 6,
+          "min_distance_to_66f_angstrom": 26.8139,
+          "min_distance_to_dyad_angstrom": 21.0104,
+          "recommended_policy": "strip_replace_with_bulk_0_15M_NaCl"
+        }
+      ],
+      "observed_residue_count": 379,
+      "partial_heavy_residue_count": 15,
+      "partial_heavy_residues": [
+        {
+          "author_seq_id": -5,
+          "expected_heavy_count": 11,
+          "label_seq_id": 18,
+          "min_distance_to_66f_angstrom": 27.8484,
+          "min_distance_to_dyad_angstrom": 22.2189,
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "CZ",
+            "NE",
+            "NH1",
+            "NH2"
+          ],
+          "mon_id": "ARG",
+          "observed_heavy_count": 5,
+          "uniprot_position": 56
+        },
+        {
+          "author_seq_id": 9,
+          "expected_heavy_count": 9,
+          "label_seq_id": 32,
+          "min_distance_to_66f_angstrom": 6.0325,
+          "min_distance_to_dyad_angstrom": 13.0668,
+          "missing_heavy_atoms": [
+            "CD",
+            "CE",
+            "CG",
+            "NZ"
+          ],
+          "mon_id": "LYS",
+          "observed_heavy_count": 5,
+          "uniprot_position": 70
+        },
+        {
+          "author_seq_id": 73,
+          "expected_heavy_count": 9,
+          "label_seq_id": 96,
+          "min_distance_to_66f_angstrom": 6.6452,
+          "min_distance_to_dyad_angstrom": 12.3051,
+          "missing_heavy_atoms": [
+            "CB",
+            "CD",
+            "CG",
+            "NE2",
+            "OE1"
+          ],
+          "mon_id": "GLN",
+          "observed_heavy_count": 4,
+          "uniprot_position": 134
+        },
+        {
+          "author_seq_id": 142,
+          "expected_heavy_count": 9,
+          "label_seq_id": 165,
+          "min_distance_to_66f_angstrom": 22.5109,
+          "min_distance_to_dyad_angstrom": 17.1519,
+          "missing_heavy_atoms": [
+            "CE",
+            "NZ"
+          ],
+          "mon_id": "LYS",
+          "observed_heavy_count": 7,
+          "uniprot_position": 203
+        },
+        {
+          "author_seq_id": 211,
+          "expected_heavy_count": 9,
+          "label_seq_id": 234,
+          "min_distance_to_66f_angstrom": 25.986,
+          "min_distance_to_dyad_angstrom": 22.7042,
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "NE2",
+            "OE1"
+          ],
+          "mon_id": "GLN",
+          "observed_heavy_count": 5,
+          "uniprot_position": 272
+        },
+        {
+          "author_seq_id": 214,
+          "expected_heavy_count": 9,
+          "label_seq_id": 237,
+          "min_distance_to_66f_angstrom": 27.2492,
+          "min_distance_to_dyad_angstrom": 23.5234,
+          "missing_heavy_atoms": [
+            "CE",
+            "NZ"
+          ],
+          "mon_id": "LYS",
+          "observed_heavy_count": 7,
+          "uniprot_position": 275
+        },
+        {
+          "author_seq_id": 246,
+          "expected_heavy_count": 9,
+          "label_seq_id": 269,
+          "min_distance_to_66f_angstrom": 23.6218,
+          "min_distance_to_dyad_angstrom": 22.7906,
+          "missing_heavy_atoms": [
+            "CD",
+            "CE",
+            "CG",
+            "NZ"
+          ],
+          "mon_id": "LYS",
+          "observed_heavy_count": 5,
+          "uniprot_position": 307
+        },
+        {
+          "author_seq_id": 256,
+          "expected_heavy_count": 9,
+          "label_seq_id": 279,
+          "min_distance_to_66f_angstrom": 26.4996,
+          "min_distance_to_dyad_angstrom": 28.9531,
+          "missing_heavy_atoms": [
+            "CE",
+            "NZ"
+          ],
+          "mon_id": "LYS",
+          "observed_heavy_count": 7,
+          "uniprot_position": 317
+        },
+        {
+          "author_seq_id": 271,
+          "expected_heavy_count": 9,
+          "label_seq_id": 294,
+          "min_distance_to_66f_angstrom": 23.948,
+          "min_distance_to_dyad_angstrom": 28.8539,
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "NE2",
+            "OE1"
+          ],
+          "mon_id": "GLN",
+          "observed_heavy_count": 5,
+          "uniprot_position": 332
+        },
+        {
+          "author_seq_id": 274,
+          "expected_heavy_count": 7,
+          "label_seq_id": 297,
+          "min_distance_to_66f_angstrom": 23.769,
+          "min_distance_to_dyad_angstrom": 27.9177,
+          "missing_heavy_atoms": [
+            "CG2",
+            "OG1"
+          ],
+          "mon_id": "THR",
+          "observed_heavy_count": 5,
+          "uniprot_position": 335
+        },
+        {
+          "author_seq_id": 310,
+          "expected_heavy_count": 9,
+          "label_seq_id": 333,
+          "min_distance_to_66f_angstrom": 12.7774,
+          "min_distance_to_dyad_angstrom": 19.5669,
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "OE1",
+            "OE2"
+          ],
+          "mon_id": "GLU",
+          "observed_heavy_count": 5,
+          "uniprot_position": 371
+        },
+        {
+          "author_seq_id": 311,
+          "expected_heavy_count": 8,
+          "label_seq_id": 334,
+          "min_distance_to_66f_angstrom": 13.55,
+          "min_distance_to_dyad_angstrom": 21.0531,
+          "missing_heavy_atoms": [
+            "CG",
+            "OD1",
+            "OD2"
+          ],
+          "mon_id": "ASP",
+          "observed_heavy_count": 5,
+          "uniprot_position": 372
+        },
+        {
+          "author_seq_id": 315,
+          "expected_heavy_count": 6,
+          "label_seq_id": 338,
+          "min_distance_to_66f_angstrom": 21.6363,
+          "min_distance_to_dyad_angstrom": 28.3937,
+          "missing_heavy_atoms": [
+            "CB",
+            "OG"
+          ],
+          "mon_id": "SER",
+          "observed_heavy_count": 4,
+          "uniprot_position": 376
+        },
+        {
+          "author_seq_id": 316,
+          "expected_heavy_count": 9,
+          "label_seq_id": 339,
+          "min_distance_to_66f_angstrom": 23.0531,
+          "min_distance_to_dyad_angstrom": 29.2745,
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "NE2",
+            "OE1"
+          ],
+          "mon_id": "GLN",
+          "observed_heavy_count": 5,
+          "uniprot_position": 377
+        },
+        {
+          "author_seq_id": 364,
+          "expected_heavy_count": 9,
+          "label_seq_id": 387,
+          "min_distance_to_66f_angstrom": 23.7154,
+          "min_distance_to_dyad_angstrom": 25.8609,
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "OE1",
+            "OE2"
+          ],
+          "mon_id": "GLU",
+          "observed_heavy_count": 5,
+          "uniprot_position": 425
+        }
+      ],
+      "pdb_id": "7D2V",
+      "protein": "BACE1",
+      "rcsb_url": "https://www.rcsb.org/structure/7D2V",
+      "resolution_angstrom": 2.1,
+      "terminal_gaps": [
+        {
+          "author_end": -6,
+          "author_start": -22,
+          "kind": "n_terminal",
+          "residue_count": 17,
+          "sequence": "GSHMLPRETDEEPEEPG"
+        },
+        {
+          "author_end": 393,
+          "author_start": 386,
+          "kind": "c_terminal",
+          "residue_count": 8,
+          "sequence": "IPQTDEST"
+        }
+      ],
+      "uniprot_accession": "P56817",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P56817",
+      "unobserved_residue_count": 37
+    },
+    {
+      "altloc_policy": {
+        "binding_site_altloc_author_ids": [
+          134,
+          245
+        ],
+        "binding_site_states": [
+          "AA",
+          "AB",
+          "BA",
+          "BB"
+        ],
+        "ligand_altloc_count": 0,
+        "non_binding_site_default": "select_A_with_second_shell_sensitivity_check",
+        "polymer_altloc_residue_count": 15,
+        "residues": [
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 245,
+            "label_seq_id": 233,
+            "min_distance_to_66f_angstrom": 3.3141,
+            "min_distance_to_dyad_angstrom": 5.449,
+            "mon_id": "THR",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "direct_binding_site",
+            "uniprot_position": 307
+          },
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 134,
+            "label_seq_id": 122,
+            "min_distance_to_66f_angstrom": 3.6606,
+            "min_distance_to_dyad_angstrom": 3.574,
+            "mon_id": "ILE",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "direct_binding_site",
+            "uniprot_position": 196
+          },
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 168,
+            "label_seq_id": 156,
+            "min_distance_to_66f_angstrom": 7.7596,
+            "min_distance_to_dyad_angstrom": 5.9126,
+            "mon_id": "MET",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "second_shell",
+            "uniprot_position": 230
+          },
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 320,
+            "label_seq_id": 308,
+            "min_distance_to_66f_angstrom": 8.296,
+            "min_distance_to_dyad_angstrom": 11.9452,
+            "mon_id": "GLN",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "second_shell",
+            "uniprot_position": 382
+          },
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 44,
+            "label_seq_id": 32,
+            "min_distance_to_66f_angstrom": 10.6863,
+            "min_distance_to_dyad_angstrom": 10.1527,
+            "mon_id": "GLN",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "distal",
+            "uniprot_position": 106
+          },
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 141,
+            "label_seq_id": 129,
+            "min_distance_to_66f_angstrom": 13.6712,
+            "min_distance_to_dyad_angstrom": 12.1531,
+            "mon_id": "THR",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "distal",
+            "uniprot_position": 203
+          },
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 33,
+            "label_seq_id": 21,
+            "min_distance_to_66f_angstrom": 14.7986,
+            "min_distance_to_dyad_angstrom": 11.3096,
+            "mon_id": "GLU",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "distal",
+            "uniprot_position": 95
+          },
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 36,
+            "label_seq_id": 24,
+            "min_distance_to_66f_angstrom": 15.6752,
+            "min_distance_to_dyad_angstrom": 14.0289,
+            "mon_id": "ILE",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "distal",
+            "uniprot_position": 98
+          },
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 373,
+            "label_seq_id": 361,
+            "min_distance_to_66f_angstrom": 16.355,
+            "min_distance_to_dyad_angstrom": 18.7205,
+            "mon_id": "GLU",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "distal",
+            "uniprot_position": 435
+          },
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 101,
+            "label_seq_id": 89,
+            "min_distance_to_66f_angstrom": 17.6524,
+            "min_distance_to_dyad_angstrom": 13.9124,
+            "mon_id": "VAL",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "distal",
+            "uniprot_position": 163
+          },
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 148,
+            "label_seq_id": 136,
+            "min_distance_to_66f_angstrom": 17.9792,
+            "min_distance_to_dyad_angstrom": 16.7379,
+            "mon_id": "SER",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "distal",
+            "uniprot_position": 210
+          },
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 158,
+            "label_seq_id": 146,
+            "min_distance_to_66f_angstrom": 22.7549,
+            "min_distance_to_dyad_angstrom": 17.1476,
+            "mon_id": "THR",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "distal",
+            "uniprot_position": 220
+          },
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 265,
+            "label_seq_id": 253,
+            "min_distance_to_66f_angstrom": 23.9368,
+            "min_distance_to_dyad_angstrom": 24.5732,
+            "mon_id": "SER",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "distal",
+            "uniprot_position": 327
+          },
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 110,
+            "label_seq_id": 98,
+            "min_distance_to_66f_angstrom": 24.0246,
+            "min_distance_to_dyad_angstrom": 19.7294,
+            "mon_id": "SER",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "distal",
+            "uniprot_position": 172
+          },
+          {
+            "altlocs": [
+              "A",
+              "B"
+            ],
+            "author_seq_id": 307,
+            "label_seq_id": 295,
+            "min_distance_to_66f_angstrom": 27.0233,
+            "min_distance_to_dyad_angstrom": 20.3086,
+            "mon_id": "ARG",
+            "occupancies_by_altloc": {
+              "A": [
+                0.5
+              ],
+              "B": [
+                0.5
+              ]
+            },
+            "tier": "distal",
+            "uniprot_position": 369
+          }
+        ],
+        "second_shell_altloc_author_ids": [
+          168,
+          320
+        ]
+      },
+      "catalytic_aspartates": [
+        {
+          "author_seq_id": 48,
+          "label_seq_id": 36,
+          "uniprot_position": 110
+        },
+        {
+          "author_seq_id": 241,
+          "label_seq_id": 229,
+          "uniprot_position": 303
+        }
+      ],
+      "chain": "A",
+      "chain_a_waters": {
+        "full_occupancy_count": 342,
+        "full_occupancy_within_5a_of_66f_count": 12,
+        "partial_occupancy_excluded_count": 13,
+        "pocket_and_dyad_waters_within_5a": [
+          {
+            "author_seq_id": 571,
+            "b_factor_angstrom2": 25.35,
+            "catalytic_or_direct_hbond_candidate": true,
+            "closest_66f_atom": "66F:C10",
+            "closest_dyad_atom": "ASP241:OD2",
+            "min_distance_to_66f_angstrom": 3.7507,
+            "min_distance_to_dyad_angstrom": 2.6908,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 579,
+            "b_factor_angstrom2": 34.08,
+            "catalytic_or_direct_hbond_candidate": true,
+            "closest_66f_atom": "66F:O27",
+            "closest_dyad_atom": "ASP48:CB",
+            "min_distance_to_66f_angstrom": 2.6983,
+            "min_distance_to_dyad_angstrom": 10.4636,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 727,
+            "b_factor_angstrom2": 35.34,
+            "catalytic_or_direct_hbond_candidate": true,
+            "closest_66f_atom": "66F:O11",
+            "closest_dyad_atom": "ASP48:OD2",
+            "min_distance_to_66f_angstrom": 2.9687,
+            "min_distance_to_dyad_angstrom": 8.6972,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 658,
+            "b_factor_angstrom2": 30.86,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:C7",
+            "closest_dyad_atom": "ASP48:OD2",
+            "min_distance_to_66f_angstrom": 3.2709,
+            "min_distance_to_dyad_angstrom": 4.8711,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 560,
+            "b_factor_angstrom2": 51.83,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:O12",
+            "closest_dyad_atom": "ASP241:OD2",
+            "min_distance_to_66f_angstrom": 3.3577,
+            "min_distance_to_dyad_angstrom": 8.2786,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 587,
+            "b_factor_angstrom2": 29.88,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:C10",
+            "closest_dyad_atom": "ASP241:OD2",
+            "min_distance_to_66f_angstrom": 3.4377,
+            "min_distance_to_dyad_angstrom": 4.5457,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 793,
+            "b_factor_angstrom2": 38.04,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:O12",
+            "closest_dyad_atom": "ASP241:OD2",
+            "min_distance_to_66f_angstrom": 3.6,
+            "min_distance_to_dyad_angstrom": 4.6491,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 648,
+            "b_factor_angstrom2": 18.89,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:C22",
+            "closest_dyad_atom": "ASP48:N",
+            "min_distance_to_66f_angstrom": 3.9117,
+            "min_distance_to_dyad_angstrom": 5.3033,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 797,
+            "b_factor_angstrom2": 50.56,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:C10",
+            "closest_dyad_atom": "ASP241:OD2",
+            "min_distance_to_66f_angstrom": 3.9934,
+            "min_distance_to_dyad_angstrom": 4.9861,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 580,
+            "b_factor_angstrom2": 47.61,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:C10",
+            "closest_dyad_atom": "ASP241:OD2",
+            "min_distance_to_66f_angstrom": 4.0082,
+            "min_distance_to_dyad_angstrom": 6.2191,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 502,
+            "b_factor_angstrom2": 27.07,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:C3",
+            "closest_dyad_atom": "ASP48:OD2",
+            "min_distance_to_66f_angstrom": 4.0838,
+            "min_distance_to_dyad_angstrom": 5.6997,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          },
+          {
+            "author_seq_id": 614,
+            "b_factor_angstrom2": 14.47,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:N9",
+            "closest_dyad_atom": "ASP241:CA",
+            "min_distance_to_66f_angstrom": 7.1288,
+            "min_distance_to_dyad_angstrom": 4.3301,
+            "occupancy": 1.0,
+            "within_5a_of_66f": false
+          },
+          {
+            "author_seq_id": 534,
+            "b_factor_angstrom2": 15.74,
+            "catalytic_or_direct_hbond_candidate": false,
+            "closest_66f_atom": "66F:C3",
+            "closest_dyad_atom": "ASP48:OD2",
+            "min_distance_to_66f_angstrom": 4.8391,
+            "min_distance_to_dyad_angstrom": 4.7909,
+            "occupancy": 1.0,
+            "within_5a_of_66f": true
+          }
+        ],
+        "recommended_policy": "retain_full_occupancy_pocket_and_buried_waters_exclude_partial_with_dry_control",
+        "total_deposited": 355
+      },
+      "construct_residue_count": 386,
+      "contiguous_observed_segments_option_a": [
+        {
+          "author_end": 175,
+          "author_start": 13,
+          "c_cap_option_a": "NME",
+          "label_end": 163,
+          "label_start": 1,
+          "n_cap_option_a": "NH3_plus_or_ACE",
+          "residue_count": 163,
+          "segment_index": 1
+        },
+        {
+          "author_end": 285,
+          "author_start": 183,
+          "c_cap_option_a": "NME",
+          "label_end": 273,
+          "label_start": 171,
+          "n_cap_option_a": "ACE",
+          "residue_count": 103,
+          "segment_index": 2
+        },
+        {
+          "author_end": 322,
+          "author_start": 288,
+          "c_cap_option_a": "NME",
+          "label_end": 310,
+          "label_start": 276,
+          "n_cap_option_a": "ACE",
+          "residue_count": 35,
+          "segment_index": 3
+        },
+        {
+          "author_end": 397,
+          "author_start": 330,
+          "c_cap_option_a": "NME",
+          "label_end": 385,
+          "label_start": 318,
+          "n_cap_option_a": "ACE",
+          "residue_count": 68,
+          "segment_index": 4
+        }
+      ],
+      "crystallization_ph": null,
+      "crystallographic_partners": [
+        {
+          "chain_a_interface_residue_count_within_4a": 17,
+          "chain_a_interface_residues_within_4a": [
+            75,
+            77,
+            79,
+            81,
+            98,
+            112,
+            113,
+            114,
+            147,
+            148,
+            150,
+            157,
+            158,
+            159,
+            161,
+            162,
+            163
+          ],
+          "chain_id": "D",
+          "closest_66f_pair": [
+            "D:ALA258:CB",
+            "66F:C3"
+          ],
+          "closest_chain_a_contact_pair": [
+            "D:SER212:OG",
+            "A:GLU98:OE2"
+          ],
+          "closest_dyad_pair": [
+            "D:ALA258:O",
+            "ASP48:O"
+          ],
+          "heteroatom_count": 3,
+          "min_distance_to_66f_angstrom": 19.5816,
+          "min_distance_to_chain_a_angstrom": 2.5294,
+          "min_distance_to_dyad_angstrom": 16.0392,
+          "observed_polymer_residues": 112,
+          "policy_options": [
+            "strip_chain_D_monomeric_default_with_A75_163_restraint_ablation",
+            "retain_chain_D_interface_control"
+          ],
+          "role": "crystallographic_xaperone_nanobody",
+          "water_count": 180
+        }
+      ],
+      "disulfide_bonds": [
+        {
+          "atom1": "SG",
+          "atom2": "SG",
+          "chain": "A",
+          "md_residue_type": "CYX",
+          "res1_author": 171,
+          "res1_name": "CYS",
+          "res2_author": 371,
+          "res2_name": "CYS",
+          "sg_sg_distance_angstrom": 2.1342
+        },
+        {
+          "atom1": "SG",
+          "atom2": "SG",
+          "chain": "A",
+          "md_residue_type": "CYX",
+          "res1_author": 230,
+          "res1_name": "CYS",
+          "res2_author": 395,
+          "res2_name": "CYS",
+          "sg_sg_distance_angstrom": 2.0744
+        },
+        {
+          "atom1": "SG",
+          "atom2": "SG",
+          "chain": "A",
+          "md_residue_type": "CYX",
+          "res1_author": 282,
+          "res1_name": "CYS",
+          "res2_author": 331,
+          "res2_name": "CYS",
+          "sg_sg_distance_angstrom": 2.0445
+        }
+      ],
+      "internal_gaps": [
+        {
+          "author_end": 182,
+          "author_start": 176,
+          "c_flank_author": 183,
+          "c_flank_partial_heavy": false,
+          "c_flank_resname": "ASN",
+          "closest_flank_to_66f_pair": [
+            "LEU175:O",
+            "66F:F28"
+          ],
+          "closest_flank_to_dyad_pair": [
+            "LEU175:O",
+            "ASP241:O"
+          ],
+          "flank_c_to_n_distance_angstrom": 7.3485,
+          "flank_ca_to_ca_distance_angstrom": 8.9761,
+          "min_flank_distance_to_66f_angstrom": 9.24,
+          "min_flank_distance_to_dyad_angstrom": 14.9668,
+          "n_flank_author": 175,
+          "n_flank_partial_heavy": false,
+          "n_flank_resname": "LEU",
+          "nearby_disulfides_within_6_residues": [
+            "CYS171-CYS371"
+          ],
+          "range": "A176-182",
+          "residue_count": 7,
+          "sequence": "PVAGSGT"
+        },
+        {
+          "author_end": 287,
+          "author_start": 286,
+          "c_flank_author": 288,
+          "c_flank_partial_heavy": false,
+          "c_flank_resname": "THR",
+          "closest_flank_to_66f_pair": [
+            "THR288:OG1",
+            "66F:F28"
+          ],
+          "closest_flank_to_dyad_pair": [
+            "THR288:OG1",
+            "ASP241:O"
+          ],
+          "flank_c_to_n_distance_angstrom": 3.3167,
+          "flank_ca_to_ca_distance_angstrom": 6.1465,
+          "min_flank_distance_to_66f_angstrom": 22.0616,
+          "min_flank_distance_to_dyad_angstrom": 25.4598,
+          "n_flank_author": 285,
+          "n_flank_partial_heavy": true,
+          "n_flank_resname": "ASN",
+          "nearby_disulfides_within_6_residues": [
+            "CYS282-CYS331"
+          ],
+          "range": "A286-287",
+          "residue_count": 2,
+          "sequence": "SE"
+        },
+        {
+          "author_end": 329,
+          "author_start": 323,
+          "c_flank_author": 330,
+          "c_flank_partial_heavy": true,
+          "c_flank_resname": "GLU",
+          "closest_flank_to_66f_pair": [
+            "MET322:CE",
+            "66F:C20"
+          ],
+          "closest_flank_to_dyad_pair": [
+            "MET322:SD",
+            "ASP241:O"
+          ],
+          "flank_c_to_n_distance_angstrom": 8.0754,
+          "flank_ca_to_ca_distance_angstrom": 7.4491,
+          "min_flank_distance_to_66f_angstrom": 11.4983,
+          "min_flank_distance_to_dyad_angstrom": 17.0191,
+          "n_flank_author": 322,
+          "n_flank_partial_heavy": false,
+          "n_flank_resname": "MET",
+          "nearby_disulfides_within_6_residues": [
+            "CYS282-CYS331"
+          ],
+          "range": "A323-329",
+          "residue_count": 7,
+          "sequence": "MGAGLNY"
+        }
+      ],
+      "metal_coordinations": [
+        {
+          "partner1": "A:PRO39:O",
+          "partner2": "A:NA404:NA"
+        },
+        {
+          "partner1": "A:ARG72:O",
+          "partner2": "A:NA404:NA"
+        },
+        {
+          "partner1": "A:NA404:NA",
+          "partner2": "A:HOH572:O"
+        },
+        {
+          "partner1": "A:NA404:NA",
+          "partner2": "A:HOH804:O"
+        },
+        {
+          "partner1": "A:HOH605:O",
+          "partner2": "D:NA303:NA"
+        }
+      ],
+      "missing_heavy_atom_total": 55,
+      "model": 1,
+      "non_66f_chain_a_heteroatoms": [
+        {
+          "author_seq_id": 403,
+          "comp_id": "EDO",
+          "heavy_atom_count": 4,
+          "min_distance_to_66f_angstrom": 3.2877,
+          "min_distance_to_dyad_angstrom": 6.0628,
+          "recommended_policy": "strip_and_verify_pocket_hydration"
+        },
+        {
+          "author_seq_id": 402,
+          "comp_id": "CL",
+          "heavy_atom_count": 1,
+          "min_distance_to_66f_angstrom": 19.583,
+          "min_distance_to_dyad_angstrom": 17.8979,
+          "recommended_policy": "strip_replace_with_bulk_0_15M_NaCl"
+        },
+        {
+          "author_seq_id": 404,
+          "comp_id": "NA",
+          "heavy_atom_count": 1,
+          "min_distance_to_66f_angstrom": 24.783,
+          "min_distance_to_dyad_angstrom": 23.6482,
+          "recommended_policy": "strip_default_with_retention_sensitivity_option"
+        }
+      ],
+      "observed_residue_count": 369,
+      "partial_heavy_residue_count": 18,
+      "partial_heavy_residues": [
+        {
+          "author_seq_id": 28,
+          "expected_heavy_count": 11,
+          "label_seq_id": 16,
+          "min_distance_to_66f_angstrom": 3.6111,
+          "min_distance_to_dyad_angstrom": 10.3291,
+          "missing_heavy_atoms": [
+            "CZ",
+            "NE",
+            "NH1",
+            "NH2"
+          ],
+          "mon_id": "ARG",
+          "observed_heavy_count": 7,
+          "uniprot_position": 90
+        },
+        {
+          "author_seq_id": 42,
+          "expected_heavy_count": 9,
+          "label_seq_id": 30,
+          "min_distance_to_66f_angstrom": 17.8288,
+          "min_distance_to_dyad_angstrom": 16.2303,
+          "missing_heavy_atoms": [
+            "NZ"
+          ],
+          "mon_id": "LYS",
+          "observed_heavy_count": 8,
+          "uniprot_position": 104
+        },
+        {
+          "author_seq_id": 62,
+          "expected_heavy_count": 6,
+          "label_seq_id": 50,
+          "min_distance_to_66f_angstrom": 14.5353,
+          "min_distance_to_dyad_angstrom": 19.797,
+          "missing_heavy_atoms": [
+            "OG"
+          ],
+          "mon_id": "SER",
+          "observed_heavy_count": 5,
+          "uniprot_position": 124
+        },
+        {
+          "author_seq_id": 63,
+          "expected_heavy_count": 12,
+          "label_seq_id": 51,
+          "min_distance_to_66f_angstrom": 10.9695,
+          "min_distance_to_dyad_angstrom": 16.305,
+          "missing_heavy_atoms": [
+            "CD1",
+            "CD2",
+            "CE1",
+            "CE2",
+            "CG",
+            "CZ",
+            "OH"
+          ],
+          "mon_id": "TYR",
+          "observed_heavy_count": 5,
+          "uniprot_position": 125
+        },
+        {
+          "author_seq_id": 72,
+          "expected_heavy_count": 11,
+          "label_seq_id": 60,
+          "min_distance_to_66f_angstrom": 25.0982,
+          "min_distance_to_dyad_angstrom": 25.3532,
+          "missing_heavy_atoms": [
+            "CZ",
+            "NH1",
+            "NH2"
+          ],
+          "mon_id": "ARG",
+          "observed_heavy_count": 8,
+          "uniprot_position": 134
+        },
+        {
+          "author_seq_id": 86,
+          "expected_heavy_count": 9,
+          "label_seq_id": 74,
+          "min_distance_to_66f_angstrom": 6.6154,
+          "min_distance_to_dyad_angstrom": 10.5928,
+          "missing_heavy_atoms": [
+            "CE",
+            "NZ"
+          ],
+          "mon_id": "LYS",
+          "observed_heavy_count": 7,
+          "uniprot_position": 148
+        },
+        {
+          "author_seq_id": 89,
+          "expected_heavy_count": 9,
+          "label_seq_id": 77,
+          "min_distance_to_66f_angstrom": 6.3507,
+          "min_distance_to_dyad_angstrom": 12.2246,
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "NE2",
+            "OE1"
+          ],
+          "mon_id": "GLN",
+          "observed_heavy_count": 5,
+          "uniprot_position": 151
+        },
+        {
+          "author_seq_id": 122,
+          "expected_heavy_count": 9,
+          "label_seq_id": 110,
+          "min_distance_to_66f_angstrom": 7.011,
+          "min_distance_to_dyad_angstrom": 13.0018,
+          "missing_heavy_atoms": [
+            "CD",
+            "OE1",
+            "OE2"
+          ],
+          "mon_id": "GLU",
+          "observed_heavy_count": 6,
+          "uniprot_position": 184
+        },
+        {
+          "author_seq_id": 126,
+          "expected_heavy_count": 8,
+          "label_seq_id": 114,
+          "min_distance_to_66f_angstrom": 5.1623,
+          "min_distance_to_dyad_angstrom": 11.7319,
+          "missing_heavy_atoms": [
+            "CD1",
+            "CD2"
+          ],
+          "mon_id": "LEU",
+          "observed_heavy_count": 6,
+          "uniprot_position": 188
+        },
+        {
+          "author_seq_id": 130,
+          "expected_heavy_count": 9,
+          "label_seq_id": 118,
+          "min_distance_to_66f_angstrom": 8.6824,
+          "min_distance_to_dyad_angstrom": 13.0341,
+          "missing_heavy_atoms": [
+            "NZ"
+          ],
+          "mon_id": "LYS",
+          "observed_heavy_count": 8,
+          "uniprot_position": 192
+        },
+        {
+          "author_seq_id": 198,
+          "expected_heavy_count": 9,
+          "label_seq_id": 186,
+          "min_distance_to_66f_angstrom": 21.9683,
+          "min_distance_to_dyad_angstrom": 20.4253,
+          "missing_heavy_atoms": [
+            "CD",
+            "CE",
+            "NZ"
+          ],
+          "mon_id": "LYS",
+          "observed_heavy_count": 6,
+          "uniprot_position": 260
+        },
+        {
+          "author_seq_id": 227,
+          "expected_heavy_count": 8,
+          "label_seq_id": 215,
+          "min_distance_to_66f_angstrom": 26.7958,
+          "min_distance_to_dyad_angstrom": 23.2018,
+          "missing_heavy_atoms": [
+            "CG",
+            "ND2",
+            "OD1"
+          ],
+          "mon_id": "ASN",
+          "observed_heavy_count": 5,
+          "uniprot_position": 289
+        },
+        {
+          "author_seq_id": 263,
+          "expected_heavy_count": 11,
+          "label_seq_id": 251,
+          "min_distance_to_66f_angstrom": 27.3731,
+          "min_distance_to_dyad_angstrom": 26.9107,
+          "missing_heavy_atoms": [
+            "CD",
+            "CZ",
+            "NE",
+            "NH1",
+            "NH2"
+          ],
+          "mon_id": "ARG",
+          "observed_heavy_count": 6,
+          "uniprot_position": 325
+        },
+        {
+          "author_seq_id": 269,
+          "expected_heavy_count": 9,
+          "label_seq_id": 257,
+          "min_distance_to_66f_angstrom": 27.1458,
+          "min_distance_to_dyad_angstrom": 29.003,
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "OE1",
+            "OE2"
+          ],
+          "mon_id": "GLU",
+          "observed_heavy_count": 5,
+          "uniprot_position": 331
+        },
+        {
+          "author_seq_id": 285,
+          "expected_heavy_count": 8,
+          "label_seq_id": 273,
+          "min_distance_to_66f_angstrom": 26.2477,
+          "min_distance_to_dyad_angstrom": 30.5684,
+          "missing_heavy_atoms": [
+            "CG",
+            "ND2",
+            "OD1"
+          ],
+          "mon_id": "ASN",
+          "observed_heavy_count": 5,
+          "uniprot_position": 347
+        },
+        {
+          "author_seq_id": 330,
+          "expected_heavy_count": 9,
+          "label_seq_id": 318,
+          "min_distance_to_66f_angstrom": 20.8592,
+          "min_distance_to_dyad_angstrom": 25.7318,
+          "missing_heavy_atoms": [
+            "CD",
+            "CG",
+            "OE1",
+            "OE2"
+          ],
+          "mon_id": "GLU",
+          "observed_heavy_count": 5,
+          "uniprot_position": 392
+        },
+        {
+          "author_seq_id": 340,
+          "expected_heavy_count": 7,
+          "label_seq_id": 328,
+          "min_distance_to_66f_angstrom": 11.6842,
+          "min_distance_to_dyad_angstrom": 12.7705,
+          "missing_heavy_atoms": [
+            "CG2",
+            "OG1"
+          ],
+          "mon_id": "THR",
+          "observed_heavy_count": 5,
+          "uniprot_position": 402
+        },
+        {
+          "author_seq_id": 390,
+          "expected_heavy_count": 8,
+          "label_seq_id": 378,
+          "min_distance_to_66f_angstrom": 31.228,
+          "min_distance_to_dyad_angstrom": 25.9342,
+          "missing_heavy_atoms": [
+            "CG",
+            "OD1",
+            "OD2"
+          ],
+          "mon_id": "ASP",
+          "observed_heavy_count": 5,
+          "uniprot_position": 452
+        }
+      ],
+      "pdb_id": "7D5B",
+      "protein": "BACE2",
+      "rcsb_url": "https://www.rcsb.org/structure/7D5B",
+      "resolution_angstrom": 1.31,
+      "terminal_gaps": [
+        {
+          "author_end": 398,
+          "author_start": 398,
+          "kind": "c_terminal",
+          "residue_count": 1,
+          "sequence": "A"
+        }
+      ],
+      "uniprot_accession": "Q9Y5Z0",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/Q9Y5Z0",
+      "unobserved_residue_count": 17
+    }
+  ],
+  "upstream_pins": {
+    "receptor_state_status": "PREPARATION_BLOCKED",
+    "structural_blocker_count": 19,
+    "wave29_receipt_sha256": "f55eab20d4a4b15e71e9671fc2d59acf5d5ea086c44291a04f2a26bae6d823ae",
+    "wave30_preflight_sha256": "17d7b85d38436f687bce5a9245ac3df8eb707df17b9b95c92645b405c74fba26"
+  },
+  "wave": 31,
+  "wet_lab_ready": false
+}

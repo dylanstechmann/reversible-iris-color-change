@@ -1,0 +1,90 @@
+{
+  "animal_ready": false,
+  "candidate_promotion_allowed": false,
+  "clinical_claim": false,
+  "generator": {
+    "bytes": 69175,
+    "path": "analysis/build_bace_md_system_spec.py",
+    "sha256": "e0d52c4e3fa1832a6955963f68956bf4d91f1dea50dbf8e33c790faf5dac817c"
+  },
+  "gpu_launch_allowed": false,
+  "in_silico_only": true,
+  "inputs": [
+    {
+      "bytes": 3129,
+      "path": "analysis/bace-wave29-native-recognition-audit-run-2026-12-25/receipt.json",
+      "role": "wave29_receipt",
+      "sha256": "f55eab20d4a4b15e71e9671fc2d59acf5d5ea086c44291a04f2a26bae6d823ae"
+    },
+    {
+      "bytes": 3351,
+      "path": "analysis/bace-wave30-md-preflight-run-2026-12-28/preflight.json",
+      "role": "wave30_preflight",
+      "sha256": "17d7b85d38436f687bce5a9245ac3df8eb707df17b9b95c92645b405c74fba26"
+    },
+    {
+      "bytes": 393421,
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif",
+      "role": "bace1_deposit",
+      "sha256": "2ae0b06b2f2f787eb5e6e1c1daea7b858e239c47c68c5179e345d6b17ae9735c"
+    },
+    {
+      "bytes": 522054,
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif",
+      "role": "bace2_deposit",
+      "sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f"
+    },
+    {
+      "bytes": 2447,
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D2V_66F.sdf",
+      "role": "bace1_native_ligand_sdf",
+      "sha256": "ff026450faa07cba75e3541347a2061e70ca757ec009939c1e5ed33dee3dc946"
+    },
+    {
+      "bytes": 2447,
+      "path": "analysis/bace-pair-readiness-run-2026-12-15/reference-poses/7D5B_66F.sdf",
+      "role": "bace2_native_ligand_sdf",
+      "sha256": "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037"
+    },
+    {
+      "bytes": 13653,
+      "path": "analysis/bace-wave28-four-state-control-run-2026-12-25/native_controls/smoke/7D5B_AA_pdb2pqr.log",
+      "role": "wave28_aa_pdb2pqr_log",
+      "sha256": "2a3e5a30d624404d4a6c83edbe5ac64d35131bc835024a09c051bd5c49fb150a"
+    }
+  ],
+  "native_gate_cleared": false,
+  "outputs": [
+    {
+      "bytes": 19600,
+      "path": "protonation_audit.json",
+      "sha256": "46a1cf4fb67847ccd7fb68c79e4b4defed546fbdaec4d13d63eea60fc12fd9ab"
+    },
+    {
+      "bytes": 9703,
+      "path": "report.md",
+      "sha256": "6353cfa4536d91a9b04796e9ff15510ed904141aa61d654e78a757ff6a8a1063"
+    },
+    {
+      "bytes": 331338,
+      "path": "residue_maps.json",
+      "sha256": "bc0e80bfa73fa42920bfb02368f5599a5bda89820e705b79f209c7a05caffd2b"
+    },
+    {
+      "bytes": 51854,
+      "path": "system_spec.json",
+      "sha256": "835f01919e94bc0ab3b5b2a0ddc3bee3a38df40783d3b969ad5afc0bfad2872d"
+    }
+  ],
+  "owner_reviewed": false,
+  "required_paths": [
+    "protonation_audit.json",
+    "report.md",
+    "residue_maps.json",
+    "spec_manifest.json",
+    "system_spec.json"
+  ],
+  "schema": "reversible-iris-color-change/bace-md-system-spec-manifest/1",
+  "wave": 31,
+  "wet_lab_ready": false
+}
