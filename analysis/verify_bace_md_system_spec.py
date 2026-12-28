@@ -1010,6 +1010,18 @@ def run_self_test(repo_root: Path, dossier_dir: Path) -> dict[str, Any]:
         obj["required_paths"] = None
         p.write_bytes(canonical_json_bytes(obj))
 
+    def mut_propka_diagnostics_null(d: Path) -> None:
+        p = d / "protonation_audit.json"
+        obj = json.loads(p.read_text(encoding="ascii"))
+        obj["propka_diagnostics"] = None
+        p.write_bytes(canonical_json_bytes(obj))
+
+    def mut_propka_conditions_null(d: Path) -> None:
+        p = d / "protonation_audit.json"
+        obj = json.loads(p.read_text(encoding="ascii"))
+        obj["propka_diagnostic_conditions"] = None
+        p.write_bytes(canonical_json_bytes(obj))
+
     # Case 1: un-rehashed tampered byte triggers MANIFEST_SHA256_MISMATCH
     with tempfile.TemporaryDirectory(prefix="wave31-selftest-") as tmp:
         tmp_dossier = Path(tmp) / "dossier"
@@ -1039,6 +1051,8 @@ def run_self_test(repo_root: Path, dossier_dir: Path) -> dict[str, Any]:
     _run_case("gap_options_null", mut_gap_options_null, "GAP_OPTIONS_INCOMPLETE")
     _run_case("duplicate_microstate_id", mut_duplicate_microstate, "PROTONATION_MATRIX_INVARIANT_MISMATCH")
     _run_case("manifest_required_paths_null", mut_manifest_required_paths_null, "MANIFEST_REQUIRED_PATHS_MISMATCH")
+    _run_case("propka_diagnostics_null", mut_propka_diagnostics_null, "PROPKA_CASE_COUNT_MISMATCH")
+    _run_case("propka_diagnostic_conditions_null", mut_propka_conditions_null, "PROPKA_CONDITIONS_MISMATCH")
 
     all_ok = all(c["caught"] for c in cases)
     return {"ok": all_ok, "cases_passed": sum(1 for c in cases if c["caught"]), "total_cases": len(cases), "cases": cases}

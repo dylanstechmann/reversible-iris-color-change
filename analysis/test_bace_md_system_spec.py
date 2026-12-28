@@ -284,8 +284,8 @@ class BaceMdSystemSpecTests(unittest.TestCase):
         self.assertTrue(res["ok"], res)
         st = verifier.run_self_test(REPO, DOSSIER)
         self.assertTrue(st["ok"], st)
-        self.assertEqual(st["cases_passed"], 18)
-        self.assertEqual(st["total_cases"], 18)
+        self.assertEqual(st["cases_passed"], 20)
+        self.assertEqual(st["total_cases"], 20)
 
     def test_verifier_fails_closed_on_malformed_types(self) -> None:
         def manifest_required_paths_null(manifest):
@@ -312,6 +312,15 @@ class BaceMdSystemSpecTests(unittest.TestCase):
 
         def prot_matrix_null(prot):
             prot["protonation_hypothesis_matrix"] = None
+
+        def prot_propka_diagnostics_null(prot):
+            prot["propka_diagnostics"] = None
+
+        def prot_propka_conditions_null(prot):
+            prot["propka_diagnostic_conditions"] = None
+
+        def manifest_inputs_null(manifest):
+            manifest["inputs"] = None
 
         self._assert_mutation_rejected(
             "MANIFEST_REQUIRED_PATHS_MISMATCH",
@@ -344,6 +353,18 @@ class BaceMdSystemSpecTests(unittest.TestCase):
         self._assert_mutation_rejected(
             "PROTONATION_MATRIX_INVARIANT_MISMATCH",
             mutate_json={"protonation_audit.json": prot_matrix_null},
+        )
+        self._assert_mutation_rejected(
+            "PROPKA_CASE_COUNT_MISMATCH",
+            mutate_json={"protonation_audit.json": prot_propka_diagnostics_null},
+        )
+        self._assert_mutation_rejected(
+            "PROPKA_CONDITIONS_MISMATCH",
+            mutate_json={"protonation_audit.json": prot_propka_conditions_null},
+        )
+        self._assert_mutation_rejected(
+            "INPUT_PIN_COUNT_MISMATCH",
+            mutate_manifest=manifest_inputs_null,
         )
 
     def test_relocated_archive_write_and_verify(self) -> None:
@@ -397,6 +418,10 @@ class BaceMdSystemSpecTests(unittest.TestCase):
             self.assertEqual(real.read_bytes(), b"ok")
             with self.assertRaisesRegex(ValueError, "unsafe artifact filename"):
                 builder.write_dossier(out, {"../escape": b"x"})
+            out_link = root / "out_link"
+            out_link.symlink_to(out)
+            with self.assertRaisesRegex(ValueError, "symlinked output directory not accepted"):
+                builder.write_dossier(out_link, {"report.md": b"x"})
             link_dir = root / "dossier_link"
             link_dir.symlink_to(DOSSIER)
             ver = verifier.verify_dossier(REPO, link_dir, MANIFEST_PIN)
