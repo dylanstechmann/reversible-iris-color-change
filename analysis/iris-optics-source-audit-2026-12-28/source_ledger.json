@@ -1,0 +1,118 @@
+{
+  "schema": "iris-optics-source-audit/1",
+  "checked_on": "2026-12-28",
+  "scope": "published_human_iris_reflectance_only",
+  "status": "unevaluated_data_block",
+  "report_sha256": "76f3447281d81cda7ca2abcc202e9c0e778f069c4e7011b23107c37d572794a1",
+  "target_band_nm": [400, 700],
+  "g3_thresholds": {
+    "cie1976_delta_e_ab_max": 5.0,
+    "reflectance_rmse_fraction_of_reference_mean_max": 0.1
+  },
+  "observed": {
+    "numeric_spectra_ingested": 0,
+    "model_fits": 0,
+    "held_out_groups": 0,
+    "held_out_delta_e_ab": null,
+    "held_out_relative_rmse": null
+  },
+  "admitted_source_ids": [],
+  "discovery_queries": [
+    "human iris reflectance spectra dataset hyperspectral",
+    "human iris hyperspectral reflectance dataset downloadable",
+    "Medina Nascimento 2011 human iris reflectance 1.3595710 data",
+    "UEF SPEED spectral eye video database download 400 700",
+    "Bashkatov optical properties human iris 2005 2006 ex vivo reflectance spectra integrating sphere",
+    "Vilaseca Mercadal 5622 5630 iris full text UPC UPCommons",
+    "human iris spectral reflectance across visible hyperspectral published dataset measurement spectra full",
+    "Chen gray blue black brown iris spectral reflectance 2311439 paper full",
+    "iris spectral reflectance data human CSV Figshare Zenodo Vilaseca Medina spectra",
+    "Medina iris spectra reflectance 410 710 2011 repositórium full text 21"
+  ],
+  "sources": [
+    {
+      "id": "bashkatov-2005", "urls": ["https://www.spiedigitallibrary.org/conference-proceedings-of-spie/5688/1/Estimation-of-melanin-content-in-iris-of-human-eye/10.1117/12.593651.full"],
+      "access": "publisher_preview", "material": "in-vitro spectroscopy and separate in-vivo RGB; human and bovine study", "reported_band_nm": null, "reported_group_count": null,
+      "reuse": "abstract personal-use notice; dataset terms unverified", "uncertainty": null,
+      "checks": {"human_iris_reflectance": null, "numeric_records": false, "full_band": null, "independent_groups": null, "reuse_confirmed": null}
+    },
+    {
+      "id": "bashkatov-2006", "urls": ["https://journals.spiedigitallibrary.org/conference-proceedings-of-spie/6085/60850N/Estimation-of-melanin-content-in-iris-of-human-eye/10.1117/12.659176.full"],
+      "access": "publisher_preview", "material": "in-vivo digital-camera iris color analysis in public abstract", "reported_band_nm": null, "reported_group_count": null,
+      "reuse": "abstract personal-use notice; dataset terms unverified", "uncertainty": null,
+      "checks": {"human_iris_reflectance": null, "numeric_records": false, "full_band": null, "independent_groups": null, "reuse_confirmed": null}
+    },
+    {
+      "id": "chen-2014", "urls": ["https://ieeexplore.ieee.org/document/6766763", "https://opg.optica.org/jdt/abstract.cfm?uri=jdt-10-7-595"],
+      "access": "publisher_preview", "material": "in-vivo gray-blue and black-brown irises, imaging and confocal setups", "reported_band_nm": null, "reported_group_count": null,
+      "reuse": null, "uncertainty": null,
+      "checks": {"human_iris_reflectance": true, "numeric_records": false, "full_band": null, "independent_groups": null, "reuse_confirmed": null}
+    },
+    {
+      "id": "dicecilia-2018", "urls": ["https://iovs.arvojournals.org/article.aspx?articleid=2694207"],
+      "access": "public_abstract_and_figure_description", "material": "in-vivo human annular iris region", "reported_band_nm": [480, 900], "reported_group_count": 8,
+      "reuse": null, "uncertainty": "Abstract reports repeatability by wavelength range, not a released per-record uncertainty file.",
+      "checks": {"human_iris_reflectance": true, "numeric_records": false, "full_band": false, "independent_groups": null, "reuse_confirmed": null}
+    },
+    {
+      "id": "dicecilia-2020", "urls": ["https://pubmed.ncbi.nlm.nih.gov/32012621/"],
+      "access": "indexed_abstract", "material": "in-vivo preliminary measurements; instrument range", "reported_band_nm": [480, 900], "reported_group_count": null,
+      "reuse": null, "uncertainty": null,
+      "checks": {"human_iris_reflectance": true, "numeric_records": false, "full_band": false, "independent_groups": null, "reuse_confirmed": null}
+    },
+    {
+      "id": "gomes-face-cubes", "urls": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC11823275/"],
+      "access": "public_full_text", "material": "in-vivo facial skin, eyes closed; not iris", "reported_band_nm": [400, 720], "reported_group_count": 29,
+      "reuse": "CC BY 4.0 article; irrelevant to iris admission", "uncertainty": null,
+      "checks": {"human_iris_reflectance": false, "numeric_records": null, "full_band": null, "independent_groups": null, "reuse_confirmed": null}
+    },
+    {
+      "id": "li-oct-color", "urls": ["https://pubmed.ncbi.nlm.nih.gov/41432634/"],
+      "access": "indexed_abstract", "material": "OCT stromal proxy and photographic CIELAB in brown irises", "reported_band_nm": null, "reported_group_count": null,
+      "reuse": null, "uncertainty": null,
+      "checks": {"human_iris_reflectance": false, "numeric_records": false, "full_band": null, "independent_groups": null, "reuse_confirmed": null}
+    },
+    {
+      "id": "medina-2011", "urls": ["https://doi.org/10.1117/1.3595710", "https://hdl.handle.net/1822/15813"],
+      "access": "full_text_via_doi", "material": "in-vivo reflectance-factor pixel examples and derived PCA bases", "reported_band_nm": [410, 710], "reported_group_count": 21,
+      "reuse": null, "uncertainty": "Article reports 410 nm edge-band noise and separate eye-motion corrections.",
+      "checks": {"human_iris_reflectance": true, "numeric_records": false, "full_band": false, "independent_groups": null, "reuse_confirmed": null}
+    },
+    {
+      "id": "prota-pigment", "urls": ["https://pubmed.ncbi.nlm.nih.gov/9778410/"],
+      "access": "indexed_abstract", "material": "human iris and melanocyte pigment chemistry, not reflectance", "reported_band_nm": null, "reported_group_count": null,
+      "reuse": "publisher copyright notice; no iris reflectance data", "uncertainty": null,
+      "checks": {"human_iris_reflectance": false, "numeric_records": false, "full_band": null, "independent_groups": null, "reuse_confirmed": null}
+    },
+    {
+      "id": "speed", "urls": ["https://sites.uef.fi/spectral/databases-software/speed-spectral-eye-video-database/", "https://dl.acm.org/doi/pdf/10.1145/2968219.2968335"],
+      "access": "provider_request", "material": "human eye imagery; 51-band stills and separate seven-channel videos nominally spanning 380–1000 nm", "reported_band_nm": [450, 950], "reported_group_count": 30,
+      "reuse": "provider directs users to request access; data reuse terms unverified", "uncertainty": null,
+      "checks": {"human_iris_reflectance": true, "numeric_records": false, "full_band": false, "independent_groups": null, "reuse_confirmed": null}
+    },
+    {
+      "id": "unander-2000", "urls": ["https://repository.rit.edu/cgi/viewcontent.cgi?article=7783&context=theses"],
+      "access": "public_full_text", "material": "human iris spectral-radiance plots and reflectance reconstruction; reported instrument range", "reported_band_nm": [380, 780], "reported_group_count": null,
+      "reuse": "thesis explicitly restricts reproduction without permission", "uncertainty": "Instrument accuracy is not a per-eye reflectance uncertainty estimate.",
+      "checks": {"human_iris_reflectance": null, "numeric_records": false, "full_band": null, "independent_groups": null, "reuse_confirmed": null}
+    },
+    {
+      "id": "vilaseca-cgiv", "urls": ["https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/cgiv/4/1/art00091"],
+      "access": "public_full_text", "material": "in-vivo selected regions: direct reflectance plots distinct from reconstructions and non-native samples", "reported_band_nm": [380, 780], "reported_group_count": 50,
+      "reuse": null, "uncertainty": "Reconstruction errors are reported but are not measurement uncertainty for the unreleased native table.",
+      "checks": {"human_iris_reflectance": true, "numeric_records": false, "full_band": true, "independent_groups": null, "reuse_confirmed": null}
+    },
+    {
+      "id": "vilaseca-optics", "urls": ["https://doi.org/10.1364/AO.47.005622"],
+      "access": "publisher_preview", "material": "iris reflectance reconstruction study; no verified independent cohort relative to companion paper", "reported_band_nm": null, "reported_group_count": null,
+      "reuse": null, "uncertainty": null,
+      "checks": {"human_iris_reflectance": true, "numeric_records": false, "full_band": null, "independent_groups": null, "reuse_confirmed": null}
+    },
+    {
+      "id": "waterloo-extinction", "urls": ["https://www.npsg.uwaterloo.ca/data/iris.php"],
+      "access": "public_reference_tables", "material": "extinction coefficients of pigments, not iris-tissue reflectance", "reported_band_nm": null, "reported_group_count": null,
+      "reuse": null, "uncertainty": null,
+      "checks": {"human_iris_reflectance": false, "numeric_records": false, "full_band": null, "independent_groups": null, "reuse_confirmed": null}
+    }
+  ]
+}
