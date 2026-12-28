@@ -236,6 +236,7 @@ def verify_dossier(
     actual_manifest_sha = sha256_bytes(manifest_bytes)
     if actual_manifest_sha != manifest_sha256:
         errors.append("MANIFEST_SHA256_MISMATCH")
+        return {"ok": False, "manifest_sha256": actual_manifest_sha, "error_codes": sorted(set(errors))}
     if not manifest_bytes.endswith(b"\n"):
         errors.append("MANIFEST_NO_TRAILING_NEWLINE")
 
@@ -887,6 +888,9 @@ def _rehash_dossier(dossier: Path) -> str:
 
 
 def run_self_test(repo_root: Path, dossier_dir: Path) -> dict[str, Any]:
+    # Mutation tests may copy and edit files only after the canonical source is verified.
+    if not verify_dossier(repo_root, dossier_dir, expected_manifest_sha256)["ok"]:
+        return {"ok": False, "cases_passed": 0, "total_cases": 0, "cases": [], "skipped_reason": "baseline_verification_failed"}
     cases: list[dict[str, Any]] = []
 
     def _run_case(name: str, mutate_fn: Any, expected_substr: str, rehash: bool = True) -> None:
@@ -1068,6 +1072,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", dest="as_json")
     try:
         args = parser.parse_args(argv)
+        requested_dossier = args.dossier if args.dossier is not None else args.repo_root / default_dossier_rel
+        if requested_dossier.is_symlink():
+            parser.error("DOSSIER_SYMLINK_FORBIDDEN")
     except SystemExit as exc:
         return 0 if exc.code == 0 else 1
 

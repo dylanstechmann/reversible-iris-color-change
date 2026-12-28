@@ -6,6 +6,8 @@ on:
       - 'analysis/build_bace_md_system_spec.py'
       - 'analysis/verify_bace_md_system_spec.py'
       - 'analysis/test_bace_md_system_spec.py'
+      - 'analysis/check_bace_md_handoff.py'
+      - 'analysis/test_bace_md_handoff.py'
       - 'analysis/wave_common.py'
       - 'analysis/bace-wave31-md-system-spec-run-2026-12-28/**'
       - 'analysis/bace-wave30-md-preflight-run-2026-12-28/preflight.json'
@@ -23,6 +25,8 @@ on:
       - 'analysis/build_bace_md_system_spec.py'
       - 'analysis/verify_bace_md_system_spec.py'
       - 'analysis/test_bace_md_system_spec.py'
+      - 'analysis/check_bace_md_handoff.py'
+      - 'analysis/test_bace_md_handoff.py'
       - 'analysis/wave_common.py'
       - 'analysis/bace-wave31-md-system-spec-run-2026-12-28/**'
       - 'analysis/bace-wave30-md-preflight-run-2026-12-28/preflight.json'
@@ -54,6 +58,8 @@ jobs:
         run: python -B -S analysis/verify_bace_md_system_spec.py --offline --manifest-sha256 14963a4174703686d0731654268fdaa1368e9ad5d7518709d3d739df7179468a --json
       - name: Run Wave 31 verifier negative-mutation self-test (stdlib-only)
         run: python -B -S analysis/verify_bace_md_system_spec.py --offline --self-test --json
+      - name: Test the read-only local MD handoff (stdlib-only)
+        run: python -B -S -m unittest analysis.test_bace_md_handoff -v
       - name: Install hash-pinned mmCIF, PROPKA, and RDKit dependencies
         shell: bash
         run: |

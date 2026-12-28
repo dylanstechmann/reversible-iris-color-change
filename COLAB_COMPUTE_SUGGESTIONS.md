@@ -31,6 +31,9 @@ This repository ALREADY has rigorous, receipt-verified Colab staging pipelines:
 ## 3. Tailored High-Impact Colab Additions (Post-Wave 29 GPU Track)
 
 ### 3.1 Explicit-Solvent `OpenMM` CUDA Molecular Dynamics of BACE2 vs. BACE1 Flap & Catalytic-Dyad Protonation Ensembles
+
+The [local native-control handoff](analysis/bace-md-owner-handoff.md) covers archive verification, an interpreter-specific metadata check and the decisions needed before the CPU smoke test. It does not authorize or provision a Colab run.
+
 - **Why consider it:** Waves 28–29 documented failed native controls without isolating the causal effect of protonation. The Wave 30 preflight identified different numbering for the two targets: BACE1 author Asp32/Asp228 maps to UniProt Asp93/Asp289, while BACE2 author Asp48/Asp241 maps to UniProt Asp110/Asp303. A future native-control-only simulation could compare declared protonation hypotheses after a reviewed system specification and local CPU smoke test. GPU runs and trajectory length are not approved by this note.
 - **Runtime & budget:** `A100` or `L4` (`40-80 CU`).
 - **Outputs & verification gate:** Compact cluster `.pdb`/`.cif` ensembles, backbone/flap RMSD & catalytic-water occupancy tables, and strict SHA-256 provenance receipts (following Wave 28's `analysis/bace-wave28-four-state-control-run-2026-12-25/provenance/blocker_preflight/` discipline). Keep multi-GB `.dcd`/`.xtc` raw trajectories out of git.
