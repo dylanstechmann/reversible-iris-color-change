@@ -1,0 +1,254 @@
+{
+  "schema": "reversible-iris-color-change/ocular-pk-identifiability-assumptions/1",
+  "generated_date": "2026-12-29",
+  "work_package": "E",
+  "status": "hypothetical_uncalibrated_human_eye_color; sensitivity and local identifiability over hypothetical normalized priors and idealized observation noise, NOT clinical probability or dosing guidance",
+  "framing": "Personal hobby and learning computational research project; AI-assisted Sobol variance decomposition and Fisher-information identifiability analysis over the frozen 9-state ocular prodrug-PK ODE and pinned Sarna & Swartz (1988) layered OpticsV1Model.",
+  "caveat": "Sensitivity and identifiability over hypothetical prior ranges and idealized synthetic observation noise, NOT clinical probability, NOT dosing guidance, and NOT calibrated human eye-color prediction. All times are normalized to one cytosolic unbound-drug elimination half-life and the 550 nm melanin absorbance magnitude remains uncalibrated.",
+  "gate_status": {
+    "native_gate_cleared": false,
+    "candidate_promotion_allowed": false,
+    "gpu_launch_allowed": false,
+    "g1_cleared": false,
+    "g2_cleared": false,
+    "g3_cleared": false,
+    "clinical_claim": false
+  },
+  "frozen_inputs": {
+    "coupled_pk_optics_script": {
+      "relpath": "analysis/simulate_coupled_pk_optics.py",
+      "sha256": "90ac50a0b5171bbfca1827f67120faedc50bdbc6de5732d8fd85ea233ac02dd2"
+    },
+    "coupled_pk_optics_assumptions": {
+      "relpath": "analysis/coupled_pk_optics_assumptions.json",
+      "sha256": "30397a2d17cfd730c1697eca3578877f6d56b8a9d1779a8f37009fe4a12caa34"
+    },
+    "pk_optics_uncertainty_assumptions": {
+      "relpath": "analysis/pk_optics_uncertainty_assumptions.json",
+      "sha256": "99fd9c93de09edc1497d90e191ec1191df764cca866796a7512680cbf0d7252f"
+    },
+    "pinned_optics_script": {
+      "relpath": "analysis/optics-v1-measured-melanin-run-2026-11-09/simulate_optics_v1.py",
+      "sha256": "4d2cf8a30044308e5a998e599d9a652d772616c5ed0b57550b568f830133e326"
+    },
+    "pinned_optics_assumptions": {
+      "relpath": "analysis/optics-v1-measured-melanin-run-2026-11-09/assumptions.json",
+      "sha256": "eb820aa2e059169c557928a9990983fbae4e201b5aebf48632a7f06b09dd4633"
+    }
+  },
+  "time_grid": {
+    "loading_points": 31,
+    "withdrawal_points": 81
+  },
+  "solver_fast": {
+    "method": "LSODA",
+    "rtol": 1e-9,
+    "atol": 1e-11
+  },
+  "solver_equivalence_tolerances": {
+    "max_state_abs_err": 1e-6,
+    "max_pigment_abs_err": 1e-7,
+    "max_de00_abs_err": 1e-6,
+    "max_rel_mass_err": 1e-8,
+    "min_state_value": -1e-8
+  },
+  "extra_solver_stress_cases": [
+    {
+      "id": "prior_corner_diacetate_extreme_retention",
+      "is_prodrug": true,
+      "added_disposal": true,
+      "corneal_uptake_fraction": 0.10,
+      "hydrolysis_to_aqueous_ratio": 10.0,
+      "melanin_capacity": 20.0,
+      "base_binding_Kd": 0.25,
+      "hypothetical_native_pigment_half_time": 200.0,
+      "hypothetical_added_disposal_half_time": 10.0,
+      "persistent_fraction": 0.35
+    },
+    {
+      "id": "prior_corner_cationic_slow_high_depot",
+      "is_prodrug": false,
+      "added_disposal": true,
+      "corneal_uptake_fraction": 0.01,
+      "hydrolysis_to_aqueous_ratio": null,
+      "melanin_capacity": 100.0,
+      "base_binding_Kd": 0.25,
+      "hypothetical_native_pigment_half_time": 200.0,
+      "hypothetical_added_disposal_half_time": 50.0,
+      "persistent_fraction": 0.35
+    }
+  ],
+  "sobol_design": {
+    "base_sample_count": 64,
+    "half_sample_count": 32,
+    "seed": 20261229,
+    "bootstrap_replicates": 400,
+    "bootstrap_seed": 20261230,
+    "convergence_criteria": {
+      "max_abs_delta_s1_half_vs_full": 0.08,
+      "max_abs_delta_st_half_vs_full": 0.08
+    },
+    "output_metrics": [
+      "peak_delta_E00",
+      "end_delta_E00",
+      "time_of_peak_delta_E00",
+      "min_pigment_fraction",
+      "recovery_50pct_censored"
+    ]
+  },
+  "censoring_policy": {
+    "recovery_peak_de00_floor": 0.2,
+    "clear_shift_de00_threshold": 5.0,
+    "coercion_prohibited": true,
+    "note": "When peak_delta_E00 <= 0.2 or 50% post-withdrawal color recovery is not reached within withdrawal_horizon (400.0), recovery_50pct_censored is true and recovery_50pct_time is null."
+  },
+  "assay_groups": {
+    "diacetate_plus_disposal": [
+      {
+        "id": "corneal_esterase_assay",
+        "label": "Corneal permeation & ocular esterase unmasking assay",
+        "parameters": ["corneal_uptake_fraction", "hydrolysis_to_aqueous_ratio"]
+      },
+      {
+        "id": "melanin_binding_assay",
+        "label": "In-vitro melanin binding capacity & Kd assay",
+        "parameters": ["melanin_capacity", "base_binding_Kd"]
+      },
+      {
+        "id": "pigment_turnover_disposal_assay",
+        "label": "Longitudinal stromal pigment turnover, added-disposal & persistence assay",
+        "parameters": [
+          "hypothetical_native_pigment_half_time",
+          "hypothetical_added_disposal_half_time",
+          "persistent_fraction"
+        ]
+      }
+    ],
+    "cationic_depot_plus_disposal": [
+      {
+        "id": "corneal_esterase_assay",
+        "label": "Corneal permeation assay (direct parent; esterase not applicable)",
+        "parameters": ["corneal_uptake_fraction"]
+      },
+      {
+        "id": "melanin_binding_assay",
+        "label": "In-vitro melanin binding capacity & Kd assay",
+        "parameters": ["melanin_capacity", "base_binding_Kd"]
+      },
+      {
+        "id": "pigment_turnover_disposal_assay",
+        "label": "Longitudinal stromal pigment turnover, added-disposal & persistence assay",
+        "parameters": [
+          "hypothetical_native_pigment_half_time",
+          "hypothetical_added_disposal_half_time",
+          "persistent_fraction"
+        ]
+      }
+    ]
+  },
+  "identifiability": {
+    "baseline_id": "dark_brown",
+    "rel_step": 0.01,
+    "cutoffs": {
+      "singular_rel_tol": 1e-6,
+      "condition_number_max": 100.0,
+      "rel_se_identifiable_max": 0.50,
+      "rel_se_weak_max": 2.0,
+      "collinearity_warn": 10.0
+    },
+    "idealized_observation_noise": {
+      "note": "Idealized synthetic measurement noise scales used solely for local Fisher-information experimental design comparison; not empirical assay precision.",
+      "delta_E00_abs": 0.5,
+      "pigment_fraction_abs": 0.02,
+      "prodrug_rel": 0.10,
+      "prodrug_floor": 0.05,
+      "cytosol_rel": 0.10,
+      "cytosol_floor": 0.05,
+      "tissue_drug_rel": 0.10,
+      "tissue_drug_floor": 0.10
+    },
+    "sampling_time_indices": [1, 5, 10, 15, 20, 30, 32, 35, 40, 50, 60, 70, 90, 110],
+    "reference_points": [
+      {
+        "id": "diacetate_nominal",
+        "label": "Prodrug diester + disposal, moderate melanin binding (evaluable recovery)",
+        "regimen_id": "diacetate_plus_disposal",
+        "is_prodrug": true,
+        "added_disposal": true,
+        "parameters": {
+          "corneal_uptake_fraction": 0.05,
+          "hydrolysis_to_aqueous_ratio": 1.0,
+          "melanin_capacity": 5.0,
+          "base_binding_Kd": 1.0,
+          "hypothetical_native_pigment_half_time": 100.0,
+          "hypothetical_added_disposal_half_time": 20.0,
+          "persistent_fraction": 0.10
+        }
+      },
+      {
+        "id": "diacetate_censored_high_persistence",
+        "label": "Prodrug diester + disposal, high persistent pool & slow turnover (high censoring regime)",
+        "regimen_id": "diacetate_plus_disposal",
+        "is_prodrug": true,
+        "added_disposal": true,
+        "parameters": {
+          "corneal_uptake_fraction": 0.05,
+          "hydrolysis_to_aqueous_ratio": 2.0,
+          "melanin_capacity": 15.0,
+          "base_binding_Kd": 0.5,
+          "hypothetical_native_pigment_half_time": 180.0,
+          "hypothetical_added_disposal_half_time": 25.0,
+          "persistent_fraction": 0.30
+        }
+      },
+      {
+        "id": "cationic_depot_nominal",
+        "label": "Direct cationic melanin-binding depot + disposal (strong depot washout regime)",
+        "regimen_id": "cationic_depot_plus_disposal",
+        "is_prodrug": false,
+        "added_disposal": true,
+        "parameters": {
+          "corneal_uptake_fraction": 0.05,
+          "hydrolysis_to_aqueous_ratio": null,
+          "melanin_capacity": 50.0,
+          "base_binding_Kd": 1.0,
+          "hypothetical_native_pigment_half_time": 100.0,
+          "hypothetical_added_disposal_half_time": 20.0,
+          "persistent_fraction": 0.15
+        }
+      }
+    ],
+    "observation_designs": [
+      {
+        "id": "optics_only",
+        "label": "Non-invasive iris colorimetry only (delta_E00)",
+        "channels": ["delta_E00"]
+      },
+      {
+        "id": "optics_plus_pigment_fraction",
+        "label": "Colorimetry + direct stromal pigment fraction P(t) = M(t) + persistent",
+        "channels": ["delta_E00", "pigment_fraction"]
+      },
+      {
+        "id": "optics_plus_aqueous_pk",
+        "label": "Colorimetry + aqueous prodrug & unbound cytosolic drug PK (PROD, FC)",
+        "channels": ["delta_E00", "prodrug_aq", "cytosol_free"]
+      },
+      {
+        "id": "optics_plus_tissue_depot_pk",
+        "label": "Colorimetry + total iris tissue drug (FC + FL + BM + BP)",
+        "channels": ["delta_E00", "total_tissue_drug"]
+      },
+      {
+        "id": "optics_plus_aqueous_and_tissue_pk",
+        "label": "Colorimetry + aqueous PK (PROD, FC) + total iris tissue drug",
+        "channels": ["delta_E00", "prodrug_aq", "cytosol_free", "total_tissue_drug"]
+      },
+      {
+        "id": "full_pk_plus_pigment_and_optics",
+        "label": "Combined optics + aqueous PK + total tissue drug + direct stromal pigment fraction",
+        "channels": ["delta_E00", "prodrug_aq", "cytosol_free", "total_tissue_drug", "pigment_fraction"]
+      }
+    ]
+  }
+}

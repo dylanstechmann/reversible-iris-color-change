@@ -1,0 +1,71 @@
+{
+  "assumptions_file": "analysis/ocular_pk_identifiability_assumptions.json",
+  "assumptions_sha256": "348326b692f04aa7a9bd327de6393a83344e582f91518ea2fea0bd55c4a661d4",
+  "frozen_inputs": {
+    "coupled_pk_optics_assumptions": {
+      "bytes": 3849,
+      "relpath": "analysis/coupled_pk_optics_assumptions.json",
+      "sha256": "30397a2d17cfd730c1697eca3578877f6d56b8a9d1779a8f37009fe4a12caa34"
+    },
+    "coupled_pk_optics_script": {
+      "bytes": 30456,
+      "relpath": "analysis/simulate_coupled_pk_optics.py",
+      "sha256": "90ac50a0b5171bbfca1827f67120faedc50bdbc6de5732d8fd85ea233ac02dd2"
+    },
+    "pinned_optics_assumptions": {
+      "bytes": 7309,
+      "relpath": "analysis/optics-v1-measured-melanin-run-2026-11-09/assumptions.json",
+      "sha256": "eb820aa2e059169c557928a9990983fbae4e201b5aebf48632a7f06b09dd4633"
+    },
+    "pinned_optics_script": {
+      "bytes": 24389,
+      "relpath": "analysis/optics-v1-measured-melanin-run-2026-11-09/simulate_optics_v1.py",
+      "sha256": "4d2cf8a30044308e5a998e599d9a652d772616c5ed0b57550b568f830133e326"
+    },
+    "pk_optics_uncertainty_assumptions": {
+      "bytes": 5669,
+      "relpath": "analysis/pk_optics_uncertainty_assumptions.json",
+      "sha256": "99fd9c93de09edc1497d90e191ec1191df764cca866796a7512680cbf0d7252f"
+    }
+  },
+  "gate_status": {
+    "candidate_promotion_allowed": false,
+    "clinical_claim": false,
+    "g1_cleared": false,
+    "g2_cleared": false,
+    "g3_cleared": false,
+    "gpu_launch_allowed": false,
+    "native_gate_cleared": false
+  },
+  "generated_date": "2026-12-29",
+  "numpy": "2.5.4",
+  "outputs": {
+    "identifiability_designs.csv": {
+      "bytes": 4589,
+      "sha256": "bc547866c19b97ce355843e4bf75e231c53b16f144acb679b710a5de2d600798"
+    },
+    "report.md": {
+      "bytes": 13471,
+      "sha256": "5b384167556361c16bfec4e4c9c7216f1890ead4452b4103053065f9a21f0d3d"
+    },
+    "sobol_indices.csv": {
+      "bytes": 42754,
+      "sha256": "99f38ffa108f607bec7357168b3b58ea5c8628374d24e0442eaf4d6abb3f7d42"
+    },
+    "sobol_samples.csv": {
+      "bytes": 572493,
+      "sha256": "f7a97c9d3800c5a021f1b860075fc87dd15e5a58470d4efdf4d0bc7162487cb0"
+    },
+    "summary.json": {
+      "bytes": 99299,
+      "sha256": "aacdccb399c84aab574bf05f5d76a6baa3248f23c99709e982445c0aef669fff"
+    }
+  },
+  "python": "3.12.16",
+  "schema": "reversible-iris-color-change/ocular-pk-identifiability-manifest/1",
+  "scipy": "1.18.1",
+  "script": "analysis/simulate_ocular_pk_identifiability.py",
+  "script_sha256": "d542c18d6b37dfa5bb77362f55ecf3c2fa4423739686eaf73bcf3197c2685812",
+  "status": "hypothetical_uncalibrated_human_eye_color; sensitivity and local identifiability over hypothetical normalized priors and idealized observation noise, NOT clinical probability or dosing guidance",
+  "work_package": "E"
+}
