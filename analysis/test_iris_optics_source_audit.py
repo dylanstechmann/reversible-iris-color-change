@@ -238,7 +238,7 @@ class IrisOpticsSourceAuditTests(unittest.TestCase):
         result = subprocess.run(
             [sys.executable, "-B", "-S", audit.__file__, "--archive", str(self.archive),
              "--ledger-sha256", "0" * 64],
-            check=False, capture_output=True, text=True,
+            check=False, capture_output=True, text=True, timeout=60,
         )
         self.assertEqual(result.returncode, 1)
         self.assertEqual(json.loads(result.stdout), {"ok": False, "error": "ledger digest mismatch"})
@@ -247,7 +247,7 @@ class IrisOpticsSourceAuditTests(unittest.TestCase):
         command = [sys.executable, "-B", "-S", audit.__file__, "--archive", str(self.archive)]
         success = subprocess.run(
             [*command, "--ledger-sha256", self.pin],
-            check=False, capture_output=True, text=True,
+            check=False, capture_output=True, text=True, timeout=60,
         )
         self.assertEqual(success.returncode, 0)
         report = json.loads(success.stdout)
@@ -260,14 +260,14 @@ class IrisOpticsSourceAuditTests(unittest.TestCase):
         })
         malformed = subprocess.run(
             [*command, "--ledger-sha256", "not-a-sha256"],
-            check=False, capture_output=True, text=True,
+            check=False, capture_output=True, text=True, timeout=60,
         )
         self.assertEqual(malformed.returncode, 1)
         self.assertEqual(json.loads(malformed.stdout), {"ok": False, "error": "invalid ledger pin"})
         missing = subprocess.run(
             [sys.executable, "-B", "-S", audit.__file__,
              "--archive", str(self.archive.parent / "missing"), "--ledger-sha256", self.pin],
-            check=False, capture_output=True, text=True,
+            check=False, capture_output=True, text=True, timeout=60,
         )
         self.assertEqual(missing.returncode, 1)
         missing_report = json.loads(missing.stdout)

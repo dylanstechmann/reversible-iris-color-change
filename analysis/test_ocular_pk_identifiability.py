@@ -283,15 +283,15 @@ class OcularPKIdentifiabilityTests(unittest.TestCase):
 
     def test_cli_success_and_error_paths_stdlib_only(self):
         base_cmd = [sys.executable, "-B", "-S", str(verifier.SCRIPT_PATH), "--archive", str(self.archive), "--skip-upstream-check"]
-        ok_proc = subprocess.run([*base_cmd, "--manifest-sha256", self.pin], check=False, capture_output=True, text=True)
+        ok_proc = subprocess.run([*base_cmd, "--manifest-sha256", self.pin], check=False, capture_output=True, text=True, timeout=60)
         self.assertEqual(ok_proc.returncode, 0)
         self.assertTrue(json.loads(ok_proc.stdout)["ok"])
 
-        bad_proc = subprocess.run([*base_cmd, "--manifest-sha256", "0" * 64], check=False, capture_output=True, text=True)
+        bad_proc = subprocess.run([*base_cmd, "--manifest-sha256", "0" * 64], check=False, capture_output=True, text=True, timeout=60)
         self.assertEqual(bad_proc.returncode, 1)
         self.assertEqual(json.loads(bad_proc.stdout), {"ok": False, "error": "manifest digest mismatch"})
 
-        mal_proc = subprocess.run([*base_cmd, "--manifest-sha256", "not-a-hex"], check=False, capture_output=True, text=True)
+        mal_proc = subprocess.run([*base_cmd, "--manifest-sha256", "not-a-hex"], check=False, capture_output=True, text=True, timeout=60)
         self.assertEqual(mal_proc.returncode, 1)
         self.assertEqual(json.loads(mal_proc.stdout), {"ok": False, "error": "invalid manifest pin"})
 
