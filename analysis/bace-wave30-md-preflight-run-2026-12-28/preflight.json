@@ -1,0 +1,128 @@
+{
+  "archived_control": {
+    "candidate_promotion_allowed": false,
+    "native_gate_cleared": false,
+    "receptor_state_status": "PREPARATION_BLOCKED",
+    "structural_blocker_count": 19,
+    "wave29_receipt_sha256": "f55eab20d4a4b15e71e9671fc2d59acf5d5ea086c44291a04f2a26bae6d823ae"
+  },
+  "blocking_reasons": [
+    "DEPOSITED_INTERNAL_GAPS",
+    "NO_REVIEWED_MD_SYSTEM_SPEC"
+  ],
+  "execution": {
+    "colab_jobs_launched": 0,
+    "compute_units_consumed": 0,
+    "trajectories_generated": 0
+  },
+  "gpu_launch_allowed": false,
+  "in_silico_only": true,
+  "schema": "reversible-iris-color-change/bace-md-preflight/1",
+  "status": "blocked",
+  "targets": [
+    {
+      "catalytic_aspartates": [
+        {
+          "author_seq_id": 32,
+          "label_seq_id": 55,
+          "uniprot_position": 93
+        },
+        {
+          "author_seq_id": 228,
+          "label_seq_id": 251,
+          "uniprot_position": 289
+        }
+      ],
+      "chain": "A",
+      "construct_residue_count": 416,
+      "model": 1,
+      "observed_ca_count": 379,
+      "pdb_id": "7D2V",
+      "protein": "BACE1",
+      "source": {
+        "path": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D2V.cif",
+        "sha256": "2ae0b06b2f2f787eb5e6e1c1daea7b858e239c47c68c5179e345d6b17ae9735c"
+      },
+      "uniprot_accession": "P56817",
+      "unobserved_residue_ranges": [
+        {
+          "author_end": -6,
+          "author_start": -22,
+          "kind": "n_terminal",
+          "residue_count": 17,
+          "sequence": "GSHMLPRETDEEPEEPG"
+        },
+        {
+          "author_end": 168,
+          "author_start": 157,
+          "kind": "internal",
+          "residue_count": 12,
+          "sequence": "AGFPLNQSEVLA"
+        },
+        {
+          "author_end": 393,
+          "author_start": 386,
+          "kind": "c_terminal",
+          "residue_count": 8,
+          "sequence": "IPQTDEST"
+        }
+      ]
+    },
+    {
+      "catalytic_aspartates": [
+        {
+          "author_seq_id": 48,
+          "label_seq_id": 36,
+          "uniprot_position": 110
+        },
+        {
+          "author_seq_id": 241,
+          "label_seq_id": 229,
+          "uniprot_position": 303
+        }
+      ],
+      "chain": "A",
+      "construct_residue_count": 386,
+      "model": 1,
+      "observed_ca_count": 369,
+      "pdb_id": "7D5B",
+      "protein": "BACE2",
+      "source": {
+        "path": "analysis/bace-pair-readiness-run-2026-12-15/raw/structures/7D5B.cif",
+        "sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f"
+      },
+      "uniprot_accession": "Q9Y5Z0",
+      "unobserved_residue_ranges": [
+        {
+          "author_end": 182,
+          "author_start": 176,
+          "kind": "internal",
+          "residue_count": 7,
+          "sequence": "PVAGSGT"
+        },
+        {
+          "author_end": 287,
+          "author_start": 286,
+          "kind": "internal",
+          "residue_count": 2,
+          "sequence": "SE"
+        },
+        {
+          "author_end": 329,
+          "author_start": 323,
+          "kind": "internal",
+          "residue_count": 7,
+          "sequence": "MGAGLNY"
+        },
+        {
+          "author_end": 398,
+          "author_start": 398,
+          "kind": "c_terminal",
+          "residue_count": 1,
+          "sequence": "A"
+        }
+      ]
+    }
+  ],
+  "wave": 30
+}

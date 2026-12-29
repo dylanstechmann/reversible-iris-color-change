@@ -1,0 +1,39 @@
+name: BACE molecular-dynamics readiness checks
+
+on:
+  pull_request:
+    paths:
+      - 'analysis/**'
+      - 'notebooks/bace-compound-triage-colab.ipynb'
+      - '.github/workflows/bace-md-readiness.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'analysis/**'
+      - 'notebooks/bace-compound-triage-colab.ipynb'
+      - '.github/workflows/bace-md-readiness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install only the pinned mmCIF parser
+        shell: bash
+        run: |
+          python -m pip install --only-binary=:all: --no-deps --require-hashes \
+            -r <(sed -n '/^gemmi==/p' analysis/wave28-colab-requirements.txt)
+      - name: Verify the offline readiness decision
+        run: python -B analysis/audit_bace_md_readiness.py --check
+      - name: Test mapping, snapshot and failure handling
+        run: python -B -m unittest analysis.test_bace_md_readiness -v
