@@ -57,8 +57,12 @@ def sha256(data):
 
 def read_member(directory, name):
     fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+    try:
+        require(stat.S_ISREG(os.fstat(fd).st_mode), "nonregular archive member")
+    except BaseException:
+        os.close(fd)
+        raise
     with os.fdopen(fd, "rb") as stream:
-        require(stat.S_ISREG(os.fstat(stream.fileno()).st_mode), "nonregular archive member")
         data = stream.read(MAX_BYTES + 1)
         require(0 < len(data) <= MAX_BYTES, "invalid archive member size")
         return data

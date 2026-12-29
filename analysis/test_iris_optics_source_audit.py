@@ -1,5 +1,6 @@
 import copy
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -86,6 +87,119 @@ class IrisOpticsSourceAuditTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "source inventory|source IDs"):
                     audit.verify(self.archive, self.rewrite(changed))
 
+    def test_repin_cannot_change_audit_metadata_or_extra_fields(self):
+        for changes, message in (
+            ({"schema": "iris-optics-source-audit/2"}, "unexpected schema"),
+            ({"checked_on": "2026-12-29"}, "unexpected audit date"),
+            ({"scope": "all_available_data"}, "unexpected audit scope"),
+            ({"unexpected": True}, "unexpected fields"),
+        ):
+            with self.subTest(changes=changes):
+                pin = self.rewrite({**self.clean, **changes})
+                with self.assertRaisesRegex(ValueError, message):
+                    audit.verify(self.archive, pin)
+
+    def test_repin_rejects_extra_execution_counts_and_bad_report_pin(self):
+        changed = copy.deepcopy(self.clean)
+        changed["observed"]["numeric_spectra_ingested"] = 1
+        with self.assertRaisesRegex(ValueError, "execution counts"):
+            audit.verify(self.archive, self.rewrite(changed))
+        changed = copy.deepcopy(self.clean)
+        changed["observed"]["held_out_groups"] = "0"
+        with self.assertRaisesRegex(ValueError, "execution counts"):
+            audit.verify(self.archive, self.rewrite(changed))
+        changed = copy.deepcopy(self.clean)
+        changed["report_sha256"] = "0" * 63
+        with self.assertRaisesRegex(ValueError, "invalid report digest"):
+            audit.verify(self.archive, self.rewrite(changed))
+
+    def test_repin_rejects_duplicate_or_empty_queries(self):
+        for queries, message in (
+            ([], "missing discovery queries"),
+            ([" "], "missing discovery queries"),
+            ([1], "missing discovery queries"),
+            (self.clean["discovery_queries"] + [self.clean["discovery_queries"][0]],
+             "duplicate discovery queries"),
+        ):
+            with self.subTest(queries=queries):
+                pin = self.rewrite({**self.clean, "discovery_queries": queries})
+                with self.assertRaisesRegex(ValueError, message):
+                    audit.verify(self.archive, pin)
+
+    def test_repin_validates_source_fields_and_admission_evidence(self):
+        def set_field(field, value):
+            return lambda row: row.__setitem__(field, value)
+
+        def duplicate_url(row):
+            row["urls"].append(row["urls"][0])
+
+        def set_url(url):
+            return lambda row: row["urls"].__setitem__(0, url)
+
+        def set_check(name, value):
+            return lambda row: row["checks"].__setitem__(name, value)
+
+        cases = (
+            ("medina-2011", set_field("citation", "synthetic"), "unexpected fields"),
+            ("medina-2011", set_field("access", " "), "missing source description"),
+            ("medina-2011", set_field("urls", []), "missing source URLs"),
+            ("medina-2011", set_field("urls", "https://example.com"), "missing source URLs"),
+            ("medina-2011", duplicate_url, "duplicate source URLs"),
+            ("medina-2011", set_url("http://example.com"), "invalid source URL"),
+            ("medina-2011", set_url("https://user@example.com"), "invalid source URL"),
+            ("medina-2011", set_url("https://example.com/\n"), "invalid source URL"),
+            ("medina-2011", set_field("uncertainty", " "), "invalid optional source description"),
+            ("medina-2011", set_check("reuse_confirmed", True), "missing reuse record"),
+            ("dicecilia-2018", set_field("reported_band_nm", [480]), "invalid reported wavelength band"),
+            ("dicecilia-2018", set_field("reported_group_count", True), "invalid reported group count"),
+            ("dicecilia-2018", set_check("numeric_records", 0), "invalid admission check"),
+            ("unander-2000", set_check("independent_groups", True),
+             "unsupported independent grouping"),
+        )
+        for source_id, mutate, message in cases:
+            with self.subTest(source=source_id, message=message):
+                changed = copy.deepcopy(self.clean)
+                row = next(item for item in changed["sources"] if item["id"] == source_id)
+                mutate(row)
+                with self.assertRaisesRegex(ValueError, message):
+                    audit.verify(self.archive, self.rewrite(changed))
+
+    def test_repin_rejects_qualifying_source_even_when_admission_list_stays_empty(self):
+        changed = copy.deepcopy(self.clean)
+        row = next(item for item in changed["sources"] if item["id"] == "vilaseca-cgiv")
+        row["reuse"] = "synthetic mutation"
+        row["checks"] = dict.fromkeys(audit.CRITERIA, True)
+        with self.assertRaisesRegex(ValueError, "cannot have admitted"):
+            audit.verify(self.archive, self.rewrite(changed))
+
+    def test_empty_oversized_and_nonregular_members_rejected(self):
+        def make_empty(path):
+            path.write_bytes(b"")
+
+        def make_oversized(path):
+            path.write_bytes(b"x" * (audit.MAX_BYTES + 1))
+
+        def make_directory(path):
+            path.unlink()
+            path.mkdir()
+
+        def make_fifo(path):
+            path.unlink()
+            os.mkfifo(path)
+
+        for kind, mutate, message in (
+            ("empty", make_empty, "invalid archive member size"),
+            ("oversized", make_oversized, "invalid archive member size"),
+            ("directory", make_directory, "nonregular archive member"),
+            ("fifo", make_fifo, "nonregular archive member"),
+        ):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as area:
+                archive = Path(area) / "relocated"
+                shutil.copytree(audit.ARCHIVE, archive)
+                mutate(archive / "report.md")
+                with self.assertRaisesRegex(ValueError, message):
+                    audit.verify(archive, self.pin)
+
     def test_repin_rejects_missing_endpoint_and_fabricated_admission(self):
         changed = copy.deepcopy(self.clean)
         medina = next(row for row in changed["sources"] if row["id"] == "medina-2011")
@@ -128,6 +242,37 @@ class IrisOpticsSourceAuditTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 1)
         self.assertEqual(json.loads(result.stdout), {"ok": False, "error": "ledger digest mismatch"})
+
+    def test_cli_success_and_malformed_inputs(self):
+        command = [sys.executable, "-B", "-S", audit.__file__, "--archive", str(self.archive)]
+        success = subprocess.run(
+            [*command, "--ledger-sha256", self.pin],
+            check=False, capture_output=True, text=True,
+        )
+        self.assertEqual(success.returncode, 0)
+        report = json.loads(success.stdout)
+        self.assertEqual(report, {
+            "admitted_source_ids": [],
+            "held_out_metrics": {"held_out_delta_e_ab": None, "held_out_relative_rmse": None},
+            "ok": True,
+            "sources_checked": 14,
+            "status": "unevaluated_data_block",
+        })
+        malformed = subprocess.run(
+            [*command, "--ledger-sha256", "not-a-sha256"],
+            check=False, capture_output=True, text=True,
+        )
+        self.assertEqual(malformed.returncode, 1)
+        self.assertEqual(json.loads(malformed.stdout), {"ok": False, "error": "invalid ledger pin"})
+        missing = subprocess.run(
+            [sys.executable, "-B", "-S", audit.__file__,
+             "--archive", str(self.archive.parent / "missing"), "--ledger-sha256", self.pin],
+            check=False, capture_output=True, text=True,
+        )
+        self.assertEqual(missing.returncode, 1)
+        missing_report = json.loads(missing.stdout)
+        self.assertIs(missing_report["ok"], False)
+        self.assertIsInstance(missing_report["error"], str)
 
 
 if __name__ == "__main__":
