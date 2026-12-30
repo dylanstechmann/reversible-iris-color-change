@@ -1,0 +1,41 @@
+{
+  "ambertools_available": true,
+  "conda_explicit_lock_bytes": 29031,
+  "conda_explicit_lock_path": "analysis/bace-wave32-cpu-smoke-run-2026-12-29/conda_explicit_lock.txt",
+  "conda_explicit_lock_sha256": "0edc1226ec3611ccff6a3314a1891e78f27fd86b45d3b3d4996660128bbddd38",
+  "core_packages": {
+    "OpenMM": "8.6.1",
+    "ambertools": "26.0",
+    "gemmi": "0.7.5",
+    "numpy": "2.5.5",
+    "openff-interchange": "0.5.5",
+    "openff-toolkit": "0.19.1",
+    "openforcefields": "2026.11.0",
+    "openmmforcefields": "0.16.0",
+    "pdbfixer": "1.12.0",
+    "python": "3.12.16",
+    "rdkit": "2026.9.3",
+    "scipy": "1.18.1"
+  },
+  "machine": "x86_64",
+  "openmm_platforms": [
+    "Reference",
+    "CPU"
+  ],
+  "parameter_files": {
+    "amber14/protein.ff14SB.xml": {
+      "bytes": 224056,
+      "sha256": "d9f9779c09d67cd5f8bc657692f174ffab14c469dfd06d560ac1899fa7e976b8"
+    },
+    "amber14/tip3p.xml": {
+      "bytes": 19070,
+      "sha256": "3f4b188dbcb6c02863230eaca231e927fb6bf3307ce947d8a50d0f46f6dd83d9"
+    },
+    "openff-2.2.0.offxml": {
+      "bytes": 80676,
+      "sha256": "3876e26f280103cc4f37291df1fcddf7e0dd556dec2bba059282a881074abbfd"
+    }
+  },
+  "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "schema": "reversible-iris-color-change/bace-wave32-environment-lock/1"
+}

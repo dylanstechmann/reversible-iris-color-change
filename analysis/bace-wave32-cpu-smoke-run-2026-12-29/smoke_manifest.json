@@ -1,0 +1,79 @@
+{
+  "all_cases_passed": true,
+  "cases_passed": 11,
+  "cases_total": 11,
+  "execution": {
+    "box_shape": "dodecahedron",
+    "colab_jobs_launched": 0,
+    "compute_units_consumed": 0,
+    "cpu_threads": 10,
+    "gpu_jobs_launched": 0,
+    "parallel_workers": 2,
+    "platform": "CPU",
+    "wet_lab_spend_usd": 0
+  },
+  "flags": {
+    "animal_ready": false,
+    "candidate_promotion_allowed": false,
+    "clinical_claim": false,
+    "gpu_launch_allowed": false,
+    "in_silico_only": true,
+    "local_cpu_smoke_test_executed": true,
+    "native_gate_cleared": false,
+    "wet_lab_ready": false
+  },
+  "generated_date_utc": "2026-12-29",
+  "generator": {
+    "bytes": 104072,
+    "path": "analysis/run_bace_wave32_cpu_smoke.py",
+    "sha256": "2baccd9be1726a066676242d565adfe66daf04e48e5ba835375d2790c4ee009d"
+  },
+  "outputs": {
+    "atom_provenance_summary.json": {
+      "bytes": 15807,
+      "sha256": "c29dd821a4ab152d24e3cb875c0a1228055296fc4508d6d56f5102118b9b836e"
+    },
+    "case_metrics.csv": {
+      "bytes": 2610,
+      "sha256": "361a6a3e09deb1628d4f07b3d21c411b8634a6b3c907db32984d1b41f16194fe"
+    },
+    "conda_explicit_lock.txt": {
+      "bytes": 29031,
+      "sha256": "0edc1226ec3611ccff6a3314a1891e78f27fd86b45d3b3d4996660128bbddd38"
+    },
+    "environment_lock.json": {
+      "bytes": 1321,
+      "sha256": "09ab64f7c8cca404ea257b68654537b53b02101803612ed9e2bae37cb77df2fa"
+    },
+    "report.md": {
+      "bytes": 6583,
+      "sha256": "4431704d17790670e3737437e390d38960de78ef24198d7b89648f8257bf4dd3"
+    },
+    "smoke_summary.json": {
+      "bytes": 40842,
+      "sha256": "4d867ee47a10a8440213ca2a6700afe4c431a5ea37d03eb6337ea0c70ec842a4"
+    },
+    "timeseries.csv": {
+      "bytes": 20251,
+      "sha256": "fdc29035c563451efb1da7bbb7c5d49d69638a1b2b2fd3da89d500420fa9120b"
+    }
+  },
+  "required_wording": [
+    "Distance contacts are not H-bond validation.",
+    "A stable local CPU trajectory is a topology and stability smoke test only and is not native-recognition evidence."
+  ],
+  "schema": "reversible-iris-color-change/bace-wave32-cpu-smoke-manifest/1",
+  "status": "local_cpu_smoke_passed_stage_c_review_required",
+  "upstream_pins": {
+    "7D2V_66F_sdf_sha256": "ff026450faa07cba75e3541347a2061e70ca757ec009939c1e5ed33dee3dc946",
+    "7D2V_cif_sha256": "2ae0b06b2f2f787eb5e6e1c1daea7b858e239c47c68c5179e345d6b17ae9735c",
+    "7D5B_66F_sdf_sha256": "43670fc866441d40e64bc415c68ebfb4837d641dedd8c2b23652b537115dc037",
+    "7D5B_cif_sha256": "0e65b557e095a3b19adcee48d97f87897c329ea953090bcba555d30331098f6f",
+    "owner_decision_path": "analysis/bace-md-owner-decisions-2026-12-29/decision_record.json",
+    "owner_decision_sha256": "d6c6b7f5b4326bafc623c3b5b8815eb4c4d0d57edc288fe0c1fef0c7e3989aeb",
+    "wave31_manifest_path": "analysis/bace-wave31-md-system-spec-run-2026-12-28/spec_manifest.json",
+    "wave31_manifest_sha256": "14963a4174703686d0731654268fdaa1368e9ad5d7518709d3d739df7179468a"
+  },
+  "wave": 32,
+  "work_package": "B"
+}
