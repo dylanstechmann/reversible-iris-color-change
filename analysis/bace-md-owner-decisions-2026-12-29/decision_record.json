@@ -1,0 +1,416 @@
+{
+  "decisions": {
+    "gap_and_termini": {
+      "atom_origin_labels": [
+        "deposited_observed",
+        "rebuilt_sidechain",
+        "added_cap_or_hydrogen"
+      ],
+      "deferred_option_id": "option_b_segregated_loop_modeled_full_construct",
+      "deposited_coordinates_immutable": true,
+      "selected_option_id": "option_a_neutral_capped_deposited_segments",
+      "targets": {
+        "7D2V": {
+          "c_cap": "NME",
+          "disulfide_pairs_author": [
+            [
+              155,
+              359
+            ],
+            [
+              217,
+              382
+            ],
+            [
+              269,
+              319
+            ]
+          ],
+          "expected_rebuilt_sidechain_heavy_atoms": 52,
+          "modeled_internal_loop_atoms_allowed": 0,
+          "n_cap": "ACE",
+          "segments_author": [
+            [
+              -5,
+              156
+            ],
+            [
+              169,
+              385
+            ]
+          ]
+        },
+        "7D5B": {
+          "c_cap": "NME",
+          "disulfide_pairs_author": [
+            [
+              171,
+              371
+            ],
+            [
+              230,
+              395
+            ],
+            [
+              282,
+              331
+            ]
+          ],
+          "expected_rebuilt_sidechain_heavy_atoms": 55,
+          "expected_rebuilt_terminal_oxt_atoms": 1,
+          "modeled_internal_loop_atoms_allowed": 0,
+          "n_cap": "ACE",
+          "segments_author": [
+            [
+              13,
+              175
+            ],
+            [
+              183,
+              285
+            ],
+            [
+              288,
+              322
+            ],
+            [
+              330,
+              397
+            ]
+          ]
+        }
+      }
+    },
+    "initial_smoke_cases": {
+      "cases": [
+        {
+          "altloc_state": "A",
+          "case_id": "7D2V_A__D1_ASH__D2_ASP__66F_0__wet",
+          "ligand_state_id": "66F_0",
+          "microstate_id": "D1_ASH__D2_ASP__66F_0",
+          "retain_chain_d": false,
+          "retain_crystal_waters": true,
+          "role": "primary_holo_propka",
+          "seed": 20261215,
+          "target": "7D2V"
+        },
+        {
+          "altloc_state": "A",
+          "case_id": "7D2V_A__D1_ASP__D2_ASP__66F_plus1__wet",
+          "ligand_state_id": "66F_plus1",
+          "microstate_id": "D1_ASP__D2_ASP__66F_plus1",
+          "retain_chain_d": false,
+          "retain_crystal_waters": true,
+          "role": "primary_amidinium",
+          "seed": 20261215,
+          "target": "7D2V"
+        },
+        {
+          "altloc_state": "A",
+          "case_id": "7D2V_A__D1_ASP__D2_ASP__66F_0__wet",
+          "ligand_state_id": "66F_0",
+          "microstate_id": "D1_ASP__D2_ASP__66F_0",
+          "retain_chain_d": false,
+          "retain_crystal_waters": true,
+          "role": "archival_wave27_28_baseline",
+          "seed": 20261215,
+          "target": "7D2V"
+        },
+        {
+          "altloc_state": "AA",
+          "case_id": "7D5B_AA__D1_ASH__D2_ASP__66F_0__wet",
+          "ligand_state_id": "66F_0",
+          "microstate_id": "D1_ASH__D2_ASP__66F_0",
+          "retain_chain_d": false,
+          "retain_crystal_waters": true,
+          "role": "primary_holo_propka",
+          "seed": 20261215,
+          "target": "7D5B"
+        },
+        {
+          "altloc_state": "AA",
+          "case_id": "7D5B_AA__D1_ASP__D2_ASP__66F_plus1__wet",
+          "ligand_state_id": "66F_plus1",
+          "microstate_id": "D1_ASP__D2_ASP__66F_plus1",
+          "retain_chain_d": false,
+          "retain_crystal_waters": true,
+          "role": "primary_amidinium",
+          "seed": 20261215,
+          "target": "7D5B"
+        },
+        {
+          "altloc_state": "AA",
+          "case_id": "7D5B_AA__D1_ASP__D2_ASP__66F_0__wet",
+          "ligand_state_id": "66F_0",
+          "microstate_id": "D1_ASP__D2_ASP__66F_0",
+          "retain_chain_d": false,
+          "retain_crystal_waters": true,
+          "role": "archival_wave27_28_baseline",
+          "seed": 20261215,
+          "target": "7D5B"
+        },
+        {
+          "altloc_state": "BB",
+          "case_id": "7D5B_BB__D1_ASH__D2_ASP__66F_0__wet",
+          "ligand_state_id": "66F_0",
+          "microstate_id": "D1_ASH__D2_ASP__66F_0",
+          "retain_chain_d": false,
+          "retain_crystal_waters": true,
+          "role": "primary_holo_propka",
+          "seed": 20261215,
+          "target": "7D5B"
+        },
+        {
+          "altloc_state": "BB",
+          "case_id": "7D5B_BB__D1_ASP__D2_ASP__66F_plus1__wet",
+          "ligand_state_id": "66F_plus1",
+          "microstate_id": "D1_ASP__D2_ASP__66F_plus1",
+          "retain_chain_d": false,
+          "retain_crystal_waters": true,
+          "role": "primary_amidinium",
+          "seed": 20261215,
+          "target": "7D5B"
+        },
+        {
+          "altloc_state": "BB",
+          "case_id": "7D5B_BB__D1_ASP__D2_ASP__66F_0__wet",
+          "ligand_state_id": "66F_0",
+          "microstate_id": "D1_ASP__D2_ASP__66F_0",
+          "retain_chain_d": false,
+          "retain_crystal_waters": true,
+          "role": "archival_wave27_28_baseline",
+          "seed": 20261215,
+          "target": "7D5B"
+        },
+        {
+          "altloc_state": "AA",
+          "case_id": "7D5B_AA_chainD__D1_ASH__D2_ASP__66F_0__wet",
+          "ligand_state_id": "66F_0",
+          "microstate_id": "D1_ASH__D2_ASP__66F_0",
+          "retain_chain_d": true,
+          "retain_crystal_waters": true,
+          "role": "chain_d_interface_control",
+          "seed": 20261215,
+          "target": "7D5B"
+        },
+        {
+          "altloc_state": "AA",
+          "case_id": "7D5B_AA__D1_ASH__D2_ASP__66F_0__dry",
+          "ligand_state_id": "66F_0",
+          "microstate_id": "D1_ASH__D2_ASP__66F_0",
+          "retain_chain_d": false,
+          "retain_crystal_waters": false,
+          "role": "dry_crystal_water_negative_control",
+          "seed": 20261215,
+          "target": "7D5B"
+        }
+      ],
+      "clash_check_rule": {
+        "atom_selection": "all_heavy_atoms_non_hydrogen",
+        "cutoff_angstrom": 1.5,
+        "excluded_topological_bond_distance_max": 3,
+        "max_clashes_allowed": 0
+      },
+      "deferred_microstates": [
+        "D1_ASP__D2_ASH__66F_0",
+        "D1_ASH__D2_ASP__66F_plus1",
+        "D1_ASP__D2_ASH__66F_plus1",
+        "D1_ASH__D2_ASH__66F_0",
+        "D1_ASH__D2_ASH__66F_plus1"
+      ],
+      "deferred_seeds": [
+        20261216,
+        20261217,
+        20261218
+      ],
+      "diagnostic_criteria_unchanged": {
+        "alignment_mask": "chain_A_deposited_CA_atoms",
+        "cutoff_relaxation_allowed": false,
+        "ligand_rmsd_mask": "66F_28_heavy_atoms_symmetry_aware",
+        "required_catalytic_contacts_per_target": 6,
+        "wave27_28_contact_cutoff_angstrom": 4.0,
+        "wave27_28_rmsd_cutoff_angstrom": 2.0
+      },
+      "fixed_seed": 20261215,
+      "minimization_gate": {
+        "finite_energy_required": true,
+        "max_force_cutoff_kj_per_mol_nm": 100.0,
+        "max_iterations": 5000,
+        "tolerance_kj_per_mol_nm": 10.0
+      },
+      "selected_microstates": [
+        "D1_ASH__D2_ASP__66F_0",
+        "D1_ASP__D2_ASP__66F_plus1",
+        "D1_ASP__D2_ASP__66F_0"
+      ],
+      "smoke_protocol": {
+        "barostat_interval_steps": 25,
+        "finite_energies_required": true,
+        "friction_per_ps": 1.0,
+        "log_interval_ps": 1.0,
+        "npt_smoke_ps": 10.0,
+        "nvt_thermalization_ps": 2.0,
+        "platform": "CPU",
+        "pressure_bar": 1.0,
+        "temperature_k": 300.0,
+        "timestep_fs": 2.0
+      }
+    },
+    "parameters_and_runtime": {
+      "conda_explicit_lock_path": "analysis/bace-wave32-cpu-smoke-run-2026-12-29/conda_explicit_lock.txt",
+      "conda_explicit_lock_sha256": "0edc1226ec3611ccff6a3314a1891e78f27fd86b45d3b3d4996660128bbddd38",
+      "electrolyte": "0.15 M NaCl (Joung-Cheatham monovalent ions) plus neutralizing counterions",
+      "ligand_charge_method": "AM1-BCC via AmberTools antechamber/sqm",
+      "ligand_forcefield": "OpenFF 2.2.0 (Sage)",
+      "ligand_identity_assertions": {
+        "66F_0_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-N",
+        "66F_plus1_inchikey": "YHYKUSGACIYRML-KRWDZBQOSA-O",
+        "heavy_atom_count": 28,
+        "stereocenter_required": "5R"
+      },
+      "ligand_offxml": "openff-2.2.0.offxml",
+      "ligand_offxml_sha256": "3876e26f280103cc4f37291df1fcddf7e0dd556dec2bba059282a881074abbfd",
+      "pinned_core_packages": {
+        "OpenMM": "8.6.1",
+        "ambertools": "26.0",
+        "gemmi": "0.7.5",
+        "numpy": "2.5.5",
+        "openff-interchange": "0.5.5",
+        "openff-toolkit": "0.19.1",
+        "openforcefields": "2026.11.0",
+        "openmmforcefields": "0.16.0",
+        "pdbfixer": "1.12.0",
+        "python": "3.12.16",
+        "rdkit": "2026.9.3",
+        "scipy": "1.18.1"
+      },
+      "protein_ff_xml": "amber14/protein.ff14SB.xml",
+      "protein_ff_xml_sha256": "d9f9779c09d67cd5f8bc657692f174ffab14c469dfd06d560ac1899fa7e976b8",
+      "protein_forcefield": "AMBER ff14SB",
+      "runtime_isolation": "separate_conda_forge_env_outside_wave31_venv",
+      "water_ff_xml": "amber14/tip3p.xml",
+      "water_ff_xml_sha256": "3f4b188dbcb6c02863230eaca231e927fb6bf3307ce947d8a50d0f46f6dd83d9",
+      "water_model": "TIP3P"
+    },
+    "partner_and_conformers": {
+      "chain_d_altloc_default": "A",
+      "chain_d_author_range": [
+        160,
+        271
+      ],
+      "chain_d_control_case_id": "7D5B_AA_chainD__D1_ASH__D2_ASP__66F_0__wet",
+      "chain_d_control_included": true,
+      "chain_d_cys181_cys255_reduced_in_deposit": true,
+      "chain_d_default_policy": "strip_chain_D_monomeric_default",
+      "chain_d_residue_count": 112,
+      "deferred_states_and_controls": [
+        "7D5B_AB",
+        "7D5B_BA",
+        "7D5B_second_shell_MET168_altloc_B",
+        "7D5B_second_shell_GLN320_altloc_B",
+        "7D5B_monomeric_A75_163_weak_restraint_ablation"
+      ],
+      "initial_binding_site_states": {
+        "7D2V": [
+          "A"
+        ],
+        "7D5B": [
+          "AA",
+          "BB"
+        ]
+      },
+      "non_binding_site_altloc_default": "A"
+    },
+    "waters_and_heteroatoms": {
+      "cap_or_rebuilt_clash_water_strip_cutoff_angstrom": 2.2,
+      "crystallographic_water_policy": "retain_full_occupancy_chain_A_exclude_partial",
+      "deferred_heteroatom_controls": [
+        "7D5B_NA404_retention_sensitivity"
+      ],
+      "dry_negative_control_case_id": "7D5B_AA__D1_ASH__D2_ASP__66F_0__dry",
+      "dry_negative_control_included": true,
+      "edo403_deposited_heavy_centroid_angstrom": [
+        23.1238,
+        -11.4057,
+        -20.0585
+      ],
+      "edo403_pocket_hydration_radius_angstrom": 4.0,
+      "edo403_policy": "strip_and_verify_pocket_hydration",
+      "expected_chain_a_full_occupancy_waters": {
+        "7D2V": 231,
+        "7D5B": 342
+      },
+      "expected_chain_a_partial_waters_excluded": {
+        "7D2V": 0,
+        "7D5B": 13
+      },
+      "na404_metal_coordinations_preserved": [
+        [
+          "A:PRO39:O",
+          "A:NA404:NA"
+        ],
+        [
+          "A:ARG72:O",
+          "A:NA404:NA"
+        ],
+        [
+          "A:NA404:NA",
+          "A:HOH572:O"
+        ],
+        [
+          "A:NA404:NA",
+          "A:HOH804:O"
+        ]
+      ],
+      "na404_policy": "strip_default_defer_retention_sensitivity",
+      "stripped_buffer_heteroatoms": {
+        "7D2V": [
+          "IOD501",
+          "IOD502",
+          "IOD503",
+          "GOL504",
+          "GOL505"
+        ],
+        "7D5B": [
+          "CL402",
+          "EDO403",
+          "NA404"
+        ],
+        "7D5B_chainD": [
+          "EDO301",
+          "EDO302",
+          "NA303"
+        ]
+      }
+    }
+  },
+  "flags": {
+    "animal_ready": false,
+    "candidate_promotion_allowed": false,
+    "clinical_claim": false,
+    "gpu_launch_allowed": false,
+    "in_silico_only": true,
+    "local_cpu_smoke_authorized": true,
+    "native_gate_cleared": false,
+    "owner_decisions_recorded": true,
+    "wet_lab_ready": false
+  },
+  "recorded_by": "owner_confirmed_via_interactive_review",
+  "recorded_date_utc": "2026-12-29",
+  "report_bytes": 7218,
+  "report_path": "OWNER_DECISIONS.md",
+  "report_sha256": "9a526001e1c5d200ae7bf4b1718169404fc55f99dd14e6e16d8b40a2bb6be92b",
+  "required_wording": [
+    "Distance contacts are not H-bond validation.",
+    "is not native-recognition evidence"
+  ],
+  "reviewed_wave31": {
+    "manifest_path": "analysis/bace-wave31-md-system-spec-run-2026-12-28/spec_manifest.json",
+    "manifest_sha256": "14963a4174703686d0731654268fdaa1368e9ad5d7518709d3d739df7179468a",
+    "system_spec_path": "analysis/bace-wave31-md-system-spec-run-2026-12-28/system_spec.json",
+    "system_spec_sha256": "835f01919e94bc0ab3b5b2a0ddc3bee3a38df40783d3b969ad5afc0bfad2872d"
+  },
+  "schema": "reversible-iris-color-change/bace-md-owner-decisions/1",
+  "scope": "native_controls_only_66F_7D2V_7D5B",
+  "work_package": "A"
+}

@@ -1,0 +1,49 @@
+name: BACE MD owner decisions & Wave 32 CPU smoke
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-bace-wave32-cpu-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Verify Work Package A owner decisions offline (stdlib-only)
+        run: |
+          python -B -S analysis/verify_bace_md_owner_decisions.py --offline \
+            --decision-sha256 d6c6b7f5b4326bafc623c3b5b8815eb4c4d0d57edc288fe0c1fef0c7e3989aeb --json
+          python -B -S analysis/verify_bace_md_owner_decisions.py --offline --self-test --json
+      - name: Run Work Package A unit tests (stdlib-only)
+        run: python -B -S -m unittest analysis.test_bace_md_owner_decisions -v
+      - name: Verify Wave 32 local CPU 10 ps MD smoke dossier offline (stdlib-only)
+        run: |
+          python -B -S analysis/verify_bace_wave32_cpu_smoke.py --offline \
+            --manifest-sha256 e2bdba9e40b9713776d70ba71de173168a7079b0d8485f3a33afc8c17583c1bc --json
+          python -B -S analysis/verify_bace_wave32_cpu_smoke.py --offline --self-test --json
+      - name: Run Wave 32 unit tests (stdlib-only)
+        run: python -B -S -m unittest analysis.test_bace_wave32_cpu_smoke -v
+      - name: Confirm upstream Wave 31 manifest remains unchanged (stdlib-only)
+        run: |
+          python -B -S analysis/verify_bace_md_system_spec.py --offline \
+            --manifest-sha256 14963a4174703686d0731654268fdaa1368e9ad5d7518709d3d739df7179468a --json
+      - name: Run strict scope-integrity guard (stdlib-only)
+        run: |
+          python -B -S analysis/scope_guard.py check --strict \
+            --baseline-sha256 469f8ecec6bada4cc345b29dc6776587a4eee810e9ece0fc87eac5998cc6b0e9
